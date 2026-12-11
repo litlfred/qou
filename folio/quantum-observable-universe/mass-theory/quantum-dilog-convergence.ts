@@ -33,7 +33,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Non-vanishing formalised: `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` proves `Multipliable` and `0 < ∏'` (factors positive by `quantumDilog_factor_pos`; log-summability from `quantumDilog_deviation_summable` via `Real.summable_log_one_add_of_summable`; value `exp(∑ log) > 0` by `Real.rexp_tsum_eq_tprod`). The lean.ref now names it; `quantumDilog_multipliable` is kept.",
+      body: "Non-vanishing formalised: `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` proves `Multipliable` and `0 < ∏'` (module `QuantumDilogPositive.lean`; factors positive by `quantumDilog_denom_pos` in `QOU/Core/QuantumDilogDenomPos.lean`, over a strictly ordered commutative ring with `u = q⁻¹`; log-summability from the geometric terms `summable_quantumDilog_terms` via `Real.summable_log_one_add_of_summable`; value `exp(∑ log) > 0` by `Real.rexp_tsum_eq_tprod`). The lean.ref now names it; `quantumDilog_multipliable` is kept.",
     },
   ],
 });
