@@ -1,4 +1,4 @@
-*Let $\mathfrak{H}$ be a knot composite with braid word $\beta_{\mathfrak{H}} \in B_n$. The categorical mass $\mathfrak{m}_{\mathfrak{H}}$ ([mass identity](#def:mass-identity)) equals the total Gröbner--Shirshov reduction cost of threading the :refterm[photon]{#photon} strand $\gamma$ through the :refterm[hadron]{#hadron} braid:*
+*Let $\mathfrak{H}$ be a knot composite with braid word $\beta_{\mathfrak{H}} \in B_n$. The categorical mass $\mathfrak{m}_{\mathfrak{H}}$ ([mass identity](#def:mass-identity)) is conjectured to equal the total Gröbner--Shirshov reduction cost of threading the :refterm[photon]{#photon} strand $\gamma$ through the :refterm[hadron]{#hadron} braid:*
 
 $$
   \mathfrak{m}_{\mathfrak{H}}
