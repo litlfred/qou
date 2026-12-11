@@ -609,6 +609,7 @@ export default chapter({
         "archimedean-period-factorisation-borromean-trace-intro",
         "vol-through-tau",
         "vol-through-tau-proof",
+        "vol-through-tau-exclusivity",
         "dilog-saddle-regime",
         "figure-8-archimedean-illustration",
         "gb-depth-period-correspondence",

@@ -18,7 +18,7 @@ export default proposition({
   },
   uses: [
     "prop:hoefsmit-seminormal-form",
-    "prop:wenzl-bridge-applicability-qou",
+    "conj:wenzl-bridge-applicability-qou",
   ],
   cites: [
     "halverson_ram_1998",

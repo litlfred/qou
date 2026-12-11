@@ -12,7 +12,7 @@ export default corollary({
          "markov-trace", "compute-bridge", "atomic-physics-specialisation"],
   uses: [
     "prop:hecke-branching-trace-decomposition",
-    "prop:wenzl-bridge-applicability-qou",
+    "conj:wenzl-bridge-applicability-qou",
     "def:canonical-braid-interface-composition",
   ],
   cites: ["wenzl1988", "macdonald1995", "geckpfeiffer2000", "ram1991"],
