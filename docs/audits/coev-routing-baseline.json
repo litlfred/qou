@@ -226,13 +226,7 @@
    ]
   },
   "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonPhi": [
-    "limit-existence"
-   ],
    "hahnExtonSeries": [
-    "limit-existence"
-   ],
-   "qExpEuler": [
     "limit-existence"
    ]
   },
