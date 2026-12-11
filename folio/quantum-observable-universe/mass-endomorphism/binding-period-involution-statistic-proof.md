@@ -36,13 +36,13 @@ $$
 **Step 2 (q-hook-maj).** The fake degree has a combinatorial meaning.
 Stanley's formula gives, for every $\lambda \vdash n$,
 $\sum_{T \in \mathrm{SYT}(\lambda)} q^{\mathrm{maj}(T)} = \tilde f^{\lambda}(q)$
-\cite{stanley1999}.
+\cite[Cor.~7.21.5]{stanley1999}.
 
 **Step 3 (descent preservation on involutions).** It remains to move the
 major index from tableaux to involutions. RSK restricts to a
 bijection $w \mapsto P(w)$ from the involutions of RSK shape $\lambda$ onto
 $\mathrm{SYT}(\lambda)$, and $\mathrm{Des}(w) = \mathrm{Des}(P(w))$
-(Schützenberger) \cite{sagan2001}; hence $\mathrm{maj}(w) = \mathrm{maj}(P(w))$ and
+(Schützenberger) \cite{sagan2001} \cite[§7.13, Lemma~7.23.1]{stanley1999}; hence $\mathrm{maj}(w) = \mathrm{maj}(P(w))$ and
 
 $$
 \sum_{w \in \mathrm{Inv}(S_n),\; \lambda(w) = \lambda} q^{\,2\,\mathrm{maj}(w)}

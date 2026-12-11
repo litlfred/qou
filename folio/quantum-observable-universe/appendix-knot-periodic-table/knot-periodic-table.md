@@ -36,8 +36,9 @@ $m_e \approx 0.511$ MeV is the electron mass.
 
 All individual knot types satisfy the embeddability closure
 ([embeddability closure](#thm:embeddability-closure)): every
-constituent has Seifert genus $\leq 4$ and descends to the
-base manifold.  The generation completeness theorem
+constituent has Seifert genus $\leq 4$, and it descends to the
+base manifold if the genus-$4$ spectral filter holds
+([spectral filter](#rem:embeddability-closure-spectral-filter)).  The generation completeness theorem
 ([generation completeness](#thm:generation-completeness)) guarantees
 that every knot with genus $\leq 4$ is reachable from the seven
 torus generators via Skein crossing changes, so the particle

@@ -1,3 +1,6 @@
+> "I am now convinced that theoretical physics is actual philosophy."  
+> — Max Born, *My Life: Recollections of a Nobel Laureate* (1978) \cite{born1978}
+
 Start with the simplest act of observation: watching nature to
 see what happens. A ball is thrown and lands. A nucleus decays and a
 particle flies out. Light leaves a star and, years later, arrives at an

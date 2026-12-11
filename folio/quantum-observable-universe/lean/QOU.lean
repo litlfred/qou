@@ -680,6 +680,8 @@ import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
+import QOU.BringsSurface.BringConeReebTwist
+import QOU.BringsSurface.RamifiedDiscFusionStatement
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringDualLaplacianSpectrum
@@ -1727,6 +1729,7 @@ import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.ColourFidelity
 import QOU.MassTheory.MTower.ColourTailBound
 import QOU.MassTheory.MTower.ColourWalkSortedWords
+import QOU.MassTheory.MTower.ColourCableChart
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.ContactSpectralFunctional
@@ -3444,3 +3447,5 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.Nuclear.BulkEdgeShare
+import QOU.Nuclear.OneStateBAndQ

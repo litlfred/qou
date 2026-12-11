@@ -204,7 +204,7 @@ theorem riemann_hurwitz_check :
     valued 2-forms, (3) Yekutieli's nonabelian multiplicative integration. None
     exists. So the honest state is "no instance", and that is what this is.
 
-    LaTeX: `\label{prop:mi-sw-abelianisation}` -/
+    LaTeX: `\label{conj:mi-sw-abelianisation}` -/
 -- Ref: [yekutieli2015] Amnon Yekutieli, *Nonabelian Multiplicative Integration on Surfaces*, 2015
 class MISWAbelianisation (sw_period mi_integral : ℕ → ℝ) : Prop where
   /-- Fake-flatness `F_A = B` forces the 2-form datum into the Cartan
