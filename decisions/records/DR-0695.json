@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0695",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Kirillov–Ostrik results go into the paper as a proposition block in the Bring chapter",
+  "decides": "Put the Kirillov–Ostrik results into the paper as a content block?",
+  "statement": "Kirillov–Ostrik results go into the paper as a proposition block in the Bring chapter.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add a block in the Bring chapter",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L819",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L819",
+      "quote": "Add a block in the Bring chapter"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYAqQoSznfsU8izJ1pSEtKn"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11647",
+      "url": "https://github.com/litlfred/qou/pull/11647"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 819"
+    }
+  ],
+  "summary": "Kirillov–Ostrik results go into the paper as a proposition block in the Bring chapter",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L819",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11647",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

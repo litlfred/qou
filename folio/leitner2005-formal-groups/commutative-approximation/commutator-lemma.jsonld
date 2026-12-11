@@ -27,6 +27,7 @@
     "bi-derivation",
     "ordered-words"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistCommutator.commutator_lemma",
   "text": "commutator-lemma.md",
   "provenance": "authored"
 }

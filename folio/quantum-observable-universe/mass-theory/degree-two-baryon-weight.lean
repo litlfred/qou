@@ -21,12 +21,12 @@ namespace QOU.BaryonWeight
 -- single home.  See QOU/MathlibExt/QIntegerCanonical.lean.
 noncomputable abbrev qInt (q : ℝ) (n : ℕ) : ℝ := QOU.QInteger.qIntBal q n
 
-/-- At q₀ = 1.10998: [3]_q ≈ 3.044. -/
-theorem qInt3_approx :
-    abs (qInt 1.10998 3 - 3.044) < 0.001 := by
+/-- `[3]_q = q² + 1 + q⁻²` away from the singular locus. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows");
+    its value near `3.044` at the substrate is prose. -/
+theorem qInt3_approx (q : ℝ) (hq : q ≠ 0) (h : q - q⁻¹ ≠ 0) :
+    qInt q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
   unfold qInt
-  rw [abs_lt]
-  norm_num
+  exact QOU.QInteger.qIntBal_three q hq h
 
 /-- β₂ = -2[3]_q arises from the baryon quantum number:
     3 color channels produce C(3,2) = 3 pairwise products,
@@ -34,11 +34,12 @@ theorem qInt3_approx :
     alternating channel sign. -/
 noncomputable def beta2 (q : ℝ) : ℝ := -2 * qInt q 3
 
-/-- At q₀: β₂ ≈ -6.087. -/
-theorem beta2_approx :
-    abs (beta2 1.10998 - (-6.087)) < 0.01 := by
-  unfold beta2 qInt
-  rw [abs_lt]
-  norm_num
+/-- `β₂ = −2(q² + 1 + q⁻²)` away from the singular locus. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows");
+    its value near `−6.087` at the substrate is prose. The decimal check at `q = 1.10998`
+    is archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. -/
+theorem beta2_approx (q : ℝ) (hq : q ≠ 0) (h : q - q⁻¹ ≠ 0) :
+    beta2 q = -2 * (q ^ 2 + 1 + q⁻¹ ^ 2) := by
+  unfold beta2
+  rw [qInt3_approx q hq h]
 
 end QOU.BaryonWeight

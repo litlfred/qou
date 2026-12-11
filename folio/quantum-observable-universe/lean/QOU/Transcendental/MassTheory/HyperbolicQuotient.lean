@@ -102,7 +102,7 @@ export QOU.Core.HorizontalTranslationGroup (horizontal mem_horizontal IsHorizont
   height_eq_zero vadd_def vadd_height vadd_right_injective eq_zero_of_vadd_eq
   vadd_ne_of_ne_zero e₀ e₀_height e₀_ne_zero e₀_mem_horizontal isHorizontal_closure
   isHorizontal_zmultiples latticeE₀ e₀_mem_latticeE₀ latticeE₀_ne_bot zsmul_e₀_apply_zero
-  exists_zsmul_of_mem_latticeE₀ ofInt coe_ofInt ofInt_surjective)
+  exists_zsmul_of_mem_latticeE₀ ofInt coe_ofInt ofInt_surjective vadd_mem_upperHalfSpace)
 
 variable (Γ : AddSubgroup (Fin 3 → ℝ))
 
@@ -111,11 +111,8 @@ variable (Γ : AddSubgroup (Fin 3 → ℝ))
 Two facts that together say `Γ` acts on hyperbolic space, not merely on `ℝ³`: it
 preserves the upper half-space, and it preserves the volume. -/
 
-/-- **`Γ` acts on `H³`.** A translation with a vertical component would move points out
-of (or into) the upper half-space; a horizontal one cannot. -/
-theorem vadd_mem_upperHalfSpace [IsHorizontal Γ] (g : Γ) {p : Fin 3 → ℝ}
-    (hp : p ∈ upperHalfSpace) : g +ᵥ p ∈ upperHalfSpace := by
-  simpa only [upperHalfSpace, Set.mem_setOf_eq, vadd_height Γ g p] using hp
+-- `vadd_mem_upperHalfSpace` (`Γ` acts on `H³`: the height stays positive) holds over any
+-- ordered ring and is re-exported from `QOU.Core.HorizontalTranslationGroup`.
 
 /-- **`Γ` preserves hyperbolic volume — the load-bearing fact.**
 

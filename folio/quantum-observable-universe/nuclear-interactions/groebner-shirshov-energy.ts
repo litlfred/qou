@@ -13,7 +13,7 @@ export default theorem({
     "division-algorithm",
     "topological-invariant",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
+  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
     validation: "validated",
   },
   uses: [
@@ -22,11 +22,12 @@ export default theorem({
     "def:habiro-ring",
     "def:archimedean-realization-functor",
   ],
+  cites: ["bergman1978"],
   authorNotes: [
     {
       kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration groebner_shirshov_energy is a definition, and the same file proves telescoping along a path (energyPath_telescopes), the single-step change (heckeStep_energy_change) and that a Hecke step can lower $E$; confluence of the Bokut--Shiao rules, and that only Hecke steps change $E$ for actual reductions, are not formalised.",
+      date: "2026-12-07",
+      body: "Updated 2026-12-07 (owner card, Lean-backing pass): the ref `groebner_shirshov_energy_statement` proves Part 1 for isolated terms, Part 2 with confluence as a hypothesis (cited, bergman1978), Parts 3 and 4, and the short-model β-decay difference; `lengthPreserving_step_can_change_energy_on_merge` proves the merge counterexample that narrowed Part 1.",
     },
     {
       kind: "caveat",

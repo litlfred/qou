@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0110",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The cover page says the work is in progress and invites contributions",
+  "decides": "The cover page says the work is in progress and invites contributions",
+  "statement": "The cover page says the work is in progress and invites contributions.",
+  "topics": [
+    "pull-requests",
+    "nuclear",
+    "mass",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L356",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L356",
+      "quote": "Add into the cover page clearly that this is a work in progress. Meaningful contributions are welcome and refer them to the authors, notes and the section ... on current gaps and open questions and summary of accuracy on mass charge beta decay, and binding predictive versus experimental"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9194",
+      "url": "https://github.com/litlfred/qou/pull/9194"
+    }
+  ],
+  "decidedAt": "2026-11-23",
+  "raisedAt": "2026-11-23",
+  "history": [
+    {
+      "at": "2026-11-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 356"
+    }
+  ],
+  "summary": "The cover page says the work is in progress and invites contributions",
+  "createdAt": "2026-11-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L356",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9194",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
