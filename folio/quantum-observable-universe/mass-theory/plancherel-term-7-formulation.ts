@@ -12,6 +12,7 @@ export default proposition({
     "prop:spectral-sequence-collapse",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-03", body: "Moved from the prose by the old-language sweep (#11104): the functional was formerly defined against $\\dim_q^2 V_\\lambda/[n]_q!$ and now uses the Molien weight." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_term_7 is a definition of the sum of curvature-rank log functionals over $k \\ge 4$; no property of the residue functional stated in the proposition is formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **One caution on citing the identity.** `molienSum_eq_qFactorial` is $" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): it remains valid within a single $n$, by `QOU.BraidKnot.WLambdaNormalizationInvariance.ratio_invariant`." },
