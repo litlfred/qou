@@ -77,9 +77,17 @@ namespace SeminormalRep
 
 variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
 
-/- `DecidableEq (StandardYoungTableau μ)` is `SeminormalRepRing.instDecEqSYT`, declared once
-in `SeminormalRepRing` (classical; the `Fintype` is the one `dLambda` counts with). -/
+/-- `Matrix`'s ring structure needs decidable equality on the index type as well as
+finiteness.  Over a field this file takes the classical one; `SeminormalRepRing` takes it as
+a hypothesis.
 
+The **`Fintype` is deliberately not redeclared here**: `YoungTableaux.lean` already provides
+`instFintypeStandardYoungTableau`, which is in scope transitively, and a second
+`Fintype.ofFinite` instance on the same type would be a genuine diamond — `dLambda` is
+*defined* as `Fintype.card (SYT lam)`, so two instances would give two cardinals and break
+any reindexing along `Fintype.equivFin`. -/
+noncomputable instance instDecEqSYT : DecidableEq (StandardYoungTableau μ) :=
+  Classical.decEq _
 /-- The off-diagonal entry of a size-`2` orbit pair, at axial distance `d` **as measured in
 the source tableau**.  The negative-distance member is the "first" of the pair and its
 column carries `1 + a(d)·a(-d)`; the other carries the plain `1`.
@@ -417,6 +425,20 @@ noncomputable def seminormalRep (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootO
     (hN : μ.cells.card = n + 1) (i : Fin n) :
     seminormalRep q hq0 hq2 n hN (Hecke.σ K q q⁻¹ n i) = seminormalGen q n hN i :=
   Hecke.lift_σ K q q⁻¹ n _ _ _ _ i
+
+/-- The field generators are the ring ones at `qi = q⁻¹`. -/
+theorem seminormalGen_eq_ring (n : ℕ) (hN : μ.cells.card = n + 1) (i : Fin n) :
+    seminormalGen q n hN i = SeminormalRepRing.seminormalGen q q⁻¹ n hN i :=
+  genMat_eq_ring q _ _ _
+
+/-- **The field seminormal representation is the ring one at `qi = q⁻¹`.** -/
+theorem seminormalRep_eq_ring (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) :
+    seminormalRep q hq0 hq2 n hN
+      = SeminormalRepRing.seminormalRep q q⁻¹ (generic_of_field q hq0 hq2) n hN := by
+  apply Hecke.hom_ext
+  intro i
+  rw [seminormalRep_σ, SeminormalRepRing.seminormalRep_σ, seminormalGen_eq_ring]
 
 /-- **A generator that moves any tableau is not a scalar matrix.**
 

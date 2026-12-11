@@ -35,16 +35,16 @@ namespace SeminormalRepRing
 
 variable {μ : YoungDiagram} {K : Type*} [CommRing K] (q qi : K)
 
-/-- `Matrix`'s ring structure needs decidable equality on the index type as well as
-finiteness — it is what makes the identity matrix definable.
+/- **Decidable equality of tableaux is a hypothesis**, not a classical instance: the matrix
+ring on `SYT μ` needs it, and every statement here holds for any choice of it.  (The field
+file `SeminormalRep` supplies the classical one.)  The `Fintype` is the one in scope from
+`YoungTableaux.lean`, the instance `dLambda` counts with. -/
+variable [DecidableEq (StandardYoungTableau μ)]
 
-The **`Fintype` is deliberately not redeclared here**: `YoungTableaux.lean` already provides
-`instFintypeStandardYoungTableau`, which is in scope transitively, and a second
-`Fintype.ofFinite` instance on the same type would be a genuine diamond — `dLambda` is
-*defined* as `Fintype.card (SYT lam)`, so two instances would give two cardinals and break
-any reindexing along `Fintype.equivFin`. -/
-noncomputable instance instDecEqSYT : DecidableEq (StandardYoungTableau μ) :=
-  Classical.decEq _
+/-- Admissibility of a swap is decidable: it is two disequalities of natural numbers. -/
+instance instDecidableSwapAdmissible (T : StandardYoungTableau μ) (k : ℕ) :
+    Decidable (SwapAdmissible T k) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
 /-- The off-diagonal entry of a size-`2` orbit pair, at axial distance `d` **as measured in
 the source tableau**.  The negative-distance member is the "first" of the pair and its
@@ -65,7 +65,6 @@ it is `-qi` (`seminormalParam_one` / `_neg_one`), the two size-`1` orbit scalars
 `|d| ≥ 2` it is the diagonal of a `seminormalBlock`. -/
 noncomputable def genMat (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
     Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K := by
-  classical
   exact Matrix.of fun T' T =>
     if T' = T then seminormalParamR q qi (axialDist T k)
     else if h : SwapAdmissible T k then
@@ -76,7 +75,6 @@ noncomputable def genMat (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card
 @[simp] theorem genMat_diag (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
     (T : StandardYoungTableau μ) :
     genMat q qi k hk hkn T T = seminormalParamR q qi (axialDist T k) := by
-  classical
   simp [genMat]
 
 /-- Off the diagonal, an inadmissible generator contributes nothing — the size-`1` orbits
@@ -84,7 +82,6 @@ are exactly the scalar rows. -/
 theorem genMat_of_not_admissible (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
     {T' T : StandardYoungTableau μ} (hne : T' ≠ T) (h : ¬ SwapAdmissible T k) :
     genMat q qi k hk hkn T' T = 0 := by
-  classical
   simp [genMat, hne, h]
 
 /-- Off the diagonal and away from the swap partner, the entry is `0`: each column has at
@@ -93,7 +90,6 @@ theorem genMat_apply_of_ne (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.ca
     {T' T : StandardYoungTableau μ} (hne : T' ≠ T) (h : SwapAdmissible T k)
     (hswap : T' ≠ swapTableau T k hk hkn h) :
     genMat q qi k hk hkn T' T = 0 := by
-  classical
   simp [genMat, hne, h, hswap]
 
 /-- The swap-partner entry, when the swap is admissible. -/
@@ -101,7 +97,6 @@ theorem genMat_swap (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (h : SwapAdmissible T k)
     (hne : swapTableau T k hk hkn h ≠ T) :
     genMat q qi k hk hkn (swapTableau T k hk hkn h) T = offDiag q qi (axialDist T k) := by
-  classical
   simp [genMat, hne, h]
 
 /-! ## The Hecke quadratic relation, globally
@@ -114,7 +109,6 @@ when it does not.
 
 section Quadratic
 
-open scoped Classical
 
 /-- **The two off-diagonal entries of a size-`2` pair multiply to `1 + a(d)·a(-d)`.**  One
 of them is the plain `1` and the other carries the whole factor — which one depends on the
@@ -162,6 +156,7 @@ theorem one_add_seminormalParam_mul_neg_of_scalar (hg : Generic q qi) {d : ℤ}
   · rw [seminormalParamR_mul_neg_one hg]; ring
   · rw [show -(-1 : ℤ) = 1 from rfl, mul_comm, seminormalParamR_mul_neg_one hg]; ring
 
+omit [DecidableEq (StandardYoungTableau μ)] in
 /-- **The swap moves every tableau it is defined on.**  `s_k·T` differs from `T` already at
 the cell holding `k`, which carries `k+1` afterwards. -/
 theorem swapTableau_ne (T : StandardYoungTableau μ) {k : ℕ} (hk : 1 ≤ k)
@@ -186,7 +181,6 @@ theorem sum_mul_genMat_column (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells
     ∑ S, f S * genMat q qi k hk hkn S T
       = f T * seminormalParamR q qi (axialDist T k)
         + f (swapTableau T k hk hkn hadm) * offDiag q qi (axialDist T k) := by
-  classical
   set S₀ := swapTableau T k hk hkn hadm with hS₀
   have hne : S₀ ≠ T := swapTableau_ne T hk hkn hadm
   rw [← Finset.sum_subset (Finset.subset_univ ({T, S₀} : Finset (StandardYoungTableau μ)))
@@ -220,7 +214,6 @@ theorem genMat_quadratic (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     genMat q qi k hk hkn * genMat q qi k hk hkn
       = (q - qi) • genMat q qi k hk hkn
         + (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   ext T' T
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
@@ -301,14 +294,12 @@ observes that both sides pair the same four entries.
 
 section FarComm
 
-open scoped Classical
 
 /-- The column of a tableau that `σ_k` fixes is the single diagonal entry. -/
 theorem sum_mul_genMat_column_of_not_admissible (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) {T : StandardYoungTableau μ} (hadm : ¬ SwapAdmissible T k)
     (f : StandardYoungTableau μ → K) :
     ∑ S, f S * genMat q qi k hk hkn S T = f T * seminormalParamR q qi (axialDist T k) := by
-  classical
   rw [Finset.sum_eq_single T]
   · rw [genMat_diag]
   · intro b _ hb
@@ -338,6 +329,7 @@ theorem genMat_mul_apply_of_not_admissible (l : ℕ) (hl : 1 ≤ l) (hln : l + 1
   rw [Matrix.mul_apply]
   exact sum_mul_genMat_column_of_not_admissible q qi l hl hln hadm (fun S => M T' S)
 
+omit [DecidableEq (StandardYoungTableau μ)] in
 /-- **Two far swaps of the same tableau land in different places.**  At the cell holding
 `k`, `s_k·T` carries `k+1` while `s_l·T` still carries `k`.
 
@@ -379,7 +371,6 @@ theorem genMat_far_comm {k l : ℕ} (hk : 1 ≤ k) (hl : 1 ≤ l)
     (hkn : k + 1 ≤ μ.cells.card) (hln : l + 1 ≤ μ.cells.card)
     (hfar : k + 1 < l ∨ l + 1 < k) :
     genMat q qi k hk hkn * genMat q qi l hl hln = genMat q qi l hl hln * genMat q qi k hk hkn := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hlI : l ∈ Set.Icc 1 μ.cells.card := ⟨hl, by omega⟩
@@ -554,7 +545,6 @@ smaller ones.
 
 section Braid
 
-open scoped Classical
 
 /-- **The braid's left-hand side, expanded onto the orbit.**  Two applications of
 `genMat_mul_apply` reduce `ρ(σ_k)ρ(σ_{k+1})ρ(σ_k)` at column `T` to four entries of
@@ -581,7 +571,6 @@ theorem genMat_braid_lhs_expand (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cel
               (swapTableau (swapTableau T k hk hkn hka) (k + 1) hl hln hAl)
             * offDiag q qi (axialDist T k + axialDist T (k + 1)))
           * offDiag q qi (axialDist T k) := by
-  classical
   have hshift : axialDist (swapTableau T k hk hkn hka) (k + 1)
       = axialDist T k + axialDist T (k + 1) :=
     axialDist_succ_swapTableau T hk hkn (by omega) hka
@@ -613,7 +602,6 @@ theorem genMat_braid_rhs_expand (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cel
               (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk)
             * offDiag q qi (axialDist T k + axialDist T (k + 1)))
           * offDiag q qi (axialDist T (k + 1)) := by
-  classical
   have hshift : axialDist (swapTableau T (k + 1) hl hln hla) k
       = axialDist T k + axialDist T (k + 1) :=
     axialDist_swapTableau_succ T hk (by omega) hla
@@ -703,7 +691,6 @@ theorem genMat_braid_apply_diag (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
       (swapTableau (swapTableau T (k + 1) hl hln hla) k hk hkn hBk) (k + 1)) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -810,7 +797,6 @@ theorem genMat_braid_generic (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1025,7 +1011,6 @@ theorem genMat_braid_of_both_fixed (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hd : axialDist T k = axialDist T (k + 1) :=
     axialDist_eq_of_not_admissible T hk (by omega) hka hla
   rw [genMat_mul_apply_of_not_admissible q qi k hk hkn
@@ -1065,7 +1050,6 @@ theorem genMat_braid_of_succ_fixed (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1154,7 +1138,6 @@ theorem genMat_braid_of_fixed_succ (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1260,7 +1243,6 @@ theorem genMat_braid_of_succ_fixed_three (hg : Generic q qi) (k : ℕ) (hk : 1 �
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1376,7 +1358,6 @@ theorem genMat_braid_of_middle (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1495,7 +1476,6 @@ theorem genMat_braid_of_fixed_succ_three (hg : Generic q qi) (k : ℕ) (hk : 1 �
     (T' : StandardYoungTableau μ) :
     (genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn) T' T
       = (genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln) T' T := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   have hkI'' : k + 1 + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hln⟩
@@ -1613,7 +1593,6 @@ theorem genMat_braid (hg : Generic q qi) (k : ℕ) (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) (hl : 1 ≤ k + 1) (hln : k + 1 + 1 ≤ μ.cells.card) :
     genMat q qi k hk hkn * genMat q qi (k + 1) hl hln * genMat q qi k hk hkn
       = genMat q qi (k + 1) hl hln * genMat q qi k hk hkn * genMat q qi (k + 1) hl hln := by
-  classical
   ext T' T
   by_cases hka : SwapAdmissible T k
   · by_cases hla : SwapAdmissible T (k + 1)
@@ -1699,7 +1678,6 @@ since `offDiag q qi (-1) = 0`.  It is the *pair* that cannot both vanish. -/
 theorem genMat_ne_scalar [Nontrivial K] (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (hadm : SwapAdmissible T k) (s : K) :
     genMat q qi k hk hkn ≠ s • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   intro hcon
   have hne : swapTableau T k hk hkn hadm ≠ T := swapTableau_ne T hk hkn hadm
   have hadm' : SwapAdmissible (swapTableau T k hk hkn hadm) k :=
@@ -1738,7 +1716,7 @@ own; see `instDecEqSYT`).
 along `Fintype.equivFin`, giving the matrix algebra in the indexing
 `hoefsmit_seminormal_rep` states it in. -/
 noncomputable def seminormalRepFin (hg : Generic q qi) {N : ℕ}
-    (lam : Partition N) (m : ℕ) (hN : (shape lam).cells.card = m + 1) :
+    (lam : Partition N) [DecidableEq (SYT lam)] (m : ℕ) (hN : (shape lam).cells.card = m + 1) :
     Hecke K q qi m →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K :=
   (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam))).toAlgHom.comp
     (seminormalRep q qi hg m hN)

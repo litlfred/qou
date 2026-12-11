@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1090,
-  "open": 194,
+  "tactic": 1076,
+  "open": 192,
   "constant": 84
  },
  "files": {
@@ -624,8 +624,8 @@
    "tactic": 12
   },
   "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
-   "tactic": 21,
-   "open": 3,
+   "tactic": 7,
+   "open": 1,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/SkewSYT.lean": {
