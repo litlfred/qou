@@ -90,7 +90,7 @@ theorem natDegree_stage_le {e : ℕ → ℕ} (he : StrictMono e) (n : ℕ) :
   exact (natDegree_X_pow_le _).trans (he.monotone (by simpa [Nat.lt_succ_iff] using hk))
 
 /-- `natDegree (A(y)) ≤ D(A) + deg_Y A · natDegree y`, with `D(A) = Σ_i natDegree (coeff A i)`. -/
-def coeffDeg (A : R[X][X]) : ℕ := ∑ i ∈ range (A.natDegree + 1), (A.coeff i).natDegree
+noncomputable def coeffDeg (A : R[X][X]) : ℕ := ∑ i ∈ range (A.natDegree + 1), (A.coeff i).natDegree
 
 theorem natDegree_eval_le (A : R[X][X]) (y : R[X]) :
     (A.eval y).natDegree ≤ coeffDeg A + A.natDegree * y.natDegree := by

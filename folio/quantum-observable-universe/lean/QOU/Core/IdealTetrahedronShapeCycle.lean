@@ -1,6 +1,7 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.IdealTetrahedronShapeCycle — the three shapes of one ideal tetrahedron

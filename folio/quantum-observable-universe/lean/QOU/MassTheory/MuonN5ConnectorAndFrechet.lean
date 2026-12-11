@@ -232,14 +232,14 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C] [BraidedCategory
 /-- First 3-strand braiding automorphism `β_{X,X} ▷ X ∈ Aut ((X ⊗ X) ⊗ X)` in a braided monoidal
 category `(C, ⊗, β)`. -/
 def braidedGen₀ (X : C) : Aut ((X ⊗ X) ⊗ X) where
-  hom := (β_ X X).hom ▷ X
-  inv := (β_ X X).inv ▷ X
-  hom_inv_id := by rw [← comp_whiskerRight, Iso.hom_inv_id, id_whiskerRight]
-  inv_hom_id := by rw [← comp_whiskerRight, Iso.inv_hom_id, id_whiskerRight]
+  asIso.hom := (β_ X X).hom ▷ X
+  asIso.inv := (β_ X X).inv ▷ X
+  asIso.hom_inv_id := by rw [← comp_whiskerRight, Iso.hom_inv_id, id_whiskerRight]
+  asIso.inv_hom_id := by rw [← comp_whiskerRight, Iso.inv_hom_id, id_whiskerRight]
 
 /-- Second 3-strand braiding automorphism `α_{X,X,X} ≪≫ (X ◁ β_{X,X}) ≪≫ α_{X,X,X}⁻¹ ∈ Aut ((X ⊗ X) ⊗ X)`
 in a braided monoidal category `(C, ⊗, β)`. -/
-def braidedGen₁ (X : C) : Aut ((X ⊗ X) ⊗ X) :=
+def braidedGen₁ (X : C) : Aut ((X ⊗ X) ⊗ X) := Aut.of <|
   (α_ X X X) ≪≫
     { hom := X ◁ (β_ X X).hom
       inv := X ◁ (β_ X X).inv
@@ -258,6 +258,7 @@ def braidedCategoryArtinB3Target (X : C) : ArtinB3Target (Aut ((X ⊗ X) ⊗ X))
   σ₁ := braidedGen₁ X
   braid_rel := by
     apply Aut.ext
+    apply Iso.ext
     apply (cancel_epi (α_ X X X).inv).1
     apply (cancel_mono (α_ X X X).hom).1
     dsimp only [braidedGen₀, braidedGen₁]

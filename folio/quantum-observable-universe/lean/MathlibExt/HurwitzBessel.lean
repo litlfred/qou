@@ -79,7 +79,7 @@ theorem besselCoeff_of_not {ν n : ℕ} (h : ¬ ∃ k, n = ν + 2 * k) : besselC
 theorem choose_bessel_step (ν j : ℕ) :
     (j + 1) * (ν + j + 1) * Nat.choose (ν + 2 * j + 2) (j + 1) =
       (ν + 2 * j + 2) * (ν + 2 * j + 1) * Nat.choose (ν + 2 * j) j := by
-  have hA := Nat.succ_mul_choose_eq (ν + 2 * j + 1) j
+  have hA := Nat.add_one_mul_choose_eq (ν + 2 * j + 1) j
   have hB := Nat.choose_mul_succ_eq (ν + 2 * j) j
   have hsub : ν + 2 * j + 1 - j = ν + j + 1 := by omega
   rw [hsub] at hB

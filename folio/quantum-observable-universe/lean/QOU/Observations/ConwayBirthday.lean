@@ -25,6 +25,7 @@
   -- Ref: [gonshor1986] Ch. 2
 -/
 import QOU.Observations.Basic
+import Mathlib.Algebra.Order.SuccPred
 
 namespace QOU.AppendixSurreals
 
@@ -42,7 +43,7 @@ theorem birthday_pos_of_ne_zero {z : K} (hz : z ≠ 0) : 0 < birthday z := by
   have h := SurrealField.simplicity (0 : K) z (fun h => hz h.symm) (by
     intro y hy
     rw [birthday_zero] at hy
-    exact absurd hy (Ordinal.not_lt_zero _))
+    exact absurd hy (by simp))
   rwa [birthday_zero] at h
 
 theorem birthday_eq_zero_iff {z : K} : birthday z = 0 ↔ z = 0 := by
@@ -57,7 +58,7 @@ below both `1` and `z`. -/
 theorem one_lt_birthday_of_pos {z : K} (hz : 0 < z) (h1 : z ≠ 1) : 1 < birthday z := by
   have h := SurrealField.simplicity (1 : K) z (fun h => h1 h.symm) (by
     intro y hy
-    rw [birthday_one, Ordinal.lt_one_iff_zero, birthday_eq_zero_iff] at hy
+    rw [birthday_one, Order.lt_one_iff, birthday_eq_zero_iff] at hy
     subst hy
     exact ⟨fun _ => hz, fun _ => one_pos⟩)
   rwa [birthday_one] at h
@@ -91,7 +92,7 @@ theorem birthday_eq_one_iff {z : K} : birthday z = 1 ↔ z = 1 ∨ z = -1 := by
 both `n + 1` and `y`, so simplicity puts `y` after day `n + 1`. -/
 theorem le_natCast_of_birthday_le : ∀ (n : ℕ) {y : K}, birthday y ≤ n → y ≤ n
   | 0, y, h => by
-      have h0 : birthday y = 0 := le_antisymm (by simpa using h) (zero_le _)
+      have h0 : birthday y = 0 := le_antisymm (by simpa using h) (zero_le ..)
       rw [birthday_eq_zero_iff.mp h0]
       simp
   | n + 1, y, h => by
@@ -100,7 +101,7 @@ theorem le_natCast_of_birthday_le : ∀ (n : ℕ) {y : K}, birthday y ≤ n → 
       have hn : ((n : ℕ) : K) < ((n + 1 : ℕ) : K) := by exact_mod_cast Nat.lt_succ_self n
       have key := SurrealField.simplicity (((n + 1 : ℕ)) : K) y (ne_of_lt hy) (by
         intro w hw
-        rw [SurrealField.birthday_natCast, Nat.cast_succ, Ordinal.add_one_eq_succ,
+        rw [SurrealField.birthday_natCast, Nat.cast_succ, ← Order.succ_eq_add_one,
           Order.lt_succ_iff] at hw
         have hwn := le_natCast_of_birthday_le n hw
         exact ⟨fun _ => lt_of_le_of_lt hwn (hn.trans hy), fun _ => lt_of_le_of_lt hwn hn⟩)

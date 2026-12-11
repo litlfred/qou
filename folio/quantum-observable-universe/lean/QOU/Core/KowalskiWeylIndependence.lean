@@ -178,7 +178,8 @@ theorem reflect_comp_weylCharPoly (r : Fin g → R × R) (q : R)
     reflect (2 * g) ((weylCharPoly r).comp (C q * X)) = C (q ^ g) * weylCharPoly r := by
   have := reflect_comp_prod Finset.univ (fun i => (r i).1) (fun i => (r i).2) q
     (fun i _ => h i)
-  simpa [Finset.card_univ, Fintype.card_fin] using this
+  rw [map_pow]
+  simpa [weylCharPoly, Finset.card_univ, Fintype.card_fin] using this
 
 end PartA
 
@@ -314,7 +315,6 @@ theorem relation_of_isOfFinOrder_beta (q : Rˣ) (α : ι → Rˣ) (i : ι) :
     simp [hj]
   rw [Finset.prod_congr rfl this]
   simp [zpow_neg, zpow_one]
-  rfl
 
 omit [Fintype ι] in
 theorem zpow_finset_sum {G : Type*} [CommGroup G] (a : G) (s : Finset ι) (f : ι → ℤ) :

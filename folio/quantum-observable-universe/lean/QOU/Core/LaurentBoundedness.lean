@@ -30,7 +30,6 @@ theorem laurent_reflect {R : Type*} [CommRing R] (P : R[X]) (m : ℕ) (x : R) (h
 /-- The constant is `P.coeff m`, spelled without `reflect`. -/
 theorem laurent_const_coeff {R : Type*} [Semiring R] (P : R[X]) (m : ℕ) :
     (reflect m P).coeff 0 = P.coeff m := by
-  rw [coeff_reflect]
-  simp [revAt]
+  rw [coeff_reflect, revAt_le (Nat.zero_le m), Nat.sub_zero]
 
 end QOU.QBeta.LaurentBoundedness
