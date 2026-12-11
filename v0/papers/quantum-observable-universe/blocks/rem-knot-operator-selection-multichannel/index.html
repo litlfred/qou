@@ -24,7 +24,8 @@
   "kind": "remark",
   "title": "Multi-channel interpretation of knot operator selection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-operator-selection"
+    "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
+    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
   "text": "knot-operator-selection-multichannel.md",
@@ -63,6 +64,20 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:knot-operator-selection-multichannel">en/quantum-observable-universe/#rem:knot-operator-selection-multichannel</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>Multi-channel interpretation of knot operator selection.</strong> The Lagrangian endomorphism <code class="language-math math-inline">\Phi \in \mathrm{End}_{\mathbf{C}}(A)</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> decomposes over the irreducible representations of <code class="language-math math-inline">H_n(q)</code>. This decomposition and the Frobenius self-duality <code class="language-math math-inline">A \cong A^\vee</code> determine the specific knot operators that mediate any interaction and their corresponding weights.</p>
+<h2>Channel decomposition</h2>
+<p>Let <code class="language-math math-inline">\{\tau(r_i, s_i)\}_{i=1}^{6}</code> be the embeddable torus knots on <code class="language-math math-inline">\Sigma_4</code> and <code class="language-math math-inline">\gamma_1, \gamma_2 \in H_3(q)</code> two incoming particle states. For <code class="language-math math-inline">q</code> not a root of unity, <code class="language-math math-inline">H_r(q)</code> is semisimple, so by Wedderburn's theorem an endomorphism <code class="language-math math-inline">\Phi</code> that commutes with the central idempotents <code class="language-math math-inline">e_\lambda</code> splits into its isotypic pieces, <code class="language-math math-inline">\Phi = \sum_{\lambda \vdash r} \Phi_\lambda</code> with <code class="language-math math-inline">\Phi_\lambda = e_\lambda \Phi e_\lambda</code>. The quantum dimension <code class="language-math math-inline">d_\lambda(q)</code> enters through the trace, not through <code class="language-math math-inline">\Phi</code>: the Markov trace weights block <code class="language-math math-inline">\lambda</code> by <code class="language-math math-inline">d_\lambda(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:rj-canonical-inner-product">RJ inner product</a>), so the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> of two photons reads</p>
+<pre><code class="language-math math-display">  \mathcal{S}(\gamma_1, \gamma_2)
+  =
+  \mathrm{tr}\!\left(
+    \Phi \cdot (\gamma_1 \otimes \gamma_2)
+  \right)
+  =
+  \sum_{\lambda}
+  d_\lambda(q) \cdot
+  \mathrm{tr}_\lambda\!\bigl(
+    \gamma_1 \cdot \beta(\tau_\lambda) \cdot \gamma_2
+  \bigr).</code></pre>
+<p>Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep <code class="language-math math-inline">\lambda</code> by a torus knot <code class="language-math math-inline">\tau(r,s)</code> through the knot eigenbasis, which produces the words <code class="language-math math-inline">\beta(\tau_\lambda)</code>, is a modelling assignment and is not proved. None of this is formalised in Lean.</p>
 <h2>Multi-channel interpretation</h2>
 <p>For Breit--Wheeler pair production <code class="language-math math-inline">\gamma\gamma \to e^-e^+</code>, the full interaction is</p>
 <pre><code class="language-math math-display">  \mathcal{S}(\gamma_1, \gamma_2)
@@ -93,7 +108,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:knot-operator-selection-multichannel</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Multi-channel interpretation of knot operator selection</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-knot-operator-selection</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-knot-operator-selection</li><li>papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-knot-operator-selection</dd>
 <dt>text</dt><dd>knot-operator-selection-multichannel.md</dd>
 <dt>provenance</dt><dd>authored</dd>

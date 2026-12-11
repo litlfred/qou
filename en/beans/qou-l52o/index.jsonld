@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l52o",
+  "dcterms:title": "Formalise Poincaré–Lefschetz duality H²(M̄, ∂M̄) ≅ H₁(M̄) for compact orientable 3-manifolds (prop:poincare-lefschetz-borromean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:15:20Z",
+  "dcterms:modified": "2026-12-11T20:15:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l52o--formalise-poincar%C3%A9lefschetz-duality-hm-m-hm-for-c.md"
+  },
+  "dcterms:description": "prop:poincare-lefschetz-borromean (folio/quantum-observable-universe/mass-theory) was a conjecture with nothing open; owner card 2026-12-11 \"Apply all\" made it a proposition: H₁ of the Borromean exterior is computed in Lean (borromeanH1_equiv), and Poincaré–Lefschetz duality is cited (provedIn hatcher2002 Thm 3.43; lefschetz1926). The Lean takes the duality as the hypothesis structure PoincareLefschetzH2 on a stand-in group Hrel2, because Mathlib has no relative singular cohomology.\n\n## Done when\nRelative singular cohomology of a pair and Lefschetz duality for a compact orientable manifold with boundary are available (Mathlib or QOU library), H²(M̄, ∂M̄; ℤ) is the real group, and poincareLefschetz_borromean no longer takes PoincareLefschetzH2 as a hypothesis."
+}

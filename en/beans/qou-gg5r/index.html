@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-gg5r",
   "dcterms:title": "Base ring: restate GammaGammaEndpointSelection over a commutative ring with q : Kˣ",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-04T22:40:00Z",
-  "dcterms:modified": "2026-12-04T23:59:00Z",
+  "dcterms:modified": "2026-12-11T14:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-s028/",
     "dcterms:identifier": "qou-s028",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gg5r--gammagamma-endpoint-selection-over-units.md"
   },
-  "dcterms:description": "Last large BR-5 hand-work file: `QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean` (1104 lines, 43 field-class, 13 field-tactic markers; only `QOU.lean` imports it).\n\n`q : K` with field `q⁻¹` runs through every section (HopfMesonField, H2Confinement, H3Definitions, VertexChain, TwistLeptonHopf): block characters `(-q⁻¹)^n`, Markov weights `(q⁴+q²+1)/(q²+1)²`, and ordered sign tables of rational functions of `q`.\n\nPlan: `q : Kˣ` with integer powers in `Kˣ`; Markov weights via `Ring.inverse ((q²+1)²)` with `IsUnit (q²+1)`; ordered sections over a strictly ordered comm ring using positive-unit lemmas (`val_inv_pos`, `inverse_pos_of_isUnit`, as in PR #11582); `field_simp` replaced by `linear_combination` certificates in `q·q⁻¹ = 1`. Never weaken: each new statement must imply the old one over a field.\n\nPure algebra; no measured value enters.\n\n## Progress (2026-12-04, BR-5)\n\nFive stacked PRs, merge in order: #11586 (HopfMesonField) → #11588 (H2Confinement, `q : Kˣ`, `IsUnit (q²+1)`) → #11590 (H3Definitions over CommRing) → #11592 (VertexChain algebra) → #11596 (TwistLeptonHopf algebra + exception entry). Markers 43/13 → 17/3. Remainder (23/20 sign table, positivity/boundary lemmas, ElectronNotTwoPhoton-bound neutral pair, master theorem) stays ordered-field as a shrink-only exception. Close when #11596 merges."
+  "dcterms:description": "Last large BR-5 hand-work file: `QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean` (1104 lines, 43 field-class, 13 field-tactic markers; only `QOU.lean` imports it).\n\n`q : K` with field `q⁻¹` runs through every section (HopfMesonField, H2Confinement, H3Definitions, VertexChain, TwistLeptonHopf): block characters `(-q⁻¹)^n`, Markov weights `(q⁴+q²+1)/(q²+1)²`, and ordered sign tables of rational functions of `q`.\n\nPlan: `q : Kˣ` with integer powers in `Kˣ`; Markov weights via `Ring.inverse ((q²+1)²)` with `IsUnit (q²+1)`; ordered sections over a strictly ordered comm ring using positive-unit lemmas (`val_inv_pos`, `inverse_pos_of_isUnit`, as in PR #11582); `field_simp` replaced by `linear_combination` certificates in `q·q⁻¹ = 1`. Never weaken: each new statement must imply the old one over a field.\n\nPure algebra; no measured value enters.\n\n## Progress (2026-12-04, BR-5)\n\nFive stacked PRs, merge in order: #11586 (HopfMesonField) → #11588 (H2Confinement, `q : Kˣ`, `IsUnit (q²+1)`) → #11590 (H3Definitions over CommRing) → #11592 (VertexChain algebra) → #11596 (TwistLeptonHopf algebra + exception entry). Markers 43/13 → 17/3. Remainder (23/20 sign table, positivity/boundary lemmas, ElectronNotTwoPhoton-bound neutral pair, master theorem) stays ordered-field as a shrink-only exception. Close when #11596 merges.\n\nDone 2026-12-05: 11586, 11588 merged; 3/5–5/5 landed via merge train #11812."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-gg5r</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-low">priority: low</span>
   </div>
   <h1>Base ring: restate GammaGammaEndpointSelection over a commutative ring with q : Kˣ</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T22:40:00Z">2026-12-04 22:40 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T23:59:00Z">2026-12-04 23:59 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T14:55:00Z">2026-12-11 14:55 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gg5r--gammagamma-endpoint-selection-over-units.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gg5r--gammagamma-endpoint-selection-over-units.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-gg5r</code></td></tr>
-      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T22:40:00Z">2026-12-04 22:40 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T23:59:00Z">2026-12-04 23:59 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T14:55:00Z">2026-12-11 14:55 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1226,6 +1226,7 @@ details.bb-more > .bb-log-list {
 <p>Pure algebra; no measured value enters.</p>
 <h2>Progress (2026-12-04, BR-5)</h2>
 <p>Five stacked PRs, merge in order: <a href="https://github.com/litlfred/qou/issues/11586">#11586</a> (HopfMesonField) → <a href="https://github.com/litlfred/qou/issues/11588">#11588</a> (H2Confinement, <code>q : Kˣ</code>, <code>IsUnit (q²+1)</code>) → <a href="https://github.com/litlfred/qou/issues/11590">#11590</a> (H3Definitions over CommRing) → <a href="https://github.com/litlfred/qou/issues/11592">#11592</a> (VertexChain algebra) → <a href="https://github.com/litlfred/qou/issues/11596">#11596</a> (TwistLeptonHopf algebra + exception entry). Markers 43/13 → 17/3. Remainder (23/20 sign table, positivity/boundary lemmas, ElectronNotTwoPhoton-bound neutral pair, master theorem) stays ordered-field as a shrink-only exception. Close when <a href="https://github.com/litlfred/qou/issues/11596">#11596</a> merges.</p>
+<p>Done 2026-12-05: 11586, 11588 merged; 3/5–5/5 landed via merge train <a href="https://github.com/litlfred/qou/issues/11812">#11812</a>.</p>
 
 
 </section>

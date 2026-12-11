@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fou3",
+  "dcterms:title": "Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:48Z",
+  "dcterms:modified": "2026-12-11T20:16:48Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fou3--formalise-the-minimal-genus-z-5-hyperelliptic-clas.md"
+  },
+  "dcterms:description": "thm:hyperelliptic-z5-classification is case (c): provedIn bolza1887 §6. Its lean.ref (minimal_z5_classification) takes g = 2 as a hypothesis and proves 2g + 2 = 6; it is a wrapper. The orbit-count step (an invariant set of size 6 under an order-5 Möbius map is one 5-orbit plus a fixed point) is elementary and could be formalised first. Note: origin/main repoints the ref to QOU.X5Classification.minimal_z5_classification_core.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/brings-surface/hyperelliptic-z5-classification.\n\n## Done when\n\nLean proves the orbit/branch-count argument (minimal genus 2) and the normal form of the branch divisor; lean.ref points at it."
+}

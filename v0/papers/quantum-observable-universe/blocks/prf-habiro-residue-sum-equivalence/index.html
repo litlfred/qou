@@ -22,11 +22,11 @@
   ],
   "label": "prf:habiro-residue-sum-equivalence",
   "kind": "proof",
-  "title": "Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  "title": "Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
-    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
-    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence",
+    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum"
   ],
   "cites": [
     "references/habiro2004",
@@ -67,8 +67,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence">en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> <strong>Scope.</strong> The identification of the principal parts below with the stratum residues
-of <a href="../../../../../en/quantum-observable-universe/#prop:gb-residue-spectral-sum">the Gröbner–Shirshov residue spectral sum</a> in its
+<p><span class="fa-block-kind">Proof</span> <strong>Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> <strong>Scope.</strong> The identification of the principal parts below with the stratum residues
+of <a href="../../../../../en/quantum-observable-universe/#conj:gb-residue-spectral-sum">the Gröbner–Shirshov residue spectral sum</a> in its
 formal reading, where they carry the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> and a formal Cauchy
 kernel, is not proved here; its <a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-residue">proton instance</a>
 is a conjecture.</p>
@@ -79,7 +79,7 @@ function. The Markov trace of a fixed braid word is an element of <code class="l
 principal parts at its poles. Both are exact identities in <code class="language-math math-inline">\mathbb{Q}(u)</code>, so they
 remain equal after evaluation at any <code class="language-math math-inline">u_0</code> that is not a pole.</p>
 <p><strong>Step 1: the trace is a rational function with known poles.</strong> Fix <code class="language-math math-inline">T_w \in H_n(q)</code>.
-By <a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">the pole structure of the mass trace</a>, which
+By <a href="../../../../../en/quantum-observable-universe/#conj:full-pole-structure-mass-trace">the pole structure of the mass trace</a>, which
 rests on Jones's description of the Markov trace <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>,
 <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> is a polynomial of degree at most <code class="language-math math-inline">n-1</code> in
 <code class="language-math math-inline">z = q^3/(q^2+1)</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[h]</code>, <code class="language-math math-inline">h = q - q^{-1}</code>. Substituting
@@ -142,8 +142,8 @@ the Markov trace is a weighted sum of matrix traces whose entries all lie in
 <dl>
 <dt>label</dt><dd>prf:habiro-residue-sum-equivalence</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence</li><li>papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace</li><li>papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum</li></ul></dd>
+<dt>title</dt><dd>Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence</li><li>papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace</li><li>papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/habiro2004</li><li>references/jones1987</li></ul></dd>
 <dt>text</dt><dd>habiro-residue-sum-equivalence-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

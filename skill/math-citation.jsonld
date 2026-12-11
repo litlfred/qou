@@ -1,0 +1,21 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/math-citation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/math-citation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "math-citation",
+      "title": "math-citation",
+      "description": "File, or read back, a `math-citation` feedback issue on qou: a published result that contradicts a block, already proves it, or is missing. The record's contract is schemas/feedback-kinds/math-citation.schema.json and its form is .github/ISSUE_TEMPLATE/math-citation.yml. Use when a reader or agent reports one, or when triaging an issue labelled `evidence:citation`.",
+      "instructionsPath": "skills/local/math-citation.md",
+      "instructionLines": 45,
+      "inputSchema": "https://litlfred.github.io/qou/schema/skills/math-citation/input.schema.json",
+      "outputSchema": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

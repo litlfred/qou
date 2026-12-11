@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0eri",
+  "dcterms:title": "Formalise finite LP strong duality and Goldman–Tucker strict complementarity in Lean (prop:confinement-nf-partial-proof, provedIn schrijver1986theory)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:41Z",
+  "dcterms:modified": "2026-12-11T20:16:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0eri--formalise-finite-lp-strong-duality-and-goldmantuck.md"
+  },
+  "dcterms:description": "prop:confinement-nf-partial-proof is case (c) for T_1 and T_3: provedIn schrijver1986theory Ch. 7 (duality theorem, complementary slackness, strict complementarity). Its lean.ref QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality takes a certified optimal pair from the class HasFiniteLPDuality (and HasStrictComplementarity for T_1); it is a wrapper and does not prove LP duality. T_2 is a conditional reduction, proved from its hypothesis.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.\n\n## Done when\n\nLean proves strong duality and the existence of a strictly complementary optimal pair for a feasible bounded finite LP (Mathlib's convex/LP API where available) and supplies instances of HasFiniteLPDuality and HasStrictComplementarity from them; lean.ref points at the instantiated theorem."
+}

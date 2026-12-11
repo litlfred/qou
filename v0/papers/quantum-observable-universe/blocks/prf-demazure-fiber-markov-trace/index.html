@@ -28,6 +28,7 @@
     "papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope"
   ],
   "cites": [
+    "references/fulton-harris1991",
     "references/macdonald1995"
   ],
   "text": "demazure-fiber-markov-trace-proof.md",
@@ -65,52 +66,53 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:demazure-fiber-markov-trace">en/quantum-observable-universe/#prf:demazure-fiber-markov-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Demazure-fiber Markov-trace functional properties.</strong> <strong>Scope.</strong> Three claims are proved: the functional is well defined for <code class="language-math math-inline">q > 0</code>,
-it equals <code class="language-math math-inline">y_\lambda</code> at <code class="language-math math-inline">w = w_0</code>, and for every <code class="language-math math-inline">w</code> it is <code class="language-math math-inline">y_\lambda</code> times a
-<code class="language-math math-inline">q</code>-weighted share in <code class="language-math math-inline">(0, 1]</code> that becomes <code class="language-math math-inline">\dim V_w(\lambda)/\dim V(\lambda)</code> at
-<code class="language-math math-inline">q = 1</code>. Two standard facts of representation theory are used and not proved here:
-the Demazure character at the longest element is the full character of <code class="language-math math-inline">V(\lambda)</code>,
-namely the Schur polynomial <code class="language-math math-inline">s_\lambda</code>, and every Demazure character is the weight
-generating function of a Demazure sub-crystal <code class="language-math math-inline">B_w(\lambda) \subseteq B(\lambda)</code>
-containing the highest-weight element. Nothing is asserted about <code class="language-math math-inline">y_\lambda</code> beyond
-its being the given Markov coefficient.</p>
-<p>The idea is that <code class="language-math math-inline">T^{\mathrm{Dem}}</code> is <code class="language-math math-inline">y_\lambda</code> rescaled by a ratio of two positive
-sums over crystal elements, the numerator running over a subset of the terms of the
-denominator. Everything follows from that picture: the ratio is defined because the
-denominator is a nonempty sum of positive terms, it equals <code class="language-math math-inline">1</code> when the subset is
-everything, and it counts elements when every weight is set to <code class="language-math math-inline">1</code>.</p>
-<p><em>Step 1: the denominator is nonzero.</em> At <code class="language-math math-inline">w = w_0</code> the Demazure module is all of
-<code class="language-math math-inline">V(\lambda)</code>, so <code class="language-math math-inline">D_{w_0}(\lambda) = s_\lambda(x_1, \dots, x_n)</code>. Under the principal
-specialisation <code class="language-math math-inline">x_i \mapsto q^{i-1}</code> each semistandard tableau <code class="language-math math-inline">T</code> of shape <code class="language-math math-inline">\lambda</code>
-with entries in <code class="language-math math-inline">\{1, \dots, n\}</code> contributes the monomial
-<code class="language-math math-inline">q^{\sum_{x \in T}(T(x) - 1)}</code>, which is positive for <code class="language-math math-inline">q > 0</code>. There is at least one
-such tableau whenever <code class="language-math math-inline">\ell(\lambda) \le n</code> (fill row <code class="language-math math-inline">i</code> with <code class="language-math math-inline">i</code>), so
-<code class="language-math math-inline">D_{w_0}(\lambda) > 0</code>. The same value is given in closed form by the hook-content
-formula <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>]</span>,
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Demazure-fiber Markov-trace functional properties.</strong> The idea is that <code class="language-math math-inline">T^{\mathrm{Dem}}</code> is <code class="language-math math-inline">y_\lambda</code> rescaled by the ratio
+<code class="language-math math-inline">D_w(\lambda)/D_{w_0}(\lambda)</code>. The ratio is defined because its denominator is a
+nonempty sum of positive terms, and at <code class="language-math math-inline">w = w_0</code> numerator and denominator coincide,
+so the ratio is <code class="language-math math-inline">1</code>. Two classical facts are cited and not proved here. First, the
+irreducible polynomial <code class="language-math math-inline">\mathrm{GL}_n</code>-module of highest weight <code class="language-math math-inline">\lambda</code> is the Schur
+functor <code class="language-math math-inline">S_\lambda \mathbb{C}^n</code>, whose character is the Schur polynomial
+<code class="language-math math-inline">s_\lambda(x_1, \dots, x_n)</code>. The character formula for <code class="language-math math-inline">S_\lambda \mathbb{C}^n</code> is
+<span class="cite" data-keys="fulton-harris1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>, Thm. 6.3]</span>; the identification of
+<code class="language-math math-inline">S_\lambda \mathbb{C}^n</code> as the irreducible module of highest weight <code class="language-math math-inline">\lambda</code> is cited to
+the same book without a theorem number, because we could not check one against it. This
+identification is the step of Step 1 that rests on the citation. Second, <code class="language-math math-inline">s_\lambda</code> is the
+sum over semistandard tableaux <code class="language-math math-inline">T</code> of shape <code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, n\}</code>
+of the monomials <code class="language-math math-inline">x^T</code> <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I (5.12)]</span>. Together they express
+<code class="language-math math-inline">D_{w_0}(\lambda)</code> as a sum of monomials over a finite set of tableaux; everything after
+that is proved. Nothing is asserted about <code class="language-math math-inline">y_\lambda</code> beyond its being the given
+Markov coefficient.</p>
+<p><em>What the Lean assumes.</em> The Lean theorem
+<code>demazure_trace_at_w0_eq_y_of_ssyt_sum</code> uses no class: it takes the Demazure
+character <code class="language-math math-inline">D</code> (at the principal specialisation), a word <code class="language-math math-inline">w_0</code> for the longest element and
+the coefficient <code class="language-math math-inline">y_\lambda</code> as explicit arguments, and its one hypothesis on <code class="language-math math-inline">D</code> is the
+cited tableau expansion <code>hD</code>: <code class="language-math math-inline">D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}</code> for a finite set
+<code class="language-math math-inline">S</code> containing every semistandard tableau of shape <code class="language-math math-inline">\mu</code> with entries below <code class="language-math math-inline">n</code>, where
+<code class="language-math math-inline">\mu</code> is the shape of <code class="language-math math-inline">\lambda</code> (Mathlib's tableaux are <code class="language-math math-inline">0</code>-indexed, so entry <code class="language-math math-inline">k</code> stands
+for <code class="language-math math-inline">k+1</code>). In the cited expansion <code class="language-math math-inline">e(T)</code> is the sum of the entries; the Lean allows any
+exponents, which is more general. The non-emptiness of <code class="language-math math-inline">S</code> in Step 1 is not assumed: the
+Lean proves it from <code class="language-math math-inline">\ell(\lambda) \le n</code>, stated as "the first column of <code class="language-math math-inline">\mu</code> has length
+at most <code class="language-math math-inline">n</code>", with the same tableau as Step 1.</p>
+<p><em>Step 1: the denominator is nonzero.</em> At <code class="language-math math-inline">w = w_0</code> the Demazure module
+<code class="language-math math-inline">U(\mathfrak{b})\, v_{w_0\lambda}</code> is all of <code class="language-math math-inline">V(\lambda)</code>: the vector <code class="language-math math-inline">v_{w_0\lambda}</code>
+is a lowest-weight vector, and an irreducible module is generated by its lowest-weight
+vector under the raising operators. So <code class="language-math math-inline">D_{w_0}(\lambda)</code> is the character of
+<code class="language-math math-inline">V(\lambda)</code>, which is <code class="language-math math-inline">s_\lambda(x_1, \dots, x_n)</code> by the first cited fact. Under the
+principal specialisation <code class="language-math math-inline">x_i \mapsto q^{i-1}</code> each semistandard tableau <code class="language-math math-inline">T</code> of shape
+<code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, n\}</code> contributes, by the second cited fact, the
+monomial <code class="language-math math-inline">q^{\sum_{x \in T}(T(x) - 1)}</code>, which is positive for <code class="language-math math-inline">q > 0</code>. There is at least one
+such tableau, because <code class="language-math math-inline">\ell(\lambda) \le n</code>: fill row <code class="language-math math-inline">i</code> with the entry <code class="language-math math-inline">i</code>; rows
+are then constant and columns strictly increase. A non-empty finite sum of positive
+numbers is positive, so <code class="language-math math-inline">D_{w_0}(\lambda) > 0</code>. The same value is given in closed form by the hook-content
+formula <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I.3, Ex. 1]</span>,
 <code class="language-math math-inline">s_\lambda(1, q, \dots, q^{n-1}) = q^{n(\lambda)} \prod_{x \in \lambda}
 (1 - q^{n + c(x)})/(1 - q^{h(x)})</code>, the same hook-content shape that
 <a href="../../../../../en/quantum-observable-universe/#prop:macdonald-hook-telescope">the hook telescope</a> gives for <code class="language-math math-inline">y_\lambda</code>. Hence the quotient <code class="language-math math-inline">D_w(\lambda)/D_{w_0}(\lambda)</code> is defined.</p>
 <p><em>Step 2: saturation at <code class="language-math math-inline">w_0</code>.</em> Substituting <code class="language-math math-inline">w = w_0</code> gives
 <code class="language-math math-inline">T^{\mathrm{Dem}}(\lambda; w_0) = y_\lambda \cdot D_{w_0}(\lambda)/D_{w_0}(\lambda)
-= y_\lambda</code>, the division being legitimate by Step 1.</p>
-<p><em>Step 3: the share for <code class="language-math math-inline">w &#x3C; w_0</code>.</em> Write
-<code class="language-math math-inline">D_w(\lambda) = \sum_{b \in B_w(\lambda)} x^{\mathrm{wt}(b)}</code> and
-<code class="language-math math-inline">D_{w_0}(\lambda) = \sum_{b \in B(\lambda)} x^{\mathrm{wt}(b)}</code>. After principal
-specialisation every summand is a power of <code class="language-math math-inline">q</code>, hence positive for <code class="language-math math-inline">q > 0</code>, and
-<code class="language-math math-inline">B_w(\lambda) \subseteq B(\lambda)</code>, so</p>
-<pre><code class="language-math math-display">  0 \;&#x3C;\; \frac{D_w(\lambda)}{D_{w_0}(\lambda)}
-  \;=\; \frac{\sum_{b \in B_w(\lambda)} q^{\,|b|}}{\sum_{b \in B(\lambda)} q^{\,|b|}}
-  \;\le\; 1,</code></pre>
-<p>where <code class="language-math math-inline">|b|</code> is the specialised weight exponent. The lower bound holds because the
-highest-weight element lies in every <code class="language-math math-inline">B_w(\lambda)</code>. This is the <code class="language-math math-inline">q</code>-weighted share of
-<code class="language-math math-inline">V(\lambda)</code> carried by the sub-crystal cut out by <code class="language-math math-inline">w</code>, and <code class="language-math math-inline">T^{\mathrm{Dem}}</code> is
-<code class="language-math math-inline">y_\lambda</code> times it.</p>
-<p><em>Step 4: the classical limit.</em> At <code class="language-math math-inline">q = 1</code> every summand equals <code class="language-math math-inline">1</code>, so each sum
-counts crystal elements. Since a crystal basis has one element per basis vector,
-<code class="language-math math-inline">|B_w(\lambda)| = \dim V_w(\lambda)</code> and <code class="language-math math-inline">|B(\lambda)| = \dim V(\lambda)</code>, and the
-ratio is <code class="language-math math-inline">\dim V_w(\lambda)/\dim V(\lambda)</code>. ∎</p>
+= y_\lambda</code>, the division being legitimate by Step 1. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace-proof.md</a>.</p>
@@ -120,7 +122,7 @@ ratio is <code class="language-math math-inline">\dim V_w(\lambda)/\dim V(\lambd
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the Demazure-fiber Markov-trace functional properties</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope</li></ul></dd>
-<dt>cites</dt><dd>references/macdonald1995</dd>
+<dt>cites</dt><dd><ul><li>references/fulton-harris1991</li><li>references/macdonald1995</li></ul></dd>
 <dt>text</dt><dd>demazure-fiber-markov-trace-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

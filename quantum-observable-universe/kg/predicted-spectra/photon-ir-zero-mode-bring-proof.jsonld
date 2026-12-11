@@ -5,19 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-photon-ir-zero-mode-bring",
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-ir-zero-mode-bring-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:photon-ir-zero-mode-bring",
-  "kind": "proof",
+  "label": "rem:photon-ir-zero-mode-bring-argument",
+  "kind": "remark",
   "title": "Proof of the photon IR zero-mode on Bring's surface: $\\delta(1/\\alpha_{EM})_{\\mathrm{IR}} = b_1/\\mathrm{Area} = 2g/(4\\pi(g-1))$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring",
+    "papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring",
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring",
   "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
   "text": "photon-ir-zero-mode-bring-proof.md",
   "provenance": "authored"

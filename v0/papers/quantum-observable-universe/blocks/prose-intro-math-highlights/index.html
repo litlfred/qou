@@ -23,6 +23,9 @@
   "label": "prose:intro-math-highlights",
   "kind": "prose",
   "title": "Results for mathematicians",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
   "text": "intro-math-highlights.md",
   "provenance": "authored"
 }
@@ -59,108 +62,103 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-math-highlights">en/quantum-observable-universe/#prose:intro-math-highlights</a>.</p>
 <section class="fa-node-text">
 <p><strong>Results for mathematicians.</strong></p>
-<p>The two tables below list mathematical results that stand independently of the physical comparisons in later chapters. The first collects known classical theorems proved here by shorter, finite-combinatorial, or division-free commutative-ring arguments; the second collects new results and constructive counterexamples. Every row is proved in full without gaps and links directly to its statement in the monograph.</p>
-<h3>Classical results with shorter, elementary, or commutative-ring proofs</h3>
+<p>The two tables below list mathematical results that stand on their own, apart from any comparison with experiment. Each row says what the standard treatment needs and what changes here. The first table holds known theorems with a new proof: shorter, finite, or valid over any commutative ring, so with no division, no square roots and no limits beyond the one named. The second holds results that are new. Every row is proved in full and links to its statement in the monograph.</p>
+<h3>Known theorems, new proofs</h3>
 <table>
 <thead>
 <tr>
-<th>Area</th>
 <th>Result</th>
-<th>Method</th>
+<th>Standard treatment</th>
+<th>What changes here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Knots and volume</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:volume-conjecture-figure-eight-borromean">Volume conjecture for <code class="language-math math-inline">4_1</code> and the Borromean rings</a>: algebraic reduction through the Habiro ring followed by one elementary Riemann-sum limit</td>
-<td>elementary Habiro-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:volume-conjecture-figure-eight-borromean">Volume conjecture for <code class="language-math math-inline">4_1</code> and the Borromean rings</a></td>
+<td>Known for these two links, by analytic asymptotics of the coloured Jones polynomial</td>
+<td>All the algebra stays in the Habiro ring; analysis is confined to one elementary Riemann-sum limit</td>
 </tr>
 <tr>
-<td>Knots and volume</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:garoufalidis-zagier-torsion-denominators">Torsion denominators of the <code class="language-math math-inline">4_1</code> saddle cumulants</a>: the powers of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">24</code> come from the saddle normalisation rather than from the asymptotic expansion</td>
-<td>elementary structural proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:garoufalidis-zagier-torsion-denominators">Torsion denominators of the <code class="language-math math-inline">4_1</code> saddle cumulants</a></td>
+<td>The powers of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">24</code> are read off the asymptotic expansion</td>
+<td>They are traced to the saddle normalisation, by an elementary structural proof</td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">q</code>-series</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">Jacobi triple product from finite bilateral Rothe identities</a>, over any commutative ring</td>
-<td>division-free commutative-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">Jacobi triple product</a></td>
+<td>Proved with infinite products or formal power series over a field</td>
+<td>Built from finite two-sided Rothe identities, over any commutative ring</td>
 </tr>
 <tr>
-<td>Networks and Gröbner bases</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:kron-groebner-elimination">Kron reduction and Schur complementation as division-free Buchberger elimination</a>, over any commutative ring</td>
-<td>division-free commutative-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:kron-groebner-elimination">Kron reduction and Schur complements</a></td>
+<td>Gaussian elimination: divides by pivots, so needs a field</td>
+<td>The same reduction as division-free Buchberger elimination, over any commutative ring</td>
 </tr>
 <tr>
-<td>Simplicial cohomology</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:equatorial-polar-kinetic-and-simplicial-hodge">Garland–Oppenheim simplicial Hodge link sum-of-squares localisation</a>, over any commutative ring without real inner-product completions</td>
-<td>division-free commutative-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:equatorial-polar-kinetic-and-simplicial-hodge">Garland–Oppenheim local-to-global sums of squares</a></td>
+<td>Uses real inner products and spectral gaps</td>
+<td>Sum-of-squares identities over any commutative ring, with no real completion</td>
 </tr>
 <tr>
-<td>Algebraic curves and maps</td>
-<td><a href="../../../../../en/quantum-observable-universe/#lem:bring-map-euler-characteristic">Bring's curve genus <code class="language-math math-inline">g = 4</code> (<code class="language-math math-inline">\chi = -6</code>)</a> and <a href="../../../../../en/quantum-observable-universe/#prop:bring-orbifold-signatures">Fuchsian cone orders</a> from finite <code class="language-math math-inline">S_5</code> dart combinatorics without analytic period matrices</td>
-<td>finite combinatorial proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#lem:bring-map-euler-characteristic">Bring's curve has genus <code class="language-math math-inline">4</code> (<code class="language-math math-inline">\chi = -6</code>)</a> and its <a href="../../../../../en/quantum-observable-universe/#prop:bring-orbifold-signatures">cone orders</a></td>
+<td>Riemann–Hurwitz with analytic period matrices</td>
+<td>A finite count of darts under the symmetry group <code class="language-math math-inline">S_5</code></td>
 </tr>
 <tr>
-<td>Flavour and supermultiplet symmetries</td>
-<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">Gell-Mann–Okubo octet identity</a>, <a href="../../../../../en/quantum-observable-universe/#prop:cabibbo-flavor-breaking-and-exchange-moment">Ademollo–Gatto <code class="language-math math-inline">\mathcal{O}(\epsilon^2)</code> non-renormalisation</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> quadratic Casimir and linear cusp</a> as polynomial identities over any commutative ring</td>
-<td>division-free commutative-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">Gell-Mann–Okubo</a>, <a href="../../../../../en/quantum-observable-universe/#prop:cabibbo-flavor-breaking-and-exchange-moment">Ademollo–Gatto</a> and <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code></a> relations</td>
+<td>First-order perturbation theory over the reals</td>
+<td>Exact polynomial identities over any commutative ring</td>
 </tr>
 <tr>
-<td>Hecke and Temperley–Lieb algebras</td>
-<td><a href="../../../../../en/quantum-observable-universe/#lem:feynman-markov-identification">Wenzl–Ocneanu two-row Markov trace collapse</a> with <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">closed <code class="language-math math-inline">H_3</code> Frobenius weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">rational Hoefsmit projectors</a> without square-root extensions</td>
-<td>rational / commutative-ring proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#lem:feynman-markov-identification">Wenzl–Ocneanu two-row Markov trace</a>, with <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights"><code class="language-math math-inline">H_3</code> weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">Hoefsmit projectors</a></td>
+<td>Formulas involve square roots of <code class="language-math math-inline">q</code>-numbers</td>
+<td>Everything stays rational, with no square-root extensions</td>
 </tr>
 <tr>
-<td>Involutive <code class="language-math math-inline">*</code>-algebras and positivity</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:markov-gram-star-positive">Markov–Gram star-positivity from non-negative Wedderburn weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:bar-involution-cosymmetry-folding">involutive bar-cosymmetry block folding</a> via the algebraic Hecke involution <code class="language-math math-inline">T_w^* = T_{w^{-1}}</code> without continuum path measures</td>
-<td>algebraic <code class="language-math math-inline">*</code>-positivity proof</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:markov-gram-star-positive">Star-positivity from Wedderburn weights</a> and <a href="../../../../../en/quantum-observable-universe/#thm:bar-involution-cosymmetry-folding">bar-involution folding</a></td>
+<td>Positivity from continuum path measures or <code class="language-math math-inline">C^*</code>-algebra theory</td>
+<td>Positivity from the algebraic Hecke involution <code class="language-math math-inline">T_w^* = T_{w^{-1}}</code> and non-negative weights</td>
 </tr>
 </tbody>
 </table>
-<h3>New mathematical results and constructive counterexamples</h3>
+<h3>New results and counterexamples</h3>
 <table>
 <thead>
 <tr>
-<th>Area</th>
 <th>Result</th>
-<th>Kind</th>
+<th>Before</th>
+<th>What is new here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Hecke traces and path integrals</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse">Folded-walk history sum, two-row Schur–Weyl sector collapse, and Gelfand–Tsetlin eigenbasis dichotomy</a>, over any commutative ring</td>
-<td>new</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse">History sums, two-row sector collapse and the Gelfand–Tsetlin dichotomy</a></td>
+<td>The path-sum and eigenvalue pictures of a trace computed separately</td>
+<td>A folded-walk history sum equals the spectral sum on two-row sectors, over any commutative ring</td>
 </tr>
 <tr>
-<td>Knots and volume</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:all-orders-saddle-and-knot-cut-separation">All-orders saddle jets over <code class="language-math math-inline">\mathbb{Q}</code> and separation of five knots by their cuts</a></td>
-<td>new</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:all-orders-saddle-and-knot-cut-separation">All-orders saddle jets and five knots told apart by their cuts</a></td>
+<td>Growth rates and saddle expansions stated with real limits</td>
+<td>All precision tiers, to every order, made exact over <code class="language-math math-inline">\mathbb{Q}</code> with constructive uniqueness; the resulting cuts separate five knots</td>
 </tr>
 <tr>
-<td>Hecke algebras</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">Classical specialisation forces fibre rank two</a>, with rational unitarity and no square roots</td>
-<td>new</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">Classical specialisation forces fibre rank two</a></td>
+<td>Fibre functors of every rank <code class="language-math math-inline">n \ge 2</code> exist</td>
+<td>Under polynomial growth the rank is two, with rational unitarity and no square roots</td>
 </tr>
 <tr>
-<td>Cuts and surreals</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:stern-brocot-lawvere-cuts">Continued fractions as Stern–Brocot words and located Lawvere cuts</a>, with no field of fractions</td>
-<td>new</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:stern-brocot-lawvere-cuts">Continued fractions as Stern–Brocot words</a> and <a href="../../../../../en/quantum-observable-universe/#thm:staged-surreal-lawvere-cuts">staged Lawvere cuts</a></td>
+<td>Real numbers built as limits in a field of fractions</td>
+<td>Located cuts from finite words, and what survives when the passage to the continuum is withheld</td>
 </tr>
 <tr>
-<td>Cuts and surreals</td>
-<td><a href="../../../../../en/quantum-observable-universe/#thm:staged-surreal-lawvere-cuts">Staged rational Lawvere cuts</a>: what survives when the continuum projection is withheld</td>
-<td>new</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:q-syracuse-lift"><code class="language-math math-inline">q</code>-Collatz lifts to Syracuse orbits</a>; <a href="../../../../../en/quantum-observable-universe/#prop:laurent-bounded-window">bounded orbits cycle</a></td>
+<td>Collatz orbits studied over the integers alone</td>
+<td>A <code class="language-math math-inline">q</code>-deformed lift whose value at <code class="language-math math-inline">q = 1</code> is the Syracuse map, and bounded-support orbits proved to enter a finite cycle</td>
 </tr>
 <tr>
-<td>Collatz</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:q-syracuse-lift">Evaluation at <code class="language-math math-inline">q = 1</code> projects <code class="language-math math-inline">\mathcal{C}_q</code>-orbits to Syracuse trajectories</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:laurent-bounded-window">bounded-support orbits enter a finite cycle</a></td>
-<td>new</td>
-</tr>
-<tr>
-<td>Arithmetic</td>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:braid-prime-tests-are-frobenius-tests">Braid prime tests are Frobenius tests</a>, with explicit pseudoprimes</td>
-<td>new (negative)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:braid-prime-tests-are-frobenius-tests">Braid prime tests are Frobenius tests</a></td>
+<td>Braid and matrix-power checks look like a separate primality test</td>
+<td>They are Frobenius tests, and explicit composites pass them (a negative result)</td>
 </tr>
 </tbody>
 </table>
@@ -173,6 +171,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prose:intro-math-highlights</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Results for mathematicians</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</dd>
 <dt>text</dt><dd>intro-math-highlights.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

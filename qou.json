@@ -367,22 +367,22 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/08df7223c555e2c555c011fef19d9a1da6a22462",
-  "sourceCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
-  "sourceTree": "3a0e6d187901a1e5b8d905b664ed688e6395c429",
-  "sourceCommitAt": "2026-12-11T15:05:07+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/70279aa421cb1b550cc3151565860a246119e664",
+  "sourceCommitSha": "70279aa421cb1b550cc3151565860a246119e664",
+  "sourceTree": "761e1b0dbdf8cf7149a9a633a5eaa4b2ab788428",
+  "sourceCommitAt": "2026-12-11T21:26:02+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 128,
+    "Skill": 130,
     "Process": 6,
     "SequenceFlow": 65,
     "Lane": 11,
     "ProcessNode": 63,
     "TranslationSource": 202,
-    "GraphTypology": 22,
+    "GraphTypology": 23,
     "QaAttestation": 1089,
-    "Subgraph": 25,
+    "Subgraph": 26,
     "Asset": 14,
     "Tool": 287
   },
@@ -989,6 +989,20 @@
       "instructionLines": 233,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/skill/math-citation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "math-citation",
+      "title": "math-citation",
+      "description": "File, or read back, a `math-citation` feedback issue on qou: a published result that contradicts a block, already proves it, or is missing. The record's contract is schemas/feedback-kinds/math-citation.schema.json and its form is .github/ISSUE_TEMPLATE/math-citation.yml. Use when a reader or agent reports one, or when triaging an issue labelled `evidence:citation`.",
+      "instructionsPath": "skills/local/math-citation.md",
+      "instructionLines": 45,
+      "inputSchema": "https://litlfred.github.io/qou/schema/skills/math-citation/input.schema.json",
+      "outputSchema": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json",
       "hasInstructions": true,
       "hasIOContract": true,
       "ambiguous": true
@@ -1785,7 +1799,7 @@
       "title": "Strangler guard",
       "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use, pre-transcription functor boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
       "instructionsPath": "skills/local/strangler-guard.md",
-      "instructionLines": 156,
+      "instructionLines": 164,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1853,7 +1867,7 @@
       "title": "Author decision card",
       "description": "\"Put one decision to the paper's author or editor as a structured card: what is decided, blast radius as links, default if unanswered, a recommendation marked as judgement, and per option what it means, gains, costs, risks and commits to, with every claim labelled Derived / Conditional / Open / Reading / Negative / Measured comparison. A JSON schema (schemas/decision-card/) and a checker (scripts/check-decision-card.py) are part of the skill. Use before every request_decision card, AskUserQuestion, or any ask that hands the owner a choice about the paper.\"",
       "instructionsPath": "skills/local/author-decision-card.md",
-      "instructionLines": 156,
+      "instructionLines": 158,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -1884,6 +1898,20 @@
       "instructionLines": 433,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/skill/decision-log",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "decision-log",
+      "title": "Decision log (qou)",
+      "description": "\"qou's use of the cat-harness decision-log skill: every decision (an owner tap, an owner instruction, a gate verdict, an agent's choice inside a grant) becomes a decision-record/1.0.0 file in decisions/records/, open and closed items in one list, viewed at decisions/index.html. Use when a card is answered, a ruling is given, a decision is relayed, a research thread starts, work heads for publication, or a PR enacts a decision.\"",
+      "instructionsPath": "skills/local/decision-log.md",
+      "instructionLines": 77,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
       "hasIOContract": true,
       "ambiguous": true
@@ -5917,6 +5945,13 @@
       "name": "bean-defs",
       "renderable": false,
       "summary": "Work items — one Markdown file each, in the layout the `beans` CLI reads, carrying `$schema: bean/1.0.0` in its front matter. Authored and edited by people and agents."
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/todo-items",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/GraphTypology",
+      "name": "todo-items",
+      "renderable": false,
+      "summary": "Todo nodes — one file each, carrying `\"$schema\": \"todo/1.0.0\"`. Authored by people and by agents on their behalf."
     },
     {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/uploads",
@@ -15830,7 +15865,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 32048,
+      "fileCount": 32633,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15862,7 +15897,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2213,
+      "fileCount": 2217,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15896,7 +15931,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 14864,
+      "fileCount": 14963,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -15912,7 +15947,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/figure-provenance"
       ],
       "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131.",
-      "fileCount": 24,
+      "fileCount": 30,
       "inSubgraph": "https://litlfred.github.io/qou/directory/figures"
     },
     {
@@ -15978,6 +16013,23 @@
       "description": "qou's BPMN processes, grouped by concern (processes/processes.json). First: content/witness-refresh.bpmn, the owner-gated refresh of computation witnesses (story TOOLS T6, bean qou-kumy).",
       "fileCount": 7,
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/directory/decision-log",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "decision-log",
+      "path": "decisions/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/todo-items"
+      ],
+      "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
+      "readmePath": "decisions/README.md",
+      "fileCount": 1155,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
       "@id": "https://litlfred.github.io/qou/directory/qa",
@@ -16166,7 +16218,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8517,
+      "fileCount": 8868,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -16198,7 +16250,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 17,
+      "fileCount": 25,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-leitner2005"
     },
     {

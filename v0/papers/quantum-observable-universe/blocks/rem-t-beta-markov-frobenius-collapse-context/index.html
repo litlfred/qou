@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:t-beta-markov-frobenius-collapse-context</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-t-beta-markov-frobenius-collapse-context",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:t-beta-markov-frobenius-collapse-context",
+  "kind": "remark",
+  "title": "Where the twisted-form hypotheses come from, why the twist is needed, and the $\\mathfrak{Q}_\\beta$ reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
+    "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
+  "cites": [
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "markov-trace",
+    "frobenius",
+    "q-beta",
+    "min-norm"
+  ],
+  "text": "t-beta-markov-frobenius-collapse-context.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-t-beta-markov-frobenius-collapse-context/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:t-beta-markov-frobenius-collapse-context</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-t-beta-markov-frobenius-collapse-context</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:t-beta-markov-frobenius-collapse-context">en/quantum-observable-universe/#rem:t-beta-markov-frobenius-collapse-context</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Where the twisted-form hypotheses come from, why the twist is needed, and the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> reading.</strong></p>
+<h2>Where the hypotheses come from</h2>
+<p>Hypothesis (I) is the statement <code class="language-math math-inline">\mathrm{tr}_M(T_w) = \mathrm{tr}_M(T_{w^{-1}})</code> on the standard basis, and (P) is positivity of the star pairing. For <code class="language-math math-inline">n = 3</code> at the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> both are proved: on the normal-form basis the star fixes four basis elements and exchanges <code class="language-math math-inline">L_+ \leftrightarrow L_-</code>, which have the same trace <code class="language-math math-inline">z^2</code>, so (I) holds, and (P) together with its null cone, the line of the <code class="language-math math-inline">q</code>-antisymmetriser, is <a href="../../../../../en/quantum-observable-universe/#prop:markov-gram-star-positive">the star-positivity proposition</a>. For general <code class="language-math math-inline">n</code> both follow from the orthogonal seminormal form: every <code class="language-math math-inline">\sigma_i</code> acts by a real symmetric matrix, so <code class="language-math math-inline">\dagger</code> is the blockwise transpose and <code class="language-math math-inline">\mathrm{tr}_M(X X^\dagger) = \sum_\lambda y_\lambda \,\| X_\lambda \|_F^2 \ge 0</code>, because every Markov weight <code class="language-math math-inline">y_\lambda</code> is nonnegative. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the weights vanish exactly on the shapes with three or more rows, so the null cone is the sum of those Wedderburn blocks and the minimiser is <code class="language-math math-inline">S \cdot 1</code> up to that radical <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>. This general-<code class="language-math math-inline">n</code> step is not formalised; bean qou-ifuw tracks it.</p>
+<h2>Why the twist <code class="language-math math-inline">Y^\dagger</code> is needed</h2>
+<p>The untwisted form <code class="language-math math-inline">\mathrm{tr}_M(X \cdot Y)</code> is not positive on <code class="language-math math-inline">H_n</code> for <code class="language-math math-inline">n \ge 3</code>. In <code class="language-math math-inline">H_3</code> take <code class="language-math math-inline">X = \sigma_1\sigma_2 - \sigma_2\sigma_1</code>, the difference <code class="language-math math-inline">L_+ - L_-</code> of the two length-two normal-form words. Then <code class="language-math math-inline">\mathrm{tr}_M(X) = 0</code> and, at <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</p>
+<pre><code class="language-math math-display">\mathrm{tr}_M(X \cdot X) \;=\; -\,\frac{2\,(q^4 + q^2 + 1)}{(q^2+1)^2} \;&#x3C;\; 0
+\qquad (q > 0),</code></pre>
+<p>so <code class="language-math math-inline">\mathrm{tr}_M\bigl((S\cdot 1 + tX)^2\bigr) = S^2 + t^2\,\mathrm{tr}_M(X^2)</code> is unbounded below in <code class="language-math math-inline">t</code> and has no minimum. The value is read off <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-gram-matrix">the Gram matrix</a>: <code class="language-math math-inline">\mathrm{tr}_M(X^2) = 2(g_{15} - g_{34})</code>.</p>
+<h2>Observable <code class="language-math math-inline">c_k</code> invariance</h2>
+<p>The <code class="language-math math-inline">\mathfrak{Q}_\beta</code> production rule extracts the Taylor coefficients <code class="language-math math-inline">c_k</code> from <code class="language-math math-inline">\mathrm{tr}_M(T_\beta)(q)</code>. The constraint <code class="language-math math-inline">\mathrm{tr}_M(T_\beta) = S = \mathfrak{Q}_\beta / E_0</code> is satisfied identically under both the Euclidean <code class="language-math math-inline">L^2</code> coordinate norm and the canonical Markov–Frobenius norm. Then <code class="language-math math-inline">\mathrm{tr}_M(T_\beta)(q) \equiv S(q)</code>. The coefficients <code class="language-math math-inline">c_k</code> are invariant:</p>
+<pre><code class="language-math math-display">c_k^{\,L^2} = c_k^{\,\mathrm{Markov}} = c_k\!\!\left(S(q)\right)
+\quad\text{for all } k.</code></pre>
+<p>The observables are extracted from the constraint, not from the operator expansion. The norms only differ in selecting the primal-feasible operator <code class="language-math math-inline">T_\beta \in H_n(R, q)</code>.</p>
+<h2>Categorical reading</h2>
+<p>Under the Markov–Frobenius norm, <code class="language-math math-inline">T_\beta = S \cdot 1_H</code> is a scalar multiple of the identity. The <code class="language-math math-inline">q</code>-dependence flows entirely through <code class="language-math math-inline">S(q)</code>. There is no multi-channel SHAPE distributed across the normal-form basis. The Euclidean norm's six-channel spread is an artifact of the coordinate basis. The Markov–Frobenius minimum-norm solution is the canonical choice.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-context.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-context.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:t-beta-markov-frobenius-collapse-context</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Where the twisted-form hypotheses come from, why the twist is needed, and the $\mathfrak{Q}_\beta$ reading</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse</li><li>papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse</dd>
+<dt>cites</dt><dd>references/wenzl1988</dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>frobenius</li><li>q-beta</li><li>min-norm</li></ul></dd>
+<dt>text</dt><dd>t-beta-markov-frobenius-collapse-context.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

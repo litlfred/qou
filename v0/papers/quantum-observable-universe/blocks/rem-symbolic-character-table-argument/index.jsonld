@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-symbolic-character-table-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:symbolic-character-table-argument",
+  "kind": "remark",
+  "title": "Argument towards the symbolic single-generator and pair character table",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-symbolic-character-table"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-symbolic-character-table",
+  "cites": [
+    "references/hoefsmit1974",
+    "references/sagan2001",
+    "references/geckpfeiffer2000"
+  ],
+  "text": "symbolic-character-table-proof.md",
+  "provenance": "authored"
+}

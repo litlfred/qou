@@ -81,18 +81,18 @@ addEventListener("DOMContentLoaded", () => {
 <p>Deuterium is the first case with braiding: one proton and one neutron, ordered as <code class="language-math math-inline">[\mathfrak{p}, \mathfrak{n}]</code>. This single pair gives one generator <code class="language-math math-inline">\sigma_0</code> with one mixed <code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{n}</code> crossing. The transfer matrix is:</p>
 <pre><code class="language-math math-display">  M_0(q) = T_{\mathrm{mix}}(q) = \begin{pmatrix} \frac{q - q^{-1}}{2} &#x26; 1 \\[4pt] 1 &#x26; -\frac{q - q^{-1}}{2} \end{pmatrix}</code></pre>
 <p>Taking the Markov trace against <code class="language-math math-inline">z</code> gives the traced volume:</p>
-<pre><code class="language-math math-display">  \hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21} = z \cdot \frac{q - q^{-1}}{2} + 1</code></pre>
+<pre><code class="language-math math-display">  \hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22} = z - \frac{q - q^{-1}}{2}</code></pre>
 <p>The nuclear Skein polynomial is this single factor:</p>
 <pre><code class="language-math math-display">  P_{{}^2\mathrm{H}}(q) = \hat{V}_0(q)</code></pre>
-<p>This rational function in <code class="language-math math-inline">\mathbb{Q}(q)</code> requires <code class="language-math math-inline">\binom{2}{2} = 1</code> matrix evaluation.</p>
+<p>This is the single-crossing trace <code class="language-math math-inline">z + d</code> with <code class="language-math math-inline">d = -\tfrac12(q - q^{-1})</code>. This rational function in <code class="language-math math-inline">\mathbb{Q}(q)</code> requires <code class="language-math math-inline">\binom{2}{2} = 1</code> matrix evaluation.</p>
 <h2>Example 3: Helium-3 (<code class="language-math math-inline">A = 3</code>, <code class="language-math math-inline">Z = 2</code>, <code class="language-math math-inline">N = 1</code>)</h2>
 <p>Helium-3 is the first case with a genuine product of transfer matrices. Its nucleons are <code class="language-math math-inline">[\mathfrak{p}_0, \mathfrak{p}_1, \mathfrak{n}_2]</code>, giving generators <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>.</p>
 <p>At generator <code class="language-math math-inline">\sigma_0</code>, there are two crossings: <code class="language-math math-inline">(0, 1)</code> and <code class="language-math math-inline">(0, 2)</code>. See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table1-data">Table 1</a>. The product in decreasing <code class="language-math math-inline">j</code> is:</p>
 <pre><code class="language-math math-display">  M_0(q) = T_{pp}(q) \cdot T_{\mathrm{mix}}(q)</code></pre>
-<p>The traced volume is <code class="language-math math-inline">\hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21}</code>.</p>
+<p>The traced volume is <code class="language-math math-inline">\hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22}</code>.</p>
 <p>At generator <code class="language-math math-inline">\sigma_1</code>, there is one crossing: <code class="language-math math-inline">(1, 2)</code>. See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table2-data">Table 2</a>.</p>
 <pre><code class="language-math math-display">  M_1(q) = T_{\mathrm{mix}}(q)</code></pre>
-<p>The traced volume is <code class="language-math math-inline">\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{11} + (T_{\mathrm{mix}})_{21}</code>.</p>
+<p>The traced volume is <code class="language-math math-inline">\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{21} + (T_{\mathrm{mix}})_{22} = z - \frac{q - q^{-1}}{2}</code>.</p>
 <p>The nuclear Skein polynomial is:</p>
 <pre><code class="language-math math-display">  P_{{}^3\mathrm{He}}(q) = \hat{V}_0(q) \cdot \hat{V}_1(q)</code></pre>
 <p>This requires <code class="language-math math-inline">\binom{3}{2} = 3</code> multiplications.</p>

@@ -22,15 +22,15 @@
   ],
   "label": "prf:skein-mass-relation",
   "kind": "proof",
-  "title": "Proof of $q$-Deformed Skein Relation",
+  "title": "Proof that the mass functional obeys no skein relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-skein-mass-relation"
   ],
   "cites": [
-    "references/kashaev1997",
-    "references/murakami-murakami2001"
+    "references/lickorish1997",
+    "references/thurston1978"
   ],
-  "leanRef": "qou:QOU.MassTheory.HadronicMass.SkeinMassRelation",
+  "leanRef": "qou:QOU.Experimental.no_skein_relation_volume",
   "text": "skein-mass-relation-proof.md",
   "leanSource": "skein-mass-relation-proof.lean",
   "provenance": "authored"
@@ -67,7 +67,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-skein-mass-relation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:skein-mass-relation">en/quantum-observable-universe/#prf:skein-mass-relation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of <code class="language-math math-inline">q</code>-Deformed Skein Relation.</strong> Take any volume-proportional ansatz <code class="language-math math-inline">\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2</code> (including <code class="language-math math-inline">\rho \equiv 1</code>),
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the mass functional obeys no skein relation.</strong> The idea is to test a would-be skein relation on one crossing of the figure-eight knot. Changing or smoothing that crossing produces links with no hyperbolic volume, so a volume-proportional mass vanishes on them and the relation collapses to a multiple of the mass of <code class="language-math math-inline">4_1</code> alone. Since <code class="language-math math-inline">4_1</code> does have volume, the relation can only hold with zero coefficients.</p>
+<p>Take any volume-proportional ansatz <code class="language-math math-inline">\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2</code> (including <code class="language-math math-inline">\rho \equiv 1</code>),
 with <code class="language-math math-inline">m_e \neq 0</code> and <code class="language-math math-inline">\rho(4_1) \neq 0</code>, and suppose a relation</p>
 <pre><code class="language-math math-display">  a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)</code></pre>
 <p>held for every skein triple, with <code class="language-math math-inline">(a, b) \neq (0, 0)</code>.</p>
@@ -88,7 +89,7 @@ in which every term other than <code class="language-math math-inline">4_1</code
 <p>Since <code class="language-math math-inline">(a, b) \neq (0, 0)</code>, <code class="language-math math-inline">\mathfrak{m}(4_1) = 0</code>. But the complement of
 <code class="language-math math-inline">4_1</code> is hyperbolic with <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0</code>,
 and <code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">\rho(4_1)</code> are non-zero, so <code class="language-math math-inline">\mathfrak{m}(4_1) \neq 0</code>. Hence no
-such relation exists.</p>
+such relation exists. In Lean this step is <code>QOU.Experimental.no_skein_relation_volume</code>, over any field, with the three volumes as inputs.</p>
 <p>For <code class="language-math math-inline">\mathfrak{m} = |\mathrm{tr}_M(\cdot)|</code>, the Hecke skein relation gives
 <code class="language-math math-inline">\mathrm{tr}_M(L_+) - \mathrm{tr}_M(L_-) = (q - q^{-1})\,\mathrm{tr}_M(L_0)</code> up
 to framing and normalisation; taking absolute values yields only the
@@ -107,10 +108,10 @@ equation that defines <code class="language-math math-inline">q_0</code>, not a 
 <dl>
 <dt>label</dt><dd>prf:skein-mass-relation</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of $q$-Deformed Skein Relation</dd>
+<dt>title</dt><dd>Proof that the mass functional obeys no skein relation</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-skein-mass-relation</dd>
-<dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.MassTheory.HadronicMass.SkeinMassRelation</dd>
+<dt>cites</dt><dd><ul><li>references/lickorish1997</li><li>references/thurston1978</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Experimental.no_skein_relation_volume</dd>
 <dt>text</dt><dd>skein-mass-relation-proof.md</dd>
 <dt>leanSource</dt><dd>skein-mass-relation-proof.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

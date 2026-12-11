@@ -34,7 +34,6 @@
   ],
   "cites": [
     "references/pusz-woronowicz1978",
-    "references/behrens-buhring1982",
     "references/feshbach1958"
   ],
   "tags": [
@@ -45,7 +44,7 @@
     "proton-stability",
     "neutron-lifetime"
   ],
-  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime",
+  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full",
   "text": "weak-kms-passivity-and-neutron-lifetime.md",
   "leanSource": "weak-kms-passivity-and-neutron-lifetime.lean",
   "provenance": "authored"
@@ -112,61 +111,12 @@ Over any strict ordered commutative ring <code class="language-math math-inline"
 </li>
 <li>
 <p><strong>Conditional free-neutron Fermi inverse-lifetime bridge.</strong>
-Over a strict ordered field <code class="language-math math-inline">K</code> equipped with period symbol <code class="language-math math-inline">p > 0</code>, deformation unit <code class="language-math math-inline">q > 0</code>, Bring--Schwinger electroweak ratio <code class="language-math math-inline">\alpha_v = m_p / v > 0</code> solving <code class="language-math math-inline">1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)</code>, positive mass and action scales <code class="language-math math-inline">(m_e, m_p, \hbar)</code>, and relativistic phase-space integral <code class="language-math math-inline">f > 0</code> (<a href="../../../../../en/quantum-observable-universe/#def:hadron-half-life">hadron half-life</a>), the cleared Fermi rate relation <code class="language-math math-inline">\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f</code> and <code class="language-math math-inline">\tau_n \Gamma_n = 1</code> imply <code class="language-math math-inline">\Gamma_n > 0</code>, <code class="language-math math-inline">\tau_n > 0</code>, and</p>
-<pre><code class="language-math math-display">  \tau_n\,\alpha_v^4\,m_e^5\,V_{ud}(q)^2\bigl(1 + 3g_A^{(0)}(q)^2\bigr)\,f
+Over a strict ordered field <code class="language-math math-inline">K</code> equipped with period symbol <code class="language-math math-inline">p > 0</code>, deformation unit <code class="language-math math-inline">q > 0</code>, Bring--Schwinger electroweak ratio <code class="language-math math-inline">\alpha_v = m_p / v > 0</code> solving <code class="language-math math-inline">1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)</code>, positive mass and action scales <code class="language-math math-inline">(m_e, m_p, \hbar)</code>, relativistic phase-space integral <code class="language-math math-inline">f > 0</code> (<a href="../../../../../en/quantum-observable-universe/#def:hadron-half-life">hadron half-life</a>), and radiative factor <code class="language-math math-inline">r > 0</code> (the QED factor <code class="language-math math-inline">(1 + \delta_R')(1 + \Delta_R^V)</code> of the rate law, an input like <code class="language-math math-inline">f</code>), the cleared Fermi rate relation <code class="language-math math-inline">\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f\,r</code> and <code class="language-math math-inline">\tau_n \Gamma_n = 1</code> imply <code class="language-math math-inline">\Gamma_n > 0</code>, <code class="language-math math-inline">\tau_n > 0</code>, and</p>
+<pre><code class="language-math math-display">  \tau_n\,\alpha_v^4\,m_e^5\,V_{ud}(q)^2\bigl(1 + 3g_A^{(0)}(q)^2\bigr)\,f\,r
   \;=\; 4\,p^3\,\hbar\,m_p^4.</code></pre>
 </li>
 </ol>
-<p><strong>Empirical comparison (zero fitted parameters).</strong> Evaluating at the proton-anchored parameter <code class="language-math math-inline">q_0 \approx 1.10997858275138</code> (<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>) with exact SI reduced Planck constant <code class="language-math math-inline">\hbar = h / (2\pi e \cdot 10^6) \approx 6.58211957 \times 10^{-22}\;\mathrm{MeV\cdot s}</code>, derived Bring--Schwinger Fermi constant <code class="language-math math-inline">G_F = \alpha_v^2 / (\sqrt{2}\,m_p^2) \approx 1.16637877 \times 10^{-5}\;\mathrm{GeV}^{-2}</code> (<code class="language-math math-inline">N_v \approx 262.418169</code>), and <strong>Heinrich Behrens</strong> and <strong>Wolfgang Bühring</strong> <span class="cite" data-keys="behrens-buhring1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/behrens-buhring1982/">Behrens and Bühring 1982</a>]</span> Dirac Coulomb phase space <code class="language-math math-inline">f_C = 1.6887</code> alongside bare relativistic phase space <code class="language-math math-inline">f_0(W_0) \approx 1.636099</code> (<a href="../../../../../en/quantum-observable-universe/#def:Q-value-transition">transition energy</a>, <a href="../../../../../en/quantum-observable-universe/#def:beta-decay-skein">beta decay as crossing change</a>) yields:</p>
-<table>
-<thead>
-<tr>
-<th align="left">Observable</th>
-<th align="left">Conditional expression</th>
-<th align="right">Value at <code class="language-math math-inline">q_0</code></th>
-<th align="right">Experimental reference</th>
-<th align="right">Residual</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left">Axial-vector coupling <code class="language-math math-inline">g_A^{(0)}</code></td>
-<td align="left"><code class="language-math math-inline">\tfrac{5}{3}\bigl([3]_{q_0}/[2]_{q_0}^2\bigr)</code></td>
-<td align="right"><code class="language-math math-inline">1.25450</code></td>
-<td align="right"><code class="language-math math-inline">1.2754(13)</code></td>
-<td align="right"><code class="language-math math-inline">-1.64\%</code></td>
-</tr>
-<tr>
-<td align="left">Cabibbo matrix element <code class="language-math math-inline">\|V_{ud}\|</code></td>
-<td align="left"><code class="language-math math-inline">(1 + 4P_{q_0}^{\mathrm{coll}})^{-1/2}</code></td>
-<td align="right"><code class="language-math math-inline">0.97906</code></td>
-<td align="right"><code class="language-math math-inline">0.97373(31)</code></td>
-<td align="right"><code class="language-math math-inline">+0.55\%</code></td>
-</tr>
-<tr>
-<td align="left">Proton total decay width <code class="language-math math-inline">\Gamma_p</code></td>
-<td align="left"><code class="language-math math-inline">\sum_{E_i &#x3C; E_0} \gamma_i</code> (<code class="language-math math-inline">B = 1</code> ground state)</td>
-<td align="right"><code class="language-math math-inline">0\;\mathrm{MeV}</code></td>
-<td align="right"><code class="language-math math-inline">&#x3C; 5.79 \times 10^{-66}\;\mathrm{MeV}</code></td>
-<td align="right">Exact (<code class="language-math math-inline">0</code>)</td>
-</tr>
-<tr>
-<td align="left">Neutron lifetime <code class="language-math math-inline">\tau_n^{\mathrm{bare}}</code></td>
-<td align="left"><code class="language-math math-inline">\hbar / \Gamma_n(f_0)</code> (bare phase space <code class="language-math math-inline">f_0</code>)</td>
-<td align="right"><code class="language-math math-inline">959.71\;\mathrm{s}</code></td>
-<td align="right"><code class="language-math math-inline">878.4(5)\;\mathrm{s}</code></td>
-<td align="right"><code class="language-math math-inline">+9.26\%</code></td>
-</tr>
-<tr>
-<td align="left">Neutron lifetime <code class="language-math math-inline">\tau_n^{f_C}</code></td>
-<td align="left"><code class="language-math math-inline">\hbar / \Gamma_n(f_C)</code> (Coulomb phase space <code class="language-math math-inline">f_C</code>)</td>
-<td align="right"><code class="language-math math-inline">929.82\;\mathrm{s}</code></td>
-<td align="right"><code class="language-math math-inline">878.4(5)\;\mathrm{s}</code></td>
-<td align="right"><code class="language-math math-inline">+5.85\%</code></td>
-</tr>
-</tbody>
-</table>
-<p>By contrast, an undressed ten-crossing power <code class="language-math math-inline">(P_{q_0}^{\mathrm{coll}})^{10} \approx 2.18 \times 10^{-20}</code> or half-angle power <code class="language-math math-inline">(\tanh^2(\tfrac{1}{2}\ln q_0))^{10} \approx 2.19 \times 10^{-26}</code> on <code class="language-math math-inline">T_{3,5}</code> differs by ten orders of magnitude from <code class="language-math math-inline">(G_F m_p^2)^2 = 1/(2N_v^4) \approx 1.05 \times 10^{-10}</code>, isolating the Bring--Schwinger fixed point <code class="language-math math-inline">N_v</code> rather than a naive ten-fold power as the electroweak amplitude scale.</p>
+<p>The evaluation of these expressions at the proton-anchored parameter, and its comparison with measured values, is in <a href="../../../../../en/quantum-observable-universe/#rem:weak-kms-neutron-lifetime-comparison">the empirical comparison remark</a>; it is not part of the statement.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -179,9 +129,9 @@ Over a strict ordered field <code class="language-math math-inline">K</code> equ
 <dt>title</dt><dd>Reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-Q-value-transition</li><li>papers/quantum-observable-universe/blocks/def-beta-decay-skein</li><li>papers/quantum-observable-universe/blocks/def-hadron-half-life</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime</dd>
-<dt>cites</dt><dd><ul><li>references/pusz-woronowicz1978</li><li>references/behrens-buhring1982</li><li>references/feshbach1958</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/pusz-woronowicz1978</li><li>references/feshbach1958</li></ul></dd>
 <dt>tags</dt><dd><ul><li>beta-decay</li><li>axial-coupling</li><li>cabibbo-angle</li><li>kms-passivity</li><li>proton-stability</li><li>neutron-lifetime</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime</dd>
+<dt>leanRef</dt><dd>qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full</dd>
 <dt>text</dt><dd>weak-kms-passivity-and-neutron-lifetime.md</dd>
 <dt>leanSource</dt><dd>weak-kms-passivity-and-neutron-lifetime.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

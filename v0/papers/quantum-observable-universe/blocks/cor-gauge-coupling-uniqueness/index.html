@@ -24,7 +24,8 @@
   "kind": "corollary",
   "title": "Uniqueness of the scalar gauge coupling on $A \\otimes A$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object"
   ],
   "tags": [
     "uniqueness",
@@ -70,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:gauge-coupling-uniqueness">en/quantum-observable-universe/#cor:gauge-coupling-uniqueness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Corollary</span> <strong>Uniqueness of the scalar gauge coupling on <code class="language-math math-inline">A \otimes A</code>.</strong> <em>Any <code class="language-math math-inline">R</code>-linear, braid-invariant, scalar coupling <code class="language-math math-inline">A \otimes A \to \mathbf{1}</code> is a multiple of <code class="language-math math-inline">\mathrm{tr}_\tau(e_-) \cdot e_-</code>. Up to the global normalisation <code class="language-math math-inline">\lambda \in R</code>, exactly one non-trivial scalar coupling exists on the two-strand sector of <code class="language-math math-inline">\mathbf{C}</code>.</em></p>
+<p><span class="fa-block-kind">Corollary</span> <strong>Uniqueness of the scalar gauge coupling on <code class="language-math math-inline">A \otimes A</code>.</strong> <em>Assume that the singlet summand <code class="language-math math-inline">V_-</code> of <a href="../../../../../en/quantum-observable-universe/#thm:em-spectral-completeness">two-strand spectral completeness</a> is isomorphic to the unit object <code class="language-math math-inline">\mathbf{1}</code> (not proved in this paper; see <a href="../../../../../en/quantum-observable-universe/#rem:em-spectral-singlet-unit-object">the singlet remark</a>), so that <code class="language-math math-inline">\mathrm{tr}_\tau(e_-)</code> is a unit of <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">\phi \colon E \to R</code> be an <code class="language-math math-inline">R</code>-linear scalar coupling <code class="language-math math-inline">A \otimes A \to \mathbf{1}</code> that vanishes on the symmetric summand <code class="language-math math-inline">V_+</code>, that is <code class="language-math math-inline">\phi(e_+) = 0</code>; this holds for every coupling when <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(V_+, \mathbf{1}) = 0</code>. Then there is exactly one <code class="language-math math-inline">\lambda \in R</code> with <code class="language-math math-inline">\phi = \lambda\, \psi</code>, where <code class="language-math math-inline">\psi</code> is the reference coupling <code class="language-math math-inline">\psi(\alpha e_+ + \beta e_-) = \beta\, \mathrm{tr}_\tau(e_-)</code>, i.e. <code class="language-math math-inline">\phi</code> is a multiple of <code class="language-math math-inline">\mathrm{tr}_\tau(e_-) \cdot e_-</code>. Up to the global normalisation <code class="language-math math-inline">\lambda</code>, exactly one non-trivial scalar coupling vanishing on <code class="language-math math-inline">V_+</code> exists on the two-strand sector of <code class="language-math math-inline">\mathbf{C}</code>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>cor:gauge-coupling-uniqueness</dd>
 <dt>kind</dt><dd>corollary</dd>
 <dt>title</dt><dd>Uniqueness of the scalar gauge coupling on $A \otimes A$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</li><li>papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object</li></ul></dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>gauge-coupling</li><li>singlet</li><li>central-idempotent</li><li>no-other-alpha</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.gauge_coupling_uniqueness</dd>
 <dt>text</dt><dd>gauge-coupling-uniqueness.md</dd>

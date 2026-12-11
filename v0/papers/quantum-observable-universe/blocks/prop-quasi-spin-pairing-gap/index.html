@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quasi-spin-pairing-gap</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quasi-spin-pairing-gap",
+  "kind": "proposition",
+  "title": "The odd–even pairing gap on one shell is $G\\Omega/2$ at every filling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-quasi-spin-seniority-energy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quasi-spin-pairing-gap"
+  ],
+  "cites": [
+    "references/racah1943",
+    "references/kerman1961",
+    "references/bohr-mottelson-pines1958"
+  ],
+  "tags": [
+    "pairing",
+    "seniority",
+    "quasi-spin",
+    "odd-even",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.quasi_spin_pairing_gap_package",
+  "text": "quasi-spin-pairing-gap.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quasi-spin-pairing-gap</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quasi-spin-pairing-gap">en/quantum-observable-universe/#prop:quasi-spin-pairing-gap</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The odd–even pairing gap on one shell is <code class="language-math math-inline">G\Omega/2</code> at every filling.</strong> <em>Under the hypotheses of <a href="../../../../../en/quantum-observable-universe/#lem:quasi-spin-seniority-energy">the seniority energy</a>, let <code class="language-math math-inline">\varphi_0, \varphi_1 \in E</code> be states of seniority <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> (<code class="language-math math-inline">S_-\varphi_v = 0</code>, <code class="language-math math-inline">\hat N\varphi_v = v\,\varphi_v</code>). For every <code class="language-math math-inline">m \ge 0</code>, the states <code class="language-math math-inline">S_+^m\varphi_0</code>, <code class="language-math math-inline">S_+^{m+1}\varphi_0</code> and <code class="language-math math-inline">S_+^m\varphi_1</code>, with <code class="language-math math-inline">2m</code>, <code class="language-math math-inline">2m+2</code> and <code class="language-math math-inline">2m+1</code> particles, are eigenvectors of <code class="language-math math-inline">H = -G\,S_+S_-</code> with energies <code class="language-math math-inline">E_0(m)</code>, <code class="language-math math-inline">E_0(m+1)</code> and <code class="language-math math-inline">E_1(m)</code>, and</em></p>
+<pre><code class="language-math math-display">  E_0(m) + E_0(m+1) - 2\,E_1(m) \;=\; -\,G\,\Omega .</code></pre>
+<p><em>So the three-point odd–even gap <code class="language-math math-inline">\Delta^{(3)} = -\tfrac12\bigl(E_0(m) + E_0(m+1) - 2E_1(m)\bigr)</code> equals <code class="language-math math-inline">G\Omega/2</code>, whatever the filling <code class="language-math math-inline">m</code>.</em></p>
+<p>This fixes the <em>shape</em> of the pairing gap on one shell: the pair strength <code class="language-math math-inline">G</code> times half the shell's pair capacity <code class="language-math math-inline">\Omega</code>, with no dependence on how full the shell is <span class="cite" data-keys="racah1943 kerman1961">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/racah1943/">Racah 1943</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kerman1961/">Kerman 1961</a>]</span>. It does not fix <code class="language-math math-inline">G</code>. In a nucleus the gap is <code class="language-math math-inline">G(A)\,\Omega_F(A)/2</code>, with <code class="language-math math-inline">\Omega_F</code> the pair capacity of the Fermi shell, and <code class="language-math math-inline">G(A)</code> is not derived: in the production pairing scale it is a labelled reading, the empirical <code class="language-math math-inline">1/\sqrt{A}</code> form <span class="cite" data-keys="bohr-mottelson-pines1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-mottelson-pines1958/">Bohr et al. 1958</a>]</span> with a model energy scale. Counting pair contacts does not supply it either, since that gives a gap proportional to <code class="language-math math-inline">1/A</code> with no factor <code class="language-math math-inline">\Omega</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/quasi-spin-pairing-gap.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/quasi-spin-pairing-gap.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quasi-spin-pairing-gap</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The odd–even pairing gap on one shell is $G\Omega/2$ at every filling</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-quasi-spin-seniority-energy</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quasi-spin-pairing-gap</dd>
+<dt>cites</dt><dd><ul><li>references/racah1943</li><li>references/kerman1961</li><li>references/bohr-mottelson-pines1958</li></ul></dd>
+<dt>tags</dt><dd><ul><li>pairing</li><li>seniority</li><li>quasi-spin</li><li>odd-even</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.quasi_spin_pairing_gap_package</dd>
+<dt>text</dt><dd>quasi-spin-pairing-gap.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

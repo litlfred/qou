@@ -22,7 +22,7 @@
   ],
   "label": "prop:chi-sym-alt-closed-form",
   "kind": "proposition",
-  "title": "Closed form for $\\chi_{\\mathrm{sym}}(\\beta)\\,\\chi_{\\mathrm{alt}}(\\beta)$ on the atomic word, with the colour-weighted interface carried exactly",
+  "title": "Closed form for $\\chi_{\\mathrm{sym}}(\\beta)\\,\\chi_{\\mathrm{alt}}(\\beta)$ on words in $\\sigma + d$, with the non-averaged letters carried exactly",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chi-sym-alt-closed-form"
   ],
@@ -38,7 +38,7 @@
     "closed-form",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.ChiSymAlt.chiPairProductC_eq",
+  "leanRef": "qou:QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form",
   "text": "chi-sym-alt-closed-form.md",
   "leanSource": "chi-sym-alt-closed-form.lean",
   "provenance": "authored"
@@ -75,23 +75,25 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-chi-sym-alt-closed-form</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:chi-sym-alt-closed-form">en/quantum-observable-universe/#prop:chi-sym-alt-closed-form</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Closed form for <code class="language-math math-inline">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)</code> on the atomic word, with the colour-weighted interface carried exactly.</strong> Let <code class="language-math math-inline">\mathbf{H}_n(q)</code> be the Iwahori–Hecke algebra with <code class="language-math math-inline">H_A = q - q^{-1}</code>, and let <code class="language-math math-inline">\beta</code> be a word in the Hecke elements <code class="language-math math-inline">c\,\sigma_g + d\cdot 1</code>. Write <code class="language-math math-inline">\chi_{\mathrm{sym}}</code> and <code class="language-math math-inline">\chi_{\mathrm{alt}}</code> for the characters of the two one-dimensional Wedderburn blocks, on which <code class="language-math math-inline">\sigma \mapsto q</code> and <code class="language-math math-inline">\sigma \mapsto -q^{-1}</code> respectively.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Closed form for <code class="language-math math-inline">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)</code> on words in <code class="language-math math-inline">\sigma + d</code>, with the non-averaged letters carried exactly.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> a unit, and put <code class="language-math math-inline">H_A = q - q^{-1}</code>. Let <code class="language-math math-inline">\mathbf{H}</code> be the Iwahori–Hecke algebra over <code class="language-math math-inline">R</code> of a symmetric Coxeter matrix (for example <code class="language-math math-inline">\mathbf{H}_n(q)</code>), with Iwahori generators <code class="language-math math-inline">T_g</code>, <code class="language-math math-inline">(T_g - q^2)(T_g + 1) = 0</code>, and normalised generators <code class="language-math math-inline">\sigma_g = q^{-1}T_g</code>, which satisfy <code class="language-math math-inline">\sigma_g^2 = H_A\sigma_g + 1</code>. Write <code class="language-math math-inline">\chi_{\mathrm{sym}}</code> and <code class="language-math math-inline">\chi_{\mathrm{alt}}</code> for the characters of the two one-dimensional Wedderburn blocks, the algebra maps <code class="language-math math-inline">\mathbf{H} \to R</code> with <code class="language-math math-inline">\sigma_g \mapsto q</code> and <code class="language-math math-inline">\sigma_g \mapsto -q^{-1}</code> respectively. Let <code class="language-math math-inline">\beta</code> be a word <code class="language-math math-inline">\prod_k (\sigma_{g_k} + d_k\cdot 1)</code> in <code class="language-math math-inline">\mathbf{H}</code>.</p>
 <p><strong>Per-factor product.</strong> For a single letter <code class="language-math math-inline">\sigma + d\cdot 1</code>,</p>
 <pre><code class="language-math math-display">\chi_{\mathrm{sym}}(\sigma + d)\,\chi_{\mathrm{alt}}(\sigma + d)
-  = (q + d)\,(-q^{-1} + d) = d^2 - 1 + d\,H_A =: f(d).</code></pre>
-<p><strong>Stationarity.</strong> Over any commutative ring, without division,</p>
+  = (q + d)\,(-q^{-1} + d) = d^2 - 1 + d\,H_A =: f(d),</code></pre>
+<p>and for the word, <code class="language-math math-inline">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta) = \prod_k f(d_k)</code>.</p>
+<p><strong>Stationarity.</strong> Without division,</p>
 <pre><code class="language-math math-display">4\,f(d) = (2d + H_A)^2 - H_A^2 - 4 .</code></pre>
-<p>All of the <code class="language-math math-inline">d</code>-dependence lies inside a perfect square in the offset <code class="language-math math-inline">2d + H_A</code>, which vanishes exactly at <code class="language-math math-inline">d = -H_A/2</code>. Hence <code class="language-math math-inline">f</code> is stationary at the <code class="language-math math-inline">ud</code> value, and a perturbation of the offset enters the product at second order.</p>
-<p><strong>Closed form.</strong> Let the word carry <code class="language-math math-inline">n_\sigma</code> letters with <code class="language-math math-inline">d = 0</code>, <code class="language-math math-inline">n_{\sigma^{-1}}</code> with <code class="language-math math-inline">d = -H_A</code>, <code class="language-math math-inline">n_{ud}</code> with <code class="language-math math-inline">d = -H_A/2</code>, and a set <code class="language-math math-inline">P</code> of remaining letters. Then</p>
-<pre><code class="language-math math-display">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)
+<p>All of the <code class="language-math math-inline">d</code>-dependence lies inside a perfect square in the offset <code class="language-math math-inline">2d + H_A</code>, which vanishes exactly at the <code class="language-math math-inline">ud</code> value <code class="language-math math-inline">2d + H_A = 0</code>. Hence a perturbation of the offset away from the <code class="language-math math-inline">ud</code> value enters the product at second order.</p>
+<p><strong>Closed form.</strong> Sort the letters of <code class="language-math math-inline">\beta</code> into <code class="language-math math-inline">n_\sigma</code> letters with <code class="language-math math-inline">d = 0</code>, <code class="language-math math-inline">n_{\sigma^{-1}}</code> with <code class="language-math math-inline">d = -H_A</code>, <code class="language-math math-inline">n_{ud}</code> with <code class="language-math math-inline">2d + H_A = 0</code>, and a set <code class="language-math math-inline">P</code> of remaining letters. Then</p>
+<pre><code class="language-math math-display">4^{\,n_{ud}}\,\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)
   = (-1)^{\,n_\sigma + n_{\sigma^{-1}} + n_{ud}}
-    \left(1 + \tfrac{H_A^2}{4}\right)^{\,n_{ud}}
-    \prod_{d \in P} f(d).</code></pre>
-<p><strong>Specialisation to the atomic word.</strong> For the canonical <code class="language-math math-inline">A</code>-nucleon word, <code class="language-math math-inline">n_{ud} = 2A</code> — two per nucleon — and <code class="language-math math-inline">P</code> is the single colour-weighted p-n interface, at <code class="language-math math-inline">d = -H_A(\tfrac12 - \tfrac{\delta}{4})</code>. The p-p interface is a plain <code class="language-math math-inline">\sigma</code> and the n-n a plain <code class="language-math math-inline">\sigma^{-1}</code>, so exactly one letter lies outside the three colour-blind classes, independently of <code class="language-math math-inline">A</code>. The count of averaged letters is therefore <code class="language-math math-inline">n_{ud} + |P| = 2A + 1</code>.</p>
-<p><strong>Colour-blind corollary.</strong> If every letter of <code class="language-math math-inline">P</code> satisfies <code class="language-math math-inline">d = -H_A/2</code> — equivalently <code class="language-math math-inline">\delta = 0</code> — then <code class="language-math math-inline">\prod_{d \in P} f(d) = \bigl(-(1 + H_A^2/4)\bigr)^{|P|}</code> and the closed form collapses to</p>
-<pre><code class="language-math math-display">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)
-  = (-1)^{\#\beta}\left(1 + \tfrac{H_A^2}{4}\right)^{\,n_{ud} + |P|},</code></pre>
-<p>the exponent <code class="language-math math-inline">2A+1</code> on the atomic word. The implication runs only in this direction: setting <code class="language-math math-inline">\delta = 0</code> specialises the general statement, while the specialised one no longer records <code class="language-math math-inline">\delta</code>.</p>
+    \left(4 + H_A^2\right)^{\,n_{ud}}
+    \prod_{d \in P} f(d),</code></pre>
+<p>and, when <code class="language-math math-inline">2</code> is a unit in <code class="language-math math-inline">R</code>,</p>
+<pre><code class="language-math math-display">\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta) = (-1)^{\,n_\sigma + n_{\sigma^{-1}} + n_{ud}}\left(1 + H_A^2/4\right)^{n_{ud}}\prod_{d \in P} f(d) .</code></pre>
+<p><strong>Colour-blind corollary.</strong> If every letter of <code class="language-math math-inline">P</code> also satisfies <code class="language-math math-inline">2d + H_A = 0</code>, then</p>
+<pre><code class="language-math math-display">4^{\,n_{ud} + |P|}\,\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)
+  = (-1)^{\#\beta}\left(4 + H_A^2\right)^{\,n_{ud} + |P|} .</code></pre>
+<p>The implication runs only in this direction: putting the letters of <code class="language-math math-inline">P</code> at the <code class="language-math math-inline">ud</code> value specialises the general statement, while the specialised one no longer records their offsets.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -101,11 +103,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:chi-sym-alt-closed-form</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Closed form for $\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)$ on the atomic word, with the colour-weighted interface carried exactly</dd>
+<dt>title</dt><dd>Closed form for $\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)$ on words in $\sigma + d$, with the non-averaged letters carried exactly</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-chi-sym-alt-closed-form</dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/kassel1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hecke-character</li><li>wedderburn</li><li>atomic-braid-word</li><li>colour-weighting</li><li>closed-form</li><li>categorical-derivation</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.ChiSymAlt.chiPairProductC_eq</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form</dd>
 <dt>text</dt><dd>chi-sym-alt-closed-form.md</dd>
 <dt>leanSource</dt><dd>chi-sym-alt-closed-form.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

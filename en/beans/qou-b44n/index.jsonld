@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b44n",
+  "dcterms:title": "Formalise Markov's theorem (hard direction) in Lean (prop:markov-theorem, provedIn birman1974)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:38Z",
+  "dcterms:modified": "2026-12-11T20:16:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b44n--formalise-markovs-theorem-hard-direction-in-lean-p.md"
+  },
+  "dcterms:description": "prop:markov-theorem is case (c): provedIn birman1974 Ch. 2 (statement markov1936). Its lean.ref QOU.LinkCarrier.MarkovTheorem is the statement as a `def … : Prop`; the easy direction (Markov moves preserve the closure, Markov-trace invariants descend) is proved in LinkCarrier.lean, the hard direction is not. Needs a geometric link carrier.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/braids-and-knots/markov-theorem.\n\n## Done when\n\nA Lean proof that braids with isotopic closures are Markov equivalent, on a geometric link carrier; lean.ref points at it."
+}

@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point",
     "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
-    "papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring"
+    "papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring"
   ],
   "leanRef": "qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root",
   "text": "em-coupling-fixed-point-proof.md",
@@ -67,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">\alpha_{EM}</code> is a root of the self-consistent fixed-point cubic (conditional on the <code class="language-math math-inline">B_3(\mathbb{C})</code> <code class="language-math math-inline">\mathcal{O}(\alpha^2)</code> normalization).</strong> A fixed-point equation of the form <code class="language-math math-inline">1/\alpha = (\text{polynomial in } \alpha)</code> has the unknown on both sides, which makes it hard to read off its solutions. Multiplying through by <code class="language-math math-inline">\alpha</code> removes the reciprocal and turns it into a single polynomial equation, whose roots can then be studied by the usual algebraic means. The proof is this one step, together with a check that nothing is lost or gained in taking it.</p>
 <p>The hypothesis of the theorem is the normalization hypothesis: at <code class="language-math math-inline">(q, \alpha)</code> the coupling is positive and satisfies</p>
 <pre><code class="language-math math-display">  \frac{1}{\alpha} \;=\; T + \alpha H \bigl(1 - h^2 \alpha\bigr),</code></pre>
-<p>where the constant term <code class="language-math math-inline">T = q\,[9]_q[10]_q + 2/(3\pi)</code> is the tree inverse coupling of the <a href="../../../../../en/quantum-observable-universe/#prop:em-coupling-projection">electromagnetic coupling projection</a> plus the <a href="../../../../../en/quantum-observable-universe/#prop:photon-ir-zero-mode-bring">photon zero-mode shift</a> of Bring's surface, and <code class="language-math math-inline">H\,(1 - h^2\alpha)</code> with <code class="language-math math-inline">H = [2]_q/(8\pi)</code> is the self-energy normalization. That this normalization is exact at order <code class="language-math math-inline">\alpha^2</code>, as the archimedean image of a class in <code class="language-math math-inline">B_3(\mathbb{C})</code>, is an open hypothesis; the theorem assumes it and does not derive it.</p>
+<p>where the constant term <code class="language-math math-inline">T = q\,[9]_q[10]_q + 2/(3\pi)</code> is the tree inverse coupling of the <a href="../../../../../en/quantum-observable-universe/#prop:em-coupling-projection">electromagnetic coupling projection</a> plus the <a href="../../../../../en/quantum-observable-universe/#conj:photon-ir-zero-mode-bring">photon zero-mode shift</a> of Bring's surface, and <code class="language-math math-inline">H\,(1 - h^2\alpha)</code> with <code class="language-math math-inline">H = [2]_q/(8\pi)</code> is the self-energy normalization. That this normalization is exact at order <code class="language-math math-inline">\alpha^2</code>, as the archimedean image of a class in <code class="language-math math-inline">B_3(\mathbb{C})</code>, is an open hypothesis; the theorem assumes it and does not derive it.</p>
 <p>Because <code class="language-math math-inline">\alpha > 0</code>, multiplying both sides by <code class="language-math math-inline">\alpha</code> is reversible. It gives <code class="language-math math-inline">1 = T\alpha + H\alpha^2 - h^2 H \alpha^3</code>, and moving every term to one side,</p>
 <pre><code class="language-math math-display">  P(\alpha) \;=\; -h^2 H\,\alpha^3 + H\,\alpha^2 + T\,\alpha - 1 \;=\; 0 .</code></pre>
 <p>Conversely, a nonzero root of <code class="language-math math-inline">P</code> satisfies the fixed-point equation, by dividing <code class="language-math math-inline">P(\alpha) = 0</code> by <code class="language-math math-inline">\alpha</code>. The two descriptions therefore pick out the same nonzero couplings, so the cubic loses no information about the fixed point.</p>
@@ -82,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:em-coupling-fixed-point</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that $\alpha_{EM}$ is a root of the self-consistent fixed-point cubic (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-projection</li><li>papers/quantum-observable-universe/blocks/prop-photon-ir-zero-mode-bring</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-projection</li><li>papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root</dd>
 <dt>text</dt><dd>em-coupling-fixed-point-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

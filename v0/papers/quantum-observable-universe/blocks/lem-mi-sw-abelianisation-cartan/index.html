@@ -22,7 +22,7 @@
   ],
   "label": "lem:mi-sw-abelianisation-cartan",
   "kind": "lemma",
-  "title": "Cartan reduction recovers the SW differential",
+  "title": "Cartan reduction: weight split of the SU(2) connection on the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/rem-weight-space-decomposition",
@@ -38,8 +38,9 @@
     "exceptional-divisor",
     "spectral-curve"
   ],
-  "leanRef": "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.CartanSplit.mi_sw_cartan_weight_split",
   "text": "mi-sw-abelianisation-cartan.md",
+  "leanSource": "mi-sw-abelianisation-cartan.lean",
   "provenance": "authored"
 }
 </script>
@@ -74,25 +75,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:mi-sw-abelianisation-cartan">en/quantum-observable-universe/#lem:mi-sw-abelianisation-cartan</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Lemma</span> <strong>Cartan reduction recovers the SW differential.</strong> Let <code class="language-math math-inline">\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> at a branch point <code class="language-math math-inline">z_c</code> (<a href="../../../../../en/quantum-observable-universe/#rem:brings-smoothness">Bring's surface smoothness</a>). Let <code class="language-math math-inline">\nabla_A</code> be the <code class="language-math math-inline">\mathrm{SU}(2)</code>-connection of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass identity</a> restricted to <code class="language-math math-inline">\mathcal{S}_c</code>. Then:</p>
+<p><span class="fa-block-kind">Lemma</span> <strong>Cartan reduction: weight split of the SU(2) connection on the exceptional divisor.</strong> Let <code class="language-math math-inline">\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> at a branch point <code class="language-math math-inline">z_c</code> (<a href="../../../../../en/quantum-observable-universe/#rem:brings-smoothness">Bring's surface smoothness</a>). Let <code class="language-math math-inline">\nabla_A</code> be the <code class="language-math math-inline">\mathrm{SU}(2)</code>-connection of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass identity</a> restricted to <code class="language-math math-inline">\mathcal{S}_c</code>, and suppose the principal <code class="language-math math-inline">\mathrm{SU}(2)</code>-bundle is trivial over <code class="language-math math-inline">\mathcal{S}_c</code>, with a trivialisation fixed. Then:</p>
 <ol>
 <li>
-<p>The principal <code class="language-math math-inline">\mathrm{SU}(2)</code>-bundle trivialises over <code class="language-math math-inline">\mathcal{S}_c</code> (because <code class="language-math math-inline">\pi_1(\mathrm{SU}(2)) = 0</code> classifies every <code class="language-math math-inline">\mathrm{SU}(2)</code>-bundle over <code class="language-math math-inline">S^2</code>). Thus <code class="language-math math-inline">\nabla_A</code> reduces to an <code class="language-math math-inline">\mathfrak{su}(2)</code>-valued <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">A|_{\mathcal{S}_c}</code>.</p>
+<p><code class="language-math math-inline">\nabla_A</code> is given by a single <code class="language-math math-inline">\mathfrak{su}(2)</code>-valued <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">A|_{\mathcal{S}_c}</code> on <code class="language-math math-inline">\mathcal{S}_c</code>, determined by the trivialisation up to gauge.</p>
 </li>
 <li>
-<p>Under the weight-space decomposition (<a href="../../../../../en/quantum-observable-universe/#rem:weight-space-decomposition">weight space decomposition</a>), the restriction splits as</p>
+<p>Under the weight-space decomposition (<a href="../../../../../en/quantum-observable-universe/#rem:weight-space-decomposition">weight space decomposition</a>), the restriction splits uniquely as</p>
 <pre><code class="language-math math-display">  A\big|_{\mathcal{S}_c}
     = A^0 \otimes H \;+\;
       A^+ \otimes E_+ \;+\;
       A^- \otimes E_-,</code></pre>
-<p>with <code class="language-math math-inline">H, E_\pm</code> the standard generators of <code class="language-math math-inline">\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}</code> (the decomposition uses the complexified form) and <code class="language-math math-inline">A^0</code> a <code class="language-math math-inline">\mathrm{U}(1)</code>-valued <code class="language-math math-inline">1</code>-form.</p>
-</li>
-<li>
-<p>Suppose that, in the trivialising gauge of item 1, the off-diagonal components vanish, <code class="language-math math-inline">A^\pm = 0</code>, and the Cartan component is given by the Higgs-field eigenvalue <code class="language-math math-inline">X</code> on one chosen sheet of the colour cubic over <code class="language-math math-inline">\mathcal{S}_c</code> (a relation between <code class="language-math math-inline">\nabla_A</code> and the Higgs field, such as a Hitchin-type equation, which this lemma does not derive). Then the Cartan component provides the Seiberg--Witten differential:</p>
-<pre><code class="language-math math-display">  A^0 = X\, dz = \lambda_{\mathrm{SW}}.</code></pre>
-<p>Here <code class="language-math math-inline">X</code> is the color coordinate cut out as the Higgs-field eigenvalue on the chosen sheet of the spectral curve (<a href="../../../../../en/quantum-observable-universe/#rem:color-bundles">color bundles</a>); the cubic has three sheets over <code class="language-math math-inline">\mathcal{S}_c</code>, and the choice is part of the hypothesis. The identity holds only in the trivialising gauge of item 1; the Cartan component of a connection form is not gauge-invariant.</p>
+<p>with <code class="language-math math-inline">H, E_\pm</code> the standard generators of <code class="language-math math-inline">\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}</code> (the decomposition uses the complexified form) and complex-valued <code class="language-math math-inline">1</code>-forms <code class="language-math math-inline">A^0, A^\pm</code>. Because <code class="language-math math-inline">A</code> takes values in <code class="language-math math-inline">\mathfrak{su}(2)</code>, <code class="language-math math-inline">A^0</code> is purely imaginary, a <code class="language-math math-inline">\mathfrak{u}(1)</code>-valued <code class="language-math math-inline">1</code>-form, and <code class="language-math math-inline">A^- = -\overline{A^+}</code>.</p>
 </li>
 </ol>
+<p>The triviality assumed here holds for every principal <code class="language-math math-inline">\mathrm{SU}(2)</code>-bundle over the sphere, and the Seiberg--Witten differential can be the Cartan component only of a complexified, <code class="language-math math-inline">\mathfrak{sl}_2(\mathbb{C})</code>-valued connection, under a further hypothesis, since <code class="language-math math-inline">A^0</code> itself is purely imaginary; both are discussed in <a href="../../../../../en/quantum-observable-universe/#rem:mi-sw-cartan-seiberg-witten">the Cartan reduction remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -102,12 +99,13 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>lem:mi-sw-abelianisation-cartan</dd>
 <dt>kind</dt><dd>lemma</dd>
-<dt>title</dt><dd>Cartan reduction recovers the SW differential</dd>
+<dt>title</dt><dd>Cartan reduction: weight split of the SU(2) connection on the exceptional divisor</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-brings-smoothness</li><li>papers/quantum-observable-universe/blocks/rem-weight-space-decomposition</li><li>papers/quantum-observable-universe/blocks/rem-color-bundles</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-mi-sw-abelianisation-cartan</dd>
 <dt>tags</dt><dd><ul><li>seiberg-witten</li><li>abelianisation</li><li>cartan-reduction</li><li>exceptional-divisor</li><li>spectral-curve</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction</dd>
+<dt>leanRef</dt><dd>qou:QOU.ArchimedeanUniverse.CartanSplit.mi_sw_cartan_weight_split</dd>
 <dt>text</dt><dd>mi-sw-abelianisation-cartan.md</dd>
+<dt>leanSource</dt><dd>mi-sw-abelianisation-cartan.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:frobenius-gram-matrix-spectra</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frobenius-gram-matrix-spectra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-gram-matrix-spectra",
+  "kind": "remark",
+  "title": "Rank, spectra and signatures of the $H_3(q)$ Gram matrix",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+  "tags": [
+    "gram-matrix",
+    "markov-trace",
+    "signature",
+    "star-pairing"
+  ],
+  "text": "frobenius-gram-matrix-spectra.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-frobenius-gram-matrix-spectra/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:frobenius-gram-matrix-spectra</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-frobenius-gram-matrix-spectra</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:frobenius-gram-matrix-spectra">en/quantum-observable-universe/#rem:frobenius-gram-matrix-spectra</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Rank, spectra and signatures of the <code class="language-math math-inline">H_3(q)</code> Gram matrix.</strong> Over a field, a nonzero leading <code class="language-math math-inline">5 \times 5</code> minor gives <code class="language-math math-inline">G</code> rank at least <code class="language-math math-inline">5</code>, and the antisymmetriser in the kernel gives rank at most <code class="language-math math-inline">5</code>. So at the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> the radical of the bilinear pairing is exactly the line of the <code class="language-math math-inline">q</code>-antisymmetriser, the <code class="language-math math-inline">(1^3)</code> Wedderburn block on which <code class="language-math math-inline">y_{(1^3)} = 0</code>, and the pairing is non-degenerate on the five-dimensional quotient <code class="language-math math-inline">\mathrm{TL}_3(q)</code>.</p>
+<p>Any statement about the <strong>signature</strong> must name its pairing. Put</p>
+<pre><code class="language-math math-display">  a(q) = \frac{q^4+q^2+1}{(q^2+1)^2}, \qquad b(q) = \frac{q^8+q^6+2q^4+q^2+1}{q^2+1}.</code></pre>
+<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the characteristic polynomial of the bilinear Gram matrix <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j)</code> factors as <code class="language-math math-inline">\lambda(\lambda - a)^3(\lambda + a)(\lambda - b)</code>, so its eigenvalues are <code class="language-math math-inline">0</code>, <code class="language-math math-inline">a</code> (three times), <code class="language-math math-inline">-a</code> and <code class="language-math math-inline">b</code>, and the bilinear pairing is indefinite. The star pairing <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j^*)</code>, where the Hecke star <code class="language-math math-inline">T_w^* = T_{w^{-1}}</code> exchanges <code class="language-math math-inline">L_+ \leftrightarrow L_-</code> on this basis, interchanges the columns of <code class="language-math math-inline">L_+</code> and <code class="language-math math-inline">L_-</code>; its characteristic polynomial factors as <code class="language-math math-inline">\lambda(\lambda - a)^4(\lambda - b)</code>, and it is positive semidefinite of signature <code class="language-math math-inline">(5,0,1)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:markov-gram-star-positive">the star form</a>). What survives both pairings is the single null direction.</p>
+<p>At the paper's working value <code class="language-math math-inline">q_0</code> the bilinear spectrum is <code class="language-math math-inline">(-0.75270211,\ 0,\ +0.75270211^{\times 3},\ +4.23033923)</code>, the values of <code class="language-math math-inline">-a, 0, a, b</code> there. The star form has eigenvalues <code class="language-math math-inline">0</code>, <code class="language-math math-inline">0.752702</code> (four times) and <code class="language-math math-inline">4.230339</code>; the repeated value <code class="language-math math-inline">a(q_0) = 0.75270211325196540159</code> is the <code class="language-math math-inline">T = 1</code> isospin projector scalar, and the zero eigenvalue is the <code class="language-math math-inline">(1^3)</code> block. These characteristic polynomials and decimals are computed, not formalised.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix-spectra.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix-spectra.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:frobenius-gram-matrix-spectra</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Rank, spectra and signatures of the $H_3(q)$ Gram matrix</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li><li>papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</dd>
+<dt>tags</dt><dd><ul><li>gram-matrix</li><li>markov-trace</li><li>signature</li><li>star-pairing</li></ul></dd>
+<dt>text</dt><dd>frobenius-gram-matrix-spectra.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -27,7 +27,9 @@
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [
-    "references/kashaev1997"
+    "references/kashaev1997",
+    "references/martelli2016",
+    "references/thurston1978"
   ],
   "tags": [
     "photon",
@@ -77,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <em>Let <code class="language-math math-inline">\gamma = c_0\,\mathbf{1} + \sum_{i=1}^{n-1} \phi_i\, \sigma_i^{\epsilon_i}</code>, with <code class="language-math math-inline">\epsilon_i \in \{\pm 1\}</code>, be a degree-one element of <code class="language-math math-inline">H_n(q)</code>. Every braid word in the support of <code class="language-math math-inline">\gamma</code> has a non-hyperbolic closure: <code class="language-math math-inline">\overline{\mathbf{1}}</code> is the <code class="language-math math-inline">n</code>-component unlink and <code class="language-math math-inline">\overline{\sigma_i^{\pm 1}}</code> is the <code class="language-math math-inline">(n-1)</code>-component unlink. Hence the hyperbolic volume vanishes word by word:</em></p>
 <pre><code class="language-math math-display">  \mathrm{Vol}\bigl(\overline{w}\bigr) \;=\; 0
   \qquad \text{for every word } w \in \{\mathbf{1}, \sigma_1^{\pm 1}, \dots, \sigma_{n-1}^{\pm 1}\}.</code></pre>
-<p><em>The volume is a function on braid words, not a linear map on <code class="language-math math-inline">H_n(q)</code>. No linear map on <code class="language-math math-inline">H_n(q)</code> agrees with the hyperbolic volume on all braid words, so the statement does not extend to a volume of the element <code class="language-math math-inline">\gamma</code> itself.</em></p>
+<p><em>The volume is a function on braid words, not a linear map on <code class="language-math math-inline">H_n(q)</code>. For <code class="language-math math-inline">n \ge 3</code>, no linear map on <code class="language-math math-inline">H_n(q)</code> agrees with the hyperbolic volume on all braid words, so the statement does not extend to a volume of the element <code class="language-math math-inline">\gamma</code> itself.</em></p>
 <p><em>The same holds for a <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> <code class="language-math math-inline">\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q)</code>. Its support words are <code class="language-math math-inline">\mathbf{1}, \sigma_0, \sigma_1, \sigma_0\sigma_1^{-1}</code>. They close to the three-component unlink, the two-component unlink (twice) and the unknot. The vertex word <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> uses each generator once, so its closure is the unknot. Every support word of a photon therefore has volume <code class="language-math math-inline">0</code>. The degree-one element above is not a photon, because it has no vertex term. On one strand pair with all <code class="language-math math-inline">\epsilon_i = +1</code> and <code class="language-math math-inline">c_0 = 1</code> it is the photon's specialisation <code class="language-math math-inline">\varphi_{01} = 0</code>.</em></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
@@ -90,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>lemma</dd>
 <dt>title</dt><dd>Braid words of a degree-one element have non-hyperbolic closures</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</dd>
-<dt>cites</dt><dd>references/kashaev1997</dd>
+<dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/martelli2016</li><li>references/thurston1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>photon</li><li>masslessness</li><li>degree-one</li><li>archimedean</li><li>unknot</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Photon.linearVol_eq_zero_of_mem_span</dd>
 <dt>text</dt><dd>degree-one-braid-trivial-volume.md</dd>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uirq",
+  "dcterms:title": "Render QA on the published site: broken pages, leaked markers, failed loads",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:45:00Z",
+  "dcterms:modified": "2026-12-11T14:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uirq--render-qa-on-the-published-site-broken-pages-leake.md"
+  },
+  "dcterms:description": "Owner, 2026-12-11 14:25Z (card tap in project thread \"Plan the UI milestone\"): \"The qou site (all of it)\" on \"Which UI should the UI milestone cover?\". Survey of gh-pages and Actions at 14:30-14:45Z the same day.\n\nOne QA pass over the built site, run post-merge (warn-only, per the gate rule), that reports: pages that fail to hydrate (the \"loading...\" the owner saw 2026-12-01), blocks whose IRI page is missing (qou-ur83 promised one per block), margin markers leaking into titles (qou-k8q6), unresolved `:val[...]` values (qou-h59j), dead internal links, and missing translations per locale (ar es fr ru zh). Output one page under `/en/qa/` with counts and a ratchet so the counts only go down."
+}

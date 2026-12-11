@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s4xp",
+  "dcterms:title": "Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s4xp--construct-the-chern-simons-level-decomposition-phi.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the toy inhabitants `csFaithfulOfGeometric`, `csFaithful_4_1`, `csFaithful_5_2`, `csFaithful_B3` (a hand-chosen geometric series (vol/2)(1/2)^n) made the conjecture look settled; they are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The structure `CSEvaluationFaithful` stays (TowerHeightAttack uses it) but its decomposition is arbitrary data. Open-work work item: qou-w23g; related defect: qou-1vu3.\n\nMissing object: the level-n Chern–Simons period contribution Phi_n(K) attached to the Yekutieli obstruction tower, as a definition.\n\nDone when: faithfulness (kappa_n nonzero implies Phi_n(K) nonzero) is a named Prop on that decomposition."
+}

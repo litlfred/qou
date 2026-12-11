@@ -12,12 +12,12 @@
   }
  ],
  "current": {
-  "pages": 81345,
+  "pages": 81356,
   "counts": {
    "siteNav": 0,
-   "search": 73602,
-   "navbarRow": 73602,
-   "rail": 76289,
+   "search": 73613,
+   "navbarRow": 73613,
+   "rail": 76300,
    "translationMeta": 2495
   },
   "dirs": [
@@ -63,13 +63,13 @@
   ]
  },
  "candidate": {
-  "pages": 81347,
+  "pages": 81556,
   "counts": {
    "siteNav": 0,
-   "search": 73604,
-   "navbarRow": 73604,
-   "rail": 76291,
-   "translationMeta": 2489
+   "search": 73799,
+   "navbarRow": 73799,
+   "rail": 76487,
+   "translationMeta": 2501
   },
   "dirs": [
    "about",
@@ -97,6 +97,7 @@
    "simulators",
    "skill",
    "speculative-open-problems",
+   "todo-items",
    "tools",
    "translationSource",
    "unital-groebner-bases",

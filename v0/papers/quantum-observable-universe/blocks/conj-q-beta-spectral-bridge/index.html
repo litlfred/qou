@@ -24,13 +24,15 @@
   "kind": "conjecture",
   "title": "$\\mathfrak{Q}_\\beta$ spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
   ],
   "cites": [
     "references/wenzl1988",
     "references/jones1985"
   ],
   "tags": [
+    "refuted",
     "q-beta",
     "spectral-bridge",
     "basis-change",
@@ -39,7 +41,7 @@
     "beta-decay",
     "prediction"
   ],
-  "leanRef": "qou:QOU.Interactions.q_beta_spectral_bridge",
+  "leanRef": "qou:QOU.Interactions.CorrectedReadout.bridge_refuted",
   "text": "q-beta-spectral-bridge.md",
   "leanSource": "q-beta-spectral-bridge.lean",
   "provenance": "authored"
@@ -76,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:q-beta-spectral-bridge">en/quantum-observable-universe/#conj:q-beta-spectral-bridge</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases.</strong> <strong>Conditional on Borromean quark conjecture.</strong></p>
+<p><span class="fa-block-kind">Conjecture</span> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases.</strong> <strong>Refuted as stated (2026-12-11).</strong> With the second-row skein readout of <a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">the transfer-matrix proposition</a>, Form B is <code class="language-math math-inline">4\ln q \cdot E_0/z</code> and the ratio <code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{A}}/\mathfrak{Q}_\beta^{\mathrm{B}}</code> tends to <code class="language-math math-inline">\tfrac14</code> as <code class="language-math math-inline">q \to 1</code>, not to <code class="language-math math-inline">1</code>. The statement below is kept as it was conjectured; the refutation follows it. This is a scope-limited negative: it concerns this pair of normalisations, not the ingredients.</p>
 <p><em>Let <code class="language-math math-inline">\mathcal{B}_n</code> be the canonical free-neutron braid word with single wrap <code class="language-math math-inline">A = 1</code>. Let <code class="language-math math-inline">q = q_0</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> and <code class="language-math math-inline">h := q - q^{-1}</code>. Define the Markov–Jones parameter as:</em></p>
 <pre><code class="language-math math-display">  z \;:=\; \frac{q^{3}}{q^{2}+1} \;=\; \frac{q^{2}}{[2]_q}.</code></pre>
 <p><em>Write <code class="language-math math-inline">E_0 := m_e/(q(q-1))</code> for the single-tick energy scale. Let:</em></p>
@@ -95,6 +97,21 @@ addEventListener("DOMContentLoaded", () => {
   \ln\!\frac{V_{\mathrm{pp}}}{V_{\mathrm{nn}}} \cdot \frac{E_0}{z}
   \cdot \Bigl(1 + \tfrac{(z-1)\,h}{2} + O(h^2)\Bigr).</code></pre>
 <p><em>The remainder at depth <code class="language-math math-inline">N</code> in the brane-tower truncation decays exponentially.</em></p>
+<h2>Refutation</h2>
+<p>The traced volume of a single crossing factor <code class="language-math math-inline">\sigma + d</code> is its Markov trace, read off the second row of <code class="language-math math-inline">T = \begin{pmatrix} h + d &#x26; 1 \\ 1 &#x26; d \end{pmatrix}</code>: <code class="language-math math-inline">\hat V = z \cdot 1 + d</code>. Hence</p>
+<pre><code class="language-math math-display">  \hat V_{\mathrm{pp}} = z = \frac{q^4}{q(q^2+1)},
+  \qquad
+  \hat V_{\mathrm{nn}} = z - h = \frac{1}{q(q^2+1)},
+  \qquad
+  \hat V_{\mathrm{mix}} = z - \tfrac{h}{2} = \frac{q^4+1}{2q(q^2+1)},</code></pre>
+<p>so <code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}} = \mathrm{tr}(\sigma)/\mathrm{tr}(\sigma^{-1}) = q^4</code> exactly, and <code class="language-math math-inline">\ln(V_{\mathrm{pp}}/V_{\mathrm{nn}}) = 4 \ln q</code>. Then</p>
+<pre><code class="language-math math-display">  \frac{\mathfrak{Q}_\beta^{\mathrm{A}}}{\mathfrak{Q}_\beta^{\mathrm{B}}}
+  \;=\;
+  \frac{z\,h\,(2-h)}{8 \ln q}
+  \;=\;
+  \tfrac14 + \tfrac14\,t - \tfrac1{12}\,t^2 + O(t^3),
+  \qquad t = \ln q,</code></pre>
+<p>whose value at <code class="language-math math-inline">q = 1</code> is <code class="language-math math-inline">\tfrac14</code>, while the conjectured bridge has value <code class="language-math math-inline">1</code> there. At <code class="language-math math-inline">q = q_0</code> the ratio is <code class="language-math math-inline">0.2748</code>, against the conjectured <code class="language-math math-inline">1 + (z-1)h/2 = 0.9595</code>; the gap <code class="language-math math-inline">0.685</code> exceeds the stated <code class="language-math math-inline">O(h^2)</code> tolerance <code class="language-math math-inline">h^2 = 0.0437</code>. The old value <code class="language-math math-inline">1 + zh</code> for <code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}}</code> came from reading the first column, which counts one crossing too many. The bridge phase <code class="language-math math-inline">(z-1)h/2</code> has no counterpart in the corrected ratio. No renormalisation of Form B is adopted here; changing <code class="language-math math-inline">E_0/z</code> to restore agreement would be a new definition.</p>
 </div>
 
 </section>
@@ -104,10 +121,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:q-beta-spectral-bridge</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>$\mathfrak{Q}_\beta$ spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic</li><li>papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/jones1985</li></ul></dd>
-<dt>tags</dt><dd><ul><li>q-beta</li><li>spectral-bridge</li><li>basis-change</li><li>markov-parameter</li><li>eigenfunction-dampening</li><li>beta-decay</li><li>prediction</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Interactions.q_beta_spectral_bridge</dd>
+<dt>tags</dt><dd><ul><li>refuted</li><li>q-beta</li><li>spectral-bridge</li><li>basis-change</li><li>markov-parameter</li><li>eigenfunction-dampening</li><li>beta-decay</li><li>prediction</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Interactions.CorrectedReadout.bridge_refuted</dd>
 <dt>text</dt><dd>q-beta-spectral-bridge.md</dd>
 <dt>leanSource</dt><dd>q-beta-spectral-bridge.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -77,14 +77,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>The Skein polynomial of a nuclear configuration <code class="language-math math-inline">\mathcal{N}(p, n)</code> is positive,</em></p>
 <pre><code class="language-math math-display">  P_{\mathcal{N}(p,n)}(q)  >  0,</code></pre>
 <p><em>when, for each generator <code class="language-math math-inline">i = 0, \ldots, A-2</code>, the traced volume is positive,</em></p>
+<pre><code class="language-math math-display">  \hat{V}_i(q)  >  0
+  \qquad (i = 0, \ldots, A-2),</code></pre>
+<p><em>where <code class="language-math math-inline">\hat{V}_i = z \cdot M_{21}^{(i)} + M_{22}^{(i)}</code> is the traced volume of generator <code class="language-math math-inline">\sigma_i</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">transfer matrix</a>), <code class="language-math math-inline">P = \prod_i \hat{V}_i</code>, and <code class="language-math math-inline">k_i = A-1-i</code>. For a chain of one crossing type, <code class="language-math math-inline">M^{(i)} = T^{k_i}</code> is a power of a single crossing matrix <code class="language-math math-inline">T</code>, whose eigenvalues <code class="language-math math-inline">\lambda_\pm</code> are real and opposite in sign (<code class="language-math math-inline">\det T &#x3C; 0</code>), and the traced volume is a sum of two eigenvalue powers,</em></p>
 <pre><code class="language-math math-display">  \hat{V}_i(q) = 
   c_+^{(i)}\lambda_+^{k_i}
   + 
-  c_-^{(i)}\lambda_-^{k_i}
-   >  0
-  \qquad (i = 0, \ldots, A-2),</code></pre>
-<p><em>where <code class="language-math math-inline">\hat{V}_i = z \cdot M_{11}^{(i)} + M_{21}^{(i)}</code> is the traced volume of generator <code class="language-math math-inline">\sigma_i</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">transfer matrix</a>), <code class="language-math math-inline">P = \prod_i \hat{V}_i</code>, the transfer-matrix eigenvalues <code class="language-math math-inline">\lambda_\pm</code> are real and opposite in sign (<code class="language-math math-inline">\det T &#x3C; 0</code>), and <code class="language-math math-inline">k_i = A-1-i</code>.</em></p>
-<p>Positivity of every <code class="language-math math-inline">\hat{V}_i</code> is sufficient for <code class="language-math math-inline">P > 0</code> but not necessary, and it is not automatic: it is a condition on the coefficients <code class="language-math math-inline">c_\pm^{(i)}</code>. Separately from <code class="language-math math-inline">P</code>, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the <code class="language-math math-inline">q</code>-deformed finiteness inequality</p>
+  c_-^{(i)}\lambda_-^{k_i}.</code></pre>
+<p>Positivity of every <code class="language-math math-inline">\hat{V}_i</code> is sufficient for <code class="language-math math-inline">P > 0</code> but not necessary, and it is not automatic: for a chain of one crossing type it is a condition on the coefficients <code class="language-math math-inline">c_\pm^{(i)}</code>. Separately from <code class="language-math math-inline">P</code>, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the <code class="language-math math-inline">q</code>-deformed finiteness inequality</p>
 <pre><code class="language-math math-display">  \boxed{[A-1]_q!  >  [2]_q^{A-1}},
   \qquad
   [n]_q! = \prod_{k=1}^{n} [k]_q,

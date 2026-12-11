@@ -61,88 +61,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-skein-polynomial-transfer-matrix</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:skein-polynomial-transfer-matrix">en/quantum-observable-universe/#prf:skein-polynomial-transfer-matrix</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the nuclear Skein polynomial as a transfer matrix product in <code class="language-math math-inline">q</code>.</strong> Each crossing contributes a <code class="language-math math-inline">2 \times 2</code> transfer matrix whose entries are Laurent polynomials of exponent at most one in absolute value, so a product of <code class="language-math math-inline">k</code> of them has exponents in <code class="language-math math-inline">[-k, k]</code>. The traced volume at each generator adds the Markov parameter, which contributes a fixed shift and a factor <code class="language-math math-inline">q^2 + 1</code> in the denominator. Adding up the spans over the generators gives the bound.</p>
-<p>The Iwahori--Hecke algebra <code class="language-math math-inline">H_A(q)</code> is defined over the ring
-<code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>.  Each crossing factor
-<code class="language-math math-inline">C_{ij} = c_j \sigma_i + d_j</code> has coefficients <code class="language-math math-inline">(c_j, d_j)</code>
-in <code class="language-math math-inline">\mathbb{Z}[\tfrac12][q^{\pm 1}]</code> (the factor <code class="language-math math-inline">\tfrac12</code> enters only
-through the mixed crossing):</p>
-<table>
-<thead>
-<tr>
-<th>Pair type</th>
-<th><code class="language-math math-inline">c_j</code></th>
-<th><code class="language-math math-inline">d_j</code></th>
-<th>Hecke element</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code></td>
-<td><code class="language-math math-inline">1</code></td>
-<td><code class="language-math math-inline">0</code></td>
-<td><code class="language-math math-inline">\sigma</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\mathfrak{n}</code>-<code class="language-math math-inline">\mathfrak{n}</code></td>
-<td><code class="language-math math-inline">1</code></td>
-<td><code class="language-math math-inline">-(q - q^{-1})</code></td>
-<td><code class="language-math math-inline">\sigma^{-1} = \sigma - (q - q^{-1})</code></td>
-</tr>
-<tr>
-<td>mixed</td>
-<td><code class="language-math math-inline">1</code></td>
-<td><code class="language-math math-inline">-\frac{1}{2}(q - q^{-1})</code></td>
-<td><code class="language-math math-inline">\frac{1}{2}(\sigma + \sigma^{-1})</code></td>
-</tr>
-</tbody>
-</table>
-<p>The coefficients <code class="language-math math-inline">(1, -(q - q^{-1}))</code> for nn crossings are forced by the
-Hecke inverse relation <code class="language-math math-inline">\sigma^{-1} = \sigma - (q - q^{-1})</code>: since
-<code class="language-math math-inline">(c\sigma + d)\sigma = c + (c(q - q^{-1}) + d)\sigma</code>, the equation
-<code class="language-math math-inline">(c\sigma + d)\sigma = 1</code> has the unique solution <code class="language-math math-inline">c = 1</code>,
-<code class="language-math math-inline">d = -(q - q^{-1})</code>.  For the
-<code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code> and <code class="language-math math-inline">\mathfrak{n}</code>-<code class="language-math math-inline">\mathfrak{n}</code> crossings
-the transfer matrix below has <code class="language-math math-inline">\det T_j = -1</code>, a consequence of the Hecke
-relation <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code>, which forces the eigenvalues
-<code class="language-math math-inline">q, -q^{-1}</code> of <code class="language-math math-inline">\sigma</code> (and of <code class="language-math math-inline">\sigma^{-1}</code>) with product <code class="language-math math-inline">-1</code>. For the
-mixed crossing <code class="language-math math-inline">\det T_j = -1 - \tfrac14 (q - q^{-1})^2</code>. The degree bound
-below does not use the determinant.</p>
-<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> at each crossing:</p>
-<pre><code class="language-math math-display">  T_j(q) = 
-  \begin{pmatrix}
-    c_j(q - q^{-1}) + d_j &#x26; c_j \\
-    c_j &#x26; d_j
-  \end{pmatrix}
-   \in  \mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])</code></pre>
-<p>has entries that are Laurent polynomials in <code class="language-math math-inline">q</code> with exponents in
-<code class="language-math math-inline">[-1, 1]</code>.  The
-product of <code class="language-math math-inline">k_i = A - i - 1</code> such matrices at generator <code class="language-math math-inline">\sigma_i</code>:</p>
-<pre><code class="language-math math-display">  M_i(q) =  \prod_{j=i+1}^{A-1} T_j(q)
-   \in  \mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])</code></pre>
-<p>has entries that are Laurent polynomials in <code class="language-math math-inline">q</code> with exponents in
-<code class="language-math math-inline">[-k_i, k_i]</code>.
-The traced volume:</p>
-<pre><code class="language-math math-display">  \hat{V}_i(q) =  z(q) \cdot (M_i)_{11}(q) + (M_i)_{21}(q)</code></pre>
-<p>is, with <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</p>
-<pre><code class="language-math math-display">  \hat{V}_i(q) = \frac{q^3 (M_i)_{11}(q) + (q^2+1)(M_i)_{21}(q)}{q^2+1},</code></pre>
-<p>a quotient of a Laurent polynomial with exponents in
-<code class="language-math math-inline">[-k_i, k_i + 3]</code> by <code class="language-math math-inline">q^2 + 1</code>.  The denominator does not cancel in
-general (for one <code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code> crossing,
-<code class="language-math math-inline">\hat{V}_0 = (q^4+1)/(q^2+1)</code>).</p>
-<p>The product <code class="language-math math-inline">P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)</code> is
-therefore a rational function whose denominator divides
-<code class="language-math math-inline">(q^2+1)^{A-1}</code>, and the span of its numerator is bounded by:</p>
-<pre><code class="language-math math-display">  \operatorname{span} N_{\mathcal{N}}
-   \leq 
-  \sum_{i=0}^{A-2} (2k_i + 3)
-  = 
-  2 \cdot \frac{A(A-1)}{2} + 3(A-1)
-  = 
-  (A-1)(A+3).</code></pre>
-<p>The computation requires exactly
-<code class="language-math math-inline">\sum_i k_i = \binom{A}{2}</code> transfer matrix multiplications
-(one per nucleon pair), and the product is kept in factored form throughout. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the nuclear Skein polynomial as a transfer matrix product in <code class="language-math math-inline">q</code>.</strong> <strong>Why a chain reduces to a row vector.</strong> In the Hecke algebra <code class="language-math math-inline">\sigma^2 = h\sigma + 1</code>, so a product of factors at one generator never leaves the span of <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma</code>. Multiplying <code class="language-math math-inline">a\sigma + b</code> on the right by one crossing factor <code class="language-math math-inline">c\sigma + d</code> gives</p>
+<pre><code class="language-math math-display">  (a\sigma + b)(c\sigma + d) = ac\,\sigma^2 + (ad + bc)\,\sigma + bd
+  = \bigl(a(ch + d) + bc\bigr)\,\sigma + (ac + bd),</code></pre>
+<p>which is the row vector <code class="language-math math-inline">(a, b)</code> times the matrix <code class="language-math math-inline">T = \begin{pmatrix} ch + d &#x26; c \\ c &#x26; d \end{pmatrix}</code>. The chain <code class="language-math math-inline">X_i</code> starts from the empty product <code class="language-math math-inline">1 = 0\cdot\sigma_i + 1</code>, the row vector <code class="language-math math-inline">(0, 1)</code>. After its <code class="language-math math-inline">k_i</code> crossings it is <code class="language-math math-inline">(0, 1)\,M_i</code>, the second row of <code class="language-math math-inline">M_i</code>; so <code class="language-math math-inline">a_i = (M_i)_{21}</code> and <code class="language-math math-inline">b_i = (M_i)_{22}</code>. The <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization theorem</a> then gives <code class="language-math math-inline">\mathrm{tr}_{\mathrm{Markov}}(\mathcal{N}) = \prod_i (z a_i + b_i)</code>. The readout is the second row, not the first column. Each <code class="language-math math-inline">T_j</code> is symmetric and the factors at one generator commute, so the first column <code class="language-math math-inline">\bigl((M_i)_{11}, (M_i)_{21}\bigr)</code> is the readout that starts from <code class="language-math math-inline">(1, 0)</code>, that is, of the chain <code class="language-math math-inline">\sigma_i X_i</code>, with one crossing too many.</p>
+<p><strong>Why the bounds hold.</strong> The entries of <code class="language-math math-inline">T_j</code> contain <code class="language-math math-inline">q^{-1}</code> through <code class="language-math math-inline">h</code>. Multiplying <code class="language-math math-inline">T_j</code> by <code class="language-math math-inline">q</code> clears it: with <code class="language-math math-inline">d_j = -e_j h</code> (<code class="language-math math-inline">e_j = 0, 1, \tfrac12</code>),</p>
+<pre><code class="language-math math-display">  q\,T_j = \begin{pmatrix} (1 - e_j)(q^2 - 1) &#x26; q \\ q &#x26; -e_j (q^2 - 1) \end{pmatrix},</code></pre>
+<p>a matrix of polynomials of degree at most <code class="language-math math-inline">2</code>. Each row-vector step multiplies by one such matrix, so it raises the degree by at most <code class="language-math math-inline">2</code>; after <code class="language-math math-inline">k_i</code> steps the scaled coefficients <code class="language-math math-inline">q^{k_i} a_i</code> and <code class="language-math math-inline">q^{k_i} b_i</code> are polynomials of degree at most <code class="language-math math-inline">2k_i</code>. Scaling all <code class="language-math math-inline">k_i</code> matrices by <code class="language-math math-inline">q</code> scales the row vector by <code class="language-math math-inline">q^{k_i}</code>, so nothing else changes. Now</p>
+<pre><code class="language-math math-display">  q^{k_i}(q^2 + 1)\,\hat{V}_i = q^3\,(q^{k_i} a_i) + (q^2 + 1)\,(q^{k_i} b_i),</code></pre>
+<p>a polynomial of degree at most <code class="language-math math-inline">2k_i + 3</code>. So <code class="language-math math-inline">\hat{V}_i</code> is that polynomial divided by <code class="language-math math-inline">q^{k_i}(q^2+1)</code>, and its numerator, as a Laurent polynomial, has span at most <code class="language-math math-inline">2k_i + 3</code>. Multiplying the <code class="language-math math-inline">A - 1</code> factors multiplies the numerators, adds their spans, and multiplies the denominators. Up to the unit <code class="language-math math-inline">q^{\sum k_i}</code> the denominator is <code class="language-math math-inline">(q^2+1)^{A-1}</code>, and the span is at most</p>
+<pre><code class="language-math math-display">  \sum_{i=0}^{A-2} (2k_i + 3) = 2\binom{A}{2} + 3(A-1) = (A-1)(A+3).</code></pre>
+<p><strong>The count.</strong> Generator <code class="language-math math-inline">\sigma_i</code> takes <code class="language-math math-inline">k_i = A - i - 1</code> transfer-matrix steps, one for each <code class="language-math math-inline">j > i</code>, so the total is <code class="language-math math-inline">\sum_i k_i = 1 + 2 + \cdots + (A-1) = \binom{A}{2}</code>, one per nucleon pair. The product stays in factored form throughout.</p>
+<p><strong>Lean.</strong> The sibling <code>SkeinTransfer</code> proves these steps over any commutative ring: <code>chain_mul_crossing</code> and <code>chain_readout</code> (the chain is <code class="language-math math-inline">a\sigma + b</code> with <code class="language-math math-inline">(a,b)</code> the row-vector readout, in any algebra with <code class="language-math math-inline">\sigma^2 = h\sigma + 1</code>), <code>readout_scale</code> (scaling the matrices by <code class="language-math math-inline">q</code> scales the readout by <code class="language-math math-inline">q^{k}</code>), <code>crossingEntries_deg2</code> (the scaled entries of the three crossing types have degree at most <code class="language-math math-inline">2</code>), and <code>skein_transfer_matrix_product</code> (the product of the numerators has degree at most <code class="language-math math-inline">(A-1)(A+3)</code>, and <code class="language-math math-inline">\sum_i k_i = \binom{A}{2}</code>). The trace factorization itself is the <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization theorem</a>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

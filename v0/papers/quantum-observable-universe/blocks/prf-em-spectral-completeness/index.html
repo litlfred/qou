@@ -62,36 +62,54 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:em-spectral-completeness">en/quantum-observable-universe/#prf:em-spectral-completeness</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Two-strand spectral completeness over a commutative ring <code class="language-math math-inline">R</code>.</strong> <em>Proof.</em>
-The braiding eigenvalue extraction
-(<a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">eigenvalue extraction</a>)
-shows that <code class="language-math math-inline">c_{A,A}</code> satisfies the Hecke minimal polynomial</p>
-<pre><code class="language-math math-display">  (c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) \;=\; 0</code></pre>
-<p>in <code class="language-math math-inline">E</code>.  The two eigenvalues <code class="language-math math-inline">q^{1/2}, -q^{-1/2}</code> are distinct
-(their difference <code class="language-math math-inline">q^{1/2} + q^{-1/2}</code> is a unit in <code class="language-math math-inline">R</code>), so the
-minimal polynomial splits over <code class="language-math math-inline">R</code> and Bezout produces orthogonal
-idempotents</p>
-<pre><code class="language-math math-display">  e_- \;=\; \frac{q^{1/2} \cdot \mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}},
-  \qquad
-  e_+ \;=\; \mathrm{id} - e_-
-      \;=\; \frac{c_{A,A} + q^{-1/2} \cdot \mathrm{id}}{q^{1/2} + q^{-1/2}},</code></pre>
-<p>and <code class="language-math math-inline">c_{A,A} = q^{1/2}\,e_+ - q^{-1/2}\,e_-</code>.  The denominator is a unit in <code class="language-math math-inline">R</code> because <code class="language-math math-inline">q - q^{-1} = (q^{1/2} - q^{-1/2})(q^{1/2} + q^{-1/2})</code> is.  These idempotents are central in <code class="language-math math-inline">E</code> since <code class="language-math math-inline">c_{A,A}</code> generates the centraliser of
-the diagonal <code class="language-math math-inline">R</code>-action by Schur--Weyl-Hecke duality.  Statement <span class="fa-cite" id="cite-208">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>
-follows from <code class="language-math math-inline">H_2(R, q) \cong E</code> being free of rank <code class="language-math math-inline">2</code> over <code class="language-math math-inline">R</code>: <code class="language-math math-inline">E</code>
-has at most two simple summands, and <code class="language-math math-inline">e_\pm</code> realise them.  The
-singlet identification <code class="language-math math-inline">V_- \cong \mathbf{1}</code> is the standard
-Schur-functor decomposition <code class="language-math math-inline">A \otimes A = S^2 A \oplus \Lambda^2 A</code>
-with <code class="language-math math-inline">\Lambda^2 A \cong \mathbf{1}</code> when <code class="language-math math-inline">A</code> is the fundamental of
-<code class="language-math math-inline">\mathrm{SU}_q(2)</code>.  Statement <span class="fa-cite" id="cite-209">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span> follows from <span class="fa-cite" id="cite-210">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> and <span class="fa-cite" id="cite-211">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>: the categorical trace is
-additive, so <code class="language-math math-inline">\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) =
-\mathrm{tr}_q(\mathrm{id}_{A \otimes A}) = (\dim_q A)^2 = [2]_q^{\,2}</code>,
-and <code class="language-math math-inline">\mathrm{tr}_q(e_\pm) = \dim_q V_\pm</code> with <code class="language-math math-inline">\dim_q V_+ = [3]_q</code>,
-<code class="language-math math-inline">\dim_q V_- = 1</code>.  This is the <code class="language-math math-inline">n = 2</code> case of the
-<a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-trace-identity">Wedderburn trace identity</a> with
-multiplicities <code class="language-math math-inline">1</code>.  The squared form <code class="language-math math-inline">(\dim_q V_\pm)^2/[2]_q!</code> does not
-sum to <code class="language-math math-inline">1</code>: it gives <code class="language-math math-inline">([3]_q^2 + 1)/[2]_q</code>, which is <code class="language-math math-inline">5</code> at <code class="language-math math-inline">q = 1</code>.
+Write <code class="language-math math-inline">\lambda_+ = q^{1/2}</code>, <code class="language-math math-inline">\lambda_- = -q^{-1/2}</code> and <code class="language-math math-inline">c = c_{A,A}</code>. The
+difference <code class="language-math math-inline">\lambda_+ - \lambda_- = q^{1/2} + q^{-1/2}</code> is a unit of <code class="language-math math-inline">R</code>, because
+<code class="language-math math-inline">(q^{1/2} + q^{-1/2})(q^{1/2} - q^{-1/2}) = q - q^{-1}</code> is one. So the idempotents
+of the statement are defined, <code class="language-math math-inline">e_+ = d\,(c - \lambda_-)</code> and <code class="language-math math-inline">e_- = d\,(\lambda_+ - c)</code>
+with <code class="language-math math-inline">d = (\lambda_+ - \lambda_-)^{-1}</code>; both are polynomials in <code class="language-math math-inline">c</code>.</p>
+<p><em>Item 1.</em> The sum <code class="language-math math-inline">e_+ + e_-</code> is <code class="language-math math-inline">d\,(\lambda_+ - \lambda_-)\,\mathrm{id} = \mathrm{id}</code>.
+The product <code class="language-math math-inline">e_+ e_-</code> is <code class="language-math math-inline">-d^2 (c - \lambda_+)(c - \lambda_-)</code>, which is zero by
+the Hecke relation (the two factors commute, being polynomials in <code class="language-math math-inline">c</code>). Then
+<code class="language-math math-inline">e_+^2 = e_+(\mathrm{id} - e_-) = e_+</code>, and likewise for <code class="language-math math-inline">e_-</code>. Every element of <code class="language-math math-inline">E</code>
+is <code class="language-math math-inline">a\,\mathrm{id} + b\,c</code> by the basis hypothesis, and <code class="language-math math-inline">\mathrm{id} = e_+ + e_-</code>,
+<code class="language-math math-inline">c = \lambda_+ e_+ + \lambda_- e_-</code> (item 3), so every <code class="language-math math-inline">x \in E</code> has coordinates
+<code class="language-math math-inline">x = \alpha e_+ + \beta e_-</code>. These coordinates are unique: a relation
+<code class="language-math math-inline">\alpha e_+ + \beta e_- = 0</code> rewritten in the basis <code class="language-math math-inline">\{\mathrm{id}, c\}</code> has
+coefficient <code class="language-math math-inline">d(\alpha - \beta)</code> on <code class="language-math math-inline">c</code>, so <code class="language-math math-inline">\alpha = \beta</code>, and then coefficient
+<code class="language-math math-inline">\alpha\, d\,(\lambda_+ - \lambda_-) = \alpha</code> on <code class="language-math math-inline">\mathrm{id}</code>, so <code class="language-math math-inline">\alpha = \beta = 0</code>.
+In coordinates, multiplication is componentwise,
+<code class="language-math math-inline">(\alpha e_+ + \beta e_-)(\gamma e_+ + \delta e_-) = \alpha\gamma\, e_+ + \beta\delta\, e_-</code>.
+This gives centrality at once, and <code class="language-math math-inline">e_\pm \neq 0</code> because their coordinates are
+<code class="language-math math-inline">(1, 0)</code> and <code class="language-math math-inline">(0, 1)</code>. For uniqueness, let <code class="language-math math-inline">f + g = \mathrm{id}</code> and <code class="language-math math-inline">fg = 0</code>. Then
+<code class="language-math math-inline">f^2 = f(\mathrm{id} - g) = f</code>. With <code class="language-math math-inline">f = \alpha e_+ + \beta e_-</code>, the equation
+<code class="language-math math-inline">f^2 = f</code> reads <code class="language-math math-inline">\alpha^2 = \alpha</code>, <code class="language-math math-inline">\beta^2 = \beta</code>. Since <code class="language-math math-inline">R</code> is an integral domain
+(a localisation of the Laurent ring <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>), <code class="language-math math-inline">\alpha, \beta \in \{0, 1\}</code>,
+so <code class="language-math math-inline">f \in \{0, e_+, e_-, \mathrm{id}\}</code>. The cases <code class="language-math math-inline">f = 0</code> and <code class="language-math math-inline">f = \mathrm{id}</code>
+(<code class="language-math math-inline">g = 0</code>) are excluded, and <code class="language-math math-inline">g = \mathrm{id} - f</code> is the other idempotent.</p>
+<p><em>Item 2.</em> In coordinates <code class="language-math math-inline">e_+ x e_+ = \alpha e_+</code> and <code class="language-math math-inline">e_- x e_- = \beta e_-</code>, so the
+corners are <code class="language-math math-inline">R e_\pm</code>. In a category that splits idempotents, complementary
+idempotents <code class="language-math math-inline">e_\pm</code> with <code class="language-math math-inline">e_+ + e_- = \mathrm{id}</code> give the direct sum of their
+images, and the endomorphisms of the image of <code class="language-math math-inline">e_\pm</code> are the corner <code class="language-math math-inline">e_\pm E e_\pm</code>.</p>
+<p><em>Item 3.</em> <code class="language-math math-inline">\lambda_+ e_+ + \lambda_- e_- = d\,\bigl(\lambda_+ (c - \lambda_-) +
+\lambda_-(\lambda_+ - c)\bigr) = d\,(\lambda_+ - \lambda_-)\,c = c</code>. If
+<code class="language-math math-inline">c\,x = \mu\,x</code> with <code class="language-math math-inline">x = \alpha e_+ + \beta e_- \neq 0</code>, comparing coordinates gives
+<code class="language-math math-inline">(\lambda_+ - \mu)\alpha = 0</code> and <code class="language-math math-inline">(\lambda_- - \mu)\beta = 0</code>; one of <code class="language-math math-inline">\alpha, \beta</code>
+is non-zero, so <code class="language-math math-inline">\mu</code> is <code class="language-math math-inline">\lambda_+</code> or <code class="language-math math-inline">\lambda_-</code> (<code class="language-math math-inline">R</code> has no zero divisors).
+Conversely <code class="language-math math-inline">c\,e_\pm = \lambda_\pm e_\pm</code>.</p>
+<p><em>Item 4.</em> The trace is <code class="language-math math-inline">R</code>-linear, so <code class="language-math math-inline">\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) =
+\mathrm{tr}_q(e_+ + e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})</code>, and the
+categorical dimension is multiplicative, <code class="language-math math-inline">\dim_q(A \otimes A) = (\dim_q A)^2 = [2]_q^{\,2}</code>.
+With <code class="language-math math-inline">[2]_v = v + v^{-1}</code> and <code class="language-math math-inline">[3]_v = v^2 + 1 + v^{-2}</code>, expanding the square gives
+<code class="language-math math-inline">[2]_v^{\,2} = v^2 + 2 + v^{-2} = [3]_v + 1</code>. Subtracting, <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code> exactly
+when <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>.</p>
+<p>In Lean the hypothesis is the structure <code>TwoStrand</code> (basis <code class="language-math math-inline">\{1, c\}</code>, the Hecke
+relation, an inverse <code class="language-math math-inline">d</code> of <code class="language-math math-inline">\lambda_+ - \lambda_-</code>), and
+<code>em_spectral_completeness_two_strand</code> proves items 1–4 over any integral domain;
+<code>half_power_bezout</code> produces <code class="language-math math-inline">d</code> from the unit <code class="language-math math-inline">q - q^{-1}</code>, and <code>qint_three_add_one</code>
+and <code>trace_singlet_iff</code> give the <code class="language-math math-inline">q</code>-integer identity of item 4.
 <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/em-spectral-completeness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/em-spectral-completeness-proof.md</a>.</p>

@@ -25,7 +25,9 @@
   "title": "Bring's surface as a concrete genus-4 curve",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/def-archimedean-condition"
+    "papers/quantum-observable-universe/blocks/def-archimedean-condition",
+    "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-brings-surface",
   "tags": [
@@ -74,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  x_1^3 + x_2^3 + x_3^3 + x_4^3 + x_5^3 = 0</code></pre>
 <p>This is a smooth curve of genus 4, yielding <code class="language-math math-inline">\chi = 2 - 2g = 2 - 8 = -6</code>. Its automorphism group is <code class="language-math math-inline">S_5</code>, acting by permutations of the five coordinates.</p>
 <p><strong>Genus 4.</strong> The lifting obstructions require only <code class="language-math math-inline">g \geq 1</code>; the value <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> comes from the six-branch-point count of the geometric descent. Riemann–Roch for the rank-2 bundle <code class="language-math math-inline">V</code> over the base curve converts it: <code class="language-math math-inline">\chi(V) = \deg(V) + \mathrm{rank}(V)(1-g) = 0 + 2(1-g)</code>, so <code class="language-math math-inline">\chi(V) = -6</code> yields <code class="language-math math-inline">g = 4</code>.</p>
-<p><strong>Minimality of Bring's surface.</strong> Among all genus-4 curves, Bring's surface is the <strong>terminal object</strong>. It has the largest automorphism group (<code class="language-math math-inline">S_5</code> has order 120), and any other genus-4 QOU maps to it. This establishes the Descartes theorem.</p>
+<p><strong>Bring's surface and the Descartes theorem.</strong> The size of the automorphism group (<code class="language-math math-inline">S_5</code> has order <code class="language-math math-inline">120</code>) is not by itself an argument that Bring's surface is terminal: a large symmetry group gives no maps from other curves, and a non-constant map between genus-<code class="language-math math-inline">4</code> curves is an isomorphism, so most genus-<code class="language-math math-inline">4</code> curves admit no map to <code class="language-math math-inline">\Sigma_4</code> at all. What is proved is in <a href="../../../../../en/quantum-observable-universe/#thm:descartes">the Descartes theorem</a>: a genus-<code class="language-math math-inline">4</code> curve carrying a faithful <code class="language-math math-inline">S_5</code>-action has a unique <code class="language-math math-inline">S_5</code>-equivariant isomorphism to <code class="language-math math-inline">\Sigma_4</code>. That the Bring QOU is terminal among Descartes universes is conditional: it assumes that the Bring QOU exists, that is, the hypotheses of <a href="../../../../../en/quantum-observable-universe/#rem:brings-is-qou-passage">Bring's surface as a QOU</a>, and that equivariant isomorphisms of base curves lift uniquely to QOU maps.</p>
 <p><strong>Concrete coordinates.</strong> Pick the affine patch <code class="language-math math-inline">x_5 = 1</code>. Then <code class="language-math math-inline">x_4 = -(x_1+x_2+x_3+1)</code> and the remaining two equations define a curve in <code class="language-math math-inline">\mathbb{C}^3</code>. At <code class="language-math math-inline">(x_1,x_2,x_3,x_4,x_5) = (1, \zeta, \zeta^2, \zeta^3, \zeta^4)</code> where <code class="language-math math-inline">\zeta = e^{2\pi i/5}</code>, all three power sums vanish.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
@@ -86,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>ex:brings-surface-concrete</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Bring's surface as a concrete genus-4 curve</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-brings-surface</li><li>papers/quantum-observable-universe/blocks/def-archimedean-condition</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-brings-surface</li><li>papers/quantum-observable-universe/blocks/def-archimedean-condition</li><li>papers/quantum-observable-universe/blocks/thm-descartes</li><li>papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-brings-surface</dd>
 <dt>tags</dt><dd><ul><li>brings-surface</li><li>genus-4</li><li>example</li></ul></dd>
 <dt>text</dt><dd>brings-surface-example.md</dd>

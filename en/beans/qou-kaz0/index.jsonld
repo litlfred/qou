@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kaz0",
+  "dcterms:title": "Formalise Hoefsmit's seminormal representation of H_n(q) in Lean (prop:hoefsmit-seminormal-form, provedIn hoefsmit1974)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:39Z",
+  "dcterms:modified": "2026-12-11T20:16:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kaz0--formalise-hoefsmits-seminormal-representation-of-h.md"
+  },
+  "dcterms:description": "prop:hoefsmit-seminormal-form is case (c): provedIn hoefsmit1974 Thm 2.2.14 (also wenzl1988 §2). Its lean.ref QOU.BraidsAndKnots.hoefsmit_seminormal_form reads the matrix-entry case split off the context class HoefsmitSeminormalContext; it is a wrapper and does not prove that the Hoefsmit matrices satisfy the Hecke and braid relations. Ring-first: work over a ring with the needed q-integers invertible, not over ℝ.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.\n\n## Done when\n\nLean defines the Hoefsmit matrices on SYT(λ) and proves the quadratic and braid relations (so they define an H_n(q)-representation), without a context class carrying the conclusion; lean.ref points at it."
+}

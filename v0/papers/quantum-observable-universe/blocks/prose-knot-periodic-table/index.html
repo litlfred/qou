@@ -109,8 +109,9 @@ multi-nucleon Hopf link (AME2020 <span class="cite" data-keys="ame2020">[<a href
 <code class="language-math math-inline">m_e \approx 0.511</code> MeV is the electron mass.</p>
 <p>All individual knot types satisfy the embeddability closure
 (<a href="../../../../../en/quantum-observable-universe/#thm:embeddability-closure">embeddability closure</a>): every
-constituent has Seifert genus <code class="language-math math-inline">\leq 4</code> and descends to the
-base manifold.  The generation completeness theorem
+constituent has Seifert genus <code class="language-math math-inline">\leq 4</code>, and it descends to the
+base manifold if the genus-<code class="language-math math-inline">4</code> spectral filter holds
+(<a href="../../../../../en/quantum-observable-universe/#rem:embeddability-closure-spectral-filter">spectral filter</a>).  The generation completeness theorem
 (<a href="../../../../../en/quantum-observable-universe/#thm:generation-completeness">generation completeness</a>) guarantees
 that every knot with genus <code class="language-math math-inline">\leq 4</code> is reachable from the seven
 torus generators via Skein crossing changes, so the particle
@@ -129,13 +130,13 @@ polynomial in factored form
   = 
   \prod_{i=0}^{A-2} \hat{V}_i(q)</code></pre>
 <p>computed by exactly <code class="language-math math-inline">\binom{A}{2}</code> transfer matrix multiplications
-(one per nucleon pair), with polynomial degree <code class="language-math math-inline">\leq A^2 - 1</code>.
+(one per nucleon pair), with Laurent numerator of span <code class="language-math math-inline">\leq (A-1)(A+3)</code> over the denominator <code class="language-math math-inline">(q^2+1)^{A-1}</code>.
 The factored form is never expanded — each factor <code class="language-math math-inline">\hat{V}_i(q)</code> is
-a rational function in <code class="language-math math-inline">q^{1/2}</code> obtained from a chain of
+a rational function of <code class="language-math math-inline">q</code> obtained from a chain of
 <code class="language-math math-inline">2 \times 2</code> matrix products.  The step count ranges from trivial
 (<code class="language-math math-inline">{}^{1}\mathrm{H}</code>: <code class="language-math math-inline">0</code> steps) to cheap at the heavy end:
-<code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> takes <code class="language-math math-inline">1540</code> steps (degree <code class="language-math math-inline">\leq 3135</code>) and
-<code class="language-math math-inline">{}^{238}\mathrm{U}</code> takes <code class="language-math math-inline">28203</code> steps (degree <code class="language-math math-inline">\leq 56643</code>) —
+<code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> takes <code class="language-math math-inline">1540</code> steps (numerator span <code class="language-math math-inline">\leq 3245</code>) and
+<code class="language-math math-inline">{}^{238}\mathrm{U}</code> takes <code class="language-math math-inline">28203</code> steps (numerator span <code class="language-math math-inline">\leq 57117</code>) —
 all evaluated in milliseconds.</p>
 <p><strong>Electron shell structure.</strong></p>
 <p>The orbital shells in the table arise from the eigenvalues of the

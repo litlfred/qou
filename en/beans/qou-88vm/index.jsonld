@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-88vm",
+  "dcterms:title": "Define the Reeb residue operator and observer trace on forms for conj:topological-charge-quantization",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:47:31Z",
+  "dcterms:modified": "2026-12-11T20:47:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-88vm--define-the-reeb-residue-operator-and-observer-trac.md"
+  },
+  "dcterms:description": "Owner card 2026-12-11 (\"Apply all\"). The Lean predicate Res_xi >> Phi = Phi held trivially at Res_xi = id and was retired to fsh-guts; the block has no Lean ref. Missing objects: the Reeb residue operator on the Frobenius-Hopf aether and the observer trace on differential forms. Done when both are defined in Lean on real objects and the quantisation statement is stated as a named def : Prop (then proved or refuted)."
+}

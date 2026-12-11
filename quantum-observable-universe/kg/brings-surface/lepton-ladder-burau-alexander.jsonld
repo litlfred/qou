@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-burau-alexander",
+  "kind": "proposition",
+  "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "alexander-polynomial",
+    "burau",
+    "three-braid",
+    "two-component-link"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau",
+  "text": "lepton-ladder-burau-alexander.md",
+  "provenance": "authored"
+}

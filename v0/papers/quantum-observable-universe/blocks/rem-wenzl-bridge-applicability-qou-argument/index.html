@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:wenzl-bridge-applicability-qou-argument</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-wenzl-bridge-applicability-qou-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:wenzl-bridge-applicability-qou-argument",
+  "kind": "remark",
+  "title": "Proof of Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
+  "text": "wenzl-bridge-applicability-qou-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-wenzl-bridge-applicability-qou-argument/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:wenzl-bridge-applicability-qou-argument</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-wenzl-bridge-applicability-qou-argument</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:wenzl-bridge-applicability-qou-argument">en/quantum-observable-universe/#rem:wenzl-bridge-applicability-qou-argument</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proof of Applicability of the Wenzl-bridge <code class="language-math math-inline">y_\lambda</code> formula in QOU: Schur--Weyl + 1-dim trace space.</strong> <em>Proof.</em> The idea is that the aether supplies one trace on every
+<code class="language-math math-inline">H_n(R, q)</code>, the categorical trace of <code class="language-math math-inline">\mathbf{C}</code> read through <code class="language-math math-inline">\tau</code>,
+and that a Markov trace with a given parameter is unique. So the Markov
+trace is this categorical trace, and its weights can be read off from
+Wenzl's formula. Steps 1 and 2 build the trace and compute its parameter,
+Step 3 gives uniqueness, Step 4 the closed form.</p>
+<p><em>Step 1 (Schur--Weyl setup).</em> Self-duality of <code class="language-math math-inline">A</code> and rigidity of
+<code class="language-math math-inline">\mathbf{C}</code> give a braided monoidal action of the
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_n</code> on <code class="language-math math-inline">V^{\otimes n}</code>,
+<code class="language-math math-inline">V = \tau(A)</code>. Tannaka--Krein reconstruction realises
+<code class="language-math math-inline">\mathbf{C} \simeq \mathbf{Rep}(H)</code>, and the braiding commutes with the
+diagonal <code class="language-math math-inline">H</code>-action, so the action factors through a surjection of the
+Hecke algebra of type <code class="language-math math-inline">A_{n-1}</code> onto the centraliser:</p>
+<pre><code class="language-math math-display">  H_n(R, q) \;\twoheadrightarrow\; \mathrm{End}_H(V^{\otimes n}).</code></pre>
+<p>For <code class="language-math math-inline">n \le 2</code> this is an isomorphism; for <code class="language-math math-inline">n \ge 3</code> and <code class="language-math math-inline">V</code> of rank <code class="language-math math-inline">2</code> it
+is the Temperley--Lieb quotient, whose kernel is the sum of the blocks
+<code class="language-math math-inline">\lambda</code> with more than two rows. Correspondingly
+<code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_{\lambda} V_\lambda^H \otimes V_\lambda^{H_n}</code>,
+the sum running over <code class="language-math math-inline">\lambda \vdash n</code> with at most two rows, where
+<code class="language-math math-inline">\dim_R V_\lambda^{H_n} = d_\lambda</code> is the Hecke irrep dimension. A trace on
+<code class="language-math math-inline">\mathrm{End}_H(V^{\otimes n})</code> pulls back along the surjection to a trace on
+<code class="language-math math-inline">H_n(R, q)</code> that vanishes on the remaining blocks.</p>
+<p><em>Step 2 (fibre-functor trace = Markov trace).</em> Let <code class="language-math math-inline">\mathrm{tr}</code> be the
+normalised categorical trace of <code class="language-math math-inline">\mathbf{C}</code> on
+<code class="language-math math-inline">\mathrm{End}_R(V^{\otimes (n+1)})</code>, read through <code class="language-math math-inline">\tau</code> and pulled back to
+<code class="language-math math-inline">H_{n+1}(R, q)</code> through the surjection of Step 1. It is a trace because the
+categorical trace is cyclic. It has the Markov property
+<code class="language-math math-inline">\mathrm{tr}(x \cdot \sigma_n) = z \cdot \mathrm{tr}(x)</code> for <code class="language-math math-inline">x \in H_n</code>:
+since <code class="language-math math-inline">x</code> does not touch the last strand, the trace may first be taken over
+that strand alone, and the partial trace of the single crossing <code class="language-math math-inline">\sigma_n</code>
+over it is a scalar multiple <code class="language-math math-inline">z</code> of the identity on the remaining strand.
+With the Hecke presentation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> on the
+rank-<code class="language-math math-inline">2</code> fundamental <code class="language-math math-inline">V</code> of quantum dimension <code class="language-math math-inline">[2]_q = q + q^{-1}</code>
+(<code class="language-math math-inline">r = 2</code>, <code class="language-math math-inline">Q = q^2</code>), this scalar is
+<code class="language-math math-inline">z = q^3/(q^2 + 1) = q^2/[2]_q</code>, which matches
+<code class="language-math math-inline">z_{\mathrm{GL}} = q\,z = Q^2(1 - Q)/(1 - Q^2)</code> in Step 4 below.</p>
+<p><em>Step 3 (uniqueness of the trace).</em> By Chlouveraki HDR Theorem 6.20
+(equivalently Juyumaya's Theorem 12 at <code class="language-math math-inline">d = 1</code>), for each value of <code class="language-math math-inline">z</code>
+there is exactly one family of linear functionals on the tower
+<code class="language-math math-inline">\{H_n(R, q)\}_{n \ge 1}</code> that is (a) a trace on each <code class="language-math math-inline">H_n</code>, (b) Markov
+with parameter <code class="language-math math-inline">z</code>, (c) compatible with the inclusions
+<code class="language-math math-inline">H_n \hookrightarrow H_{n+1}</code>, and normalised by <code class="language-math math-inline">\mathrm{tr}(1) = 1</code>
+(<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>). The categorical trace of
+Step 2 has all four properties at <code class="language-math math-inline">z = q^2/[2]_q</code>, so it is the Markov
+trace <code class="language-math math-inline">\mathrm{tr}_M</code> at that parameter. In particular <code class="language-math math-inline">\mathrm{tr}_M</code> is
+determined by <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code>, which is the first half of the
+statement.</p>
+<p><em>Step 4 (Wenzl bridge supplies the closed form).</em>  The
+<code class="language-math math-inline">g</code>-convention isomorphism <code class="language-math math-inline">g_i := q \sigma_i</code> transports
+<code class="language-math math-inline">\mathrm{tr}_M</code> on <code class="language-math math-inline">\sigma</code>-Hecke (with the framework's <code class="language-math math-inline">z</code>) to
+<code class="language-math math-inline">\mathrm{tr}_{\mathrm{GL}}</code> on <code class="language-math math-inline">g</code>-Hecke (with
+<code class="language-math math-inline">z_{\mathrm{GL}} = q \cdot z</code>).  By Wenzl 1988, the Markov trace
+on <code class="language-math math-inline">g</code>-Hecke at <code class="language-math math-inline">z_{\mathrm{GL}} = Q^r(1 - Q)/(1 - Q^r)</code> has
+weights <code class="language-math math-inline">\omega_\lambda(Q) = s_{\lambda, r}(Q)</code> given by the
+principal Schur specialisation, where <code class="language-math math-inline">Q = q^2</code>. At <code class="language-math math-inline">r = 2</code> this is the
+parameter found in Step 2, so Wenzl's trace is a normalised Markov trace
+with the same parameter, and by Step 3 it is <code class="language-math math-inline">\mathrm{tr}_M</code>. Its weights
+therefore give the Wenzl-bridge closed form
+(<a href="../../../../../en/quantum-observable-universe/#prop:y-lambda-closed-form-wenzl-bridge">Wenzl's hook-content closed form for <code class="language-math math-inline">y_\lambda</code></a>):</p>
+<pre><code class="language-math math-display">  y_\lambda \;=\;
+  \frac{s_\lambda(1, Q, Q^2, \ldots, Q^{r - 1})}
+       {\sum_{\mu \,\vdash\, n} d_\mu \cdot s_\mu(1, Q, Q^2, \ldots, Q^{r - 1})}.</code></pre>
+<p>The only inputs are the structure <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> of the
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> and the cited uniqueness theorem, so no
+parameter is chosen. The weights <code class="language-math math-inline">s_\lambda(1, Q)</code> vanish for <code class="language-math math-inline">\lambda</code> with
+more than two rows, consistent with the Temperley--Lieb quotient of Step 1.</p>
+<h2>Satisfaction of the hypotheses by the QOU aether</h2>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>QOU realisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a></td>
+<td><code class="language-math math-inline">\mathbf{C}</code> as the <a href="../../../../../en/quantum-observable-universe/#def:rigid-monoidal-category">rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a></a> of QOU</td>
+</tr>
+<tr>
+<td>Self-dual fundamental object</td>
+<td><code class="language-math math-inline">A</code> as the <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">fundamental confined particle</a>, self-dual via <code class="language-math math-inline">A^* \cong A</code> from the antipode</td>
+</tr>
+<tr>
+<td>Fibre functor</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:fibre-functor-atlas"><code class="language-math math-inline">\tau \colon \mathbf{C} \to R\text{-mod}</code></a> realising the state bundle</td>
+</tr>
+<tr>
+<td>Tannaka--Krein Hopf algebra</td>
+<td><code class="language-math math-inline">H = U_q(\mathfrak{sl}_2)</code> in the running QOU example</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V = \tau(A)</code> has <code class="language-math math-inline">q</code>-dimension <code class="language-math math-inline">[2]_q = q + q^{-1}</code> (<code class="language-math math-inline">r = 2</code>)</td>
+<td>direct from <code class="language-math math-inline">A</code> being the spin-<code class="language-math math-inline">\tfrac{1}{2}</code> representation, fixing <code class="language-math math-inline">z = q^2/[2]_q = q^3/(q^2 + 1)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:wenzl-bridge-applicability-qou-argument</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proof of Applicability of the Wenzl-bridge $y_\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou</dd>
+<dt>text</dt><dd>wenzl-bridge-applicability-qou-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

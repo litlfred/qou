@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:braid-prime-tests-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-braid-prime-tests-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-prime-tests-interpretation",
+  "kind": "remark",
+  "title": "Braid prime tests add no primality criterion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+  "cites": [
+    "references/bailliewagstaff1980"
+  ],
+  "tags": [
+    "primality",
+    "frobenius-test",
+    "two-bridge-link"
+  ],
+  "text": "braid-prime-tests-interpretation-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-braid-prime-tests-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:braid-prime-tests-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-braid-prime-tests-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:braid-prime-tests-interpretation">en/quantum-observable-universe/#rem:braid-prime-tests-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Braid prime tests add no primality criterion.</strong> For a prime <code class="language-math math-inline">p</code> with <code class="language-math math-inline">(17/p) = +1</code>, the polynomial <code class="language-math math-inline">f(x) = x^2 - 7x + 8</code> splits modulo <code class="language-math math-inline">p</code> with nonzero roots, so <code class="language-math math-inline">x^{p-1} = 1</code> in <code class="language-math math-inline">\mathbb{F}_p[x]/(f)</code>. A test that raises a <code class="language-math math-inline">2 \times 2</code> braid matrix (for example a block of a Hecke representation evaluated at an integer) to the power <code class="language-math math-inline">N \mp 1</code> modulo <code class="language-math math-inline">N</code> is therefore the Frobenius probable-prime test for its characteristic polynomial, a member of the Lucas-type family of Baillie and Wagstaff <span class="cite" data-keys="bailliewagstaff1980">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bailliewagstaff1980/">Baillie and Wagstaff 1980</a>]</span>. Part <span class="fa-cite" id="cite-136">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> of :ref[prop:braid-prime-tests-are-frobenius-tests] shows that it admits composite passes below <code class="language-math math-inline">10^5</code>; it adds no new primality criterion. A second reading, that the hyperbolic volume of the two-bridge links <code class="language-math math-inline">b(N, q)</code> detects primes, fails for a classical reason: <code class="language-math math-inline">b(N, q)</code> is a torus link, of volume zero, exactly when <code class="language-math math-inline">q \equiv \pm 1 \pmod N</code>, so a shell of links at <code class="language-math math-inline">N</code> carries volume if and only if <code class="language-math math-inline">\varphi(N) > 2</code>, a condition on the totient and not on primality.</p>
+<p><em>Braid matrices.</em> By the Cayley–Hamilton theorem, a <code class="language-math math-inline">2 \times 2</code> integer matrix <code class="language-math math-inline">M</code> of trace <code class="language-math math-inline">7</code> and determinant <code class="language-math math-inline">8</code> satisfies <code class="language-math math-inline">M^2 = 7M - 8I</code>, so its reduction modulo <code class="language-math math-inline">N</code> is a root of <code class="language-math math-inline">f</code> in the matrix algebra over <code class="language-math math-inline">\mathbb{Z}/N</code>, and the proposition gives <code class="language-math math-inline">M^{N-1} \equiv I \pmod N</code> for both composites.</p>
+<p><em>Equal length does not give equal closure.</em> The Stern–Brocot words of <code class="language-math math-inline">37/10 = [3; 1, 2, 3]</code> and <code class="language-math math-inline">41/24 = [1; 1, 2, 2, 3]</code>, read as the braids <code class="language-math math-inline">\sigma_1^{3}\sigma_2^{-1}\sigma_1^{2}\sigma_2^{-3}</code> and <code class="language-math math-inline">\sigma_1\sigma_2^{-1}\sigma_1^{2}\sigma_2^{-2}\sigma_1^{3}</code> in <code class="language-math math-inline">B_3</code>, both have length <code class="language-math math-inline">9</code>, the sum of the partial quotients. Under the representation <code class="language-math math-inline">B_3 \to \mathrm{SL}_2(\mathbb{Z})</code>, <code class="language-math math-inline">\sigma_1 \mapsto \begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}</code>, <code class="language-math math-inline">\sigma_2 \mapsto \begin{pmatrix} 1 &#x26; 0 \\ -1 &#x26; 1 \end{pmatrix}</code>, their images are <code class="language-math math-inline">\begin{pmatrix} 37 &#x26; 11 \\ 10 &#x26; 3 \end{pmatrix}</code> and <code class="language-math math-inline">\begin{pmatrix} 12 &#x26; 41 \\ 7 &#x26; 24 \end{pmatrix}</code>, of traces <code class="language-math math-inline">40</code> and <code class="language-math math-inline">36</code>. Conjugate braids have conjugate images, and the trace is a conjugacy invariant, so the two braids are not conjugate in <code class="language-math math-inline">B_3</code>. This step is computed but not formalised ring-first; bean qou-rpjz tracks it.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-interpretation-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-interpretation-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:braid-prime-tests-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Braid prime tests add no primality criterion</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests</dd>
+<dt>cites</dt><dd>references/bailliewagstaff1980</dd>
+<dt>tags</dt><dd><ul><li>primality</li><li>frobenius-test</li><li>two-bridge-link</li></ul></dd>
+<dt>text</dt><dd>braid-prime-tests-interpretation-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

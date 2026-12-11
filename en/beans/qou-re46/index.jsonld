@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-re46",
+  "dcterms:title": "Formalise Sym²(V_1) ≅ V_0 ⊕ V_2 for SU(2) in Lean (prop:sym2-adjoint-traceless-spin-two, provedIn fulton-harris1991)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:47Z",
+  "dcterms:modified": "2026-12-11T20:16:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-re46--formalise-symv-1-v-0-v-2-for-su2-in-lean-propsym2.md"
+  },
+  "dcterms:description": "prop:sym2-adjoint-traceless-spin-two is case (c): provedIn fulton-harris1991 Lecture 11 §11.2. Its lean.ref QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two checks the spin labels on an index model that encodes the decomposition as a definition; it is a wrapper.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.\n\n## Done when\n\nLean proves the decomposition of Sym² of the 3-dimensional irreducible sl_2-module into the trivial and 5-dimensional irreducibles (weight multiset argument); lean.ref points at it."
+}

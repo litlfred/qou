@@ -69,8 +69,7 @@ generator into two complementary idempotents. It makes every power of a generato
 linear expression in the generator, so a high enough power can be inverted to recover
 the generator. And it fixes the eigenvalue of <code class="language-math math-inline">\sigma_i^{2k}</code> on each block. Items 1–3
 use only this and the fact that <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> act on disjoint strand
-pairs. Item 4 and the pure trace are finite counts in Young's seminormal basis, reducing
-directly to the symmetric group <code class="language-math math-inline">S_6</code> at <code class="language-math math-inline">q = 1</code>.</p>
+pairs.</p>
 <p><strong>Item 1 (exhaustion).</strong> Each carrier <code class="language-math math-inline">\sigma_1^4, \sigma_3^6, \sigma_5^8</code> is a power
 of one of the generators, so it lies in <code class="language-math math-inline">R\langle\sigma_1, \sigma_3, \sigma_5\rangle</code>.
 The subalgebra the carriers generate therefore lies there too. No hypothesis on <code class="language-math math-inline">R</code> is
@@ -101,51 +100,9 @@ some slot contain the factor <code class="language-math math-inline">e^+(\sigma_
 Multiplying out
 <code class="language-math math-inline">\prod_{i}\bigl(e^+(\sigma_i) + e^-(\sigma_i)\bigr) = \mathbf{1}</code> gives
 <code class="language-math math-inline">\sum_{a,b,c} E_{abc} = \mathbf{1}</code>. Each <code class="language-math math-inline">E_{abc}</code> is a polynomial in the generators,
-so by item 2 it lies in <code class="language-math math-inline">\mathcal{A}_{\rm EW}</code>.</p>
-<p><strong>Item 4 (ranks).</strong> Work over <code class="language-math math-inline">\mathbb{Q}(q)</code> in
-<a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">Hoefsmit's seminormal form</a> on
-<code class="language-math math-inline">\bigoplus_{\lambda\vdash 6} V_\lambda</code>. Every matrix entry is a rational function
-whose denominator is a product of <code class="language-math math-inline">q</code>-integers <code class="language-math math-inline">[d]_q</code>. Each such factor equals <code class="language-math math-inline">d \ne 0</code>
-at <code class="language-math math-inline">q = 1</code>, so the matrices of <code class="language-math math-inline">E_{abc}</code> can be specialised at <code class="language-math math-inline">q = 1</code>. The trace of an
-idempotent matrix over a field of characteristic zero is its rank. So
-<code class="language-math math-inline">\mathrm{tr}\,E_{abc}</code> is an integer constant in <code class="language-math math-inline">\mathbb{Q}(q)</code>, and it equals its own
-value at <code class="language-math math-inline">q = 1</code>. At <code class="language-math math-inline">q = 1</code> the generators become the transpositions
-<code class="language-math math-inline">s_1, s_3, s_5</code>, and <code class="language-math math-inline">E_{abc}</code> becomes the projector onto the <code class="language-math math-inline">\chi_{abc}</code>-isotypic part
-for the subgroup <code class="language-math math-inline">S_2^3 = \langle s_1, s_3, s_5\rangle</code>, where <code class="language-math math-inline">\chi_{abc}</code> is the
-character that is trivial in the <code class="language-math math-inline">+</code> slots and the sign character in the <code class="language-math math-inline">-</code> slots.
-Hence</p>
-<pre><code class="language-math math-display">  \mathrm{rank}\,E_{abc}
-  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\sum_{\lambda\vdash 6}\chi_\lambda(g)
-  \;=\; \frac18 \sum_{g\in S_2^3}\chi_{abc}(g)\,\#\{x\in S_6 : x^2 = g\},</code></pre>
-<p>by the Frobenius–Schur count, which applies because every irreducible character of
-<code class="language-math math-inline">S_6</code> is real with indicator <code class="language-math math-inline">+1</code>. The number of square roots is <code class="language-math math-inline">76</code> for <code class="language-math math-inline">g = 1</code>. It is
-<code class="language-math math-inline">0</code> for a single transposition and for the product of all three, since the square of a
-permutation has an even number of <code class="language-math math-inline">2</code>-cycles. It is <code class="language-math math-inline">4</code> for each product of two of the transpositions: two <code class="language-math math-inline">4</code>-cycles
-square to it, and each can be paired with either choice on the remaining pair. The three
-products of two transpositions all get sign <code class="language-math math-inline">+1</code> when <code class="language-math math-inline">a = b = c</code>, which gives
-<code class="language-math math-inline">(76 + 12)/8 = 11</code>. For a mixed pattern their signs are <code class="language-math math-inline">+1, -1, -1</code> in some order,
-which gives <code class="language-math math-inline">(76 - 4)/8 = 9</code>. The total <code class="language-math math-inline">76 = \sum_\lambda f_\lambda</code> is the number of
-involutions in <code class="language-math math-inline">S_6</code>, the <code class="language-math math-inline">g = 1</code> case of the same count.</p>
-<p><strong>Pure vectors and the trace.</strong> In the seminormal basis <code class="language-math math-inline">\{v_T\}</code>, <code class="language-math math-inline">\sigma_i</code> fixes the
-line through <code class="language-math math-inline">v_T</code> exactly when <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> lie in the same row of <code class="language-math math-inline">T</code> (eigenvalue
-<code class="language-math math-inline">q</code>) or in the same column (eigenvalue <code class="language-math math-inline">-q^{-1}</code>). So the pure vectors are the standard
-tableaux of size <code class="language-math math-inline">6</code> in which each of the pairs <code class="language-math math-inline">\{1,2\}, \{3,4\}, \{5,6\}</code> shares a row
-(<code class="language-math math-inline">+</code>) or a column (<code class="language-math math-inline">-</code>). Listing them over the eleven shapes gives <code class="language-math math-inline">20</code> tableaux, with
-multiplicities</p>
-<pre><code class="language-math math-display">  {+}{+}{+}: 4,\quad {+}{+}{-}: 3,\quad {+}{-}{+}: 1,\quad {+}{-}{-}: 2,\quad
-  {-}{+}{+}: 2,\quad {-}{+}{-}: 1,\quad {-}{-}{+}: 3,\quad {-}{-}{-}: 4,</code></pre>
-<p>with the slots in the order <code class="language-math math-inline">(\sigma_1, \sigma_3, \sigma_5)</code>. Read with the slot order
-reversed, this is the list <code class="language-math math-inline">(4,2,1,3,3,1,2,4)</code> of the statement. On a pure vector of
-pattern <code class="language-math math-inline">(a,b,c)</code>, <code class="language-math math-inline">\sigma_1^4\sigma_3^6\sigma_5^8</code> acts by
-<code class="language-math math-inline">q^{\pm 4}q^{\pm 6}q^{\pm 8}</code>, with signs from <code class="language-math math-inline">a, b, c</code>. Summing gives
-<code class="language-math math-inline">4q^{\pm18}</code> from <code class="language-math math-inline">{\pm}{\pm}{\pm}</code>, <code class="language-math math-inline">2q^{\pm10}</code> from <code class="language-math math-inline">{\mp}{\pm}{\pm}</code>,
-<code class="language-math math-inline">q^{\pm 6}</code> from <code class="language-math math-inline">{\pm}{\mp}{\pm}</code>, and <code class="language-math math-inline">3q^{\pm 2}</code> from <code class="language-math math-inline">{\pm}{\pm}{\mp}</code>. This is the
-displayed trace. It is bar-self-dual for a structural reason. Transposing a tableau is
-a bijection between pure vectors that swaps rows with columns, so it sends pattern
-<code class="language-math math-inline">(a,b,c)</code> to its complement. Complementary patterns therefore have equal multiplicity,
-and <code class="language-math math-inline">q \mapsto q^{-1}</code> exchanges their eigenvalues. ∎</p>
+so by item 2 it lies in <code class="language-math math-inline">\mathcal{A}_{\rm EW}</code>. ∎</p>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/weak-spectral-completeness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/weak-spectral-completeness-proof.md</a>.</p>

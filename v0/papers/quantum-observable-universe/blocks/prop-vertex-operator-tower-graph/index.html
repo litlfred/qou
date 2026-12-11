@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:vertex-operator-tower-graph</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-operator-tower-graph",
+  "kind": "proposition",
+  "title": "The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-kron-tower",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph"
+  ],
+  "cites": [
+    "references/goodman-delaharpe-jones1989",
+    "references/wenzl1988",
+    "references/jones1983"
+  ],
+  "tags": [
+    "vertex-operator",
+    "tower-graph",
+    "bratteli-graph",
+    "kron-reduction",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula",
+  "text": "vertex-operator-tower-graph.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:vertex-operator-tower-graph</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:vertex-operator-tower-graph">en/quantum-observable-universe/#prop:vertex-operator-tower-graph</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.2.10</span> <strong>The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots.</strong> Let <code class="language-math math-inline">\Gamma</code> be the Bratteli graph of the Hecke tower of the rank-two fibre at generic <code class="language-math math-inline">q</code>: its vertices at level <code class="language-math math-inline">n</code> are the two-row shapes <code class="language-math math-inline">\mu \vdash n</code>, with an edge <code class="language-math math-inline">\mu \to \lambda</code> when <code class="language-math math-inline">\lambda</code> adds one box to <code class="language-math math-inline">\mu</code>. Weight the vertex <code class="language-math math-inline">\mu</code> by its Markov weight <code class="language-math math-inline">y_\mu</code> (the quantum dimension of <code class="language-math math-inline">\mu</code> over <code class="language-math math-inline">[2]^n</code>, as in the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>), give the edge <code class="language-math math-inline">\mu \to \lambda</code> the conductance <code class="language-math math-inline">y_\lambda / y_\mu</code>, and write <code class="language-math math-inline">e_\mu</code> for the central idempotent of <code class="language-math math-inline">\mu</code> in <code class="language-math math-inline">H_n</code>.</p>
+<p><strong>Proposition.</strong> <em>Let <code class="language-math math-inline">n \geq 1</code> and suppose that each block of <code class="language-math math-inline">H_n</code> is the endomorphism algebra of its path module <code class="language-math math-inline">V_\mu</code>, so that it carries matrix units, that the conditional expectation <code class="language-math math-inline">E_n</code> is a trace-compatible <code class="language-math math-inline">H_n</code>-bimodule map, and that the Markov trace takes the values <code class="language-math math-inline">\tau(e_\mu) = d_\mu y_\mu</code> and <code class="language-math math-inline">\tau(e_\mu f_\lambda) = d_\mu y_\lambda</code> on blocks, where <code class="language-math math-inline">f_\lambda</code> is the central idempotent of <code class="language-math math-inline">\lambda</code> in <code class="language-math math-inline">H_{n+1}</code>. Let <code class="language-math math-inline">J \in H_{n+1}</code> commute with <code class="language-math math-inline">H_n</code> and act on the <code class="language-math math-inline">\lambda</code>-isotypic part of the restriction of <code class="language-math math-inline">\mu</code> by a scalar <code class="language-math math-inline">\kappa_{\mu\lambda}</code> (for instance a Jucys–Murphy element on the new strand). For a pivot <code class="language-math math-inline">\alpha = a + b\,J</code> whose edge values <code class="language-math math-inline">\Delta_{\mu\lambda} = a + b\,\kappa_{\mu\lambda}</code> are units,</em></p>
+<pre><code class="language-math math-display">  E_n\bigl(e_\mu\,\alpha^{-1}\bigr) = \Bigl(\sum_{\lambda = \mu + \square} \frac{y_\lambda}{y_\mu}\,\Delta_{\mu\lambda}^{-1}\Bigr)\, e_\mu .</code></pre>
+<p><em>Equivalently, the traced inverse of the pivot on the <code class="language-math math-inline">\mu</code>-block is the Kron reduction of the star of <code class="language-math math-inline">\Gamma</code> at <code class="language-math math-inline">\mu</code>, with conductances <code class="language-math math-inline">y_\lambda/y_\mu</code> and leaf pivots <code class="language-math math-inline">\Delta_{\mu\lambda}</code>. In particular, the zero mode of a state built from such pivots acts on the free module on the level-<code class="language-math math-inline">n</code> vertices of <code class="language-math math-inline">\Gamma</code> by this Kron reduction, so the <a href="../../../../../en/quantum-observable-universe/#prop:vertex-operator-path-action">path action</a> and the <a href="../../../../../en/quantum-observable-universe/#prop:vertex-operator-kron-tower">Kron tower</a> of the vertex operator agree on commuting new-strand pivots.</em></p>
+<p>At <code class="language-math math-inline">n = 1</code>, where <code class="language-math math-inline">J = \sigma_1</code> and <code class="language-math math-inline">\kappa = q, -q^{-1}</code>, the formula is the two-term partial fraction of the traced inverse with the edge weights <code class="language-math math-inline">[3]/[2]^2</code> and <code class="language-math math-inline">1/[2]^2</code> of the path-action proposition. The hypotheses hold for the Hecke tower at generic <code class="language-math math-inline">q</code> <span class="cite" data-keys="wenzl1988 goodman-delaharpe-jones1989">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>]</span>. For <code class="language-math math-inline">n \geq 2</code> the new-strand generator <code class="language-math math-inline">\sigma_n</code> does not commute with <code class="language-math math-inline">H_n</code>, and its pivots are the subject of the defect in the Kron-tower proposition. For them the star formula fails on the block of <code class="language-math math-inline">\mu</code> by exactly <code class="language-math math-inline">N^{-1} b\,\bigl((q+q^{-1})\,y_{\mu+}/y_\mu - (z+q^{-1})\bigr)</code>, with <code class="language-math math-inline">N = (a+bq)(a-bq^{-1})</code>, which vanishes only at the level-one vertex. Throughout, the weights are quantum dimensions, and no step assumes that the modes commute with each other or with the <code class="language-math math-inline">6j</code> data of the tower.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/vertex-operator-tower-graph.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/vertex-operator-tower-graph.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:vertex-operator-tower-graph</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action</li><li>papers/quantum-observable-universe/blocks/prop-vertex-operator-kron-tower</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph</dd>
+<dt>cites</dt><dd><ul><li>references/goodman-delaharpe-jones1989</li><li>references/wenzl1988</li><li>references/jones1983</li></ul></dd>
+<dt>tags</dt><dd><ul><li>vertex-operator</li><li>tower-graph</li><li>bratteli-graph</li><li>kron-reduction</li><li>quantum-dimension</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula</dd>
+<dt>text</dt><dd>vertex-operator-tower-graph.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

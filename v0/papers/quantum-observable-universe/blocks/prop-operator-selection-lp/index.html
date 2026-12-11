@@ -36,7 +36,7 @@
     "knot-operator",
     "motivic-shadows"
   ],
-  "leanRef": "qou:QOU.Confinement.operator_selection_lp",
+  "leanRef": "qou:QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial",
   "text": "operator-selection-lp.md",
   "provenance": "authored"
 }
@@ -82,31 +82,17 @@ addEventListener("DOMContentLoaded", () => {
   \qquad (\text{Frobenius positivity})</code></pre>
 <pre><code class="language-math math-display">  x_i \geq -M \quad \forall\, i
   \qquad (\text{boundedness})</code></pre>
-<p><em>where <code class="language-math math-inline">M > 0</code> is a constant large enough to ensure boundedness of the feasible polyhedron. Any minimiser <code class="language-math math-inline">\Phi^* = \sum_{i} x_i^* b_i</code> lies in <code class="language-math math-inline">H_n(q)</code> and satisfies every Frobenius positivity and net constraint; the dual certificate <code class="language-math math-inline">(y_0^*, y^*)</code> certifies optimality.</em></p>
-<h2>Degeneracy of this program</h2>
-<p>Two properties of the program as stated, both proved and neither previously
-recorded. They are stated here because downstream blocks have read the program
-as a <em>selection principle</em>, which it is not.</p>
-<p><strong>The optimal value is identically zero.</strong> The NF basis begins with the empty
-word, so <code class="language-math math-inline">b_1 = \mathbf{1}</code> and hence</p>
-<pre><code class="language-math math-display">G_{1j} \;=\; \mathrm{tr}_M(\mathbf{1}\cdot b_j) \;=\; t_j .</code></pre>
-<p>The first row of the Gram matrix is the objective vector, so the Frobenius
-positivity constraint at <code class="language-math math-inline">i = 1</code> reads <code class="language-math math-inline">\sum_j t_j x_j \geq 0</code> — the objective
-itself, bounded below by zero. The program therefore minimises <code class="language-math math-inline">t\cdot x</code>
-subject to <code class="language-math math-inline">t\cdot x \geq 0</code>, and its optimal value is <code class="language-math math-inline">0</code> whenever it is
-feasible. This requires only that the basis contain the identity, so it holds
-for every <code class="language-math math-inline">n</code>, every <code class="language-math math-inline">q</code>, and every trace convention. By strong duality
-<code class="language-math math-inline">n_{\mathrm{target}}\cdot y_0^* = 0</code> with <code class="language-math math-inline">n_{\mathrm{target}} > 0</code>, so
-<code class="language-math math-inline">y_0^* = 0</code>: the net constraint carries no shadow price, and
-<code class="language-math math-inline">n_{\mathrm{target}}</code> cannot influence the objective.</p>
-<p><strong>The set of minimisers is not a point.</strong> It is
-<code class="language-math math-inline">\{x : \sum_i x_i = n_{\mathrm{target}},\; (Gx)_1 = 0,\; (Gx)_i \geq 0\ (i \geq 2)\}</code>,
-a positive-dimensional face. At <code class="language-math math-inline">n = 3</code> it carries at least six vertices, all at
-objective <code class="language-math math-inline">0</code>, occurring in mirror pairs under <code class="language-math math-inline">\sigma_0 \leftrightarrow \sigma_1</code>.
-Since <code class="language-math math-inline">t</code> and <code class="language-math math-inline">G</code> are mirror-invariant the optimal set is mirror-closed, so a
-unique minimiser would have to be mirror-symmetric; none of these vertices is.
-The program therefore does not determine a distinguished <code class="language-math math-inline">\Phi^*</code>, and which
-vertex a solver returns is a property of its pivoting rule.</p>
+<p><em>where <code class="language-math math-inline">M > 0</code> is a constant large enough to ensure boundedness of the feasible polyhedron. With multipliers <code class="language-math math-inline">y_0</code> (free) for the net constraint, <code class="language-math math-inline">y_i \ge 0</code> for the Frobenius constraints and <code class="language-math math-inline">w_i \ge 0</code> for the box, a dual point <code class="language-math math-inline">(y_0, y, w)</code> is feasible when <code class="language-math math-inline">y_0 + \sum_i G_{ij}\, y_i + w_j = t_j</code> for every <code class="language-math math-inline">j</code>. Then:</em></p>
+<ol>
+<li><em>every feasible <code class="language-math math-inline">x</code> has <code class="language-math math-inline">\sum_j t_j x_j \ge 0</code>;</em></li>
+<li><em>(weak duality) for every feasible <code class="language-math math-inline">x</code> and every dual-feasible <code class="language-math math-inline">(y_0, y, w)</code>,
+<code class="language-math math-inline">n_{\mathrm{target}}\, y_0 - M \sum_j w_j \le \sum_j t_j x_j</code>;</em></li>
+<li><em>the point <code class="language-math math-inline">(y_0, y, w) = (0, e_1, 0)</code> is dual-feasible, with dual value <code class="language-math math-inline">0</code>;</em></li>
+<li><em>if some feasible <code class="language-math math-inline">x^*</code> has <code class="language-math math-inline">\sum_j t_j x^*_j = 0</code>, then <code class="language-math math-inline">x^*</code> is a minimiser, the
+primal optimum equals the dual value <code class="language-math math-inline">0</code> of the certificate in 3, and every
+dual-feasible point with <code class="language-math math-inline">w = 0</code> has <code class="language-math math-inline">n_{\mathrm{target}}\, y_0 \le 0</code>.</em></li>
+</ol>
+<p><em>Items 1–4 use only that the basis contains the identity, <code class="language-math math-inline">b_1 = \mathbf{1}</code>, and they hold with the reals replaced by any ordered commutative ring.</em></p>
 <h2>Dual program (demand pricing)</h2>
 <p>The primal variable <code class="language-math math-inline">x</code> is free apart from the box <code class="language-math math-inline">x_i \ge -M</code>, so the
 dual constraints are equalities. With multipliers <code class="language-math math-inline">y_0</code> (free) for the
@@ -126,14 +112,7 @@ dual reduces to:</p>
 <p>The inequality form <code class="language-math math-inline">y_0 + \sum_i G_{ij} y_i \le t_j</code> is the dual of the
 program with <code class="language-math math-inline">x \ge 0</code>, not of this one. Because <code class="language-math math-inline">G_{1j} = t_j</code> for
 <code class="language-math math-inline">b_1 = 1</code>, the point <code class="language-math math-inline">y_0 = 0</code>, <code class="language-math math-inline">y = e_1</code>, <code class="language-math math-inline">w = 0</code> is dual-feasible with
-value <code class="language-math math-inline">0</code>, which matches the primal optimum above.</p>
-<h2>Strong duality</h2>
-<p><strong>Proposition (strong duality).</strong>
-<em>The primal and dual programs have equal optimal values:</em></p>
-<pre><code class="language-math math-display">  \sum_{i=1}^{d} t_i \, x_i^*
-  \;=\;
-  n_{\mathrm{target}} \cdot y_0^* - M \sum_{i=1}^{d} w_i^*,</code></pre>
-<p><em>which equals <code class="language-math math-inline">n_{\mathrm{target}} \cdot y_0^*</code> when no box constraint is active.</em></p>
+value <code class="language-math math-inline">0</code> (item 3).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -146,7 +125,7 @@ value <code class="language-math math-inline">0</code>, which matches the primal
 <dt>title</dt><dd>Knot operator selection as linear program with LP duality</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-confinement-lp</li><li>papers/quantum-observable-universe/blocks/def-motivic-base-ring</li></ul></dd>
 <dt>tags</dt><dd><ul><li>linear-programming</li><li>operator-selection</li><li>lp-duality</li><li>frobenius-dual</li><li>gram-matrix</li><li>knot-operator</li><li>motivic-shadows</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Confinement.operator_selection_lp</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial</dd>
 <dt>text</dt><dd>operator-selection-lp.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

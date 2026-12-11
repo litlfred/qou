@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-transfer-matrix-identities</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:transfer-matrix-identities">en/quantum-observable-universe/#prf:transfer-matrix-identities</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Transfer matrix identities: <code class="language-math math-inline">T_{pp}T_{nn} = I</code> and <code class="language-math math-inline">T_{pn}^2 = [2]_q^2/4 \cdot I</code>.</strong> <strong>(i)</strong> Direct multiplication.  With <code class="language-math math-inline">h = q - q^{-1}</code>:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Transfer matrix identities: <code class="language-math math-inline">T_{pp}T_{nn} = I</code> and <code class="language-math math-inline">T_{pn}^2 = [2]_q^2/4 \cdot I</code>.</strong> Both identities are the Hecke relation written in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> form. <code class="language-math math-inline">T_{pp}</code> encodes the crossing <code class="language-math math-inline">\sigma</code> (crossing coefficient <code class="language-math math-inline">d = 0</code>) and <code class="language-math math-inline">T_{nn}</code> encodes <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code> (coefficient <code class="language-math math-inline">d = -h</code>), so (i) is <code class="language-math math-inline">\sigma \cdot \sigma^{-1} = \mathbf{1}</code>. <code class="language-math math-inline">T_{pn}</code> encodes the average <code class="language-math math-inline">\tfrac12(\sigma + \sigma^{-1})</code>, which is traceless, so its square is a scalar; (ii) computes that scalar. Only the ring operations and <code class="language-math math-inline">q \cdot q^{-1} = 1</code> are used, so both identities hold over any commutative ring in which <code class="language-math math-inline">q</code> is a unit.</p>
+<p><strong>(i)</strong> Direct multiplication.  With <code class="language-math math-inline">h = q - q^{-1}</code>:</p>
 <pre><code class="language-math math-display">  \begin{pmatrix} h &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix}
   \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; -h \end{pmatrix}
   =
@@ -72,11 +73,14 @@ addEventListener("DOMContentLoaded", () => {
 <p>The <code class="language-math math-inline">(0,1)</code> entry vanishes: <code class="language-math math-inline">h + (-h) = 0</code>.
 The reverse product <code class="language-math math-inline">T_{nn} \cdot T_{pp}</code> is identical by
 the same computation.</p>
-<p>This is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> expression of the Hecke
-relation: <code class="language-math math-inline">T_{pp}</code> encodes <code class="language-math math-inline">\sigma</code> (crossing coefficient
-<code class="language-math math-inline">d = 0</code>) and <code class="language-math math-inline">T_{nn}</code> encodes <code class="language-math math-inline">\sigma^{-1}</code> (coefficient
-<code class="language-math math-inline">d = -h</code>), so <code class="language-math math-inline">T_{pp} \cdot T_{nn} = \sigma \cdot \sigma^{-1} = \mathbf{1}</code>.</p>
-<p><strong>(ii)</strong> Direct multiplication:</p>
+<p><strong>(ii)</strong> Multiply the cleared matrix <code class="language-math math-inline">2T_{pn}</code>, whose entries lie in <code class="language-math math-inline">\mathbb{Z}[q^{\pm1}]</code>:</p>
+<pre><code class="language-math math-display">  \begin{pmatrix} h &#x26; 2 \\ 2 &#x26; -h \end{pmatrix}^2
+  =
+  \begin{pmatrix} h^2 + 4 &#x26; 0 \\ 0 &#x26; 4 + h^2 \end{pmatrix}.</code></pre>
+<p>The off-diagonal entries cancel, <code class="language-math math-inline">2h - 2h = 0</code>, and the diagonal entry is
+<code class="language-math math-inline">h^2 + 4 = q^2 - 2 + q^{-2} + 4 = (q + q^{-1})^2 = [2]_q^2</code>, where the middle
+term <code class="language-math math-inline">-2</code> is <code class="language-math math-inline">-2\,q\,q^{-1}</code>. This is <code class="language-math math-inline">(2T_{pn})^2 = [2]_q^2\,I</code>. Where <code class="language-math math-inline">2</code> is
+invertible, dividing by <code class="language-math math-inline">4</code> gives the same computation for <code class="language-math math-inline">T_{pn}</code> itself:</p>
 <pre><code class="language-math math-display">  \begin{pmatrix} h/2 &#x26; 1 \\ 1 &#x26; -h/2 \end{pmatrix}^2
   =
   \begin{pmatrix} h^2/4 + 1 &#x26; 0 \\ 0 &#x26; 1 + h^2/4 \end{pmatrix}.</code></pre>

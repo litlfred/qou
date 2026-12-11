@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
   ],
+  "cites": [
+    "references/seifert1935"
+  ],
   "text": "embeddability-closure-proof.md",
   "provenance": "authored"
 }
@@ -62,8 +65,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-embeddability-closure</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:embeddability-closure">en/quantum-observable-universe/#prf:embeddability-closure</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of embeddability closure.</strong> <strong>Proof</strong> (items 2 and 3 in the case where every knot of Seifert genus at most <code class="language-math math-inline">4</code> admits a localized knot structure). <em>Item 1.</em> A Hopf linking <code class="language-math math-inline">\ell_H</code> or a color-tube threading <code class="language-math math-inline">\ell_c</code> links existing components without altering any of them, so every component of a link so produced is isotopic to a generator. Each generator <code class="language-math math-inline">T_{m,n} \in \mathcal{G}</code> has <code class="language-math math-inline">g(T_{m,n}) = (m-1)(n-1)/2 \leq 4</code> by <a href="../../../../../en/quantum-observable-universe/#prop:torus-knot-generators">the torus-knot generators</a>, and the unknot has genus <code class="language-math math-inline">0</code>. The figure-eight knot <code class="language-math math-inline">4_1</code> and the three-twist knot <code class="language-math math-inline">5_2</code> are twist knots, of Seifert genus <code class="language-math math-inline">1</code>. Hence <code class="language-math math-inline">g(K) \leq 4</code>.</p>
-<p><em>Items 2 and 3.</em> By item 1 and the hypothesis, <code class="language-math math-inline">K</code> admits a localized knot structure <code class="language-math math-inline">(c, K)</code>. A localized knot is a morphism <code class="language-math math-inline">c \in \mathrm{Hom}(\mathbf{1}, A^{\mathrm{co}T})</code> of <code class="language-math math-inline">\mathbf{C}</code> together with its knot type, so its image under <code class="language-math math-inline">\tau</code> is defined, and any two such morphisms interact through the braiding of <code class="language-math math-inline">\mathbf{C}</code>. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of embeddability closure.</strong> <strong>Proof.</strong> The bound is a statement about each component separately, and the point is that the two linking moves never change a component. A Hopf linking <code class="language-math math-inline">\ell_H</code> or a color-tube threading <code class="language-math math-inline">\ell_c</code> links existing components without altering any of them, so every component of a link produced from <code class="language-math math-inline">\mathcal{G}</code> by these moves is isotopic to a generator. A torus knot <code class="language-math math-inline">T_{m,n}</code> with <code class="language-math math-inline">\gcd(m,n)=1</code> has Seifert genus <code class="language-math math-inline">(m-1)(n-1)/2</code> <span class="cite" data-keys="seifert1935">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/seifert1935/">Seifert 1935</a>]</span>, and the generators in <code class="language-math math-inline">\mathcal{G}</code> are exactly the coprime pairs with <code class="language-math math-inline">(m-1)(n-1)\le 8</code> together with the unknot (<a href="../../../../../en/quantum-observable-universe/#prop:torus-knot-generators">the torus-knot generators</a>), so each generator has genus at most <code class="language-math math-inline">4</code>; the unknot has genus <code class="language-math math-inline">0</code>. The two Skein descendants <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> are twist knots: the standard diagram of a twist knot carries a Seifert surface of genus <code class="language-math math-inline">1</code>, and neither knot is trivial, so each has genus exactly <code class="language-math math-inline">1</code>. Hence <code class="language-math math-inline">g(K)\le4</code> in every case. The restriction to these two Skein descendants is what makes the bound possible, as the statement explains: unrestricted crossing changes starting from the unknot reach every knot. <code class="language-math math-inline">\square</code></p>
 </div>
 
 </section>
@@ -74,6 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of embeddability closure</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-embeddability-closure</li><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li></ul></dd>
+<dt>cites</dt><dd>references/seifert1935</dd>
 <dt>text</dt><dd>embeddability-closure-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

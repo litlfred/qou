@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:categorical-mass-markov-framing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-mass-markov-framing",
+  "kind": "remark",
+  "title": "Framing correction and the modulus in the single-level mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+  "tags": [
+    "mass",
+    "markov-trace",
+    "framing",
+    "writhe",
+    "markov-moves"
+  ],
+  "text": "categorical-mass-markov-framing.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:categorical-mass-markov-framing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:categorical-mass-markov-framing">en/quantum-observable-universe/#rem:categorical-mass-markov-framing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Framing correction and the modulus in the single-level mass.</strong> The single-level mass of <a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">the Markov-trace proposition</a> is read off a braid representative, and the bare trace changes under Markov stabilisation. The framing-corrected value</p>
+<pre><code class="language-math math-display">(1 + q^2)^{n} \, q^{-n - 2 w(\beta_\mathcal{K})} \int_A \rho(\beta_\mathcal{K}),</code></pre>
+<p>with <code class="language-math math-inline">w</code> the writhe, depends only on the class of <code class="language-math math-inline">\beta_\mathcal{K}</code> modulo conjugation and positive or negative stabilisation, so it is a function of the closed knot. By the Markov theorem, two braids have the same closure exactly when they are related by these moves. Conjugation changes neither <code class="language-math math-inline">n</code> nor the writhe, and leaves <code class="language-math math-inline">\int</code> unchanged by cyclicity. For stabilisation, the Markov property of the trace gives <code class="language-math math-inline">\int x\,\sigma_n = z_+ \int x</code> and <code class="language-math math-inline">\int x\,\sigma_n^{-1} = z_- \int x</code> for <code class="language-math math-inline">x \in H_n</code>, with <code class="language-math math-inline">z_+ = q^3/(q^2+1)</code> and <code class="language-math math-inline">z_- = q^{-1}/(q^2+1)</code>. A positive stabilisation raises <code class="language-math math-inline">n</code> and <code class="language-math math-inline">w</code> by one, so the prefactor gains <code class="language-math math-inline">(1+q^2)\,q^{-3}</code>, which cancels <code class="language-math math-inline">z_+</code> exactly. A negative stabilisation raises <code class="language-math math-inline">n</code> by one and lowers <code class="language-math math-inline">w</code> by one, so the prefactor gains <code class="language-math math-inline">(1+q^2)\,q</code>, which cancels <code class="language-math math-inline">z_-</code>. This computation is checked in Lean for the trace realised as Jimbo's state sum on <code class="language-math math-inline">V^{\otimes n}</code>, <code class="language-math math-inline">V = R^2</code>, with <code class="language-math math-inline">q</code> and <code class="language-math math-inline">1 + q^2</code> carried as units of a commutative ring; matching that state sum with the trace on the Hecke algebra used in the proposition is the remaining step. The bare modulus <code class="language-math math-inline">|\int_A \rho(\beta)|</code> is invariant under conjugation and is multiplied by <code class="language-math math-inline">|z_\pm|</code> under stabilisation, so as a function on braid classes it is read through this correction, or on representatives of fixed strand number and writhe.</p>
+<p>The absolute value <code class="language-math math-inline">|f(q_0)|</code> is not the bar-even part <code class="language-math math-inline">\tfrac12\bigl(f(q)+f(q^{-1})\bigr)</code> of the Markov trace, and no <code class="language-math math-inline">\mathfrak{Q}_\beta</code> functional on record has a definite bar parity under <code class="language-math math-inline">q \mapsto q^{-1}</code>. The modulus is taken because a mass is non-negative; it carries no parity content. Whether binding and decay are two parts of one complex observable is the separate conjecture <a href="../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md">Complex-volume unification</a>. At the observable level the parameter <code class="language-math math-inline">q_0</code> is real.</p>
+<p><em>Aside: the weights through Jimbo's R-matrix.</em> The proof of the proposition reads the Ocneanu weights off the content product. They can also be read off the realisation of the trace on <code class="language-math math-inline">V^{\otimes n}</code>, <code class="language-math math-inline">V = K^2</code>, through Jimbo's R-matrix, <code class="language-math math-inline">\int x = (1+q^2)^{-n}\,\mathrm{Tr}\bigl(K_q^{\otimes n}\rho_V(x)\bigr)</code> with <code class="language-math math-inline">K_q = \mathrm{diag}(1, q^2)</code>. By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur–Weyl duality</a>, <code class="language-math math-inline">V^{\otimes n} = \bigoplus_\lambda V_\lambda \otimes S_\lambda</code> over shapes with at most two rows, so three-row shapes do not occur, and the two-row shape <code class="language-math math-inline">(n-k, k)</code> has weight <code class="language-math math-inline">[n-2k+1]_q/[2]_q^{\,n}</code>. This agrees with the content product (checked symbolically for <code class="language-math math-inline">n \le 4</code>); it is not the route of the Lean proof, and matching the state sum with the trace on the Hecke algebra is the step named above.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-framing.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-framing.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:categorical-mass-markov-framing</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Framing correction and the modulus in the single-level mass</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</dd>
+<dt>tags</dt><dd><ul><li>mass</li><li>markov-trace</li><li>framing</li><li>writhe</li><li>markov-moves</li></ul></dd>
+<dt>text</dt><dd>categorical-mass-markov-framing.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

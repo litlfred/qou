@@ -26,6 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-c5-involution-leibniz-decomposition"
   ],
+  "leanRef": "qou:QOU.BraidKnot.c5_decomposition_via_quantum_two",
   "text": "c5-involution-leibniz-decomposition-proof.md",
   "provenance": "authored"
 }
@@ -61,60 +62,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-c5-involution-leibniz-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:c5-involution-leibniz-decomposition">en/quantum-observable-universe/#prf:c5-involution-leibniz-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Decomposition quantity <code class="language-math math-inline">c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2</code>.</strong></p>
-<h2>Proofs</h2>
-<p>Throughout, <code class="language-math math-inline">c_5</code> denotes the decomposition quantity <code class="language-math math-inline">c_5^{\mathrm{dec}}</code> of the statement.</p>
-<h3>Hoefsmit–Quantum-2 identity</h3>
-<p><strong>Theorem.</strong> For all <code class="language-math math-inline">q \neq 0</code> in <code class="language-math math-inline">\mathbb{R}</code>,</p>
-<pre><code class="language-math math-display">b^2(q) \;=\; \frac{q^4 + q^2 + 1}{(q^2 + 1)^2} \;=\; 1 - \frac{1}{[2]_q^2}.</code></pre>
-<p><em>Proof.</em> Multiply both sides by <code class="language-math math-inline">[2]_q^2 = (q + q^{-1})^2</code>:
-<code class="language-math math-inline">(q^2 + 1)^2 = q^2 \cdot (q + q^{-1})^2</code> since <code class="language-math math-inline">(q+q^{-1})^2 = (q^2+1)^2/q^2</code>. So <code class="language-math math-inline">b^2 = (q^4+q^2+1)/(q^2[2]_q^2)</code>. Multiply numerator and denominator of <code class="language-math math-inline">b^2</code> by <code class="language-math math-inline">1/q^2</code>: <code class="language-math math-inline">b^2 = (q^2 + 1 + q^{-2})/[2]_q^2 = ([2]_q^2 - 1)/[2]_q^2 = 1 - 1/[2]_q^2</code> since <code class="language-math math-inline">q^2 + 1 + q^{-2} = (q+q^{-1})^2 - 1 = [2]_q^2 - 1</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Corollary.</strong> <code class="language-math math-inline">c_5(q) = -3/2 + 1/[2]_q^2</code>.
-<em>Proof.</em> Substitute <code class="language-math math-inline">b^2 = 1 - 1/[2]_q^2</code> into <code class="language-math math-inline">c_5 = -b^2 - 1/2</code>:
-<code class="language-math math-inline">c_5 = -(1 - 1/[2]_q^2) - 1/2 = -3/2 + 1/[2]_q^2</code>. <code class="language-math math-inline">\square</code></p>
-<h3>Classical-QOU limit + Wedderburn identification</h3>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(q = 1) = -5/4</code>.
-<em>Proof.</em> At <code class="language-math math-inline">q = 1</code>: <code class="language-math math-inline">[2]_q = 2</code>, so <code class="language-math math-inline">[2]_q^2 = 4</code>, <code class="language-math math-inline">1/[2]_q^2 = 1/4</code>, <code class="language-math math-inline">c_5(1) = -3/2 + 1/4 = -5/4</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(1) = -(\dim V_{(3)} + \dim V_{(2,1)})/2 + 1/4 = -5/4</code>.
-<em>Proof.</em> The Wedderburn decomposition of <code class="language-math math-inline">\mathbb{C}[S_3]</code> has three irreps with dimensions <code class="language-math math-inline">1</code> (<code class="language-math math-inline">V_{(3)}</code>), <code class="language-math math-inline">2</code> (<code class="language-math math-inline">V_{(2,1)}</code>), <code class="language-math math-inline">1</code> (<code class="language-math math-inline">V_{(1,1,1)}</code>). The non-sign sum is <code class="language-math math-inline">1 + 2 = 3</code>; half is <code class="language-math math-inline">3/2</code>. So <code class="language-math math-inline">-3/2 = -(\dim V_{(3)} + \dim V_{(2,1)})/2</code>. Combine with <code class="language-math math-inline">1/4 = 1/[2]_q^2</code> at <code class="language-math math-inline">q=1</code> to get <code class="language-math math-inline">-5/4</code>. <code class="language-math math-inline">\square</code></p>
-<h3>Silver-ratio identity</h3>
-<p><strong>Lemma.</strong> <code class="language-math math-inline">[2]_q^2 = 8</code> at <code class="language-math math-inline">q = 1 + \sqrt 2</code>.
-<em>Proof.</em> <code class="language-math math-inline">[2]_{1+\sqrt 2} = (1+\sqrt 2) + 1/(1+\sqrt 2) = (1+\sqrt 2) + (\sqrt 2 - 1) = 2\sqrt 2</code>. So <code class="language-math math-inline">[2]_q^2 = 8</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">b^2(1 + \sqrt 2) = 7/8</code>.
-<em>Proof.</em> From Hoefsmit–Quantum-2 + the lemma above: <code class="language-math math-inline">b^2 = 1 - 1/[2]_q^2 = 1 - 1/8 = 7/8</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Corollary.</strong> <code class="language-math math-inline">c_5(\mathrm{silver}) = -11/8</code>.
-<em>Proof.</em> From the c_5 closed form + the silver-ratio identity: <code class="language-math math-inline">c_5 = -3/2 + 1/8 = -12/8 + 1/8 = -11/8</code>. Numerator <code class="language-math math-inline">11</code> is <strong>inert</strong> in <code class="language-math math-inline">\mathbb{Z}[1+\sqrt 2]</code> (not in Pell-Lucas closure) — the c_5 outlier fingerprint. <code class="language-math math-inline">\square</code></p>
-<h3>c_5 in terms of Hecke skein h</h3>
-<p><strong>Lemma.</strong> For all <code class="language-math math-inline">q \neq 0</code>:
-<code class="language-math math-inline">[2]_q^2 = h^2 + 4</code> where <code class="language-math math-inline">h = q - q^{-1}</code>.
-<em>Proof.</em> <code class="language-math math-inline">(q + q^{-1})^2 = q^2 + 2 + q^{-2}</code> and <code class="language-math math-inline">(q - q^{-1})^2 + 4 = (q^2 - 2 + q^{-2}) + 4 = q^2 + 2 + q^{-2}</code>. Equal. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(q) = -3/2 + 1/(h^2 + 4)</code> where <code class="language-math math-inline">h = q - q^{-1}</code>.
-<em>Proof.</em> Substitute the previous lemma into the closed form <code class="language-math math-inline">c_5 = -3/2 + 1/[2]_q^2</code>. <code class="language-math math-inline">\square</code></p>
-<h3>c_5 as a rational map over <code class="language-math math-inline">\mathbb{R}</code></h3>
-<p><strong>Proposition.</strong> The rational map <code class="language-math math-inline">h \mapsto -3/2 + 1/(h^2 + 4)</code>, evaluated at <code class="language-math math-inline">h = q - q^{-1}</code>, equals <code class="language-math math-inline">c_5(q)</code>.
-<em>Proof.</em> Direct rewrite via the preceding theorem. <code class="language-math math-inline">\square</code></p>
-<p><strong>Proposition.</strong> <code class="language-math math-inline">h^2 + 4 > 0</code> over <code class="language-math math-inline">\mathbb{R}</code>.
-<em>Proof.</em> <code class="language-math math-inline">h^2 \geq 0</code>; add <code class="language-math math-inline">4</code> to get <code class="language-math math-inline">\geq 4 > 0</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Proposition.</strong> Three concrete evaluations: <code class="language-math math-inline">c_5(h{=}0) = -5/4</code>, <code class="language-math math-inline">c_5(h{=}2) = -11/8</code>, <code class="language-math math-inline">c_5(h{=}1) = -13/10</code>.
-<em>Proof.</em> Direct numerical computation. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(-h) = c_5(h)</code> (even function).
-<em>Proof.</em> <code class="language-math math-inline">(-h)^2 = h^2</code>; substitute. The categorical content of bar-symmetry: <code class="language-math math-inline">c_5</code> is invariant under bar acting as <code class="language-math math-inline">h \to -h</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(h) \leq -5/4</code> for all real <code class="language-math math-inline">h</code>, with equality at <code class="language-math math-inline">h = 0</code>.
-<em>Proof.</em> <code class="language-math math-inline">h^2 + 4 \geq 4</code>, so <code class="language-math math-inline">1/(h^2 + 4) \leq 1/4</code>, hence <code class="language-math math-inline">c_5 = -3/2 + 1/(h^2+4) \leq -3/2 + 1/4 = -5/4</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(h) > -3/2</code> for all real <code class="language-math math-inline">h</code>.
-<em>Proof.</em> <code class="language-math math-inline">1/(h^2 + 4) > 0</code>, so <code class="language-math math-inline">c_5 > -3/2</code>. The bound is approached asymptotically as <code class="language-math math-inline">|h| \to \infty</code> but never reached. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(h) &#x3C; 0</code> for all real <code class="language-math math-inline">h</code>.
-<em>Proof.</em> From the upper bound: <code class="language-math math-inline">c_5 \leq -5/4 &#x3C; 0</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">h = 0</code> achieves the maximum of <code class="language-math math-inline">c_5</code>.
-<em>Proof.</em> Combine <code class="language-math math-inline">c_5(h) \leq -5/4</code> with <code class="language-math math-inline">c_5(0) = -5/4</code>. <code class="language-math math-inline">\square</code></p>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5</code> is monotonically decreasing in <code class="language-math math-inline">h^2</code> on the nonneg domain.
-<em>Proof.</em> For <code class="language-math math-inline">0 \leq x \leq y</code>: both <code class="language-math math-inline">x+4</code> and <code class="language-math math-inline">y+4</code> are positive, <code class="language-math math-inline">y + 4 \geq x + 4</code>, so <code class="language-math math-inline">1/(y+4) \leq 1/(x+4)</code>, hence <code class="language-math math-inline">c_5(y) \leq c_5(x)</code>. <code class="language-math math-inline">\square</code></p>
-<h3>Factorization through <code class="language-math math-inline">h^2</code></h3>
-<p><strong>Theorem.</strong> <code class="language-math math-inline">c_5(h) = \gamma(h^2)</code>, where <code class="language-math math-inline">\gamma(x) := -3/2 + 1/(x + 4)</code>.
-<em>Proof.</em> Both sides equal <code class="language-math math-inline">-3/2 + 1/(h^2 + 4)</code>.</p>
-<p>Categorical reading: <code class="language-math math-inline">c_5</code> factors as</p>
-<pre><code class="language-math math-display">h \xrightarrow{\text{squaring}} h^2 \xrightarrow{\text{rational fn}} c_5</code></pre>
-<p>where the first arrow is the canonical anti-sym <code class="language-math math-inline">\to</code> sym projection and the second is a bar-symmetric-preserving function. This makes the bar-symmetric structure of <code class="language-math math-inline">c_5</code> explicit at the level of function composition. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Decomposition quantity <code class="language-math math-inline">c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2</code>.</strong> The idea is that <code class="language-math math-inline">b(q)^2</code> is "one minus something small": its numerator <code class="language-math math-inline">q^4 + q^2 + 1</code> is the square <code class="language-math math-inline">(q^2+1)^2</code> minus <code class="language-math math-inline">q^2</code>. Dividing by <code class="language-math math-inline">(q^2+1)^2</code> turns that <code class="language-math math-inline">q^2/(q^2+1)^2</code> into <code class="language-math math-inline">1/[2]_q^2</code>, because <code class="language-math math-inline">[2]_q = (q^2+1)/q</code>. The closed form for <code class="language-math math-inline">c_5^{\mathrm{dec}}</code> is then one substitution.</p>
+<p><strong>Step 1. <code class="language-math math-inline">b(q)^2 = 1 - 1/[2]_q^2</code>.</strong> For <code class="language-math math-inline">q \ne 0</code> and <code class="language-math math-inline">q^2 + 1 \ne 0</code>, <code class="language-math math-inline">[2]_q = q + q^{-1} = (q^2 + 1)/q</code>, so <code class="language-math math-inline">1/[2]_q^2 = q^2/(q^2+1)^2</code>. Hence</p>
+<pre><code class="language-math math-display">  1 - \frac{1}{[2]_q^2} = \frac{(q^2+1)^2 - q^2}{(q^2+1)^2} = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = b(q)^2 .</code></pre>
+<p><strong>Step 2. The closed form.</strong> By definition <code class="language-math math-inline">c_5^{\mathrm{dec}} = -b(q)^2 - \tfrac12</code>. Substituting Step 1,</p>
+<pre><code class="language-math math-display">  c_5^{\mathrm{dec}}(q) = -\Bigl(1 - \frac{1}{[2]_q^2}\Bigr) - \frac12 = -\frac32 + \frac{1}{[2]_q^2}. \qquad \square</code></pre>
+<p><strong>The silver ratio.</strong> At <code class="language-math math-inline">q = 1 + \sqrt2</code>, <code class="language-math math-inline">q^{-1} = \sqrt2 - 1</code>, so <code class="language-math math-inline">[2]_q = 2\sqrt2</code> and <code class="language-math math-inline">[2]_q^2 = 8</code>. Step 1 gives <code class="language-math math-inline">b^2 = 7/8</code>, so the pure-<code class="language-math math-inline">\sigma</code> part is <code class="language-math math-inline">-7/8</code>, and Step 2 gives <code class="language-math math-inline">c_5^{\mathrm{dec}} = -11/8</code>. At <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">[2]_q = 2</code> and <code class="language-math math-inline">c_5^{\mathrm{dec}} = -5/4</code>.</p>
+<p>Since <code class="language-math math-inline">[2]_q^2 = h^2 + 4</code> with <code class="language-math math-inline">h = q - q^{-1}</code>, the closed form is also <code class="language-math math-inline">-\tfrac32 + 1/(h^2 + 4)</code>: an even function of <code class="language-math math-inline">h</code>, so unchanged by the bar involution <code class="language-math math-inline">h \mapsto -h</code>, lying in <code class="language-math math-inline">(-\tfrac32, -\tfrac54]</code> for real <code class="language-math math-inline">h</code> with its maximum at <code class="language-math math-inline">h = 0</code>.</p>
+<p>Nothing here identifies <code class="language-math math-inline">c_5^{\mathrm{dec}}</code> with the ladder coefficient <code class="language-math math-inline">c_5</code>; the statement does not claim it. In Lean, Step 1 is <code>hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared</code> and Step 2 is <code>c5_decomposition_via_quantum_two</code> in <code>QOU.BraidKnot</code>; the silver-ratio values are <code>b_squared_at_silver_ratio</code> and <code>c5_at_silver_ratio_is_minus_11_over_8</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -126,6 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Decomposition quantity $c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-c5-involution-leibniz-decomposition</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.c5_decomposition_via_quantum_two</dd>
 <dt>text</dt><dd>c5-involution-leibniz-decomposition-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

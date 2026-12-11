@@ -44,8 +44,9 @@
     "drip-line",
     "hoyle-state"
   ],
-  "leanRef": "qou:QOU.MathlibInfra.gPhys_strict_cost_decrease_of_chamber",
+  "leanRef": "qou:QOU.Nuclear.NuclearChamberGroebnerBasis.nuclear_chamber_groebner_basis",
   "text": "nuclear-chamber-groebner-basis.md",
+  "leanSource": "nuclear-chamber-groebner-basis.lean",
   "provenance": "authored"
 }
 </script>
@@ -99,7 +100,7 @@ addEventListener("DOMContentLoaded", () => {
   B_d &#x3C; B_t, \qquad
   2 B_t &#x3C; B_\alpha, \qquad
   2 B_h &#x3C; B_\alpha,</code></pre>
-<p>all eleven binomials of the minimal reduced Gröbner basis <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> are simultaneously strictly cost-decreasing (<code class="language-math math-inline">c \cdot g > 0</code>):</p>
+<p>all eleven binomials below are simultaneously strictly cost-decreasing (<code class="language-math math-inline">c \cdot g > 0</code>). The exact enumeration attached to this proposition identifies them as the minimal reduced Gröbner basis <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> of the chamber:</p>
 <pre><code class="language-math math-display">  \begin{aligned}
     x_p x_n &#x26;\to x_d, &#x26;
     x_p x_d &#x26;\to x_h, &#x26;
@@ -118,7 +119,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Drip-line dissociation and integer parity monomers.</strong> Reduction modulo <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> carries <code class="language-math math-inline">{}^5\mathrm{He}</code> (<code class="language-math math-inline">x_p^2 x_n^3</code>) deterministically to the irreducible degree-<code class="language-math math-inline">2</code> disconnected normal form <code class="language-math math-inline">x_\alpha x_n</code>, while mapping <code class="language-math math-inline">{}^{12}\mathrm{C}</code> (<code class="language-math math-inline">x_p^6 x_n^6 \mapsto x_\alpha^3</code>), <code class="language-math math-inline">{}^{14}\mathrm{N}</code> (<code class="language-math math-inline">x_p^7 x_n^7 \mapsto x_d x_\alpha^3</code>), <code class="language-math math-inline">{}^9\mathrm{Be}</code> (<code class="language-math math-inline">x_p^4 x_n^5 \mapsto x_n x_\alpha^2</code>), and <code class="language-math math-inline">{}^9\mathrm{B}</code> (<code class="language-math math-inline">x_p^5 x_n^4 \mapsto x_p x_\alpha^2</code>) to integer cluster normal forms without fractional continuous-relaxation artifacts.</p>
 </li>
 <li>
-<p><strong>Degree-<code class="language-math math-inline">3</code> Hoyle bottleneck and capacitated shell confluence.</strong> On the <code class="language-math math-inline">(\alpha, {}^8\mathrm{Be}, {}^{12}\mathrm{C})</code> baryon-number sublattice <code class="language-math math-inline">A_{\mathrm{Hoyle}} = (4, 8, 12)</code>, the inequalities <code class="language-math math-inline">2 c_\alpha &#x3C; c_{{}^8\mathrm{Be}}</code> and <code class="language-math math-inline">c_{{}^{12}\mathrm{C}} &#x3C; 3 c_\alpha</code> simultaneously orient the endothermic fission binomial <code class="language-math math-inline">x_{{}^8\mathrm{Be}} \to x_\alpha^2</code> and the degree-<code class="language-math math-inline">3</code> fusion binomial <code class="language-math math-inline">x_\alpha^3 \to x_{{}^{12}\mathrm{C}}</code>. Adjoining the seven Mayer--Jensen shell occupation and hole variables <code class="language-math math-inline">u_s + w_s = C_s</code> for <code class="language-math math-inline">C_s \in \{2, 6, 12, 8, 22, 32, 44\}</code> recovers cumulative magic closures <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126)</code> and guarantees <code class="language-math math-inline">u_s > 0</code> or <code class="language-math math-inline">w_s > 0</code> on every physical fiber <code class="language-math math-inline">C_s \ge 1</code>, so the <code class="language-math math-inline">S - 1</code> adjacent single-shell promotions <code class="language-math math-inline">u_{s+1} w_s \to u_s w_{s+1}</code> are globally confluent.</p>
+<p><strong>Degree-<code class="language-math math-inline">3</code> Hoyle bottleneck and capacitated shell confluence.</strong> On the <code class="language-math math-inline">(\alpha, {}^8\mathrm{Be}, {}^{12}\mathrm{C})</code> baryon-number sublattice <code class="language-math math-inline">A_{\mathrm{Hoyle}} = (4, 8, 12)</code>, the inequalities <code class="language-math math-inline">2 c_\alpha &#x3C; c_{{}^8\mathrm{Be}}</code> and <code class="language-math math-inline">c_{{}^{12}\mathrm{C}} &#x3C; 3 c_\alpha</code> simultaneously orient the endothermic fission binomial <code class="language-math math-inline">x_{{}^8\mathrm{Be}} \to x_\alpha^2</code> and the degree-<code class="language-math math-inline">3</code> fusion binomial <code class="language-math math-inline">x_\alpha^3 \to x_{{}^{12}\mathrm{C}}</code>. Adjoining the seven Mayer--Jensen shell occupation and hole variables <code class="language-math math-inline">u_s + w_s = C_s</code> for <code class="language-math math-inline">C_s \in \{2, 6, 12, 8, 22, 32, 44\}</code> recovers cumulative magic closures <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126)</code> and guarantees <code class="language-math math-inline">u_s > 0</code> or <code class="language-math math-inline">w_s > 0</code> on every physical fiber <code class="language-math math-inline">C_s \ge 1</code>, so the <code class="language-math math-inline">S - 1</code> adjacent single-shell promotions <code class="language-math math-inline">u_{s+1} w_s \to u_s w_{s+1}</code> are never blocked by a shell that is both empty and full.</p>
 </li>
 </ol>
 </div>
@@ -135,8 +136,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-nuclear-chamber-groebner-basis</dd>
 <dt>cites</dt><dd><ul><li>references/graver1975</li><li>references/conti-traverso1991</li><li>references/sturmfels-thomas1997</li></ul></dd>
 <dt>tags</dt><dd><ul><li>nuclear-binding</li><li>toric-ideal</li><li>groebner-fan</li><li>graver-basis</li><li>drip-line</li><li>hoyle-state</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.MathlibInfra.gPhys_strict_cost_decrease_of_chamber</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.NuclearChamberGroebnerBasis.nuclear_chamber_groebner_basis</dd>
 <dt>text</dt><dd>nuclear-chamber-groebner-basis.md</dd>
+<dt>leanSource</dt><dd>nuclear-chamber-groebner-basis.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

@@ -1759,6 +1759,14 @@
       "isTest": false
     },
     {
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "instance": "cat-harness-tools",
+      "name": "entry-section-map",
+      "graphNode": "schema",
+      "summary": "`<library>/<slug>/section-map.json` — where an entry's OLD page sections are",
+      "isTest": false
+    },
+    {
       "module": "cat-harness-tools/schemas/library/glossary-ledger.ts",
       "instance": "cat-harness-tools",
       "name": "glossary-ledger",
@@ -56671,6 +56679,221 @@
       "unresolved": [],
       "external": [
         "EXTRACTION_STATES",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMap",
+      "name": "SectionMap",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+      "name": "SectionMapPageSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "page",
+          "type": "z.number().int().positive()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "The PDF page, 1-based."
+        },
+        {
+          "name": "sections",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The new sections covering the page, in reading order. Empty when none does (a page no section holds)."
+        },
+        {
+          "name": "blocks",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Their prose blocks, `library/<slug>/blocks/prose-…`, in the same order."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "name": "SectionMapSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(SECTION_MAP_SCHEMA_ID)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "SECTION_MAP_SCHEMA_ID"
+        },
+        {
+          "name": "doc_id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "at",
+          "type": "z.string().regex(/^\\d{4}-\\d{2}-\\d{2}/)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO date the map was built."
+        },
+        {
+          "name": "from",
+          "type": "z .object({ granularity: z.literal(\"page\"), /** Old page sections read. */ sections: z.number().int().nonnegative(), /*…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ granularity: literal(\"page\"), /** Old page sections read. */ sections: number().int().nonnegative(), /*…",
+          "doc": "The split the old citations were made against."
+        },
+        {
+          "name": "pages",
+          "type": "z.record(z.string().regex(OLD_PAGE_ID), SectionMapPageSchema)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Keyed by the old section id (`page-012`)."
+        },
+        {
+          "name": "sentences",
+          "type": "z.record(z.string().regex(SENTENCE_LOCATION), SectionMapSentenceSchema)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Keyed by the old location (`p12:s3`)."
+        },
+        {
+          "name": "unmatched",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Old sentences with no matching new sentence."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+        "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "OLD_PAGE_ID",
+        "SECTION_MAP_SCHEMA_ID",
+        "SENTENCE_LOCATION",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema",
+      "name": "SectionMapSentenceSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "section",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "sentence",
+          "type": "z.number().int().positive()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "1-based, as `sentencesOf` numbers the section's text."
+        },
+        {
+          "name": "match",
+          "type": "z.literal(\"part\").optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "\"part\"",
+          "doc": "Absent: the same sentence. `part`: one holds the other, at least 20"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -116899,6 +117122,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "`textarea`: GitHub's syntax highlighting for the field."
+        },
+        {
+          "name": "mono",
+          "type": "boolean",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          },
+          "doc": "`textarea`: code or output, drawn monospace by the block panel (any language)."
         }
       ],
       "extendsNames": [],
@@ -117076,6 +117310,14 @@
           "array": false,
           "card": "0..1",
           "doc": "Fields a parsed form record gets that the form does not ask for (its `$schema`)."
+        },
+        {
+          "name": "panel",
+          "type": "{ /** The button's heading, with its icon. */ heading: string; /** One line under it on what the button does. */ explai…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The kind as a button in a block's panel (✎ Improve), for a kind a reader"
         }
       ],
       "extendsNames": [],
@@ -117088,6 +117330,77 @@
         "z"
       ],
       "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BLOCK_FACTS",
+      "name": "BLOCK_FACTS",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "undetermined",
+      "note": "{ content: z.string().min(1).optional(), section: z.string().min(1).optional(), block: z.string().min(1).optional(), url: z.string().min(1).optional(), source:…",
+      "doc": "The facts the panel prefills: which document, section and block, and where.",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": false
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockError",
+      "name": "BlockError",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockErrorSchema",
+      "name": "BlockErrorSchema",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "zod-object",
+      "doc": "An error a reader found in one block.",
+      "fields": [
+        {
+          "name": "category",
+          "type": "z.enum(BLOCK_ERROR_CATEGORIES)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "what",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "BLOCK_ERROR_CATEGORIES",
+        "z"
+      ],
+      "source": "zod",
       "exported": true
     },
     {
@@ -117197,6 +117510,61 @@
           "utype": "string",
           "links": {
             "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Read from issues filed before the form dropped the field (2026-12-11); the form no longer asks for it."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockQuestion",
+      "name": "BlockQuestion",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockQuestionSchema",
+      "name": "BlockQuestionSchema",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "zod-object",
+      "doc": "A question about one block: something a reader did not follow.",
+      "fields": [
+        {
+          "name": "question",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "tried",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
           }
         }
       ],
@@ -117208,6 +117576,338 @@
         "z"
       ],
       "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockReproducer",
+      "name": "BlockReproducer",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockReproducerSchema",
+      "name": "BlockReproducerSchema",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "zod-object",
+      "doc": "A problem in one block, shown by code that reproduces it. A report, never a fix.",
+      "fields": [
+        {
+          "name": "language",
+          "type": "z.enum(REPRODUCER_LANGUAGES)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "problem",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "code",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "output",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "REPRODUCER_LANGUAGES",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockSuggestion",
+      "name": "BlockSuggestion",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#BlockSuggestionSchema",
+      "name": "BlockSuggestionSchema",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "zod-object",
+      "doc": "New wording for one block, made in the ✍ suggest editor: the diff it",
+      "fields": [
+        {
+          "name": "change",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "why",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#FolioPanelEntry",
+      "name": "FolioPanelEntry",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#FolioPanelEntrySchema",
+      "name": "FolioPanelEntrySchema",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "zod-object",
+      "doc": "A button a folio adds to the block panel for an issue form of its own",
+      "fields": [
+        {
+          "name": "form",
+          "type": "z.string().regex(/^[\\w.-]+\\.ya?ml$/)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "heading",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "explain",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "word",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "order",
+          "type": "z.number()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "prefill",
+          "type": "z.record(z.string(), z.enum([\"block\", \"section\", \"source\", \"page\", \"url\", \"content\"])).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/submission-kinds.ts#PanelField",
+      "name": "PanelField",
+      "module": "folio-assistant-core/schemas/submission-kinds.ts",
+      "kind": "interface",
+      "doc": "A form field as the block panel draws it (cat-harness-tools `FeedbackField`).",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "type",
+          "type": "\"input\" | \"textarea\" | \"dropdown\" | \"markdown\"",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "mono",
+          "type": "boolean",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
       "exported": true
     },
     {
@@ -152337,6 +153037,22 @@
       "array": false
     },
     {
+      "from": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "to": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+      "via": "pages",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "to": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema",
+      "via": "sentences",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
       "from": "cat-harness-tools/schemas/library/glossary-ledger.ts#LedgerSchema",
       "to": "cat-harness-tools/schemas/library/glossary-ledger.ts#LedgerEntrySchema",
       "via": "concepts",
@@ -170725,6 +171441,18 @@
       "typologies": [
         "docs"
       ]
+    },
+    {
+      "id": "folio-library-section-map/v1",
+      "source": "node-kind",
+      "instance": "cat-harness-tools",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "library"
+      ],
+      "page": "en/cat-harness-tools/folio-library-section-map/v1/",
+      "note": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapKind — an export this reader does not model as a declaration"
     },
     {
       "id": "folio-lsi-index/v1",

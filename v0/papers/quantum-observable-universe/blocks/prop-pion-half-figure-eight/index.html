@@ -22,7 +22,7 @@
   ],
   "label": "prop:pion-half-figure-eight",
   "kind": "proposition",
-  "title": "The braid $(\\sigma_1\\sigma_2)^2\\sigma_2\\sigma_1$ and $\\sigma_1\\sigma_2^{-1}$ have identical eigenvalue phases on $V_{(2,1)}$",
+  "title": "The braid $(\\sigma_1\\sigma_2)^2\\sigma_2\\sigma_1$ and $\\sigma_1\\sigma_2^{-1}$ act by the same matrix on $V_{(2,1)}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation"
   ],
@@ -38,7 +38,7 @@
     "eigenvalue-phase",
     "lepton-meson-bridge"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.pion_half_figure_eight_traces",
+  "leanRef": "qou:QOU.BraidsAndKnots.pion_half_figure_eight",
   "text": "pion-half-figure-eight.md",
   "leanSource": "pion-half-figure-eight.lean",
   "provenance": "authored"
@@ -75,10 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pion-half-figure-eight">en/quantum-observable-universe/#prop:pion-half-figure-eight</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The braid <code class="language-math math-inline">(\sigma_1\sigma_2)^2\sigma_2\sigma_1</code> and <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> have identical eigenvalue phases on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> The braid <code class="language-math math-inline">\beta_6 = (\sigma_1\sigma_2)^2\sigma_2\sigma_1</code> and the half-figure-eight braid <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> have identical eigenvalue phases when acting on <code class="language-math math-inline">V_{(2,1)}</code>:</p>
-<pre><code class="language-math math-display">  \mathrm{arg}\bigl(\lambda(\beta_6)\bigr)
-  = \mathrm{arg}\bigl(\lambda(\sigma_1\sigma_2^{-1})\bigr).</code></pre>
-<p>The figure-eight knot operator <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^2</code> is exactly the square of the rotation <code class="language-math math-inline">\rho(\beta_6)</code>. The braid <code class="language-math math-inline">\beta_6</code> was an earlier form of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> word. The meson word is now the Hopf class <code class="language-math math-inline">\sigma_1^{\pm 2}</code>, which acts on <code class="language-math math-inline">V_{(2,1)}</code> with the real eigenvalues <code class="language-math math-inline">q^{\pm 2}</code> and carries no rotation phase, so this identity is a statement about <code class="language-math math-inline">\beta_6</code> and not about the pion.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>The braid <code class="language-math math-inline">(\sigma_1\sigma_2)^2\sigma_2\sigma_1</code> and <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> act by the same matrix on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> Let <code class="language-math math-inline">\rho</code> be the seminormal representation of <code class="language-math math-inline">B_3</code> on the two-dimensional irreducible module <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code>, over any commutative ring in which <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^2 + 1</code> are invertible. The braid <code class="language-math math-inline">\beta_6 = (\sigma_1\sigma_2)^2\sigma_2\sigma_1</code> and the half-figure-eight braid <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> act by the same matrix:</p>
+<pre><code class="language-math math-display">  \rho(\beta_6) = \rho(\sigma_1\sigma_2^{-1}).</code></pre>
+<p>In particular the two operators have the same eigenvalues, and hence identical eigenvalue phases, with common characteristic polynomial <code class="language-math math-inline">\lambda^2 + (h^2+1)\lambda + 1</code>, <code class="language-math math-inline">h = q - q^{-1}</code>; and the figure-eight knot operator <code class="language-math math-inline">\rho(\sigma_1\sigma_2^{-1})^2</code> is exactly the square of the rotation <code class="language-math math-inline">\rho(\beta_6)</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,11 +87,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:pion-half-figure-eight</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The braid $(\sigma_1\sigma_2)^2\sigma_2\sigma_1$ and $\sigma_1\sigma_2^{-1}$ have identical eigenvalue phases on $V_{(2,1)}$</dd>
+<dt>title</dt><dd>The braid $(\sigma_1\sigma_2)^2\sigma_2\sigma_1$ and $\sigma_1\sigma_2^{-1}$ act by the same matrix on $V_{(2,1)}$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation</dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988c</li><li>references/jones1987</li></ul></dd>
 <dt>tags</dt><dd><ul><li>pion</li><li>figure-eight</li><li>half-rotation</li><li>reeb-flow</li><li>eigenvalue-phase</li><li>lepton-meson-bridge</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.pion_half_figure_eight_traces</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.pion_half_figure_eight</dd>
 <dt>text</dt><dd>pion-half-figure-eight.md</dd>
 <dt>leanSource</dt><dd>pion-half-figure-eight.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

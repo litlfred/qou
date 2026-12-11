@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-zxm2",
   "dcterms:title": "Triage the 32 remaining paper-cited producers that import numpy (float64 exposure + numerical search)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T05:08:17Z",
-  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T18:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md"
   },
-  "dcterms:description": "At #13420, 33 producers behind witnesses cited from `folio/**.md|.ts` import numpy. One is fixed (`molecular_angle_master_table.py`). The other 32 need triage: is numpy in the VALUE path (float64 exposure), and is there a numerical search (optimiser, eigen-solve used as a root find, finite differences)? An import is not exposure: decide by a runtime call counter, as in the `qou-oiz3` method, not by grep.\n\n- `computations/atom_level_wedderburn_tower.py`\n- `computations/atomic_chirality_residue.py`\n- `computations/binding_k_solver.py`\n- `computations/borromean-axial-coupling.py`\n- `computations/bring_chiral_fibre_figure.py`\n- `computations/bring_trefoil_cinquefoil_channel.py`\n- `computations/chi_sym_alt_closed_form.py`\n- `computations/close_321_weinberg_gap.py`\n- `computations/co_bond_order_active_set.py`\n- `computations/confinement-operator-selection.py`\n- `computations/gram-matrix-dual.py`\n- `computations/h2-integer-lp.py`\n- `computations/h2o_angle_q2_symmetric_block.py`\n- `computations/h2s_bring_residual_mixing.py`\n- `computations/h2s_chirality_residue_s3_holonomy.py`\n- `computations/h2s_lone_pair_asymmetry.py`\n- `computations/hbond_vdw_sdp.py`\n- `computations/probes/he4_sdp_compositional_probe.py`\n- `computations/hybridization_sp_gap_braid.py`\n- `computations/intermediate_knot_detection.py`\n- `computations/lp_confinement_nf_forcing.py`\n- `computations/molecular_angle_derive_related.py`\n- `computations/molecular_angle_symmetric_block_general.py`\n- `computations/molecular_braid_angle_table.py`\n- `computations/molecular-frobenius-lp.py`\n- `computations/nf_transition_lifting.py`\n- `computations/option_e_phase1_h3_cross_check.py`\n- `computations/per_nucleon_shift_derivation.py`\n- `computations/rho_k_h3a_gg_trajectory.py`\n- `computations/rho_k_h3a_lp_dual.py`\n- `computations/snappy_cusp_seeding.py`\n- `computations/staircase_ew_residual_conjecture.py`\n\n## Done when\n\nEach of the 32 is classified as (i) no value-path numpy, (ii) float64 with an exact route, filed as a child of qou-n72n, or (iii) float64 with no exact source, stated as such in the witness."
+  "dcterms:description": "At #13420, 33 producers behind witnesses cited from `folio/**.md|.ts` import numpy. One is fixed (`molecular_angle_master_table.py`). The other 32 need triage: is numpy in the VALUE path (float64 exposure), and is there a numerical search (optimiser, eigen-solve used as a root find, finite differences)? An import is not exposure: decide by a runtime call counter, as in the `qou-oiz3` method, not by grep.\n\n- `computations/atom_level_wedderburn_tower.py`\n- `computations/atomic_chirality_residue.py`\n- `computations/binding_k_solver.py`\n- `computations/borromean-axial-coupling.py`\n- `computations/bring_chiral_fibre_figure.py`\n- `computations/bring_trefoil_cinquefoil_channel.py`\n- `computations/chi_sym_alt_closed_form.py`\n- `computations/close_321_weinberg_gap.py`\n- `computations/co_bond_order_active_set.py`\n- `computations/confinement-operator-selection.py`\n- `computations/gram-matrix-dual.py`\n- `computations/h2-integer-lp.py`\n- `computations/h2o_angle_q2_symmetric_block.py`\n- `computations/h2s_bring_residual_mixing.py`\n- `computations/h2s_chirality_residue_s3_holonomy.py`\n- `computations/h2s_lone_pair_asymmetry.py`\n- `computations/hbond_vdw_sdp.py`\n- `computations/probes/he4_sdp_compositional_probe.py`\n- `computations/hybridization_sp_gap_braid.py`\n- `computations/intermediate_knot_detection.py`\n- `computations/lp_confinement_nf_forcing.py`\n- `computations/molecular_angle_derive_related.py`\n- `computations/molecular_angle_symmetric_block_general.py`\n- `computations/molecular_braid_angle_table.py`\n- `computations/molecular-frobenius-lp.py`\n- `computations/nf_transition_lifting.py`\n- `computations/option_e_phase1_h3_cross_check.py`\n- `computations/per_nucleon_shift_derivation.py`\n- `computations/rho_k_h3a_gg_trajectory.py`\n- `computations/rho_k_h3a_lp_dual.py`\n- `computations/snappy_cusp_seeding.py`\n- `computations/staircase_ew_residual_conjecture.py`\n\n## Done when\n\nEach of the 32 is classified as (i) no value-path numpy, (ii) float64 with an exact route, filed as a child of qou-n72n, or (iii) float64 with no exact source, stated as such in the witness.\n\n## Triage result (2026-12-11, runtime call count on main 143504f39)\n\nMethod: `sys.setprofile` counter over numpy/scipy C and Python calls, run of each producer, call sites recorded as file:line. Shared baseline in every pyhecke importer: one float64 `np.linalg.pinv` at import (`tools/pyhecke/python/pyhecke/gram.py:457`, `G_PINV`), value path only where `G_PINV` is used (filed in qou-vhbw).\n\n(i) no value-path numpy (7): atomic_chirality_residue, nf_transition_lifting, bring_trefoil_cinquefoil_channel, h2s_bring_residual_mixing, h2s_lone_pair_asymmetry, h2-integer-lp (LP result `tolist` only), bring_chiral_fibre_figure (figure only; not run here, matplotlib absent). They still run the import-time pinv above.\n\n(ii) float64 with an exact route (23):\n- already done in PRs: h2o_angle_q2_symmetric_block, molecular_angle_derive_related, molecular_angle_symmetric_block_general, molecular_braid_angle_table (PR 13492, qou-7k0l); co_bond_order_active_set, rho_k_h3a_lp_dual (PR 13503, qou-ysqm)\n- qou-s53q: atom_level_wedderburn_tower, staircase_ew_residual_conjecture\n- qou-ugh9: chi_sym_alt_closed_form, h2s_chirality_residue_s3_holonomy, hybridization_sp_gap_braid\n- qou-vhbw: binding_k_solver, close_321_weinberg_gap, molecular-frobenius-lp, gram-matrix-dual, confinement-operator-selection\n- qou-qyks: option_e_phase1_h3_cross_check\n- qou-wqm3: rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp\n- qou-j2lh: intermediate_knot_detection, snappy_cusp_seeding (snappy absent, count pending)\n\n(iii) no exact source (1): per_nucleon_shift_derivation (least-squares fit on EMPIRICAL_SHIFT); labelling filed in qou-i9i6.\n\nNot runnable here (1): probes/he4_sdp_compositional_probe (missing input witness), in qou-i9i6.\n\nRuns that fail on main: binding_k_solver (TypeError, mpf format), option_e_phase1_h3_cross_check (exit 1)."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-zxm2</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Triage the 32 remaining paper-cited producers that import numpy (float64 exposure + numerical search)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-zxm2</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1257,6 +1257,22 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>Done when</h2>
 <p>Each of the 32 is classified as (i) no value-path numpy, (ii) float64 with an exact route, filed as a child of <a href="../qou-n72n/">qou-n72n</a>, or (iii) float64 with no exact source, stated as such in the witness.</p>
+<h2>Triage result (2026-12-11, runtime call count on main 143504f39)</h2>
+<p>Method: <code>sys.setprofile</code> counter over numpy/scipy C and Python calls, run of each producer, call sites recorded as file:line. Shared baseline in every pyhecke importer: one float64 <code>np.linalg.pinv</code> at import (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L457"><code>tools/pyhecke/python/pyhecke/gram.py:457</code></a>, <code>G_PINV</code>), value path only where <code>G_PINV</code> is used (filed in <a href="../qou-vhbw/">qou-vhbw</a>).</p>
+<p>(i) no value-path numpy (7): atomic_chirality_residue, nf_transition_lifting, bring_trefoil_cinquefoil_channel, h2s_bring_residual_mixing, h2s_lone_pair_asymmetry, h2-integer-lp (LP result <code>tolist</code> only), bring_chiral_fibre_figure (figure only; not run here, matplotlib absent). They still run the import-time pinv above.</p>
+<p>(ii) float64 with an exact route (23):</p>
+<ul>
+<li>already done in PRs: h2o_angle_q2_symmetric_block, molecular_angle_derive_related, molecular_angle_symmetric_block_general, molecular_braid_angle_table (<a href="https://github.com/litlfred/qou/pull/13492">PR 13492</a>, <a href="../qou-7k0l/">qou-7k0l</a>); co_bond_order_active_set, rho_k_h3a_lp_dual (<a href="https://github.com/litlfred/qou/pull/13503">PR 13503</a>, <a href="../qou-ysqm/">qou-ysqm</a>)</li>
+<li><a href="../qou-s53q/">qou-s53q</a>: atom_level_wedderburn_tower, staircase_ew_residual_conjecture</li>
+<li><a href="../qou-ugh9/">qou-ugh9</a>: chi_sym_alt_closed_form, h2s_chirality_residue_s3_holonomy, hybridization_sp_gap_braid</li>
+<li><a href="../qou-vhbw/">qou-vhbw</a>: binding_k_solver, close_321_weinberg_gap, molecular-frobenius-lp, gram-matrix-dual, confinement-operator-selection</li>
+<li><a href="../qou-qyks/">qou-qyks</a>: option_e_phase1_h3_cross_check</li>
+<li><a href="../qou-wqm3/">qou-wqm3</a>: rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp</li>
+<li><a href="../qou-j2lh/">qou-j2lh</a>: intermediate_knot_detection, snappy_cusp_seeding (snappy absent, count pending)</li>
+</ul>
+<p>(iii) no exact source (1): per_nucleon_shift_derivation (least-squares fit on EMPIRICAL_SHIFT); labelling filed in <a href="../qou-i9i6/">qou-i9i6</a>.</p>
+<p>Not runnable here (1): probes/he4_sdp_compositional_probe (missing input witness), in <a href="../qou-i9i6/">qou-i9i6</a>.</p>
+<p>Runs that fail on main: binding_k_solver (TypeError, mpf format), option_e_phase1_h3_cross_check (exit 1).</p>
 
 
 </section>

@@ -24,7 +24,7 @@
   "kind": "conjecture",
   "title": "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation",
+    "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical"
   ],
@@ -85,13 +85,22 @@ it, which indexes its constraints by <strong>NF basis element</strong> (<code cl
 six against three partitions at <code class="language-math math-inline">n = 3</code>). Two consequences follow, and neither
 is a claim that the coefficients are wrong:</p>
 <ol>
-<li><strong>The net-constraint dual of the NF-indexed LP is identically zero.</strong> Since
+<li><strong>The net-constraint dual of the NF-indexed LP carries no shadow price.</strong> Since
 the NF basis contains the identity, its first Frobenius row <em>is</em> the
 objective vector, so that program minimises <code class="language-math math-inline">t \cdot x</code> subject to
-<code class="language-math math-inline">t \cdot x \ge 0</code>; its optimal value is <code class="language-math math-inline">0</code> for every <code class="language-math math-inline">n_{\mathrm{target}}</code>,
-and by strong duality <code class="language-math math-inline">y_0^\ast = 0</code>. Any quantity recovered by dividing by
-<code class="language-math math-inline">y_0^\ast</code> is undefined — see
-<a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">the degeneracy section</a>.</li>
+<code class="language-math math-inline">t \cdot x \ge 0</code> (item 1 of <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">the operator-selection LP</a>), and <code class="language-math math-inline">(y_0, y, w) = (0, e_1, 0)</code>
+is a dual-feasible certificate of value <code class="language-math math-inline">0</code> (item 3). Two facts constrain <code class="language-math math-inline">y_0</code> at
+dual-feasible points with no active box constraint (<code class="language-math math-inline">w = 0</code>). If some feasible
+point has objective <code class="language-math math-inline">0</code>, the optimal value is <code class="language-math math-inline">0</code> and every such point has
+<code class="language-math math-inline">n_{\mathrm{target}}\, y_0 \le 0</code> (item 4). If the Gram matrix has a radical
+vector <code class="language-math math-inline">v</code> with <code class="language-math math-inline">\sum_j v_j \neq 0</code>, pairing the dual equality with <code class="language-math math-inline">v</code> gives
+<code class="language-math math-inline">y_0 = 0</code> at every such point, for every <code class="language-math math-inline">n_{\mathrm{target}}</code> (Lean
+<code>QOU.ParticleInteractions.y_0_eq_zero_of_radical</code>); at <code class="language-math math-inline">H_3</code> the <code class="language-math math-inline">q</code>-antisymmetriser is such a vector,
+with <code class="language-math math-inline">\sum_j v_j = -(q-1)(q^2-q+1) \neq 0</code> for <code class="language-math math-inline">q \neq 1</code>, by exact computation
+in <code class="language-math math-inline">\mathbb{Q}(q)</code>. Whether a zero-objective feasible point exists for every
+<code class="language-math math-inline">n</code> and <code class="language-math math-inline">q</code> is open. Any quantity recovered by dividing by <code class="language-math math-inline">y_0^\ast</code> is
+undefined wherever <code class="language-math math-inline">y_0^\ast = 0</code> — see
+<a href="../../../../../en/quantum-observable-universe/#rem:operator-selection-lp-degeneracy">the degeneracy of the program</a>.</li>
 <li><strong>The per-partition Frobenius duals are a separate question and are not
 contradicted.</strong> At <code class="language-math math-inline">H_3</code> the committed partition-indexed solve gives
 <code class="language-math math-inline">y^\ast_{(3)} = y^\ast_{(2,1)} = 1</code> and <code class="language-math math-inline">y^\ast_{(1^3)} = 0</code>, so
@@ -118,7 +127,7 @@ normalisation constraint, and it is not <code class="language-math math-inline">
 <dt>label</dt><dd>conj:mass-coefficient-shadow-price</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Mass-formula coefficients as shadow prices of the Frobenius positivity constraints</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation</li><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation</li><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass-formula</li><li>shadow-price</li><li>lp-duality</li><li>frobenius-positivity</li><li>wedderburn</li><li>derived-coefficient</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.MassCoefficientShadowPrice</dd>
 <dt>text</dt><dd>mass-coefficient-shadow-price.md</dd>

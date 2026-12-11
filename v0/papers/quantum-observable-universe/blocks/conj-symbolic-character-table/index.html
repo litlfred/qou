@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:symbolic-character-table</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-symbolic-character-table",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:symbolic-character-table",
+  "kind": "conjecture",
+  "title": "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+  ],
+  "tags": [
+    "character",
+    "seminormal",
+    "symbolic",
+    "partition",
+    "self-conjugate"
+  ],
+  "text": "symbolic-character-table.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-symbolic-character-table/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:symbolic-character-table</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-symbolic-character-table</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:symbolic-character-table">en/quantum-observable-universe/#conj:symbolic-character-table</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Symbolic character table <code class="language-math math-inline">\chi_\lambda(\sigma)</code> for all partitions <code class="language-math math-inline">H_2</code>--<code class="language-math math-inline">H_7</code>.</strong> <em>For every partition <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n \leq 7</code>, the single-generator
+character <code class="language-math math-inline">\chi_\lambda(\sigma)</code> is a rational function of <code class="language-math math-inline">q</code>
+expressible as <code class="language-math math-inline">c_\lambda \cdot h</code> where <code class="language-math math-inline">h = q - q^{-1}</code> and
+<code class="language-math math-inline">c_\lambda \in \mathbb{Q}(q^2)</code>.</em></p>
+<p><em>Self-conjugate partitions have integer coefficients:</em></p>
+<table>
+<thead>
+<tr>
+<th align="center">Partition</th>
+<th align="center"><code class="language-math math-inline">\chi(\sigma)/h</code></th>
+<th align="center">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">[2,1]</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center">standard rep</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">[3,1,1]</code></td>
+<td align="center"><code class="language-math math-inline">3</code></td>
+<td align="center">H<code class="language-math math-inline">_{5}</code> Wigner</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">[3,2,1]</code></td>
+<td align="center"><code class="language-math math-inline">8</code></td>
+<td align="center">H<code class="language-math math-inline">_{6}</code> dominant (36% Plancherel)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">[4,1,1,1]</code></td>
+<td align="center"><code class="language-math math-inline">10</code></td>
+<td align="center">H<code class="language-math math-inline">_{7}</code> self-conjugate</td>
+</tr>
+</tbody>
+</table>
+<p><em>Pair characters (exact in <code class="language-math math-inline">q</code>):</em></p>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_i \sigma_{i+1}) = h^2 = (q-q^{-1})^2</code></pre>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_i \sigma_j)_{|i-j|\geq 2} = h^2 - 2</code></pre>
+<pre><code class="language-math math-display">\chi_{[3,1,1]}(\sigma_i \sigma_{i+1} \sigma_{i+2}) = -h</code></pre>
+<p><em>Computed via seminormal form: <code class="language-math math-inline">a_\rho = h/(1-q^{-2\rho})</code>
+summed over standard Young tableaux.</em></p>
+<p>The argument towards this statement is in <a href="../../../../../en/quantum-observable-universe/#rem:symbolic-character-table-argument">the character-table argument</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/symbolic-character-table.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/symbolic-character-table.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:symbolic-character-table</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Symbolic character table $\chi_\lambda(\sigma)$ for all partitions $H_2$--$H_7$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</dd>
+<dt>tags</dt><dd><ul><li>character</li><li>seminormal</li><li>symbolic</li><li>partition</li><li>self-conjugate</li></ul></dd>
+<dt>text</dt><dd>symbolic-character-table.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

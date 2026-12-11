@@ -66,9 +66,9 @@ up to an explicit power of <code class="language-math math-inline">q</code>, Sta
 The fake degree is the major-index generating function of standard Young
 tableaux, and RSK matches tableaux with involutions while preserving
 descents. Summing over shapes turns the dimension sum into the involution
-statistic. Since every fake degree has non-negative coefficients, the
-degree of the sum is read off from the extreme shape, which reduces to a
-minimum of total hook length.</p>
+statistic. The two combinatorial inputs, the q-hook-length formula and the
+descent preservation of RSK on involutions, are cited; what is done here is
+the rewriting of the balanced convention into Stanley's.</p>
 <p>Write <code class="language-math math-inline">b(\lambda) = \sum_{i \geq 1} (i-1)\lambda_i</code>, so that
 <code class="language-math math-inline">\mathrm{content}(\lambda) = b(\lambda') - b(\lambda)</code> with <code class="language-math math-inline">\lambda'</code> the
 conjugate partition, and let
@@ -93,12 +93,12 @@ the prefactor of the fake degree at <code class="language-math math-inline">q^2<
 <p><strong>Step 2 (q-hook-maj).</strong> The fake degree has a combinatorial meaning.
 Stanley's formula gives, for every <code class="language-math math-inline">\lambda \vdash n</code>,
 <code class="language-math math-inline">\sum_{T \in \mathrm{SYT}(\lambda)} q^{\mathrm{maj}(T)} = \tilde f^{\lambda}(q)</code>
-<span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>]</span>.</p>
+<span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>, Cor. 7.21.5]</span>.</p>
 <p><strong>Step 3 (descent preservation on involutions).</strong> It remains to move the
 major index from tableaux to involutions. RSK restricts to a
 bijection <code class="language-math math-inline">w \mapsto P(w)</code> from the involutions of RSK shape <code class="language-math math-inline">\lambda</code> onto
 <code class="language-math math-inline">\mathrm{SYT}(\lambda)</code>, and <code class="language-math math-inline">\mathrm{Des}(w) = \mathrm{Des}(P(w))</code>
-(Schützenberger) <span class="cite" data-keys="sagan2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sagan2001/">Sagan 2001</a>]</span>; hence <code class="language-math math-inline">\mathrm{maj}(w) = \mathrm{maj}(P(w))</code> and</p>
+(Schützenberger) <span class="cite" data-keys="sagan2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sagan2001/">Sagan 2001</a>]</span> <span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>, §7.13, Lemma 7.23.1]</span>; hence <code class="language-math math-inline">\mathrm{maj}(w) = \mathrm{maj}(P(w))</code> and</p>
 <pre><code class="language-math math-display">\sum_{w \in \mathrm{Inv}(S_n),\; \lambda(w) = \lambda} q^{\,2\,\mathrm{maj}(w)}
 = \tilde f^{\lambda}(q^2).</code></pre>
 <p>Multiplying by <code class="language-math math-inline">q^{\mathrm{content}(\lambda)}</code>, summing over <code class="language-math math-inline">\lambda \vdash n</code>,
@@ -107,39 +107,9 @@ and applying Step 1 termwise yields
 = \sum_{\lambda \vdash n} q^{\mathrm{content}(\lambda)} \tilde f^{\lambda}(q^2)
 = q^{n(n-1)/2} S^{\mathrm{bal}}(n; q)</code>. The <code class="language-math math-inline">q = 1</code> specialisation counts the
 standard Young tableaux, <code class="language-math math-inline">\sum_{\lambda \vdash n} f^{\lambda} = I(n)</code> with
-<code class="language-math math-inline">f^{\lambda} = \tilde f^{\lambda}(1)</code> their number per shape.</p>
-<p><strong>Step 4 (polynomiality and degree).</strong> <code class="language-math math-inline">\tilde f^{\lambda}(q)</code> has
-non-negative coefficients, lowest exponent <code class="language-math math-inline">b(\lambda)</code> (the quotient
-<code class="language-math math-inline">[n]_q!/\prod_c[h(c)]_q</code> is a polynomial with constant term <code class="language-math math-inline">1</code>), and degree
-<code class="language-math math-inline">b(\lambda) + \binom{n}{2} - \sum_c (h(c)-1) = b(\lambda) + \binom{n+1}{2} - \sum_c h(c)</code>.
-Hence the summand <code class="language-math math-inline">q^{\mathrm{content}(\lambda)}\tilde f^{\lambda}(q^2)</code> has
-lowest exponent <code class="language-math math-inline">\mathrm{content}(\lambda) + 2b(\lambda) = b(\lambda) + b(\lambda') \geq 0</code>,
-so the common value is a polynomial, and highest exponent</p>
-<pre><code class="language-math math-display">b(\lambda') - b(\lambda) + 2b(\lambda) + n(n+1) - 2\sum_c h(c) = n^2 - \sum_c h(c),</code></pre>
-<p>using <code class="language-math math-inline">\sum_c h(c) = b(\lambda) + b(\lambda') + n</code>. All coefficients are
-non-negative, so no cancellation occurs and the degree is
-<code class="language-math math-inline">\max_\lambda\bigl(n^2 - \sum_c h(c)\bigr) = n^2 - H_{\min}(n)</code>.</p>
-<p><strong>Step 5 (the minimum).</strong> The same identity gives
-<code class="language-math math-inline">\sum_c h(c) = \sum_{(i,j)\in\lambda}(i + j - 1)</code>. Call <code class="language-math math-inline">i+j-1</code> the level of
-the cell <code class="language-math math-inline">(i,j)</code>; the plane holds exactly <code class="language-math math-inline">d</code> cells of level <code class="language-math math-inline">d</code>, hence at most
-<code class="language-math math-inline">T_d</code> cells of level <code class="language-math math-inline">\leq d</code>. Listing the cells of any <code class="language-math math-inline">\lambda \vdash n</code> in
-increasing level, the <code class="language-math math-inline">m</code>-th has level at least <code class="language-math math-inline">\ell(m) = \min\{d : T_d \geq m\}</code>,
-so <code class="language-math math-inline">\sum_c h(c) \geq \sum_{m=1}^{n}\ell(m)</code>. Equality holds for the diagram
-consisting of all cells of level <code class="language-math math-inline">\leq k</code> (the staircase <code class="language-math math-inline">(k, \dots, 1)</code>,
-<code class="language-math math-inline">T_k \leq n</code> maximal) together with any <code class="language-math math-inline">n - T_k</code> cells of level <code class="language-math math-inline">k+1</code>, which is
-again a Young diagram. Therefore</p>
-<pre><code class="language-math math-display">H_{\min}(n) = \sum_{m=1}^{n}\ell(m) = \sum_{d \geq 1}\#\{m \leq n : \ell(m) \geq d\}
-= \sum_{k \geq 0,\; T_k \leq n-1}(n - T_k),</code></pre>
-<p>since <code class="language-math math-inline">\ell(m) \geq d</code> exactly when <code class="language-math math-inline">m > T_{d-1}</code>. The terms <code class="language-math math-inline">k = 0, 1</code> give
-<code class="language-math math-inline">n + (n-1) = 2n - 1</code> (for <code class="language-math math-inline">n = 1</code> only <code class="language-math math-inline">k = 0</code> occurs and the value <code class="language-math math-inline">1</code> agrees),
-which is the stated closed form. When <code class="language-math math-inline">n = T_k</code> the minimiser is the staircase
-and <code class="language-math math-inline">H_{\min}(n) = \sum_{d=1}^{k} d\cdot d = k(k+1)(2k+1)/6</code>. Finally, with
-<code class="language-math math-inline">K = \max\{k : T_k \leq n-1\} = \sqrt{2n} + O(1)</code>,
-<code class="language-math math-inline">\sum_{k \leq K}(n - T_k) = nK - K^3/6 + O(K^2)</code>; the function <code class="language-math math-inline">nK - K^3/6</code>
-has derivative <code class="language-math math-inline">n - K^2/2 = O(\sqrt n)</code> at <code class="language-math math-inline">K = \sqrt{2n} + O(1)</code>, so the sum is
-<code class="language-math math-inline">\sqrt{2}\,n^{3/2} - \tfrac{\sqrt 2}{3}n^{3/2} + O(n) = \tfrac{2\sqrt 2}{3}n^{3/2} + O(n)</code>. <code class="language-math math-inline">\blacksquare</code></p>
+<code class="language-math math-inline">f^{\lambda} = \tilde f^{\lambda}(1)</code> their number per shape. <code class="language-math math-inline">\blacksquare</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic-proof.md</a>.</p>

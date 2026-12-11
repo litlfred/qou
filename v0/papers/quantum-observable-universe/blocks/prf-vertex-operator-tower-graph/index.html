@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:vertex-operator-tower-graph</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vertex-operator-tower-graph",
+  "kind": "proof",
+  "title": "Proof of the tower-graph proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula",
+  "text": "vertex-operator-tower-graph-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:vertex-operator-tower-graph</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:vertex-operator-tower-graph">en/quantum-observable-universe/#prf:vertex-operator-tower-graph</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the tower-graph proposition.</strong> The idea is to split the inverse pivot along the blocks of <code class="language-math math-inline">H_{n+1}</code>, where it is a scalar, and then to read the expectation of each piece off the Markov trace.</p>
+<p><em>The pivot is a scalar on each block.</em> The central idempotents <code class="language-math math-inline">f_\lambda</code> of <code class="language-math math-inline">H_{n+1}</code> are orthogonal and sum to <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">e_\mu f_\lambda</code> is the <code class="language-math math-inline">\lambda</code>-isotypic part of the restriction of <code class="language-math math-inline">\mu</code>. Since <code class="language-math math-inline">J</code> commutes with <code class="language-math math-inline">H_n</code> and <code class="language-math math-inline">f_\lambda</code> is central, <code class="language-math math-inline">\alpha = a + bJ</code> commutes with <code class="language-math math-inline">e_\mu f_\lambda</code>, and by hypothesis it acts there by <code class="language-math math-inline">\Delta_{\mu\lambda}</code>. Multiplying <code class="language-math math-inline">e_\mu f_\lambda = e_\mu f_\lambda\,\alpha\,\alpha^{-1} = \Delta_{\mu\lambda}\,e_\mu f_\lambda\,\alpha^{-1}</code> by the inverse of the unit <code class="language-math math-inline">\Delta_{\mu\lambda}</code> gives <code class="language-math math-inline">e_\mu f_\lambda\,\alpha^{-1} = \Delta_{\mu\lambda}^{-1}\,e_\mu f_\lambda</code>. Summing over <code class="language-math math-inline">\lambda</code> writes <code class="language-math math-inline">e_\mu\,\alpha^{-1}</code> as <code class="language-math math-inline">\sum_\lambda \Delta_{\mu\lambda}^{-1}\,e_\mu f_\lambda</code>, so by linearity everything reduces to computing <code class="language-math math-inline">E_n(e_\mu f_\lambda)</code>.</p>
+<p><em>Each piece is a multiple of <code class="language-math math-inline">e_\mu</code>.</em> Because <code class="language-math math-inline">E_n</code> is a bimodule map and <code class="language-math math-inline">f_\lambda</code> is central, <code class="language-math math-inline">x\,E_n(f_\lambda) = E_n(x f_\lambda) = E_n(f_\lambda x) = E_n(f_\lambda)\,x</code> for every <code class="language-math math-inline">x \in H_n</code>, so <code class="language-math math-inline">E_n(f_\lambda)</code> is central in <code class="language-math math-inline">H_n</code>, and <code class="language-math math-inline">E_n(e_\mu f_\lambda) = e_\mu E_n(f_\lambda)</code>. The block of <code class="language-math math-inline">\mu</code> is the endomorphism algebra of the path module, with matrix units <code class="language-math math-inline">u_{ij}</code> satisfying <code class="language-math math-inline">u_{ij}u_{ln} = \delta_{jl}u_{in}</code> and <code class="language-math math-inline">e_\mu = \sum_i u_{ii}</code>. A central element <code class="language-math math-inline">X</code> of the block is a combination <code class="language-math math-inline">\sum c_{ij} u_{ij}</code>. Sandwiching by <code class="language-math math-inline">u_{aa}</code> and <code class="language-math math-inline">u_{bb}</code> reads off <code class="language-math math-inline">c_{ab}\,u_{ab}</code>. Commuting with <code class="language-math math-inline">u_{aa}</code> kills every off-diagonal term, and commuting with <code class="language-math math-inline">u_{b0}</code> shows that <code class="language-math math-inline">c_{bb} = c_{00}</code> on <code class="language-math math-inline">u_{bb}</code>, so <code class="language-math math-inline">X = c_{00}\,e_\mu</code>. Hence <code class="language-math math-inline">E_n(e_\mu f_\lambda) = w_{\mu\lambda}\,e_\mu</code> for a scalar <code class="language-math math-inline">w_{\mu\lambda}</code>. No field and no linear independence of the matrix units is needed.</p>
+<p><em>The scalar is the Markov ratio.</em> Applying the trace, which satisfies <code class="language-math math-inline">\tau \circ E_n = \tau</code>, gives <code class="language-math math-inline">w_{\mu\lambda}\,\tau(e_\mu) = \tau(e_\mu f_\lambda)</code>, that is <code class="language-math math-inline">w_{\mu\lambda}\,d_\mu y_\mu = d_\mu y_\lambda</code>. Cancelling <code class="language-math math-inline">d_\mu</code> gives <code class="language-math math-inline">w_{\mu\lambda}\,y_\mu = y_\lambda</code>. Putting the three steps together,</p>
+<pre><code class="language-math math-display">  E_n(e_\mu\,\alpha^{-1}) = \sum_\lambda \Delta_{\mu\lambda}^{-1}\,w_{\mu\lambda}\,e_\mu = \Bigl(\sum_\lambda \frac{y_\lambda}{y_\mu}\,\Delta_{\mu\lambda}^{-1}\Bigr) e_\mu ,</code></pre>
+<p>which is the Kron reduction of the star of the Bratteli graph at <code class="language-math math-inline">\mu</code>. The steps are checked in Lean as <code>pivot_on_block</code>, <code>block_pivot_inverse</code>, <code>expect_central_commutes</code>, <code>blockCentreScalar_of_endBlock</code>, <code>edge_weight_exists</code>, <code>star_formula</code> and <code>edge_weight_mul_markov</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/vertex-operator-tower-graph-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/vertex-operator-tower-graph-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:vertex-operator-tower-graph</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the tower-graph proposition</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph</li><li>papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula</dd>
+<dt>text</dt><dd>vertex-operator-tower-graph-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

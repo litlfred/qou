@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:mtower-radial-trace-log-premise</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mtower-radial-trace-log-premise",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mtower-radial-trace-log-premise",
+  "kind": "remark",
+  "title": "Premise $P_f$ and the reading of the radial trace-log identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
+  "tags": [
+    "mass-tower",
+    "verma-module",
+    "q-dilogarithm",
+    "bar-involution",
+    "open-derivation"
+  ],
+  "text": "rem-mtower-radial-trace-log-premise.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-mtower-radial-trace-log-premise/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:mtower-radial-trace-log-premise</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mtower-radial-trace-log-premise</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mtower-radial-trace-log-premise">en/quantum-observable-universe/#rem:mtower-radial-trace-log-premise</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Premise <code class="language-math math-inline">P_f</code> and the reading of the radial trace-log identities.</strong> Items <span class="fa-cite" id="cite-244">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>–(4) of <a href="../../../../../en/quantum-observable-universe/#prop:mtower-radial-trace-log">the radial trace-log proposition</a> are identities. What they show about the mass tower is conditional on one premise.</p>
+<p><strong>Premise <code class="language-math math-inline">P_f</code> (bar covariance of the slot functional).</strong> The slot functional <code class="language-math math-inline">f</code> is covariant under the bar involution <code class="language-math math-inline">\sigma \mapsto \sigma^{-1}</code>, <code class="language-math math-inline">q \mapsto q^{-1}</code>: its coefficients are invariant under <code class="language-math math-inline">q \mapsto q^{-1}</code>.</p>
+<p>The rest of the tower is bar covariant by theorem. At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> the Markov trace satisfies <code class="language-math math-inline">\tau(\bar x) = \overline{\tau(x)}</code> on every <code class="language-math math-inline">H_n</code>, because <code class="language-math math-inline">\overline{z} = z - h</code> is exactly the Markov step for <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code>; induction over the normal form does the rest. The fidelity ratios of the colour tower inherit this covariance. The Temperley–Lieb generator <code class="language-math math-inline">e = q - \sigma</code> is bar invariant, and so is every Jones–Wenzl projector. This follows by induction along the Wenzl recursion <code class="language-math math-inline">P_{k+1} = P_k - ([k]_q/[k+1]_q)\,P_k e_k P_k</code>, over any ring in which the <code class="language-math math-inline">[k+1]_q</code> are units, such as <code class="language-math math-inline">\mathbb{Q}(q)</code> or a localisation of the base ring. They are not units of the base ring itself. The colour weights <code class="language-math math-inline">[k+1]_q/[2]_q^{\,k}</code> are bar invariant because the <code class="language-math math-inline">q</code>-integers are. Since the mass identity is linear and applies no logarithm, it says nothing about a nonlinear <code class="language-math math-inline">f</code>, so <code class="language-math math-inline">P_f</code> remains a premise.</p>
+<p>Granting <code class="language-math math-inline">P_f</code>, item <span class="fa-cite" id="cite-245">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span> selects <code class="language-math math-inline">\lambda = -\rho</code> and the symmetric <code class="language-math math-inline">q</code>-integer. The framing that <code class="language-math math-inline">P_f</code> forces is the same one Markov stabilisation forces, so the two are a single principle. Then items <span class="fa-cite" id="cite-246">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>–(3) identify the tower term with <code class="language-math math-inline">F = -\mathrm{Li}_2^q(-\,\cdot\,)</code>. One further step is assumed, not derived: that the radial factor is a <code class="language-math math-inline">K</code>-normalised log-determinant over a Verma module at all.</p>
+<p>The <code class="language-math math-inline">q</code>-difference equation of item <span class="fa-cite" id="cite-247">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> is a known identity. With <code class="language-math math-inline">s = q^{-1}</code>, <code class="language-math math-inline">\prod_m(1 + x\,q^{-(2m+1)})</code> is the inverse of Fock and Goncharov's quantum dilogarithm <code class="language-math math-inline">\Psi_s(x)</code>, and (1) is their functional equation <code class="language-math math-inline">\Psi_s(s^2x) = (1 + sx)\,\Psi_s(x)</code>. The proof here is independent of theirs. They normalise by <code class="language-math math-inline">\ln q^2</code> (the classical limit), whereas the tower uses <code class="language-math math-inline">h = q - q^{-1}</code>.</p>
+<p>The identification is with the <em>symmetric</em> Jackson integral. The bar symmetry of <code class="language-math math-inline">f</code> is formal, a statement about its coefficients: the convergent product form exists only for <code class="language-math math-inline">q > 1</code>. Two other readings are refuted. The Woronowicz Haar state of <code class="language-math math-inline">SU_q(2)</code> has coefficients <code class="language-math math-inline">q^j/(j\,[j+1]_q) \ne 1/(j\,[j]_q)</code>, so it gives a different functional. The plain (non-symmetric) Jackson integral gives <code class="language-math math-inline">q^{-1}F(qx)</code>. The quantum pentagon identity cannot be applied to adjacent Hecke letters either: the trivial character <code class="language-math math-inline">\sigma_i \mapsto q</code> forces any <code class="language-math math-inline">q</code>-Weyl relation <code class="language-math math-inline">X_1X_0 = r\,X_0X_1</code> between them to have <code class="language-math math-inline">r = 1</code>.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-mtower-radial-trace-log-premise.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-mtower-radial-trace-log-premise.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:mtower-radial-trace-log-premise</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Premise $P_f$ and the reading of the radial trace-log identities</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log</dd>
+<dt>tags</dt><dd><ul><li>mass-tower</li><li>verma-module</li><li>q-dilogarithm</li><li>bar-involution</li><li>open-derivation</li></ul></dd>
+<dt>text</dt><dd>rem-mtower-radial-trace-log-premise.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

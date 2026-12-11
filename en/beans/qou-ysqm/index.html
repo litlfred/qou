@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-ysqm",
   "dcterms:title": "Exact LP for the 3 paper-cited linprog producers: exact rational LP or an exact dual certificate",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T05:08:17Z",
-  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T19:05:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ysqm--3-linprog-producers-exact-rational-lp-or-dual-certificate.md"
   },
-  "dcterms:description": "These producers solve LPs with float64 scipy.optimize.linprog behind cited witnesses:\n\n- `computations/benzene_assembly_spine.py`: a box-bounded knapsack used to count vertices\n- `computations/co_bond_order_active_set.py`: linprog ×3, plus one minimize\n- `computations/rho_k_h3a_lp_dual.py`: linprog ×6\n\nRoute: solve the LP in exact rational arithmetic (Fraction simplex), or keep the solve and verify an EXACT dual certificate (primal and dual feasibility, and complementary slackness, checked in ℚ or mpmath) per the lp-sdp-duals rule. Emit `y0_star`, `y_star`, `active_set`, `primal_obj`, `dual_obj` and `duality_gap`.\n\nCaution (compute-precision-auditor memory, 2026-12-04): these LP forms are NOT the `min t·x, Σx = n, Gx ≥ 0` form `lp_dual_solver.py` supports, so \"re-routing\" changes the problem. Extend the solver, or certify in place.\n\n## Done when\n\nEach witness carries an exact optimum with a verified dual certificate, and no float64 linprog remains in a value path."
+  "dcterms:description": "These producers solve LPs with float64 scipy.optimize.linprog behind cited witnesses:\n\n- `computations/benzene_assembly_spine.py`: a box-bounded knapsack used to count vertices\n- `computations/co_bond_order_active_set.py`: linprog ×3, plus one minimize\n- `computations/rho_k_h3a_lp_dual.py`: linprog ×6\n\nRoute: solve the LP in exact rational arithmetic (Fraction simplex), or keep the solve and verify an EXACT dual certificate (primal and dual feasibility, and complementary slackness, checked in ℚ or mpmath) per the lp-sdp-duals rule. Emit `y0_star`, `y_star`, `active_set`, `primal_obj`, `dual_obj` and `duality_gap`.\n\nCaution (compute-precision-auditor memory, 2026-12-04): these LP forms are NOT the `min t·x, Σx = n, Gx ≥ 0` form `lp_dual_solver.py` supports, so \"re-routing\" changes the problem. Extend the solver, or certify in place.\n\n## Done when\n\nEach witness carries an exact optimum with a verified dual certificate, and no float64 linprog remains in a value path.\n\n\nClaimed 2026-12-11T15:55Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`. Precision increase (ask-owner exemption 1). Plan: exact rational LP + verified dual certificate in each of the three producers, re-stamp witnesses, lower the nonexact-compute baseline.\n\n- 2026-12-11T17:20Z (thread 'Drain the strangulation milestones'): PR #13529 is open, ready for review, head 6ef01d1bb43d. New `computations/lp_closed_form.py` has the closed-form knapsack, box and weighted-ℓ¹ LPs with KKT certificates (exact in Q for rational input, to a recorded tolerance at mp.dps for mpf input). Its self-test includes 200 random brute-force comparisons. The three producers now have no `linprog`, and their witnesses are re-stamped: earlier values are unchanged, and rho-k gains ~25 digits (gap 1e-70, closure residual 0, same unique vertices). Checks: KG PASS; strangler diff clean (12 ratchets). precision-gates shows the same 9 RED as the untouched base, so none come from this PR. Follow-ups: qou-9l34 (nonexact-compute is blind to linprog) and qou-c45y (CO marginals are still float64). Close this bean when #13529 lands.\n\n- 2026-12-11T19:05:00Z (thread 'Drain the strangulation milestones'): completed on main by a sibling session: commit aa2819a9a (`computations/exact_lp.py`, session_01VQDpPfcS8dACXjL34swuJs) did the same slice first. PR #13529 merged main and took main's versions. Our duplicate `lp_closed_form.py` went to fsh-guts `retired-computations/` (bin commit 4a948febc), not deleted. qou-9l34 stays open."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-ysqm</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Exact LP for the 3 paper-cited linprog producers: exact rational LP or an exact dual certificate</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T19:05:00Z">2026-12-11 19:05 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ysqm--3-linprog-producers-exact-rational-lp-or-dual-certificate.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ysqm--3-linprog-producers-exact-rational-lp-or-dual-certificate.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-ysqm</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T19:05:00Z">2026-12-11 19:05 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1230,6 +1230,15 @@ details.bb-more > .bb-log-list {
 <p>Caution (compute-precision-auditor memory, 2026-12-04): these LP forms are NOT the <code>min t·x, Σx = n, Gx ≥ 0</code> form <code>lp_dual_solver.py</code> supports, so "re-routing" changes the problem. Extend the solver, or certify in place.</p>
 <h2>Done when</h2>
 <p>Each witness carries an exact optimum with a verified dual certificate, and no float64 linprog remains in a value path.</p>
+<p>Claimed 2026-12-11T15:55Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch <code>claude/sleepy-sagan-34c977</code>. Precision increase (ask-owner exemption 1). Plan: exact rational LP + verified dual certificate in each of the three producers, re-stamp witnesses, lower the nonexact-compute baseline.</p>
+<ul>
+<li>
+<p>2026-12-11T17:20Z (thread 'Drain the strangulation milestones'): <a href="https://github.com/litlfred/qou/pull/13529">PR #13529</a> is open, ready for review, head 6ef01d1bb43d. New <code>computations/lp_closed_form.py</code> has the closed-form knapsack, box and weighted-ℓ¹ LPs with KKT certificates (exact in Q for rational input, to a recorded tolerance at mp.dps for mpf input). Its self-test includes 200 random brute-force comparisons. The three producers now have no <code>linprog</code>, and their witnesses are re-stamped: earlier values are unchanged, and rho-k gains ~25 digits (gap 1e-70, closure residual 0, same unique vertices). Checks: KG PASS; strangler diff clean (12 ratchets). precision-gates shows the same 9 RED as the untouched base, so none come from this PR. Follow-ups: <a href="../qou-9l34/">qou-9l34</a> (nonexact-compute is blind to linprog) and <a href="../qou-c45y/">qou-c45y</a> (CO marginals are still float64). Close this bean when <a href="https://github.com/litlfred/qou/issues/13529">#13529</a> lands.</p>
+</li>
+<li>
+<p>2026-12-11T19:05:00Z (thread 'Drain the strangulation milestones'): completed on main by a sibling session: commit aa2819a9a (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/exact_lp.py"><code>computations/exact_lp.py</code></a>, session_01VQDpPfcS8dACXjL34swuJs) did the same slice first. <a href="https://github.com/litlfred/qou/pull/13529">PR #13529</a> merged main and took main's versions. Our duplicate <code>lp_closed_form.py</code> went to fsh-guts <code>retired-computations/</code> (bin commit 4a948febc), not deleted. <a href="../qou-9l34/">qou-9l34</a> stays open.</p>
+</li>
+</ul>
 
 
 </section>

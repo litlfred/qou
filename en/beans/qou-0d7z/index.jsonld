@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0d7z",
+  "dcterms:title": "Define trace-dominant and PSD-dominant Wedderburn blocks of canonical atom braids so conj:psd-trace-orthogonality can be stated",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0d7z--define-trace-dominant-and-psd-dominant-wedderburn.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean carrier was vacuous (an empty decomposition satisfied it) and is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:psd-trace-orthogonality` stays (its .ts cites qou-cj05, which is a different work item).\n\nMissing objects: the canonical atom braid of each element, its Wedderburn blocks at q_0, and the trace-dominant and PSD-dominant selections of those blocks.\n\nDone when: the orthogonality is a named Prop on these objects."
+}

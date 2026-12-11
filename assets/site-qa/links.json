@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81352,
+ "pages": 81561,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2327,6 +2327,10 @@
    "href": "branches/"
   },
   {
+   "page": "index.html",
+   "href": "decisions/"
+  },
+  {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
@@ -2607,6 +2611,10 @@
    "href": "../../../../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation/index.html",
+   "href": "../../../../../en/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-poincare-lefschetz-borromean/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
   },
@@ -2851,10 +2859,6 @@
    "href": "../../../../../en/quantum-observable-universe/strand-charges-are-holomorphic-differentials.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-categorical-mass-markov/index.html",
-   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
   },
@@ -2907,10 +2911,6 @@
    "href": "../../../../../en/quantum-observable-universe/borromean-markov-trace-closed-form.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-branching-trace-decomposition/index.html",
-   "href": "../../../../../en/quantum-observable-universe/operator-valued-magnitude-budget.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi/index.html",
    "href": "../../../../../en/quantum-observable-universe/fermi-pair-wedge.md"
   },
@@ -2955,6 +2955,18 @@
    "href": "../../../../../en/quantum-observable-universe/strands-are-bring-elliptic-quotients.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander/index.html",
+   "href": "../../../../../en/quantum-observable-universe/lepton-ladder-annulus-index.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality/index.html",
+   "href": "../../../../../en/braids-and-knots/knot-notation-convention.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality/index.html",
+   "href": "../../../../../en/molecular-construction/iterated-confinement-layer.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-level-selection-not-linear/index.html",
    "href": "../../../../../en/quantum-observable-universe/tower-geometric-lower-bound.md"
   },
@@ -2969,10 +2981,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation/index.html",
-   "href": "../../../../../en/observations/q-plancherel-asymptotic-skeleton.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-qbeta-canonical-markov-weights-explicit-instance/index.html",
@@ -3317,6 +3325,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs/index.html",
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing/index.html",
+   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",
@@ -3795,8 +3807,17 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   }
  ],
- "selfAddress": [],
+ "selfAddress": [
+  {
+   "page": "skill/math-citation.html",
+   "href": "https://litlfred.github.io/qou/schema/skills/math-citation/input.schema.json"
+  },
+  {
+   "page": "skill/math-citation.html",
+   "href": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
+  }
+ ],
  "content": [],
- "diagrams": 33,
+ "diagrams": 37,
  "inDiagrams": []
 }

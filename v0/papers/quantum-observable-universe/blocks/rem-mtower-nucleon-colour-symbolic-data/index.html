@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:mtower-nucleon-colour-symbolic-data</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mtower-nucleon-colour-symbolic-data",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mtower-nucleon-colour-symbolic-data",
+  "kind": "remark",
+  "title": "Computed nucleon colour data: colour-one polynomials, extreme degrees and recurrence-order bounds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mtower-nucleon-colour-recurrence-and-jtp",
+    "papers/quantum-observable-universe/blocks/thm-mtower-jacobi-triple-product-rothe"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-mtower-nucleon-colour-recurrence-and-jtp",
+  "cites": [
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "mass-tower",
+    "coloured-jones",
+    "q-holonomic",
+    "computation"
+  ],
+  "text": "rem-mtower-nucleon-colour-symbolic-data.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-mtower-nucleon-colour-symbolic-data/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:mtower-nucleon-colour-symbolic-data</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mtower-nucleon-colour-symbolic-data</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mtower-nucleon-colour-symbolic-data">en/quantum-observable-universe/#rem:mtower-nucleon-colour-symbolic-data</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Computed nucleon colour data: colour-one polynomials, extreme degrees and recurrence-order bounds.</strong> This remark collects the computed data that accompany <a href="../../../../../en/quantum-observable-universe/#prop:mtower-nucleon-colour-recurrence-and-jtp">the nucleon colour recurrence proposition</a>. They come from the exact symbolic probe <code>computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py</code> (witness <code>computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json</code>); they are not derived from the braid closures in this paper.</p>
+<p><strong>Colour-one nucleon polynomials and link separation.</strong> For the five eleven-crossing Borromean-core <code class="language-math math-inline">3</code>-braid closures <code class="language-math math-inline">w \in \{a, b, c, d, f\}</code> generating <code class="language-math math-inline">J_k(p; q) = \frac{1}{4}\bigl(J_k(a) + J_k(b) + J_k(c) + J_k(d)\bigr)</code> and <code class="language-math math-inline">J_k(n; q) = \frac{1}{4}\bigl(J_k(b) + 2J_k(d) + J_k(f)\bigr)</code>, every pure closure specializes at <code class="language-math math-inline">q = 1</code> to <code class="language-math math-inline">2^2 = 4</code> (two-component links, versus <code class="language-math math-inline">2^3 = 8</code> for the three-component Borromean core), none coincides with the positive Hopf link or the torus link <code class="language-math math-inline">T(2, 4)</code>, and the cleared colour-<code class="language-math math-inline">1</code> polynomials in <code class="language-math math-inline">R[q]</code> are</p>
+<pre><code class="language-math math-display">  \begin{aligned}
+  4\,q^{18} J_1(p; q) &#x26;= q^{26} - q^{24} - q^{22} + 3 q^{20} - 2 q^{18} + 9 q^{16} - 3 q^{14} \\
+ &#x26;\quad {} + 7 q^{12} + 2 q^{10} - 2 q^8 + 6 q^6 - 6 q^4 + 5 q^2 - 2, \\
+  4\,q^{18} J_1(n; q) &#x26;= q^{30} - q^{28} + 2 q^{26} - 4 q^{24} + 2 q^{22} + q^{20} + q^{18} \\
+ &#x26;\quad {} + 9 q^{16} - 2 q^{14} + 8 q^{12} - 2 q^{10} + 3 q^6 - 4 q^4 + 3 q^2 - 1.
+  \end{aligned}</code></pre>
+<p>Given these five cleared polynomials, their values at <code class="language-math math-inline">q = 1</code>, the two displayed sums and the separation at <code class="language-math math-inline">q = 2</code> from <code class="language-math math-inline">q^{12}(q^2+1)(q^4+1)</code> (positive Hopf link) and <code class="language-math math-inline">q^6(q^2+1)(q^8+q^4-q^2+1)</code> (<code class="language-math math-inline">T(2,4)</code>) are direct polynomial checks (Lean: <code>symbolic_j1_nucleon_identities_and_link_separation</code>).</p>
+<p><strong>Higher colours and recurrence bounds.</strong> Exact dual-prime number-theoretic-transform reconstruction confirms for <code class="language-math math-inline">1 \le k \le 6</code> that <code class="language-math math-inline">J_k(w; q) \in \mathbb{Z}[q^2, q^{-2}]</code> with <code class="language-math math-inline">J_k(w; 1) = (k+1)^2</code>, trailing terms <code class="language-math math-inline">\frac{(-1)^k}{2} q^{-7k^2-11k}</code> (proton) and <code class="language-math math-inline">\frac{(-1)^k}{4} q^{-7k^2-11k}</code> (neutron), and leading terms <code class="language-math math-inline">+\frac{1}{4} q^{4k^2+4k}</code> (proton) and <code class="language-math math-inline">+\frac{1}{4} q^{6k^2+6k}</code> (neutron). By the theorem of Garoufalidis and L^e <span class="cite" data-keys="garoufalidis-le-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-le-2005/">Garoufalidis and Lê 2005</a>]</span>, both nucleon sequences are <code class="language-math math-inline">q</code>-holonomic; for eleven crossings the general Wilf--Zeilberger order bound exceeds <code class="language-math math-inline">8 \times 10^{21}</code>, any annihilator of order <code class="language-math math-inline">r \ge 2</code> and <code class="language-math math-inline">z</code>-degree <code class="language-math math-inline">D \ge 22</code> (<code class="language-math math-inline">p</code>) or <code class="language-math math-inline">D \ge 26</code> (<code class="language-math math-inline">n</code>) with ten held-out verification rows requires at least <code class="language-math math-inline">K \ge 81</code> (<code class="language-math math-inline">p</code>) and <code class="language-math math-inline">K \ge 93</code> (<code class="language-math math-inline">n</code>) colours, and finite-field nullspace elimination across <code class="language-math math-inline">K = 450</code> colours excludes every scalar order-<code class="language-math math-inline">2</code> annihilator of <code class="language-math math-inline">z</code>-degree <code class="language-math math-inline">D \le 145</code>. At the real parameter <code class="language-math math-inline">q_0 > 1</code>, the colour-tower ratios <code class="language-math math-inline">r_k = J_k(q_0)/J_{k-1}(q_0)</code> satisfy both identities of <a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">the formal Jacobi triple product</a> at <code class="language-math math-inline">u = q_0^{-1}</code>, <code class="language-math math-inline">p = q_0^{-2}</code> and render the downward slot sums <code class="language-math math-inline">\sum_{k \ge 1} \bigl(-\mathrm{Li}_2^{q_0}(-1/r_k)\bigr)</code> rapidly convergent while excluding single-channel little <code class="language-math math-inline">q</code>-Jacobi and <code class="language-math math-inline">q</code>-Bessel ladders; any <code class="language-math math-inline">q</code>-holonomic annihilator of <code class="language-math math-inline">J_k(p; q)</code> or <code class="language-math math-inline">J_k(n; q)</code> either has order <code class="language-math math-inline">r \ge 3</code> or has order <code class="language-math math-inline">r = 2</code> with <code class="language-math math-inline">z</code>-degree <code class="language-math math-inline">D \ge 146</code>.</p>
+<p>The extreme-degree laws assumed in item <span class="fa-cite" id="cite-260">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span> of the proposition are the degrees found by this reconstruction for <code class="language-math math-inline">1 \le k \le 6</code>; the arithmetic of the order bounds is checked in Lean (<code>garoufalidis_le_and_annihilator_bounds</code>), but the reconstruction and the conclusion about annihilators rest on the computation and on <span class="cite" data-keys="garoufalidis-le-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-le-2005/">Garoufalidis and Lê 2005</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-mtower-nucleon-colour-symbolic-data.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-mtower-nucleon-colour-symbolic-data.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:mtower-nucleon-colour-symbolic-data</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Computed nucleon colour data: colour-one polynomials, extreme degrees and recurrence-order bounds</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mtower-nucleon-colour-recurrence-and-jtp</li><li>papers/quantum-observable-universe/blocks/thm-mtower-jacobi-triple-product-rothe</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-mtower-nucleon-colour-recurrence-and-jtp</dd>
+<dt>cites</dt><dd>references/garoufalidis-le-2005</dd>
+<dt>tags</dt><dd><ul><li>mass-tower</li><li>coloured-jones</li><li>q-holonomic</li><li>computation</li></ul></dd>
+<dt>text</dt><dd>rem-mtower-nucleon-colour-symbolic-data.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

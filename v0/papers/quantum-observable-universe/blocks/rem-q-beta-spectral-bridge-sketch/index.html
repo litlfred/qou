@@ -25,7 +25,8 @@
   "title": "Argument sketch for the Q_β spectral bridge",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge",
-    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge",
   "text": "q-beta-spectral-bridge-proof.md",
@@ -65,55 +66,43 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>Argument sketch for the Q_β spectral bridge.</strong> <strong>Sketch.</strong></p>
 <blockquote>
-<p><strong>Scope of the asymptotic expansion.</strong> Under the one-site reading stated in the Form B step below (<code class="language-math math-inline">L_i = R_i = \mathbb{I}</code>), <code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}} = 1 + zh</code> holds identically, giving the <code class="language-math math-inline">h^2</code> coefficient <code class="language-math math-inline">-z^2/2</code>. That reading sets the left and right products <code class="language-math math-inline">L_i</code>, <code class="language-math math-inline">R_i</code> to the identity as a model choice rather than constructing them independently for the free <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>; the alternative reading of two independent sites gives <code class="language-math math-inline">-z^2/4</code> and a different first-order term. Second, the exponential remainder rests on the conjectured exponential decay of the archimedean truncation remainder, so the remainder bound is conditional. Form A evaluates the <code class="language-math math-inline">z = 1</code> coordinate-sum cell <code class="language-math math-inline">|h(2-h)/2|</code> rather than the Markov-trace base <code class="language-math math-inline">|h^2/2 - h z|</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>. The <code class="language-math math-inline">+1.31</code> keV residual and the CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> <code class="language-math math-inline">7\%</code> agreement are empirical comparisons, not proof steps.</p>
+<p><strong>Scope.</strong> The one-site reading (<code class="language-math math-inline">L_i = R_i = \mathbb{I}</code>) is kept as a stated model choice; the corpus does not construct <code class="language-math math-inline">L_i</code>, <code class="language-math math-inline">R_i</code> for the free <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>. Under it, and with the second-row readout, <code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4</code> holds identically. Form A evaluates the <code class="language-math math-inline">z = 1</code> coordinate-sum cell <code class="language-math math-inline">|h(2-h)/2|</code>. The exponential remainder rests on the conjectured exponential decay of the archimedean truncation remainder. Comparisons with measured values are not proof steps.</p>
 </blockquote>
 <p><em>Form A side.</em> The normal form counit reads <code class="language-math math-inline">\lvert\Delta(\mathrm{net})\rvert = h(2 - h)/2 = h - h^2/2 + O(h^3)</code>, obtained via direct expansion of the single-wrap symbolic closed form (<a href="../../../../../en/quantum-observable-universe/#prop:neutron-qvalue-symbolic">the symbolic free-neutron <code class="language-math math-inline">Q</code>-value</a>).</p>
-<p><em>Form B side.</em> The Hecke perturbation carries the half-factor <code class="language-math math-inline">\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">the <code class="language-math math-inline">\beta</code>-decay transfer-matrix perturbation</a>). The change in Markov-traced volume per generator incorporates this factor:</p>
+<p><em>Form B side (corrected 2026-12-11).</em> The Hecke perturbation carries the half-factor <code class="language-math math-inline">\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">the <code class="language-math math-inline">\beta</code>-decay transfer-matrix perturbation</a>). The traced volume reads the second row, <code class="language-math math-inline">\hat V = z\,M_{21} + M_{22}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">the transfer-matrix proposition</a>), so the change per generator is</p>
 <pre><code class="language-math math-display">  \Delta \hat V_i
   \;=\;
-  z\,(\Delta M_i)_{11} + (\Delta M_i)_{21}
+  z\,(\Delta M_i)_{21} + (\Delta M_i)_{22}
   \;=\;
-  \tfrac{z\,h}{2} + O(h^2).</code></pre>
-<p>At single wrap with <code class="language-math math-inline">A = 1</code>, taking the conversion to act at one site with <code class="language-math math-inline">L_i = R_i = \mathbb{I}</code>, the crossing passes <code class="language-math math-inline">T_{nn} \to T_{\mathrm{mix}} \to T_{pp}</code>, each step adding <code class="language-math math-inline">\Delta_\beta = \tfrac{h}{2}\mathbb{I}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">beta-decay transfer matrix</a>). With <code class="language-math math-inline">\hat V = z M_{11} + M_{21}</code>,</p>
-<pre><code class="language-math math-display">  \hat V(T_{nn}) = 1,
+  \tfrac{h}{2}</code></pre>
+<p>for <code class="language-math math-inline">\Delta M_i = \tfrac{h}{2}\mathbb{I}</code>, with no factor <code class="language-math math-inline">z</code>.</p>
+<p>At single wrap with <code class="language-math math-inline">A = 1</code>, taking the conversion to act at one site with <code class="language-math math-inline">L_i = R_i = \mathbb{I}</code>, the crossing passes <code class="language-math math-inline">T_{nn} \to T_{\mathrm{mix}} \to T_{pp}</code>, each step adding <code class="language-math math-inline">\Delta_\beta = \tfrac{h}{2}\mathbb{I}</code>. With <code class="language-math math-inline">\hat V = z M_{21} + M_{22}</code>,</p>
+<pre><code class="language-math math-display">  \hat V(T_{nn}) = z - h = \frac{1}{q(q^2+1)},
   \qquad
-  \hat V(T_{\mathrm{mix}}) = 1 + \tfrac{z h}{2},
+  \hat V(T_{\mathrm{mix}}) = z - \tfrac{h}{2},
   \qquad
-  \hat V(T_{pp}) = 1 + z h,</code></pre>
-<p>so the two steps telescope and</p>
+  \hat V(T_{pp}) = z = \frac{q^4}{q(q^2+1)},</code></pre>
+<p>the Markov traces of <code class="language-math math-inline">\sigma^{-1}</code>, <code class="language-math math-inline">\tfrac12(\sigma + \sigma^{-1})</code> and <code class="language-math math-inline">\sigma</code>. The two steps telescope and</p>
 <pre><code class="language-math math-display">  \ln\!\frac{V_{\mathrm{pp}}}{V_{\mathrm{nn}}}
   \;=\;
-  \ln\!\frac{1 + zh/2}{1} + \ln\!\frac{1 + zh}{1 + zh/2}
+  \ln\!\frac{z}{z-h}
   \;=\;
-  \ln(1 + z\,h)
+  \ln q^4
   \;=\;
-  z h - \tfrac{z^2 h^2}{2} + O(h^3)</code></pre>
-<p>identically, not only to leading order.</p>
-<p><em>Ratio.</em> Form the dimensionless ratio <code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{A}} / \mathfrak{Q}_\beta^{\mathrm{B}}</code> and divide by <code class="language-math math-inline">E_0</code> to cancel <code class="language-math math-inline">h</code> in the leading term:</p>
-<pre><code class="language-math math-display">\begin{aligned}
-\frac{\mathfrak{Q}_\beta^{\mathrm{A}}}{\mathfrak{Q}_\beta^{\mathrm{B}}}
-&#x26;=
-\frac{h - h^2/2 + O(h^3)}
-     {(z h - z^2 h^2 / 2 + O(h^3))\,/\,z} \\
-&#x26;=
-\frac{h - h^2/2}{h - z h^2 / 2} \cdot \bigl(1 + O(h)\bigr) \\
-&#x26;=
-\frac{1 - h/2}{1 - z h/2} \cdot \bigl(1 + O(h)\bigr) \\
-&#x26;= 1 + \tfrac{(z - 1)\,h}{2} + O(h^2).
-\end{aligned}</code></pre>
-<p>The intermediate identity <code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{B}}/E_0 \cdot z = z h - (z h)^2/2 + O(h^3)</code> isolates the dimensional content of the <code class="language-math math-inline">1/z</code> factor. Form B requires <code class="language-math math-inline">z</code> to normalize the eigenfunction basis to the Markov-traced volume. This does not mean that Form A and Form B measure different observables.</p>
-<p><em>Exponential remainder.</em> Both truncations inhabit the spectral decomposition of the q-Hamiltonian along the Gröbner basis filtration of the free-neutron sector <code class="language-math math-inline">K \subset H_3(q)</code> at <code class="language-math math-inline">q = q_0</code>. Under the exponential-remainder hypothesis, each finite-depth truncation <code class="language-math math-inline">\mathfrak{Q}_\beta^{(N)}</code> incurs an error bounded by <code class="language-math math-inline">C(K) \cdot e^{-c(K) N}</code>, where <code class="language-math math-inline">C, c > 0</code> are structural constants. At <code class="language-math math-inline">N = 0</code>, this yields the observed <code class="language-math math-inline">+1.31</code> keV residual. At <code class="language-math math-inline">N \geq 1</code>, the bound is sub-keV.</p>
+  4 \ln q</code></pre>
+<p>exactly. The first-column readout used before 2026-12-11, <code class="language-math math-inline">\hat V = z M_{11} + M_{21}</code>, gave <code class="language-math math-inline">1</code>, <code class="language-math math-inline">1 + zh/2</code> and <code class="language-math math-inline">1 + zh</code> instead, and so <code class="language-math math-inline">\ln(1 + zh)</code>.</p>
+<p><em>Ratio.</em> With Form A <code class="language-math math-inline">= h(2-h)/2</code> and Form B <code class="language-math math-inline">= 4 \ln q / z</code> (both in units of <code class="language-math math-inline">E_0</code>),</p>
+<pre><code class="language-math math-display">  \frac{\mathfrak{Q}_\beta^{\mathrm{A}}}{\mathfrak{Q}_\beta^{\mathrm{B}}}
+  \;=\;
+  \frac{z\,h\,(2-h)}{8 \ln q}.</code></pre>
+<p>As <code class="language-math math-inline">q \to 1</code>: <code class="language-math math-inline">z \to \tfrac12</code> and <code class="language-math math-inline">h / \ln q \to 2</code>, so the ratio tends to <code class="language-math math-inline">\tfrac12 \cdot 2 \cdot 2 / 8 = \tfrac14</code>. In <code class="language-math math-inline">t = \ln q</code> the expansion is <code class="language-math math-inline">\tfrac14 + \tfrac14 t - \tfrac1{12} t^2 + O(t^3)</code>. The conjectured ratio <code class="language-math math-inline">1 + (z-1)h/2 + O(h^2)</code> tends to <code class="language-math math-inline">1</code>, so the bridge fails at leading order. The earlier computation reached <code class="language-math math-inline">1 + (z-1)h/2</code> only through the first-column readout. Under that readout the <code class="language-math math-inline">h^2</code> coefficient of <code class="language-math math-inline">\ln(1 + zh)</code> was <code class="language-math math-inline">-z^2/2</code>; that expansion no longer describes Form B.</p>
+<p><em>Exponential remainder.</em> Both truncations inhabit the spectral decomposition of the q-Hamiltonian along the Gröbner basis filtration of the free-neutron sector <code class="language-math math-inline">K \subset H_3(q)</code> at <code class="language-math math-inline">q = q_0</code>. Under the exponential-remainder hypothesis, each finite-depth truncation <code class="language-math math-inline">\mathfrak{Q}_\beta^{(N)}</code> incurs an error bounded by <code class="language-math math-inline">C(K) \cdot e^{-c(K) N}</code>, where <code class="language-math math-inline">C, c > 0</code> are structural constants. This remainder hypothesis does not repair a leading-order mismatch.</p>
 <h2>Reading</h2>
-<p>The bridge formula:</p>
-<pre><code class="language-math math-display">  \mathfrak{Q}_\beta^{\mathrm{A}}
-  \;=\;
-  \mathfrak{Q}_\beta^{\mathrm{B}} \cdot \bigl(1 + \tfrac{(z-1)\,h}{2} + O(h^2)\bigr)</code></pre>
-<p>demonstrates that Form A and Form B represent a single observable in two bases: the normal form counit basis (where <code class="language-math math-inline">\Delta(\mathrm{net})</code> is discrete) and the transfer-matrix basis (where <code class="language-math math-inline">\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}</code> is the natural eigenfunction). The <code class="language-math math-inline">1/z</code> factor in Form B is the required Markov–Jones normalization mapping the eigenfunction space onto MeV.</p>
-<p>The exponential-remainder bound dampens the eigenfunction (by the exponential-remainder hypothesis), so finite-depth truncations converge exponentially fast in depth <code class="language-math math-inline">N</code>. Note that Form A evaluates the coordinate sum (<code class="language-math math-inline">z = 1</code>), whereas the canonical single-wrap Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> gives <code class="language-math math-inline">0.4447</code> MeV (<code class="language-math math-inline">-43.16\%</code>) with its <code class="language-math math-inline">c_k</code> precision ladder still open.</p>
+<p>Under the corrected readout Form B at single wrap is the logarithm of a monomial: <code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4</code> is the ratio of Markov traces <code class="language-math math-inline">\mathrm{tr}(\sigma)/\mathrm{tr}(\sigma^{-1})</code> with <code class="language-math math-inline">\mathrm{tr}(1) = 1</code>. It has one archimedean step, <code class="language-math math-inline">\ln q</code>, and the rest is algebraic. Form A and Form B, with the normalisations <code class="language-math math-inline">E_0</code> and <code class="language-math math-inline">E_0/z</code> as stated, are not the same observable: their ratio tends to <code class="language-math math-inline">\tfrac14</code>.</p>
 <h2>Numerical evaluation</h2>
 <p>Checked numerically at 50 decimal places:</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:q-beta-spectral-bridge-table-data">Table</a>.</p>
-<p>The residual lies within the <code class="language-math math-inline">O(h^2)</code> Taylor bound. The MeV-level difference between <code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{A}}</code> and <code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{B}}</code> matches the next-order term <code class="language-math math-inline">(z-1)h/2 \approx -0.040</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, and both forms lie within <code class="language-math math-inline">7\%</code> of the CODATA value <code class="language-math math-inline">0.7823</code> MeV. Form A (<a href="../../../../../en/quantum-observable-universe/#prop:neutron-qvalue-symbolic">the symbolic free-neutron <code class="language-math math-inline">Q</code>-value</a>) serves here as the <code class="language-math math-inline">z = 1</code> coordinate-sum comparison rather than the canonical <code class="language-math math-inline">z = q^3/(q^2+1)</code> Markov-trace base.</p>
+<p>The actual ratio <code class="language-math math-inline">0.2748</code> lies far outside the <code class="language-math math-inline">O(h^2)</code> band around the conjectured <code class="language-math math-inline">0.9595</code>. Form A (<a href="../../../../../en/quantum-observable-universe/#prop:neutron-qvalue-symbolic">the symbolic free-neutron <code class="language-math math-inline">Q</code>-value</a>) is the <code class="language-math math-inline">z = 1</code> coordinate-sum comparison rather than the canonical <code class="language-math math-inline">z = q^3/(q^2+1)</code> Markov-trace base.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -124,7 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:q-beta-spectral-bridge-sketch</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Argument sketch for the Q_β spectral bridge</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge</dd>
 <dt>text</dt><dd>q-beta-spectral-bridge-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -12,6 +12,10 @@
   ],
   "label": "sec:descartes-theorem-intro",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage"
+  ],
   "text": "descartes-theorem-intro.md",
   "provenance": "authored"
 }

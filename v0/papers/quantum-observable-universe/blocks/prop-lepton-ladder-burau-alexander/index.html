@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:lepton-ladder-burau-alexander</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-burau-alexander",
+  "kind": "proposition",
+  "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "alexander-polynomial",
+    "burau",
+    "three-braid",
+    "two-component-link"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau",
+  "text": "lepton-ladder-burau-alexander.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:lepton-ladder-burau-alexander</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander">en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> Colour the three strands of a braid word by the variables <code class="language-math math-inline">t_1, t_2</code>. A positive crossing <code class="language-math math-inline">\sigma_i</code> acts on positions <code class="language-math math-inline">i, i+1</code> by</p>
+<pre><code class="language-math math-display">\begin{pmatrix} 1 - t &#x26; t \\ 1 &#x26; 0 \end{pmatrix},</code></pre>
+<p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i+1</code>. A negative crossing <code class="language-math math-inline">\sigma_i^{-1}</code> acts by</p>
+<pre><code class="language-math math-display">\begin{pmatrix} 0 &#x26; 1 \\ t^{-1} &#x26; 1 - t^{-1} \end{pmatrix},</code></pre>
+<p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i</code>. The product of these matrices along the word is the coloured Burau matrix <code class="language-math math-inline">B(w)</code>. Write <code class="language-math math-inline">M_{00}(w)</code> for the principal minor of <code class="language-math math-inline">I - B(w)</code> obtained by deleting the first row and column.</p>
+<p><strong>Proposition (conditional on hypothesis H5).</strong> <em>For the words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}</code>, colour each strand by its component of the closure, with strand <code class="language-math math-inline">0</code> coloured <code class="language-math math-inline">t_1</code>. Then the colouring closes up, and</em></p>
+<pre><code class="language-math math-display">M_{00}(e) = 1 - t_1, \qquad
+M_{00}(\mu) = t_2^{-1}(1 - t_1)(1 + t_1 t_2), \qquad
+M_{00}(\tau) = -(t_1 t_2)^{-1}(1 - t_1)(t_1 - 1)(t_2 - 1).</code></pre>
+<p><em>Under H5 the Alexander polynomials of the three closures are</em></p>
+<pre><code class="language-math math-display">\Delta_e = 1, \qquad \Delta_\mu = 1 + t_1 t_2, \qquad \Delta_\tau = (t_1 - 1)(t_2 - 1).</code></pre>
+<p><strong>H5.</strong> <em>For each of the three closures, <code class="language-math math-inline">M_{00} = u\,(1 - t_1)\,\Delta</code>, with <code class="language-math math-inline">u</code> the signed monomial shown above.</em> This is Morton's formula for the coloured Burau matrix of a closed braid, specialised to these links. It is not proved here. The Alexander polynomial is defined only up to a factor <code class="language-math math-inline">\pm t_1^a t_2^b</code>, so fixing <code class="language-math math-inline">u</code> fixes the representative.</p>
+<p><em>Proof.</em> The three minors are products of <code class="language-math math-inline">3 \times 3</code> matrices with entries in <code class="language-math math-inline">\mathbb{Z}[t_1^{\pm 1}, t_2^{\pm 1}]</code>. Given H5, cancel the nonzero factor <code class="language-math math-inline">u\,(1 - t_1)</code> when <code class="language-math math-inline">t_1 \neq 1</code>. <code class="language-math math-inline">\square</code></p>
+<p>These are the polynomials that enter the ladder values of the orientation-annulus index in <a href="../../../../../en/quantum-observable-universe/lepton-ladder-annulus-index.md"><code>prop:lepton-ladder-annulus-index</code></a>. With this result, that input is computed from the braid words rather than read from a table, and the remaining topological step is the single named hypothesis H5.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-burau-alexander.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-burau-alexander.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:lepton-ladder-burau-alexander</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The lepton ladder's Alexander polynomials from the coloured Burau matrices</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index</dd>
+<dt>tags</dt><dd><ul><li>generation</li><li>leptons</li><li>alexander-polynomial</li><li>burau</li><li>three-braid</li><li>two-component-link</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau</dd>
+<dt>text</dt><dd>lepton-ladder-burau-alexander.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-twvk",
+  "dcterms:title": "Formalise Alexander's theorem in Lean (prop:alexander-theorem, provedIn alexander1923)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:31Z",
+  "dcterms:modified": "2026-12-11T20:16:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-twvk--formalise-alexanders-theorem-in-lean-propalexander.md"
+  },
+  "dcterms:description": "prop:alexander-theorem is case (c): provedIn alexander1923 (modern account birman1974 Ch. 2). Its lean.ref QOU.LinkCarrier.AlexanderTheorem is the statement as a `def … : Prop` (surjectivity of the closure map of a LinkModel); it is a wrapper and proves nothing. Needs a geometric link carrier (PL links up to isotopy) with a closure map from braids.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/braids-and-knots/alexander-theorem.\n\n## Done when\n\nA Lean proof that every PL link is isotopic to a closed braid, on a geometric link carrier; lean.ref of prop:alexander-theorem points at the theorem."
+}

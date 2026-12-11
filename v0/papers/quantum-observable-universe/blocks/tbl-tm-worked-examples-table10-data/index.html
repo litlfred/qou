@@ -66,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
 <p><strong>Table 386.</strong> <em>Generator and transfer-matrix multiplication counts for light nuclei (<code class="language-math math-inline">A \leq 5</code>)</em> <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table10-data" class="block-anchor" aria-label="Link to Table 386" title="Link to Table 386"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
-<p><strong>Table 10 — Quick-reference computation count.</strong> Summary of the cost of the transfer-matrix worked examples above (Examples 1--5): for each <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> it lists the number of braid generators <code class="language-math math-inline">\sigma_i</code> (<code class="language-math math-inline">A-1</code> in total), the number <code class="language-math math-inline">\binom{A}{2}</code> of transfer-matrix multiplications the nuclear Skein polynomial requires, and the polynomial numerator degree bound <code class="language-math math-inline">\deg P</code> (where the Markov trace weight <code class="language-math math-inline">z = q^3/(q^2+1)</code> keeps <code class="language-math math-inline">P(q) \in \mathbb{Q}(q)</code> in integer powers of <code class="language-math math-inline">q</code>). Every entry is a fixed, small computation.</p>
+<p><strong>Table 10 — Quick-reference computation count.</strong> Summary of the cost of the transfer-matrix worked examples above (Examples 1--5): for each <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> it lists the number of braid generators <code class="language-math math-inline">\sigma_i</code> (<code class="language-math math-inline">A-1</code> in total), the number <code class="language-math math-inline">\binom{A}{2}</code> of transfer-matrix multiplications the nuclear Skein polynomial requires, and the bound <code class="language-math math-inline">(A-1)(A+3)</code> on the span (highest minus lowest exponent) of the Laurent-polynomial numerator of <code class="language-math math-inline">P</code>, whose denominator divides <code class="language-math math-inline">(q^2+1)^{A-1}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">Skein polynomial</a>; the Markov trace weight <code class="language-math math-inline">z = q^3/(q^2+1)</code> keeps <code class="language-math math-inline">P(q)</code> in integer powers of <code class="language-math math-inline">q</code>). Every entry is a fixed, small computation.</p>
 <table>
 <thead>
 <tr>
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <th><code class="language-math math-inline">N</code></th>
 <th align="center">Generators</th>
 <th align="center"><code class="language-math math-inline">\binom{A}{2}</code> multiplications</th>
-<th align="center"><code class="language-math math-inline">\deg P \leq</code></th>
+<th align="center">numerator span <code class="language-math math-inline">\leq</code></th>
 </tr>
 </thead>
 <tbody>
@@ -96,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">1</code></td>
 <td align="center"><code class="language-math math-inline">1</code></td>
 <td align="center"><code class="language-math math-inline">1</code></td>
-<td align="center"><code class="language-math math-inline">3</code></td>
+<td align="center"><code class="language-math math-inline">5</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^3\mathrm{H}</code>, <code class="language-math math-inline">{}^3\mathrm{He}</code></td>
@@ -105,7 +105,7 @@ addEventListener("DOMContentLoaded", () => {
 <td>—</td>
 <td align="center"><code class="language-math math-inline">2</code></td>
 <td align="center"><code class="language-math math-inline">3</code></td>
-<td align="center"><code class="language-math math-inline">8</code></td>
+<td align="center"><code class="language-math math-inline">12</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^4\mathrm{He}</code></td>
@@ -114,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">2</code></td>
 <td align="center"><code class="language-math math-inline">3</code></td>
 <td align="center"><code class="language-math math-inline">6</code></td>
-<td align="center"><code class="language-math math-inline">15</code></td>
+<td align="center"><code class="language-math math-inline">21</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{12}\mathrm{C}</code></td>
@@ -123,7 +123,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">6</code></td>
 <td align="center"><code class="language-math math-inline">11</code></td>
 <td align="center"><code class="language-math math-inline">66</code></td>
-<td align="center"><code class="language-math math-inline">143</code></td>
+<td align="center"><code class="language-math math-inline">165</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{14}\mathrm{C}</code></td>
@@ -132,7 +132,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">8</code></td>
 <td align="center"><code class="language-math math-inline">13</code></td>
 <td align="center"><code class="language-math math-inline">91</code></td>
-<td align="center"><code class="language-math math-inline">195</code></td>
+<td align="center"><code class="language-math math-inline">221</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{56}\mathrm{Fe}</code></td>
@@ -141,7 +141,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">30</code></td>
 <td align="center"><code class="language-math math-inline">55</code></td>
 <td align="center"><code class="language-math math-inline">1540</code></td>
-<td align="center"><code class="language-math math-inline">3135</code></td>
+<td align="center"><code class="language-math math-inline">3245</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{210}\mathrm{Bi}</code></td>
@@ -150,7 +150,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">127</code></td>
 <td align="center"><code class="language-math math-inline">209</code></td>
 <td align="center"><code class="language-math math-inline">21945</code></td>
-<td align="center"><code class="language-math math-inline">44099</code></td>
+<td align="center"><code class="language-math math-inline">44517</code></td>
 </tr>
 </tbody>
 </table>

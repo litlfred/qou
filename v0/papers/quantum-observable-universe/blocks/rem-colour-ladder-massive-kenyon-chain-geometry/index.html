@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:colour-ladder-massive-kenyon-chain-geometry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-colour-ladder-massive-kenyon-chain-geometry",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:colour-ladder-massive-kenyon-chain-geometry",
+  "kind": "remark",
+  "title": "The massive Kenyon chain over the reals: hyperbolic angles and strip geometry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+  "cites": [
+    "references/kenyon2002",
+    "references/boutillier-detiliere-raschel2017"
+  ],
+  "tags": [
+    "kenyon",
+    "isoradial",
+    "massive-laplacian",
+    "hyperbolic-geometry",
+    "electrical-network"
+  ],
+  "text": "colour-ladder-massive-kenyon-chain-geometry.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-colour-ladder-massive-kenyon-chain-geometry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:colour-ladder-massive-kenyon-chain-geometry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-colour-ladder-massive-kenyon-chain-geometry</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:colour-ladder-massive-kenyon-chain-geometry">en/quantum-observable-universe/#rem:colour-ladder-massive-kenyon-chain-geometry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The massive Kenyon chain over the reals: hyperbolic angles and strip geometry.</strong> Over <code class="language-math math-inline">\mathbb R</code>, write <code class="language-math math-inline">q = e^{\lambda}</code> with <code class="language-math math-inline">\lambda > 0</code>. Then <code class="language-math math-inline">m^{2} = [2] - 2 = 4\sinh^{2}(\lambda/2)</code> and <code class="language-math math-inline">[n] = \sinh(n\lambda)/\sinh\lambda</code>, and since <code class="language-math math-inline">\tanh(n\lambda) = (Q^{n}-1)/(Q^{n}+1)</code> the number <code class="language-math math-inline">c_k</code> of Proposition <a href="../../../../../en/quantum-observable-universe/#prop:colour-ladder-massive-kenyon-chain">prop:colour-ladder-massive-kenyon-chain</a> is</p>
+<pre><code class="language-math math-display">c_k = \frac{\tanh\lambda}{\tanh((k+1)\lambda)} = \cos\beta_k ,</code></pre>
+<p>where <code class="language-math math-inline">\beta_k \in (0, \pi/2)</code> is the angle at the leg of length <code class="language-math math-inline">\lambda</code> in the hyperbolic right triangle with that leg and hypotenuse <code class="language-math math-inline">(k+1)\lambda</code>. Item 2 then reads <code class="language-math math-inline">1/\sqrt{r_k r_{k+1}} = \tan(\beta_k/2)</code> and <code class="language-math math-inline">[2]/r_k = [2]^{2}\sin^{2}(\beta_k/2)</code>: each coupling is Kenyon's isoradial conductance <code class="language-math math-inline">\tan\theta</code> of a rhombus with half-angle <code class="language-math math-inline">\theta = \beta_k/2</code> <span class="cite" data-keys="kenyon2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kenyon2002/">Kenyon 2002</a>]</span>. So the colour ladder is a massive one-dimensional Kenyon chain whose rhombus angles are fixed by the hyperbolic configuration, and no angle is chosen. The weights are Kenyon's critical weights plus a mass term, not the elliptic weights of the massive isoradial Laplacian <span class="cite" data-keys="boutillier-detiliere-raschel2017">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/boutillier-detiliere-raschel2017/">Boutillier et al. 2017</a>]</span>. Also <code class="language-math math-inline">\beta_k = \pi - 2\alpha_k</code>, where <code class="language-math math-inline">\cos^{2}\alpha_k = [k]/([2][k+1])</code> is the Jones–Wenzl step angle, and the rates of item 3 say that <code class="language-math math-inline">\beta_k</code> tends to the angle of parallelism <code class="language-math math-inline">\Pi(\lambda)</code>, <code class="language-math math-inline">\cos\Pi(\lambda) = \tanh\lambda</code>. On <code class="language-math math-inline">\mathbb Z</code> every other solution of the homogeneous equation is a combination of <code class="language-math math-inline">q^{x}</code> and <code class="language-math math-inline">q^{-x}</code>, so <code class="language-math math-inline">q^{-|x|}/h</code> is the only decaying Green function.</p>
+<p>In the square strip of item 5, <code class="language-math math-inline">t = \tan\theta</code> with <code class="language-math math-inline">\cos^{2}\theta = 2/[2] = \operatorname{sech}\lambda = \sin\Pi(\lambda)</code>. The edges of conductance <code class="language-math math-inline">\tan\phi</code> are diagonals of unit rhombi with angle <code class="language-math math-inline">2\phi</code> at their endpoints, with <code class="language-math math-inline">\phi = \pi/2 - \theta</code> on the horizontal edges and <code class="language-math math-inline">\phi = \theta</code> on the vertical ones, so the four rhombus angles at a kept vertex sum to <code class="language-math math-inline">2(\pi - 2\theta) + 2(2\theta) = 2\pi</code>: every kept vertex is a critical interior vertex.</p>
+<p>In item 7, <code class="language-math math-inline">t_k = \tan^{2}\alpha_k</code>. The inequality <code class="language-math math-inline">t_k t_{k+1} > 1</code> is <code class="language-math math-inline">\alpha_k + \alpha_{k+1} > \pi/2</code>, so a rhombic strip with track directions <code class="language-math math-inline">2\alpha_k</code> turns by <code class="language-math math-inline">\tau = 2(\alpha_k + \alpha_{k+1}) - \pi > 0</code> at every rung and is never straight; <code class="language-math math-inline">\alpha_k</code> decreases strictly; and <code class="language-math math-inline">\tan\alpha_k \to q</code>, so <code class="language-math math-inline">\tau</code> tends to <code class="language-math math-inline">4\arctan q - \pi = 2\operatorname{gd}\lambda > 0</code>.</p>
+<p>In item 8 the weights are Kenyon's critical weights <code class="language-math math-inline">x = \tan\theta_2</code>, <code class="language-math math-inline">y = \tan\theta_3</code> and <code class="language-math math-inline">\tan\theta_1 = (1 - xy)/(x + y)</code>, the triangle faces closing when <code class="language-math math-inline">\theta_1 + \theta_2 + \theta_3 = \pi/2</code>. Over <code class="language-math math-inline">\mathbb R</code> the matching curve has, for every <code class="language-math math-inline">y \ge 0</code> with <code class="language-math math-inline">2y^{2} &#x3C; m^{2}</code>, a positive root <code class="language-math math-inline">x</code>: as a quadratic <code class="language-math math-inline">2x^{2} + (4 + m^{2})y\,x + (2y^{2} - m^{2})</code> in <code class="language-math math-inline">x</code> it has a negative constant term. With the uniqueness of item 8, the critical triangular strips realising <code class="language-math math-inline">T</code> form a one-parameter family, with the square strip at its end <code class="language-math math-inline">y = 0</code>, the only point where the angle is forced, and exactly one mirror-symmetric member. The chain therefore does not single out a lattice class: a canonical strip needs a chosen criterion. Minimal degree gives the square strip, and mirror symmetry gives the isosceles triangular strip.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain-geometry.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain-geometry.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:colour-ladder-massive-kenyon-chain-geometry</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The massive Kenyon chain over the reals: hyperbolic angles and strip geometry</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain</dd>
+<dt>cites</dt><dd><ul><li>references/kenyon2002</li><li>references/boutillier-detiliere-raschel2017</li></ul></dd>
+<dt>tags</dt><dd><ul><li>kenyon</li><li>isoradial</li><li>massive-laplacian</li><li>hyperbolic-geometry</li><li>electrical-network</li></ul></dd>
+<dt>text</dt><dd>colour-ladder-massive-kenyon-chain-geometry.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

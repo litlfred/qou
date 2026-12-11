@@ -145,7 +145,7 @@ i.e. <code class="language-math math-inline">(\lambda-q)(\lambda+q^{-1}) = 0</co
   = 
   \frac{(z\lambda_+ + 1)\lambda_+^n - (z\lambda_- + 1)\lambda_-^n}
        {\lambda_+ - \lambda_-}</code></pre>
-<p>where <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is the Markov parameter.</p>
+<p>where <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is the Markov parameter. This is the first-row readout of <code class="language-math math-inline">T^n</code>. Because <code class="language-math math-inline">T</code> is symmetric and its second row is <code class="language-math math-inline">(1, 0)</code>, it equals the <a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">second-row Markov readout</a> of <code class="language-math math-inline">T^{n+1}</code>: <code class="language-math math-inline">z\,(T^n)_{11} + (T^n)_{21} = z\,(T^{n+1})_{21} + (T^{n+1})_{22}</code>. So <code class="language-math math-inline">\hat{V}(n, q)</code> is the traced volume of a chain of <code class="language-math math-inline">n+1</code> crossings of type <code class="language-math math-inline">\mathfrak{p}\mathfrak{p}</code>.</p>
 <p>Define:</p>
 <pre><code class="language-math math-display">  \alpha =  z\lambda_+ + 1, \qquad
   \beta =  z\lambda_- + 1</code></pre>
@@ -153,6 +153,7 @@ i.e. <code class="language-math math-inline">(\lambda-q)(\lambda+q^{-1}) = 0</co
 <pre><code class="language-math math-display">  \hat{V}(n, q) = 
   \frac{\alpha \cdot \lambda_+^n - \beta \cdot \lambda_-^n}
        {\lambda_+ - \lambda_-}</code></pre>
+<p>In terms of the number of crossings <code class="language-math math-inline">m = n + 1</code>, the same closed form reads <code class="language-math math-inline">\bigl(\alpha\,\lambda_+^{m-1} - \beta\,\lambda_-^{m-1}\bigr)/(\lambda_+ - \lambda_-)</code>.</p>
 <p>Since <code class="language-math math-inline">|\lambda_+| > 1 > |\lambda_-|</code>, the dominant term for large <code class="language-math math-inline">n</code> becomes:</p>
 <pre><code class="language-math math-display">  \hat{V}(n, q)  \sim 
   \frac{\alpha}{\lambda_+ - \lambda_-} \cdot \lambda_+^n
@@ -167,7 +168,7 @@ i.e. <code class="language-math math-inline">(\lambda-q)(\lambda+q^{-1}) = 0</co
     + 
     \hat{V}(n-1, q)
   }</code></pre>
-<p>The initial conditions are <code class="language-math math-inline">\hat{V}(0, q) = z</code> (no crossings, <code class="language-math math-inline">T^0 = \mathbb{I}</code>) and <code class="language-math math-inline">\hat{V}(1, q) = z(q - q^{-1}) + 1</code> (one crossing).</p>
+<p>The initial conditions are <code class="language-math math-inline">\hat{V}(0, q) = z</code> (from <code class="language-math math-inline">T^0 = \mathbb{I}</code>; the traced volume of one crossing) and <code class="language-math math-inline">\hat{V}(1, q) = z(q - q^{-1}) + 1</code> (from <code class="language-math math-inline">T^1</code>; the traced volume of two crossings).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

@@ -61,23 +61,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-operator-selection-lp</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:operator-selection-lp">en/quantum-observable-universe/#prf:operator-selection-lp</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Knot operator selection as linear program with LP duality.</strong> The whole argument rests on one observation: the NF basis contains the identity <code class="language-math math-inline">b_1 = \mathbf{1}</code>, so the first row of the Gram matrix is the objective vector, <code class="language-math math-inline">G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j</code>. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, recorded in the statement's degeneracy section, is that the bound the certificate gives is the constraint <code class="language-math math-inline">t \cdot x \geq 0</code> itself.</p>
-<h2>Feasibility and boundedness</h2>
-<p>The feasible set is non-empty whenever <code class="language-math math-inline">t_j \geq 0</code> for every <code class="language-math math-inline">j</code>.
-Indeed, <code class="language-math math-inline">G_{i1} = \mathrm{tr}_M(b_i) = t_i</code>, so the point
-<code class="language-math math-inline">x = n_{\mathrm{target}}\, e_1</code> (the operator
-<code class="language-math math-inline">\Phi = n_{\mathrm{target}} \cdot \mathbf{1}</code>) satisfies the net constraint,
-the box <code class="language-math math-inline">x_i \geq -M</code>, and <code class="language-math math-inline">(Gx)_i = n_{\mathrm{target}}\, t_i \geq 0</code>.
-The sign condition holds when the basis consists of positive words and
-<code class="language-math math-inline">q \geq 1</code>, <code class="language-math math-inline">z \geq 0</code>: the Markov property and the relation
-<code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> express each <code class="language-math math-inline">\mathrm{tr}_M(b_j)</code>
-as a polynomial in <code class="language-math math-inline">z</code> and <code class="language-math math-inline">q - q^{-1}</code> with non-negative integer
-coefficients. For a basis containing words with <code class="language-math math-inline">\mathrm{tr}_M(b_j) &#x3C; 0</code>,
-non-emptiness of the feasible set is an additional hypothesis.</p>
-<p>The feasible set is also bounded. Every coordinate is at least <code class="language-math math-inline">-M</code>, and
-the net constraint then caps it from above: <code class="language-math math-inline">x_i = n_{\mathrm{target}} - \sum_{k \neq i} x_k \leq n_{\mathrm{target}} + (d-1)M</code>.
-So the feasible polyhedron is a non-empty compact set, and a minimiser exists.</p>
-<h2>Weak duality</h2>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Knot operator selection as linear program with LP duality.</strong> The whole argument rests on one observation: the NF basis contains the identity <code class="language-math math-inline">b_1 = \mathbf{1}</code>, so the first row of the Gram matrix is the objective vector, <code class="language-math math-inline">G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j</code>. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, discussed in <a href="../../../../../en/quantum-observable-universe/#rem:operator-selection-lp-degeneracy">the degeneracy of the program</a>, is that the bound the certificate gives is the constraint <code class="language-math math-inline">t \cdot x \geq 0</code> itself.</p>
+<h2>Item 1: the objective is bounded by its own constraint</h2>
+<p>The Frobenius constraint at <code class="language-math math-inline">i = 1</code> reads <code class="language-math math-inline">(Gx)_1 = \sum_j G_{1j} x_j = \sum_j t_j x_j \geq 0</code>, because <code class="language-math math-inline">G_{1j} = t_j</code>. So every feasible <code class="language-math math-inline">x</code> has non-negative objective.</p>
+<h2>Item 2: weak duality</h2>
 <p>Let <code class="language-math math-inline">x</code> be primal-feasible and <code class="language-math math-inline">(y_0, y, w)</code> dual-feasible. Substitute the dual
 equality <code class="language-math math-inline">t_j = y_0 + \sum_i G_{ij} y_i + w_j</code> into the objective and regroup:</p>
 <pre><code class="language-math math-display">  \sum_j t_j x_j
@@ -87,94 +74,17 @@ equality <code class="language-math math-inline">t_j = y_0 + \sum_i G_{ij} y_i +
 constraint, the second by Frobenius positivity together with <code class="language-math math-inline">y_i \geq 0</code>,
 the third by the box together with <code class="language-math math-inline">w_j \geq 0</code>. Every primal value
 therefore bounds every dual value from above.</p>
-<h2>Strong duality</h2>
-<p>Weak duality gives only an inequality; equality comes from linear
-programming duality. A linear program whose feasible set is non-empty and
-compact has a finite optimum, and the strong duality theorem for linear
-programs then says the dual is feasible and attains the same value. Both
-hypotheses were checked above, so the primal minimum equals the dual
-maximum.</p>
-<p>The identity row shows where the common value sits. The point
-<code class="language-math math-inline">y_0 = 0</code>, <code class="language-math math-inline">y = e_1</code>, <code class="language-math math-inline">w = 0</code> satisfies the dual equality, since that equality
-reads <code class="language-math math-inline">t_j = G_{1j}</code>, so the dual maximum is at least <code class="language-math math-inline">0</code>. On the primal side
-the constraint at <code class="language-math math-inline">i = 1</code> says <code class="language-math math-inline">t \cdot x = (Gx)_1 \geq 0</code>, so the primal
-minimum is also at least <code class="language-math math-inline">0</code>. Whenever some feasible point has <code class="language-math math-inline">t \cdot x = 0</code>,
-as the statement's degeneracy section shows, the two optima are both <code class="language-math math-inline">0</code> and
-this certificate is itself optimal. An optimal dual point with <code class="language-math math-inline">w^* = 0</code> then
-has <code class="language-math math-inline">n_{\mathrm{target}}\, y_0^* = 0</code>, hence <code class="language-math math-inline">y_0^* = 0</code>.</p>
-<h2>Complementary slackness</h2>
-<p>Equality in the weak-duality chain at an optimal pair forces each of the
-two inequalities used there to be tight term by term:</p>
-<pre><code class="language-math math-display">  y_i^* \cdot (Gx^*)_i = 0,
-  \qquad
-  w_j^* \cdot (x_j^* + M) = 0
-  \quad \forall\, i, j .</code></pre>
-<p>A dual variable <code class="language-math math-inline">y_i^*</code> is positive only when the corresponding Frobenius
-constraint is tight. The set <code class="language-math math-inline">\mathcal{A} = \{i : y_i^* > 0\}</code> names the
-<strong>active demand channels</strong>, the channels that the optimal operator
-<code class="language-math math-inline">\Phi^* = \sum_i x_i^* b_i</code> exactly saturates. For the certificate above,
-<code class="language-math math-inline">\mathcal{A} = \{1\}</code>: the only priced channel is the objective itself.</p>
-<h2>Higher-strand generalisations</h2>
-<p>For <code class="language-math math-inline">n > 3</code> the program has <code class="language-math math-inline">d = n!</code> variables, and the Frobenius Gram matrix
-<code class="language-math math-inline">G</code>, though symmetric, is singular on <code class="language-math math-inline">H_n</code>: at <code class="language-math math-inline">z = q^3/(q^2+1)</code> the weights
-<code class="language-math math-inline">y_\lambda</code> vanish for every <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\ell(\lambda) \geq 3</code>, so the rank
-of <code class="language-math math-inline">G</code> is <code class="language-math math-inline">\sum_{\ell(\lambda) \leq 2} d_\lambda^2 = C_n</code>, the Catalan number.
-The form <code class="language-math math-inline">G</code> is non-degenerate (for <code class="language-math math-inline">q \neq 0, 1</code>) on the quotient
-<code class="language-math math-inline">H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code>:</p>
-<table>
-<thead>
-<tr>
-<th align="center"><code class="language-math math-inline">n</code></th>
-<th align="center"><code class="language-math math-inline">d = n!</code></th>
-<th align="center"><code class="language-math math-inline">\mathrm{rank}\, G = C_n</code></th>
-<th align="center">corank</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="center"><code class="language-math math-inline">2</code></td>
-<td align="center"><code class="language-math math-inline">2</code></td>
-<td align="center"><code class="language-math math-inline">2</code></td>
-<td align="center"><code class="language-math math-inline">0</code></td>
-</tr>
-<tr>
-<td align="center"><code class="language-math math-inline">3</code></td>
-<td align="center"><code class="language-math math-inline">6</code></td>
-<td align="center"><code class="language-math math-inline">5</code></td>
-<td align="center"><code class="language-math math-inline">1</code></td>
-</tr>
-<tr>
-<td align="center"><code class="language-math math-inline">4</code></td>
-<td align="center"><code class="language-math math-inline">24</code></td>
-<td align="center"><code class="language-math math-inline">14</code></td>
-<td align="center"><code class="language-math math-inline">10 = 3^2 + 1^2</code></td>
-</tr>
-<tr>
-<td align="center"><code class="language-math math-inline">5</code></td>
-<td align="center"><code class="language-math math-inline">120</code></td>
-<td align="center"><code class="language-math math-inline">42</code></td>
-<td align="center"><code class="language-math math-inline">78 = 6^2+5^2+4^2+1^2</code></td>
-</tr>
-</tbody>
-</table>
-<p>Passing to the quotient removes the radical directions, which the trace cannot
-see, but not the degeneracy: the identity still lies in the basis, so the
-argument above applies unchanged and the minimisers still form a face at
-objective <code class="language-math math-inline">0</code>. Feasibility, boundedness, strong duality and complementary
-slackness hold for every <code class="language-math math-inline">n</code>; a distinguished minimiser does not.</p>
-<h2>Relation to the spectral decomposition</h2>
-<p>The spectral decomposition writes <code class="language-math math-inline">\Phi = \sum_\lambda d_\lambda(q)
-\cdot \Phi_\lambda</code> in the irrep basis; the program writes
-<code class="language-math math-inline">\Phi = \sum_i x_i b_i</code> in the NF basis. The two are related by the
-change-of-basis matrix <code class="language-math math-inline">P</code> between the NF basis and the Wedderburn
-idempotent basis,</p>
-<pre><code class="language-math math-display">  x_i = \sum_\lambda P_{i\lambda} \, d_\lambda(q) \,
-  \mathrm{tr}_\lambda(\Phi_\lambda) .</code></pre>
-<p>The program is posed in the NF basis because <code class="language-math math-inline">G_{ij}</code> and <code class="language-math math-inline">t_i</code> are
-computable from the Hecke relations alone, without the irrep decomposition.
-<code class="language-math math-inline">\square</code></p>
+<h2>Items 3 and 4: the identity-row certificate</h2>
+<p>The point <code class="language-math math-inline">y_0 = 0</code>, <code class="language-math math-inline">y = e_1</code>, <code class="language-math math-inline">w = 0</code> has <code class="language-math math-inline">y \ge 0</code> and <code class="language-math math-inline">w \ge 0</code>, and its dual
+equality reads <code class="language-math math-inline">t_j = G_{1j}</code>, which holds; its dual value is
+<code class="language-math math-inline">n_{\mathrm{target}} \cdot 0 - M \cdot 0 = 0</code>. This is item 3.</p>
+<p>Now let <code class="language-math math-inline">x^*</code> be feasible with <code class="language-math math-inline">t \cdot x^* = 0</code>. By item 1 every feasible <code class="language-math math-inline">x</code> has
+<code class="language-math math-inline">t \cdot x \ge 0 = t \cdot x^*</code>, so <code class="language-math math-inline">x^*</code> is a minimiser and the primal optimum is
+<code class="language-math math-inline">0</code>, the dual value of the certificate. If <code class="language-math math-inline">(y_0, y, 0)</code> is dual-feasible, weak
+duality applied to it and to <code class="language-math math-inline">x^*</code> gives
+<code class="language-math math-inline">n_{\mathrm{target}}\, y_0 \le t \cdot x^* = 0</code>. This is item 4. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/operator-selection-lp-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/operator-selection-lp-proof.md</a>.</p>

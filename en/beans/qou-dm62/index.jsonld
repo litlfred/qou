@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dm62",
+  "dcterms:title": "Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:33:21Z",
+  "dcterms:modified": "2026-12-11T20:17:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dm62--formalise-yekutieli-total-trivialization-for-prop-global-gluing.md"
+  },
+  "dcterms:description": "prop:global-gluing (folio/quantum-observable-universe/lifting-and-descent/global-gluing.ts) is provedIn yekutieli2015-twisted-dq (arXiv:0905.0488), Thm 7.2 (total trivialization) and Cor 7.5, with Ex. 2.5 (on a differentiable manifold every open set is O-acyclic), branch claude/rc-drain-oth3-2026-12-11. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". The current Lean QOU.Torsion.global_gluing only reads a ring structure off a structure field and does not formalise the statement.\n\n## Task\n\nFormalise, for a twisted R-deformation of a sheaf of commutative algebras whose gauge gerbe is pronilpotent with layers banded by O-modules, that H^2 = 0 gives a global object and H^1 = 0 makes the groupoid of global objects connected; specialise to fine sheaves (smooth manifolds). Mathlib has sheaf cohomology only in part; a Cech-level version over a fixed acyclic cover is acceptable.\n\n## Done when\n\nLean proves items 1 and 2 of prop:global-gluing as stated, and lean.ref points at it.\n\n2026-12-11 (owner card \"Cite + Lean bean\", class-C apply on branch claude/zealous-hamilton-52mnnf): prop:global-gluing given provedIn yekutieli2015-twisted-dq (Thm 7.2, Cor 7.5, Ex. 2.5) and tracking [qou-dm62]; the apply TSV proposed yekutieli2010 (Central Extensions of Gerbes), which does not prove the gluing, so the key above was used. lean.ref QOU.Torsion.global_gluing relabelled a wrapper."
+}

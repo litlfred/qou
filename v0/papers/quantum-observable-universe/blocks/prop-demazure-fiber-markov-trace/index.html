@@ -30,8 +30,9 @@
     "papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace"
   ],
   "cites": [
-    "references/kashiwara1991",
-    "references/lecouvey2007"
+    "references/fulton-harris1991",
+    "references/lecouvey2007",
+    "references/macdonald1995"
   ],
   "tags": [
     "demazure",
@@ -42,7 +43,7 @@
     "wenzl-bridge",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda",
+  "leanRef": "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
   "text": "demazure-fiber-markov-trace.md",
   "leanSource": "demazure-fiber-markov-trace.lean",
   "provenance": "authored"
@@ -87,8 +88,9 @@ addEventListener("DOMContentLoaded", () => {
     \cdot
     \frac{D_w(\lambda)}{D_{w_0}(\lambda)}.
   \;}</code></pre>
-<p><em>For the longest element <code class="language-math math-inline">w_0</code>, this saturates to the Jones-Markov coefficient <code class="language-math math-inline">y_\lambda</code>. For <code class="language-math math-inline">w &#x3C; w_0</code>, it yields the structural resonance width: the <code class="language-math math-inline">q</code>-weighted share of <code class="language-math math-inline">V(\lambda)</code> carried by the Demazure sub-crystal cut by <code class="language-math math-inline">w</code>. At <code class="language-math math-inline">q = 1</code> this is the dimension ratio <code class="language-math math-inline">\dim V_w(\lambda) / \dim V(\lambda)</code>.</em></p>
-<p>This functional structurally bounds the LP/SDP costs. It maps heuristic cutoffs to explicit Bruhat-prefix Demazure sub-crystals.</p>
+<p><em>Assume <code class="language-math math-inline">\ell(\lambda) \le n</code> and <code class="language-math math-inline">q > 0</code>. Then the denominator <code class="language-math math-inline">D_{w_0}(\lambda)</code> is non-zero, so the functional is defined at <code class="language-math math-inline">w_0</code>, and at the longest element it saturates to the Jones–Markov coefficient:</em></p>
+<pre><code class="language-math math-display">  T^{\mathrm{Dem}}(\lambda;\, w_0) \;=\; y_\lambda .</code></pre>
+<p><em>Its values at <code class="language-math math-inline">w &#x3C; w_0</code>, read as <code class="language-math math-inline">q</code>-weighted shares of <code class="language-math math-inline">V(\lambda)</code>, are described in <a href="../../../../../en/quantum-observable-universe/#rem:demazure-fiber-share">the Demazure-fiber share</a>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -101,9 +103,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Demazure-fiber Markov-trace functional $T^{\mathrm{Dem}}(\lambda; w) = y_\lambda \cdot D_w(\lambda) / D_{w_0}(\lambda)$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace</dd>
-<dt>cites</dt><dd><ul><li>references/kashiwara1991</li><li>references/lecouvey2007</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/fulton-harris1991</li><li>references/lecouvey2007</li><li>references/macdonald1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>demazure</li><li>markov-trace</li><li>resonance</li><li>kashiwara-graph</li><li>weight-lattice</li><li>wenzl-bridge</li><li>crystal-basis-shortcut</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum</dd>
 <dt>text</dt><dd>demazure-fiber-markov-trace.md</dd>
 <dt>leanSource</dt><dd>demazure-fiber-markov-trace.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -24,7 +24,10 @@
   "kind": "definition",
   "title": "Quantum pressure",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-temperature"
+    "papers/quantum-observable-universe/blocks/def-quantum-temperature",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/def-quantum-volume"
   ],
   "tags": [
     "pressure",
@@ -36,7 +39,7 @@
   "defines": [
     "quantum-pressure"
   ],
-  "leanRef": "qou:QOU.Information.boundaryPressure",
+  "leanRef": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ",
   "text": "quantum-pressure.md",
   "leanSource": "quantum-pressure.lean",
   "provenance": "authored"
@@ -73,11 +76,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-quantum-pressure</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quantum-pressure">en/quantum-observable-universe/#def:quantum-pressure</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition</span> <strong>Quantum pressure.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-temperature">quantum temperature</a> <code class="language-math math-inline">T_q = \hbar_q</code>, let <code class="language-math math-inline">U \subset M</code> be a region of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> with boundary <code class="language-math math-inline">\partial U</code> and <a href="../../../../../en/quantum-observable-universe/#def:quantum-volume">quantum volume</a> <code class="language-math math-inline">V_q</code>, and let <code class="language-math math-inline">\mathfrak{S}_q(K)</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> of a knot configuration <code class="language-math math-inline">K</code> in <code class="language-math math-inline">U</code>. The <strong><dfn class="defterm" id="term-quantum-pressure">quantum pressure</dfn></strong> on <code class="language-math math-inline">\partial U</code> is</p>
+<p><span class="fa-block-kind">Definition</span> <strong>Quantum pressure.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-temperature">quantum temperature</a> <code class="language-math math-inline">T_q = \hbar_q</code>, and let <code class="language-math math-inline">\mathrm{tr}_M</code> be the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a> on the Hecke tower <code class="language-math math-inline">H_\infty(q)</code>. Let <code class="language-math math-inline">S</code> be a finite set of one-fibre knot states, and give each <code class="language-math math-inline">s \in S</code> a Boltzmann element <code class="language-math math-inline">b_s \in H_\infty(q)</code>, the element <code class="language-math math-inline">e^{-\beta_q \mathfrak{S}_q(s)}</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> written in divided powers as <code class="language-math math-inline">\sum_n \gamma_n(-\beta_q \mathfrak{S}_q(s))</code>, with <code class="language-math math-inline">\beta_q = 1/\hbar_q = t_P(q)</code>. Let the region <code class="language-math math-inline">U \subset M</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> consist of <code class="language-math math-inline">|U|</code> sites, so that its <a href="../../../../../en/quantum-observable-universe/#def:quantum-volume">quantum volume</a> is <code class="language-math math-inline">V_q = |U|</code> in site units.</p>
+<p>The configuration space <code class="language-math math-inline">\mathrm{Conf}_N(U)</code> of <code class="language-math math-inline">N</code> knot states in <code class="language-math math-inline">U</code> consists of the assignments of a site and a state to each of <code class="language-math math-inline">N</code> knots, <code class="language-math math-inline">(U \times S)^N</code>, taken up to permutation of the knots. The traced fugacity is <code class="language-math math-inline">z = \mathrm{tr}_M\bigl(\sum_{s \in S} b_s\bigr) = \sum_s \mathrm{tr}_M(b_s)</code>, and the partition function on <code class="language-math math-inline">\mathrm{Conf}_N(U)</code> is the divided power</p>
+<pre><code class="language-math math-display">  Z_q(U) = \gamma_N\bigl(|U|\, z\bigr), \qquad N!\; Z_q(U) = \sum_{c \,\in\, (U \times S)^N} \;\prod_{i=1}^{N} \mathrm{tr}_M\bigl(b_{c_i}\bigr).</code></pre>
+<p>The <strong><dfn class="defterm" id="term-quantum-pressure">quantum pressure</dfn></strong> on <code class="language-math math-inline">\partial U</code> is</p>
 <pre><code class="language-math math-display">  P_q(U) = -\,\frac{\partial F_q}{\partial V_q}\bigg|_{T_q},</code></pre>
-<p>where <code class="language-math math-inline">F_q = -T_q \ln Z_q</code> is the quantum free energy and</p>
-<pre><code class="language-math math-display">  Z_q(U) = \mathrm{tr}_{\mathrm{Ad}} \!\sum_{K \,\in\, \mathrm{Conf}(U)} e^{-\beta_q \, \mathfrak{S}_q(K)}</code></pre>
-<p>is the partition function over the configuration space <code class="language-math math-inline">\mathrm{Conf}(U)</code> of knot states in <code class="language-math math-inline">U</code>, with <code class="language-math math-inline">\beta_q = 1/\hbar_q = t_P(q)</code>.</p>
+<p>where <code class="language-math math-inline">F_q = -T_q \ln Z_q</code> is the quantum free energy and <code class="language-math math-inline">\partial/\partial V_q</code> is the derivative in the site count of the real extension <code class="language-math math-inline">x \mapsto -T_q\bigl(N \ln x + \ln \gamma_N(z)\bigr)</code>, which agrees with <code class="language-math math-inline">F_q</code> at every positive site count. At the ring level the volume step is the division-free identity <code class="language-math math-inline">|U|^N\, Z_q(U') = |U'|^N\, Z_q(U)</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -88,10 +92,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:quantum-pressure</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum pressure</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-temperature</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-temperature</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/def-quantum-volume</li></ul></dd>
 <dt>tags</dt><dd><ul><li>pressure</li><li>statistical-mechanics</li><li>frobenius</li><li>boundary</li><li>q-anomaly</li></ul></dd>
 <dt>defines</dt><dd>quantum-pressure</dd>
-<dt>leanRef</dt><dd>qou:QOU.Information.boundaryPressure</dd>
+<dt>leanRef</dt><dd>qou:QOU.Information.QuantumPressureWellFormed.partitionZ</dd>
 <dt>text</dt><dd>quantum-pressure.md</dd>
 <dt>leanSource</dt><dd>quantum-pressure.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

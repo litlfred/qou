@@ -28,7 +28,6 @@
     "papers/quantum-observable-universe/blocks/def-color-sector-coords",
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
     "papers/quantum-observable-universe/blocks/ex-trefoil-operator-algebra",
-    "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/ex-p-adic-realisation"
   ],
   "proofs": [
@@ -39,7 +38,7 @@
     "braid-group",
     "dic3"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure_faithful",
+  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure_statement",
   "text": "descartes-braid-structure.md",
   "leanSource": "descartes-braid-structure.lean",
   "provenance": "authored"
@@ -80,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li>For transcendental <code class="language-math math-inline">q</code>, the braiding of <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> induces a faithful representation <code class="language-math math-inline">\rho_3\colon B_3 \to \mathrm{Aut}_{\mathbf{C}}(V^{\otimes 3})</code> on the fundamental representation <code class="language-math math-inline">V</code> (<a href="../../../../../en/quantum-observable-universe/#prop:braid-action-tensor">braid action on tensor products</a>).</li>
 <li>With <code class="language-math math-inline">\alpha, \beta</code> the generators of <a href="../../../../../en/quantum-observable-universe/#def:su2-generators">SU(2) generators</a>, the assignment <code class="language-math math-inline">\sigma_1 \mapsto \beta</code>, <code class="language-math math-inline">\sigma_2 \mapsto \alpha^2\beta</code> defines a homomorphism <code class="language-math math-inline">\psi\colon B_3 \to \mathrm{SU}(2)</code> whose image is the binary dihedral group <code class="language-math math-inline">\mathrm{Dic}_3</code> of order <code class="language-math math-inline">12</code>; <code class="language-math math-inline">\psi</code> is not faithful, and is distinct from <code class="language-math math-inline">\rho_3</code>, which has infinite image.</li>
-<li>The composite <code class="language-math math-inline">B_3 \xrightarrow{\psi} \mathrm{Dic}_3 \twoheadrightarrow S_3</code> is surjective. Composed with the embeddings <code class="language-math math-inline">S_3 \hookrightarrow S_5 = \mathrm{Aut}(\Sigma_4)</code> that permute three of the five coordinates, it maps <code class="language-math math-inline">B_3</code> onto distinct, mutually conjugate copies of <code class="language-math math-inline">S_3</code> inside <code class="language-math math-inline">S_5</code>; the assignment of three such copies to the three colour sectors is the choice made in <a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil">chirality and trefoil</a>.</li>
+<li>The composite <code class="language-math math-inline">B_3 \xrightarrow{\psi} \mathrm{Dic}_3 \twoheadrightarrow S_3</code> is surjective. Composed with the embeddings <code class="language-math math-inline">S_3 \hookrightarrow S_5</code> that permute three of the five homogeneous coordinates of <code class="language-math math-inline">\Sigma_4</code>, it maps <code class="language-math math-inline">B_3</code> onto distinct, mutually conjugate copies of <code class="language-math math-inline">S_3</code> inside <code class="language-math math-inline">S_5</code>; the assignment of three such copies to the three colour sectors is the choice made in <a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil">chirality and trefoil</a>.</li>
 </ol>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -92,10 +91,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>cor:descartes-braid-structure</dd>
 <dt>kind</dt><dd>corollary</dd>
 <dt>title</dt><dd>Braid-group structure of a Descartes universe</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</li><li>papers/quantum-observable-universe/blocks/def-color-sector-coords</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/ex-trefoil-operator-algebra</li><li>papers/quantum-observable-universe/blocks/prop-brings-is-qou</li><li>papers/quantum-observable-universe/blocks/ex-p-adic-realisation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</li><li>papers/quantum-observable-universe/blocks/def-color-sector-coords</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/ex-trefoil-operator-algebra</li><li>papers/quantum-observable-universe/blocks/ex-p-adic-realisation</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-descartes-braid-structure</dd>
 <dt>tags</dt><dd><ul><li>archimedean-universe</li><li>braid-group</li><li>dic3</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.descartes_braid_structure_faithful</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.descartes_braid_structure_statement</dd>
 <dt>text</dt><dd>descartes-braid-structure.md</dd>
 <dt>leanSource</dt><dd>descartes-braid-structure.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

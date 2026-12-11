@@ -69,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <table>
 <thead>
 <tr>
-<th>Quantity at <code class="language-math math-inline">q_0 = 1.109978582751381</code> (proton-anchored <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">z = q^3/(q^2+1)</code>)</th>
+<th>Quantity at <code class="language-math math-inline">q_0 = 1.109978582751381</code> (proton-anchored <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">z = q^3/(q^2+1)</code>, second-row readout)</th>
 <th>Value</th>
 </tr>
 </thead>
@@ -83,40 +83,60 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">0.6126880371464653</code></td>
 </tr>
 <tr>
+<td><code class="language-math math-inline">\hat V_{\mathrm{pp}} = z</code></td>
+<td><code class="language-math math-inline">0.6126880371464653</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\hat V_{\mathrm{nn}} = z - h</code></td>
+<td><code class="language-math math-inline">0.4036277383508259</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\hat V_{\mathrm{mix}} = z - h/2</code></td>
+<td><code class="language-math math-inline">0.5081578877486456</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4</code></td>
+<td><code class="language-math math-inline">1.5179532498183459</code></td>
+</tr>
+<tr>
 <td>Form A: <code class="language-math math-inline">\lvert\Delta(\mathrm{net})\rvert</code></td>
-<td><code class="language-math math-inline">0.187207194529378</code></td>
+<td><code class="language-math math-inline">0.1872071945293783</code></td>
 </tr>
 <tr>
-<td>Form B: <code class="language-math math-inline">\ln(1 + z h)</code></td>
-<td><code class="language-math math-inline">0.12052482384148404</code></td>
+<td>Form B: <code class="language-math math-inline">\ln(V_{\mathrm{pp}}/V_{\mathrm{nn}}) = 4\ln q</code></td>
+<td><code class="language-math math-inline">0.417362881278078</code></td>
 </tr>
 <tr>
-<td>Predicted bridge <code class="language-math math-inline">1/z + (z-1)h/(2z)</code></td>
-<td><code class="language-math math-inline">1.566073049391010</code></td>
+<td>Conjectured bridge <code class="language-math math-inline">1 + (z-1)h/2</code></td>
+<td><code class="language-math math-inline">0.9595142226593572</code></td>
 </tr>
 <tr>
-<td>Actual bridge <code class="language-math math-inline">\mathrm{A}/\mathrm{B}</code></td>
-<td><code class="language-math math-inline">1.553266692806752</code></td>
+<td>Actual bridge <code class="language-math math-inline">\mathrm{A}/(\mathrm{B}/z) = z h(2-h)/(8\ln q)</code></td>
+<td><code class="language-math math-inline">0.2748198598894565</code></td>
 </tr>
 <tr>
-<td>Residual <code class="language-math math-inline">\lvert</code>predicted <code class="language-math math-inline">-</code> actual<code class="language-math math-inline">\rvert</code></td>
-<td><code class="language-math math-inline">0.0128064</code></td>
+<td>Gap <code class="language-math math-inline">\lvert</code>conjectured <code class="language-math math-inline">-</code> actual<code class="language-math math-inline">\rvert</code></td>
+<td><code class="language-math math-inline">0.6846944</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">O(h^2)</code> tolerance (<code class="language-math math-inline">h^2</code>)</td>
-<td><code class="language-math math-inline">0.04370620853252199</code></td>
+<td><code class="language-math math-inline">0.043706208532522</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{A}} = \lvert\Delta(\mathrm{net})\rvert \cdot E_0</code></td>
 <td><code class="language-math math-inline">0.783645827375</code> MeV</td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{B}} = \ln(1+zh) \cdot E_0 / z</code></td>
-<td><code class="language-math math-inline">0.823444617532</code> MeV</td>
+<td><code class="language-math math-inline">\mathfrak{Q}_\beta^{\mathrm{B}} = 4\ln q \cdot E_0 / z</code></td>
+<td><code class="language-math math-inline">2.851489072478</code> MeV</td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\lvert \mathfrak{Q}_\beta^{\mathrm{A}} - \mathfrak{Q}_\beta^{\mathrm{B}}\rvert</code></td>
-<td><code class="language-math math-inline">0.0397988</code> MeV (<code class="language-math math-inline">&#x3C; h^2 E_0 = 0.183</code> MeV)</td>
+<td>Retired first-column readout: <code class="language-math math-inline">\ln(1+zh)</code></td>
+<td><code class="language-math math-inline">0.120524823841484</code></td>
+</tr>
+<tr>
+<td>Retired first-column readout: <code class="language-math math-inline">\mathrm{A}/(\mathrm{B}/z)</code></td>
+<td><code class="language-math math-inline">0.9516679211807507</code></td>
 </tr>
 </tbody>
 </table>

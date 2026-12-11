@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xlwq",
+  "dcterms:title": "Restate the Markov-trace layer over a commutative ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:18:04Z",
+  "dcterms:modified": "2026-12-11T20:18:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xlwq--restate-the-markov-trace-layer-over-a-commutative.md"
+  },
+  "dcterms:description": "Owner card tap 2026-12-11, verbatim option \"Re-admit, tied to a bean (Recommended)\" (docs/coordination/owner-rulings.md, row 2026-12-11 base-ring). The files built on the field-only Markov-trace / seminormal layer are re-admitted as base-ring exceptions in docs/audits/base-ring-exceptions.json, each naming this work item; the entries drain when this work item lands.\n\nField-only layer to restate over [CommRing R] (units where it divides; ring first, qou-lean-rules §7c):\n- BraidKnotOctonion/MarkovTraceInstance: SeminormalRep.wtrace, ocneanuMarkovTrace, eq_wtrace_of_markov (Hoefsmit seminormal entries 1/[c]_q)\n- BraidKnotOctonion/WenzlMarkovTraceInstance, BraidKnotOctonion/OcneanuMarkovTraceEveryZ (ocneanuMarkovTraceEveryZ, eq_ocneanuWtrace_of_markov, wtraceW)\n- HeckeTemperleyLieb/MarkovTraceQuotient TraceQuot; BraidKnotOctonion/TraceQuotGeneric; TLKernelEquality\n- HeckeTemperleyLieb/QJucysMurphyEigen barSymJMSum_block_eigenvalue_of_pos\n- HeckeTemperleyLieb/WenzlWeightLevelR wenzlWeight (Field section)\n- QOU/BraidsAndKnots/JonesMarkovWenzl wenzlClosedForm (inverse hook q-integers)\n\nExceptions tied to this work item (2026-12-11): MarkovQuotientCounit, OcneanuWeightRowColumn (wenzlWeight_row), QHeatKernelRate, QOU/BraidsAndKnots/MarkovTrace, HeckeRadicalIsTlKernel, KnotFactorSpectralDerivation, WenzlQmnSynergy, YLambdaClosedFormWenzlBridge. Done when the layer is over a ring and these entries shrink away (python3 scripts/base-ring-audit.py --shrink)."
+}

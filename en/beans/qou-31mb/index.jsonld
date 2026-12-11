@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-31mb",
+  "dcterms:title": "Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-31mb--formalise-the-gr-bner-shirshov-filtration-j-q-of-h.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these conjectures was vacuous because the filtration is not defined (free class fields, a tautological cardinality theorem, an inconsistent carrier, a carrier that assumed its claim); the empty encodings are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.\n\nBlocks (mass-theory): `conj:gs-graded-markov-trace-existence`, `conj:gs-spectral-decomposition-existence`, `conj:gs-spectral-sum-finite`, `conj:graded-hecke-energy-truncation-bound`, `conj:curvature-rank-gb-stratification`, `conj:crossing-graded-mass-expansion`.\n\nMissing objects: the GS filtration J^l(q) of H_n(q) as a FilteredAlgebra (the curvature-rank lemmas in mass-theory/curvature-rank-gb-stratification.lean are ready for it); the descended functionals tr_{M,l} on J^l/J^{l+1} (markovTrace is still opaque); the residues at roots of unity and the confinement level l(K, q_0) tied to them; the GS masses m_GB^(n) and the per-crossing depth scalar xi(q).\n\nDone when: each conjecture is a named Prop on these objects, or the work is split into smaller work items."
+}

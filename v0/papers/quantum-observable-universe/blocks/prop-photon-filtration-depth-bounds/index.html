@@ -22,13 +22,12 @@
   ],
   "label": "prop:photon-filtration-depth-bounds",
   "kind": "proposition",
-  "title": "Bounds on the photon stopping depth $L(n)$",
+  "title": "Lower bound on the photon stopping depth $L(n)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
   "cites": [
-    "references/iwahori1964",
-    "references/kassel2008"
+    "references/iwahori1964"
   ],
   "tags": [
     "photon",
@@ -37,8 +36,9 @@
     "sliding-photon",
     "gamma-gamma"
   ],
-  "leanRef": "qou:QOU.PhotonStoppingDepth.depth_lower_bound",
+  "leanRef": "qou:QOU.PhotonStoppingDepth.photon_depth_lower_bound",
   "text": "photon-filtration-depth-bounds.md",
+  "leanSource": "photon-filtration-depth-bounds.lean",
   "provenance": "authored"
 }
 </script>
@@ -73,12 +73,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:photon-filtration-depth-bounds">en/quantum-observable-universe/#prop:photon-filtration-depth-bounds</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Bounds on the photon stopping depth <code class="language-math math-inline">L(n)</code>.</strong> <em>Let <code class="language-math math-inline">n \ge 2</code>, <code class="language-math math-inline">N = n(n-1)/2</code>, and let <code class="language-math math-inline">F_1 \subset H_n(q)</code> be spanned by <code class="language-math math-inline">1</code> and the sliding <a href="../../../../../en/quantum-observable-universe/#def:photon">photons</a>' terms <code class="language-math math-inline">\sigma_i</code> <code class="language-math math-inline">(0 \le i \le n-2)</code> and <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1}</code> <code class="language-math math-inline">(0 \le i \le n-3)</code>. Let <code class="language-math math-inline">F_k</code> be the span of products of at most <code class="language-math math-inline">k</code> elements of <code class="language-math math-inline">F_1</code>, and <code class="language-math math-inline">L(n)</code> the least <code class="language-math math-inline">k</code> with <code class="language-math math-inline">F_k = H_n(q)</code>. Then</em></p>
-<pre><code class="language-math math-display">  \left\lceil \tfrac{N}{2} \right\rceil \;\le\; L(n) \;\le\; \left\lfloor \tfrac{n^2}{4} \right\rfloor .</code></pre>
-<p><strong>Proof.</strong> Let <code class="language-math math-inline">C_m</code> be the span of the Iwahori–Matsumoto basis elements <code class="language-math math-inline">T_w</code> with <code class="language-math math-inline">\ell(w) \le m</code>. Then <code class="language-math math-inline">C_aC_b \subseteq C_{a+b}</code>, and <code class="language-math math-inline">T_{w_0} \notin C_{N-1}</code> <span class="cite" data-keys="iwahori1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>. Since <code class="language-math math-inline">\sigma_i = T_{s_i}</code> and <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1} = T_{s_is_{i+1}} - (q - q^{-1})\,T_{s_i}</code>, it follows that <code class="language-math math-inline">F_1 \subseteq C_2</code>. Hence <code class="language-math math-inline">F_k \subseteq C_{2k}</code>, and <code class="language-math math-inline">T_{w_0} \in F_k</code> forces <code class="language-math math-inline">N \le 2k</code>.</p>
-<p>For the upper bound, write every <code class="language-math math-inline">w</code> as a reduced product of increasing runs <code class="language-math math-inline">s_a s_{a+1} \cdots s_b</code> of lengths <code class="language-math math-inline">r_j \le j</code>, <code class="language-math math-inline">j = 1, \dots, n-1</code>. This is the inverse of the decreasing-run normal form of <code class="language-math math-inline">w^{-1}</code>. A run of length <code class="language-math math-inline">r</code> equals a product of <code class="language-math math-inline">\lfloor r/2 \rfloor</code> elements <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1}</code> and at most one <code class="language-math math-inline">\sigma_i</code>, up to terms of smaller length. So <code class="language-math math-inline">F_K</code> contains <code class="language-math math-inline">T_w + (\text{shorter terms})</code> for every <code class="language-math math-inline">w</code>, with <code class="language-math math-inline">K = \sum_{j=1}^{n-1}\lceil j/2\rceil = \lfloor n^2/4 \rfloor</code>. These <code class="language-math math-inline">n!</code> elements are unitriangular in the basis <code class="language-math math-inline">\{T_w\}</code>, so they span <code class="language-math math-inline">H_n(q)</code>. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Lower bound on the photon stopping depth <code class="language-math math-inline">L(n)</code>.</strong> <em>Let <code class="language-math math-inline">n \ge 2</code>, <code class="language-math math-inline">N = n(n-1)/2</code>, and let <code class="language-math math-inline">F_1 \subset H_n(q)</code> be spanned by <code class="language-math math-inline">1</code> and the sliding <a href="../../../../../en/quantum-observable-universe/#def:photon">photons</a>' terms <code class="language-math math-inline">\sigma_i</code> <code class="language-math math-inline">(0 \le i \le n-2)</code> and <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1}</code> <code class="language-math math-inline">(0 \le i \le n-3)</code>. Let <code class="language-math math-inline">F_k</code> be the span of products of at most <code class="language-math math-inline">k</code> elements of <code class="language-math math-inline">F_1</code>. Let <code class="language-math math-inline">C_m</code> be the span of the Iwahori–Matsumoto basis elements <code class="language-math math-inline">T_w</code> with <code class="language-math math-inline">\ell(w) \le m</code>, and assume the standard facts that <code class="language-math math-inline">C_aC_b \subseteq C_{a+b}</code>, <code class="language-math math-inline">1 \in C_0</code>, <code class="language-math math-inline">\sigma_i = T_{s_i}</code>, and <code class="language-math math-inline">T_{w_0} \notin C_{N-1}</code> <span class="cite" data-keys="iwahori1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>. If <code class="language-math math-inline">F_k</code> contains <code class="language-math math-inline">T_{w_0}</code>, in particular if <code class="language-math math-inline">F_k = H_n(q)</code>, then</em></p>
+<pre><code class="language-math math-display">  k \;\ge\; \left\lceil \tfrac{N}{2} \right\rceil .</code></pre>
+<p><em>So the photon stopping depth <code class="language-math math-inline">L(n)</code>, the least <code class="language-math math-inline">k</code> with <code class="language-math math-inline">F_k = H_n(q)</code>, satisfies <code class="language-math math-inline">L(n) \ge \lceil N/2 \rceil</code>.</em></p>
+<p>The depth <code class="language-math math-inline">L(n)</code> exists and <code class="language-math math-inline">L(n) \le N</code>: for a reduced word <code class="language-math math-inline">w = s_{i_1}\cdots s_{i_\ell}</code> the basis element <code class="language-math math-inline">T_w = \sigma_{i_1}\cdots\sigma_{i_\ell}</code> is a product of <code class="language-math math-inline">\ell(w) \le N</code> elements of <code class="language-math math-inline">F_1</code>, so <code class="language-math math-inline">T_w \in F_N</code>, and the <code class="language-math math-inline">T_w</code> span <code class="language-math math-inline">H_n(q)</code> <span class="cite" data-keys="iwahori1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>. The sharper upper bound <code class="language-math math-inline">L(n) \le \lfloor n^2/4 \rfloor</code> is argued but not proved in <a href="../../../../../en/quantum-observable-universe/#rem:photon-filtration-depth-upper-bound">the upper-bound remark</a>.</p>
+<p><strong>Proof.</strong> The filtration is monotone, since <code class="language-math math-inline">C_m</code> is spanned by a growing set of basis elements. Each <code class="language-math math-inline">\sigma_i = T_{s_i}</code> lies in <code class="language-math math-inline">C_1</code>, and so does <code class="language-math math-inline">\sigma_{i+1}^{-1} = \sigma_{i+1} - (q - q^{-1})</code>, because <code class="language-math math-inline">1 \in C_0 \subseteq C_1</code>; by multiplicativity <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1} \in C_2</code>, so <code class="language-math math-inline">F_1 \subseteq C_2</code>. As <code class="language-math math-inline">1 \in F_1</code>, the span <code class="language-math math-inline">F_k</code> of products of at most <code class="language-math math-inline">k</code> elements is the <code class="language-math math-inline">k</code>-th power <code class="language-math math-inline">F_1^k</code>, and multiplicativity gives <code class="language-math math-inline">F_k \subseteq C_{2k}</code>. If <code class="language-math math-inline">T_{w_0} \in F_k</code> and <code class="language-math math-inline">2k &#x3C; N</code>, then <code class="language-math math-inline">C_{2k} \subseteq C_{N-1}</code> would contain <code class="language-math math-inline">T_{w_0}</code>, which is excluded. Hence <code class="language-math math-inline">N \le 2k</code>, that is <code class="language-math math-inline">k \ge \lceil N/2 \rceil</code>. In Lean, <code>photon_depth_lower_bound</code> (sibling <code>.lean</code>) proves this from the filtration facts, through <code>depth_lower_bound</code>. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-filtration-depth-bounds.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-filtration-depth-bounds.md</a>.</p>
@@ -86,12 +87,13 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:photon-filtration-depth-bounds</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Bounds on the photon stopping depth $L(n)$</dd>
+<dt>title</dt><dd>Lower bound on the photon stopping depth $L(n)$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-photon</dd>
-<dt>cites</dt><dd><ul><li>references/iwahori1964</li><li>references/kassel2008</li></ul></dd>
+<dt>cites</dt><dd>references/iwahori1964</dd>
 <dt>tags</dt><dd><ul><li>photon</li><li>hecke-algebra</li><li>filtration</li><li>sliding-photon</li><li>gamma-gamma</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.PhotonStoppingDepth.depth_lower_bound</dd>
+<dt>leanRef</dt><dd>qou:QOU.PhotonStoppingDepth.photon_depth_lower_bound</dd>
 <dt>text</dt><dd>photon-filtration-depth-bounds.md</dd>
+<dt>leanSource</dt><dd>photon-filtration-depth-bounds.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

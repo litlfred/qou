@@ -89,8 +89,8 @@
 <meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
 
 <meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92">
-<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=33c9c412bc43"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
-<script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=156f2296372b" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=33c9c412bc43"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","todo-items","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=465b3a11a790" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
   .folio-landing { position: relative; margin: 0 0 2rem; }
 
   /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
@@ -228,7 +228,7 @@
   
 </h1>
     
-<p class="block-actions fa-source-chrome"><a class="ba-edit" data-fa-link="edit" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/edit/main/CONTRIBUTING.md" title="Edit CONTRIBUTING.md on GitHub">✎ Edit</a> · <a data-fa-link="source" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/blob/main/CONTRIBUTING.md" title="CONTRIBUTING.md on GitHub">Source</a> · <a class="ba-feedback" data-fa-link="feedback" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/issues/new?title=Feedback%3A+CONTRIBUTING.md&amp;body=**Block%3A**+%60CONTRIBUTING.md%60%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2FCONTRIBUTING.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on CONTRIBUTING.md (opens a GitHub issue)">📣 Feedback</a></p>
+<p class="block-actions fa-source-chrome"><a class="ba-edit" data-fa-link="edit" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/edit/main/CONTRIBUTING.md" title="Edit CONTRIBUTING.md on GitHub">✎ Edit</a> · <a data-fa-link="source" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/blob/main/CONTRIBUTING.md" title="CONTRIBUTING.md on GitHub">Source</a> · <a class="ba-feedback" data-fa-link="feedback" data-src="CONTRIBUTING.md" href="https://github.com/litlfred/qou/issues/new?title=Feedback%3A+CONTRIBUTING.md&amp;template=block-feedback.yml&amp;block=CONTRIBUTING.md&amp;source=CONTRIBUTING.md" title="Give feedback on CONTRIBUTING.md (opens a GitHub issue)">📣 Feedback</a></p>
 <div class="fa-standard-page">
 <h1>
   
@@ -265,12 +265,8 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Lean counterexample</strong></td>
-<td>A self-contained Lean 4 snippet that compiles against this repository's Lake workspace and proves the negation of a stated result, or shows a stated declaration is vacuous (e.g. its hypotheses are unsatisfiable, or it concludes <code>True</code>). Name the declaration (<code>QOU.…</code>).</td>
-</tr>
-<tr>
-<td><strong>Failing Python test</strong></td>
-<td>A minimal script or <code>pytest</code> test, runnable from the repository root, that fails on <code>main</code> and shows a wrong number, a precision loss, or a broken producer. Paste the command and its output. Use <code>mpmath</code>, never float64, for any numerical claim.</td>
+<td><strong>Code that shows it</strong></td>
+<td>A minimal, self-contained reproducer in any language (Lean, Python, Rust, …: the language is a tag on one form) that runs against <code>main</code> and shows the problem: a Lean 4 snippet that compiles against this repository's Lake workspace and proves the negation of a stated result or shows a declaration vacuous (name the declaration, <code>QOU.…</code>), or a script or test that fails and shows a wrong number, a precision loss or a broken producer. Paste the command and its output. Use <code>mpmath</code>, never float64, for any numerical claim. This reports the problem; a fix goes in a pull request.</td>
 </tr>
 <tr>
 <td><strong>Pinpoint mathematical citation</strong></td>
@@ -278,8 +274,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Use the issue forms under <strong>New issue</strong>; each form asks for exactly one of these. Blank issues are disabled. Questions, opinions and requests for explanation go to Discussions if enabled, not to issues.</p>
-<p>The <strong>physics comparison points</strong> (a model quantity set against CODATA, AME2020 or PDG) are where the empirical claims of the paper live. A report that such a comparison is wrong is welcome and still needs one of the three items above, typically a failing Python test.</p>
+<p>Use the issue forms under <strong>New issue</strong>, or the feedback panel beside each section of the site, which opens them with the section filled in; each evidence form asks for exactly one of these. Blank issues are disabled. A question, an error report, a comment or a ✍ suggested edit about one section is welcome through its own form, from the feedback panel beside that section on the site (labels <code>question</code>, <code>error-report</code>, <code>feedback</code>, <code>suggestion</code>); these need no evidence. A suggested edit is a proposal: an editor makes the change in a pull request. Other questions and opinions go to Discussions if enabled.</p>
+<p>The <strong>physics comparison points</strong> (a model quantity set against CODATA, AME2020 or PDG) are where the empirical claims of the paper live. A report that such a comparison is wrong is welcome and still needs one of the items above, typically code that shows it.</p>
 <h3>
   
   

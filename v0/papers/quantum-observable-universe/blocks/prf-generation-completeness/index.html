@@ -24,7 +24,12 @@
   "kind": "proof",
   "title": "Proof of Generation completeness: all embeddable knots are reachable",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-generation-completeness"
+    "papers/quantum-observable-universe/blocks/thm-generation-completeness",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
+  ],
+  "cites": [
+    "references/lickorish1997"
   ],
   "text": "generation-completeness-proof.md",
   "provenance": "authored"
@@ -61,21 +66,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-generation-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:generation-completeness">en/quantum-observable-universe/#prf:generation-completeness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Generation completeness: all embeddable knots are reachable.</strong> Let <code class="language-math math-inline">K</code> be a knot with <code class="language-math math-inline">g(K) \leq 4</code>. Every knot has a finite
-unknotting number <code class="language-math math-inline">u(K)</code>: some diagram of <code class="language-math math-inline">K</code> becomes a diagram of the
-unknot <code class="language-math math-inline">0_1 = T_{1,0}</code> after <code class="language-math math-inline">u(K)</code> crossing changes. A crossing change
-is an involution on diagrams, so performing the same <code class="language-math math-inline">u(K)</code> crossing
-changes on that diagram of <code class="language-math math-inline">T_{1,0}</code> returns the diagram of <code class="language-math math-inline">K</code>. Since
-<code class="language-math math-inline">T_{1,0} \in \mathcal{G}</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:torus-knot-generators">torus-knot generators</a>), the knot <code class="language-math math-inline">K</code> is
-reachable from <code class="language-math math-inline">\mathcal{G}</code> by a sequence of <code class="language-math math-inline">u(K)</code> Skein crossing
-changes. This proves the first two sentences of the statement.</p>
-<p>The argument uses neither the genus bound nor the remaining six
-generators: crossing changes applied to <code class="language-math math-inline">T_{1,0}</code> reach every knot type.
-In particular they reach every knot type that admits a
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-localized-knot">localized knot</a> structure in the Descartes
-universe, which is the last sentence of the statement. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Generation completeness: all embeddable knots are reachable.</strong> <strong>Proof.</strong> The idea is that a crossing change can be undone, so a route from <code class="language-math math-inline">K</code> down to the unknot, read backwards, is a route from the unknot up to <code class="language-math math-inline">K</code>. Every diagram of a knot becomes a diagram of the unknot after changing some of its crossings, so every knot <code class="language-math math-inline">K</code> has a finite unknotting number <code class="language-math math-inline">u(K)</code> <span class="cite" data-keys="lickorish1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lickorish1997/">Lickorish 1997</a>]</span>: some diagram of <code class="language-math math-inline">K</code> becomes a diagram of the unknot <code class="language-math math-inline">0_1 = T_{1,0}</code> after <code class="language-math math-inline">u(K)</code> crossing changes. A crossing change is an involution on diagrams, so performing the same <code class="language-math math-inline">u(K)</code> crossing changes on that diagram of <code class="language-math math-inline">T_{1,0}</code> returns the diagram of <code class="language-math math-inline">K</code>. Since <code class="language-math math-inline">T_{1,0} \in \mathcal{G}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:torus-knot-generators">torus-knot generators</a>), <code class="language-math math-inline">K</code> is reachable from <code class="language-math math-inline">\mathcal{G}</code> by <code class="language-math math-inline">u(K)</code> Skein crossing changes.</p>
+<p>The argument uses neither the genus bound nor the remaining six generators, so the two "in particular" clauses are special cases: knots of genus at most <code class="language-math math-inline">4</code>, and knot types admitting a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-localized-knot">localized knot</a> structure, are knots. Intermediate diagrams along the route may have any genus; the genus bound of <a href="../../../../../en/quantum-observable-universe/#thm:embeddability-closure">embeddability closure</a> concerns the linking moves and the two named Skein descendants, not arbitrary crossing changes. <code class="language-math math-inline">\square</code></p>
 </div>
+<div class="fa-block fa-block-definition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/generation-completeness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/generation-completeness-proof.md</a>.</p>
@@ -84,7 +78,8 @@ universe, which is the last sentence of the statement. <code class="language-mat
 <dt>label</dt><dd>prf:generation-completeness</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Generation completeness: all embeddable knots are reachable</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-generation-completeness</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-generation-completeness</li><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/thm-embeddability-closure</li></ul></dd>
+<dt>cites</dt><dd>references/lickorish1997</dd>
 <dt>text</dt><dd>generation-completeness-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

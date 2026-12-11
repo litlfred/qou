@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-40n1",
+  "dcterms:title": "Define Hoefsmit tableau depth (the ordinal birthday grading of the Jones polynomial) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-40n1--define-hoefsmit-tableau-depth-the-ordinal-birthday.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): `JonesBirthday` (in lean/QOU/Observations/Conjectures.lean) took the graded refinement as free data, so any arbitrary splitting satisfied it; it is now in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The conjecture `conj:jones-birthday` stays.\n\nMissing object: the birthday (ordinal depth) attached to each Hoefsmit seminormal tableau contribution to the Jones polynomial, so that the refinement J~(K, alpha) is defined from the Hoefsmit construction rather than supplied.\n\nDone when: the refinement is a definition and the three clauses of conj:jones-birthday are a named Prop about it."
+}

@@ -25,6 +25,7 @@
   "title": "Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
   ],
   "tags": [
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 The categorical structure is defined over the commutative ring</p>
 <pre><code class="language-math math-display">  R \;=\; \mathbb{Z}\bigl[q^{\pm 1/2},\, (q - q^{-1})^{-1}\bigr].</code></pre>
 <p>The cleared relation below lives in <code class="language-math math-inline">R</code> and survives any ring map <code class="language-math math-inline">\iota \colon R \to k</code> to a target commutative ring <code class="language-math math-inline">k</code>. The coupling <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> itself lies in the fraction field <code class="language-math math-inline">\mathrm{Frac}(R)</code>, since <code class="language-math math-inline">[9]_q[10]_q</code> is not a unit of <code class="language-math math-inline">R</code>.</p>
-<p>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be the Descartes universe over <code class="language-math math-inline">R</code> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and force-carrier generators <code class="language-math math-inline">T_{2,9}</code> (crossing number <code class="language-math math-inline">c_s = 9</code>) and <code class="language-math math-inline">T_{3,5}</code> (crossing number <code class="language-math math-inline">c_w = 10</code>). The electromagnetic fine structure constant is the <code class="language-math math-inline">\tau</code>-trace of <code class="language-math math-inline">c_{A,A}^{2}\, e_-</code>, the singlet idempotent <code class="language-math math-inline">e_-</code> weighted by the square of the antisymmetric braiding eigenvalue <code class="language-math math-inline">-q^{-1/2}</code>, normalised by the force-carrier categorical complexity:</p>
+<p>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be the Descartes universe over <code class="language-math math-inline">R</code> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and force-carrier generators <code class="language-math math-inline">T_{2,9}</code> (crossing number <code class="language-math math-inline">c_s = 9</code>) and <code class="language-math math-inline">T_{3,5}</code> (crossing number <code class="language-math math-inline">c_w = 10</code>). The electromagnetic fine structure constant is the <code class="language-math math-inline">\tau</code>-trace of <code class="language-math math-inline">c_{A,A}^{2}\, e_-</code>, the singlet idempotent <code class="language-math math-inline">e_-</code> weighted by the square of the antisymmetric braiding eigenvalue <code class="language-math math-inline">-q^{-1/2}</code>, normalised by the force-carrier categorical complexity. The numerator <code class="language-math math-inline">q^{-1}</code> below assumes that the singlet summand <code class="language-math math-inline">V_-</code> is a copy of the unit object, so that <code class="language-math math-inline">\mathrm{tr}_\tau(e_-) = 1</code>; this identification is not proved in this paper (<a href="../../../../../en/quantum-observable-universe/#rem:em-spectral-singlet-unit-object">the singlet remark</a>):</p>
 <pre><code class="language-math math-display">  \alpha_{\mathrm{EM}}(q)
   = 
   \frac{q^{-1}}{[c_s]_q \cdot [c_w]_q}
@@ -100,7 +101,7 @@ The categorical structure is defined over the commutative ring</p>
 <dt>label</dt><dd>prop:em-coupling-projection</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</li><li>papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</li><li>papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object</li><li>papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness</li></ul></dd>
 <dt>tags</dt><dd><ul><li>electromagnetic</li><li>fine-structure-constant</li><li>coupling</li><li>braiding</li><li>q-integer</li><li>crossing</li><li>involution</li><li>fibre-functor</li><li>chern-simons</li><li>descent-decomposition</li><li>exceptional-divisor</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.EmCouplingProjectionStatement.em_coupling_projection_statement</dd>
 <dt>text</dt><dd>em-coupling-projection.md</dd>

@@ -38,7 +38,7 @@
     "s3-galois",
     "boundary-disc"
   ],
-  "leanRef": "qou:QOU.BraidsKnots.resolvent_agreement",
+  "leanRef": "qou:QOU.BringsSurface.RamifiedDiscFusion.ramified_disc_fusion_statement",
   "text": "ramified-disc-fusion.md",
   "provenance": "authored"
 }
@@ -75,8 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:ramified-disc-fusion">en/quantum-observable-universe/#prop:ramified-disc-fusion</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Ramified-disc fusion at the foundry boundary.</strong> <em>Let <code class="language-math math-inline">D \subset \mathcal{S}_p</code> be a small open disc around a foundry boundary, carrying the three colour sectors <code class="language-math math-inline">r, g, b</code>, indexed by <code class="language-math math-inline">j = 0, 1, 2 \in \mathbb{Z}/3</code>, with colour amplitudes <code class="language-math math-inline">c_0, c_1, c_2</code>. Let <code class="language-math math-inline">\zeta = e^{2\pi i/3}</code> and let <code class="language-math math-inline">w_k = \tfrac{1}{\sqrt 3}\sum_{j} \zeta^{kj} c_j</code>, <code class="language-math math-inline">k \in \mathbb{Z}/3</code>, be the Lagrange resolvents. Then the permutation action of <code class="language-math math-inline">S_3</code> on the three sectors agrees with its action on the Lagrange resolvents. The cyclic generator <code class="language-math math-inline">(rgb)</code> acts by <code class="language-math math-inline">w_k \mapsto \zeta^{-k} w_k</code>. The transpositions act by parity reflections: each fixes <code class="language-math math-inline">w_0</code> and exchanges <code class="language-math math-inline">w_1</code> and <code class="language-math math-inline">w_2</code> up to a phase.</em></p>
-<p><em>Geometric reading.</em> The disc <code class="language-math math-inline">D</code> is pictured as follows; these two statements are a reading of the boundary geometry, not part of the proposition. (1) <strong>Fusion.</strong> Over the centre of <code class="language-math math-inline">D</code> the three colour-tube sections coalesce, so that the three sectors, glued along their meridian seams, form a single disc with a degree-<code class="language-math math-inline">3</code> ramification point at the centre. (2) <strong>Monodromy.</strong> A loop around <code class="language-math math-inline">\partial D</code> carries each sector to its cyclic successor, so the monodromy of this three-sheeted picture is the cyclic group <code class="language-math math-inline">C_3 = \langle (rgb) \rangle</code>. A cover of a disc branched at one point has cyclic monodromy, so <code class="language-math math-inline">S_3</code> is not the monodromy group of this cover; it is the group obtained by adjoining the sector reflections to <code class="language-math math-inline">C_3</code>.</p>
-<p>At the foundry boundary <code class="language-math math-inline">\phi \to 0</code> or <code class="language-math math-inline">\pi</code>, the latitude factor <code class="language-math math-inline">\sin\phi \to 0</code> collapses the three sectors onto their common axis, fusing the meridian seams into a triple point. The resulting quotient topology is a ramified disc. A loop around <code class="language-math math-inline">\partial D</code> lifts to paths connecting each sector to its cyclic successor. The monodromy is <code class="language-math math-inline">(rgb)</code>. Adjoining orientation reversals yields <code class="language-math math-inline">S_3</code>. The resolvents <code class="language-math math-inline">w_k</code> derive from the color coordinates via a cube-root DFT. The permutation <code class="language-math math-inline">(c_r, c_g, c_b) \mapsto (c_g, c_b, c_r)</code> sends <code class="language-math math-inline">w_k \mapsto \zeta^{-k} w_k</code>. This aligns the geometric monodromy with the algebraic <code class="language-math math-inline">S_3</code> action.</p>
+<p>The boundary geometry that motivates this, the fusion of the three sectors into a ramified disc and its cyclic monodromy, is described in <a href="../../../../../en/quantum-observable-universe/#rem:ramified-disc-fusion-interpretation">the interpretation remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-reeb-bundle</li><li>papers/quantum-observable-universe/blocks/def-color-sector-coords</li><li>papers/quantum-observable-universe/blocks/rem-rho-s3-holonomy-exposition</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-ramified-disc-fusion</dd>
 <dt>tags</dt><dd><ul><li>ramified-cover</li><li>monodromy</li><li>exceptional-divisor</li><li>s3-galois</li><li>boundary-disc</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsKnots.resolvent_agreement</dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.RamifiedDiscFusion.ramified_disc_fusion_statement</dd>
 <dt>text</dt><dd>ramified-disc-fusion.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

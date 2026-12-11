@@ -22,9 +22,9 @@
   ],
   "label": "prf:q-rogers-pentagon-archimedean",
   "kind": "proof",
-  "title": "Proof of Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
+  "title": "Proof sketch (the claim is a conjecture until formalised): Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean"
+    "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean"
   ],
   "text": "q-rogers-pentagon-archimedean-proof.md",
   "provenance": "authored"
@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-rogers-pentagon-archimedean</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-rogers-pentagon-archimedean">en/quantum-observable-universe/#prf:q-rogers-pentagon-archimedean</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction.</strong> <strong>Proof.</strong> The identity holds exactly at <code class="language-math math-inline">q = 1</code>, where it is the classical Rogers–Abel five-term relation, so it suffices to show that each <code class="language-math math-inline">q</code>-deformed term moves away from its classical value only at second order. The reason is a symmetry: <code class="language-math math-inline">1/[n]_q</code> is an even function of <code class="language-math math-inline">\log q</code>, so its first-order variation vanishes, and the only work is to bound the second-order term uniformly in <code class="language-math math-inline">n</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof sketch (the claim is a conjecture until formalised): Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction.</strong> <strong>Proof.</strong> The identity holds exactly at <code class="language-math math-inline">q = 1</code>, where it is the classical Rogers–Abel five-term relation, so it suffices to show that each <code class="language-math math-inline">q</code>-deformed term moves away from its classical value only at second order. The reason is a symmetry: <code class="language-math math-inline">1/[n]_q</code> is an even function of <code class="language-math math-inline">\log q</code>, so its first-order variation vanishes, and the only work is to bound the second-order term uniformly in <code class="language-math math-inline">n</code>.</p>
 <p>Write <code class="language-math math-inline">q = e^{h}</code> with <code class="language-math math-inline">h</code> real, so <code class="language-math math-inline">q - 1 = h + O(h^2)</code> and it suffices to prove the error is <code class="language-math math-inline">O(h^2)</code>. Let <code class="language-math math-inline">\varphi(t) = t/\sinh t</code>, an even smooth function on <code class="language-math math-inline">\mathbb{R}</code> with <code class="language-math math-inline">\varphi(0) = 1</code> and bounded derivatives. Then</p>
 <pre><code class="language-math math-display">  \frac{1}{[n]_q} = \frac{\sinh h}{\sinh nh} = \frac{\varphi(nh)}{n\,\varphi(h)} =: c_n(h),</code></pre>
 <p>an even smooth function of <code class="language-math math-inline">h</code> with <code class="language-math math-inline">c_n(0) = 1/n</code>. For <code class="language-math math-inline">|h| \leq 1</code>, <code class="language-math math-inline">\varphi(h) \geq \varphi(1) > 0</code>, and differentiating twice gives <code class="language-math math-inline">|c_n''(h)| \leq C\,n</code> with <code class="language-math math-inline">C</code> independent of <code class="language-math math-inline">n</code> and <code class="language-math math-inline">h</code>, since <code class="language-math math-inline">\tfrac{d^2}{dh^2}\varphi(nh) = n^2\varphi''(nh)</code>. Evenness gives <code class="language-math math-inline">c_n'(0) = 0</code>, so Taylor's theorem yields <code class="language-math math-inline">|c_n(h) - 1/n| \leq \tfrac{C}{2} n h^2</code>.</p>
@@ -82,8 +82,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:q-rogers-pentagon-archimedean</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean</dd>
+<dt>title</dt><dd>Proof sketch (the claim is a conjecture until formalised): Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean</dd>
 <dt>text</dt><dd>q-rogers-pentagon-archimedean-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

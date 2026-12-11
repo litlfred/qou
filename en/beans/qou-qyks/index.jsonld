@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qyks",
+  "dcterms:title": "Exact Wedderburn weight solve in option_e_phase1_h3_cross_check (np.linalg.lstsq on a consistent 6x3 system)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T18:00:00Z",
+  "dcterms:modified": "2026-12-11T18:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qyks--exact-wedderburn-solve-option-e.md"
+  },
+  "dcterms:description": "`computations/option_e_phase1_h3_cross_check.py` line 157 solves `TR_M[i] = sum_lambda y_lambda chi_lambda(b_i)` with `np.linalg.lstsq` on float64 traces. The system is consistent (it is the Wedderburn decomposition of the Markov trace), so this is an exact linear solve, not a fit. The producer also exits 1 on main.\n\nExact route: traces chi_lambda(b_i) in Q(q) from the seminormal form, solve the 6x3 system exactly (any 3 independent rows), check the other 3 rows vanish exactly.\n\n## Done when\n\ny_lambda are exact rational functions (or exact values at the pinned q), the residual is exactly 0, and the producer exits 0.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method."
+}

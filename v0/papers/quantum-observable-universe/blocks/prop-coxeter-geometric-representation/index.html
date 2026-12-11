@@ -41,7 +41,7 @@
     "chebyshev",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.simple_injective",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.coxeter_geometric_representation",
   "text": "coxeter-geometric-representation.md",
   "provenance": "authored"
 }
@@ -77,36 +77,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:coxeter-geometric-representation">en/quantum-observable-universe/#prop:coxeter-geometric-representation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.1.17</span> <strong>The geometric representation: simple-injectivity at every Coxeter system.</strong> Let <code class="language-math math-inline">M</code> be a Coxeter matrix over an index set <code class="language-math math-inline">B</code>. On the free module
-<code class="language-math math-inline">\bigoplus_{i \in B} \mathbb{R}\,\alpha_i</code> equip the pairing with
-matrix entries <code class="language-math math-inline">\langle \alpha_i, \alpha_j \rangle = -\cos(\pi/m_{ij})</code>
-for <code class="language-math math-inline">i \neq j</code> and <code class="language-math math-inline">\langle \alpha_i, \alpha_i \rangle = 1</code>, and set</p>
+<p><span class="fa-block-kind">Proposition II.1.19</span> <strong>The geometric representation: simple-injectivity at every Coxeter system.</strong> Let <code class="language-math math-inline">M</code> be a Coxeter matrix over an index set <code class="language-math math-inline">B</code>, and let <code class="language-math math-inline">\overline{\mathbb Q}</code> be an algebraic closure of <code class="language-math math-inline">\mathbb Q</code>. For each <code class="language-math math-inline">m \ge 1</code> fix a primitive <code class="language-math math-inline">2m</code>-th root of unity <code class="language-math math-inline">\zeta_{2m} \in \overline{\mathbb Q}</code>. On the free module <code class="language-math math-inline">E = \bigoplus_{i \in B} \overline{\mathbb Q}\,\alpha_i</code> define the symmetric pairing by <code class="language-math math-inline">\langle \alpha_i, \alpha_i \rangle = 1</code> and, for <code class="language-math math-inline">i \neq j</code>,</p>
+<pre><code class="language-math math-display">\langle \alpha_i, \alpha_j \rangle = -\frac{\zeta_{2m} + \zeta_{2m}^{-1}}{2} \quad (m = m_{ij} &#x3C; \infty), \qquad \langle \alpha_i, \alpha_j \rangle = -1 \quad (m_{ij} = \infty),</code></pre>
+<p>and set</p>
 <pre><code class="language-math math-display">f_i \;=\; \mathrm{id} \;-\; 2\,\langle \alpha_i, \cdot\, \rangle\,
 \alpha_i .</code></pre>
-<p>Then the <code class="language-math math-inline">f_i</code> satisfy the Coxeter relations of <code class="language-math math-inline">M</code> —
-<code class="language-math math-inline">(f_i f_j)^{m_{ij}} = 1</code> for every pair, at every bond order — so they
-assemble into the geometric representation of any Coxeter system
-<code class="language-math math-inline">(W, S)</code> over <code class="language-math math-inline">M</code>. Since <code class="language-math math-inline">f_i</code> and <code class="language-math math-inline">f_j</code> act with opposite signs on
-<code class="language-math math-inline">\alpha_i</code> when <code class="language-math math-inline">i \neq j</code>, the simple reflections of every Coxeter
-system are pairwise distinct: <code class="language-math math-inline">s_i \neq s_j</code> with no hypothesis.</p>
-<p>The bond-order relation at <code class="language-math math-inline">m_{ij} \geq 3</code> is a Chebyshev argument.
-Writing <code class="language-math math-inline">g = f_i f_j</code> and tracking the scalar pair
-<code class="language-math math-inline">\bigl(\langle \alpha_i, g^k w \rangle, \langle \alpha_j, g^k w
-\rangle\bigr)</code> of an arbitrary vector <code class="language-math math-inline">w</code>, both components satisfy the
-second-order recursion</p>
-<pre><code class="language-math math-display">u_{k+2} \;=\; 2\cos\varphi \cdot u_{k+1} \;-\; u_k,
-\qquad \varphi = \tfrac{2\pi}{m_{ij}},</code></pre>
-<p>whose solutions are trigonometric and hence <code class="language-math math-inline">m_{ij}</code>-periodic. The
-action of <code class="language-math math-inline">g^k</code> differs from the identity by singles accumulated from
-these scalars; periodicity and telescoping force both accumulated sums
-to vanish, the coefficient matrix being invertible because
-<code class="language-math math-inline">\cos^2(\pi/m_{ij}) &#x3C; 1</code>. Thus <code class="language-math math-inline">g^{m_{ij}} w = w</code>. The remaining orders
-are elementary: <code class="language-math math-inline">m_{ij} = 2</code> is direct commutation of the two
-reflections, and the diagonal is the involution <code class="language-math math-inline">f_i^2 = 1</code>.</p>
-<p>Combined with the collapsed Tits residue, every hypothesis in the
-parabolic-transversal chain is discharged: the braid and
-far-commutation relations on the length-rule module hold for every
-Coxeter system unconditionally.</p>
+<p>Then each <code class="language-math math-inline">f_i</code> is an involution and the <code class="language-math math-inline">f_i</code> satisfy the Coxeter relations of <code class="language-math math-inline">M</code>: <code class="language-math math-inline">(f_i f_j)^{m_{ij}} = 1</code> for every pair with <code class="language-math math-inline">m_{ij} &#x3C; \infty</code>, at every bond order. So they assemble into a representation of any Coxeter system <code class="language-math math-inline">(W, S)</code> over <code class="language-math math-inline">M</code> on <code class="language-math math-inline">E</code>. Since <code class="language-math math-inline">f_i</code> and <code class="language-math math-inline">f_j</code> act with opposite signs on <code class="language-math math-inline">\alpha_i</code> when <code class="language-math math-inline">i \neq j</code>, the simple reflections of every Coxeter system are pairwise distinct: <code class="language-math math-inline">s_i \neq s_j</code> with no hypothesis.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -121,7 +97,7 @@ Coxeter system unconditionally.</p>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-coxeter-geometric-representation</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li></ul></dd>
 <dt>tags</dt><dd><ul><li>coxeter</li><li>geometric-representation</li><li>faithfulness</li><li>chebyshev</li><li>hecke-algebra</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Machinery.CoxeterParabolic.simple_injective</dd>
+<dt>leanRef</dt><dd>qou:QOU.Machinery.CoxeterParabolic.coxeter_geometric_representation</dd>
 <dt>text</dt><dd>coxeter-geometric-representation.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

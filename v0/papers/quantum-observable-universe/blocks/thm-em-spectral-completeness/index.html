@@ -36,8 +36,9 @@
     "gauge-channel",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Archimedean.em_spectral_completeness",
+  "leanRef": "qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand",
   "text": "em-spectral-completeness.md",
+  "leanSource": "em-spectral-completeness.lean",
   "provenance": "authored"
 }
 </script>
@@ -80,27 +81,36 @@ Throughout, the categorical structure is <code class="language-math math-inline"
 dimension <code class="language-math math-inline">\dim_q A = [2]_q \in R</code>, and <code class="language-math math-inline">\tau \colon \mathbf{C} \to
 R\text{-mod}</code> the fibre functor.</p>
 <p><strong>Theorem (two-strand spectral completeness).</strong>
-<em>The Frobenius <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">E := \mathrm{End}_{\mathbf{C}}(A \otimes A)</code>
-is a free <code class="language-math math-inline">R</code>-module of rank <code class="language-math math-inline">2</code> with the following structure.</em></p>
+<em>Assume that the Frobenius <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">E := \mathrm{End}_{\mathbf{C}}(A \otimes A)</code>
+is a free <code class="language-math math-inline">R</code>-module with basis <code class="language-math math-inline">\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}</code>, and that the
+braiding satisfies the unimodular half-power Hecke relation
+<code class="language-math math-inline">(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0</code>. Put</em></p>
+<pre><code class="language-math math-display">  e_+ \;:=\; \frac{c_{A,A} + q^{-1/2}\,\mathrm{id}}{q^{1/2} + q^{-1/2}},
+  \qquad
+  e_- \;:=\; \frac{q^{1/2}\,\mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}} .</code></pre>
+<p><em>Then:</em></p>
 <ol>
-<li><em>There exist exactly two non-zero central idempotents
-<code class="language-math math-inline">e_+, e_- \in E</code> with <code class="language-math math-inline">e_+ + e_- = \mathrm{id}_{A \otimes A}</code> and
-<code class="language-math math-inline">e_+ \cdot e_- = 0</code>.</em></li>
-<li><em>Each <code class="language-math math-inline">e_\pm</code> projects onto a simple summand:</em>
-<pre><code class="language-math math-display">  A \otimes A \;\cong\; V_+ \oplus V_-,
-  \qquad e_\pm A^{\otimes 2} = V_\pm.</code></pre>
-<em>The summand <code class="language-math math-inline">V_-</code> is canonically isomorphic to the unit object
-<code class="language-math math-inline">\mathbf{1}</code> — a singlet of <code class="language-math math-inline">R</code>-rank one.</em></li>
-<li><em>In the unimodular half-power normalisation <code class="language-math math-inline">(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0</code>, the braiding decomposes as</em>
+<li><em><code class="language-math math-inline">e_+</code> and <code class="language-math math-inline">e_-</code> are non-zero central idempotents of <code class="language-math math-inline">E</code> with
+<code class="language-math math-inline">e_+ + e_- = \mathrm{id}_{A \otimes A}</code> and <code class="language-math math-inline">e_+ \cdot e_- = 0</code>, and they are the
+only such pair: if <code class="language-math math-inline">f, g \in E</code> are non-zero with <code class="language-math math-inline">f + g = \mathrm{id}_{A \otimes A}</code>
+and <code class="language-math math-inline">f g = 0</code>, then <code class="language-math math-inline">\{f, g\} = \{e_+, e_-\}</code>.</em></li>
+<li><em>Each corner is of rank one: <code class="language-math math-inline">e_\pm\, E\, e_\pm = R\, e_\pm</code>. Where <code class="language-math math-inline">\mathbf{C}</code>
+splits idempotents, <code class="language-math math-inline">A \otimes A \cong V_+ \oplus V_-</code> with <code class="language-math math-inline">V_\pm</code> the image of
+<code class="language-math math-inline">e_\pm</code>, and <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(V_\pm) \cong R</code>.</em></li>
+<li><em>The braiding decomposes as</em>
 <pre><code class="language-math math-display">  c_{A,A} \;=\; q^{1/2}\, e_+ \;-\; q^{-1/2}\, e_-,</code></pre>
-<em>and <code class="language-math math-inline">\{q^{1/2},\, -q^{-1/2}\}</code> are the only eigenvalues of
-<code class="language-math math-inline">c_{A,A}</code> on <code class="language-math math-inline">A \otimes A</code>. The integer-power Iwahori--Hecke relation <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code>, with eigenvalues <code class="language-math math-inline">\{q,\, -q^{-1}\}</code> and the same central idempotents <code class="language-math math-inline">e_\pm</code>, is obtained from this one by the substitution <code class="language-math math-inline">q^{1/2} \mapsto q</code>; no rescaling of <code class="language-math math-inline">c_{A,A}</code> produces it, since a rescaling preserves the eigenvalue ratio <code class="language-math math-inline">-q</code>.</em></li>
-<li><em>(Trace completeness.) With <code class="language-math math-inline">\dim_q V_+ = [3]_q</code> and <code class="language-math math-inline">\dim_q V_- = 1</code>,
-the normalised categorical traces of the idempotents</em>
-<pre><code class="language-math math-display">  w_\pm \;:=\; \frac{\mathrm{tr}_q(e_\pm)}{\mathrm{tr}_q(\mathrm{id}_{A \otimes A})}
-  \;=\; \frac{\dim_q V_\pm}{[2]_q^{\,2}}</code></pre>
-<em>satisfy <code class="language-math math-inline">w_+ + w_- = 1</code>, because <code class="language-math math-inline">[3]_q + 1 = [2]_q^{\,2}</code>.</em></li>
+<em>and <code class="language-math math-inline">\{q^{1/2},\, -q^{-1/2}\}</code> are exactly the eigenvalues of <code class="language-math math-inline">c_{A,A}</code> on <code class="language-math math-inline">E</code>:
+for <code class="language-math math-inline">\mu \in R</code> there is a non-zero <code class="language-math math-inline">x \in E</code> with <code class="language-math math-inline">c_{A,A}\, x = \mu\, x</code> if and
+only if <code class="language-math math-inline">\mu = q^{1/2}</code> or <code class="language-math math-inline">\mu = -q^{-1/2}</code>.</em></li>
+<li><em>(Trace completeness.) The categorical trace adds over the splitting,
+<code class="language-math math-inline">\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})
+= [2]_q^{\,2}</code>, and <code class="language-math math-inline">[3]_q + 1 = [2]_q^{\,2}</code>. Hence the normalised traces
+<code class="language-math math-inline">w_\pm := \mathrm{tr}_q(e_\pm) / [2]_q^{\,2}</code> (in the fraction field of <code class="language-math math-inline">R</code>) satisfy <code class="language-math math-inline">w_+ + w_- = 1</code>, and
+<code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code> holds exactly when <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>.</em></li>
 </ol>
+<p>The identification of <code class="language-math math-inline">V_-</code> with the unit object, and the integer-power Hecke
+normalisation, are discussed in
+<a href="../../../../../en/quantum-observable-universe/#rem:em-spectral-singlet-unit-object">the singlet remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -113,8 +123,9 @@ the normalised categorical traces of the idempotents</em>
 <dt>title</dt><dd>Two-strand spectral completeness over a commutative ring $R$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</dd>
 <dt>tags</dt><dd><ul><li>spectral-completeness</li><li>wedderburn</li><li>central-idempotent</li><li>frobenius</li><li>commutative-ring</li><li>two-strand</li><li>gauge-channel</li><li>uniqueness</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.em_spectral_completeness</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand</dd>
 <dt>text</dt><dd>em-spectral-completeness.md</dd>
+<dt>leanSource</dt><dd>em-spectral-completeness.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

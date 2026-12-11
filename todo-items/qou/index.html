@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision log</title>
+<meta name="claude:search" content="A searchable log of project decisions, split into open and closed items. A weekly timeline strip sits above a filterable list; each entry opens to show the cleaned decision, the options considered, who took part, its authority and links to its sources and effects. Similar to an architecture decision record browser or a ruling register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e4e6ea,#262b35);--card:light-dark(#f6f7f9,#161a22);
+--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--k0:#0a5cff;--k1:#e6261f;--k2:#ffb400;--k3:#00a05a;--k4:#8a5cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}code{overflow-wrap:anywhere;font-size:14px}
+header{padding:28px 16px 8px;max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.line{height:10px;background:var(--blue);margin:18px 0 0}
+main{max-width:1240px;margin:auto;padding:0 16px 48px}
+.strip{display:flex;align-items:flex-end;gap:2px;height:170px;padding:12px 0 4px;border-bottom:3px solid var(--ink)}
+.wk{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;border:0;background:none;padding:0;height:100%;justify-content:flex-start}
+.wk span{display:block;width:100%}.wk:hover,.wk.on{outline:2px solid var(--ink);outline-offset:1px}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:4px 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.tabs button,.ctl select,.ctl input,.more{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs b{font-weight:800}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ctl input{flex:1 1 260px;border-radius:10px;font-weight:400}
+.ctl select{border-radius:10px;font-weight:400}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin:4px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li.r{border-top:1px solid var(--line)}
+li.r>button{all:unset;display:grid;grid-template-columns:7.5em 10px minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;padding:12px 4px;cursor:pointer;box-sizing:border-box}
+li.r>button:focus-visible{outline:3px solid var(--amber)}
+.d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;align-self:center}
+.t{font-weight:600}
+.badge{font-size:13px;color:var(--mute);white-space:nowrap}
+.st-superseded .t,.st-duplicate .t,.st-withdrawn .t{text-decoration:line-through;text-decoration-color:var(--mute);color:var(--mute)}
+.det{background:var(--card);border-left:6px solid var(--blue);padding:14px 16px;margin:0 0 12px;display:grid;gap:10px}
+.det h3{margin:0;font-size:14px;color:var(--mute);font-weight:600}
+.det p{margin:0;max-width:75ch}
+.opts li{padding:2px 0}.opts .c{font-weight:700}.opts .c::before{content:"✓ ";color:var(--green)}.opts .n::before{content:"○ ";color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.links li{font-size:15px}
+.q{display:none;font-style:italic;color:var(--mute);border-left:3px solid var(--amber);padding-left:10px}
+body.showq .q{display:block}
+.toggle{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;min-height:44px}
+.toggle input{width:20px;height:20px}
+.empty{padding:28px 0;color:var(--mute)}
+li.ep{padding:16px 0 4px;font-weight:800;border-top:3px solid var(--ink)}li.ep small{font-weight:400;color:var(--mute);margin-left:8px}
+li.ms{padding:8px 0;font-size:20px;font-weight:800}
+.in li.r>button{padding-left:28px}.in li.r>button .t::before{content:"↳ ";color:var(--mute)}
+.more{display:block;margin:16px auto}
+@media(max-width:600px){li.r>button{grid-template-columns:10px minmax(0,1fr)}.d,.badge{grid-column:2}.d{order:-1}}
+@media(prefers-reduced-motion:no-preference){.det{animation:f .15s ease-out}@keyframes f{from{opacity:0}}}
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1iq1zsn4628.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><meta name="fa-search-post-build" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><script type="application/json" id="fa-translation-meta">{"lang":"en","translationStatus":"","translationSource":"","supportedLocales":["ar","es","fr","ru","zh"],"availableLocales":[]}</script></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../..">{"icons":["close","qr","launcher"],"hrefs":{},"notes":{},"folders":[{"kind":"attestations","label":"Attestations","note":"qou's attestations graph is not published on this site"},{"kind":"beans","label":"Plans and work","note":"qou's beans graph is not published on this site"},{"kind":"code","label":"Code","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/code/qou/"},{"kind":"figure-provenance","label":"Figure provenance","path":"https://litlfred.github.io/folio-assistant/figure-provenance/qou/"},{"kind":"folio","label":"Folio","note":"no viewer yet"},{"kind":"fsh-guts","label":"FSH guts","stagingOnly":true,"path":"https://litlfred.github.io/folio-assistant/en/cat-harness/fsh-guts/"},{"kind":"glossary","label":"Glossary","path":"https://litlfred.github.io/folio-assistant/en/folio-assistant-core/glossary/instance/qou/"},{"kind":"lake-cache","label":"Lake build cache","note":"no viewer yet"},{"kind":"lean","label":"Lean packages","note":"viewer not published"},{"kind":"library","label":"Library","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/library/qou/"},{"kind":"mn-chi-cache","label":"Hecke character table cache","note":"no viewer yet"},{"kind":"processes","label":"Processes","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/processes/qou/"},{"kind":"qa","label":"QA","note":"qou's qa graph is not published on this site"},{"kind":"references","label":"Bibliography","path":"https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/"},{"kind":"todo-items","label":"Todo items","note":"qou's todo-items graph is not published on this site"},{"kind":"tools","label":"Tools","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/tools/qou/"},{"kind":"trace-cache","label":"Exact trace result cache","note":"no viewer yet"},{"kind":"translation-sources","label":"Translation sources","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/translation-status/qou/"},{"kind":"typologies","label":"Graph typologies","path":"https://litlfred.github.io/folio-assistant/en/cat-harness/graph-typologies/qou/"},{"kind":"uploads","label":"Uploads","note":"qou's uploads graph is not published on this site"},{"kind":"wheel-cache","label":"Built wheel cache","note":"no viewer yet"},{"kind":"xbot-relaxation-ckpt","label":"Bottom-edge relaxation probe checkpoints","note":"no viewer yet"}]}</script><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-1iq1zsn4628"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header>
+<h1>Decision log</h1>
+<p class="sub">Every decision in one list, by a person, an agent or a gate. Open items are still to be decided; closed items were decided, enacted, withdrawn or superseded. Wording is a cleaned paraphrase; each entry links to its source.</p>
+<p class="sub" id="logs"></p>
+<div class="line"></div>
+</header>
+<main>
+<div class="strip" id="strip" aria-label="Decisions per week"></div>
+<div class="ticks" id="ticks"></div>
+<div class="legend" id="legend"></div>
+<div class="tabs" role="group" aria-label="Open or closed">
+<button id="t-open" aria-pressed="false">Open <b id="n-open">0</b></button>
+<button id="t-closed" aria-pressed="true">Closed <b id="n-closed">0</b></button>
+<button id="t-all" aria-pressed="false">All</button>
+</div>
+<div class="ctl">
+<input id="q" type="search" placeholder="Search decisions, ids, PRs" aria-label="Search">
+<select id="kind" aria-label="Kind"><option value="">Any kind</option></select>
+<select id="topic" aria-label="Topic"><option value="">Any topic</option></select>
+<select id="auth" aria-label="Authority"><option value="">Any authority</option></select>
+<select id="stat" aria-label="Status"><option value="">Any status</option></select>
+<select id="mile" aria-label="Milestone"><option value="">Any milestone</option></select>
+</div>
+<label class="toggle"><input type="checkbox" id="showq"> Show original words where kept</label>
+<p class="count" id="count">Loading…</p>
+<ul id="list"></ul>
+<button class="more" id="more" hidden>See more</button>
+</main>
+<script>
+{
+const OPEN=new Set(["raised","triaged","recommended"]);
+const KIND={ruling:"Ruling","working-instruction":"Working instruction","standing-rule":"Standing rule",editorial:"Editorial","research-direction":"Research direction",scope:"Scope",adjudication:"Adjudication",gate:"Gate","agent-choice":"Agent choice","public-comment":"Public comment","change-set":"Change-set (PR)","named-choice":"Named choice"};
+const AUTH={"own-tap":"Own tap","own-words":"Own words","standing-rule":"Standing rule",delegated:"Delegated",gate:"Gate",unrecorded:"Anchor not recorded"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let D=[],byId={},view="closed",week=null,shown=19,open=new Set();
+const kinds=[];const color=k=>`var(--k${Math.max(0,kinds.indexOf(k))%5})`;
+const wkOf=d=>{const t=new Date(d+"T00:00:00Z");const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
+function init(data){
+  D=data.sort((a,b)=>(b.decidedAt||b.raisedAt||"").localeCompare(a.decidedAt||a.raisedAt||"")||b.id.localeCompare(a.id));
+  for(const r of D){byId[r.id]=r;if(!kinds.includes(r.kind))kinds.push(r.kind)}
+  const opt=(sel,vals,lab)=>{$(sel).insertAdjacentHTML("beforeend",vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab[v]||v:v)}</option>`).join(""))};
+  opt("kind",kinds,KIND);
+  const tc={};for(const r of D)for(const t of r.topics||[])tc[t]=(tc[t]||0)+1;
+  opt("topic",Object.keys(tc).sort((a,b)=>tc[b]-tc[a]));
+  opt("auth",[...new Set(D.map(r=>r.authority).filter(Boolean))],AUTH);
+  opt("stat",[...new Set(D.map(r=>r.status))]);
+  opt("mile",[...new Set(D.map(r=>r.milestone).filter(Boolean))],{"qou-nt00":"N-table to zero (qou-nt00)"});
+  $("legend").innerHTML=kinds.map(k=>`<span><i style="background:${color(k)}"></i>${esc(KIND[k]||k)}</span>`).join("");
+  $("n-open").textContent=D.filter(r=>OPEN.has(r.status)).length;
+  $("n-closed").textContent=D.filter(r=>!OPEN.has(r.status)).length;
+  const h=location.hash.slice(1);if(h==="ntable"){view="all";$("mile").value="qou-nt00"}else if(["open","closed","all"].includes(h))view=h;else if(byId[h]){view="all";open.add(h)}
+  drawStrip();render();
+  if(byId[h])setTimeout(()=>document.getElementById("r-"+h)?.scrollIntoView({block:"center"}),50);
+}
+function drawStrip(){
+  const w={};for(const r of D){const d=r.decidedAt||r.raisedAt;if(!d)continue;const k=wkOf(d.slice(0,10));(w[k]??={})[r.kind]=(w[k][r.kind]||0)+1}
+  const keys=Object.keys(w).sort();if(!keys.length)return;
+  const all=[];for(let t=new Date(keys[0]+"T00:00:00Z");t<=new Date(keys.at(-1)+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+7))all.push(t.toISOString().slice(0,10));
+  const max=Math.max(...all.map(k=>Object.values(w[k]||{}).reduce((a,b)=>a+b,0)));
+  $("strip").innerHTML=all.map(k=>{const c=w[k]||{};const n=Object.values(c).reduce((a,b)=>a+b,0);
+    return `<button class="wk${week===k?" on":""}" data-w="${k}" title="Week of ${k}: ${n} decisions" aria-label="Week of ${k}, ${n} decisions">${kinds.filter(x=>c[x]).map(x=>`<span style="height:${c[x]/max*100}%;background:${color(x)}"></span>`).join("")}</button>`}).join("");
+  $("ticks").innerHTML=`<span>${all[0]}</span><span>${week?"Week of "+week+" · click again to clear":"Click a week to filter"}</span><span>${all.at(-1)}</span>`;
+}
+function rows(){
+  const m=$("mile").value,q=$("q").value.trim().toLowerCase(),k=$("kind").value,t=$("topic").value,a=$("auth").value,s=$("stat").value;
+  return D.filter(r=>(view==="all"||(view==="open")===OPEN.has(r.status))&&(!k||r.kind===k)&&(!t||(r.topics||[]).includes(t))&&(!a||r.authority===a)&&(!s||r.status===s)&&(!m||r.milestone===m)
+    &&(!week||wkOf((r.decidedAt||r.raisedAt||"").slice(0,10))===week)
+    &&(!q||JSON.stringify([r.id,r.title,r.statement,r.decides,r.options,r.sources,r.effects,r.topics]).toLowerCase().includes(q)));
+}
+const refLink=x=>{const lab=esc(x.ref);const w=x.what?` <span class="badge">${esc(x.what)}</span>`:"";
+  if(x.kind==="decision"&&byId[x.ref])return `<a href="#${esc(x.ref)}" data-jump="${esc(x.ref)}">${lab}</a>${w}`;
+  return (x.url?`<a href="${esc(x.url)}" rel="noopener">${lab}</a>`:`<code>${lab}</code>`)+` <span class="badge">${esc(x.kind)}</span>${w}`};
+const jump=id=>`<a href="#${esc(id)}" data-jump="${esc(id)}">${esc(id)}</a>`;
+function detail(r){
+  const parts=[`<p>${esc(r.statement||r.title)}</p>`];
+  if(r.decides&&r.decides!==r.title)parts.push(`<h3>Question</h3><p>${esc(r.decides)}</p>`);
+  if(r.context)parts.push(`<h3>Context</h3><p>${esc(r.context)}</p>`);
+  if(r.options?.length)parts.push(`<h3>Options considered</h3><ul class="opts">${r.options.map(o=>`<li class="${o.chosen?"c":"n"}">${esc(o.label)}${o.recommended?' <span class="badge">recommended</span>':""}${o.does?` — ${esc(o.does)}`:""}</li>`).join("")}</ul>`);
+  if(r.debate?.length)parts.push(`<h3>Debate</h3><ul>${r.debate.map(x=>`<li><b>${esc(x.by)}</b>: ${esc(x.position)}${x.source?" · "+refLink(x.source):""}</li>`).join("")}</ul>`);
+  parts.push(`<h3>Who took part</h3><div class="chips">${r.participants.map(p=>`<span class="chip">${esc(p.name||p.id)} · ${esc(p.role)}</span>`).join("")}</div>`);
+  if(r.milestone)parts.push(`<h3>Milestone</h3><p>${esc(r.milestone)}</p>`);
+  if(r.outcome)parts.push(`<h3>Outcome</h3><p>${esc(r.outcome)}</p>`);
+  parts.push(`<h3>Authority</h3><p>${esc(AUTH[r.authority]||r.authority||"—")}</p>`);
+  const sup=[];if(r.supersededBy)sup.push(`Superseded by ${jump(r.supersededBy)}`);if(r.supersedes?.length)sup.push(`Supersedes ${r.supersedes.map(jump).join(", ")}`);if(r.duplicateOf)sup.push(`Duplicate of ${jump(r.duplicateOf)}`);
+  if(sup.length)parts.push(`<p>${sup.join(" · ")}</p>`);
+  const qs=r.sources.filter(x=>x.quote);if(qs.length)parts.push(qs.map(x=>`<p class="q">“${esc(x.quote)}”</p>`).join(""));
+  parts.push(`<h3>Sources</h3><ul class="links">${r.sources.map(x=>`<li>${refLink(x)}</li>`).join("")}</ul>`);
+  if(r.effects?.length)parts.push(`<h3>Effects</h3><ul class="links">${r.effects.map(x=>`<li>${refLink(x)}</li>`).join("")}</ul>`);
+  if(r.workItem)parts.push(`<h3>Work item</h3><p><code>${esc(r.workItem)}</code>${r.extensions?.epic?` under epic <code>${esc(r.extensions.epic)}</code>`:""}${r.extensions?.blockedBy?` · blocked by ${r.extensions.blockedBy.map(b=>`<code>${esc(b)}</code>`).join(", ")}`:""}</p>`);
+  if(r.topics?.length)parts.push(`<div class="chips">${r.topics.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`);
+  return `<div class="det">${parts.join("")}</div>`;
+}
+function render(){
+  for(const v of["open","closed","all"])$("t-"+v).setAttribute("aria-pressed",view===v);
+  const R=rows();
+  $("count").textContent=`${R.length} ${R.length===1?"decision":"decisions"}${week?" in the week of "+week:""}`;
+  const row=r=>`<li class="r st-${esc(r.status)}" id="r-${esc(r.id)}"><button aria-expanded="${open.has(r.id)}" data-id="${esc(r.id)}"><span class="d">${esc((r.decidedAt||r.raisedAt||"").slice(0,10))}</span><span class="dot" style="background:${color(r.kind)}"></span><span class="t">${esc(r.title)}</span><span class="badge">${esc(r.workItem?r.workItem+" · ":"")}${esc(r.id)} · ${esc(r.status)}${r.extensions?.blockedBy?" · blocked by "+esc(r.extensions.blockedBy.join(", ")):""}</span></button>${open.has(r.id)?detail(r):""}</li>`;
+  const m=$("mile").value;
+  let html;
+  if(m&&R.length){const eps=[];const by={};for(const r of R){const e=r.extensions?.epic||m;if(!by[e]){by[e]=[];eps.push(e)}by[e].push(r)}
+    html=`<li class="ms">${esc(m)}</li>`+eps.map(e=>{const g=by[e][0].extensions?.group||"";return `<li class="ep">${esc(g.split(" (")[0]||e)}<small>epic ${esc(e)} · ${by[e].length}</small></li>`+by[e].map(row).join("")}).join("");
+    $("list").className="in"}
+  else{html=R.slice(0,shown).map(row).join("");$("list").className=""}
+  $("list").innerHTML=R.length?html
+    :`<li class="empty">${view==="open"?"No open decisions right now. New questions enter here when they are raised, and move to Closed once decided.":"Nothing matches these filters."}</li>`;
+  $("more").hidden=R.length<=shown;
+}
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const id=j.dataset.jump;view="all";open.add(id);for(const s of["q","kind","topic","auth","stat","mile"])$(s).value="";week=null;const R=rows();shown=Math.max(shown,R.findIndex(r=>r.id===id)+20);drawStrip();render();location.hash=id;document.getElementById("r-"+id)?.scrollIntoView({block:"center"});return}
+  const b=e.target.closest("li.r>button");if(b){const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id);render();document.getElementById("r-"+id)?.querySelector("button").focus();return}
+  const w=e.target.closest(".wk");if(w){week=week===w.dataset.w?null:w.dataset.w;shown=19;drawStrip();render();return}
+  const t=e.target.closest(".tabs button");if(t){view=t.id.slice(2);shown=19;location.hash=view;render()}
+});
+for(const s of["q","kind","topic","auth","stat","mile"])$(s).addEventListener("input",()=>{shown=19;render()});
+$("more").addEventListener("click",()=>{shown+=100;render()});
+$("showq").addEventListener("change",e=>document.body.classList.toggle("showq",e.target.checked));
+if(window.DECISIONS)init(window.DECISIONS);
+else{
+  // Which log: ?src=<url> (another folio's decision-log.json, e.g. SMART-RA's change-sets), else this one.
+  const SRC=new URLSearchParams(location.search).get("src")||"index.json";
+  fetch("sources.json").then(r=>r.ok?r.json():[]).then(L=>{if(L.length)$("logs").innerHTML="Logs: "+L.map(s=>s.src===SRC?`<strong>${esc(s.name)}</strong>`:`<a href="?src=${encodeURIComponent(s.src)}">${esc(s.name)}</a>`).join(" · ")}).catch(()=>{});
+  fetch(SRC).then(r=>r.json()).then(init).catch(()=>{$("count").textContent=`Could not load ${SRC}.`});
+}
+}
+</script>
+</body>
+</html>

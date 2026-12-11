@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:skein-mass-linking-coefficient</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-skein-mass-linking-coefficient",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:skein-mass-linking-coefficient",
+  "kind": "remark",
+  "title": "The linking coefficient $Q(q)$ and the scope of linearity in the skein-mass lemma",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking",
+  "tags": [
+    "skein",
+    "linking",
+    "hadron-mass"
+  ],
+  "text": "skein-mass-linking-coefficient.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-skein-mass-linking-coefficient/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:skein-mass-linking-coefficient</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-skein-mass-linking-coefficient</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:skein-mass-linking-coefficient">en/quantum-observable-universe/#rem:skein-mass-linking-coefficient</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The linking coefficient <code class="language-math math-inline">Q(q)</code> and the scope of linearity in the skein-mass lemma.</strong> The coefficient <code class="language-math math-inline">Q(q)</code> and the hypothesis (L) of
+<a href="../../../../../en/quantum-observable-universe/#lem:skein-mass-from-linking">the skein-mass lemma</a>, in more detail.</p>
+<p><em>The coefficient is a Laurent polynomial.</em> Each application of the Skein relation
+<code class="language-math math-inline">L_+ - L_- = (q - q^{-1})\,L_0</code> rewrites one diagram as another with
+coefficient <code class="language-math math-inline">\pm 1</code>, plus a smoothed diagram with coefficient
+<code class="language-math math-inline">\pm(q - q^{-1})</code>. Along any branch of the resolution the coefficient is
+therefore a product of such factors, a Laurent polynomial in <code class="language-math math-inline">q</code> with
+integer coefficients. By (T) every branch ends either in a Hopf-linked pair
+or in the disjoint union of the constituents, so collecting the branches of
+the first kind gives a single coefficient <code class="language-math math-inline">Q(q) \in \mathbb{Z}[q^{\pm1}]</code>
+in front of <code class="language-math math-inline">\mathcal{L}_{\mathrm{Hopf}}</code>.</p>
+<p><em>Torus-knot constituents.</em> A torus knot has a Seifert-fibred complement and hyperbolic
+volume <code class="language-math math-inline">0</code>, so for torus-knot constituents only the linking term remains,
+<code class="language-math math-inline">\mathfrak{m}(H) = Q(q)\,\mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}})</code>.</p>
+<p><em>Why (L) is restricted to the terminal resolution.</em> Hypothesis (L) cannot
+be a global skein relation for <code class="language-math math-inline">\mathfrak{m}</code>. Comparing the
+skein mass relation shows that a
+volume-proportional mass obeys no relation
+<code class="language-math math-inline">a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)</code>:
+one crossing of <code class="language-math math-inline">4_1</code> changes to the unknot and smooths to the Hopf link,
+both of volume <code class="language-math math-inline">0</code>, while <code class="language-math math-inline">\mathrm{Vol}(4_1) > 0</code>. This is why the lemma
+asks for linearity only along the chosen terminal resolution, with the
+constituents <code class="language-math math-inline">K_i</code> left unresolved, and the lemma states (L) in
+exactly that form: as a linear map on the span of the terminal pieces.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/skein-mass-linking-coefficient.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/skein-mass-linking-coefficient.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:skein-mass-linking-coefficient</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The linking coefficient $Q(q)$ and the scope of linearity in the skein-mass lemma</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking</dd>
+<dt>tags</dt><dd><ul><li>skein</li><li>linking</li><li>hadron-mass</li></ul></dd>
+<dt>text</dt><dd>skein-mass-linking-coefficient.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:lepton-ladder-confinement-chirality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-confinement-chirality",
+  "kind": "proposition",
+  "title": "The two-row character keeps one chirality of each heavier lepton word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index",
+    "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "confinement",
+    "chirality",
+    "hecke-algebra",
+    "three-braid",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonConfinementChirality.confinement_chirality",
+  "text": "lepton-ladder-confinement-chirality.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:lepton-ladder-confinement-chirality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-confinement-chirality</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-ladder-confinement-chirality">en/quantum-observable-universe/#prop:lepton-ladder-confinement-chirality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The two-row character keeps one chirality of each heavier lepton word.</strong> Let <code class="language-math math-inline">\rho</code> be the two-dimensional block of <code class="language-math math-inline">H_3(q)</code>,</p>
+<pre><code class="language-math math-display">\rho(\sigma_0) = \begin{pmatrix} q &#x26; 1 \\ 0 &#x26; -q^{-1} \end{pmatrix},
+\qquad
+\rho(\sigma_1) = \begin{pmatrix} -q^{-1} &#x26; 0 \\ 1 &#x26; q \end{pmatrix},</code></pre>
+<p>which satisfies the braid relation and the Hecke relation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code>. Write <code class="language-math math-inline">\chi(w) = \operatorname{tr}\rho(w)</code> for a braid word <code class="language-math math-inline">w</code>, and <code class="language-math math-inline">\bar w</code> for the word with every letter replaced by its inverse.</p>
+<p><strong>Proposition.</strong> <em>For every word <code class="language-math math-inline">w</code> in <code class="language-math math-inline">\sigma_0^{\pm 1}, \sigma_1^{\pm 1}</code>,</em></p>
+<pre><code class="language-math math-display">\chi(\bar w)(q) = (-1)^{|w|}\, \chi(w)(-q^{-1}).</code></pre>
+<p><em>On the ruled lepton words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}</code>,</em></p>
+<pre><code class="language-math math-display">\chi(e) = 0, \qquad
+\chi(\mu) = -\chi(\bar\mu) = -\frac{(q^2-1)(q^4+q^2+1)(q^4-q^2+1)}{q^5}, \qquad
+\chi(\tau) = -\chi(\bar\tau) = \frac{(q^2-1)(q^8-q^6+q^4-q^2+1)}{q^5}.</code></pre>
+<p><em>Hence for every <code class="language-math math-inline">q > 1</code>,</em></p>
+<pre><code class="language-math math-display">\chi(\mu) &#x3C; 0 &#x3C; \chi(\bar\mu), \qquad \chi(\bar\tau) &#x3C; 0 &#x3C; \chi(\tau).</code></pre>
+<p><em>Proof.</em> Conjugation by <code class="language-math math-inline">\operatorname{diag}(1,-1)</code> carries <code class="language-math math-inline">\rho(\sigma_i^{-1})(q)</code> to <code class="language-math math-inline">-\rho(\sigma_i)(-q^{-1})</code>. This holds letter by letter, so it holds for products, and taking the trace gives the mirror law. The three values are direct products of <code class="language-math math-inline">2\times 2</code> matrices. For <code class="language-math math-inline">q > 1</code> each factor of the two numerators is positive: <code class="language-math math-inline">q^2 - 1 > 0</code>; <code class="language-math math-inline">q^4 - q^2 + 1 = (q^2-1)^2 + q^2</code>; and <code class="language-math math-inline">q^8 - q^6 + q^4 - q^2 + 1 = q^6(q^2-1) + q^2(q^2-1) + 1</code>. <code class="language-math math-inline">\square</code></p>
+<p>The confinement condition of <a href="../../../../../en/molecular-construction/iterated-confinement-layer.md"><code>def:iterated-confinement-layer</code></a> asks for <code class="language-math math-inline">\chi \ge 0</code> on this block. On each heavier lepton word it keeps exactly one chirality, but not the same one: it keeps the ruled <code class="language-math math-inline">\tau</code> and the mirror of the ruled <code class="language-math math-inline">\mu</code>. By the convention of <a href="../../../../../en/braids-and-knots/knot-notation-convention.md"><code>sec:knot-notation-convention</code></a>, mirroring a lepton word gives its antiparticle. The electron word lies on the boundary <code class="language-math math-inline">\chi = 0</code>. The statement holds for every <code class="language-math math-inline">q > 1</code>, so it does not depend on the value of <code class="language-math math-inline">q_0</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-confinement-chirality.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-confinement-chirality.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:lepton-ladder-confinement-chirality</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The two-row character keeps one chirality of each heavier lepton word</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index</li><li>papers/quantum-observable-universe/blocks/def-iterated-confinement-layer</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li></ul></dd>
+<dt>tags</dt><dd><ul><li>generation</li><li>leptons</li><li>confinement</li><li>chirality</li><li>hecke-algebra</li><li>three-braid</li><li>mirror</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonConfinementChirality.confinement_chirality</dd>
+<dt>text</dt><dd>lepton-ladder-confinement-chirality.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

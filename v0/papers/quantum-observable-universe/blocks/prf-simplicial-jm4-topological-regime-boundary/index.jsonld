@@ -12,7 +12,7 @@
   ],
   "label": "prf:simplicial-jm4-topological-regime-boundary",
   "kind": "proof",
-  "title": "Monotonicity of $A(A-1)$ and $A(A-1)(A-2)(A-3)$, four-row content double-sum induction, balanced floor-partition quadratic bounds for $A ge 17$, and exhaustive three-branch trichotomy",
+  "title": "Monotonicity of $A(A-1)$ and $A(A-1)(A-2)(A-3)$, four-row content double-sum induction, balanced floor-partition quadratic bounds for $A \\ge 17$, and exhaustive three-branch trichotomy",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
     "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",

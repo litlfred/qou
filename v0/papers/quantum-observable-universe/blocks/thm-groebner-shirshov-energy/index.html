@@ -29,6 +29,9 @@
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
+  "cites": [
+    "references/bergman1978"
+  ],
   "tags": [
     "groebner-shirshov",
     "hecke-algebra",
@@ -38,7 +41,7 @@
     "division-algorithm",
     "topological-invariant"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
+  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
   "text": "groebner-shirshov-energy.md",
   "leanSource": "groebner-shirshov-energy.lean",
   "provenance": "authored"
@@ -80,8 +83,8 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  E(\xi) = \sum_{w \in B} |c_w(q)| \cdot \ell(w)</code></pre>
 <p>where <code class="language-math math-inline">\xi = \sum_{w \in B} c_w(q)\,w</code> is the normal form and <code class="language-math math-inline">\ell(w)</code> is the word length. Then:</p>
 <ol>
-<li><strong>Only Hecke reductions change <code class="language-math math-inline">E</code>.</strong> The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths. The Hecke relation is the unique <code class="language-math math-inline">E</code>-changing generator.</li>
-<li><strong>Telescoping path independence.</strong> Along any reduction path <code class="language-math math-inline">\xi_0 \to \xi_1 \to \cdots \to \xi_m</code> the step changes sum to <code class="language-math math-inline">E(\xi_m) - E(\xi_0)</code>. By confluence every path ends at the same normal form, so the total change depends only on <code class="language-math math-inline">\xi_0</code>.</li>
+<li><strong>Only Hecke reductions change <code class="language-math math-inline">E</code> on isolated terms.</strong> The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths. Applied to a term whose old and new words occur in no other term of <code class="language-math math-inline">\xi</code>, they leave <code class="language-math math-inline">E</code> unchanged, and the Hecke relation is the only generator that changes <code class="language-math math-inline">E</code> on such a term. When the rewritten word merges with an existing term, <code class="language-math math-inline">E</code> can change under any rule: <code class="language-math math-inline">\sigma_1\sigma_2\sigma_1 - \sigma_2\sigma_1\sigma_2</code> has <code class="language-math math-inline">E = 6</code> and reduces to <code class="language-math math-inline">0</code>.</li>
+<li><strong>Telescoping path independence.</strong> Along any reduction path <code class="language-math math-inline">\xi_0 \to \xi_1 \to \cdots \to \xi_m</code> the step changes sum to <code class="language-math math-inline">E(\xi_m) - E(\xi_0)</code>. By confluence of the Bokut--Shiao rules (the Gröbner--Shirshov composition-diamond theorem, cited <span class="cite" data-keys="bergman1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bergman1978/">Bergman 1978</a>]</span>; Lean statement pending), every path ends at the same normal form, so the total change depends only on <code class="language-math math-inline">\xi_0</code>.</li>
 <li><strong>Single-step word-length change.</strong> Let <code class="language-math math-inline">h = q - q^{-1}</code>. Applied to an isolated monomial <code class="language-math math-inline">c\,w</code> with <code class="language-math math-inline">w = u\,\sigma_i\sigma_i\,v</code> of length <code class="language-math math-inline">\ell</code>, the replacement of <code class="language-math math-inline">\sigma_i^2</code> by <code class="language-math math-inline">h\,\sigma_i + 1</code> changes <code class="language-math math-inline">E</code> by</li>
 </ol>
 <pre><code class="language-math math-display">  \bigl(|c|\,|h|\,(\ell - 1) + |c|\,(\ell - 2)\bigr) - |c|\,\ell \;=\; |c|\,\bigl(|h|\,(\ell - 1) - 2\bigr).</code></pre>
@@ -102,8 +105,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Energy as a Gröbner--Shirshov invariant of the nuclear braid</dd>
 <dt>uses</dt><dd><ul><li>papers/unital-groebner-bases/blocks/thm-ugb-main</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li><li>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</li></ul></dd>
+<dt>cites</dt><dd>references/bergman1978</dd>
 <dt>tags</dt><dd><ul><li>groebner-shirshov</li><li>hecke-algebra</li><li>energy</li><li>braid-word</li><li>normal-form</li><li>division-algorithm</li><li>topological-invariant</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement</dd>
 <dt>text</dt><dd>groebner-shirshov-energy.md</dd>
 <dt>leanSource</dt><dd>groebner-shirshov-energy.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

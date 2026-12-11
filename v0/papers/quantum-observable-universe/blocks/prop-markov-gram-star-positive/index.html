@@ -38,7 +38,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.markov_star_nonneg",
+  "leanRef": "qou:QOU.MassTheory.Backing.MarkovGramStarPositive.markov_gram_star_positive",
   "text": "markov-gram-star-positive.md",
   "provenance": "authored"
 }
@@ -77,9 +77,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proposition</span> <strong>The Markov--Gram star form is positive semidefinite; positivity reduces to <code class="language-math math-inline">y_\lambda \ge 0</code>.</strong> <em>Let <code class="language-math math-inline">T_w^{*} = T_{w^{-1}}</code> be the Hecke star and let</em></p>
 <pre><code class="language-math math-display">  S_{ij} \;=\; \mathrm{tr}_M\!\bigl(b_i\,b_j^{*}\bigr)</code></pre>
 <p><em>be the Gram matrix of the Markov trace on the normal-form basis
-<code class="language-math math-inline">b \in \{\gamma,\, \sigma_0,\, \sigma_1,\, L_+,\, L_-,\, e^{-}\}</code> of <code class="language-math math-inline">H_3(q)</code>. Then
-<code class="language-math math-inline">S</code> is positive semidefinite whenever every Wedderburn weight satisfies
-<code class="language-math math-inline">y_\lambda \ge 0</code>, and its kernel is spanned by the blocks with <code class="language-math math-inline">y_\lambda = 0</code>.</em></p>
+<code class="language-math math-inline">b \in \{\gamma,\, \sigma_0,\, \sigma_1,\, L_+,\, L_-,\, e^{-}\}</code> of <code class="language-math math-inline">H_3(q)</code>, with
+<code class="language-math math-inline">h = q - q^{-1}</code>, over an ordered commutative ring. At the Markov parameter
+<code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">S</code> is positive semidefinite, and <code class="language-math math-inline">x^{\mathsf T} S x = 0</code> exactly
+when <code class="language-math math-inline">x</code> is a multiple of the <code class="language-math math-inline">q</code>-antisymmetriser <code class="language-math math-inline">(-q^3, q^2, q^2, -q, -q, 1)</code>.</em></p>
+<p><em>More generally, let <code class="language-math math-inline">A</code> be an algebra with an anti-involution <code class="language-math math-inline">a \mapsto a^*</code>, let
+<code class="language-math math-inline">\varphi : A \to \bigoplus_\lambda M_{d_\lambda}(R)</code> be an algebra map with
+<code class="language-math math-inline">\varphi_\lambda(a^*) = \varphi_\lambda(a)^{\mathsf T}</code>, and let
+<code class="language-math math-inline">\mathrm{tr}(a) = \sum_\lambda y_\lambda\,\mathrm{tr}\,\varphi_\lambda(a)</code> with every
+<code class="language-math math-inline">y_\lambda \ge 0</code>. Then <code class="language-math math-inline">\mathrm{tr}(a a^*) \ge 0</code>, with equality exactly when
+<code class="language-math math-inline">\varphi_\lambda(a) = 0</code> for every <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">y_\lambda > 0</code>.</em></p>
 <h2>Positivity is a block computation, not a measurement</h2>
 <p>Wedderburn decomposes <code class="language-math math-inline">H_3(q)</code> into matrix algebras, one per partition, and the
 Markov trace acts on the block of <code class="language-math math-inline">\lambda</code> as <code class="language-math math-inline">y_\lambda</code> times the matrix trace.
@@ -89,9 +96,10 @@ The star form therefore splits as</p>
 <p>and on each <code class="language-math math-inline">M_d</code> the sesquilinear trace <code class="language-math math-inline">\mathrm{tr}(AA^{*})</code> is the sum of the
 squares of the matrix entries. A nonnegative combination of sums of squares is
 nonnegative, and it vanishes only when every block with <code class="language-math math-inline">y_\lambda > 0</code> vanishes.
-Positivity of the whole form is thus equivalent to nonnegativity of the weights, and
-the degeneracy locus is exactly the set of blocks the trace kills.</p>
-<p>For <code class="language-math math-inline">H_3(q)</code> at the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the weights of <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(2,1)</code> are strictly positive for <code class="language-math math-inline">q > 0</code> while the weight of <code class="language-math math-inline">(1^{3})</code> vanishes identically, so <code class="language-math math-inline">S</code> acquires a one-dimensional kernel and nothing else: signature <code class="language-math math-inline">(5,0,1)</code>.</p>
+This is the second statement. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">three-strand weights</a> of <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(2,1)</code>
+are positive and the weight of <code class="language-math math-inline">(1^3)</code> is zero, and the one-dimensional kernel of the
+first statement is that block: the antisymmetriser spans the sign representation.
+The signature of <code class="language-math math-inline">S</code> is <code class="language-math math-inline">(5,0,1)</code>.</p>
 <p>That kernel is the row cap seen through the pairing. Quotienting by
 it leaves a genuine inner product, which is what a Rieffel Lipschitz seminorm
 requires.</p>
@@ -101,17 +109,9 @@ sends the basis element of a word to the basis element of its inverse, which on 
 normal-form basis swaps <code class="language-math math-inline">L_+ \leftrightarrow L_-</code> and fixes the remaining four
 vectors. That single swap flips the sign of the one antisymmetric direction in the
 mixed-symmetry block, and the sign it flips is the whole difference between the two
-pairings. No signature
-claim about the Markov--Gram form is meaningful until the pairing is named.</p>
-<p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the
-algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
-physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter <code class="language-math math-inline">q_0</code>. Any generic categorical or
-<code class="language-math math-inline">q</code>-deformation identities it draws on remain valid over an abstract coefficient ring;
-only their archimedean realisation is specialised here. At <code class="language-math math-inline">q_0</code> for <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the star form has
-eigenvalues <code class="language-math math-inline">0</code>, <code class="language-math math-inline">0.752702</code> (threefold) and <code class="language-math math-inline">4.230339</code>. The repeated magnitude
-is <code class="language-math math-inline">\mu_+ = 0.75270211325196540159</code>, the <code class="language-math math-inline">T = 1</code> isospin projector
-scalar, and the single zero eigenvalue is the <code class="language-math math-inline">(1^{3})</code> block.</p>
+pairings. No signature claim about the Markov--Gram form is meaningful until the
+pairing is named. The spectra of both pairings, and their values at <code class="language-math math-inline">q_0</code>, are in
+<a href="../../../../../en/quantum-observable-universe/#rem:frobenius-gram-matrix-spectra">the Gram spectra remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -125,7 +125,7 @@ scalar, and the single zero eigenvalue is the <code class="language-math math-in
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-markov-gram-star-positive</dd>
 <dt>tags</dt><dd><ul><li>markov-trace</li><li>gram-matrix</li><li>star-pairing</li><li>hecke-algebra</li><li>convention-d</li><li>trace-convention</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QBeta.GramSignature.markov_star_nonneg</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.MarkovGramStarPositive.markov_gram_star_positive</dd>
 <dt>text</dt><dd>markov-gram-star-positive.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
