@@ -95,13 +95,7 @@
    ]
   },
   "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "HalfIntegralCuspForm.eichler": [
-    "limit-existence"
-   ],
    "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ],
-   "type6": [
     "limit-existence"
    ]
   },
