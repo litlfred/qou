@@ -20,8 +20,26 @@
         "severity": "minor",
         "evidence": "lean.ref RydbergContentLadder.lean:408 rydberg_of_scale_balance only evaluates scaleEnergy(K,kappa,s) at s=2K/kappa with scalar K = tau*(fourCasimir(n-1,0)+1) and gets -kappa^2/(4 tau n^2). The statement (md:1-17) also claims that this is the MINIMUM over s>0 (scaleEnergy_ge, line 372, separate, needs K>0), and the operator identities L.M=0, L^2+M^2+1=4C+1=n^2 on End(V_j) (selfSquare_End_pauli, line 288, separate, gives L^2+M^2 = 4c for any Casimir c, with no link to C=j(j+1), n=2j+1). The ref also has no tau,kappa>0 hypotheses. All pieces are sorry-free in the file and the narrative argues them correctly, but the cited declaration is weaker than the statement.",
         "notes": "Add a bundle theorem: selfSquare_End_pauli /\\ (forall s>0 unit, scaleEnergy_ge) /\\ scaleEnergy_at_min, with K = tau*n^2 and 4*(j(j+1))+1=(2j+1)^2 as a ring identity, and repoint lean.ref. No statement change needed."
+      },
+      {
+        "field_hash": {
+          "md": "939d4d6b926d",
+          "ts": "cce310b7e761",
+          "lean": "3d49548b6e09",
+          "lean_statement": "556b84e8f6dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:36.850Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "rydberg_scale_balance_statement (lean/QOU/Observations/RydbergContentLadder.lean:456; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). For J:Fin 3->R in a k-algebra with sum J_a^2 = j(j+1) and 2j+1=n, with A=mulLeft, B=mulRight: L.M=0; L^2+M^2+1=(n^2).1; 4j(j+1)+1=n^2; for tau>0, K=tau n^2 and every s>0, scaleEnergy K kappa s >= -kappa^2/(4 tau n^2); equality at s=2K/kappa. Covers every claim of md:1-15 (both operator identities, minimum and its attainment, all n>=1). Abstracting End(V_j) to any algebra whose Casimir is scalar is a generalisation; kappa>0 is weakened to kappa a unit. Narrative proof argues the same expansion and the completed square.",
+        "notes": "Minor: K'=ordered CommRing only where the minimum needs order; k, R generic. Earlier gap (ref named only the evaluation) is fixed."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:56.736Z"
+  "updated_at": "2026-12-08T00:17:36.850Z"
 }

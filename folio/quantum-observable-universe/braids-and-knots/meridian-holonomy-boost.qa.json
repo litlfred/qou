@@ -1687,8 +1687,46 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd277ba6079d",
+          "ts": "994f7b6d9434",
+          "lean": "f35de49c3e47",
+          "lean_statement": "304a0967402f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:34.028Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Knot.CuspShapeBarParity.holonomy_hyperbola (lean/BraidKnotOctonion/CuspShapeBarParity.lean:77) states only 'q ≠ 0 → barEven q ^ 2 - barOdd q ^ 2 = 4'. The proposition also asserts the two addition laws 2 barEven(qq') = ... and 2 barOdd(qq') = ...; these are proved sorry-free as barEven_mul / barOdd_mul (lean/MathlibExt/BarParityZeta4Swap.lean:106,114) but are not the referenced declaration. Named Lean statement covers 1 of the 3 identities; content agrees and is non-vacuous.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "dd277ba6079d",
+          "ts": "fed146742819",
+          "lean": "4864886c2013",
+          "lean_statement": "933d94173042"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:56.214Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.Knot.CuspShapeBarParity.meridian_holonomy_boost (lean/BraidKnotOctonion/CuspShapeBarParity.lean:105): Field R, q!=0, any q': barEven q^2 - barOdd q^2 = 4, 2 barEven(qq') = barEven q barEven q' + barOdd q barOdd q', 2 barOdd(qq') = barOdd q barEven q' + barEven q barOdd q' with barEven x = x+x^-1, barOdd x = x-x^-1. All three identities of the statement over a generic field. #print axioms: propext, Classical.choice, Quot.sound only.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-08T00:19:56.214Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

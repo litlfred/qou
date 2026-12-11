@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:trace-prefix-causal-site",
+  "kind": "proof",
+  "title": "Proof that prefixes of traces form a causal site",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site"
+  ],
+  "cites": [
+    "references/cartier-foata1969",
+    "references/diekert1990",
+    "references/diekert-rozenberg1995",
+    "references/birkhoff1937",
+    "references/nielsen-plotkin-winskel1981"
+  ],
+  "text": "trace-prefix-causal-site-proof.md",
+  "provenance": "authored"
+}

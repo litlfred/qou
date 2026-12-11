@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pauling1931",
+  "type": "article-journal",
+  "title": "The Nature of the Chemical Bond. Application of Results Obtained from the Quantum Mechanics and from a Theory of Paramagnetic Susceptibility to the Structure of Molecules",
+  "author": [
+    {
+      "family": "Pauling",
+      "given": "Linus"
+    }
+  ],
+  "container-title": "Journal of the American Chemical Society",
+  "volume": "53",
+  "issue": "4",
+  "page": "1367-1400",
+  "issued": {
+    "date-parts": [
+      [
+        1931
+      ]
+    ]
+  },
+  "DOI": "10.1021/ja01355a027",
+  "URL": "https://doi.org/10.1021/ja01355a027",
+  "note": "CrossRef-verified DOI 10.1021/ja01355a027. Derives the directional spherical-harmonic hybrid bonding amplitude sqrt(f_s) + sqrt(3(1 - f_s)) and its tetrahedral maximum at f_s = 1/4."
+}

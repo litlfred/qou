@@ -31,7 +31,8 @@
     "categorical",
     "frobenius"
   ],
-  "leanRef": "qou:QOU.Interactions.GramMatrixH3Symbolic.gramMatrix",
+  "leanRef": "qou:QOU.Interactions.GramMatrixH3Symbolic.gram_matrix_h3_symbolic_complete",
   "text": "gram-matrix-h3-symbolic.md",
+  "leanSource": "gram-matrix-h3-symbolic.lean",
   "provenance": "authored"
 }

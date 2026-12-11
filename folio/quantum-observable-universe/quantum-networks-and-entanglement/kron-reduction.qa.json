@@ -19,8 +19,42 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "severity": "major",
         "evidence": "lean.ref MathlibExt.Electrical.Network.kron_effRes (Kron.lean:275) proves only item 3's (N.kron ...).effRes a b = N.effRes a b. Items 1 (Dirichlet existence/uniqueness/max principle), 2 (DtN Laplacian, Schur complement with left inverse), 3's connectedness and c_S >= c, 4 (transitivity), 5 (star-mesh, independent eliminations), 6 (pushforward monotonicity) and the ring/power-series/noncommutative paragraph are outside the ref (several exist elsewhere, e.g. kron_lap, kron_independent, hext_unique). Class B. Narrative proof is explanatory. Fix: add kron_reduction_full conjoining the existing lemmas and point lean.ref at it; move or formalise the closing ring paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "a1a4eac34dcb",
+          "ts": "b7f5d698ba31",
+          "lean": "ebd4e62cd308",
+          "lean_statement": "39d6deb74fb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.138Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Class C, major. kron-reduction.md:18 claims 'If L_uu, L_vv and the second pivot of one order are invertible, then so is the second pivot of the other order, and eliminating u then v gives the same result'. kron-reduction.lean:107-110 states only the equality elim (elim L u p) v q = elim (elim L v p') u (p + p*L u v*q*L v u*p); invertibility of elim L v p' u u is in the docstring of NonabelianKron.lean:234 (elim_comm') but not in any conjunct of kron_reduction_full. Items 1-6 otherwise match (hext_*, kronC_symm/nonneg, kron_lap, kron_schur with any left inverse, kron_connected/effRes/ge, kron_trans, kron_erase, kron_independent, effRes_map_le, rayleigh, effRes_embed_le, effRes_le_restrict); sorry-free. Fix: add conjunct elim L v p' u u * (p + p*L u v*q*L v u*p) = 1 and the reverse (pivot_swap_mul_inv / pivot_swap_inv_mul), or narrow the .md sentence to the equality."
+      },
+      {
+        "field_hash": {
+          "md": "a1a4eac34dcb",
+          "ts": "b7f5d698ba31",
+          "lean": "98ae6c4f4ebf",
+          "lean_statement": "814f0dc9d0be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.613Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "kron-reduction.lean:31-117 kron_reduction_full states items 1-6 and the ring paragraph conjunct by conjunct with the .md hypotheses: item 1 existence/uniqueness/'0 <= hext' and 'hext <= 1'; item 2 kronC symm/nonneg, kron_lap response map, Schur complement 'with any left inverse M' of the UU block; item 3 kron Connected, effRes equal, 'N.c a b <= (N.kron ..).c a b'; item 4 kron_trans; item 5 kron_erase and kron_independent ('N.c u v = 0' off S, positive degree); item 6 effRes_map_le, rayleigh, effRes_embed_le, effRes_le_restrict; rings: starMesh_map, isUnit_degree_of_constantCoeff, elim_map, explicit pivot inverse 'p + p*L u v*q*L v u*p' and elim_comm'. Item 6 assumes N.Liouville (weaker than the md's connected), not stronger. Sorry-free, axioms propext/Classical.choice/Quot.sound (lean-verify + #print axioms). Narrative kron-reduction-proof.md explains each item (energy injectivity, minimum principle, Green identity, left-inverse Schur derivation, Thomson pushforward, pivot expansion)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:55.954Z"
+  "updated_at": "2026-12-08T00:42:58.000Z"
 }

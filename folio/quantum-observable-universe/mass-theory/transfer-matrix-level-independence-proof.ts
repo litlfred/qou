@@ -7,7 +7,7 @@ export default proof({
     "prop:transfer-matrix-level-independence",
     "lem:tmli-constituent-composite-agreement",
     "conj:vertex-is-exceptional-divisor",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "thm:markov-trace-product",
   ],
 });

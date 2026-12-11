@@ -2215,6 +2215,25 @@
         "severity": "major",
         "evidence": "lean.ref antiparticle_crossing_reversal_of_words (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:161, sorry-free) proves over CommRing: beta^-1 = reverse(mirror beta) in any group; palindrome => mirror = inverse as words; E(nm,np) = -E|_{q->q^-1}(np,nm); 2Q swaps sign; 2E = 2Q(q+q^-1) + N(q-q^-1). The md statement also claims (item 1) equality of Markov-trace values of mirror and braid-inverted hadron, which needs word-reversal invariance of tr_M (prop:t-from-trace-cyclicity) and is not composed in; (item 3) that the proton word (s0 s1^-1)^3 is conjugate to its mirror, not formalised; (item 4) volume/topological-mass invariance, stated in the docstring as cited not formalised, and the topological mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition.",
         "notes": "No-statement-change part: compose item 1 with the Lean of prop:t-from-trace-cyclicity, and add the half-twist conjugation of (s0 s1^-1)^3 to its mirror in B_3 (a group-word identity). Statement-change part (owner): item 4 either becomes a cited fact (provedIn for Mostow-Prasad / mirror volume) or is moved to a remark/conditional on conj:topological-mass-formula."
+      },
+      {
+        "field_hash": {
+          "md": "cda27727d527",
+          "ts": "604bda96b1c1",
+          "lean": "36212043c997",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:19.177Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "major",
+        "evidence": "lean.ref AntiparticleMirror.antiparticle_crossing_reversal_items_1_3 (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236), lean-verify exit 0 sorry-free, axioms clean, CommRing throughout. Items 1-3 now faithfully covered: item 1 trace agreement t(cpt w)=t(mirror w) on every Markov trace of a Hecke family (markov_cpt_eq_mirror, cpt = reverse o mirror = braid inverse), beta^-1 = reverse(mirror beta), palindrome -> mirror = inverse word; item 2 E(nm,np) = -E|_{q->q^-1}(np,nm); item 3 2Q negates, 2E = 2Q(q+q^-1)+(n++n-)(q-q^-1), and (s0 s1^-1)^3 is conjugate to its mirror in any group with the braid relation (c = s0^-1 Delta, proton_mirror_conj), hence equal under every class function. Item 4 (volume of the mirror complement preserved; topological mass of particle = mirror = antiparticle) is not in any Lean, and its mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition. Also unformalised: the Scope-of-item-3 claim that dualising weak isospin alone gives positron charge 0. The hadron is modelled as one braid word (constituent-by-constituent mirroring is that word's mirror), acceptable.",
+        "notes": "Item 4 needs an owner decision (statement change): cite Mostow-Prasad / reflection-homeomorphism volume invariance as an external citation (provedIn) and make the topological-mass sentence conditional on conj:topological-mass-formula, or move item 4 to a remark. The weak-isospin-only charge-0 sentence: formalise as a weight computation or move to the referenced remark."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -4150,6 +4169,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:41.992Z",
+  "updated_at": "2026-12-08T00:18:19.177Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

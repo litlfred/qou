@@ -9,7 +9,7 @@ export default remark({
   uses: ["conj:ns-obstruction-tower"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [NS obstruction class](#conj:ns-obstruction-tower) (link retargeted to the defining block of the obstruction classes)" },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [Kummer specialisation](#prop:ns-kummer-specialisation); " },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [Kummer specialisation](#conj:ns-kummer-specialisation); " },
   ],
   tags: [
     "multiplicative-group",

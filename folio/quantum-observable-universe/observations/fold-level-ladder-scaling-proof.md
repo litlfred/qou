@@ -30,21 +30,17 @@ difference at step $1$ is $2 \cdot 1 \cdot 1^2 + 0 = 2$.
 they exist, $\log w$ is affine in $t$, so its second difference is $0$, by
 part 3.
 
-(5) Put $y = x^2$, so $x^m = x\,y^T$ for $m = 2T + 1$. For a pure power,
-$y^{T+1} + y^{T-1} - 2y^T = y^{T-1}(y - 1)^2$, by factoring out $y^{T-1}$.
-Hence the second difference of $x^m$ in $T$ is $x\,y^{T-1}(y-1)^2$, and that of
-$x^{-m}$ is the same expression with $x$ replaced by $x^{-1}$. Raising $T$ by
-one multiplies $y^{T-1}$ by $y$, so consecutive values differ by the factor $y$
-in the first term and $y^{-1}$ in the mirror term; for real $x$ with $y > 1$ the
-first term is positive and strictly increasing, and it dominates, so the sum
-grows strictly with $T$. If $x^{2l} = 1$, then $x^{2l - m} = x^{-m}$, so
-$x^m + x^{-m}$ takes the same value at $m$ and $2l - m$; and the expression is
-visibly unchanged under $x \mapsto x^{-1}$.
+(5) For a unit $y$, factoring out $y^{T-1}$ gives
+$y^{T+1} + y^{T-1} - 2y^T = y^{T-1}(y^2 - 2y + 1) = y^{T-1}(y - 1)^2$.
+Raising $T$ by one multiplies $y^{T-1}$ by $y$ and leaves $(y-1)^2$ alone, so
+consecutive second differences differ by the factor $y$. When $y > 1$ in an
+ordered field, $y^{T-1} > 0$ and $(y-1)^2 > 0$, so each second difference is
+positive, and multiplying a positive number by $y > 1$ makes it larger: the
+second difference grows strictly with $T$. This is the exponential shape
+that part 3 sets against the quadratic one, whose second difference stays
+constant. For the $q$-Casimir, if $x^{2l} = 1$ then $x^{2l - m} = x^{-m}$
+and $x^{-(2l - m)} = x^m$, so $x^m + x^{-m}$ takes the same value at $m$ and
+$2l - m$; and replacing $x$ by $x^{-1}$ swaps the two terms, which leaves the
+sum unchanged.
 
-Every identity here is checked in Lean in `QOU.Nuclear.FoldLevelLadder`
-(`three_mul_foldClosure`, `closure_mul_spacing`, `sd_affine`, `sd_quadratic`,
-`sd_classicalCasimir`, `flavour_logLinear`, `sd_exp`, `sd_exp_succ`,
-`sd_exp_strictMono`, `qCasimir_bar`, `qCasimir_linkage`). The Lean
-`sd_exp` is stated for the pure power $y^T$; the statement's formula for
-$x^m$ omits the factor $x$ computed above, which changes no conclusion of
-part 5. $\square$
+$\square$

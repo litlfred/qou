@@ -2,7 +2,7 @@
 
 See [Table 1](#tbl:atomic-braid-table1-data).
 
-*Each pair is one crossing. A $\mathfrak{p}\mathfrak{n}$ pair is one crossing $\sigma^{\pm 1}$, so the atomic braid is the image of a braid word and its closure is a knot or link. The $\mathfrak{p}\mathfrak{n}$ entry $\tfrac{1}{2}(\sigma + \sigma^{-1}) = \sigma - \tfrac{1}{2}(q - q^{-1})$ of Table 1 is the weight of that crossing: by linearity of the Markov trace, every trace-derived quantity computed with it is the mean of the values on the two closed braids with $\sigma$ and with $\sigma^{-1}$ at that crossing ([trace average](#lem:pn-crossing-trace-average)). The columns $c, d$ record the crossing, or for $\mathfrak{p}\mathfrak{n}$ twice its weight, as $c\,\sigma + d$.*
+*Each pair is one crossing. A $\mathfrak{p}\mathfrak{n}$ pair is one crossing $\sigma^{\pm 1}$, so the atomic braid is the image of a braid word and its closure is a knot or link. The $\mathfrak{p}\mathfrak{n}$ entry $\tfrac{1}{2}(\sigma + \sigma^{-1}) = \sigma - \tfrac{1}{2}(q - q^{-1})$ of Table 1 is the weight of that crossing: by linearity of the Markov trace, every trace-derived quantity computed with it is the mean of the values on the two closed braids with $\sigma$ and with $\sigma^{-1}$ at that crossing. The columns $c, d$ record the crossing, or for $\mathfrak{p}\mathfrak{n}$ twice its weight, as $c\,\sigma + d$.*
 
 *The **ground-state ordering** is determined by:*
 

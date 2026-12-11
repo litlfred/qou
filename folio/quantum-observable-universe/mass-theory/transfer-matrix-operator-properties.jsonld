@@ -20,6 +20,9 @@
     "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+  "cites": [
+    "references/baez-fong2018"
+  ],
   "tags": [
     "transfer-matrix",
     "operator",

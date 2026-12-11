@@ -1,5 +1,3 @@
 **Conjecture.** Let $z_D = q^3/(q^2+1)$ be the Markov weight. An edge of the tetrahedral complex that lies in at least two completed tetrahedra carries the share $z_D^{\sqrt 2}$ of its pair weight.
 
 At the substrate parameter $z_D^{\sqrt 2}$ differs from the classical bulk share $\tfrac12$ by $0.032\%$, so the statement leaves every binding error unchanged to $0.004$ percentage points. No mechanism for the exponent is known. The binding data place the bulk exponent in the range $1.44$ to $1.47$, which contains neither $\sqrt 2 \approx 1.414$ nor excludes it. At $q = 1$ the rule gives $(1/2)^{\sqrt 2} < \tfrac12$, so it has no classical limit equal to the classical share; the $q$-dependent exponent $\log_{z_D}\tfrac12$ reproduces $\tfrac12$ identically and carries no content.
-
-Lean: class `BulkShareIsMarkovPowerSqrtTwo` and the theorems `share_lt_zD` and `share_ne_half_at_zD_half`; the exponent `√2` enters only as a located cut of rationals `p/n` (`p² < 2n²` below, `p² > 2n²` above), so only integer powers over an ordered field appear and no real numbers are assumed in [`BulkShareUnknownMechanism.lean`](../lean/QOU/Core/BulkShareUnknownMechanism.lean).

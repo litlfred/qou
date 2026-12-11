@@ -20,8 +20,25 @@
         "severity": "major",
         "evidence": "[disagree] Main claims match: x_eq_xint (:84) links X = 5(B-L) - 4Y to the integer table, xint_mod_four (:88), nu_with_singlet (:95) 'nu Finset.univ = 0', nu_without_singlet (:97) '= 15', generations_without_singlet (:100) iff 16 ∣ N, three_generations_without_singlet (:106). ν is a definition (:92), with the bordism identification cited, as the .md says. The last sentence is vacuous: '.md: The count is unchanged under Y ↦ -Y (with X' = 5(B−L)+4Y)'. Lean nu_sign_blind (:111) proves '∃ k, 5 * bl m + 4 * (-hyp m) = 4 * k + 1', and 5·bl + 4·(−hyp) is literally X m, so this restates xint_mod_four: flipping Y and flipping the sign in X cancel by construction. The narrative proof admits it ('Flipping Y and the sign in X' gives the same residues'). Hypercharges hyp (:74) are typed in, not tied in Lean to charges_at_one_sixth; the .md states them as given ('Give each state ... Y (with Y_Q = 1/6)'), so acceptable.",
         "notes": "Proposed fix: Drop the sign-blindness sentence from the statement or state it as the tautology it is ('replacing Y by −Y and X by X' = 5(B−L)+4Y leaves X unchanged, so ν is unchanged'), and do not cite nu_sign_blind as a result. A substantive version would need a separately defined flipped assignment (e.g. ν computed from a Y' with Y' = −Y and an independently fixed Z/4 generator) proved equal."
+      },
+      {
+        "field_hash": {
+          "md": "c4a2791ecf8b",
+          "ts": "4a000a2a21b8",
+          "lean": "c352f466cacf",
+          "lean_statement": "a151c554c046"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:59.748Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. x_eq_xint (:84), xint_mod_four (:88), nu_with_singlet (:95) '= 0', nu_without_singlet (:97) '= 15', generations_without_singlet (:100) 'iff 16 ∣ N' and three_generations_without_singlet (:106) match. Table checked by hand: X = 5(B-L) - 4Y gives Q 1, u^c 1, d^c -3, L -3, e^c 1, nu^c 5, and the states number 6+3+3+2+1+1 = 16. The sign-blindness sentence is now stated as the relabelling it is (.md:1 'Replacing Y by -Y together with X by X' = 5(B-L)+4Y leaves every state's Z/4 charge ... unchanged'; .md:3 'the two sign changes cancel by construction, so this is a relabelling rather than an indepen"
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:32.670Z"
+  "updated_at": "2026-12-08T00:02:59.748Z"
 }
