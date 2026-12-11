@@ -85,7 +85,7 @@ Frobenius–algebra theory of Müger / BKLR.
 
 If this conjecture holds, Euclidean reflection positivity of the categorical Frobenius pairing at $q_0$ follows from:
 
-- [Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$](#prop:reeb-u1-chart-swap) — chart-swap $U(1)$ is the Reeb $U(1)$;
+- [Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$](#conj:reeb-u1-chart-swap) — chart-swap $U(1)$ is the Reeb $U(1)$;
 - Wenzl positivity at $q_0 \in \mathbb{R}_{>1}$ \cite{wenzl1988};
 - Müger / BKLR positive-Frobenius theory;
 - This bridge conjecture identifying the induced $C^*$-Frobenius structure on $A$.

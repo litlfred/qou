@@ -15,7 +15,7 @@
   "title": "Chirality factor of chiral knots and Borromean-type links",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-frobenius-self-pairing-chirality",
-    "papers/quantum-observable-universe/blocks/prop-chirality-from-frobenius-self-pairing"
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing"
   ],
   "tags": [
     "chirality",

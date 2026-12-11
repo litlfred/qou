@@ -1,8 +1,8 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 20,
-  "agreement": 172
+  "structural": 19,
+  "agreement": 171
  },
  "baseline": {
   "agreement|fothleitner2003-quaternionic-flags|lem:rank-divisible-by-four": "unreviewed",
@@ -125,7 +125,6 @@
   "agreement|quantum-observable-universe|prop:quantum-weyl-colour-swap": "unreviewed",
   "agreement|quantum-observable-universe|prop:quaternion-conjugation-orientation": "unreviewed",
   "agreement|quantum-observable-universe|prop:ramified-disc-fusion": "unreviewed",
-  "agreement|quantum-observable-universe|prop:reeb-u1-chart-swap": "stale",
   "agreement|quantum-observable-universe|prop:shadow-price-continuity": "disagree",
   "agreement|quantum-observable-universe|prop:shell-closure-normal-form": "stale",
   "agreement|quantum-observable-universe|prop:shell-closure-stability": "unreviewed",
@@ -189,7 +188,6 @@
   "structural|leitner2005-formal-groups|prop:weak-deformation-family": "no-lean,cites-but-no-provedIn",
   "structural|leitner2005-formal-groups|thm:main-equivalence": "no-narrative-proof,no-lean,cites-but-no-provedIn",
   "structural|quantum-observable-universe|prop:bring-residue-resolvent": "no-narrative-proof,cites-but-no-provedIn",
-  "structural|quantum-observable-universe|prop:chirality-from-frobenius-self-pairing": "no-narrative-proof",
   "structural|quantum-observable-universe|prop:hoefsmit-V21-cos-symmetrization": "no-narrative-proof,cites-but-no-provedIn",
   "structural|quantum-observable-universe|prop:operator-valued-combiner-convergence": "no-narrative-proof,cites-but-no-provedIn",
   "structural|quantum-observable-universe|prop:photon-threading-mass": "no-narrative-proof",
