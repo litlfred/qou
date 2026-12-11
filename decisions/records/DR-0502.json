@@ -72,5 +72,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 675"
     }
-  ]
+  ],
+  "summary": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L675",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10724",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "9747",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

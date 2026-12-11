@@ -52,7 +52,46 @@
     "ids": [
       "N28"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt07",
+    "blockedBy": [
+      "qou-nq46"
+    ]
   },
-  "context": "Rests on or refers to N46."
+  "context": "Rests on or refers to N46.",
+  "workItem": "qou-nq28",
+  "summary": "N28: Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the categorical action onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L14",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq28"
+      }
+    ]
+  }
 }

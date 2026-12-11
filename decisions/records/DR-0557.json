@@ -56,5 +56,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 714"
     }
-  ]
+  ],
+  "summary": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines`…",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L714",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11033",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

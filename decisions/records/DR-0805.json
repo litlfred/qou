@@ -56,5 +56,34 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 115"
     }
-  ]
+  ],
+  "summary": "The photon's colour weights lie in a commutative ring R with a chosen unit q (a photon base); every other coefficient ring is a base change of the universal base ℤ[q, q⁻¹][φ₀, φ₁…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L115",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

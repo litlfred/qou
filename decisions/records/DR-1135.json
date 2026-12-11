@@ -52,10 +52,40 @@
     "ids": [
       "N27"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "derived",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N28."
+  "context": "Rests on or refers to N28.",
+  "summary": "N27: Derived: the gravity term of the action is the Palatini four-form (trace reversal), because the action's gravity summand is $\\mathrm{tr}(q\\cdot R_{\\int})$ and N28 solders its…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L40",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

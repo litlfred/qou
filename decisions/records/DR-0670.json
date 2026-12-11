@@ -67,5 +67,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 810"
     }
-  ]
+  ],
+  "summary": "Deuteron skein row stays wired beside convention D, with the tension stated",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L810",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11448",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

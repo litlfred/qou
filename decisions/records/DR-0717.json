@@ -73,5 +73,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 842"
     }
-  ]
+  ],
+  "summary": "Redundant `noncomputable` keywords are dropped in every batch without asking again: remove the keyword, compile with lean-direct, restore it only where Lean reports a…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L842",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11795",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11797",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

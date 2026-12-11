@@ -69,5 +69,34 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 990"
     }
-  ]
+  ],
+  "summary": "The Dec 7 q₀-window rule extends to every Lean file: theorems stay symbolic in q, numbers at q₀ move to \"Evaluation at the input q₀\" paragraphs with no Lean, and windowed or…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L990",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -63,5 +63,40 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 170"
     }
-  ]
+  ],
+  "summary": "Delegated: the calibration-cohomology block is restated on the recommended option",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L170",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

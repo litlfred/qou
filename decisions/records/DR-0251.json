@@ -54,5 +54,34 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 164"
     }
-  ]
+  ],
+  "summary": "W\\* at τ decay is a virtual subword, not a virtual particle; the τ-decay 𝒬_q is formalised; the off-shell remark is re-scoped",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L164",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -72,5 +72,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 841"
     }
-  ]
+  ],
+  "summary": "Time reversal `T` is braid inversion `β ↦ β⁻¹`; crossing reversal keeps the name mirror (it equals `T` on every Markov trace and on palindromic words such as the electron); word…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L841",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11835",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11834",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

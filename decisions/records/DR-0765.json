@@ -67,5 +67,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 73"
     }
-  ]
+  ],
+  "summary": "N29 retired as a gauge (every primitive root gives the same neutral sector) and N31 retired as a definition (the annular label is the universal trace); the other four proposed…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L73",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12973",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -88,5 +88,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 49"
     }
-  ]
+  ],
+  "summary": "Five mass-theory Lean backings land over a field with a strangler admit: hecke-radical-is-tl-kernel, knot-factor-spectral-derivation, wenzl-qmn-synergy, wigner-2-coefficient…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L49",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13135",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -60,5 +60,34 @@
       "note": "from owner-rulings.md line 736"
     }
   ],
-  "duplicateOf": "DR-0566"
+  "duplicateOf": "DR-0566",
+  "summary": "Lean quark map uses partner counts 2, 4, 6; the one-marker weak-isospin class is retired",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L736",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

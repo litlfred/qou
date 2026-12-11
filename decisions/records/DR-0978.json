@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Hecke cellular: Mathas Corollary 3.8 (Thm 1.11 support, Young bridge, Cor 3.8)",
+  "createdAt": "2026-12-07T17:39:54Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13015",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13015",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -52,10 +52,40 @@
     "ids": [
       "N11"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "merged",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N34."
+  "context": "Rests on or refers to N34.",
+  "summary": "N11: Merged into N34 and the exclusion principle: the two-nucleon bond word is the cup–cap $e = q - \\sigma$, and $e/[2]_q$ is the projector onto the $-q^{-1}$ channel",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L29",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

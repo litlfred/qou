@@ -62,5 +62,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 452"
     }
-  ]
+  ],
+  "summary": "Whether the 0.325 MeV nucleon cell is Q_β or m_n − m_p is decided after the energy map (`qou-91w7`); the 2026-11-20 reading stands until then",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L452",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10120",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "β⁻ benchmark rows: AME2020 Q-values as references; label the toy rows superseded",
+  "createdAt": "2026-12-07T13:30:29Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#12865",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12865",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

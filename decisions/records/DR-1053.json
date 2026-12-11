@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Meson sector as Bring/⟨transposition⟩: genus 1 and 1/π scale (readings)",
+  "createdAt": "2026-12-11T15:14:30Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13476",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

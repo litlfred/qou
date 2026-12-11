@@ -130,5 +130,53 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 914"
     }
-  ]
+  ],
+  "summary": "Five beans answered by the q-Borel no-gos are closed: `qou-hok7`, `qou-ix0x`, `qou-mbz4`, `qou-p443`, `qou-gh6m`",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L914",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12706",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12727",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12768",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

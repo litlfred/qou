@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Record a quantum volume as a tested alternative in the muon relation",
+  "createdAt": "2026-12-07T18:26:42Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13044",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13044",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

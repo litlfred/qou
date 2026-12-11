@@ -68,5 +68,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 973"
     }
-  ]
+  ],
+  "summary": "Three small Vol I items beside the closed-diagram and full-twist blocks: a corollary that closed diagrams are frame-coinvariant (frame coaction natural for all morphisms + unit…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L973",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13399",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

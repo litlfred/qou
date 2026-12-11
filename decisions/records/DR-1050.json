@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "M1: closing-cell q² residue is the skein change of basis σ = q − e (Lean)",
+  "createdAt": "2026-12-11T15:09:07Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13469",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13469",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

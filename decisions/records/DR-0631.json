@@ -70,5 +70,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 768"
     }
-  ]
+  ],
+  "summary": "The bond range is a named Lean hypothesis: each crossing strand's bond amplitude decays multiplicatively with separation, range λ̄_π (over ℝ, e^(−r/λ̄_π))",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L768",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11336",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

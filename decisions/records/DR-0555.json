@@ -78,5 +78,53 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 712"
     }
-  ]
+  ],
+  "summary": "E₀ tower factor stays the ruled all-plus 1/(1−ħ_q²); the dissipative readings A = (1+2x)/(1+x) and B = 1/(1+x) are not adopted",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L712",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11039",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11048",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11050",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

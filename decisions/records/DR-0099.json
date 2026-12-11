@@ -58,5 +58,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 345"
     }
-  ]
+  ],
+  "summary": "Colour braiding: true Hopf U_q(gl₃) colour at generic q, by the tensor braiding Ř_colour ⊗ Ř_flavour, with the gl₆ coideal as cross-check",
+  "createdAt": "2026-11-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L345",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9107",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

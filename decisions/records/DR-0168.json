@@ -77,5 +77,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 194"
     }
-  ]
+  ],
+  "summary": "Property 3 of `thm:q-ns-wellposedness` (per-mode decay) is weakened to a modal balance with a nonlinear transfer term; Part A of `conj:regularity-breakdown` stays open",
+  "createdAt": "2026-11-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L194",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9485",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

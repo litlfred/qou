@@ -63,5 +63,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 783"
     }
-  ]
+  ],
+  "summary": "Neutron rate law gains the radiative factor (1+δ_R′)(1+Δ_R^V) as a labelled input like f; the Cabibbo block says it is the 2×2 block with V_ub = 0",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L783",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11363",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

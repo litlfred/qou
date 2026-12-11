@@ -67,5 +67,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 761"
     }
-  ]
+  ],
+  "summary": "Three generations is stated as a conditional theorem: on the even lepton ladder T(2,2k), if each lepton component stays null-homologous on the aether (Σ₄), exactly k = 1, 2, 3…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L761",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11313",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

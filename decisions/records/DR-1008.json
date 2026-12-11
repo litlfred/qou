@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Result-completeness drain batch 1: six braids-and-knots results get Lean that matches the statement",
+  "createdAt": "2026-12-11T00:18:07Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13403",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13403",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

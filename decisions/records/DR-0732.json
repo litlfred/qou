@@ -73,5 +73,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 886"
     }
-  ]
+  ],
+  "summary": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L886",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10883",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

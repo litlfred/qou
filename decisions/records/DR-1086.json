@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "QA freshness pass: true verdict staleness, narrative↔Lean re-review, red ratchet fixes",
+  "createdAt": "2026-12-11T15:56:04Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13512",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13512",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

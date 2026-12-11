@@ -52,10 +52,40 @@
     "ids": [
       "N30"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "merged",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N34."
+  "context": "Rests on or refers to N34.",
+  "summary": "N30: Merged into N34: given the degree-three volume form $\\Lambda^3 W \\cong \\mathbf 1$ with $\\dim_q W = [3]_q$, the one-dimensional antisymmetric channel is the unique multiplicative…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L42",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

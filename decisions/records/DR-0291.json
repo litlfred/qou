@@ -64,5 +64,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 378"
     }
-  ]
+  ],
+  "summary": "Step (1) of `BraidBoostInertialEquivalence`: test all three corpus Hecke Dirac data and the choice-free facts; defer step (2)",
+  "createdAt": "2026-11-30",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L378",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10496",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

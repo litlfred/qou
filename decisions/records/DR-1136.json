@@ -52,9 +52,39 @@
     "ids": [
       "N29"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "retired",
   "authority": "unrecorded",
-  "decidedAt": "2026-12-11"
+  "decidedAt": "2026-12-11",
+  "summary": "N29: Retired as a gauge: for every primitive $\\Omega$-th root $\\zeta$ the charge-neutral elements of the Reeb step $\\varphi = \\zeta^n$ are those of weight divisible by $\\Omega$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L41",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

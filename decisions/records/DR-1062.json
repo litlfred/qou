@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Per-theorem drain b1: Bring cycle sums, Roth ofBox/translateMatrix, zetaNeg to Core",
+  "createdAt": "2026-12-11T15:30:25Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13488",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13488",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

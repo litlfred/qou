@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "strangler-guard: admit new files on an already field-bound stack (Carl, Dec 11)",
+  "createdAt": "2026-12-11T15:52:52Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13504",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13504",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

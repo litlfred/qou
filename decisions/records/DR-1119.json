@@ -52,10 +52,40 @@
     "ids": [
       "N4"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "derived",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N12, N26, N37."
+  "context": "Rests on or refers to N12, N26, N37.",
+  "summary": "N4: Derived: with the quark charges $\\tfrac23$ and $-\\tfrac13$ fixed by N26, N37 and N12, a three-strand baryon of charge $+1$ has two up strands and one down strand, and one of…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L24",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

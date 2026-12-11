@@ -72,5 +72,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 287"
     }
-  ]
+  ],
+  "summary": "New MathlibExt files use the namespaces Mathlib itself would use (for example `MvPolynomial`, `PowerSeries`), never a `QOU.` prefix; existing MathlibExt declarations keep their…",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L287",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10383",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

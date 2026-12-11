@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "strangle-coev: route hahnExtonSeries, Bessel and Airy series by rate (71 -> 67)",
+  "createdAt": "2026-12-11T15:51:40Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13502",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13502",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

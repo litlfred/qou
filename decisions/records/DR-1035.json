@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "μ–p residual: Wick-paired lifts of 6 move the slot down (sign theorem + size test)",
+  "createdAt": "2026-12-11T14:32:28Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13446",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13446",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

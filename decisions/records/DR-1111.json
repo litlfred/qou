@@ -52,7 +52,46 @@
     "ids": [
       "N47"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt13",
+    "blockedBy": [
+      "qou-nq46"
+    ]
   },
-  "context": "Rests on or refers to N43, N44, N46, N48, N49."
+  "context": "Rests on or refers to N43, N44, N46, N48, N49.",
+  "workItem": "qou-nq47",
+  "summary": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a =…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L16",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq47"
+      }
+    ]
+  }
 }

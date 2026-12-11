@@ -4,7 +4,8 @@
 Reads decisions/records/*.json of kind named-choice, milestone qou-nt00, in
 extensions.order, and prints the register's markdown table in exactly the
 format scripts/named-choices-ratchet.py parses (Group | ID | Choice | Rests
-on). --check compares it with the table in the register and exits 1 on any
+on); --hierarchy adds the nesting milestone -> epic -> row (indented) and
+a Work item column with each row's bean and its blockers. --check compares it with the table in the register and exits 1 on any
 difference; --write replaces the table in the register (for the owner of the
 register to switch on, once records are the source).
 """
@@ -27,6 +28,27 @@ def render() -> list[str]:
                    for e in (r["extensions"] for r in rows)]
 
 
+def render_hierarchy() -> list[str]:
+    """The same rows nested milestone -> epic -> row, with the work item and
+    its blockers: the format to switch to (the ratchet reads columns 1-2 only,
+    so it parses this unchanged)."""
+    recs = [json.loads(p.read_text()) for p in (ROOT / "decisions/records").glob("DR-*.json")]
+    rows = sorted((r for r in recs if r.get("kind") == "named-choice" and r.get("milestone") == "qou-nt00"),
+                  key=lambda r: r["extensions"]["order"])
+    out = ["| Group | ID | Choice | Rests on | Work item |", "|---|---|---|---|---|",
+           "| **N-table to zero** (milestone `qou-nt00`) |  |  |  |  |"]
+    for r in rows:
+        e = r["extensions"]
+        g = e["groupCell"]
+        if g:
+            g = f"{g} · epic `{e.get('epic', 'qou-nt00')}`"
+        wi = f"`{r['workItem']}`" if r.get("workItem") else ""
+        if e.get("blockedBy"):
+            wi += " blocked by " + ", ".join(f"`{b}`" for b in e["blockedBy"])
+        out.append(f"| {g} | &emsp;&emsp;↳ {e['idCell']} | {e['statementCell']} | {e['restsOnCell']} | {wi} |")
+    return out
+
+
 def split(lines):
     s = next(i for i, l in enumerate(lines) if l.startswith("| Group | ID |"))
     e = s
@@ -43,7 +65,7 @@ def norm(l: str) -> str:
 def main(argv) -> int:
     lines = REG.read_text().split("\n")
     s, e = split(lines)
-    new = render()
+    new = render_hierarchy() if "--hierarchy" in argv else render()
     if "--write" in argv:
         REG.write_text("\n".join(lines[:s] + new + lines[e:]))
         return 0

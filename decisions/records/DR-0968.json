@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Close Lean gaps: Dist(G) filtration, leading terms, multiplicative basis",
+  "createdAt": "2026-12-04T07:22:42Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#11218",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11218",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

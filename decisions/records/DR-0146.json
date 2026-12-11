@@ -75,5 +75,53 @@
       "by": "agent:decision-log-backfill",
       "note": "ledger marks this superseded; successor not resolved automatically"
     }
-  ]
+  ],
+  "summary": "The merge-manager grant is extended 12 hours, to 2026-11-25T22:00Z, on the same terms",
+  "createdAt": "2026-11-25",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L384",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9105",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8751",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8896",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "R1: colour weights w_k relabelled derived (given the one-row sector); colour_weight_sum (follow-up to #10656)",
+  "createdAt": "2026-12-01T10:02:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#10664",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10664",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

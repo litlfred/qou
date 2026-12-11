@@ -53,7 +53,43 @@
       "N18",
       "N20"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt06"
   },
-  "context": "Rests on or refers to N17."
+  "context": "Rests on or refers to N17.",
+  "workItem": "qou-nq18",
+  "summary": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L12",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq18"
+      }
+    ]
+  }
 }

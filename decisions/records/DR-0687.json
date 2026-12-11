@@ -73,5 +73,41 @@
       "by": "agent:decision-log-backfill",
       "note": "ledger marks this superseded; successor not resolved automatically"
     }
-  ]
+  ],
+  "summary": "Seven unnamed assumptions are registered as named choices N34–N40; the odd-winding generation row is superseded by the lepton ladder N5",
+  "createdAt": "2026-12-05",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L264",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11770",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

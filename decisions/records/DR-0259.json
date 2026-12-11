@@ -57,5 +57,34 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 260"
     }
-  ]
+  ],
+  "summary": "The categorical Yang–Mills equation is `d_∇ ⋆_q F_∇ = ⋆_q J_ψ`, an equation of (n−1)-forms with `J_ψ ∈ Ω¹(A)`; the old `q·[F, ⋆_q F]` term (degree n) is dropped, and a…",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L260",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

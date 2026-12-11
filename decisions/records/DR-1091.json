@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "strangle-coev: route the three colour-fidelity tower masses by rate (65 -> 62)",
+  "createdAt": "2026-12-11T16:03:44Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13517",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13517",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -52,7 +52,43 @@
     "ids": [
       "N1"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt02"
   },
-  "context": "Rests on or refers to N2."
+  "context": "Rests on or refers to N2.",
+  "workItem": "qou-nq01",
+  "summary": "N1: The four-term photon",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq01"
+      }
+    ]
+  }
 }

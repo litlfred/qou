@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "m_K/m_pi: pion-offset and cable/average readings do not derive [3][4]",
+  "createdAt": "2026-12-11T15:40:52Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13497",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13497",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

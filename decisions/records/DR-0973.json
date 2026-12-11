@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Production Coulomb: FCC site sum for A ≥ 5 (owner card 2026-12-07)",
+  "createdAt": "2026-12-07T13:57:50Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#12890",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12890",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

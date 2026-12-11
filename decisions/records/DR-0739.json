@@ -63,5 +63,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 47"
     }
-  ]
+  ],
+  "summary": "PR #13145 (aether as a colimit; fixes 1 to 3; Karoubi M1 to M3) goes to review now; Karoubi(TL) ≃ Rep U_q(sl₂) milestones M4 onward continue on a separate branch and PR",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L47",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13145",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

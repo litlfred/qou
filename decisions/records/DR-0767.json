@@ -84,5 +84,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 75"
     }
-  ]
+  ],
+  "summary": "Two canonical Hecke presentations in Lean: A, `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M` (Iwahori T-form, any Coxeter matrix, `T_w` basis), and C, `QOU.SchurWeyl.Hecke R q…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L75",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12957",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13011",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

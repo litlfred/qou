@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Result-completeness drain batch 2: owner card Q1-Q3 statement changes (2 to conjectures, 1 split, 1 hypothesis, 1 remark)",
+  "createdAt": "2026-12-11T00:37:24Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13408",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13408",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

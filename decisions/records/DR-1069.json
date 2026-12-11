@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "UI milestone: PDF status page, preview housekeeping, phone audit (qou-uist, qou-uipv, qou-uimb)",
+  "createdAt": "2026-12-11T15:38:44Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13495",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

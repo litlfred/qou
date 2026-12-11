@@ -60,5 +60,34 @@
       "note": "from owner-rulings.md line 37"
     }
   ],
-  "duplicateOf": "DR-0924"
+  "duplicateOf": "DR-0924",
+  "summary": "Expository reorganisation: (1) land the open PRs that are close to ready; (2) then analyse the volumes (with the detangling skills) and offer options for restructuring chapters…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L37",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

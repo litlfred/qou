@@ -52,10 +52,40 @@
     "ids": [
       "N42"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "merged",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N12, N34, N37, N46."
+  "context": "Rests on or refers to N12, N34, N37, N46.",
+  "summary": "N42: Merged into N12, N34, and N46: chiral Yukawa gauge invariance on $\\Lambda^{\\mathrm{even}}\\mathbf 5$ places any colour-singlet Higgs scalar in the rank-two weak doublet $V \\subset…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L51",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base-ring: PhotonSixJ recoupling matrix over CommRing (stacked on #13485)",
+  "createdAt": "2026-12-11T15:41:49Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13498",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13498",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

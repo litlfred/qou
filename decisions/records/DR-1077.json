@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Solve the 3 linprog producers exactly with verified dual certificates (qou-ysqm)",
+  "createdAt": "2026-12-11T15:52:49Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13503",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13503",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Particle dictionary from one JSON source: checker, generators, figures, presets, Lean checks",
+  "createdAt": "2026-12-07T23:48:17Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13197",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13197",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

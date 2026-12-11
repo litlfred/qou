@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Result-completeness drain: Vol IV, part b",
+  "createdAt": "2026-12-11T15:53:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13508",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13508",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

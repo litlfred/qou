@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "N-table: merge N8 into N5 as the g = 0 lepton rung",
+  "createdAt": "2026-12-11T16:08:17Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13519",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13519",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

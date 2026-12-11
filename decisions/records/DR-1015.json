@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Result-completeness drain batch 3: chirality and reeb-u1-chart-swap become conjectures",
+  "createdAt": "2026-12-11T00:58:43Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13412",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13412",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Certify every atlas Jacobian entry to all 80 serialized digits (qou-zl0p)",
+  "createdAt": "2026-12-11T16:02:00Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13516",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13516",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

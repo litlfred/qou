@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Result-completeness drain: Vol V and VI",
+  "createdAt": "2026-12-11T15:53:49Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13509",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13509",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

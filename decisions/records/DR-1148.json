@@ -52,10 +52,40 @@
     "ids": [
       "N44"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "merged",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N18, N26, N47."
+  "context": "Rests on or refers to N18, N26, N47.",
+  "summary": "N44: Merged into N18, N26, N47, and the Ocneanu–Jones ribbon trace: the simplicial $K_4$ edge threshold $2E(K_A) < 12 \\iff A \\in \\{2, 3\\}$ and four-row Wigner $\\mathrm{SU}(4)$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L53",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -62,5 +62,41 @@
   ],
   "supersedes": [
     "DR-0256"
-  ]
+  ],
+  "summary": "REVERTED the same day: CAL-2 keeps the leading-order form $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$, $\\hbar_q = 1 - q^{-1}$, as its carrier of record; the quantum-dilogarithm…",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L168",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10317",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "B4 closed (Jones–Wenzl trace, Karoubi TL lemma) + sin²θ_W row: four candidates, none selected",
+  "createdAt": "2026-12-11T00:18:27Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13404",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13404",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

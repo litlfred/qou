@@ -77,5 +77,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 263"
     }
-  ]
+  ],
+  "summary": "The free-neutron Q_β row (and m_n, Δm_np, which read it) uses the per-state normalisation: ε = ([2]³/3)·ε_flavour(V³); the master atlas follows `derived_masses.q_beta_scored_mev`",
+  "createdAt": "2026-12-05",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L263",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11828",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

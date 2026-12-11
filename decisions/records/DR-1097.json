@@ -37,5 +37,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Decision log: 955 back-filled records, viewer, skill",
+  "createdAt": "2026-12-11T16:16:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13523",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13523",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

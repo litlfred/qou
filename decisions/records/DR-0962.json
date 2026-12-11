@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Bring {5,4} code: GF(2) coboundary ranks equal the Q ranks, so k = 8 = b1 (qou-mqfl)",
+  "createdAt": "2026-11-30T12:06:30Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#10492",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10492",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Gibbs state as vertex state: exact test, Lean (Gibbs, KMS, Haar spin 1/2, Hecke), K vs K^2 fixed (scope a)",
+  "createdAt": "2026-12-06T16:59:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#12543",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12543",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

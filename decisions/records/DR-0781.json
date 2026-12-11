@@ -63,5 +63,34 @@
       "note": "from owner-rulings.md line 99"
     }
   ],
-  "duplicateOf": "DR-0781"
+  "duplicateOf": "DR-0781",
+  "summary": "$\\pi_V$ means the contact projection $\\varTheta_A \\wedge \\iota_\\xi$ everywhere; the torus-weight decomposition gets its own symbol",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L99",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

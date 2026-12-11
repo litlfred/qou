@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "paper: sweep superseded language and retired lettered conventions",
+  "createdAt": "2026-12-03T21:47:25Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#11106",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11106",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

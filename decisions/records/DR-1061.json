@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Prove the VSEPR symmetric geometries are global minima (qou-0wma)",
+  "createdAt": "2026-12-11T15:29:08Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13487",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13487",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "bean qou-ifuw: formalise (I)/(P) for the Markov trace on H_n",
+  "createdAt": "2026-12-11T14:41:06Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13454",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13454",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

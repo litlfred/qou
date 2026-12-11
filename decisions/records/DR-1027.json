@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "C1′ nuclear arm (qou-9t44): N_max convergence rule for C1 — preregistered, refuted (cap N=24 reached, ~0.45 MeV per shell)",
+  "createdAt": "2026-12-11T12:20:42Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13426",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13426",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

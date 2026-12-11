@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base ring: shrink 10 stale exception counts",
+  "createdAt": "2026-12-11T14:48:58Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13459",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13459",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

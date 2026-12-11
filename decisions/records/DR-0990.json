@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Back 33 nuclear-interactions narrative proofs with checked Lean",
+  "createdAt": "2026-12-07T19:37:47Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13103",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13103",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }
