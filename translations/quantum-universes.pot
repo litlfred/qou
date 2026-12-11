@@ -1133,7 +1133,7 @@ msgid "Physical reconstruction from superselection. Take an electric charge and 
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md:1
-msgid "Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $A$ makes the $\\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice."
+msgid "Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $V$ makes the $\\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md:13

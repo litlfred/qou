@@ -9,7 +9,7 @@ $$
 $$
 The banding sheaf is $\mathcal{B} = \mathcal{O}^{\times}_{\mathbb{CP}^1}$.
 
-**Yekutieli's criterion.** The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\mathcal{B}$ holds whenever $H^2(S, \mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ vanishes.
+**Yekutieli's criterion.** The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\mathcal{B}$ holds whenever $H^2(S, \mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\kappa_n \in H^2(S, \mathcal{B})$ vanishes.
 
 For $\mathcal{S} = \mathbb{CP}^1$, the exponential sequence $0 \to \mathbb{Z} \to \mathcal{O} \to \mathcal{O}^{\times} \to 0$ gives an exact segment
 $$
