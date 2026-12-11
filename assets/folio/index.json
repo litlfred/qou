@@ -34811,8 +34811,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean",
-          "bytes": 26932,
-          "size": "26.3 KB"
+          "bytes": 28781,
+          "size": "28.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/AngleStructureUniqueness.lean",
@@ -43991,7 +43991,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 169219,
+          "bytes": 169264,
           "size": "165.3 KB"
         },
         {
@@ -59236,8 +59236,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QContentPowerSum.lean",
-          "bytes": 6001,
-          "size": "5.9 KB"
+          "bytes": 5629,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QDimNormalisation.lean",
@@ -59871,13 +59871,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/UqSU4CasimirContentIdentity.lean",
-          "bytes": 7765,
+          "bytes": 7768,
           "size": "7.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/UqSU4CasimirFromFullTwist.lean",
+          "bytes": 8137,
+          "size": "7.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/UqSU4CasimirOfYoungShape.lean",
-          "bytes": 3598,
-          "size": "3.5 KB"
+          "bytes": 2447,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/VertexAverageIdentities.lean",
@@ -60790,6 +60795,11 @@
           "size": "5.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0FrameCoinvariance.lean",
+          "bytes": 1691,
+          "size": "1.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0FullTwist.lean",
           "bytes": 3479,
           "size": "3.4 KB"
@@ -60798,6 +60808,11 @@
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0PivotalTorsor.lean",
           "bytes": 5809,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0PrefixCausalSite.lean",
+          "bytes": 12896,
+          "size": "12.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0RingFree.lean",
@@ -98056,7 +98071,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/pachner-pentagon-borromean.ts",
-          "bytes": 1422,
+          "bytes": 1472,
           "size": "1.4 KB"
         },
         {
@@ -111276,8 +111291,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-sources.md",
-          "bytes": 4907,
-          "size": "4.8 KB"
+          "bytes": 5009,
+          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/notation-sources.ts",
@@ -111301,8 +111316,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 29197,
-          "size": "28.5 KB"
+          "bytes": 29288,
+          "size": "28.6 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.ts",
@@ -115866,8 +115881,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 21340,
-          "size": "20.8 KB"
+          "bytes": 21428,
+          "size": "20.9 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -117713,6 +117728,46 @@
           "path": "quantum-observable-universe/nuclear-interactions/unified-bstarstar-comparison.ts",
           "bytes": 1573,
           "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.jsonld",
+          "bytes": 754,
+          "size": "754 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.md",
+          "bytes": 3113,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.ts",
+          "bytes": 437,
+          "size": "437 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.jsonld",
+          "bytes": 1353,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.lean",
+          "bytes": 992,
+          "size": "992 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.md",
+          "bytes": 2552,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.qa.json",
+          "bytes": 1928,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.ts",
+          "bytes": 1416,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/varying-euler-intro.jsonld",
@@ -142135,6 +142190,41 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.jsonld",
+          "bytes": 626,
+          "size": "626 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.md",
+          "bytes": 1124,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.ts",
+          "bytes": 235,
+          "size": "235 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.jsonld",
+          "bytes": 1046,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md",
+          "bytes": 1286,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.qa.json",
+          "bytes": 1563,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.ts",
+          "bytes": 876,
+          "size": "876 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-universes/closed-diagram-observer-independence-proof.jsonld",
           "bytes": 707,
           "size": "707 B"
@@ -142185,6 +142275,21 @@
           "size": "110 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.jsonld",
+          "bytes": 974,
+          "size": "974 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.md",
+          "bytes": 3504,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.ts",
+          "bytes": 1284,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-universes/dagger-notation.jsonld",
           "bytes": 714,
           "size": "714 B"
@@ -142203,6 +142308,21 @@
           "path": "quantum-observable-universe/quantum-universes/dagger-notation.ts",
           "bytes": 304,
           "size": "304 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frame-vs-framing.jsonld",
+          "bytes": 1095,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frame-vs-framing.md",
+          "bytes": 1648,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frame-vs-framing.ts",
+          "bytes": 791,
+          "size": "791 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-geometric-role.jsonld",
@@ -142608,6 +142728,21 @@
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.ts",
           "bytes": 2203,
           "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/haar-integral-hypotheses.jsonld",
+          "bytes": 947,
+          "size": "947 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md",
+          "bytes": 1615,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/haar-integral-hypotheses.ts",
+          "bytes": 766,
+          "size": "766 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/higher-forms-su2.jsonld",
@@ -143216,8 +143351,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes.ts",
-          "bytes": 5251,
-          "size": "5.1 KB"
+          "bytes": 5522,
+          "size": "5.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/rendered/categorical-action-0.svg",
@@ -144011,18 +144146,53 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/trace-monoid-braid-words.jsonld",
-          "bytes": 950,
-          "size": "950 B"
+          "bytes": 1135,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md",
-          "bytes": 1293,
-          "size": "1.3 KB"
+          "bytes": 3695,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/trace-monoid-braid-words.ts",
-          "bytes": 668,
-          "size": "668 B"
+          "bytes": 943,
+          "size": "943 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.jsonld",
+          "bytes": 795,
+          "size": "795 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md",
+          "bytes": 6998,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.ts",
+          "bytes": 339,
+          "size": "339 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site.jsonld",
+          "bytes": 1152,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md",
+          "bytes": 2041,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site.qa.json",
+          "bytes": 1994,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/trace-prefix-causal-site.ts",
+          "bytes": 1290,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/transcription-closed-readout-proof.jsonld",
@@ -146465,6 +146635,16 @@
           "size": "703 B"
         },
         {
+          "path": "references/ben-zvi-brochier-jordan2018-character-varieties.json",
+          "bytes": 1233,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/ben-zvi-brochier-jordan2018-integrating.json",
+          "bytes": 1079,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/ben-zvi-nadler2009-character-theory.json",
           "bytes": 962,
           "size": "962 B"
@@ -146763,6 +146943,11 @@
           "path": "references/birkhoff1913.json",
           "bytes": 807,
           "size": "807 B"
+        },
+        {
+          "path": "references/birkhoff1937.json",
+          "bytes": 717,
+          "size": "717 B"
         },
         {
           "path": "references/birman-ko-lee1998.json",
@@ -147568,6 +147753,11 @@
           "path": "references/cartan1956.json",
           "bytes": 524,
           "size": "524 B"
+        },
+        {
+          "path": "references/cartier-foata1969.json",
+          "bytes": 849,
+          "size": "849 B"
         },
         {
           "path": "references/carvalho2026.json",
@@ -148515,6 +148705,16 @@
           "size": "603 B"
         },
         {
+          "path": "references/diekert-rozenberg1995.json",
+          "bytes": 706,
+          "size": "706 B"
+        },
+        {
+          "path": "references/diekert1990.json",
+          "bytes": 731,
+          "size": "731 B"
+        },
+        {
           "path": "references/dietrich-buchecker-sauvage1989.json",
           "bytes": 617,
           "size": "617 B"
@@ -148993,6 +149193,11 @@
           "path": "references/ellis-gaillard1979.json",
           "bytes": 538,
           "size": "538 B"
+        },
+        {
+          "path": "references/elrifai-morton1994.json",
+          "bytes": 750,
+          "size": "750 B"
         },
         {
           "path": "references/elshowk2012.json",
@@ -151155,6 +151360,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/johnstone2002.json",
+          "bytes": 696,
+          "size": "696 B"
+        },
+        {
           "path": "references/jones1983.json",
           "bytes": 463,
           "size": "463 B"
@@ -152955,6 +153165,11 @@
           "size": "599 B"
         },
         {
+          "path": "references/mazurkiewicz1977.json",
+          "bytes": 721,
+          "size": "721 B"
+        },
+        {
           "path": "references/mazziotti2004.json",
           "bytes": 659,
           "size": "659 B"
@@ -153688,6 +153903,11 @@
           "path": "references/nicolaescu2005.json",
           "bytes": 551,
           "size": "551 B"
+        },
+        {
+          "path": "references/nielsen-plotkin-winskel1981.json",
+          "bytes": 863,
+          "size": "863 B"
         },
         {
           "path": "references/nikolaus-waldorf2013.json",
@@ -156526,8 +156746,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 164547,
-          "size": "160.7 KB"
+          "bytes": 164925,
+          "size": "161.1 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
@@ -157190,6 +157410,21 @@
           "size": "736 B"
         },
         {
+          "path": "speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.jsonld",
+          "bytes": 1027,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.md",
+          "bytes": 2579,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.ts",
+          "bytes": 631,
+          "size": "631 B"
+        },
+        {
           "path": "speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-details.jsonld",
           "bytes": 1203,
           "size": "1.2 KB"
@@ -157576,7 +157811,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts",
-          "bytes": 6403,
+          "bytes": 6453,
           "size": "6.3 KB"
         },
         {
@@ -158770,6 +159005,21 @@
           "size": "420 B"
         },
         {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-perturbative-tower-no-transcendence.jsonld",
+          "bytes": 874,
+          "size": "874 B"
+        },
+        {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-perturbative-tower-no-transcendence.md",
+          "bytes": 2144,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-perturbative-tower-no-transcendence.ts",
+          "bytes": 416,
+          "size": "416 B"
+        },
+        {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-qdifference-hypertranscendence-note.jsonld",
           "bytes": 1032,
           "size": "1.0 KB"
@@ -158816,8 +159066,8 @@
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing.ts",
-          "bytes": 697,
-          "size": "697 B"
+          "bytes": 750,
+          "size": "750 B"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-weight-two-requirements.jsonld",

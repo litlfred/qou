@@ -12,23 +12,27 @@
   ],
   "label": "rem:trace-monoid-braid-words",
   "kind": "remark",
-  "title": "Braid words as a partially commutative monoid",
+  "title": "Braid words, the braid relation, and the causal reading",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site",
   "cites": [
     "references/cartier-foata1969",
     "references/mazurkiewicz1977",
     "references/diekert-rozenberg1995",
     "references/garside1969",
-    "references/elrifai-morton1994"
+    "references/elrifai-morton1994",
+    "references/bjorner-brenti2005",
+    "references/johnstone2002"
   ],
   "tags": [
     "braid",
     "concurrency",
     "trace-monoid",
-    "temporal-braiding"
+    "temporal-braiding",
+    "weak-order"
   ],
   "text": "trace-monoid-braid-words.md",
   "provenance": "authored"

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:uqsu4-casimir-from-full-twist</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-uqsu4-casimir-from-full-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:uqsu4-casimir-from-full-twist",
+  "kind": "proof",
+  "title": "The full twist is the product of the Jucys--Murphy elements, which the seminormal form diagonalises",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UqSU4CasimirFromFullTwist.uqSU4_casimir_from_full_twist",
+  "text": "uqsu4-casimir-from-full-twist-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-uqsu4-casimir-from-full-twist/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:uqsu4-casimir-from-full-twist</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-uqsu4-casimir-from-full-twist</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:uqsu4-casimir-from-full-twist">en/quantum-observable-universe/#prf:uqsu4-casimir-from-full-twist</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>The full twist is the product of the Jucys--Murphy elements, which the seminormal form diagonalises.</strong> The proof has two halves. The first computes the full twist's eigenvalue on each block. The second reads the Casimir off that eigenvalue and shows that it can be read in only one way.</p>
+<p><em>The full twist as a product.</em> Write <code class="language-math math-inline">\delta_k = \sigma_0\sigma_1\cdots\sigma_{k-1}</code> for the ascending run, so that <code class="language-math math-inline">\Delta^2 = \delta_{n-1}^{\,n}</code>, and let <code class="language-math math-inline">L_0 = 1</code>, <code class="language-math math-inline">L_{k+1} = \sigma_k L_k \sigma_k</code> be the multiplicative Jucys–Murphy elements. Unwinding the recursion, <code class="language-math math-inline">L_k</code> is the word <code class="language-math math-inline">\sigma_{k-1}\cdots\sigma_0 \cdot \sigma_0\cdots\sigma_{k-1}</code>, a descending run followed by <code class="language-math math-inline">\delta_k</code>. One braid move, <code class="language-math math-inline">\sigma_{m+1}\sigma_m\sigma_{m+1} = \sigma_m\sigma_{m+1}\sigma_m</code>, lets a descending run pass through <code class="language-math math-inline">\delta_m</code>. An induction on <code class="language-math math-inline">n</code> built on that move gives <code class="language-math math-inline">L_0 L_1 \cdots L_{n-1} = \delta_{n-1}^{\,n}</code>. Only the braid and far-commutation relations enter, not the quadratic Hecke relation.</p>
+<p><em>The eigenvalue on a block.</em> On the seminormal module of <code class="language-math math-inline">\lambda \vdash n</code>, whose basis is indexed by standard tableaux <code class="language-math math-inline">T</code>, each <code class="language-math math-inline">L_k</code> is diagonal: it multiplies the basis vector of <code class="language-math math-inline">T</code> by <code class="language-math math-inline">q^{2\,\mathrm{ct}}</code>, where <code class="language-math math-inline">\mathrm{ct}</code> is the content of the box of <code class="language-math math-inline">T</code> that holds <code class="language-math math-inline">k+1</code> [@ram1997]. The product <code class="language-math math-inline">L_0 \cdots L_{n-1}</code> is therefore diagonal with entry <code class="language-math math-inline">q^{2\sum_k \mathrm{ct}_T(k+1)}</code>. As <code class="language-math math-inline">k</code> runs from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">n-1</code>, the box holding <code class="language-math math-inline">k+1</code> visits every box of <code class="language-math math-inline">\lambda</code> exactly once, whatever <code class="language-math math-inline">T</code> is. So every entry is <code class="language-math math-inline">q^{2c(\lambda)}</code>, and the full twist is that scalar. If the full twist were also the scalar <code class="language-math math-inline">q^a</code>, comparing one diagonal entry would give <code class="language-math math-inline">q^a = q^{2c(\lambda)}</code>. There is such an entry, because every diagram has at least one standard tableau. Then <code class="language-math math-inline">q^{a - 2c(\lambda)} = 1</code>, and since <code class="language-math math-inline">q</code> is not a root of unity, <code class="language-math math-inline">a = 2c(\lambda)</code>.</p>
+<p><em>Reading the Casimir off the eigenvalue.</em> Because <code class="language-math math-inline">|\lambda|</code> is the number of boxes, <code class="language-math math-inline">C(\lambda) - 4|\lambda| = 2c(\lambda)</code> term by term. So <code class="language-math math-inline">q^{C(\lambda) - 4|\lambda|} = q^{2c(\lambda)}</code>, and <code class="language-math math-inline">C</code> is a full-twist Casimir (item 1). Now suppose <code class="language-math math-inline">C'</code> is another one. On a diagram with at most four rows, <code class="language-math math-inline">q^{C'(\lambda) - 4|\lambda|}</code> and <code class="language-math math-inline">q^{C(\lambda) - 4|\lambda|}</code> both equal <code class="language-math math-inline">q^{2c(\lambda)}</code>. In the group of units this gives <code class="language-math math-inline">q^{C'(\lambda) - C(\lambda)} = 1</code>. If the exponent were a nonzero integer <code class="language-math math-inline">m</code>, then <code class="language-math math-inline">q^{|m|} = 1</code>, against the assumption that no positive power of <code class="language-math math-inline">q</code> is <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">C'(\lambda) = C(\lambda)</code> (item 2). For <code class="language-math math-inline">C + k</code> with <code class="language-math math-inline">k \ne 0</code>, the exponent is <code class="language-math math-inline">k</code>, and this fails already on the empty diagram.</p>
+<p><em>The difference law.</em> When <code class="language-math math-inline">|\lambda| = |\mu|</code>, the size terms <code class="language-math math-inline">4|\lambda|</code> and <code class="language-math math-inline">4|\mu|</code> cancel in <code class="language-math math-inline">C(\lambda) - C(\mu)</code>, which leaves twice the difference of the content sums (item 3).</p>
+<p>The content of the proposition is in item 2. The difference law of item 3 holds for every function <code class="language-math math-inline">2c(\lambda) + f(|\lambda|)</code> at every <code class="language-math math-inline">q</code>. Fixing the Casimir by the full twist's eigenvalue leaves exactly one admissible function, the classical <code class="language-math math-inline">\langle \lambda, \lambda + 2\rho \rangle</code>. The operator half is over a field, because the seminormal matrices divide by <code class="language-math math-inline">q</code>-integers. The Casimir half needs only a commutative ring with <code class="language-math math-inline">q</code> a unit.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:uqsu4-casimir-from-full-twist</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>The full twist is the product of the Jucys--Murphy elements, which the seminormal form diagonalises</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.UqSU4CasimirFromFullTwist.uqSU4_casimir_from_full_twist</dd>
+<dt>text</dt><dd>uqsu4-casimir-from-full-twist-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

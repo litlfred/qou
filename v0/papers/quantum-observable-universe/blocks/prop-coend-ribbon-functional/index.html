@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:coend-ribbon-functional</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coend-ribbon-functional",
+  "kind": "proposition",
+  "title": "The ribbon twist as a cocentral functional on the coend",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+    "papers/quantum-observable-universe/blocks/prop-self-dual-loop-sign"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/lyubashenko1995",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "coend",
+    "co-ribbon",
+    "reconstruction",
+    "twist",
+    "framing",
+    "post-transcription"
+  ],
+  "text": "coend-ribbon-functional.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:coend-ribbon-functional</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:coend-ribbon-functional">en/quantum-observable-universe/#prop:coend-ribbon-functional</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.1.17</span> <strong>The ribbon twist as a cocentral functional on the coend.</strong> Let <code class="language-math math-inline">\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}</code> be a transcription of a ribbon category into finitely generated projective modules over a commutative ring <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">A_\tau = \mathrm{Coend}(\tau) = \int^{X} \tau(X)^{*} \otimes \tau(X)</code>, with universal maps <code class="language-math math-inline">\iota_X \colon \tau(X)^{*} \otimes \tau(X) \to A_\tau</code>. Then <code class="language-math math-inline">A_\tau</code> is a dual-quasitriangular (co-ribbon) Hopf algebra with universal form <code class="language-math math-inline">r \colon A_\tau \otimes A_\tau \to R</code>. Each <code class="language-math math-inline">\tau(X)</code> is a right <code class="language-math math-inline">A_\tau</code>-comodule through</p>
+<pre><code class="language-math math-display">\delta_X = (\mathrm{id}_X \otimes \iota_X) \circ (\mathrm{id}_X \otimes \mathrm{coev}_X) \colon \tau(X) \to \tau(X) \otimes \tau(X)^{*} \otimes \tau(X) \to \tau(X) \otimes A_\tau,</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{coev}_X \colon R \to \tau(X)^{*} \otimes \tau(X)</code>. Write <code class="language-math math-inline">\delta_X(x) = x_{(0)} \otimes x_{(1)}</code>, and take the braiding to act on comodules by <code class="language-math math-inline">c_{X,Y}(x \otimes y) = y_{(0)} \otimes x_{(0)}\, r(x_{(1)}, y_{(1)})</code>. The following are proved in <span class="cite" data-keys="majid1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/majid1995/">Majid 1995</a>]</span>, Ch. 9; see also <span class="cite" data-keys="lyubashenko1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lyubashenko1995/">Lyubashenko 1995</a>]</span>.</p>
+<ol>
+<li><strong>(Endomorphisms.)</strong> The rule <code class="language-math math-inline">\varphi \mapsto \bigl((\mathrm{id} \otimes \varphi) \circ \delta_X\bigr)_X</code> is an isomorphism from the algebra of functionals <code class="language-math math-inline">A_\tau \to R</code> under convolution to the algebra of natural endomorphisms of <code class="language-math math-inline">\tau</code>. If <code class="language-math math-inline">\varphi</code> is <em>cocentral</em>, <code class="language-math math-inline">\varphi(a_{(1)})\, a_{(2)} = a_{(1)}\, \varphi(a_{(2)})</code>, each component is a comodule map. When <code class="language-math math-inline">\mathbf{C}</code> is recovered as the comodules of <code class="language-math math-inline">A_\tau</code> (Tannaka reconstruction: <code class="language-math math-inline">R</code> a field, <code class="language-math math-inline">\mathbf{C}</code> abelian, <code class="language-math math-inline">\tau</code> exact and faithful), the natural endomorphisms of <code class="language-math math-inline">\mathrm{Id}_{\mathbf{C}}</code> correspond to the cocentral functionals. Cocentrality is what makes the components comodule maps. Naturality alone does not.</li>
+<li><strong>(Twist.)</strong> Under this correspondence a twist <code class="language-math math-inline">\theta</code> of <code class="language-math math-inline">\mathbf{C}</code> is a convolution-invertible cocentral functional <code class="language-math math-inline">\tau_\theta</code> with <code class="language-math math-inline">\theta_X = (\mathrm{id}_X \otimes \tau_\theta) \circ \delta_X</code>.</li>
+<li><strong>(Balancing and duality.)</strong> The balancing axiom <code class="language-math math-inline">\theta_{X \otimes Y} = c_{Y,X} c_{X,Y} (\theta_X \otimes \theta_Y)</code> holds exactly when
+<pre><code class="language-math math-display">\tau_\theta(ab) = r(b_{(1)}, a_{(1)})\, r(a_{(2)}, b_{(2)})\, \tau_\theta(a_{(3)})\, \tau_\theta(b_{(3)}),</code></pre>
+that is, when <code class="language-math math-inline">\tau_\theta</code> is multiplicative up to the double-braiding form <code class="language-math math-inline">r_{21} * r</code>. The duality axiom <code class="language-math math-inline">\theta_{X^{*}} = (\theta_X)^{*}</code> holds exactly when <code class="language-math math-inline">\tau_\theta \circ S = \tau_\theta</code>.</li>
+<li><strong>(After transcription.)</strong> If <code class="language-math math-inline">A_\tau</code> is paired with a ribbon Hopf algebra <code class="language-math math-inline">U</code> (for example <code class="language-math math-inline">\mathcal{O}_q(G)</code> with <code class="language-math math-inline">U_q(\mathfrak{g})</code>), then <code class="language-math math-inline">\tau_\theta(a) = \langle a, v \rangle</code>, where <code class="language-math math-inline">v</code> is the central ribbon element by which <code class="language-math math-inline">\theta</code> acts and <code class="language-math math-inline">u v^{-1}</code> is the pivotal element, with <code class="language-math math-inline">u</code> the Drinfeld element <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>.</li>
+</ol>
+<p><em>Caveats.</em> Before transcription there is no <code class="language-math math-inline">R</code>-module coend. The coend <code class="language-math math-inline">\int^{X} X^{*} \otimes X</code> then lives in <code class="language-math math-inline">\mathrm{Ind}(\mathbf{C})</code> as a braided Hopf algebra (Majid's braided group, <span class="cite" data-keys="majid1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/majid1995/">Majid 1995</a>]</span> Ch. 10; <span class="cite" data-keys="lyubashenko1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lyubashenko1995/">Lyubashenko 1995</a>]</span>). There the double braiding is part of the structure rather than a form on <code class="language-math math-inline">A_\tau</code>, and items 1–4 are statements about the transcribed shadow. When <code class="language-math math-inline">X</code> is identified with <code class="language-math math-inline">X^{*}</code> through a self-duality with snake sign <code class="language-math math-inline">\nu</code>, the coevaluation written through that identification picks up the factor <code class="language-math math-inline">\nu</code>. With qou's symplectic choice <code class="language-math math-inline">\nu = -1</code>, this sign enters the pairing used to write matrix coefficients of <code class="language-math math-inline">X</code> and hence every formula for <code class="language-math math-inline">\tau_\theta</code> on them, as in the loop value <code class="language-math math-inline">-\nu(A^2 + A^{-2})</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:self-dual-loop-sign">self-dual loop sign</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:coend-ribbon-functional</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The ribbon twist as a cocentral functional on the coend</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/prop-full-twist-twists</li><li>papers/quantum-observable-universe/blocks/prop-self-dual-loop-sign</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/majid1995</li><li>references/lyubashenko1995</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>coend</li><li>co-ribbon</li><li>reconstruction</li><li>twist</li><li>framing</li><li>post-transcription</li></ul></dd>
+<dt>text</dt><dd>coend-ribbon-functional.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

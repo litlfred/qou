@@ -22,23 +22,27 @@
   ],
   "label": "rem:trace-monoid-braid-words",
   "kind": "remark",
-  "title": "Braid words as a partially commutative monoid",
+  "title": "Braid words, the braid relation, and the causal reading",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site",
   "cites": [
     "references/cartier-foata1969",
     "references/mazurkiewicz1977",
     "references/diekert-rozenberg1995",
     "references/garside1969",
-    "references/elrifai-morton1994"
+    "references/elrifai-morton1994",
+    "references/bjorner-brenti2005",
+    "references/johnstone2002"
   ],
   "tags": [
     "braid",
     "concurrency",
     "trace-monoid",
-    "temporal-braiding"
+    "temporal-braiding",
+    "weak-order"
   ],
   "text": "trace-monoid-braid-words.md",
   "provenance": "authored"
@@ -75,10 +79,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-trace-monoid-braid-words</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:trace-monoid-braid-words">en/quantum-observable-universe/#rem:trace-monoid-braid-words</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.1.18</span> <strong>Braid words as a partially commutative monoid.</strong> The temporal-braiding axiom of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> orders braid words. Generators <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\sigma_j</code> with <code class="language-math math-inline">|i - j| \geq 2</code> act on disjoint strands and commute. Words in the generators modulo these far-commutation relations alone form a free partially commutative monoid, the <em>trace monoid</em> of concurrency theory <span class="cite cite-unresolved" data-keys="cartier-foata1969 mazurkiewicz1977 diekert-rozenberg1995">[cartier-foata1969; mazurkiewicz1977; diekert-rozenberg1995]</span>. In it, two words are equal exactly when they differ by reordering independent letters, that is, events on disjoint strands. Its Cartier–Foata normal form writes each element uniquely as a sequence of <em>steps</em>. Each step is a set of pairwise commuting letters, and each letter of a step depends on some letter of the step before it. So the normal form is the canonical layering of a history into rounds of simultaneous events.</p>
-<p>The positive braid monoid <code class="language-math math-inline">B_n^{+}</code> is the quotient of this trace monoid by the braid relations <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i = \sigma_{i+1}\sigma_i\sigma_{i+1}</code>. These relations identify two different orderings of three dependent crossings, so <code class="language-math math-inline">B_n^{+}</code> is not itself a trace monoid. Its canonical layering is the Garside left-greedy normal form, in which each layer is a simple braid, a divisor of the half twist <span class="cite cite-unresolved" data-keys="garside1969 elrifai-morton1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garside1969/">Garside 1969</a>; elrifai-morton1994]</span>.</p>
+<p><span class="fa-block-kind">Remark I.1.22</span> <strong>Braid words, the braid relation, and the causal reading.</strong> The temporal-braiding axiom of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> orders braid words. Generators <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\sigma_j</code> with <code class="language-math math-inline">|i - j| \geq 2</code> act on disjoint strands and commute. Words in the generators modulo these far-commutation relations alone form the trace monoid <code class="language-math math-inline">M(\Sigma, I)</code> of <a href="../../../../../en/quantum-observable-universe/#prop:trace-prefix-causal-site">the causal-site proposition</a>, with <code class="language-math math-inline">\Sigma = \{\sigma_1, \dots, \sigma_{n-1}\}</code> and <code class="language-math math-inline">I = \{(\sigma_i, \sigma_j) : |i - j| \geq 2\}</code> <span class="cite" data-keys="cartier-foata1969 mazurkiewicz1977 diekert-rozenberg1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cartier-foata1969/">Cartier and Foata 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mazurkiewicz1977/">Mazurkiewicz 1977</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diekert-rozenberg1995/">Diekert and Rozenberg 1995</a>]</span>. Two words are equal in it exactly when they differ by reordering independent letters, that is, events on disjoint strands. Its Cartier–Foata normal form writes each trace uniquely as a sequence of <em>steps</em>. Each step is a set of pairwise independent letters, and each letter of a step depends on some letter of the step before it. So the normal form is the canonical layering of a history into rounds of simultaneous events.</p>
+<p><em>Reading.</em> Independent letters may be read as <em>spacelike</em> events: neither is a prefix of a history that must contain the other. A prefix <code class="language-math math-inline">u \leq w</code> is then a causally closed past of the history <code class="language-math math-inline">w</code>, and a sheaf <code class="language-math math-inline">F</code> for <code class="language-math math-inline">J_{CF}</code> assigns states to pasts. Part 4 of the proposition reads: a state on the union of two pasts is exactly a pair of states that agree on the common past, and there is exactly one state of the empty history. This is a reading only; the proposition is a statement about trace monoids.</p>
+<p><em>The braid relation is not imposed.</em> The positive braid monoid <code class="language-math math-inline">B_n^{+}</code> is the quotient of <code class="language-math math-inline">M(\Sigma, I)</code> by the braid relations <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i = \sigma_{i+1}\sigma_i\sigma_{i+1}</code>, so <code class="language-math math-inline">M(\Sigma, I)</code> maps onto <code class="language-math math-inline">B_n^{+}</code>. These relations identify two orderings of three dependent crossings, so <code class="language-math math-inline">B_n^{+}</code> is not a trace monoid. Its canonical layering is the Garside left-greedy normal form, in which each layer is a simple braid, a divisor of the half twist <span class="cite" data-keys="garside1969 elrifai-morton1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garside1969/">Garside 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/elrifai-morton1994/">El-Rifai and Morton 1994</a>]</span>.</p>
+<p>The argument of the proposition needs the trace monoid, and it fails for <code class="language-math math-inline">B_3^{+}</code>. There the prefixes of the half twist <code class="language-math math-inline">\Delta_3 = \sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2</code> are</p>
+<pre><code class="language-math math-display">[1, \Delta_3] = \{1,\ \sigma_1,\ \sigma_2,\ \sigma_1\sigma_2,\ \sigma_2\sigma_1,\ \Delta_3\},</code></pre>
+<p>a hexagon, isomorphic to the weak order on <code class="language-math math-inline">S_3</code> <span class="cite" data-keys="bjorner-brenti2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bjorner-brenti2005/">Björner and Brenti 2005</a>]</span>. It contains the non-distributive pentagon <code class="language-math math-inline">N_5 = \{1, \sigma_2, \sigma_2\sigma_1, \sigma_1, \Delta_3\}</code>. The only prefixes of <code class="language-math math-inline">\sigma_2\sigma_1</code> are <code class="language-math math-inline">1</code>, <code class="language-math math-inline">\sigma_2</code> and <code class="language-math math-inline">\sigma_2\sigma_1</code>, and the least common extension of <code class="language-math math-inline">\sigma_1</code> and <code class="language-math math-inline">\sigma_2</code> is <code class="language-math math-inline">\Delta_3</code>. Hence</p>
+<pre><code class="language-math math-display">(\sigma_1 \vee \sigma_2) \wedge \sigma_2\sigma_1 = \Delta_3 \wedge \sigma_2\sigma_1 = \sigma_2\sigma_1, \qquad (\sigma_1 \wedge \sigma_2\sigma_1) \vee (\sigma_2 \wedge \sigma_2\sigma_1) = 1 \vee \sigma_2 = \sigma_2.</code></pre>
+<p>In sheaf terms, the sieve generated by <code class="language-math math-inline">\sigma_1</code> and <code class="language-math math-inline">\sigma_2</code> would cover <code class="language-math math-inline">\Delta_3</code>. Its pullback to <code class="language-math math-inline">\sigma_2\sigma_1</code> is <code class="language-math math-inline">\{1, \sigma_2\}</code>, whose join is <code class="language-math math-inline">\sigma_2 \neq \sigma_2\sigma_1</code>. So the finite-join coverage is not stable under pullback on <code class="language-math math-inline">B_3^{+}</code>.</p>
+<p><em>Points of the topos (cited).</em> In each <code class="language-math math-inline">\downarrow w</code>, every prefix is the join of the join-irreducible prefixes below it. A join-irreducible prefix is a <em>prime</em> trace, one with a single maximal occurrence. A prime trace <code class="language-math math-inline">p</code> is covered only by sieves that contain <code class="language-math math-inline">p</code>, so the topology induced on prime traces is trivial. The comparison lemma <span class="cite" data-keys="johnstone2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/johnstone2002/">Johnstone 2002</a>, Theorem C2.2.3]</span> then gives</p>
+<pre><code class="language-math math-display">\mathrm{Sh}(\mathcal{B}_+, J_{CF}) \;\simeq\; [\mathcal{P}^{\mathrm{op}}, \mathbf{Set}],</code></pre>
+<p>where <code class="language-math math-inline">\mathcal{P}</code> is the full subcategory of prime traces. We cite this equivalence and do not prove it here.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md</a>.</p>
@@ -86,11 +99,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:trace-monoid-braid-words</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Braid words as a partially commutative monoid</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
-<dt>cites</dt><dd><ul><li>references/cartier-foata1969</li><li>references/mazurkiewicz1977</li><li>references/diekert-rozenberg1995</li><li>references/garside1969</li><li>references/elrifai-morton1994</li></ul></dd>
-<dt>tags</dt><dd><ul><li>braid</li><li>concurrency</li><li>trace-monoid</li><li>temporal-braiding</li></ul></dd>
+<dt>title</dt><dd>Braid words, the braid relation, and the causal reading</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site</dd>
+<dt>cites</dt><dd><ul><li>references/cartier-foata1969</li><li>references/mazurkiewicz1977</li><li>references/diekert-rozenberg1995</li><li>references/garside1969</li><li>references/elrifai-morton1994</li><li>references/bjorner-brenti2005</li><li>references/johnstone2002</li></ul></dd>
+<dt>tags</dt><dd><ul><li>braid</li><li>concurrency</li><li>trace-monoid</li><li>temporal-braiding</li><li>weak-order</li></ul></dd>
 <dt>text</dt><dd>trace-monoid-braid-words.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

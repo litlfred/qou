@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:haar-integral-hypotheses</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:haar-integral-hypotheses",
+  "kind": "remark",
+  "title": "When a Haar integral exists",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
+  "cites": [
+    "references/larson-sweedler1969",
+    "references/sweedler1969",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "haar-integral",
+    "cosemisimple",
+    "root-of-unity",
+    "pre-transcription"
+  ],
+  "text": "haar-integral-hypotheses.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:haar-integral-hypotheses</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:haar-integral-hypotheses">en/quantum-observable-universe/#rem:haar-integral-hypotheses</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark I.1.23</span> <strong>When a Haar integral exists.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">definition of a quantum universe</a> takes the Haar integral <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> as part of the data. Nothing in the other axioms produces one. Before transcription there is no ground ring in which to ask whether a functional is normalised or invariant, so its existence is a hypothesis.</p>
+<p>After transcription the question becomes classical. Let <code class="language-math math-inline">A</code> be a Hopf algebra over a field <code class="language-math math-inline">k</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">A</code> is finite-dimensional, a nonzero integral exists, and it is unique up to scalar <span class="cite" data-keys="larson-sweedler1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/larson-sweedler1969/">Larson and Sweedler 1969</a>]</span>.</li>
+<li>A normalised two-sided integral, <code class="language-math math-inline">\int_A 1 = 1</code>, exists exactly when <code class="language-math math-inline">A</code> is cosemisimple, that is, a direct sum of simple subcoalgebras <span class="cite" data-keys="sweedler1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sweedler1969/">Sweedler 1969</a>]</span>. For a coordinate algebra this is the Peter–Weyl decomposition <code class="language-math math-inline">A \cong \bigoplus_j V_j^{*} \otimes V_j</code>. The Haar integral is then the projection onto the summand of the trivial comodule.</li>
+<li>For the quantum coordinate algebras <code class="language-math math-inline">\mathcal{O}_q(G)</code> with <code class="language-math math-inline">q</code> not a root of unity, <code class="language-math math-inline">A</code> is cosemisimple and the Haar functional exists <span class="cite" data-keys="klimyk-schmudgen1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. This is the generic-<code class="language-math math-inline">q</code> case after transcription.</li>
+<li>At a root of unity, <code class="language-math math-inline">\mathcal{O}_q(G)</code> is not cosemisimple. Its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined.</li>
+</ul>
+<p>So the Haar integral, and the convolution action <code class="language-math math-inline">\triangleright_X</code> built from it, are available at generic <code class="language-math math-inline">q</code> after transcription and fail at roots of unity. Statements that use <code class="language-math math-inline">\int_A</code> carry this hypothesis. The <a href="../../../../../en/quantum-observable-universe/#cor:closed-diagram-frame-coinvariant">closed-diagram coinvariance</a> does not use it.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:haar-integral-hypotheses</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>When a Haar integral exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
+<dt>cites</dt><dd><ul><li>references/larson-sweedler1969</li><li>references/sweedler1969</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>haar-integral</li><li>cosemisimple</li><li>root-of-unity</li><li>pre-transcription</li></ul></dd>
+<dt>text</dt><dd>haar-integral-hypotheses.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

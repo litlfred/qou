@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:trace-prefix-causal-site</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:trace-prefix-causal-site",
+  "kind": "proposition",
+  "title": "Prefixes of traces form a causal site",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site"
+  ],
+  "cites": [
+    "references/cartier-foata1969",
+    "references/diekert1990",
+    "references/diekert-rozenberg1995",
+    "references/birkhoff1937",
+    "references/nielsen-plotkin-winskel1981",
+    "references/johnstone2002"
+  ],
+  "tags": [
+    "trace-monoid",
+    "concurrency",
+    "distributive-lattice",
+    "grothendieck-topology",
+    "sheaf",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0PrefixCausalSite.PrefixPresheaf.isJoinSheaf_iff",
+  "text": "trace-prefix-causal-site.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:trace-prefix-causal-site</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:trace-prefix-causal-site">en/quantum-observable-universe/#prop:trace-prefix-causal-site</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.1.21</span> <strong>Prefixes of traces form a causal site.</strong> Let <code class="language-math math-inline">\Sigma</code> be a finite alphabet and <code class="language-math math-inline">I \subseteq \Sigma \times \Sigma</code> a symmetric, irreflexive <em>independence</em> relation. The <em>trace monoid</em> <code class="language-math math-inline">M = M(\Sigma, I)</code> is the free monoid on <code class="language-math math-inline">\Sigma</code> modulo the relations <code class="language-math math-inline">ab = ba</code> for <code class="language-math math-inline">(a, b) \in I</code>; its elements are <em>traces</em>. Write <code class="language-math math-inline">u \leq w</code>, and call <code class="language-math math-inline">u</code> a <em>prefix</em> of <code class="language-math math-inline">w</code>, when <code class="language-math math-inline">uv = w</code> for some <code class="language-math math-inline">v \in M</code>, and write <code class="language-math math-inline">\downarrow w = \{u : u \leq w\}</code>.</p>
+<ol>
+<li>
+<p><strong>(Monoid.)</strong> <code class="language-math math-inline">M</code> is left and right cancellative and has no units other than <code class="language-math math-inline">1</code>. The prefix relation is a partial order, and any two traces <code class="language-math math-inline">u, w</code> have a greatest common prefix <code class="language-math math-inline">u \wedge w</code>.</p>
+</li>
+<li>
+<p><strong>(Prefix lattices.)</strong> For each trace <code class="language-math math-inline">w</code>, <code class="language-math math-inline">\downarrow w</code> is a finite distributive lattice. It is isomorphic to the lattice of order ideals of the <em>dependence poset</em> of <code class="language-math math-inline">w</code> (the letter occurrences of <code class="language-math math-inline">w</code>, each below every later occurrence of a dependent letter). Its meet is <code class="language-math math-inline">\wedge</code> and its join <code class="language-math math-inline">u_1 \vee u_2</code> is the least common extension of <code class="language-math math-inline">u_1</code> and <code class="language-math math-inline">u_2</code> inside <code class="language-math math-inline">w</code>.</p>
+</li>
+<li>
+<p><strong>(Causal coverage.)</strong> Let <code class="language-math math-inline">\mathcal{B}_+</code> be the category with one object for each trace and one arrow <code class="language-math math-inline">u \to w</code> exactly when <code class="language-math math-inline">u \leq w</code>. A sieve on <code class="language-math math-inline">w</code> is a down-closed subset of <code class="language-math math-inline">\downarrow w</code>. Declare that a sieve <code class="language-math math-inline">S</code> on <code class="language-math math-inline">w</code> <em>covers</em> <code class="language-math math-inline">w</code>, written <code class="language-math math-inline">S \in J_{CF}(w)</code>, when <code class="language-math math-inline">S</code> contains finitely many traces <code class="language-math math-inline">u_1, \dots, u_p</code> with <code class="language-math math-inline">u_1 \vee \dots \vee u_p = w</code> in <code class="language-math math-inline">\downarrow w</code>. Then <code class="language-math math-inline">J_{CF}</code> is a Grothendieck topology on <code class="language-math math-inline">\mathcal{B}_+</code>. In particular the empty family covers the empty trace <code class="language-math math-inline">1</code>.</p>
+</li>
+<li>
+<p><strong>(Sheaves.)</strong> A presheaf <code class="language-math math-inline">F : \mathcal{B}_+^{\mathrm{op}} \to \mathbf{Set}</code> is a <code class="language-math math-inline">J_{CF}</code>-sheaf if and only if</p>
+<ul>
+<li><code class="language-math math-inline">F(1)</code> is a singleton, and</li>
+<li>for all prefixes <code class="language-math math-inline">u_1, u_2</code> of a common trace <code class="language-math math-inline">w</code>, restriction gives a bijection
+<pre><code class="language-math math-display">F(u_1 \vee u_2) \;\xrightarrow{\ \cong\ }\; F(u_1) \times_{F(u_1 \wedge u_2)} F(u_2).</code></pre>
+</li>
+</ul>
+<p>In particular every <code class="language-math math-inline">J_{CF}</code>-sheaf has a unique initial state: <code class="language-math math-inline">F(1)</code> is a point.</p>
+</li>
+</ol>
+<p>The sheaf condition thus needs only two pieces at a time, but it must hold for <em>all</em> pairs of prefixes of a common trace, not only for single letters.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:trace-prefix-causal-site</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Prefixes of traces form a causal site</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-trace-prefix-causal-site</dd>
+<dt>cites</dt><dd><ul><li>references/cartier-foata1969</li><li>references/diekert1990</li><li>references/diekert-rozenberg1995</li><li>references/birkhoff1937</li><li>references/nielsen-plotkin-winskel1981</li><li>references/johnstone2002</li></ul></dd>
+<dt>tags</dt><dd><ul><li>trace-monoid</li><li>concurrency</li><li>distributive-lattice</li><li>grothendieck-topology</li><li>sheaf</li><li>pre-transcription</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T0PrefixCausalSite.PrefixPresheaf.isJoinSheaf_iff</dd>
+<dt>text</dt><dd>trace-prefix-causal-site.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

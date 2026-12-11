@@ -1566,13 +1566,13 @@
 <td style="text-align:left"><code>tetrahedral_3d_simplicial</code></td>
 <td style="text-align:left">Conditional</td>
 <td style="text-align:left"><code>conj:bond-share-is-contact-count</code>, <code>conj:strong-charge-symmetric</code>, <code>conj:three-strand-port-cap</code>, <code>conj:linear-spectral-measure</code>, <code>conj:folded-yukawa-shell-term</code></td>
-<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A3 <code>BondShareIsContactCount</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A8 G5, isospin energy reads the bond tree; A9 <code>UqSU4CasimirOfYoungShape</code>; A15 Odd-odd N = Z sign (T → P label in the ladder)</td>
+<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A3 <code>BondShareIsContactCount</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A8 G5, isospin energy reads the bond tree; A9 <code>UqSU4CasimirOfFullTwist</code>; A15 Odd-odd N = Z sign (T → P label in the ladder)</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>nuclear_rest_mass_3d</code></td>
 <td style="text-align:left">Conditional</td>
 <td style="text-align:left"><code>conj:bond-share-is-contact-count</code>, <code>conj:strong-charge-symmetric</code>, <code>conj:three-strand-port-cap</code>, <code>conj:linear-spectral-measure</code>, <code>conj:folded-yukawa-shell-term</code></td>
-<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A3 <code>BondShareIsContactCount</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A8 G5, isospin energy reads the bond tree; A9 <code>UqSU4CasimirOfYoungShape</code>; A15 Odd-odd N = Z sign (T → P label in the ladder); D1 C3 <code>NucleonSplitScale</code> (reading R2, owner 2026-12-07); D7 Proton identity</td>
+<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A3 <code>BondShareIsContactCount</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A8 G5, isospin energy reads the bond tree; A9 <code>UqSU4CasimirOfFullTwist</code>; A15 Odd-odd N = Z sign (T → P label in the ladder); D1 C3 <code>NucleonSplitScale</code> (reading R2, owner 2026-12-07); D7 Proton identity</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>binding_contact_budget</code></td>
@@ -1743,9 +1743,9 @@
 </tr>
 <tr>
 <td style="text-align:left">A9</td>
-<td style="text-align:left"><code>UqSU4CasimirOfYoungShape</code>: Casimir difference = 2 × JM content difference</td>
-<td style="text-align:left"><code>QOU/Nuclear/UqSU4CasimirOfYoungShape.lean</code></td>
-<td style="text-align:left">Open. Open PR #12786 shows the class is vacuous as stated (<code>uqSU4_instance_twice_jm</code>); not yet restated.</td>
+<td style="text-align:left"><code>UqSU4CasimirOfFullTwist</code>: the U_q(su4) Casimir is pinned to the full-twist eigenvalue</td>
+<td style="text-align:left"><code>QOU/Nuclear/UqSU4CasimirFromFullTwist.lean</code></td>
+<td style="text-align:left">Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (<code>seminormalRep_gamma_pow</code>). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class <code>UqSU4CasimirOfYoungShape</code> (vacuous) is in fsh-guts.</td>
 <td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code></td>
 </tr>
 <tr>
@@ -5052,7 +5052,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>b014da6b8aea</code></td>
+<td style="text-align:right"><code>a94defddc959</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>
