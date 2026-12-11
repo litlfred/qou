@@ -18,9 +18,10 @@ seminormal-form input `τ(Y Y†) = Σ_λ y_λ ‖Y_λ‖²_F ≥ 0`):
 * `‖X‖² = S²` iff `X − S·1` lies in the null cone `{Y | τ(Y Y†) = 0}` of the
   form (uniqueness only up to that null cone; no non-degeneracy assumed).
 
-Not formalised: positivity itself for the Jones–Markov trace on `H_n(R,q)`, and
-the identification of the null cone at `z = q³/(q²+1)` with the blocks of shapes
-with three or more rows.
+The hypotheses are discharged at `z = q³/(q²+1)` (ordered field, `q > 1`) in
+`QOU.SchurWeyl.SeminormalRep.t_beta_hypotheses_conventionD`
+(`BraidKnotOctonion/WtraceTwistedNullCone.lean`), which also identifies the null
+cone with the joint kernel of the blocks of shapes with at most two rows.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.md
 -/

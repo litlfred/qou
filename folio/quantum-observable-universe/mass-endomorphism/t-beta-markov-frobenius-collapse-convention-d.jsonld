@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse-convention-d",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:t-beta-markov-frobenius-collapse-convention-d",
+  "kind": "proposition",
+  "title": "At $z = q^3/(q^2+1)$ the Markov trace is $\\dagger$-invariant and positive on $Y Y^\\dagger$; its null cone is the three-row part",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-t-beta-markov-frobenius-collapse-convention-d"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "markov-trace",
+    "frobenius",
+    "q-beta",
+    "min-norm",
+    "star-pairing",
+    "convention-d",
+    "trace-convention"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.SeminormalRep.t_beta_hypotheses_conventionD",
+  "text": "t-beta-markov-frobenius-collapse-convention-d.md",
+  "provenance": "authored"
+}
