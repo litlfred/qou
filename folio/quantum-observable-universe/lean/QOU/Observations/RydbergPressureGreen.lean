@@ -20,8 +20,18 @@ reciprocal law forces the ratio `2`. This file reads both degrees off one graph 
    kinetic degree is twice the potential degree exactly when `d = 3`, which is `dim su(2)`, the
    dimension of the group manifold `S³` that carries the self-square `End(V_j)`.
 
+5. *Why the Green function* (`complete_square`): if a source `J` couples linearly to a field
+   `φ` whose energy is `φᵀLφ` (the total quantum pressure, by part (c) of
+   `prop:discrete-quantum-pressure`), then the energy is `(φ − GJ)ᵀL(φ − GJ) − JᵀGJ` with
+   `G = L⁻¹`: the stationary field is `GJ` and the pair energy is the Green function. So the
+   hypothesis reduces to: charge couples linearly to a field whose energy is its total pressure.
+6. *The tetrahedral lattice is isotropic in three dimensions* (`fcc_first_moment`,
+   `fcc_second_moment`): the twelve nearest-neighbour vectors of the FCC lattice (the roots of
+   `A₃`, the edges of the tetrahedral–octahedral honeycomb) have first moment `0` and second
+   moment `8 I₃`, so its Laplacian is `4Δ` at long wavelength.
+
 The lattice asymptotics of the Green function (decay `n^(2−d)`, Watson, Joyce) are cited, not
-proved here. No measured value enters.
+proved here. Why the aether is the `A₃` lattice is not derived. No measured value enters.
 -/
 
 namespace QOU.Observations.RydbergPressureGreen
@@ -73,9 +83,10 @@ theorem greenPotential_scale (d : ℕ) (hd : 2 ≤ d) (h hi G μ mi : K) (hμ : 
 
 end Green
 
-/-- **Named hypothesis** (owner card 2026-12-11): the degree `−2` term of the Rydberg balance is
-the aether quantum pressure, and the degree `−b` term is the Green function of the same
-Laplacian in lattice dimension `dim`. So the kinetic degree is `2` and the potential degree is
+/-- **Named hypothesis** (owner cards 2026-12-11): the degree `−2` term of the Rydberg balance is
+the aether quantum pressure, and charge couples linearly to a field whose energy is its total
+quantum pressure, so (by `complete_square`) the degree `−b` term is the Green function of the
+same Laplacian in lattice dimension `dim`. So the kinetic degree is `2` and the potential degree is
 `dim − 2`. Carried as data; no instance is asserted. -/
 structure PressureGreenCoulomb where
   /-- lattice dimension of the aether at the scale of the orbit -/
@@ -103,5 +114,49 @@ theorem degrees_of_dim_three (H : PressureGreenCoulomb) (h3 : H.dim = 3) :
   have h1 := H.kinetic_eq
   have h2 := H.potential_eq
   omega
+
+section Derivation
+
+open Matrix
+
+variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- **Completing the square.** For a symmetric `L` with `L G = 1`, the energy `φᵀLφ − 2 Jᵀφ` of a
+field `φ` with a linearly coupled source `J` is `(φ − GJ)ᵀ L (φ − GJ) − Jᵀ G J` (cleared of the
+factor `½`). The stationary field is `GJ`, and the interaction energy is `−Jᵀ G J`: the pair energy
+between two sources is the Green function of `L`. -/
+theorem complete_square (L G : Matrix n n K) (hL : Lᵀ = L) (hLG : L * G = 1) (φ J : n → K) :
+    φ ⬝ᵥ (L *ᵥ φ) - 2 * (J ⬝ᵥ φ)
+      = (φ - G *ᵥ J) ⬝ᵥ (L *ᵥ (φ - G *ᵥ J)) - J ⬝ᵥ (G *ᵥ J) := by
+  set u := G *ᵥ J with hu
+  have hLu : L *ᵥ u = J := by rw [hu, mulVec_mulVec, hLG, one_mulVec]
+  have hsym : u ⬝ᵥ (L *ᵥ φ) = J ⬝ᵥ φ := by
+    rw [dotProduct_mulVec, ← hL, vecMul_transpose, hLu]
+  rw [mulVec_sub, hLu, sub_dotProduct, dotProduct_sub, dotProduct_sub, hsym,
+    dotProduct_comm φ J, dotProduct_comm u J]
+  ring
+
+end Derivation
+
+section Tetrahedral
+
+/-- The twelve nearest-neighbour vectors of the FCC lattice: the roots of `A₃`, the edges of the
+tetrahedral–octahedral honeycomb. -/
+def fccNbrs : List (Fin 3 → ℤ) :=
+  [![1, 1, 0], ![1, -1, 0], ![-1, 1, 0], ![-1, -1, 0],
+   ![1, 0, 1], ![1, 0, -1], ![-1, 0, 1], ![-1, 0, -1],
+   ![0, 1, 1], ![0, 1, -1], ![0, -1, 1], ![0, -1, -1]]
+
+/-- The FCC neighbour vectors have no drift. -/
+theorem fcc_first_moment (i : Fin 3) : (fccNbrs.map fun e => e i).sum = 0 := by
+  fin_cases i <;> decide
+
+/-- **Isotropy in three dimensions.** The second moment of the FCC neighbour vectors is `8 I₃`,
+so the twelve-neighbour Laplacian is `4Δ` at long wavelength. -/
+theorem fcc_second_moment (i j : Fin 3) :
+    (fccNbrs.map fun e => e i * e j).sum = if i = j then 8 else 0 := by
+  fin_cases i <;> fin_cases j <;> decide
+
+end Tetrahedral
 
 end QOU.Observations.RydbergPressureGreen
