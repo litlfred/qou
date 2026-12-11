@@ -742,6 +742,7 @@ export default chapter({
         "wedderburn-trace-identity-context",
         "descended-counted-once",
         "descended-level-zero",
+        "descended-level-zero-proof",
       ],
     }),
     section({
