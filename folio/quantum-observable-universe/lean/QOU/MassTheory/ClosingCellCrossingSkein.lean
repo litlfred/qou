@@ -21,10 +21,11 @@ So "one Markov step per closing triangle" and "one crossing per closing triangle
 statement. The disc reading at framing 0 is the cap, whose connected part in the `{1, σ}` basis
 is `−σ`. The trace does not fix which letter a closing cell carries. The ruled bond word
 (owner ruling 2026-12-07) is the cap `e = q − σ`, so under that ruling a closing cell carries caps
-and the per-triangle `z_D` is the crossing reading, off by exactly `q²`. Ring-first: `q⁻¹` enters as `qi` with `q·qi = 1`, and nothing is divided.
+and the per-triangle `z_D` is the crossing reading, off by exactly `q²`. Ring-first: `q⁻¹` enters as `qi` with `q·qi = 1`, and nothing is divided. The trace is a plain
+function `τ : A → K` with the two linearity facts used (subtraction, and scalars through
+`algebraMap`), so the file stays at stage T2 (no linear-map bundle).
 -/
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory.ClosingCellCrossingSkein
@@ -33,33 +34,41 @@ variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- The cap in terms of the crossing: under `σ = q·1 − e` and `τ 1 = 1`, `τ e = q − τ σ`. -/
 theorem trace_cap_eq_split_sub_crossing {q : K} {σ e : A} (hσ : σ = algebraMap K A q - e)
-    (τ : A →ₗ[K] K) (h1 : τ 1 = 1) : τ e = q - τ σ := by
+    (τ : A → K)
+    (hsub : ∀ x y : A, τ (x - y) = τ x - τ y) (hsc : ∀ c : K, τ (algebraMap K A c) = c * τ 1)
+    (h1 : τ 1 = 1) : τ e = q - τ σ := by
   have : τ σ = q - τ e := by
-    rw [hσ, map_sub, Algebra.algebraMap_eq_smul_one, map_smul, h1, smul_eq_mul, mul_one]
+    rw [hσ, hsub, hsc, h1, mul_one]
   rw [this]; ring
 
 /-- **The closing-cell residue.** With `q·qi = 1`, loop value `τ e · (q + qi) = 1` (that is,
 `τ e = 1/[2]`) and `σ = q·1 − e`: the crossing's value is `q²` times the cap's. -/
 theorem trace_crossing_eq_qsq_trace_cap {q qi : K} (hq : q * qi = 1) {σ e : A}
-    (hσ : σ = algebraMap K A q - e) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hσ : σ = algebraMap K A q - e) (τ : A → K)
+    (hsub : ∀ x y : A, τ (x - y) = τ x - τ y) (hsc : ∀ c : K, τ (algebraMap K A c) = c * τ 1)
+    (h1 : τ 1 = 1)
     (hloop : τ e * (q + qi) = 1) : τ σ = q ^ 2 * τ e := by
-  have hc := trace_cap_eq_split_sub_crossing hσ τ h1
+  have hc := trace_cap_eq_split_sub_crossing hσ τ hsub hsc h1
   have hs : τ σ = q - τ e := by rw [hc]; ring
   rw [hs]
   linear_combination (-q) * hloop + τ e * hq
 
 /-- The same residue in the edge-share audit's form: `τ σ · [2] = q²`. -/
 theorem trace_crossing_mul_qint_two {q qi : K} (hq : q * qi = 1) {σ e : A}
-    (hσ : σ = algebraMap K A q - e) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hσ : σ = algebraMap K A q - e) (τ : A → K)
+    (hsub : ∀ x y : A, τ (x - y) = τ x - τ y) (hsc : ∀ c : K, τ (algebraMap K A c) = c * τ 1)
+    (h1 : τ 1 = 1)
     (hloop : τ e * (q + qi) = 1) : τ σ * (q + qi) = q ^ 2 := by
-  rw [trace_crossing_eq_qsq_trace_cap hq hσ τ h1 hloop]
+  rw [trace_crossing_eq_qsq_trace_cap hq hσ τ hsub hsc h1 hloop]
   linear_combination q ^ 2 * hloop
 
 /-- The crossing's value is the convention-D Markov parameter: `τ σ · (q² + 1) = q³`. -/
 theorem trace_crossing_zD {q qi : K} (hq : q * qi = 1) {σ e : A}
-    (hσ : σ = algebraMap K A q - e) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hσ : σ = algebraMap K A q - e) (τ : A → K)
+    (hsub : ∀ x y : A, τ (x - y) = τ x - τ y) (hsc : ∀ c : K, τ (algebraMap K A c) = c * τ 1)
+    (h1 : τ 1 = 1)
     (hloop : τ e * (q + qi) = 1) : τ σ * (q ^ 2 + 1) = q ^ 3 := by
-  have h := trace_crossing_mul_qint_two hq hσ τ h1 hloop
+  have h := trace_crossing_mul_qint_two hq hσ τ hsub hsc h1 hloop
   linear_combination q * h + (-(τ σ)) * hq
 
 end QOU.MassTheory.ClosingCellCrossingSkein
