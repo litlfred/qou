@@ -22,7 +22,7 @@ theorem hasDerivAt_clausen_diff {θ : ℝ} (h0 : 0 < θ) (h2 : θ < π) :
   have hd1 := QOU.Knot.hasDerivAt_clausen h0 (by linarith)
   have hshift : HasDerivAt (fun s : ℝ => s + π) 1 θ := (hasDerivAt_id θ).add_const π
   have hd2 := (QOU.Knot.hasDerivAt_clausen (θ := θ + π) (by linarith) (by linarith)).comp θ hshift
-  have hcomb := hd1.sub (by simpa using hd2)
-  convert hcomb using 1; ring
+  have hcomb := hd1.sub hd2
+  exact hcomb.congr_deriv (by ring)
 
 end QOU.Knot.WhiteheadSaddle

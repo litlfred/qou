@@ -50,7 +50,8 @@ theorem sum_kashaevProd_le_split {N w : ℕ} (hN : 6 ≤ N) (hw1 : 6 * w ≤ 5 *
       (Nat.zero_le w) (show w ≤ N by omega)
     have s2 := Finset.sum_Ico_consecutive (fun k => kashaevProd N k)
       (show w ≤ 5 * N / 6 + 1 by omega) (show 5 * N / 6 + 1 ≤ N by omega)
-    rw [e2, Finset.range_eq_Ico]
+    rw [e2]
+    simp only [Finset.range_eq_Ico]
     linarith [s1, s2]
   rw [hsplit]
   have hbelow : ∑ k ∈ Finset.range w, kashaevProd N k ≤ (w : ℝ) * max 1 (kashaevProd N w) :=

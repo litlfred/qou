@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import QOU.Core.MobiusKernel
 
 /-!
