@@ -23,6 +23,7 @@ export default conjecture({
     },
   ],
   label: "conj:photon-threading-mass",
+  tracking: ["qou-j9b5"],
   lean: { ref: "qou:QOU.InformationTheory.photon_threading_mass", validation: "not_checked" },
   title: "Mass as photon threading cost",
   tags: [
