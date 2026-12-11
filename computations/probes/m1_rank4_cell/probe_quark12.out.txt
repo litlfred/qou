@@ -1,0 +1,2 @@
+q=1: 12-strand singlet-closure cell = -7.6246189861594  T5 exact = -7.6246189861594  diff = -3.21e-50  -> -32.230343 MeV
+q0: 12-strand singlet-closure cell = -7.6680881408332  T5 exact = -7.6680881408332  diff = -3.21e-50  -> -32.414094 MeV
