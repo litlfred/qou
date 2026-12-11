@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T20:10:48.204Z",
+  "generated": "2026-12-11T02:01:11.878Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -90,7 +90,7 @@
       "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
-      "lean": "qou:QOU.AetherParameter"
+      "lean": "qou:QOU.AetherParameterRing.aether_parameter_ring"
     },
     {
       "slug": "aether-parameter-planck",
@@ -364,18 +364,18 @@
     },
     {
       "slug": "braid-group",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Braid group and symmetric group",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:braid-group",
       "kind": "definition",
       "lean": "qou:QOU.BraidGroupData"
     },
     {
       "slug": "braid-twist-flip",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Braid involutions and holonomy",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:braid-twist-flip",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.BraidTwistFlip"
@@ -507,13 +507,22 @@
       "lean": "qou:QOU.CategoricalConnection"
     },
     {
+      "slug": "categorical-dimension",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
+    },
+    {
       "slug": "categorical-dirac-operator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "Categorical Dirac operator",
       "block": "def:categorical-dirac-operator",
       "kind": "definition",
-      "lean": "qou:QOU.CategoricalDiracOperator"
+      "lean": "qou:QOU.CategoricalDiracOperatorWithContraction"
     },
     {
       "slug": "categorical-fourier",
@@ -645,7 +654,7 @@
       "slug": "categorical-q-lie-bracket",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Non-vanishing of $d_q^2$ and jet prolongation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:categorical-q-lie-bracket",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalQLieBracket"
@@ -681,10 +690,19 @@
       "slug": "categorical-reeb-derivation",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "The algebraic layer and the Reeb derivation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:categorical-reeb-derivation",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation"
+    },
+    {
+      "slug": "categorical-trace",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
     },
     {
       "slug": "categorical-transfer-matrix",
@@ -1291,9 +1309,9 @@
     },
     {
       "slug": "discretely-self-similar",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Physical elaborations",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "The unit particle as a cohomological defect",
       "block": "def:leray-profile",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile"
@@ -1396,15 +1414,6 @@
       "block": "rem:glossary-elliptic-curve",
       "kind": "remark",
       "lean": null
-    },
-    {
-      "slug": "embeddable-knot-operator",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Carbon monoxide: heteronuclear bonding",
-      "block": "def:embeddable-knot-operator",
-      "kind": "definition",
-      "lean": "qou:QOU.Molecular.embeddableBinding"
     },
     {
       "slug": "equivariant-polarised-hodge-datum",
@@ -1624,9 +1633,9 @@
     },
     {
       "slug": "frobenius-dual-h3",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Categorical mass foundations: Markov trace and endomorphism",
       "block": "def:frobenius-dual-h3",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.frobeniusDual"
@@ -1651,9 +1660,9 @@
     },
     {
       "slug": "frobenius-self-pairing-chirality",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke-Baer-star foundation and chirality pairing",
       "block": "def:frobenius-self-pairing-chirality",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor"
@@ -3225,6 +3234,24 @@
       "lean": "qou:QOU.MathlibExt.OctonionDerivations.octMul"
     },
     {
+      "slug": "odd-dirac-operator",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
+    },
+    {
+      "slug": "odd-pair",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
+    },
+    {
       "slug": "one-dim-qou-channel",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
@@ -3631,9 +3658,9 @@
     },
     {
       "slug": "q-reeb-flow-on-color-coords",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "Seiberg--Witten residue periods and the Descartes elliptic curve",
       "block": "def:q-reeb-flow-on-color-coords",
       "kind": "definition",
       "lean": "qou:QOU.Core.QReebFlowOnColorCoords"
@@ -3802,9 +3829,9 @@
     },
     {
       "slug": "quantum-su2",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:quantum-su2",
       "kind": "definition",
       "lean": "qou:QOU.QuantumSu2"
@@ -3921,7 +3948,7 @@
       "slug": "reeb-bundle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "$q$-Deformed operators",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:reeb-bundle",
       "kind": "definition",
       "lean": "qou:QOU.ReebBundle"
@@ -3930,7 +3957,7 @@
       "slug": "reeb-charge-circle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "The algebraic layer and the Reeb derivation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:reeb-charge-circle",
       "kind": "definition",
       "lean": "qou:QOU.Core.ReebStepReadings.chargeStep"
@@ -3957,7 +3984,7 @@
       "slug": "reeb-thermal-circle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "The algebraic layer and the Reeb derivation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:reeb-thermal-circle",
       "kind": "definition",
       "lean": "qou:QOU.Core.ReebStepReadings.thermalStep"
@@ -4612,18 +4639,18 @@
     },
     {
       "slug": "su2-basis",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:su2-basis",
       "kind": "definition",
       "lean": "qou:QOU.PathIntegrals.SU2Basis"
     },
     {
       "slug": "su2-generators",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:su2-generators",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Su2Generators"
@@ -4881,6 +4908,24 @@
       "lean": "qou:QOU.Archimedean.UpQuark"
     },
     {
+      "slug": "vacuum-monoid",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "vacuum-ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "valuation",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -4918,21 +4963,12 @@
     },
     {
       "slug": "vertex-operator",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:vertex-operator",
       "kind": "definition",
-      "lean": "qou:QOU.VertexOperator"
-    },
-    {
-      "slug": "virtual-subword",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Complexity and Interpretation",
-      "block": "def:virtual-subword",
-      "kind": "definition",
-      "lean": "qou:QOU.VirtualSubword.IsVirtual"
+      "lean": "qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode"
     },
     {
       "slug": "w-boson",

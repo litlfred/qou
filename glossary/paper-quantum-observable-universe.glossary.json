@@ -89,9 +89,9 @@
     {
       "id": "aether-parameter",
       "prefLabel": "aether parameter",
-      "definition": "The **aether parameter** $q \\in \\mathrm{End}(\\mathbf{1})$ is the unique value for which $d_q$ acts as $q^{-1}d$ on horizontal forms and as $d$ on vertical forms.",
+      "definition": "The **aether parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
       "notation": "aether-parameter",
-      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameter.",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md#def:aether-parameter",
       "status": "authored"
     },
@@ -370,8 +370,8 @@
       "prefLabel": "braid group on three strands",
       "definition": "The **braid group on three strands** has the presentation: ```tex \\begin{equation}\\label{eq:braid-presentation} B_3 =\\bigl\\langle\\sigma_1,\\sigma_2 \\big| \\sigma_1\\sigma_2\\sigma_1=\\sigma_2\\sigma_1\\sigma_2\\bigr\\rangle. \\end{equation} ```",
       "notation": "braid-group",
-      "scopeNote": "Defined at def:braid-group (definition) in \"Braids and Knots\", section \"Braid group and symmetric group\"; Lean: qou:QOU.BraidGroupData.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/braid-group.md#def:braid-group",
+      "scopeNote": "Defined at def:braid-group (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.BraidGroupData.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/braid-group.md#def:braid-group",
       "status": "authored"
     },
     {
@@ -379,8 +379,8 @@
       "prefLabel": "braid involutions",
       "definition": "Let $\\mathbf{b}=(b_0,b_1,b_2)$ be the three branches of the cubic constraint — the sheets that the trefoil monodromy group $S_3\\cong D_3$, the Galois group of the cubic, permutes. The **braid involutions** are the reflections **twist** $\\sigma_1=(b_0\\,b_1)$ and **flip** $\\sigma_2=(b_1\\,b_2)$, given by the $3\\times 3$ permutation matrices ```tex \\begin{equation}\\label{eq:perm-matrices} \\sigma_1=\\begin{pmatrix} 0&1&0\\\\1&0&0\\\\0&0&1 \\end{pmatrix},\\quad \\sigma_2=\\begin{pmatrix} 1&0&0\\\\0&0&1\\\\0&1&0 \\end{pmatrix}. \\end{equation} ``` Their product is the **rotation**",
       "notation": "braid-twist-flip",
-      "scopeNote": "Defined at def:braid-twist-flip (definition) in \"Braids and Knots\", section \"Braid involutions and holonomy\"; Lean: qou:QOU.BraidsAndKnots.BraidTwistFlip.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/braid-twist-flip.md#def:braid-twist-flip",
+      "scopeNote": "Defined at def:braid-twist-flip (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.BraidsAndKnots.BraidTwistFlip.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/braid-twist-flip.md#def:braid-twist-flip",
       "status": "authored"
     },
     {
@@ -510,11 +510,20 @@
       "status": "authored"
     },
     {
+      "id": "categorical-dimension",
+      "prefLabel": "categorical dimension",
+      "definition": "an element of the [vacuum monoid](#prop:vacuum-monoid): open a strand pair from the vacuum, apply $f$ on the left strand, cross to the double dual with the pivotal structure, and close the pair. The categorical dimension of $X$ is $d_X = \\operatorname{tr}(\\mathrm{id}_X)$, the value of a single closed loop coloured by $X$.",
+      "notation": "categorical-dimension",
+      "scopeNote": "Defined at def:categorical-trace (definition) in \"Quantum Universes\", section \"Closed diagrams, traces and observers\"; Lean: qou:MathlibExt.qTrRight.",
+      "source": "folio/quantum-observable-universe/quantum-universes/categorical-trace.md#def:categorical-trace",
+      "status": "authored"
+    },
+    {
       "id": "categorical-dirac-operator",
       "prefLabel": "categorical Dirac operator",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe equipped with connection $\\nabla$, aether parameter $q$, and Reeb derivation $\\xi$. The categorical Dirac operator is the morphism",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\\mu$, and categorical connection $\\nabla \\colon A \\to A \\otimes \\Omega^1(A)$. Let $\\iota \\colon \\Omega^1(A) \\to A$ be an interior product, let $q \\in R$ be a unit, and let $N \\in \\mathrm{End}_{\\mathbf{C}}(A)$ be an endomorphism representative of $\\nabla$. The pair $$ x_+ = \\nabla \\colon A \\to A \\otimes \\Omega^1(A), \\qquad x_- = \\mu \\circ (1_A \\otimes \\iota) \\colon A \\otimes \\Omega^1(A) \\to A $$ is an odd pair, and its Laplacian on $A$ is the *Reeb term* $$ P = x_- \\circ x_+ = \\mu \\circ (1_A \\otimes \\iota) \\circ \\nabla \\in \\mathrm{End}_{\\mathbf{C}}(A), $$ the component of $\\nabla$ along $\\iota$, contracted back into the algebra. The categorical Dirac operator is the endomorphism $$ \\mathcal{D}_\\nabla = q^{-1} N + (1 - q^{-1})\\, P \\colon A \\to A . $$ Its two weights $q^{-1}$ and $1 - q^{-1}$ sum to $1$, so $\\mathcal{D}_\\nabla$ interpolates between the connection term and the Reeb term; its square $\\mathcal{D}_\\nabla^2$ is defined because both terms are endomorphisms of $A$. The definition uses only the ring $R$, the connection and the interior product: no transcription functor, gauge group or inner product.",
       "notation": "categorical-dirac-operator",
-      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperator.",
+      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperatorWithContraction.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.md#def:categorical-dirac-operator",
       "status": "authored"
     },
@@ -649,7 +658,7 @@
       "prefLabel": "$q$-deformed Lie bracket",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. The **$q$-deformed Lie bracket** on derivations of $A$ is",
       "notation": "categorical-q-lie-bracket",
-      "scopeNote": "Defined at def:categorical-q-lie-bracket (definition) in \"Quantum Observable Universes\", section \"Non-vanishing of $d_q^2$ and jet prolongation\"; Lean: qou:QOU.CategoricalQLieBracket.",
+      "scopeNote": "Defined at def:categorical-q-lie-bracket (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.CategoricalQLieBracket.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.md#def:categorical-q-lie-bracket",
       "status": "authored"
     },
@@ -685,8 +694,17 @@
       "prefLabel": "categorical Reeb derivation",
       "definition": "When $\\mathbf{C}$ is preadditive and $\\otimes$ is additive in each variable, the **categorical Reeb derivation** of $\\varphi_u$ is the difference $$ \\xi_u = \\varphi_u - \\mathrm{id}_A . $$ It kills the unit, $\\xi_u \\circ \\eta = 0$, annihilates the contact form, $\\varTheta \\circ \\xi_u = 0$, and satisfies the **twisted Leibniz rule** $$ \\xi_u \\circ \\mu = \\mu \\circ (\\xi_u \\otimes \\varphi_u) + \\mu \\circ (\\mathrm{id}_A \\otimes \\xi_u), $$ which is the shape of a $q$-difference operator. Its iterates are $\\varphi_u^{k} = (\\mathrm{id}_A + \\xi_u)^{k} = \\varphi_{u^k}$. When a period is needed, it is the order $\\Omega$ of a finite-order unit $\\zeta$.",
       "notation": "categorical-reeb-derivation",
-      "scopeNote": "Defined at def:categorical-reeb-derivation (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation.",
+      "scopeNote": "Defined at def:categorical-reeb-derivation (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.md#def:categorical-reeb-derivation",
+      "status": "authored"
+    },
+    {
+      "id": "categorical-trace",
+      "prefLabel": "categorical trace",
+      "definition": "The categorical trace of an endomorphism $f \\colon X \\to X$ is the closed diagram",
+      "notation": "categorical-trace",
+      "scopeNote": "Defined at def:categorical-trace (definition) in \"Quantum Universes\", section \"Closed diagrams, traces and observers\"; Lean: qou:MathlibExt.qTrRight.",
+      "source": "folio/quantum-observable-universe/quantum-universes/categorical-trace.md#def:categorical-trace",
       "status": "authored"
     },
     {
@@ -1297,8 +1315,8 @@
       "prefLabel": "discretely self-similar",
       "definition": "**Definition (discretely self-similar Leray profile).** Fix a point $x_0 \\in \\mathbb{R}^3$ and a time $T^*$. Leray's similarity variables are $$ y = \\frac{x - x_0}{\\sqrt{T^* - t}}, \\qquad s = -\\log(T^* - t), \\qquad t < T^* . $$ A **Leray profile** is a vector field $V(y, s)$ on $\\mathbb{R}^3 \\times \\mathbb{R}$, and the velocity field it defines is $$ v(x, t) = (T^* - t)^{-1/2}\\, V\\bigl(y, s\\bigr). $$ The profile is **discretely self-similar** with period $P > 0$ if $V(y, s + P) = V(y, s)$ for all $y$ and $s$. It is **steady** if $V$ does not depend on $s$.",
       "notation": "discretely-self-similar",
-      "scopeNote": "Defined at def:leray-profile (definition) in \"Quantum Observable Universes\", section \"Physical elaborations\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile",
+      "scopeNote": "Defined at def:leray-profile (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
+      "source": "folio/quantum-observable-universe/brings-surface/leray-profile.md#def:leray-profile",
       "status": "authored"
     },
     {
@@ -1399,15 +1417,6 @@
       "scopeNote": "Defined at rem:glossary-elliptic-curve (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of standard terms: combinatorics and number theory\".",
       "source": "folio/quantum-observable-universe/notation/glossary-elliptic-curve.md#rem:glossary-elliptic-curve",
       "status": "candidate"
-    },
-    {
-      "id": "embeddable-knot-operator",
-      "prefLabel": "embeddable knot operator",
-      "definition": "An **embeddable knot operator** is a knot operator $K$ together with an embedding of its braid into the ambient $3$-manifold, carrying an **overlap weight** $w \\in (0, 1]$ determined by the embedding direction relative to the bond axis. Its **binding contribution** is",
-      "notation": "embeddable-knot-operator",
-      "scopeNote": "Defined at def:embeddable-knot-operator (definition) in \"Molecular Construction from Nucleon Braids\", section \"Carbon monoxide: heteronuclear bonding\"; Lean: qou:QOU.Molecular.embeddableBinding.",
-      "source": "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.md#def:embeddable-knot-operator",
-      "status": "authored"
     },
     {
       "id": "equivariant-polarised-hodge-datum",
@@ -1630,8 +1639,8 @@
       "prefLabel": "Frobenius dual",
       "definition": "*Let $G_{ij} = \\mathrm{tr}_M(b_i \\cdot b_j)$ be the Gram matrix of the Frobenius pairing on the NF basis $\\{b_i\\}$ of $H_3(q)$ ([Frobenius Gram matrix](#prop:frobenius-gram-matrix)), read at $z = q^3/(q^2+1)$ on the quotient $H_3/\\mathrm{rad}\\,\\mathrm{tr}_M \\cong \\mathrm{TL}_3$, where the induced pairing is non-degenerate. For a state $K = \\sum_i c_i b_i$ in NF, the **Frobenius dual** is the unique element $K^\\vee \\in H_3(q)$ satisfying $\\langle K^\\vee, b_j \\rangle_F = c_j$ for all $j$. Explicitly:*",
       "notation": "frobenius-dual-h3",
-      "scopeNote": "Defined at def:frobenius-dual-h3 (definition) in \"Mass Analysis\", section \"Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace\"; Lean: qou:QOU.Archimedean.frobeniusDual.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3.md#def:frobenius-dual-h3",
+      "scopeNote": "Defined at def:frobenius-dual-h3 (definition) in \"The Mass Endomorphism\", section \"Categorical mass foundations: Markov trace and endomorphism\"; Lean: qou:QOU.Archimedean.frobeniusDual.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3.md#def:frobenius-dual-h3",
       "status": "authored"
     },
     {
@@ -1657,8 +1666,8 @@
       "prefLabel": "chirality factor",
       "definition": "*Let $(A, \\tau)$ be a self-dual Frobenius algebra and $\\beta \\in A$ a braid word. Let $\\beta^*$ denote the image of $\\beta$ under the algebra antipode. The **chirality factor** of $\\beta$ is the normalized Frobenius norm:*",
       "notation": "frobenius-self-pairing-chirality",
-      "scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"Mass Analysis\", section \"Spectral Sequence, Chirality, and Confinement Normal-Form Structure\"; Lean: qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
+      "scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"The Mass Endomorphism\", section \"Hecke-Baer-star foundation and chirality pairing\"; Lean: qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
       "status": "authored"
     },
     {
@@ -3228,6 +3237,24 @@
       "status": "authored"
     },
     {
+      "id": "odd-dirac-operator",
+      "prefLabel": "odd Dirac operator",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
+      "notation": "odd-dirac-operator",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
+      "status": "authored"
+    },
+    {
+      "id": "odd-pair",
+      "prefLabel": "odd pair",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
+      "notation": "odd-pair",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
+      "status": "authored"
+    },
+    {
       "id": "one-dim-qou-channel",
       "prefLabel": "one-dimensional channel",
       "definition": "A **one-dimensional channel** over a commutative ring $R$ is a bounded braid carrier along a line, conveying a braid word $\\beta \\in B_n$. The transmitted datum is the Markov trace $\\mathrm{tr}_M(\\beta) \\in R$.",
@@ -3637,8 +3664,8 @@
       "prefLabel": "$q$-Reeb flow",
       "definition": "Let $\\mathfrak{r}(\\phi,\\psi), \\mathfrak{g}(\\phi,\\psi), \\mathfrak{b}(\\phi,\\psi)$ be the color-sector parametrisation on the Reeb bundle $\\mathcal{R}_p$. The **$q$-Reeb flow** $\\phi^q_t$, $t \\in [0,\\pi]$, acts on the red sector by",
       "notation": "q-reeb-flow-on-color-coords",
-      "scopeNote": "Defined at def:q-reeb-flow-on-color-coords (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.Core.QReebFlowOnColorCoords.",
-      "source": "folio/quantum-observable-universe/mass-theory/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
+      "scopeNote": "Defined at def:q-reeb-flow-on-color-coords (definition) in \"Bring's Surface\", section \"Seiberg--Witten residue periods and the Descartes elliptic curve\"; Lean: qou:QOU.Core.QReebFlowOnColorCoords.",
+      "source": "folio/quantum-observable-universe/brings-surface/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
       "status": "authored"
     },
     {
@@ -3808,8 +3835,8 @@
       "prefLabel": "quantum group",
       "definition": "Let $q\\in\\mathbb{C}^{*}$ with $0<\\lvert q\\rvert\\le 1$. The **quantum group** $\\mathcal{U}_q(\\mathfrak{su}(2))$ is the associative $\\mathbb{C}$-algebra generated by $E,F,K,K^{-1}$ subject to: ```tex \\begin{align} KK^{-1}&=K^{-1}K=1, \\label{eq:quantum-KK}\\\\[3pt] KEK^{-1}&=q^2E,\\quad KFK^{-1}=q^{-2}F, \\label{eq:quantum-KE}\\\\[3pt] [E,F]&=\\frac{K-K^{-1}}{q-q^{-1}}. \\label{eq:quantum-EF} \\end{align} ```",
       "notation": "quantum-su2",
-      "scopeNote": "Defined at def:quantum-su2 (definition) in \"Braids and Knots\", section \"Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix\"; Lean: qou:QOU.QuantumSu2.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/quantum-su2.md#def:quantum-su2",
+      "scopeNote": "Defined at def:quantum-su2 (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.QuantumSu2.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/quantum-su2.md#def:quantum-su2",
       "status": "authored"
     },
     {
@@ -3925,7 +3952,7 @@
       "prefLabel": "Reeb bundle",
       "definition": "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be a QOU. Let $\\mathcal{S}_p \\cong \\mathbb{P}^1(\\mathbb{C})$ be the exceptional divisor at a brane point $p$. The **Reeb bundle** at $p$ is the principal $U(1)$-bundle",
       "notation": "reeb-bundle",
-      "scopeNote": "Defined at def:reeb-bundle (definition) in \"Quantum Observable Universes\", section \"$q$-Deformed operators\"; Lean: qou:QOU.ReebBundle.",
+      "scopeNote": "Defined at def:reeb-bundle (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.ReebBundle.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-bundle.md#def:reeb-bundle",
       "status": "authored"
     },
@@ -3934,7 +3961,7 @@
       "prefLabel": "charge circle",
       "definition": "The **charge circle** of the Reeb grading is the cyclic group of **charge steps**",
       "notation": "reeb-charge-circle",
-      "scopeNote": "Defined at def:reeb-charge-circle (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
+      "scopeNote": "Defined at def:reeb-charge-circle (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md#def:reeb-charge-circle",
       "status": "authored"
     },
@@ -3961,7 +3988,7 @@
       "prefLabel": "thermal circle",
       "definition": "The **thermal circle** of the Reeb grading is the family of steps generated by the **thermal step**",
       "notation": "reeb-thermal-circle",
-      "scopeNote": "Defined at def:reeb-thermal-circle (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.Core.ReebStepReadings.thermalStep.",
+      "scopeNote": "Defined at def:reeb-thermal-circle (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.thermalStep.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md#def:reeb-thermal-circle",
       "status": "authored"
     },
@@ -4609,8 +4636,8 @@
       "prefLabel": "standard basis",
       "definition": "Write $\\tau_1,\\tau_2,\\tau_3$ for the Pauli matrices. The **standard basis** of $\\mathfrak{su}(2)$ is ```tex \\begin{equation}\\label{eq:su2-basis} e_a=-\\tfrac{i}{2}\\tau_a,\\qquad a=1,2,3. \\end{equation} ``` Its Lie bracket is ```tex \\begin{equation}\\label{eq:su2-commutator} [e_a,e_b]=\\epsilon_{abc}e_c. \\end{equation} ```",
       "notation": "su2-basis",
-      "scopeNote": "Defined at def:su2-basis (definition) in \"Braids and Knots\", section \"$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework\"; Lean: qou:QOU.PathIntegrals.SU2Basis.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/su2-basis.md#def:su2-basis",
+      "scopeNote": "Defined at def:su2-basis (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.PathIntegrals.SU2Basis.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/su2-basis.md#def:su2-basis",
       "status": "authored"
     },
     {
@@ -4618,8 +4645,8 @@
       "prefLabel": "binary dihedral group",
       "definition": "Every finite subgroup of $\\mathrm{SO}(3)$ lifts via the double cover $\\mathrm{SU}(2)\\twoheadrightarrow\\mathrm{SO}(3)$ to a binary subgroup of $\\mathrm{SU}(2)$. For $S_3\\cong D_3$, the lift is the binary dihedral group $\\mathrm{Dic}_3\\subset\\mathrm{SU}(2)$ of order $12$. It is generated by",
       "notation": "su2-generators",
-      "scopeNote": "Defined at def:su2-generators (definition) in \"Braids and Knots\", section \"$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework\"; Lean: qou:QOU.StandardModel.Su2Generators.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/su2-generators.md#def:su2-generators",
+      "scopeNote": "Defined at def:su2-generators (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.StandardModel.Su2Generators.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/su2-generators.md#def:su2-generators",
       "status": "authored"
     },
     {
@@ -4875,6 +4902,24 @@
       "status": "authored"
     },
     {
+      "id": "vacuum-monoid",
+      "prefLabel": "Vacuum monoid",
+      "definition": "**Vacuum monoid.** For a monoidal category $\\mathbf{C}$, the monoid $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ of closed diagrams $\\mathbf{1} \\to \\mathbf{1}$ under composition. It is always commutative ([vacuum monoid](#prop:vacuum-monoid)). When $\\mathbf{C}$ is preadditive with additive $\\otimes$ it is a commutative ring, the **vacuum ring** ([vacuum ring](#cor:vacuum-ring)).",
+      "notation": "vacuum-monoid",
+      "scopeNote": "Defined at rem:glossary-vacuum-monoid (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of monoidal, rigid, and enriched categorical notions\".",
+      "source": "folio/quantum-observable-universe/notation/glossary-vacuum-monoid.md#rem:glossary-vacuum-monoid",
+      "status": "candidate"
+    },
+    {
+      "id": "vacuum-ring",
+      "prefLabel": "vacuum ring",
+      "definition": "**Vacuum monoid.** For a monoidal category $\\mathbf{C}$, the monoid $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ of closed diagrams $\\mathbf{1} \\to \\mathbf{1}$ under composition. It is always commutative ([vacuum monoid](#prop:vacuum-monoid)). When $\\mathbf{C}$ is preadditive with additive $\\otimes$ it is a commutative ring, the **vacuum ring** ([vacuum ring](#cor:vacuum-ring)).",
+      "notation": "vacuum-ring",
+      "scopeNote": "Defined at rem:glossary-vacuum-monoid (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of monoidal, rigid, and enriched categorical notions\".",
+      "source": "folio/quantum-observable-universe/notation/glossary-vacuum-monoid.md#rem:glossary-vacuum-monoid",
+      "status": "candidate"
+    },
+    {
       "id": "valuation",
       "prefLabel": "Valuation",
       "definition": "**Valuation.** A valuation on a ring $R$ with values in a linearly ordered commutative monoid with zero $\\Gamma_0$ is a map $v \\colon R \\to \\Gamma_0$ with $v(0) = 0$, $v(1) = 1$, $v(xy) = v(x)v(y)$ and $v(x + y) \\le \\max(v(x), v(y))$.",
@@ -4913,19 +4958,10 @@
     {
       "id": "vertex-operator",
       "prefLabel": "vertex operator algebra",
-      "definition": "The **vertex operator algebra** at $p$ is the triple $(V, Y, |0\\rangle)$, with the vacuum state written in categorical bra–ket notation on the weight-zero carrier $A_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the brane tower:",
+      "definition": "The **vertex operator algebra** at $p$ is the triple $(V, Y, |0\\rangle)$, with the vacuum state written in categorical bra–ket notation on the weight-zero level $V_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the Hecke tower on which the modes below act:",
       "notation": "vertex-operator",
-      "scopeNote": "Defined at def:vertex-operator (definition) in \"Braids and Knots\", section \"Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix\"; Lean: qou:QOU.VertexOperator.",
-      "source": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.md#def:vertex-operator",
-      "status": "authored"
-    },
-    {
-      "id": "virtual-subword",
-      "prefLabel": "virtual",
-      "definition": "Fix a set $\\mathcal{O}$ of observables. A subword $x$ placed between $u$ and $v$ is **virtual** for $\\mathcal{O}$ if",
-      "notation": "virtual-subword",
-      "scopeNote": "Defined at def:virtual-subword (definition) in \"Physical Observations\", section \"Complexity and Interpretation\"; Lean: qou:QOU.VirtualSubword.IsVirtual.",
-      "source": "folio/quantum-observable-universe/observations/virtual-subword.md#def:virtual-subword",
+      "scopeNote": "Defined at def:vertex-operator (definition) in \"Quantum Observable Universes\", section \"Braiding, the Jones--Markov trace and the vertex operator\"; Lean: qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md#def:vertex-operator",
       "status": "authored"
     },
     {
