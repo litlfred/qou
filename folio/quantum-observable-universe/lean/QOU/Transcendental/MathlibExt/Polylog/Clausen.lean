@@ -35,10 +35,13 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
   We do not import that file (it pulls in the axiomatic
   `MathlibExt.Polylogarithm` layer); `cos_series_eq_jonquiere_shape` and
   `sin_series_eq_jonquiere_shape` state the identity with that expression written out.
+
+Archimedean step: T2 cos_nat_mul_pi'
+
+The other archimedean statements of this file are one per module in the `Clausen/` chain; import `QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries` for all of them.
 -/
 
 namespace Polylog.Clausen
-
 open Real Set
 open scoped Nat
 
@@ -129,74 +132,6 @@ theorem im_polylog_odd_exp {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc
   simp only [im_cexp_div_pow]
   exact (hasSum_sin_div_pow_odd hk hθ).tsum_eq
 
-/-! ### `k = 1` explicitly -/
-
-/-- **`Re Li₂(e^{iθ})`.** For `0 ≤ θ ≤ 2π`,
-`Σ_{n≥1} cos(nθ)/n² = π²/6 − πθ/2 + θ²/4`. -/
-theorem hasSum_cos_div_sq {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    HasSum (fun n : ℕ => Real.cos (n * θ) / (n : ℝ) ^ 2)
-      (π ^ 2 / 6 - π * θ / 2 + θ ^ 2 / 4) := by
-  have h := hasSum_cos_div_pow_even one_ne_zero hθ
-  rw [show 2 * 1 = 2 from rfl, bernoulliFun_two] at h
-  convert h using 1
-  have : π ≠ 0 := Real.pi_ne_zero
-  norm_num [Nat.factorial]
-  field_simp
-  ring
-
-/-- **`Im Li₃(e^{iθ})`.** For `0 ≤ θ ≤ 2π`,
-`Σ_{n≥1} sin(nθ)/n³ = π²θ/6 − πθ²/4 + θ³/12`. -/
-theorem hasSum_sin_div_cube {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 3)
-      (π ^ 2 * θ / 6 - π * θ ^ 2 / 4 + θ ^ 3 / 12) := by
-  have h := hasSum_sin_div_pow_odd one_ne_zero hθ
-  rw [show 2 * 1 + 1 = 3 from rfl, bernoulliFun_three] at h
-  convert h using 1
-  have : π ≠ 0 := Real.pi_ne_zero
-  norm_num [Nat.factorial]
-  field_simp
-  ring
-
-/-! ### Reconciliation with `ClausenSeries.jonquiereWrongParity`'s shape -/
-
-/-- **Even values in Jonquière shape.** For `k ≥ 1`, `K ≥ 1`,
-`Σ_{n≥1} cos(2πn/K)/n^{2k} = (−1)^k/2 · (−(2π)^{2k}/(2k)! · B_{2k}(1/K))`;
-the bracket is `QOU.Infra.Clausen.jonquiereWrongParity (2k) K (B_{2k}(1/K))`. -/
-theorem cos_series_eq_jonquiere_shape {k K : ℕ} (hk : k ≠ 0) (hK : 1 ≤ K) :
-    HasSum (fun n : ℕ => Real.cos (n * (2 * π / K)) / (n : ℝ) ^ (2 * k))
-      ((-1 : ℝ) ^ k / 2 *
-        (-((2 * π) ^ (2 * k) / ((2 * k)! : ℝ)) * bernoulliFun (2 * k) (1 / K))) := by
-  have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  have hθ : 2 * π / K ∈ Icc 0 (2 * π) :=
-    ⟨by positivity, div_le_self (by positivity) hK'⟩
-  have h := hasSum_cos_div_pow_even hk hθ
-  have hx : 2 * π / K / (2 * π) = 1 / K := by
-    have : (2 * π) ≠ 0 := by positivity
-    field_simp
-  rw [hx] at h
-  convert h using 1
-  rw [pow_succ]
-  ring
-
-/-- **Odd values in Jonquière shape.** For `k ≥ 1`, `K ≥ 1`,
-`Σ_{n≥1} sin(2πn/K)/n^{2k+1} = (−1)^k/2 · (−(2π)^{2k+1}/(2k+1)! · B_{2k+1}(1/K))`;
-the bracket is `QOU.Infra.Clausen.jonquiereWrongParity (2k+1) K (B_{2k+1}(1/K))`. -/
-theorem sin_series_eq_jonquiere_shape {k K : ℕ} (hk : k ≠ 0) (hK : 1 ≤ K) :
-    HasSum (fun n : ℕ => Real.sin (n * (2 * π / K)) / (n : ℝ) ^ (2 * k + 1))
-      ((-1 : ℝ) ^ k / 2 *
-        (-((2 * π) ^ (2 * k + 1) / ((2 * k + 1)! : ℝ)) * bernoulliFun (2 * k + 1) (1 / K))) := by
-  have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  have hθ : 2 * π / K ∈ Icc 0 (2 * π) :=
-    ⟨by positivity, div_le_self (by positivity) hK'⟩
-  have h := hasSum_sin_div_pow_odd hk hθ
-  have hx : 2 * π / K / (2 * π) = 1 / K := by
-    have : (2 * π) ≠ 0 := by positivity
-    field_simp
-  rw [hx] at h
-  convert h using 1
-  rw [pow_succ]
-  ring
-
 /-! ### The Clausen function `Cl₂` -/
 
 /-- The Clausen function `Cl₂(θ) = Σ_{n≥1} sin(nθ)/n²` (the `n = 0` term is `0`). -/
@@ -214,29 +149,6 @@ theorem summable_clausenTwo (θ : ℝ) :
 theorem hasSum_clausenTwo (θ : ℝ) :
     HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) (clausenTwo θ) :=
   (summable_clausenTwo θ).hasSum
-
-/-- **Reconciliation:** `clausenTwo` is the corpus's `ClausenFunctionMathlibFiller.Cl_2`
-(`Σ_{k≥0} sin((k+1)θ)/(k+1)²`). -/
-theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = ClausenFunctionMathlibFiller.Cl_2 θ := by
-  unfold clausenTwo ClausenFunctionMathlibFiller.Cl_2
-  rw [(summable_clausenTwo θ).tsum_eq_zero_add]
-  simp
-
-/-- `Cl₂(0) = 0`. -/
-@[simp] theorem clausenTwo_zero : clausenTwo 0 = 0 := by
-  simp [clausenTwo]
-
-/-- `Cl₂(π) = 0`. -/
-@[simp] theorem clausenTwo_pi : clausenTwo π = 0 := by
-  rw [clausenTwo_eq_Cl_2, ClausenFunctionMathlibFiller.Cl_2_pi]
-
-/-- `Cl₂` is odd: `Cl₂(−θ) = −Cl₂(θ)`. -/
-theorem clausenTwo_neg (θ : ℝ) : clausenTwo (-θ) = -clausenTwo θ := by
-  unfold clausenTwo
-  rw [← tsum_neg]
-  congr 1
-  ext n
-  rw [mul_neg, Real.sin_neg, neg_div]
 
 /-- `sin(n(π − θ)) = −(−1)^n sin(nθ)`. -/
 private lemma sin_nat_mul_pi_sub (n : ℕ) (θ : ℝ) :
@@ -295,12 +207,5 @@ theorem clausenTwo_pi_div_two :
   have h2 := he.even_add_odd ho
   rw [zero_add] at h2
   exact (hasSum_clausenTwo (π / 2)).unique h2
-
-/-- **Corpus Catalan carrier.** The corpus's `ClausenFunctionMathlibFiller.Catalan_constant`
-(`= Cl_2(π/2)`) is the Catalan series `Σ_{m≥0} (−1)^m/(2m+1)²`. -/
-theorem Cl_2_pi_div_two_eq_catalan_series :
-    ClausenFunctionMathlibFiller.Catalan_constant = ∑' m : ℕ, (-1 : ℝ) ^ m / (2 * m + 1 : ℝ) ^ 2 := by
-  rw [ClausenFunctionMathlibFiller.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
-    clausenTwo_pi_div_two]
 
 end Polylog.Clausen
