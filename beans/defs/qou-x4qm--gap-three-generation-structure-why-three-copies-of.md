@@ -1,5 +1,6 @@
 ---
 # qou-x4qm
+$schema: bean/1.0.0
 title: 'GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS'
 status: todo
 type: task
@@ -10,7 +11,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-12-04T15:45:00Z
+updated_at: 2026-12-11T15:30:00Z
 parent: qou-8lxd
 blocked_by:
     - qou-xtcl
@@ -123,3 +124,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-04 — re-posed on the ruled even ladder (S2, PR #11313)
 
 Lepton words are now e = Hopf = T(2,2), mu = T(2,4), tau = T(2,6) class (Carl tap 2026-12-04). On T(2,2k) the cyclic and monodromy S5 tests of prop:s5-equivariant-torus-knots coincide (lcm(2,2k) = 2k) and pass exactly for k = 1, 2, 3 (Lean `even_ladder_S5_test_iff`, QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean, 0 sorry). T(2,8) fails (no order-8 element). Genus bound admits k <= 5. Three generations is conditional on the named hypothesis `EquivariantGenerationBridge` (no instance). The 2026-10-10 owner decision (adopt no criterion) stands; open item is now the bridge (qou-x4qm (i)). Gap map docs/audits/2026-12-04-generations-chirality-mixing-gap-map.md. Stays todo (rule 13a).
+
+
+## 2026-12-04 15:54Z — owner ruling: conditional theorem, keep attacking (PR #11313)
+
+Carl card choice "Conditional theorem, keep attacking". Block prop:three-generations-even-ladder (observations/) states: on the even ladder T(2,2k), if each lepton component stays null-homologous on Sigma_4 (equivalently each boundary curve of the Seifert surface separates), exactly k = 1,2,3 fit; same set as the S5 order-2k test. Lean QOU/BringsSurface/EvenLadderEssentialCurves.lean (SeparatingEssentialGenerationBridge => EquivariantGenerationBridge). Connected complement would allow k = 4 (T(2,8)). Open: derive the null-homology premise. Next lead: Riemann-Hurwitz / fixed-point data of the order-2k cyclic subgroups of S5 on Bring (signature (0;2,4,5)); test whether a Z_2k-invariant Seifert surface with invariant boundary curves is forced into the separating configuration. Stays todo (rule 13a).
+
+## 2026-12-11 — null-homology premise reduced to colour (branch claude/null-homology-premise-2026-12-11, head 0e8ed55fb34f)
+
+QOU/BringsSurface/ColourSingletNullHomology.lean (0 sorry): H^1(Sigma_4) = 2(W (x) sgn) has no nonzero class fixed by S3 on three coordinates (all ten conjugates), by a 5-cycle, or by <(01),(23)>; H^1^{S5} = 0. A colour-singlet lepton component (colour S3 under the Georgi-Glashow slot assignment) is null-homologous. Lepton monodromies (order 2,4,6) and the weak swap fix 2-dim subspaces, so only colour forces it. Remaining premise: which three Bring coordinates are colour. Math PR awaits owner card. Stays todo (rule 13a).

@@ -1,5 +1,6 @@
 ---
 # qou-affg
+$schema: bean/1.0.0
 title: 'GAP: relate (buildChains config).get! j to chainCrossings config j'
 status: completed
 type: task

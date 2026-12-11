@@ -1,5 +1,6 @@
 ---
 # qou-4zu7
+$schema: bean/1.0.0
 title: 'Sorry: single_calibration_framework needs struct constraint'
 status: todo
 type: task

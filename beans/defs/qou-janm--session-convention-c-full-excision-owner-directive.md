@@ -1,5 +1,6 @@
 ---
 # qou-janm
+$schema: bean/1.0.0
 title: 'Session: convention-C full excision (owner directive 2026-08-29)'
 status: completed
 type: task

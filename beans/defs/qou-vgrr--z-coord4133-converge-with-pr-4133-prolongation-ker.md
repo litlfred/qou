@@ -1,5 +1,6 @@
 ---
 # qou-vgrr
+$schema: bean/1.0.0
 title: 'z-coord4133: converge with PR #4133 prolongation-kernel B_n — N(n)=(n-1)! reconcile + cross-cite (posted intent, derived N independently)'
 status: completed
 type: task

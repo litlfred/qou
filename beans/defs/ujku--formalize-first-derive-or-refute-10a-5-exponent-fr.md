@@ -1,5 +1,6 @@
 ---
 # ujku
+$schema: bean/1.0.0
 title: 'Formalize-first: derive-or-refute 10A-5 exponent from W_free vs W_atom crossing/jet bookkeeping'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 6q9g
+$schema: bean/1.0.0
 title: 'Trefoil: qZeilberger certificate for the order-1 annihilator (corpus-side, exact)'
 status: completed
 type: task

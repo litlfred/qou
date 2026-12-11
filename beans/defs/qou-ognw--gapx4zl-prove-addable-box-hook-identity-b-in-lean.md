@@ -1,5 +1,6 @@
 ---
 # qou-ognw
+$schema: bean/1.0.0
 title: 'GAP(x4zl): prove addable-box hook identity (B) in Lean -- two-row/one-row brick first'
 status: todo
 type: task

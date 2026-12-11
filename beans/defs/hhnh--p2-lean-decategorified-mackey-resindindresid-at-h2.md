@@ -1,5 +1,6 @@
 ---
 # hhnh
+$schema: bean/1.0.0
 title: 'P2: Lean decategorified Mackey ResInd=IndRes+Id at H2/H3'
 status: completed
 type: task

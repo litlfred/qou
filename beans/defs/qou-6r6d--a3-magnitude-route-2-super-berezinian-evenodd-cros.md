@@ -1,5 +1,6 @@
 ---
 # qou-6r6d
+$schema: bean/1.0.0
 title: 'A=3 magnitude ROUTE 2: super-Berezinian even/odd cross-sector mixing'
 status: todo
 type: task

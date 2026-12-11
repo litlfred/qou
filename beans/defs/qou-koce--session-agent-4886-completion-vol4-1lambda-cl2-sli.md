@@ -1,5 +1,6 @@
 ---
 # qou-koce
+$schema: bean/1.0.0
 title: 'Session: agent-4886 completion — Vol(4_1)/Lambda-Cl2 slip, Langlands wiring, base-ring swarm round 2, #4886 merge prep'
 status: completed
 type: task

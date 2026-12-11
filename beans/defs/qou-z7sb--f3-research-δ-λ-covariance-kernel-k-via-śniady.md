@@ -1,5 +1,6 @@
 ---
 # qou-z7sb
+$schema: bean/1.0.0
 title: 'F3 research: Δ_λ covariance kernel ∀k via Śniady genus expansion (Mathlib-absent machinery scoped)'
 status: todo
 type: task

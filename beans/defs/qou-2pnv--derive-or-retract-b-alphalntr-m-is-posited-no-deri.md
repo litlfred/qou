@@ -1,5 +1,6 @@
 ---
 # qou-2pnv
+$schema: bean/1.0.0
 title: 'DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation'
 status: todo
 type: task

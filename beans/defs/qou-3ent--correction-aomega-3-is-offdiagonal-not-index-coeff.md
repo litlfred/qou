@@ -1,5 +1,6 @@
 ---
 # qou-3ent
+$schema: bean/1.0.0
 title: 'CORRECTION: A_omega = 3 is the OFF-DIAGONAL Stokes constant, NOT a 3d-index coefficient — eq (21) is diagonal-only'
 status: completed
 type: task

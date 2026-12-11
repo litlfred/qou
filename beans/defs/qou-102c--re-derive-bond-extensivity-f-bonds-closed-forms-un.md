@@ -1,5 +1,6 @@
 ---
 # qou-102c
+$schema: bean/1.0.0
 title: Re-derive bond_extensivity f_bonds closed forms under convention D (q^3/2 terms are C)
 status: completed
 type: task

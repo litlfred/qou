@@ -1,5 +1,6 @@
 ---
 # qou-085a
+$schema: bean/1.0.0
 title: 'covariance_kernel_conjecture: general k open; proved k<=8 in Lean'
 status: todo
 type: task

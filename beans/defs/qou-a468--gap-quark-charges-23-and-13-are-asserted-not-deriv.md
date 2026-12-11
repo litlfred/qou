@@ -1,5 +1,6 @@
 ---
 # qou-a468
+$schema: bean/1.0.0
 title: 'GAP: quark charges +2/3 and -1/3 are asserted, not derived — the stated mirror mechanism forces Q_d = -Q_u and cannot make the neutron neutral'
 status: completed
 type: task

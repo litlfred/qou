@@ -1,5 +1,6 @@
 ---
 # ntwi
+$schema: bean/1.0.0
 title: Prove eos_borromean_cfl
 status: completed
 type: task

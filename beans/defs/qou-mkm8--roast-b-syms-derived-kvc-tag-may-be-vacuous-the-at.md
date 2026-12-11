@@ -1,5 +1,6 @@
 ---
 # qou-mkm8
+$schema: bean/1.0.0
 title: 'ROAST: B_sym''s DERIVED* KVC tag may be vacuous — the atom closures are NOT hyperbolic'
 status: todo
 type: task

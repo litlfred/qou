@@ -1,5 +1,6 @@
 ---
 # qou-cuur
+$schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
 status: todo
 type: task

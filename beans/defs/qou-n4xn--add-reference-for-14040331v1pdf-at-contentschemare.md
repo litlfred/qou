@@ -1,5 +1,6 @@
 ---
 # qou-n4xn
+$schema: bean/1.0.0
 title: Add reference for 1404.0331v1.pdf at content/schema/references.ts (new id, e.g. tran2014)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-i229
+$schema: bean/1.0.0
 title: 'AUDIT: 35 published figures have no computational provenance anywhere in the repo'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wzmi
+$schema: bean/1.0.0
 title: 'L4-4: phase algebra — chi quadratic identity (self-contained, good first brick)'
 status: completed
 type: task

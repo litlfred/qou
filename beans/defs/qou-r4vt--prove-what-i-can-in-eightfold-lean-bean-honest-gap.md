@@ -1,5 +1,6 @@
 ---
 # qou-r4vt
+$schema: bean/1.0.0
 title: Prove what I can in eightfold Lean; bean honest gaps
 status: completed
 type: task

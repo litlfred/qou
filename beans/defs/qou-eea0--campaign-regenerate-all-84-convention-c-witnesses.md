@@ -1,5 +1,6 @@
 ---
 # qou-eea0
+$schema: bean/1.0.0
 title: 'CAMPAIGN: regenerate all 84 convention-C witnesses under D and report total impact'
 status: completed
 type: task

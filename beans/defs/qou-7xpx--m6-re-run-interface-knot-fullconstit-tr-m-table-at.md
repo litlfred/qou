@@ -1,5 +1,6 @@
 ---
 # qou-7xpx
+$schema: bean/1.0.0
 title: 'M6: re-run interface-knot full/constit tr_M table at convention D'
 status: completed
 type: task

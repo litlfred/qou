@@ -1,5 +1,6 @@
 ---
 # qou-u452
+$schema: bean/1.0.0
 title: 'B3: join QGevreyTaming''s growth side to QBridgeSystem''s algebra'
 status: todo
 pr: 8199

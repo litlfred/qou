@@ -1,5 +1,6 @@
 ---
 # qou-kkja
+$schema: bean/1.0.0
 title: 'GAP: two batch rows need a §3b-cond model class, not a revert (shell_filling_lp_strong_duality, mobius limit_to_classical)'
 status: completed
 type: task

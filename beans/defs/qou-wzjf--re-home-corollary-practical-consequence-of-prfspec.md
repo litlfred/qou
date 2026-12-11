@@ -1,5 +1,6 @@
 ---
 # qou-wzjf
+$schema: bean/1.0.0
 title: Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark
 status: todo
 type: task

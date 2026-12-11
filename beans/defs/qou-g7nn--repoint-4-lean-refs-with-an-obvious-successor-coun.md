@@ -1,5 +1,6 @@
 ---
 # qou-g7nn
+$schema: bean/1.0.0
 title: Repoint 4 lean refs with an obvious successor; count structure fields in the ref audit
 status: completed
 type: task

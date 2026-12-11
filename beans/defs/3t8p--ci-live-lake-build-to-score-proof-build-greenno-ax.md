@@ -1,5 +1,6 @@
 ---
 # 3t8p
+$schema: bean/1.0.0
 title: CI live lake build to score proof-build-green/no-axiom-growth/lean-compiles
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-khmu
+$schema: bean/1.0.0
 title: 'GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)'
 status: todo
 type: task

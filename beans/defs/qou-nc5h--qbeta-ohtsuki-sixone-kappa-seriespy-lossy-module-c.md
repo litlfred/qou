@@ -1,5 +1,6 @@
 ---
 # qou-nc5h
+$schema: bean/1.0.0
 title: 'qbeta_ohtsuki_sixone_kappa_series.py: LOSSY module-const VOL_6_1 reds two precision gates on main'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-97on
+$schema: bean/1.0.0
 title: 'phi: the per-nucleon f1/f0 contribution as a function of an 11-letter two-generator word'
 status: completed
 type: task

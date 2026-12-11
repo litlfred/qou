@@ -1,5 +1,6 @@
 ---
 # vq21
+$schema: bean/1.0.0
 title: 'Vacuity fix: lean/Interactions (2 defects)'
 status: completed
 type: task

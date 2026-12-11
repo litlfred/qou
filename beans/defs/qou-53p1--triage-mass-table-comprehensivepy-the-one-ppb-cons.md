@@ -1,5 +1,6 @@
 ---
 # qou-53p1
+$schema: bean/1.0.0
 title: Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T01:49:31Z
-updated_at: 2026-11-27T15:16:56Z
+updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
 ---
 
@@ -392,3 +393,11 @@ Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (
 
 ## 2026-11-27 — compute-accuracy B2 status check
 The 'timed out unchecked' question and the stale-witness finding (§3) are both settled on main: mass-table-comprehensive.witness.json was regenerated 2026-11-24 (ee59e6b514, durationMs 1,070,157 = 17.8 min) and its scriptHash d8fcd83961af matches the producer; 0 raw float64 fields. What remains is the owner's call on runtime (options A-E above). Separately, the scorecard's new import-cone check (PR #9469, B3) lists this witness: 3 modules in its producer's cone were committed after 2026-11-24 10:14 (markov_trace_canonical.py, y_lambda_su_n.py, experimental_constants.py).
+
+## 2026-12-07 — bean-scan cable route tested: does not apply (PR #12709)
+
+The `cable_chain` route matched for this bean assumed the atom word is a chain of fixed-width
+cable pieces. Tested under qou-sv7h (`computations/probes/cable_cut_rank/RESULTS.md`): for the
+sequential-capture (all-pairs) word the cut rank at the middle nucleon boundary grows with A
+(5 at A = 5, 10 at A = 6; 8 at A = 7, 8 on physical blocks), so no fixed-width cable cut exists.
+Not unblocked by this route.

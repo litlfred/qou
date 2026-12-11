@@ -1,5 +1,6 @@
 ---
 # qou-5hul
+$schema: bean/1.0.0
 title: 'Wenzl stage 2 (qou-vndn): genericity⇒semisimple = Hecke radical theory, deep Mathlib gap — assess closeable vs honest wall'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ncgk
+$schema: bean/1.0.0
 title: Scaffold Yekutieli
 status: todo
 type: task

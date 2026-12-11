@@ -1,5 +1,6 @@
 ---
 # qou-w8es
+$schema: bean/1.0.0
 title: 'GAP G3: derive the irreducibility of H1(M0) = 2W as an A5-representation (chi = -6 chain)'
 status: todo
 type: task

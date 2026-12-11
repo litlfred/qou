@@ -1,13 +1,14 @@
 ---
 # qou-ix0x
+$schema: bean/1.0.0
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:46:20Z
-updated_at: 2026-11-29T10:24:31Z
+updated_at: 2026-12-07T07:48:00Z
 parent: qou-v2om
 ---
 
@@ -545,3 +546,32 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-07 — claimed (thread "Research q-Borel–Laplace on located cuts")
+Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan card. Work: q-Borel–Laplace resummation with divisor q0^{n^2}, built on the Euler q-exponential on located cuts (PR #12683); literature first (Ramis, Zhang, Sauloy, Di Vizio); preregister before computing; exact arithmetic only. Joint with qou-hok7 / qou-ix0x.
+
+## 2026-12-07 — contrast with the deuteron-wall series (PR #12706)
+
+The deuteron-wall series `Σ Z_n(q0) x^n` of `qou-hok7` solves **no** linear q0-difference equation (its q0^{n²}-Borel transform is entire of infinite q-order; Ramis 1992 Thm 4.8), so Ramis–Zhang summation does not apply to it. `G` here is different: it carries the q-difference module `L_K` (pure, slope 1/2), so the Ramis–Sauloy–Zhang theory does apply to `G`, and purity means its summation has no q-Stokes data. The Habiro/cyclotomic route of this bean is untouched by #12706. Audit: `docs/audits/2026-12-07-qborel-deuteron-wall-entire-transform.md`.
+
+
+## 2026-12-07 — PR #12706 merged; claim released
+Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).
+
+
+## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
+Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.
+
+## 2026-12-07 — RESULT: the Habiro route fails at q = −1; the q-Borel–Laplace route works (PR #12727, issue #12723)
+On the q-involution numbers f_m (f_{m+2} = f_{m+1} + [m+1]_q f_m): `f_m(−1) = 2^{⌊m/2⌋}` (proof), so `Σ f_m x^m` does not converge in the Habiro ring for any x ∈ ℤ[q^{±1}] with x(−1) ≠ 0, including ℏ_q and ℏ_q²; f_m mod Φ_N is never zero for N = 3..12, m ≤ 400. `G(X) = Σ f_m X^m` solves `qX²G(qX)/(q−1) = G(X)(1 − X + X²/(q−1)) − 1`; its q-Borel transform (Q = q0^{1/2}, kernel Q^{m(m−1)/2}) is meromorphic with poles on ±RQ^k, R = 0.3230914085…, nonzero residue at R. Theta q-Laplace at X = ℏ_q: 1.12418675–1.12418716 over one period of λ (q-Stokes spread 3.6e-7 relative), each solving G's equation. Not a binding prediction: no 1/n (not q-holonomic) and no energy scale; a q-holonomic period such as f_m/[m]_q is a named choice for the owner. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.
+
+## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
+The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ALREADY-DONE (close candidate, owner card).** The title's untried summation, Habiro/cyclotomic, is answered in the negative twice: cyclotomic on 2026-10-12 (entry above), Habiro by #12727 (`f_m(−1) = 2^{⌊m/2⌋}`, proof, so `G` does not converge in the Habiro ring at ℏ_q, ℏ_q² or any x with x(−1) ≠ 0). The q-Borel–Laplace sum of `G` exists (#12727) but is not a binding value, and #12768 shows the derived binding period is not q-holonomic. What remains is the owner's named choice of a q-holonomic period (`f_n/[n]_q` or `f_n/n`), which is not this bean's question. The `L_K` connection matrix stays open in `qou-dk8a`.
+
+## 2026-12-07 — closed (owner card)
+Owner tapped "Close all five" (07:46Z) on "Close the five beans the q-Borel no-gos answer?", thread "Close the resurgence and answered beans". Status → completed; evidence in the applicability review entry above. Recorded in `docs/coordination/owner-rulings.md`.

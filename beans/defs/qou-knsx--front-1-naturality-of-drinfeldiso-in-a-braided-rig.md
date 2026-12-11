@@ -1,5 +1,6 @@
 ---
 # qou-knsx
+$schema: bean/1.0.0
 title: 'Front 1: naturality of drinfeldIso in a braided right-rigid category'
 status: completed
 type: task

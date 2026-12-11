@@ -1,13 +1,14 @@
 ---
 # qou-a2d7
+$schema: bean/1.0.0
 title: 'Assess: is prop:qou-is-ccc real math or definitional restatement'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T18:08:46Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-07T13:40:21Z
 parent: qou-ddmn
 ---
 
@@ -34,3 +35,6 @@ Verdict still holds: `QOU.qou_is_ccc` (`JetHorizon.lean:306-312`) is three field
 ## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)
 
 Checked against `docs/coordination/owner-rulings.md` on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).
+
+## 2026-12-07 — closed (owner card "Close 7 beans whose work already landed?", tap "Close all 7", 13:40:04Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg5cwMtCcAdPKyq9AsqBTy6e, thread "Derive the Standard Model scope")
+Evidence: assessment complete (docs/audits/2026-11-21-physics-claim-scope-recheck.md); the proposed scoping edit landed in PR #8824 (merged 2026-11-21, owner card "PR: audit doc + 4 edits").

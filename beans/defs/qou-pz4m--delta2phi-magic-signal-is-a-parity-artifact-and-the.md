@@ -1,5 +1,6 @@
 ---
 # qou-pz4m
+$schema: bean/1.0.0
 title: delta2-Phi magic signal is a parity artifact, and the K=10 table has no producer
 status: todo
 type: task

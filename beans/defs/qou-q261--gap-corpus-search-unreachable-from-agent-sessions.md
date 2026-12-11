@@ -1,5 +1,6 @@
 ---
 # qou-q261
+$schema: bean/1.0.0
 title: 'GAP: corpus_search unreachable from agent sessions (MCP path stale, tool not on MCP surface)'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-xqjx
+$schema: bean/1.0.0
 title: 'Bridge-2 (bankable): reindex List(custom Partition n) complete+nodup ↔ ∑ PartitionIndex n — needs custom Partition≃Nat.Partition; does NOT close burnside alone'
 status: completed
 type: task

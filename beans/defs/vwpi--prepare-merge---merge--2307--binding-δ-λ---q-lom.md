@@ -1,5 +1,6 @@
 ---
 # vwpi
+$schema: bean/1.0.0
 title: 'prepare-merge + merge #2307 (binding Δ_λ ↔ q-Lommel 3-term recurrence pre-check)'
 status: completed
 type: task

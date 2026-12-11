@@ -1,5 +1,6 @@
 ---
 # qou-r7ml
+$schema: bean/1.0.0
 title: 'Route 7: retry the enhanced-dilogarithm reading at the corpus modulus ℂ/2π²ℤ'
 status: completed
 type: task

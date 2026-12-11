@@ -1,5 +1,6 @@
 ---
 # qou-151z
+$schema: bean/1.0.0
 title: 'PROBE B: the non-algebraic leg (algebrization barrier) — the Millennium-hard clause'
 status: todo
 type: task

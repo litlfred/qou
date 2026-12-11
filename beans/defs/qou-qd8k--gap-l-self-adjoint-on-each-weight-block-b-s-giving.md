@@ -1,5 +1,6 @@
 ---
 # qou-qd8k
+$schema: bean/1.0.0
 title: 'GAP: L self-adjoint on each weight block B_s, giving the alpha=s little q-Jacobi basis'
 status: completed
 type: task

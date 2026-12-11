@@ -1,5 +1,6 @@
 ---
 # qou-mt94
+$schema: bean/1.0.0
 title: 'Corpus survey: q-stochastic / entanglement history / shadow prices / light cone / phase space / Reeb angle / ED cusp / O''Hara / knot convolution / jet tower + GS filtration / molecular orientation'
 status: completed
 type: task

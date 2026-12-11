@@ -1,5 +1,6 @@
 ---
 # xj99
+$schema: bean/1.0.0
 title: Resolve 7 placeholders/TODOs in qou/quantum-observable-universes
 status: completed
 type: task

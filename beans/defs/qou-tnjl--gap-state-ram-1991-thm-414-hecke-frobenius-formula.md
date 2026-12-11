@@ -1,5 +1,6 @@
 ---
 # qou-tnjl
+$schema: bean/1.0.0
 title: 'GAP: state Ram 1991 Thm 4.14 (Hecke Frobenius formula) in Lean; exponent illegible in OCR'
 status: todo
 type: task

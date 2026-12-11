@@ -1,5 +1,6 @@
 ---
 # qou-61lh
+$schema: bean/1.0.0
 title: 'B5 assembly: B3+B4 + derived channel count + GB Lean => 1/(8pi); registry tiers + L2 dashboard'
 status: completed
 type: task

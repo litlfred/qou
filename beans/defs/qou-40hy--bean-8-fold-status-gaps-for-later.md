@@ -1,5 +1,6 @@
 ---
 # qou-40hy
+$schema: bean/1.0.0
 title: Bean 8-fold status / gaps for later
 status: scrapped
 type: task

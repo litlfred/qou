@@ -1,5 +1,6 @@
 ---
 # qou-jlam
+$schema: bean/1.0.0
 title: Involution RSK correspondence
 status: completed
 type: task

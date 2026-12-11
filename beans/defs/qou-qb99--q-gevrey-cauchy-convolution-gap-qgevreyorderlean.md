@@ -1,5 +1,6 @@
 ---
 # qou-qb99
+$schema: bean/1.0.0
 title: q-Gevrey Cauchy convolution gap (QGevreyOrder.lean)
 status: completed
 pr: 8204

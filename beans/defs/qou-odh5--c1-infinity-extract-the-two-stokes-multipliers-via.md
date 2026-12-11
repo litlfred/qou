@@ -1,5 +1,6 @@
 ---
 # qou-odh5
+$schema: bean/1.0.0
 title: 'C1 infinity: extract the TWO Stokes multipliers via q-Borel/theta resummation (leading blocks now known)'
 status: scrapped
 pr: 8230

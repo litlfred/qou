@@ -1,5 +1,6 @@
 ---
 # qou-c9n8
+$schema: bean/1.0.0
 title: 'Sorry: confinement-phase-stratification locus openness and local constancy of mu'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 0ko1
+$schema: bean/1.0.0
 title: Prove qMomentumP_additive sorry-free (foldl_append + induction)
 status: completed
 type: task

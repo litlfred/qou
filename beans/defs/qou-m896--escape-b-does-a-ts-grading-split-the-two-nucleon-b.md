@@ -1,5 +1,6 @@
 ---
 # qou-m896
+$schema: bean/1.0.0
 title: 'Escape (b): does a (T,S) grading split the two-nucleon binding sign?'
 status: completed
 type: task

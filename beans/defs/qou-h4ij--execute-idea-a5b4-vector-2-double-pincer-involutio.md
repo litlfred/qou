@@ -1,5 +1,6 @@
 ---
 # qou-h4ij
+$schema: bean/1.0.0
 title: 'Execute idea A5+B4: Vector-2 double pincer (involution spectrum + zeta5 exact eval)'
 status: completed
 type: task

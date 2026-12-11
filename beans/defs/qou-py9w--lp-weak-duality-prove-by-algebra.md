@@ -1,5 +1,6 @@
 ---
 # qou-py9w
+$schema: bean/1.0.0
 title: 'LP weak duality: prove by algebra'
 status: completed
 type: task

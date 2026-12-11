@@ -1,5 +1,6 @@
 ---
 # qou-bid3
+$schema: bean/1.0.0
 title: 'GAP: the two-nucleon energy scale alpha is ~2.7x too large, and that is now the only surviving direction'
 status: completed
 type: task

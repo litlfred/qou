@@ -1,0 +1,25 @@
+---
+# qou-n72n
+$schema: bean/1.0.0
+title: 'Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution'
+status: todo
+type: epic
+priority: normal
+tags:
+    - exact-solutions
+    - compute-accuracy
+created_at: 2026-12-11T05:08:17Z
+updated_at: 2026-12-11T05:08:17Z
+---
+
+Owner, 2026-12-11, verbatim: "bean to find exact solutions".
+
+Replace every numerical search (optimiser, random restarts, finite-difference derivative, float LP) behind a paper-cited value with an EXACT solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial over ℚ(q), evaluated in mpmath (≥ 80 dps, no float64).
+
+Context: PR #13420 did this for `computations/molecular_angle_master_table.py` (closed-form stationarity equations, NH₃ cubic 3q⁴(1+c)³ = 8c², mpmath findroot at 100 dps) and moved `master_atlas_jacobian_80dps.py`'s VSEPR angles onto the same routine. Its follow-up list is the children of this epic.
+
+Children: qou-0wma (molecular angles: global minimum + minimal polynomials), qou-7k0l (the other 4 cited angle producers using scipy.optimize.minimize), qou-ysqm (3 linprog producers), qou-zxm2 (triage of the 32 remaining cited numpy producers), qou-zl0p (atlas finite-difference Jacobians).
+
+## Done when
+
+Every child is completed; no paper-cited witness is produced by a numerical search.

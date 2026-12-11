@@ -1,5 +1,6 @@
 ---
 # qou-wnhk
+$schema: bean/1.0.0
 title: 'Depth-1 stratum is never instantiated: prove H_q^(1,K) is empty via the K-theory rosetta, or find it'
 status: completed
 type: task

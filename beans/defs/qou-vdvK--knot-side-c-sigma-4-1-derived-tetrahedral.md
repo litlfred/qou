@@ -1,5 +1,6 @@
 ---
 # qou-vdvK
+$schema: bean/1.0.0
 title: 'The knot side: c_sigma(4_1) = 3^{-1/4} derived, and k = 2^{-1/2} forced by the saddle'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-n730
+$schema: bean/1.0.0
 title: DP-5 Moment–cumulant and EGF files onto moment_cumulant_ode
 status: completed
 type: task

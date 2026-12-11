@@ -1,14 +1,15 @@
 ---
 # qou-37kk
+$schema: bean/1.0.0
 title: 'Witness drift on main: carrier-saturation-mechanism flips 5 assertions pass->FAIL on a clean re-run'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-26T15:43:52Z
-updated_at: 2026-11-29T10:26:30Z
+updated_at: 2026-12-07T17:02:49Z
 parent: qou-5vkl
 ---
 
@@ -131,3 +132,11 @@ Was in-progress with no bean update since 2026-08-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — closed: reproduces on main (issue #12961, PR #12962)
+Re-run of `computations/deltalambda/carrier_saturation_mechanism_probe.py` on main 9c4af644b5: all 10 assertions pass and
+every value matches the committed witness (only the environment stamp differs). `dilog_archimedean_partB_probe.py`
+also reproduces (7/7 pass; only the printed digit count differs with the mpmath version). The table-vs-regression
+question above was settled by 4d79fe902e (2026-11-28, qou-zvi7): the probe was moved to the 80-dps proton-pinned caches
+and its assertions re-anchored there, so the 2026-07-13 audit table values belong to the earlier q0 anchor. Record:
+`docs/audits/2026-12-07-nonreproducing-witnesses.md`.

@@ -1,5 +1,6 @@
 ---
 # qou-q4oa
+$schema: bean/1.0.0
 title: Statement-correctness reports (owner-gated content changes)
 status: todo
 type: epic

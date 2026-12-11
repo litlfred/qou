@@ -1,5 +1,6 @@
 ---
 # qou-dw20
+$schema: bean/1.0.0
 title: 'qou-t2sc saddle-value: prove (2π/N)log S_{n*,k*} → 4G (van der Veen Clausen/Lobachevsky max-value; the single open hsaddle input of whitehead_vc_of_saddle_value)'
 status: completed
 type: task

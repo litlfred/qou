@@ -1,5 +1,6 @@
 ---
 # qou-4py9
+$schema: bean/1.0.0
 title: Cross-check [jing-liu-2021] at computations/tr_m_q_hecke_seminormal.py
 status: completed
 type: task

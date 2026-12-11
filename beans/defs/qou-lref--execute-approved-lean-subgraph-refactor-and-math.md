@@ -1,5 +1,6 @@
 ---
 # qou-lref
+$schema: bean/1.0.0
 title: 'Lean KG Stage 3: Execute Approved Topical Subgraph Refactor (`78 -> ~14` Dirs + `Mathlib4`-Compliant Pure-Math Subgraphs)'
 status: completed
 type: feature

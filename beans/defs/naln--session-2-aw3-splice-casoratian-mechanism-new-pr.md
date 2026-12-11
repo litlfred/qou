@@ -1,5 +1,6 @@
 ---
 # naln
+$schema: bean/1.0.0
 title: 'Session-2: AW(3) splice + Casoratian mechanism + new PR'
 status: completed
 type: epic

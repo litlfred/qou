@@ -1,5 +1,6 @@
 ---
 # qou-w12g
+$schema: bean/1.0.0
 title: 'GAP: epic qou-uhx0 completion claims (qou-2och, qou-lm62) are not backed by artifacts on main'
 status: completed
 type: task

@@ -1,13 +1,14 @@
 ---
 # qou-feso
+$schema: bean/1.0.0
 title: 'S7 (home: folio-assistant-sci) Move PDF generation tooling and reusable styling to sci'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T19:10:00Z
 parent: qou-n4r9
 ---
 
@@ -49,3 +50,9 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-07 — re-measured (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+Only P1 and Q1 done. Open: P2 (RENDER_TARGETS.paper, registerLatexRenderTools outside sci), P5 (no PDF workflow at platform 3c4d9a7 or in sci), Q2 (waits on P5), Q3 (qou skill forks still present; sci has its own copies), Q4 (legacy outputs; owner D4 unanswered). Smallest next step: Q3 dedupe. Details: /mnt/project-files/cat-harness-migration-2026-12-07/stories-remeasure.md (project files).
+
+## 2026-12-07 — Q3 PRs open (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
+litlfred/folio-assistant-sci#293 takes the generic hunks of qou's build-pdf and latex-build-cache forks; qou#13049 turns the six forks into short qou overlays (originals in fsh-guts/deprecated/skill-forks-feso-q3/) and regenerates .claude/commands/build-pdf.md. Merge sci first and re-pin. Open: P2, P5, Q2, Q4.

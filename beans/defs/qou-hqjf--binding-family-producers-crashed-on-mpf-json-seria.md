@@ -1,5 +1,6 @@
 ---
 # qou-hqjf
+$schema: bean/1.0.0
 title: binding-family producers crashed on mpf JSON serialization (magic-A / Kashaev / alpha-cluster / b-over-a)
 status: completed
 type: bug

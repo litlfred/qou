@@ -1,5 +1,6 @@
 ---
 # qou-i78u
+$schema: bean/1.0.0
 title: 'openalex-paper-search MCP needs OPENALEX_MAILTO (owner chooses contact email)'
 status: completed
 type: task

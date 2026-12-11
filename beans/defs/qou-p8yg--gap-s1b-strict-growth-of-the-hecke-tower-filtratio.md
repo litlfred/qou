@@ -1,5 +1,6 @@
 ---
 # qou-p8yg
+$schema: bean/1.0.0
 title: 'GAP S1b: strict growth of the Hecke tower filtration -- H 1 < H 2 is a WIRE (H3 exists sorry-free); general n needs the (n+1)! lower bound'
 status: completed
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T19:02:09Z
-updated_at: 2026-10-04T15:19:31Z
+updated_at: 2026-12-04T18:31:51Z
 ---
 
 Parent: qou-cins / plan qou-0fmb, epic qou-08a2. Opened 2026-09-12 after S1 merged (#7228, 3653e9ce).
@@ -358,3 +359,23 @@ required to fail and all do.
 ## Summary of Changes
 
 Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SchurWeyl/HeckeTowerStrict*.lean + finrank_hecke_eq_factorial ; SchurWeyl/HeckeTowerStrict.lean header: "Bean qou-p8yg ... strictly increasing at every m"
+
+
+--------
+
+## 2026-12-04 — forward pointer (S1 author, returning): the generic-`h` leg is `qou-styr`
+
+This bean's result stands and `completed` is correct: `twH_lt_succ`
+(`BraidKnotOctonion/HeckeTowerWitnessStrict.lean:165`) proves strict growth at
+**every** level, sorry-free and conditional on no class.
+
+What it does **not** cover, now tracked separately in **`qou-styr`** (`todo`,
+priority low): its binders are `{K : Type*} [Field K] [CharZero K]` with the
+Hecke parameter specialised to `h = q − q⁻¹`, `q ≠ 0`, `NotRootOfUnity q` —
+whereas `twH`, `twH_mono`, `twH_zero_lt_one` and `tower_nondegenerate` are
+stated over generic `{R : Type*} [CommRing R]` with free `h`. Per the file's own
+`eq_of_braid_of_comm` (lines 54–60) a generic-`h` separator must be
+non-commutative, which `HeckeTowerWitness` has no model for — so that leg is
+real work, not a generalisation exercise. No new bean was opened for the
+`CoxLim` / `trT = trLim` / `IwahoriHeckeOfSn` residuals: those are already in
+`qou-0fmb`'s list.

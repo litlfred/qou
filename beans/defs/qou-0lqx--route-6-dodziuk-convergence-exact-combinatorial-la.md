@@ -1,5 +1,6 @@
 ---
 # qou-0lqx
+$schema: bean/1.0.0
 title: 'Route 6: Dodziuk convergence: exact combinatorial lambda_1 under S5-equivariant subdivision of Bring vs Laplace-Beltrami bounds'
 status: todo
 type: task

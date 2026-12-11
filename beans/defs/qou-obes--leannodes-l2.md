@@ -1,5 +1,6 @@
 ---
 # qou-obes
+$schema: bean/1.0.0
 title: '[LEANNODES L2] Blocks libraries, QOUAudits, Fred2005 globs'
 status: completed
 type: feature

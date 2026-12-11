@@ -1,5 +1,6 @@
 ---
 # qou-q621
+$schema: bean/1.0.0
 title: 'D4: depth-1 enumeration inside partsOf — the (a,2,1^c)+row+column family, membership + nodup'
 status: todo
 type: task

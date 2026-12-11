@@ -1,5 +1,6 @@
 ---
 # pmcj
+$schema: bean/1.0.0
 title: Verify build and proofs using scripts/lean-verify.sh
 status: completed
 type: task

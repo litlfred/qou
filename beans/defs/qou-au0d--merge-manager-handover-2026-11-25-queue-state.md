@@ -1,5 +1,6 @@
 ---
 # qou-au0d
+$schema: bean/1.0.0
 title: 'Merge-manager handover 2026-11-25: queue state'
 status: scrapped
 type: task

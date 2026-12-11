@@ -1,5 +1,6 @@
 ---
 # qou-octr
+$schema: bean/1.0.0
 title: Small-instance check the 34 sorries the drain made visible — never reported by any build
 status: completed
 type: task

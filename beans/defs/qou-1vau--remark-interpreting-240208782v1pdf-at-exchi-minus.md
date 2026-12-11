@@ -1,5 +1,6 @@
 ---
 # qou-1vau
+$schema: bean/1.0.0
 title: Remark interpreting 2402.08782v1.pdf at ex:chi-minus-six-derivation
 status: completed
 pr: 8449

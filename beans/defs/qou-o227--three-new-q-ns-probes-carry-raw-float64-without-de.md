@@ -1,5 +1,6 @@
 ---
 # qou-o227
+$schema: bean/1.0.0
 title: Three new q-NS probes carry raw float64 without declaring precision_tier
 status: completed
 type: task

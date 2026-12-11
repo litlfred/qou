@@ -1,5 +1,6 @@
 ---
 # e7yw
+$schema: bean/1.0.0
 title: 'Intake + cite: arXiv 9605013 (library/arxiv-nucl-th-9605013v1/9605013v1.pdf) — add to references.ts'
 status: completed
 type: task

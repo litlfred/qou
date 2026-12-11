@@ -1,5 +1,6 @@
 ---
 # qou-twwf
+$schema: bean/1.0.0
 title: 'det(Gram)=[n]_q! GENERAL: needs n!-dim T_w basis (Bott-Samelson, qou-lrz1) + Schur-element product formula. Deep classical piece'
 status: completed
 type: task

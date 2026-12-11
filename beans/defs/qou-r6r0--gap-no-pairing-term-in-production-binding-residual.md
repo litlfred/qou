@@ -1,10 +1,11 @@
 ---
 # qou-r6r0
+$schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-04T13:55:00Z
+updated_at: 2026-12-05T10:25:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -18,3 +19,14 @@ Residual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 
 2026-12-04 (PR #11267, issue #11263): composite beta-minus reading gives pairing step coefficient -9.2 MeV/sqrt(A) on every binding column: production has none of the pairing term. With asymmetry it sets the composite Q_beta floor near 45 % (diagnostic). Preregistered pass test in docs/audits/2026-12-04-composite-qbeta-error-ablation.md section 5.
 ## 2026-12-04 oscillator-shell spacing + pairing shape (PR #11277)
 Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53 MeV (A=40/100/208) vs Fermi gas 64.2: spacing scale has a discrete corpus route (still Reading via radius law). Shells remove 65% of the missing 8.30 curvature; degenerate shells give no mean-field odd-even (needs in-shell splitting, qou-jn4w). Pairing gap slope d lnD3/d lnA = -0.220 (residual = AME), outside the preregistered A^-1/3 window [-0.40,-0.25], far from SEMF -0.5. Pairing strength G not derived (scope-a negative). Audit docs/audits/2026-12-04-ladder-spacing-and-pairing-shape.md.
+
+## 2026-12-05 — T = 1 interface pairing wired as Conditional (PR #11746, commit c6f718edf)
+Owner card "A: Yes, as a Conditional row". conj:t1-interface-pairing + Lean class PairBonus (no instance, β⁻ shifts proved). Composite β⁻ median 62.2 % → 59.0 % (771 → 773 exothermic). Light band A 17–56 not helped (38.8 → 39.5 %; needs ~2.12 MeV, P = 1.2785 is ~40 % short). Production binding unchanged. Gap stays open: P is a Reading, not derived; light-band odd-even and shell scatter remain.
+
+## 2026-12-05 — light band is level spacing, not pairing (literature)
+Satuła–Dobaczewski–Nazarewicz 1998 (nucl-th/9804060) and Bertsch et al. 2009 (arXiv 0812.0747): in light nuclei the odd-even filter carries a large mean-field level-spacing part. So the A 17–56 shortfall (2.12 needed vs 1.28) most likely belongs to the shell term (qou-jn4w), not to pairing. No A-dependent pair bonus preregistered. Ingestion of both papers waits on arxiv.org network access (403). Audit: docs/audits/2026-12-05-beta-isospin-step-anatomy.md §Light band. Next: re-run the Conditional row after PR #11776 lands.
+
+## 2026-12-07 — remaining A-shape: isospin factor and j-resolved capacity both negative (PR #12617, issue #12616)
+Adopted #12132 and #12149 (strangler fixes; 12149 stacked on 12132). Preregistration 7: literature isospin factor (Hove–Jensen–Riisager 2014, comparison only) applied to all nuclei leaves spread 35 % → 33 % (heavy fall −27 % → −16 %); post hoc Z>50 only: heavy fall −10 % but spread 39 %. Preregistration 8: (2j+1)/2 capacity of the Fermi orbit (Conditional on RadialSpinOrbitReductionHypothesis order) makes spread 84 %. Closure sees a smoothly mixed shell. Remaining: peak near A 101–150, heavy fall −27 %; the literature lead (mixed-shell level density, BCS) needs a corpus G. Audit Addenda 6–7 of docs/audits/2026-12-05-pairing-scale-from-strand-network.md. Nothing wired.
+
+- 2026-12-07 (prereg 9, PR 12654): BCS gap equation on Nilsson levels with G·A = dim_q(27)·ε: negative (T1 median r 1.24, spread 98.7%; T2 r 2.67, 31% collapse). Uses mp.findroot, which the strangler flags; owner said find an exact route. Prereg 10: exact seniority-zero diagonalisation on an orbit tower (Arb eig, t=0,1,2), owner "Write it on the tower/filtration to keep it solvable". Full run in progress.

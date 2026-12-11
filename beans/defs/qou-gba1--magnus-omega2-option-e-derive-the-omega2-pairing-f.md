@@ -1,5 +1,6 @@
 ---
 # qou-gba1
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option E: derive the Omega2 pairing from what Omega2 is'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:44:24Z
-updated_at: 2026-11-29T10:24:38Z
+updated_at: 2026-12-04T17:57:17Z
 parent: qou-v2om
 ---
 
@@ -276,3 +277,96 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+---
+
+## 2026-12-04 — the ρ=I control is PROVED weight-blind; it is on main and was recorded in NO bean until now
+
+Unclaimed-work correction. The derivation below landed in the Lean tree via
+PR #7218 (2026-09-12) and is live on `origin/main` today, but the bean append
+recording it was on a commit that never merged, so for three months the corpus
+held the result and the tracker did not. Verified on `origin/main`
+`001b11413d5`:
+
+`folio/quantum-observable-universe/lean/QOU/MassTheory/MagnusCurvatureCommutator.lean`
+
+```lean
+theorem trace_commSum_eq_zero           -- line 108
+theorem trace_commSum_indep_of_cyclic   -- line 138
+```
+
+both generic over `{R} [CommRing R] {A} [Ring A] [Algebra R A]` per §7c (no `ℝ`,
+no ordering, no `Real.sqrt`). The `(★★) THE ρ = I CONTROL IS WEIGHT-BLIND`
+docstring survived intact. The first is `ρ = 1` in the pre-existing
+`trace_mul_commSum_eq_zero_of_commute`; the second is two applications of it.
+
+### What it establishes
+
+The Magnus-Ω₂ sign probes each report a `ρ = I` control confirming
+`tr(Ω₂) = 0`, and read it — correctly — as *"any nonzero sign REQUIRES the
+density"*. `trace_commSum_indep_of_cyclic` refutes the tempting **next** step: a
+passing control is not evidence the aggregation measure is right. Any two cyclic
+linear functionals agree on the curvature sum (both give zero), so the control
+passes for quantum Plancherel, for Ocneanu/Wenzl, and for **any** cyclic linear
+functional whatever.
+
+Scope, precisely: the control cannot **discriminate**. It is not worthless — a
+control that *failed* would mean the germ or the trace was broken, which is how
+the probes use it.
+
+### Why this still matters after the 2026-11-22 rescope
+
+`qou-za3q` records that the three sign tables came from superseded
+`atom_braid_word_3A` words and that `P_total` must be redone on a γγ-selected
+word. **This result is word-independent**: it is a statement about cyclic
+functionals and the commutator sum, with no braid word in it. So when the redo
+happens, the `ρ = I` control on the new words will pass exactly as before and
+will again say nothing about the weight family. Do not read it as support for
+whichever measure the redo uses.
+
+### Verification (September, as recorded; not re-measured today)
+
+`lean-library-sweep.py --all --only-exact QOU.MassTheory.MagnusCurvatureCommutator`
+→ 1 ok / 0 RED, 7 s. `#print axioms` on both → `[propext, Classical.choice,
+Quot.sound]`, no `sorryAx`. `lean` invoked with `-DautoImplicit=false -s 65536`
+throughout (`qou-56qy`). Today's check was existence-and-content on `main`, not
+a fresh compile.
+
+### Also from that session, and separately filed
+
+The forcing half of this bean's question needed no derivation — it was already
+held: `QOU.SchurWeyl.HeckeCoset.markovTrace_unique` +
+`QOU.SchurWeyl.SeminormalRep.eq_wtrace_of_markov` identify the unique Markov
+trace at `z_D = q³/(q²+1)` with the Ocneanu/Wenzl weighted seminormal trace
+(both sorry-free; rebuilt from source and re-measured in that session, 95 ok /
+0 RED over the `QOU.SchurWeyl.MarkovTrace` closure). Independently citable as
+`[chlouveraki2016-hdr]` Thm 6.20 + Rem 6.21. Decision 1 (ADOPT WENZL) was ruled
+2026-09-13 and `qou-q2q7` is completed, so that part is closed.
+
+One correction worth keeping: the Plancherel arm is **not** a rival to the
+Markov trace — it **is** one, at `z = 0` (the probe computes `z = tr(σ₁) = 0`
+symbolically; HDR Rem 6.21 says the canonical symmetrising form is the Markov
+trace at `z = 0`). Earlier phrasing of mine said "Plancherel is not a Markov
+trace", which was wrong in the direction that matters: right object, wrong
+parameter for a convention-D corpus.
+
+A live defect found in the same session is re-filed as **`qou-fxdg`** (the
+`he4_magnus_mpfr_probe` hardcoded A3 sign and the 14-field Wenzl-column clobber
+hazard, still present on main today). Its original bean `qou-k1xe` was lost with
+the same unmerged commit.
+
+
+
+### Provenance correction (same session, 2026-12-04)
+
+`#7218` was **closed UNMERGED** (`merged=false`), so "the Lean half of #7218
+merged" — which an earlier paragraph here says — is wrong about the route. The
+two theorems nevertheless reached main, carried in by `8530ca74206`
+(2026-11-22, *"Bridge A: specialisation of the Z[q,q^-1] Jimbo family"*), an
+unrelated commit that evidently swept them along; #7218 itself was closed in the
+W4 batch-closure sweeps. That is **why the split is what it is**: the Lean
+content arrived while the Python fix (`99b305e60`) and the beans did not, and
+nobody reviewed the loss, because no merge of #7218 ever happened to notice it
+in. Same commit `8530ca74206` is also the last to touch
+`he4_magnus_mpfr_probe.py`, leaving the hardcode in place.

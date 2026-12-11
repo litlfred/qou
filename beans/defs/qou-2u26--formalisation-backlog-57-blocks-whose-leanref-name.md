@@ -1,5 +1,6 @@
 ---
 # qou-2u26
+$schema: bean/1.0.0
 title: 'Formalisation backlog: 57 blocks whose lean.ref names a declaration that exists nowhere'
 status: todo
 type: task

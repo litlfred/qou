@@ -1,5 +1,6 @@
 ---
 # qou-q6h7
+$schema: bean/1.0.0
 title: 'PROVE(lean): nucleon_ordering_factorization — theorem nucleon_ordering_factorization [ctx : NucleonOrderingFactorizationContext] : ctx.t [cited jones1987,manuscript]'
 status: todo
 type: task

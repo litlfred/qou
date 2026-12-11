@@ -1,5 +1,6 @@
 ---
 # qou-de7r
+$schema: bean/1.0.0
 title: 'Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness'
 status: completed
 type: task

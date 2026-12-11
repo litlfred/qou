@@ -1,5 +1,6 @@
 ---
 # qou-k93c
+$schema: bean/1.0.0
 title: 'Gap 2 Primary (Option 2A): Complete <=7-crossing 3-braid hyperbolic census + CS/Reidemeister-torsion loop factor for m_tau (fix Vol(6_2))'
 status: completed
 type: task

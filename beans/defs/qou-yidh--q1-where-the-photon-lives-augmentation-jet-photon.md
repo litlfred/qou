@@ -1,5 +1,6 @@
 ---
 # qou-yidh
+$schema: bean/1.0.0
 title: 'Q1: where the photon lives — augmentation jet, photon filtration, Frobenius Gram on W'
 status: todo
 type: task

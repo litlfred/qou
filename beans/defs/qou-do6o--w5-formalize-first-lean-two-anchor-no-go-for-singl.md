@@ -1,5 +1,6 @@
 ---
 # qou-do6o
+$schema: bean/1.0.0
 title: 'W5 formalize-first: Lean two-anchor no-go for single-knob [A]_q! graded dim'
 status: completed
 type: task

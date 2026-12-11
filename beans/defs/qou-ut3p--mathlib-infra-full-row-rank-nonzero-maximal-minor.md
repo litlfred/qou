@@ -1,5 +1,6 @@
 ---
 # qou-ut3p
+$schema: bean/1.0.0
 title: 'MATHLIB-INFRA: full row rank ⇒ nonzero maximal minor (rectangular) — absent from Mathlib'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 5wld
+$schema: bean/1.0.0
 title: 'Red-drain SkewSYT.lean — comprehensive repair (922 lines): λ→lam rename unmasks 23 deeper errors across whole file'
 status: completed
 type: task

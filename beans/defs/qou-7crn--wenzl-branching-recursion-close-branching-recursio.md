@@ -1,5 +1,6 @@
 ---
 # qou-7crn
+$schema: bean/1.0.0
 title: 'Wenzl branching recursion: close branching_recursion field'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - lean
     - reorg-2026-10-04
 created_at: 2026-08-24T06:35:58Z
-updated_at: 2026-11-29T10:25:00Z
+updated_at: 2026-12-07T08:30:00Z
 parent: qou-0cyu
 ---
 
@@ -23,3 +24,7 @@ WenzlAOperator.branching_recursion in OperatorValuedCombiner.lean. Check if Wenz
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — Wenzl-weight audit (thread "Write the Markov trace as weighted characters", branch claude/project-thread-b83pp0)
+The Markov trace as a Wenzl-weighted character sum is proved on main at every z: `SeminormalRep.ocneanuMarkovTraceEveryZ` (tr = wtraceW (ocneanuWeight q z)), uniqueness `eq_ocneanuWtrace_of_markov`, Wenzl lattice `ocneanuWeight_wenzlZ`, gl_d case `JimboGL.jimboTrace_eq_wenzl`. New on the branch (sorry-free, standard axioms, preregistered in docs/audits/2026-12-07-markov-row-weight-prereg.md): `RowColumnWeight.ocneanuWeight_row` [k]!·w_(k) = Π_{j<k}(1+zq[j]_{q²}), `ocneanuWeight_col` (z ↦ h−z), `wenzlWeight_row` (level d), and `CableSymmetriser.tr_symL_eq_rowWeight` tr(SymL 0 k) = [k+1]!·w_(k+1) on H_∞ at every z.
+NOT closed by the Wenzl weights. `WenzlAOperator.branching_recursion` is the nucleon combiner recursion `combinerValue (A+1) = lrWeight A · combinerValue A`; the class docstring says the missing instance IS the conjecture. The Wenzl weights are explicit (above) but they do not supply `combinerValue`. Keep open; re-scope to the combiner conjecture.

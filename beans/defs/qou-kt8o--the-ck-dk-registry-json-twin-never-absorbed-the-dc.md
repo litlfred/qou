@@ -1,5 +1,6 @@
 ---
 # qou-kt8o
+$schema: bean/1.0.0
 title: The ck-dk registry JSON twin never absorbed the dc_3/dq 3.84e6 correction, and a green probe assertion still pins the stale 4.6e6
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-2joi
+$schema: bean/1.0.0
 title: y_lambda closed form cites the wrong Lusztig paper; BLM is absent and the DOI contradicts itself
 status: completed
 type: task

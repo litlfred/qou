@@ -1,5 +1,6 @@
 ---
 # qou-xfog
+$schema: bean/1.0.0
 title: Remark interpreting 1908.07065v3.pdf at docs/audits/2026-07-12-alien-calculus-review-binding-gevr…
 status: completed
 pr: 8435

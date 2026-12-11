@@ -1,5 +1,6 @@
 ---
 # qou-qneo
+$schema: bean/1.0.0
 title: 'GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)'
 status: todo
 type: task

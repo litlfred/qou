@@ -1,5 +1,6 @@
 ---
 # qou-pgzo
+$schema: bean/1.0.0
 title: 'GAP: m_H — T(2,8) identification conjectural; RT level selection + invariant→mass map open; probes within 2×'
 status: todo
 pr: 8196
@@ -10,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:51Z
-updated_at: 2026-12-04T15:35:00Z
+updated_at: 2026-12-04T16:30:00Z
 parent: qou-8lxd
 ---
 
@@ -34,3 +35,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed o
 
 ## 2026-12-04 — S2 generation test bears on T(2,8) (S4 electroweak sibling)
 S2 (PR #11313) reports that its S5 generation test, if applied to all carriers, excludes T(2,8). That is S2's conditional finding, not a ruling: Carl's tap of 2026-12-04 keeps both 4₁ and T(2,8) open for the Higgs. Recorded here so the m_H work sees it. Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md`.
+
+## 2026-12-04 — self-conjugacy test (S4)
+`HiggsSelfConjugacyTest.lean` (PR #11308): a self-conjugate word has lk = 0, so T(2,8) (lk 4) and Z = T(2,6) (lk 3) are not their own antiparticles under def:antiparticle; 4₁ passes. By component count 4₁ reads as a fermion and T(2,8) as a boson. No candidate passes both; a boson passing both needs 2 components and lk = 0. Gap map §7.

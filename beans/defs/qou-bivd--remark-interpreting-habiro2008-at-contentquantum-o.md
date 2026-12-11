@@ -1,5 +1,6 @@
 ---
 # qou-bivd
+$schema: bean/1.0.0
 title: Remark interpreting [habiro2008] at folio/quantum-observable-universe/lean/QOU/BraidKnot/Keysto…
 status: completed
 type: task

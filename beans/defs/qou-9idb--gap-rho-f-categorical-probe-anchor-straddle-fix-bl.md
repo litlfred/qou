@@ -1,5 +1,6 @@
 ---
 # qou-9idb
+$schema: bean/1.0.0
 title: 'GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -> 44 raw floats on any re-run)'
 status: todo
 type: task

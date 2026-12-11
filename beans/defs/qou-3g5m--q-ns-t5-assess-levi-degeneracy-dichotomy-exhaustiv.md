@@ -1,5 +1,6 @@
 ---
 # qou-3g5m
+$schema: bean/1.0.0
 title: 'q-NS T5: assess Levi-degeneracy dichotomy exhaustiveness — intermediate C_L~κ^β, 0<β<1 not excluded'
 status: completed
 type: task

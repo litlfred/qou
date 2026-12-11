@@ -1,5 +1,6 @@
 ---
 # lo1s
+$schema: bean/1.0.0
 title: Prove discrete_vortex_spectrum
 status: completed
 type: task

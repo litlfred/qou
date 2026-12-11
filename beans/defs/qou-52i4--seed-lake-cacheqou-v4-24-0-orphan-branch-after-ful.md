@@ -1,5 +1,6 @@
 ---
 # qou-52i4
+$schema: bean/1.0.0
 title: Seed lake-cache/qou-v4-24-0 orphan branch after full build (preserve for next agent)
 status: scrapped
 type: task

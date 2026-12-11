@@ -1,0 +1,46 @@
+---
+# qou-zqp4
+$schema: bean/1.0.0
+title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
+status: todo
+type: task
+priority: normal
+tags:
+    - github-issue
+    - issue-mirror-2026-12-04
+created_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
+parent: qou-5vkl
+---
+
+Mirror of GitHub issue https://github.com/litlfred/qou/issues/10155 (no bean was named in it).
+Merged PRs that reference it: #10156.
+
+Next step: read the merged PRs against the issue. If they settle it, mark this bean
+completed and close the issue. Otherwise record what is still open here.
+
+## Issue text (copied 2026-12-04)
+
+PRs #10137 (orientation-annulus generation index) and #10129 (essential-curve filter on Σ₄) cite topology steps instead of proving them. Mathlib has no PL topology, knots, surfaces or 3-manifolds.
+
+Cited steps (inventory: thread "Build missing Mathlib topology infrastructure"):
+- C1 a single-strand component of a braid closure is unknotted
+- C2 a link bounding an annulus with unknotted core is T(2,2k) (Epstein)
+- C3 Seifert surface of σ^{2k} has genus |k|−1 (Stallings)
+- C4 hyperbolic link exteriors have no essential annulus (Thurston)
+- C6 genus bounded below by the Alexander/Conway degree
+- C7 essential curves on Σ₄
+
+Owner scope ruling 2026-11-28: stages A–E all in scope (recorded in `docs/coordination/owner-rulings.md`).
+
+Stages:
+- [x] A geometric braid closure; fixed strands are unknots (C1) — branch `claude/topology-infra-2026-11-28`
+- [ ] B PL surfaces with boundary, annuli, Seifert surfaces
+- [ ] C Conway/Alexander genus lower bound
+- [ ] D annulus classification
+- [ ] E no essential annulus in hyperbolic exteriors
+- [ ] folio exposition following the KG conventions for Lean (owner, 2026-11-28)
+
+Session: https://claude.ai/code/session_01Qmmkt4r7oBhhK3M8e97KeS
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Stage A done (#10156). Open: stages B (PL surfaces, annuli, Seifert), C (Conway/Alexander genus bound), D (annulus classification), E; PR #10137 still open and cites these steps.

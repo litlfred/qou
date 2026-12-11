@@ -1,5 +1,6 @@
 ---
 # qou-3o9x
+$schema: bean/1.0.0
 title: Cross-check [ame2020] at computations/deltalambda/gap10_tjon_correlation_probe.py
 status: completed
 type: task

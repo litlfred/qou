@@ -1,5 +1,6 @@
 ---
 # qou-8na1
+$schema: bean/1.0.0
 title: y_0* = 0 is forced by the trace-form radical, so the LP shadow price prices nothing
 status: completed
 type: task

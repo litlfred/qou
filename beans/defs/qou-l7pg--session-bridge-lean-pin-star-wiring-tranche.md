@@ -1,5 +1,6 @@
 ---
 # qou-l7pg
+$schema: bean/1.0.0
 title: 'Session: bridge + lean-pin + star wiring tranche'
 status: scrapped
 type: epic

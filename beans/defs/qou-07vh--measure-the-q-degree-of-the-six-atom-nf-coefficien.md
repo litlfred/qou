@@ -1,5 +1,6 @@
 ---
 # qou-07vh
+$schema: bean/1.0.0
 title: Measure the q-degree of the six atom NF coefficients vs A
 status: todo
 pr: 8205

@@ -1,5 +1,6 @@
 ---
 # qou-rm47
+$schema: bean/1.0.0
 title: 'GAP: which integer fibre dimension N does the BINDING channel trace? (C is not it: N_eff = 2.5995)'
 status: todo
 pr: 8336

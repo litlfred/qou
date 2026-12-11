@@ -1,5 +1,6 @@
 ---
 # qou-7q56
+$schema: bean/1.0.0
 title: the raw-float64 LOCATOR in witness.py lacks the shadow rule its own GATE has -- it now cries wolf on a correctly-drained witness
 status: completed
 type: bug

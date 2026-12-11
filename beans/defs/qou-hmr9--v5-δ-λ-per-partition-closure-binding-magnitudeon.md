@@ -1,5 +1,6 @@
 ---
 # qou-hmr9
+$schema: bean/1.0.0
 title: 'V5 Δ_λ per-partition closure (binding): magnitude=one scalar m∈(0,1/√5), icosahedral 1/√5. Consume OV/Specht/seminormal + Wenzl + H-tower machinery. Coord #4047/#3806/#3432.'
 status: todo
 type: task

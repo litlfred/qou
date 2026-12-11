@@ -1,5 +1,6 @@
 ---
 # qou-z6mu
+$schema: bean/1.0.0
 title: 'sublemma_2_1_h9_tritium_verify loads the H6 extract, and provably cannot use it: reconstruct_chi_h6_via_sublemma is never called'
 status: completed
 type: task

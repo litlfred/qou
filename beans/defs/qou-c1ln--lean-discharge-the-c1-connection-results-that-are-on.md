@@ -1,5 +1,6 @@
 ---
 # qou-c1ln
+$schema: bean/1.0.0
 title: 'LEAN: discharge the C1 connection results that are only numerical'
 status: completed
 type: task

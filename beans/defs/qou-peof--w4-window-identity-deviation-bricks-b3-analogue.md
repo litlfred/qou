@@ -1,5 +1,6 @@
 ---
 # qou-peof
+$schema: bean/1.0.0
 title: 'W4: window identity + deviation bricks (B3-analogue)'
 status: completed
 type: task

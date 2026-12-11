@@ -1,5 +1,6 @@
 ---
 # qou-glji
+$schema: bean/1.0.0
 title: Does the surface exponent in B/A = a - b*A^(-p) measure the coordination graph's dimension, and what does the AME chart say about the production chain's p = 1?
 status: completed
 type: task

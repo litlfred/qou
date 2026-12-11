@@ -1,5 +1,6 @@
 ---
 # qsb3
+$schema: bean/1.0.0
 title: 'QA drain: refresh 174 stale .qa.json sidecars'
 status: completed
 type: task

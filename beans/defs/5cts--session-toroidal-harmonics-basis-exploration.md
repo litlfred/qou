@@ -1,5 +1,6 @@
 ---
 # 5cts
+$schema: bean/1.0.0
 title: 'Session: Toroidal harmonics basis exploration'
 status: scrapped
 type: epic

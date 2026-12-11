@@ -1,5 +1,6 @@
 ---
 # qou-6a7w
+$schema: bean/1.0.0
 title: 'HOLLOW: the y_lambda Wenzl-bridge content-block Lean is identically ZERO and shadows a real library module'
 status: completed
 type: bug

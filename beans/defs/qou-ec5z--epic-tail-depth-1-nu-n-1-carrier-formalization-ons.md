@@ -1,5 +1,6 @@
 ---
 # qou-ec5z
+$schema: bean/1.0.0
 title: (TAIL) depth-1 — nu_{n-1} carrier formalization + onset n1=8
 status: todo
 type: feature

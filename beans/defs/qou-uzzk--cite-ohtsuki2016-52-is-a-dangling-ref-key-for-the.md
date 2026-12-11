@@ -1,5 +1,6 @@
 ---
 # qou-uzzk
+$schema: bean/1.0.0
 title: 'CITE: [ohtsuki2016-52] is a dangling Ref key for the held ohtsuki2016 — M — FiveTwoOhtsukiBridge.lean:161'
 status: completed
 type: task

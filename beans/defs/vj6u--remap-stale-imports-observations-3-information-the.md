@@ -1,5 +1,6 @@
 ---
 # vj6u
+$schema: bean/1.0.0
 title: 'Remap stale imports: observations (3) + information-theory (3) + predicted-spectra (2) + molecular-construction (1) + brings-surface (1) + UGB (1) siblings'
 status: completed
 type: task

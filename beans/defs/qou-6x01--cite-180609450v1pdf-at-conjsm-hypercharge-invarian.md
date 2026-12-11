@@ -1,5 +1,6 @@
 ---
 # qou-6x01
+$schema: bean/1.0.0
 title: Cite 1806.09450v1.pdf at conj:sm-hypercharge-invariant
 status: todo
 type: task

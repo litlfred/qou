@@ -1,5 +1,6 @@
 ---
 # qou-5et6
+$schema: bean/1.0.0
 title: 'One genuine open ppq derivation lever: alpha_EM per-loop measure Clauses A+B (theta-factor) — derive not fit'
 status: scrapped
 type: task

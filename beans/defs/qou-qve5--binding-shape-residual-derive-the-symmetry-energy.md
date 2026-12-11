@@ -1,5 +1,6 @@
 ---
 # qou-qve5
+$schema: bean/1.0.0
 title: 'Binding SHAPE residual: derive the symmetry-energy term of the additive log law from the bond graph — isospin coefficient has the wrong sign (κ=+2(q₀−1)=+0.22 vs data ≈ −0.15); formalize-first, no fit (gm4q / qou-brng / 1ppQ reanalysis §5 item 3)'
 status: todo
 type: task

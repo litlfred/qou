@@ -1,5 +1,6 @@
 ---
 # qou-yop7
+$schema: bean/1.0.0
 title: 'T3 rho-equivariance theorem: conjugation swaps chi=+-i eigenspaces anti-linearly (Chevalley-Weil conjugation) — F o rho = conj o F derived'
 status: completed
 type: task

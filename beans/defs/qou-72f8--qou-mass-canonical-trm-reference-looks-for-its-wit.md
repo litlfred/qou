@@ -1,5 +1,6 @@
 ---
 # qou-72f8
+$schema: bean/1.0.0
 title: qou_mass canonical_trm_reference looks for its witness in _internal/ where none exists
 status: completed
 pr: 8248

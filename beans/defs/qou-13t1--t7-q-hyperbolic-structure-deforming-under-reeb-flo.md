@@ -1,5 +1,6 @@
 ---
 # qou-13t1
+$schema: bean/1.0.0
 title: 'T7: q-hyperbolic structure deforming under Reeb flow / bowtie_K'
 status: completed
 type: task

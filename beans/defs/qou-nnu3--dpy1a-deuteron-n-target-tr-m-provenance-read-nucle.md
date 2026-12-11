@@ -1,5 +1,6 @@
 ---
 # qou-nnu3
+$schema: bean/1.0.0
 title: 'dpy1(a): deuteron n_target != tr_M provenance — read nucleus_real_sdp.py, fix or document'
 status: completed
 type: task

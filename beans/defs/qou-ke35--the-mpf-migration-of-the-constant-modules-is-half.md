@@ -1,5 +1,6 @@
 ---
 # qou-ke35
+$schema: bean/1.0.0
 title: Complete mpf migration of experimental_constants.py (72 float assigns) & drain never_raises_dps_audit baseline
 status: completed
 type: task

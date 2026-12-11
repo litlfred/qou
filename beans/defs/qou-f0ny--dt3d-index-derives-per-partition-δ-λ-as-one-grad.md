@@ -1,5 +1,6 @@
 ---
 # qou-f0ny
+$schema: bean/1.0.0
 title: DT/3d-index derives per-partition Δ_λ as ONE graded Euler characteristic (horn unification)
 status: todo
 type: task

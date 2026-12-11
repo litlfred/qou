@@ -1,5 +1,6 @@
 ---
 # qou-vw3g
+$schema: bean/1.0.0
 title: 'Door-iii follow-up: twisted-combination + cross-term sinh/cosh C1→GGM'
 status: completed
 type: task

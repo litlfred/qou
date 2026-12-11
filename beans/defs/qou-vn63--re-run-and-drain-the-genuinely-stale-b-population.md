@@ -1,5 +1,6 @@
 ---
 # qou-vn63
+$schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
 status: todo
 type: task

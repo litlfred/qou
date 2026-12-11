@@ -1,5 +1,6 @@
 ---
 # qou-ni4b
+$schema: bean/1.0.0
 title: 'GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-11-29T10:26:31Z
+updated_at: 2026-12-04T16:40:00Z
 parent: qou-8lxd
 ---
 
@@ -125,3 +126,17 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — owner ruling + new exclusion (PR #11305)
+Owner card 15:21Z: W with Λ³W ≅ 𝟙 stays a named hypothesis (no colour axiom datum, no reuse of flavour W, K0 not counted). New exclusion (argument, not yet Lean; gap map §3b): Rep U_q(sl₂) at generic q has no three-dimensional Hecke-type object — V_j⊗V_j has 2j+1 distinct braiding eigenvalues, and 𝟙³, V⊕𝟙 fail. So W must come from outside the single-fibre category. Once W exists, Kazhdan–Wenzl (1993) pins the colour category to Rep U_q(sl₃) twisted by ω ∈ ℤ/3: a gerbe route (qou-y7vg) must produce a ℤ/3 class.
+Update (same day): the exclusion is now Lean, `QOU/StandardModel/HeckeTypeColourExclusion.lean` (0 sorry; the U_q(sl₂) eigenvalue formula is the cited input), PR #11305 head 498617095ac.
+
+## 2026-12-07 — Kuperberg A₂ spider test (issue #12650, PR #12664)
+
+Prereg a27c2a012, exact over Q(q,t), computations/probes/colour_w_a2_spider/RESULT.md; audit docs/audits/2026-12-07-colour-w-a2-spider.md.
+- W = Sym²_q V (spin 1): CKM web relations only at q, t = ±1. Negative.
+- W = V ⊕ 1 (sl2) / V ⊕ det⁻¹ (gl2): all web relations hold exactly (t = q), faithful (Levi restriction), but not pivotal under convention D (loop [3] needs the rank-3 z₃ pivotal) and not full (3 or 4 colour singlets vs 1).
+- Lean QOU.StandardModel.ColourKazhdanWenzlTwist: KW ℤ/3 cocycle is non-trivial, pulls back to a coboundary on ℤ; Conditional class ColourKazhdanWenzlTwist (no instance).
+N34 not discharged. Bean stays open.
+
+2026-12-07 follow-ups (PR #12772, prereg 5e6e1e85e, computations/probes/colour_w_a2_followups/RESULT.md): the z₃ pivotal on the Levi W restricts to convention D on V^⊗n (same normalised trace, z_D), so the trace is not the obstruction. The aether braiding on W⊗W has ≤ 2 eigenvalues only at q² = 1 (any U(1) bicharacter), so W is not a Hecke strand of the aether; H_n reaches W^⊗n only via the gl₃ Jimbo braiding. Bean stays open; N34 restatement on an owner card.

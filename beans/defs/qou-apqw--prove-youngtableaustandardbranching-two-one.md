@@ -1,5 +1,6 @@
 ---
 # qou-apqw
+$schema: bean/1.0.0
 title: Prove YoungTableauStandard.branching_two_one
 status: completed
 type: task

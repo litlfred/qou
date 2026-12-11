@@ -1,5 +1,6 @@
 ---
 # qou-9b5a
+$schema: bean/1.0.0
 title: 'Move BondLengthSumTail.lean under QOU/Transcendental (new outside boundary from #9659)'
 status: completed
 type: task

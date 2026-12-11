@@ -1,8 +1,8 @@
 ---
 # qou-xtcl
+$schema: bean/1.0.0
 title: 'GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The ''odd primes'' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n>=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation.'
-status: todo
-pr: 8183
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-01T22:05:54Z
-updated_at: 2026-12-04T15:45:00Z
+updated_at: 2026-12-07T16:23:28Z
 parent: qou-8lxd
 ---
 
@@ -229,3 +229,11 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed o
 ## 2026-12-04 — re-posed on the ruled even ladder (S2, PR #11313)
 
 Lepton words are now e = Hopf = T(2,2), mu = T(2,4), tau = T(2,6) class (Carl tap 2026-12-04). On T(2,2k) the cyclic and monodromy S5 tests of prop:s5-equivariant-torus-knots coincide (lcm(2,2k) = 2k) and pass exactly for k = 1, 2, 3 (Lean `even_ladder_S5_test_iff`, QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean, 0 sorry). T(2,8) fails (no order-8 element). Genus bound admits k <= 5. Three generations is conditional on the named hypothesis `EquivariantGenerationBridge` (no instance). The 2026-10-10 owner decision (adopt no criterion) stands; open item is now the bridge (qou-x4qm (i)). Gap map docs/audits/2026-12-04-generations-chirality-mixing-gap-map.md. Stays todo (rule 13a).
+
+## 2026-12-07 — claimed (thread "Derive the Standard Model scope", qou-0uga sibling)
+Target: the one remaining premise of G4 (gap map 2026-12-04): the embedding keeps each link component null-homologous on Σ₄. Prove, refute, or reduce further. Literature first.
+
+## 2026-12-07 — checked: the linking number does not justify the null-homology premise
+Draft PR #12872, docs/audits/2026-12-07-generations-null-homology-premise.md. Linking numbers in Σ×I exist without null-homology (Boden–Chrisman–Karimi arXiv:2107.00426) and are symmetric in configuration (A) since [c₂] = −[c₁]. Premise ⇔ each component bounds its own Seifert surface in Σ₄×I (Boden–Karimi arXiv:2111.07409): restatement, not derivation. Bridge stays open.
+
+## 2026-12-07 — PR #12872 merged (audit doc). Bridge still open; bean stays open.

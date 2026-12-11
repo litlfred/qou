@@ -1,0 +1,45 @@
+---
+# qou-jq13
+$schema: bean/1.0.0
+title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
+status: todo
+type: task
+priority: normal
+tags:
+    - github-issue
+    - issue-mirror-2026-12-04
+created_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
+parent: qou-5vkl
+---
+
+Mirror of GitHub issue https://github.com/litlfred/qou/issues/7550 (no bean was named in it).
+Merged PRs that reference it: #8523.
+
+Next step: read the merged PRs against the issue. If they settle it, mark this bean
+completed and close the issue. Otherwise record what is still open here.
+
+## Issue text (copied 2026-12-04)
+
+Tracking issue for the 2026-10-10 mass-endomorphism tranche (owner-requested).
+
+**Scope.** 156 beans touch `mass-endomorphism/`; 82 are open, and 44 of those are about the mathematics. They are consolidated into six thread epics:
+- T1 `qou-thkm`: what mass is (the fibre trace)
+- T2 `qou-9bxg`: vacuous carriers
+- T3 `qou-moj0`: nucleon word and ordering
+- T4 `qou-6lx4`: atom object and tower
+- T5 `qou-slz5`: full-tower mass weight
+- T6 `qou-5knn`: the J^• bridge
+
+**Work items**
+- [x] Close stale beans: 4 closed. 8 kept open with reasons (residuals, an owner decision, rule 13a, or an axiom standing in for a proof).
+- [x] Merge into T1–T6.
+- [x] Rerun bad-data suspects on clean data. Grouped word order caused the `vtlj` exact zeros and the `zf9n` cancellation / 10A−5 pattern. `2tuv`'s −18.9 % is real.
+- [x] T1 step D: five fabricated global instances removed.
+- [~] T1 step B: quantum trace on V^⊗3 built, sorry-free. Blocked because `MassTraceIsFibreCategorical` is trace-agnostic.
+- [ ] Regenerate the two stale `zf9n` witnesses on interleaved words.
+- [ ] T5: run both full-tower weights (Molien, Plancherel) side by side, adopting neither.
+
+Session: https://claude.ai/code/session_01ST9RpvTF7JHNdUNafrjf9J
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Open items in the issue: T1 step B blocked (MassTraceIsFibreCategorical is trace-agnostic); regenerate the two stale zf9n witnesses on interleaved words; T5 Molien vs Plancherel full-tower weights side by side. The epic beans qou-thkm, 9bxg, moj0, 6lx4, slz5, 5knn are no longer in beans/defs, so this issue is the only tracker.

@@ -1,5 +1,6 @@
 ---
 # qou-j9yk
+$schema: bean/1.0.0
 title: WitnessBuilder.wrap_legacy destroys a payload 'computation' method-description (same bug already fixed one key over for assertions)
 status: completed
 type: task

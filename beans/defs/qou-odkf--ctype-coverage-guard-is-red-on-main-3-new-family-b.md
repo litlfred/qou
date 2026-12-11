@@ -1,13 +1,14 @@
 ---
 # qou-odkf
+$schema: bean/1.0.0
 title: 'ctype coverage guard is RED on main: 3 new family-blind sites, 3 stale baselines, and InterfaceKind cannot express the weighted family at all'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T21:03:40Z
-updated_at: 2026-12-03T13:40:00Z
+updated_at: 2026-12-07T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -322,3 +323,15 @@ Guard still exits 1 with 25 failures, all outside Part E: 17 Part B (new private
 * 3 Part F: `pn_convention='strict_averaged'` in `meson/delta_freedom_buys_no_magnitude_probe.py::main`, `probes/frobenius_admissibility_diagnostic.py::main`, `probes/hecke_dense_and_seminormal_mpfr_speedup_probe.py::main` (was 2 on 2026-11-28; the third is new).
 
 Each needs a per-site choice: repoint to the canonical vocabulary / `bring_color_weighted`, or baseline with a reason as a deliberate comparison. Owner's call (ask-owner-before-changing); left `todo`.
+
+
+## 2026-12-07 — claimed and fixed on branch claude/ctype-coverage-guard-odkf (PR #12955)
+
+Re-measured on main 9c4af644b: the guard failed at 29 sites, not the 3 above
+(the Part E keying fix had already landed; the rest are newer).
+Part B 18, Part C 7, Part E 1 (gg_bond_c2 word_mat), Part F 3.
+19 repaired in code with outputs checked identical; 10 baselined with reasons
+written in the guard. Guard PASS, KG check PASS, strangler ratchet clean.
+PR #12955 head 1aac5b54bc9a46e3a02f869f6be9cbd4c9663fe0. Complete on merge.
+
+2026-12-07: PR #12955 merged. Completed.

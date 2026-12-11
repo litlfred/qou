@@ -1,5 +1,6 @@
 ---
 # qou-6olr
+$schema: bean/1.0.0
 title: 'qou-modular: residues mod 31-bit primes, CRT, rational reconstruction, multi-modular driver, f64 interval'
 status: in-progress
 type: feature

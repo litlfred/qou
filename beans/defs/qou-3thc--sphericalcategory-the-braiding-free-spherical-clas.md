@@ -1,5 +1,6 @@
 ---
 # qou-3thc
+$schema: bean/1.0.0
 title: 'SphericalCategory: the braiding-free spherical class, and sphericalOfRibbon'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-p3ay
+$schema: bean/1.0.0
 title: 'references.bib is stale: 512 entries committed, 889 in references.ts'
 status: completed
 type: bug

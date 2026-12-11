@@ -1,5 +1,6 @@
 ---
 # qou-18b6
+$schema: bean/1.0.0
 title: 'GAP: chi_v21_matrix_trace_identity — the 11-crossing Hoefsmit matrix-product trace is stated, not proved'
 status: completed
 type: task

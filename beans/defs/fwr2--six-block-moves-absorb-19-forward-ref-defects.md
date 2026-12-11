@@ -1,5 +1,6 @@
 ---
 # fwr2
+$schema: bean/1.0.0
 title: 'six block moves absorb 19 forward-ref defects'
 status: completed
 type: task

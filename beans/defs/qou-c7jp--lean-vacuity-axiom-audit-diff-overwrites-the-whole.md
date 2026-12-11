@@ -1,5 +1,6 @@
 ---
 # qou-c7jp
+$schema: bean/1.0.0
 title: lean-vacuity-axiom-audit --diff overwrites the whole-corpus report with the diff scan
 status: completed
 type: bug

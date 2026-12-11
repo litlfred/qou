@@ -1,5 +1,6 @@
 ---
 # qou-lmnq
+$schema: bean/1.0.0
 title: 'W1: no nontrivial base dilation lifts to Sigma at all — the branch sextic''s constant and linear coefficients force lambda = 1, closing the ''operator on Sigma'' escape #6738 left open'
 status: completed
 type: task

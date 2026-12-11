@@ -1,5 +1,6 @@
 ---
 # qou-u800
+$schema: bean/1.0.0
 title: Remark interpreting 1202.4698.pdf at rem:q-dilogarithm-pentagon-associator
 status: completed
 pr: 8412

@@ -1,5 +1,6 @@
 ---
 # qou-aj91
+$schema: bean/1.0.0
 title: 'ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter'
 status: todo
 type: task

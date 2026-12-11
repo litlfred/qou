@@ -1,5 +1,6 @@
 ---
 # qou-rc0b
+$schema: bean/1.0.0
 title: '6_1 probe: VOL_6_1 is defined to 46 digits and never read — the strongest available anchor is unused'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ukzc
+$schema: bean/1.0.0
 title: Remark interpreting 1604.02688v1.pdf at computations/probes/figure_eight_3d_index.py
 status: completed
 type: task

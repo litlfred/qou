@@ -1,5 +1,6 @@
 ---
 # qou-pd8e
+$schema: bean/1.0.0
 title: Cite centsim.pdf at computations/hh1_h5_cocenter_action.py
 status: scrapped
 type: task

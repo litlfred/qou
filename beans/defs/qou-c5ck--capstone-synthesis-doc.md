@@ -1,5 +1,6 @@
 ---
 # qou-c5ck
+$schema: bean/1.0.0
 title: Capstone synthesis doc
 status: completed
 type: task

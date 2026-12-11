@@ -1,5 +1,6 @@
 ---
 # qou-79vu
+$schema: bean/1.0.0
 title: 'Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest'
 status: completed
 type: task

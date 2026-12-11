@@ -1,5 +1,6 @@
 ---
 # qou-r765
+$schema: bean/1.0.0
 title: 'W3: define tr as iterated E_n; prove the MarkovTrace fields (cyclic + Markov normalization) from the tower'
 status: todo
 type: task

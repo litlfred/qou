@@ -1,5 +1,6 @@
 ---
 # qou-cdjd
+$schema: bean/1.0.0
 title: 'Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rgj8
+$schema: bean/1.0.0
 title: 'EPIC: Close Eightfold Way & Standard Model Formalization Gaps (U-Spin/Coleman-Glashow/Lambda-Sigma0, H4 GPMT Cumulants, SYT sRow3 Derivation, Octonion SU(3) 1+3 Split)'
 status: completed
 type: epic

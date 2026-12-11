@@ -1,5 +1,6 @@
 ---
 # qou-j5ch
+$schema: bean/1.0.0
 title: 'Conjectures: Habiro / jet / GS filtration'
 status: completed
 type: epic

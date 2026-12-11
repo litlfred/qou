@@ -1,5 +1,6 @@
 ---
 # qou-uwxm
+$schema: bean/1.0.0
 title: 'Session: library ingest + L1 KG regeneration via cat-harness-tools (#7608, superseded)'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-6wu0
+$schema: bean/1.0.0
 title: Cite [cantarella-deturck-gluck2001] at rem:townsend-biot-savart-strain
 status: scrapped
 type: task

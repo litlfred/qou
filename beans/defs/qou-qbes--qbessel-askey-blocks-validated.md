@@ -1,5 +1,6 @@
 ---
 # qou-qbes
+$schema: bean/1.0.0
 title: 'q-Bessel / Askey-scheme blocks VALIDATED (lean-direct exit 0 sorry-free): jackson-contiguity, 2nd-order-qdifference, c_k-recurrence-cfinite'
 status: completed
 type: task

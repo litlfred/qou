@@ -1,5 +1,6 @@
 ---
 # qou-m8s9
+$schema: bean/1.0.0
 title: Measure the real runtime of the 3 B-population producers that exceeded 300s
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-i7rq
+$schema: bean/1.0.0
 title: 'TRANCHE: close the PivotalCategory instance — drinfeldIso naturality + FGModuleCat'
 status: completed
 type: epic

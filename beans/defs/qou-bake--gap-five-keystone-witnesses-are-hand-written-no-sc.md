@@ -1,5 +1,6 @@
 ---
 # qou-bake
+$schema: bean/1.0.0
 title: 'GAP: five keystone witnesses are hand-written — no script emits them, and probes read them as inputs'
 status: todo
 type: task

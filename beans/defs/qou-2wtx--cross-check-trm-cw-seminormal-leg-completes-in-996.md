@@ -1,5 +1,6 @@
 ---
 # qou-2wtx
+$schema: bean/1.0.0
 title: cross_check_trM_cw_seminormal_leg completes in 996s and FAILS (worst 1.91e+00) where its committed witness says allPassed — the 300s budget hid a pass-to-fail regression
 status: completed
 type: task

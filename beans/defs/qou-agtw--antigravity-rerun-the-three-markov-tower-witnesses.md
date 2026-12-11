@@ -1,5 +1,6 @@
 ---
 # qou-agtw
+$schema: bean/1.0.0
 title: 'Antigravity: re-run the three two-row Markov tower witnesses (about 7 h) so they carry q0Anchor'
 status: completed
 type: task

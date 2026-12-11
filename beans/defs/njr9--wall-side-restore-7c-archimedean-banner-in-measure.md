@@ -1,5 +1,6 @@
 ---
 # njr9
+$schema: bean/1.0.0
 title: 'wall-side: restore §7c archimedean banner in measurement-observation/torsion-knot-flow.md (or move archimedean eval to sibling); .lean uses archimedean constructs, drain dropped banner'
 status: completed
 type: task

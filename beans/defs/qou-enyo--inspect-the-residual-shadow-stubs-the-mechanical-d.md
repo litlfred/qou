@@ -1,5 +1,6 @@
 ---
 # qou-enyo
+$schema: bean/1.0.0
 title: Inspect the residual shadow stubs the mechanical drain cannot clear
 status: completed
 type: task

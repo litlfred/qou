@@ -1,5 +1,6 @@
 ---
 # qou-kifs
+$schema: bean/1.0.0
 title: 'Kummer identity: corpus D := Lambda-sum is NOT the standard Bloch-Wigner (Im Li_2 + log|z|arg(1-z))'
 status: todo
 type: task

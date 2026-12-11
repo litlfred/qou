@@ -1,5 +1,6 @@
 ---
 # qou-9ds4
+$schema: bean/1.0.0
 title: Add reference for 1504.07260v3.pdf at def:bar-involution
 status: completed
 type: task

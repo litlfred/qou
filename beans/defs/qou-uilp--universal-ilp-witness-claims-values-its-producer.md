@@ -1,5 +1,6 @@
 ---
 # qou-uilp
+$schema: bean/1.0.0
 title: universal-ilp.witness.json claims bond_HH/bond_CC that its producer cannot compute (NameError)
 status: completed
 type: bug

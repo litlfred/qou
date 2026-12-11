@@ -1,5 +1,6 @@
 ---
 # qou-99rx
+$schema: bean/1.0.0
 title: Which coordination edge set has a BULK? Both derived candidates on main are affine, and an affine bond count is provably never a surface term
 status: completed
 type: task

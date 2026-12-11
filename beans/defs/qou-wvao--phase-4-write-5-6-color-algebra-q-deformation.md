@@ -1,5 +1,6 @@
 ---
 # qou-wvao
+$schema: bean/1.0.0
 title: 'Phase 4: Write §5-§6 (color algebra, q-deformation)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-i5so
+$schema: bean/1.0.0
 title: 'RESEARCH: descent measure on the Skein filtration ell — one lemma buys q-Collatz halting AND q-NS regularity'
 status: todo
 type: task

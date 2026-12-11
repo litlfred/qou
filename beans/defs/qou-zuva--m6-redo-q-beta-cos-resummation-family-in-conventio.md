@@ -1,5 +1,6 @@
 ---
 # qou-zuva
+$schema: bean/1.0.0
 title: 'M6: redo q-beta-cos-resummation family in convention D'
 status: completed
 type: task

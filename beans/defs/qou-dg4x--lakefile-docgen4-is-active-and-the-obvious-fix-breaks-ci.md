@@ -1,5 +1,6 @@
 ---
 # qou-dg4x
+$schema: bean/1.0.0
 title: 'INFRA: lakefile doc-gen4 block active + over-broad CI sed — FIXED (sentinel-scoped, with guards)'
 status: completed
 type: task

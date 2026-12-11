@@ -1,5 +1,6 @@
 ---
 # qou-tzci
+$schema: bean/1.0.0
 title: Per-n balanced moment-confluence Lean (probe-exact h2 closed form -> Lean; discharges the hmom hypothesis)
 status: completed
 type: task

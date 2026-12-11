@@ -1,5 +1,6 @@
 ---
 # qou-b8mf
+$schema: bean/1.0.0
 title: 'Probe: true anchor comparison of deformation-magnitude swing at both q₀ anchors'
 status: completed
 type: task

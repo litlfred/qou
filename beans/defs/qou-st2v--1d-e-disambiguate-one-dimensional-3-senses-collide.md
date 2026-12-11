@@ -1,5 +1,6 @@
 ---
 # qou-st2v
+$schema: bean/1.0.0
 title: '1D-E: disambiguate ''one-dimensional'' — 3 senses collide in content/ and Lean'
 status: completed
 type: task

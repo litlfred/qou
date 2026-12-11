@@ -1,5 +1,6 @@
 ---
 # qou-avva
+$schema: bean/1.0.0
 title: 'Estimate status: two axes (how made × how well it agrees) in qou''s accuracy tables'
 status: todo
 type: task

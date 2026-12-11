@@ -1,5 +1,6 @@
 ---
 # qou-q0rf
+$schema: bean/1.0.0
 title: Prevent unstamped q0Anchor inflow at WitnessBuilder/producer level & finish draining q0_anchor_ratchet NEW arrivals
 status: completed
 type: task

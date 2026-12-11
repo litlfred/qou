@@ -1,5 +1,6 @@
 ---
 # qou-zdz5
+$schema: bean/1.0.0
 title: 'DRAIN: Vol(4_1) Lambda-Cl2 wrong forms — 54 sites / 35 files still live (computations/ + docs/ never swept)'
 status: todo
 type: task

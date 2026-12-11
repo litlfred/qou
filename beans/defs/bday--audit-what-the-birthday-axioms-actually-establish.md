@@ -1,5 +1,6 @@
 ---
 # bday
+$schema: bean/1.0.0
 title: Audit what the birthday axioms actually establish — they admit a two-valued model
 status: completed
 type: task

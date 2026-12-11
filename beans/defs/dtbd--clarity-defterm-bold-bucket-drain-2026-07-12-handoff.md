@@ -1,5 +1,6 @@
 ---
 # dtbd
+$schema: bean/1.0.0
 title: 'clarity-defterm-bold bucket drain (2026-07-12) — handoff, 1 block left'
 status: completed
 type: task

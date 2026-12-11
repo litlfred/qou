@@ -1,5 +1,6 @@
 ---
 # qou-8dlq
+$schema: bean/1.0.0
 title: Remark interpreting 2205.01282v2.pdf at QOU.QBeta.StokesDTBPSBridge
 status: todo
 type: task

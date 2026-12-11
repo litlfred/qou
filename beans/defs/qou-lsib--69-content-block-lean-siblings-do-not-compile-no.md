@@ -1,5 +1,6 @@
 ---
 # qou-lsib
+$schema: bean/1.0.0
 title: 'Content-block Lean siblings: 34 unverified as of 2026-08-28, and nothing in CI builds them'
 status: completed
 type: task

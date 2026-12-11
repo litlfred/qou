@@ -1,5 +1,6 @@
 ---
 # qou-6mij
+$schema: bean/1.0.0
 title: witness-raw-float64-audit.witness.json is stale on main by 8 drain commits — the drain arc's own scoreboard understates its progress
 status: completed
 type: bug

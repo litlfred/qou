@@ -1,5 +1,6 @@
 ---
 # qou-5h03
+$schema: bean/1.0.0
 title: 'qou-x631: conditional-mean monotonicity is FALSE — a fifth monotone route dies; E[f|C2] is hump-shaped and the negativity is a high-C2 tail effect'
 status: completed
 type: task

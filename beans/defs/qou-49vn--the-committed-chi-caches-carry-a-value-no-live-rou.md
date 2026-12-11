@@ -1,5 +1,6 @@
 ---
 # qou-49vn
+$schema: bean/1.0.0
 title: 'The committed chi caches carry a value no live route reproduces: cached 0.5751722439 vs --fresh AND markov-peel 0.1519683392'
 status: todo
 type: task

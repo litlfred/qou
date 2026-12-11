@@ -1,5 +1,6 @@
 ---
 # qou-xssn
+$schema: bean/1.0.0
 title: 'TRAP: a rebase-merged branch reads NOT-merged with phantom add/add conflicts — the complement of qou-6pd1''s false CLEAN'
 status: completed
 type: task

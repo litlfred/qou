@@ -1,5 +1,6 @@
 ---
 # qou-if87
+$schema: bean/1.0.0
 title: Correct codata_2022_source.M_P_MEV to the 2022 value + re-score the L2 dashboard (follow-up to qou-2an8)
 status: completed
 type: task

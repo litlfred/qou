@@ -1,5 +1,6 @@
 ---
 # qou-ywie
+$schema: bean/1.0.0
 title: 'GAP: log_ratio_binding_prototype has the same float64 defect as qou-vsqh, in the log channel'
 status: todo
 type: task

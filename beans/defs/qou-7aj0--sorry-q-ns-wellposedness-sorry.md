@@ -1,5 +1,6 @@
 ---
 # qou-7aj0
+$schema: bean/1.0.0
 title: 'Sorry: q_ns_wellposedness sorry'
 status: scrapped
 type: task

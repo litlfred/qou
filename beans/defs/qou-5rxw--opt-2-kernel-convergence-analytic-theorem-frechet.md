@@ -1,5 +1,6 @@
 ---
 # qou-5rxw
+$schema: bean/1.0.0
 title: 'Opt 2: kernel-convergence analytic theorem (Frechet-Shohat + Carleman {k!}) — Mathlib-gap work, coordinate PI-program'
 status: completed
 type: task

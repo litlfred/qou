@@ -1,5 +1,6 @@
 ---
 # qsb2
+$schema: bean/1.0.0
 title: 'QA drain: apply stub dispositions from 2026-07-02 triage'
 status: completed
 type: task

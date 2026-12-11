@@ -1,5 +1,6 @@
 ---
 # qou-q9ih
+$schema: bean/1.0.0
 title: 'D1: Route C M1 — construct the (Q,W) reproducing {3,4} + bar split (7,1); fitted quiver = candidate only (parent qou-rtec)'
 status: todo
 type: task

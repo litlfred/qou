@@ -1,5 +1,6 @@
 ---
 # qou-u9o1
+$schema: bean/1.0.0
 title: 'GAP: general JM commutativity and general prod L_i = Delta^2 (adjacent case is the blocker)'
 status: completed
 type: task

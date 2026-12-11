@@ -1,5 +1,6 @@
 ---
 # qou-46ab
+$schema: bean/1.0.0
 title: 31 files carry the convention-C tr_M(p); 4 live producers HARDCODE it as a reference
 status: todo
 type: task

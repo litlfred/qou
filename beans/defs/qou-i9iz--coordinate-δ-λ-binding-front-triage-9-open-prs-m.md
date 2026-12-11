@@ -1,5 +1,6 @@
 ---
 # qou-i9iz
+$schema: bean/1.0.0
 title: Coordinate Δ_λ binding front — triage 9 open PRs, map converge/conflict, post intent
 status: completed
 type: task

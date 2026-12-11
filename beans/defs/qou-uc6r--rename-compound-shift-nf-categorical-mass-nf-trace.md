@@ -1,5 +1,6 @@
 ---
 # qou-uc6r
+$schema: bean/1.0.0
 title: Rename compound-shift-nf categorical_mass -> nf_trace_pairing at the producer
 status: completed
 type: task

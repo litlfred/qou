@@ -1,5 +1,6 @@
 ---
 # qfzy
+$schema: bean/1.0.0
 title: 'Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A>=3'
 status: completed
 type: epic

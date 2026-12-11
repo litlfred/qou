@@ -1,5 +1,6 @@
 ---
 # qou-bk0q
+$schema: bean/1.0.0
 title: Hoefsmit generators are 2-nnz-per-row but stored DENSE — 5.2GB and O(dim^3) where O(dim^2) suffices
 status: completed
 type: task

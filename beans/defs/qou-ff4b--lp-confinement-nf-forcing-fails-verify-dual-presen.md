@@ -1,5 +1,6 @@
 ---
 # qou-ff4b
+$schema: bean/1.0.0
 title: 'lp-confinement-nf-forcing FAILS verify_dual_present: 6 records where active_set is empty but y_star has tight constraints'
 status: completed
 type: bug

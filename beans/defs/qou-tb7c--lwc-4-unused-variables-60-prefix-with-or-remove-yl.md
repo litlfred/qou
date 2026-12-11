@@ -1,5 +1,6 @@
 ---
 # qou-tb7c
+$schema: bean/1.0.0
 title: 'LWC-4: unused variables (60) — prefix with _ or remove (YLambdaQSchur h_neq/hq, QBetaCategoricalPrecisionLadder hq, ToroidalHarmonicsBasis F, …)'
 status: completed
 type: task

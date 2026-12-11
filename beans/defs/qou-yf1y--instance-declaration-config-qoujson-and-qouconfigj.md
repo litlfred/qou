@@ -1,5 +1,6 @@
 ---
 # qou-yf1y
+$schema: bean/1.0.0
 title: 'Instance declaration + config: qou.json and qou.config.json replace three retired spellings'
 status: completed
 type: feature

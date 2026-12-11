@@ -1,5 +1,6 @@
 ---
 # qou-5mao
+$schema: bean/1.0.0
 title: 'pentagon_rt_torus_knot_higgs_probe: 389 raw float64 fields block its witness'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c35w
+$schema: bean/1.0.0
 title: 'Wire canonicalInstance to the Markov-derived n=3 weights + credit-sweep: 3y was prior art'
 status: completed
 type: task

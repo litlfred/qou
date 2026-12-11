@@ -1,5 +1,6 @@
 ---
 # qou-hxin
+$schema: bean/1.0.0
 title: Royden decomposition D = D0 + HD and HD/R = reduced l2 cohomology for infinite networks
 status: todo
 type: task

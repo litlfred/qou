@@ -1,5 +1,6 @@
 ---
 # qou-0cyu
+$schema: bean/1.0.0
 title: 'PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)'
 status: todo
 type: epic

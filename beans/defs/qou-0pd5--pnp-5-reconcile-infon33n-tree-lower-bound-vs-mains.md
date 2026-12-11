@@ -1,5 +1,6 @@
 ---
 # qou-0pd5
+$schema: bean/1.0.0
 title: 'P≠NP #5: reconcile info(n)=3^{3n} tree lower bound vs main''s algebrization obstruction (3e38faef)'
 status: completed
 type: task

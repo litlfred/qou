@@ -1,5 +1,6 @@
 ---
 # qou-cgsn
+$schema: bean/1.0.0
 title: 'Session: bean-up-and-roast — A=3 LR branching, Möbius objective, composition program, RelativeReebDatum, ⋈ bracket (2026-09-16)'
 status: completed
 type: task

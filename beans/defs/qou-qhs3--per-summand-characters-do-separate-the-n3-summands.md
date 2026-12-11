@@ -1,5 +1,6 @@
 ---
 # qou-qhs3
+$schema: bean/1.0.0
 title: Per-summand characters DO separate the n=3 summands — chi^lambda exists for general n
 status: completed
 type: task

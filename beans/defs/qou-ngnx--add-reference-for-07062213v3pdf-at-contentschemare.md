@@ -1,5 +1,6 @@
 ---
 # qou-ngnx
+$schema: bean/1.0.0
 title: Add reference for 0706.2213v3.pdf at content/schema/references.ts (new id, e.g. dubois-huynh-yama…
 status: completed
 type: task

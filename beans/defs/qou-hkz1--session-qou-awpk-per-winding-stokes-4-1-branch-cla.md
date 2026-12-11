@@ -1,5 +1,6 @@
 ---
 # qou-hkz1
+$schema: bean/1.0.0
 title: 'Session: qou-awpk per-winding Stokes 4_1 (PR #4433)'
 status: completed
 type: epic

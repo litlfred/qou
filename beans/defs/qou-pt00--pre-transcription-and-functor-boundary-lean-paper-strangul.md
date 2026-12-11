@@ -1,0 +1,21 @@
+---
+$schema: bean/1.0.0
+id: qou-pt00
+title: "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Brugui\u00e8res\u2013Bressler + T5 Archimedean Boundary Organization)"
+status: todo
+type: epic
+priority: high
+parent: qou-5vkl
+created_at: 2026-12-08T21:51:01Z
+updated_at: 2026-12-08T21:51:01Z
+---
+
+Epic under Stability milestone `qou-5vkl` governing the 6-stage Functor-Boundary Organization (`T0..T5`) across both the Lean library (`folio/quantum-observable-universe/lean/QOU/`) and upfront paper exposition (Ch. 0, Ch. 2, App. G):
+- `T0` Ring-Free Braided Aether `(C, A)` (`0` `[CommRing R]`, `0` `+`, `0` `ModuleCat`, `0` `Matrix`, `0` `ℝ`);
+- `T1` Observable Quotient / Bruguières Modularization `C_τ` (`C ↠ C_τ`, `0` `[CommRing R]`);
+- `T2` Pre-Fibre `R`-Linear Chiral Braided / Bressler Algebroid–Gerbe Category `D_R` (`End(1) ≃ R`, `Ω¹ = ker μ`, categorical Dirac/Woronowicz/Bismut biproducts, Hecke/TL/Jucys–Murphy/Markov traces — `0` `ModuleCat`, `0` `LinearMap`, `0` `Matrix`, `0` `[Field]`);
+- `T3` Basis-Free Hopf-Monad / Comodule Fibre `R-Mod` (`F : D_R → R-Mod`, Tannakian coend comparison, worked `Задачи` polynomial/jet modules — `0` `Matrix`);
+- `T4` Coordinate Matrix Realization `Mat_n(R)` (`det = 1 ↔ SL_2(R)`, Bichon gauge `G^T E G = E_std`, finite-ring CA);
+- `T5` Archimedean Realisation `QOU/Transcendental/` (`ι_Arch : R → ℝ/ℂ`, guarded by `transcendental-boundary` & `transcendental-per-theorem`).
+
+Delivered via `qou-pt01` (Tranche 0+1) and `qou-pt02` (Tranche 2).

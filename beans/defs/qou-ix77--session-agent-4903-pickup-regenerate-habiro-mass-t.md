@@ -1,5 +1,6 @@
 ---
 # qou-ix77
+$schema: bean/1.0.0
 title: 'Session: agent-4903 pickup — regenerate habiro mass-table summary (phi_8 zeros)'
 status: completed
 type: epic

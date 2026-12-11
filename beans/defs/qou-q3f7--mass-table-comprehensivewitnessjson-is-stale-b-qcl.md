@@ -1,5 +1,6 @@
 ---
 # qou-q3f7
+$schema: bean/1.0.0
 title: 'mass-table-comprehensive.witness.json is stale: B_qCLT is off by a constant -7.92e-4 MeV vs its own producer on main'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-uts1
+$schema: bean/1.0.0
 title: 'KSEL2-ID follow-up: promote the u≡1 Friedrichs/Krein alignment from measured to derived/certified'
 status: scrapped
 type: task

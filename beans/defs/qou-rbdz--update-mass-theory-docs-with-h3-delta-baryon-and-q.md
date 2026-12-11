@@ -1,5 +1,6 @@
 ---
 # qou-rbdz
+$schema: bean/1.0.0
 title: Update Mass Theory docs with H3 Delta Baryon and Quaternionic Shift
 status: todo
 type: task

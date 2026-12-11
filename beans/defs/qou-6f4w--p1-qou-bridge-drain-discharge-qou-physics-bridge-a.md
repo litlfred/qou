@@ -1,5 +1,6 @@
 ---
 # qou-6f4w
+$schema: bean/1.0.0
 title: 'P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances'
 status: todo
 type: feature

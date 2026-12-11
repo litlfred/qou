@@ -1,5 +1,6 @@
 ---
 # z2bn
+$schema: bean/1.0.0
 title: 'Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87%'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-23T14:19:27Z
-updated_at: 2026-11-29T10:24:06Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-v2om
 ---
 
@@ -405,3 +406,7 @@ Was in-progress with no bean update since 2026-06-28 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **RESCOPE (owner card).** #12768 proves the derived binding period `a_D^{(n)} = S^bal(n;q)/n` solves no linear q-difference equation of any order (D1, proof) and no recurrence with coefficients of degree ≤ 2 in q^n (D3). So a fibre q-difference kernel R(q,x) for the derived period does not exist. A kernel R(q,x) can exist only for a chosen q-holonomic period (`f_n/[n]_q` or `f_n/n`, `docs/audits/2026-12-07-qborel-derived-period.md` §What remains), which needs the owner's named choice.

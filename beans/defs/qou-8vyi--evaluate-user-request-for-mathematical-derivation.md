@@ -1,5 +1,6 @@
 ---
 # qou-8vyi
+$schema: bean/1.0.0
 title: Evaluate user request for mathematical derivation vs empirical fit
 status: scrapped
 type: task

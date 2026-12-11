@@ -1,5 +1,6 @@
 ---
 # qou-vfy1
+$schema: bean/1.0.0
 title: 221 blocks assert computation.status "verified"; 64 are not supported by the witness they cite
 status: todo
 type: task

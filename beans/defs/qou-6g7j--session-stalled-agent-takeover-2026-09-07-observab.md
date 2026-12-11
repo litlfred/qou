@@ -1,5 +1,6 @@
 ---
 # qou-6g7j
+$schema: bean/1.0.0
 title: 'Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces'
 status: completed
 type: task

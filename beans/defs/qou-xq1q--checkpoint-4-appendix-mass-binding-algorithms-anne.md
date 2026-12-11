@@ -1,5 +1,6 @@
 ---
 # qou-xq1q
+$schema: bean/1.0.0
 title: 'Checkpoint 4: Appendix Mass-Binding Algorithms Annex Refresh & Sidecar Consolidation'
 status: completed
 type: task

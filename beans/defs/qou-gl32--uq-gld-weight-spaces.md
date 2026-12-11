@@ -1,5 +1,6 @@
 ---
 # qou-gl32
+$schema: bean/1.0.0
 title: 'G3.2: weight-space decomposition of (R^d)^{⊗n} under the Cartan; Hecke action preserves weights'
 status: todo
 type: task

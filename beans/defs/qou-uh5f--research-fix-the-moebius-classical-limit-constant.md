@@ -1,5 +1,6 @@
 ---
 # qou-uh5f
+$schema: bean/1.0.0
 title: 'RESEARCH: fix the Moebius classical-limit constant to a knot-type invariant'
 status: todo
 type: task

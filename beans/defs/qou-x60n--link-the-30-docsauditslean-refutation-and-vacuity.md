@@ -1,5 +1,6 @@
 ---
 # qou-x60n
+$schema: bean/1.0.0
 title: Link the 30 docs/audits/*.lean refutation and vacuity results to the blocks they concern
 status: completed
 type: task

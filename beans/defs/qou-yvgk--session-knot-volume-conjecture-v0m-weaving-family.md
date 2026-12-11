@@ -1,5 +1,6 @@
 ---
 # qou-yvgk
+$schema: bean/1.0.0
 title: 'Session: knot volume conjecture, V0^m weaving family past 4_1 and Borromean (2026-11-27)'
 status: in-progress
 type: epic

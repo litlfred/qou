@@ -1,5 +1,6 @@
 ---
 # qou-ah2l
+$schema: bean/1.0.0
 title: trSummand from seminormalRepFin — the general-n rep is PROVED, so this is small
 status: completed
 type: task

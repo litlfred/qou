@@ -1,5 +1,6 @@
 ---
 # qou-syf4
+$schema: bean/1.0.0
 title: Sweep RH / BSD / Collatz / P-vs-NP surreal bounds onto the shared Domination lemma
 status: completed
 type: task

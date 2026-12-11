@@ -1,5 +1,6 @@
 ---
 # qou-uvqk
+$schema: bean/1.0.0
 title: 'PROVE(lean): cauchyMul_order — theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGev [cited ramis-sauloy-zhang2013]'
 status: completed
 pr: 8224

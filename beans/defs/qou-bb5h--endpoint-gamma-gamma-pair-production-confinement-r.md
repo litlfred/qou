@@ -1,5 +1,6 @@
 ---
 # qou-bb5h
+$schema: bean/1.0.0
 title: Endpoint gamma-gamma pair-production confinement re-scoped onto two-layer q-dependent confinement & Hopf meson sigma_0^{+-2}
 status: completed
 type: task

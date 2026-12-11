@@ -1,5 +1,6 @@
 ---
 # qou-5v24
+$schema: bean/1.0.0
 title: 'lean-direct-cone.sh and lean-axiom-guard.py disagree on freshness: verify-then-commit deadlocks the documented compose'
 status: completed
 type: task

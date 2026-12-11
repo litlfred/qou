@@ -1,5 +1,6 @@
 ---
 # qou-jc0e
+$schema: bean/1.0.0
 title: 'M7: correct my SU(4) sign-capability claim — positivity is analytic and discriminates nothing (qou-04ub failure mode)'
 status: todo
 pr: 8314

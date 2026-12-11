@@ -1,5 +1,6 @@
 ---
 # qou-aawz
+$schema: bean/1.0.0
 title: 'GAP: is there a NON-TRIVIAL FrobeniusHopfData? the corpus only exhibits A = 1'
 status: completed
 type: task

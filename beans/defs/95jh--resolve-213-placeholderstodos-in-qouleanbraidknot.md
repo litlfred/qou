@@ -1,5 +1,6 @@
 ---
 # 95jh
+$schema: bean/1.0.0
 title: qou/lean/BraidKnot — track 5 intentional TODO markers (0 actionable sorries; §3b excluded) [re-scoped from 213]
 status: todo
 type: task

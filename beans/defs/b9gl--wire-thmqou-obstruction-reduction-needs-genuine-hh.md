@@ -1,5 +1,6 @@
 ---
 # b9gl
+$schema: bean/1.0.0
 title: 'Wire thm:qou-obstruction-reduction: needs genuine HH^2(U_q,Ad)=1 compute; Lean is self-assuming'
 status: completed
 type: task

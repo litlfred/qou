@@ -1,5 +1,6 @@
 ---
 # qou-1iit
+$schema: bean/1.0.0
 title: 'RT finding: lem:su2-emergence-dagger-unitarity — Lean formalises only the linear-algebra tail; the categorical premise (G preserves a positive Hermitian pairing) is unformalised'
 status: completed
 type: bug

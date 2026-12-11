@@ -1,5 +1,6 @@
 ---
 # qou-fvb0
+$schema: bean/1.0.0
 title: 'Facet split alternative C: sqrt3 edge-flip refinement, prove the positive q range'
 status: completed
 type: task

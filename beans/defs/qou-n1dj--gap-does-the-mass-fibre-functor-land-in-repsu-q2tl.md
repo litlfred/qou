@@ -1,5 +1,6 @@
 ---
 # qou-n1dj
+$schema: bean/1.0.0
 title: 'GAP: does the MASS fibre functor land in Rep(SU_q(2))~TL or full H_3(q)? (corpus self-contradiction, D vs C, 197 ppm on m_p)'
 status: completed
 type: task

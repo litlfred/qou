@@ -1,5 +1,6 @@
 ---
 # qou-qqlr
+$schema: bean/1.0.0
 title: W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier & Delta_lambda Stokes A_omega=3
 status: completed
 type: task

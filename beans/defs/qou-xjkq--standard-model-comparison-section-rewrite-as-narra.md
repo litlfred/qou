@@ -1,5 +1,6 @@
 ---
 # qou-xjkq
+$schema: bean/1.0.0
 title: 'Standard Model comparison section: rewrite as narrative exposition, not audit notes'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j9zj
+$schema: bean/1.0.0
 title: float64 taint in meson_gmor_derivation_probe.py:276 (winner_vs_fusion via abs(best_a[1]-fusion_sum))
 status: completed
 pr: 8226

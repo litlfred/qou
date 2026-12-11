@@ -1,5 +1,6 @@
 ---
 # qou-0xyc
+$schema: bean/1.0.0
 title: 'GAP: specht_form_nondegenerate (SpechtIrreducible.lean:823) — specht_gram_orthogonal (Sagan 2.4.7) needed'
 status: completed
 type: task

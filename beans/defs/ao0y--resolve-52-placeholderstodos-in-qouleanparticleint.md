@@ -1,5 +1,6 @@
 ---
 # ao0y
+$schema: bean/1.0.0
 title: Resolve 52 placeholders/TODOs in qou/lean/ParticleInteractions
 status: completed
 type: task

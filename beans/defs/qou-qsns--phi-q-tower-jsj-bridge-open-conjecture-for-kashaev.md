@@ -1,5 +1,6 @@
 ---
 # qou-qsns
+$schema: bean/1.0.0
 title: 'phi-q-tower-jsj-bridge: Open conjecture for Kashaev per-piece volume identification'
 status: todo
 type: task

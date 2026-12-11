@@ -1,5 +1,6 @@
 ---
 # qou-2m65
+$schema: bean/1.0.0
 title: Add reference for 9811173v1.pdf at prop:borel-partial-resolution
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 2un4
+$schema: bean/1.0.0
 title: 'Analyze: q-deformed 3D harmonic oscillator -> l^2 + l.s (spin-orbit) -> heavy magic 28,50,82,126'
 status: completed
 type: task

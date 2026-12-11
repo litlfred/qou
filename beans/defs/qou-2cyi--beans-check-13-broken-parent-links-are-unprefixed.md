@@ -1,5 +1,6 @@
 ---
 # qou-2cyi
+$schema: bean/1.0.0
 title: 'beans check: 13 broken parent links are unprefixed bean IDs (0yqu, krvm)'
 status: completed
 type: bug

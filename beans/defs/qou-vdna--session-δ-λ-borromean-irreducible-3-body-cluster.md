@@ -1,5 +1,6 @@
 ---
 # qou-vdna
+$schema: bean/1.0.0
 title: 'Session: Δ_λ Borromean irreducible 3-body cluster (enhancing op #4354 door)'
 status: completed
 type: epic

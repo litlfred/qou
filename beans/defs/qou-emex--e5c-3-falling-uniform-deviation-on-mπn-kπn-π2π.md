@@ -1,5 +1,6 @@
 ---
 # qou-emex
+$schema: bean/1.0.0
 title: 'E5c-3: falling uniform deviation on [mπ/N, kπ/N] ⊆ [π/2,π) — E4e-ii + boundary terms via E5c-2'
 status: completed
 type: task

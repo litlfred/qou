@@ -1,5 +1,6 @@
 ---
 # qou-03fc
+$schema: bean/1.0.0
 title: 'HAZARD: running an audit producer in a sympy-less container silently DEGRADES its witness (two q0 witnesses are also genuinely stale on main)'
 status: todo
 type: bug

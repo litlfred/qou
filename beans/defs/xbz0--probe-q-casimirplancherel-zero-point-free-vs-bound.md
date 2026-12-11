@@ -1,5 +1,6 @@
 ---
 # xbz0
+$schema: bean/1.0.0
 title: 'probe: q-Casimir/Plancherel zero-point free-vs-bound vs binding residuals'
 status: todo
 type: task

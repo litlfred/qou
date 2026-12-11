@@ -1,5 +1,6 @@
 ---
 # qou-hlx6
+$schema: bean/1.0.0
 title: 'Helicity: do flavour and chirality share the letter orientation as common source?'
 status: completed
 type: task

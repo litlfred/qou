@@ -1,5 +1,6 @@
 ---
 # qou-6gwx
+$schema: bean/1.0.0
 title: Close the 4 remaining Specht sorries (brick-2 duplicates + classification cores)
 status: completed
 type: task

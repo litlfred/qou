@@ -1,5 +1,6 @@
 ---
 # qou-8xyf
+$schema: bean/1.0.0
 title: 'Probe 10_123 near-positive Habiro sum: c_k to k~20, negative-mass bound for a squeeze'
 status: todo
 type: task

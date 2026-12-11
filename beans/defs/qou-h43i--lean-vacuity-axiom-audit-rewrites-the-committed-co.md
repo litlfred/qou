@@ -1,5 +1,6 @@
 ---
 # qou-h43i
+$schema: bean/1.0.0
 title: lean-vacuity-axiom-audit rewrites the committed corpus audit as a side effect of running the documented per-file gate
 status: completed
 type: task

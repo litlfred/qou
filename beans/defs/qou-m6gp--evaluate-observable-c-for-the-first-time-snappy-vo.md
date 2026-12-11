@@ -1,5 +1,6 @@
 ---
 # qou-m6gp
+$schema: bean/1.0.0
 title: 'Evaluate observable C for the first time: SnapPy volume of the DERIVED braid closures (binding_volume_difference_probe leg C never ran)'
 status: completed
 type: task

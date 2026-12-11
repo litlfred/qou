@@ -1,5 +1,6 @@
 ---
 # qou-3qla
+$schema: bean/1.0.0
 title: 'Resurgence arc: 45 of 73 audits are convention-C-conditional and none says so; the Borel singularity and the Bring saddle are never connected'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:11:28Z
-updated_at: 2026-11-29T10:24:28Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-frzo
 ---
 
@@ -171,3 +172,7 @@ That strengthens recommendation 3 and makes it the cheapest of the four.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **APPLIES, unaffected.** This bean is about labelling 45 audits as convention-C-conditional, a documentation task. The q-Borel no-gos (#12706, #12727, #12768) do not answer it. Its Borel-singularity vs Bring-saddle half is `qou-p443`, reviewed there. The PR #8191 progress block above cites a PR closed unmerged.

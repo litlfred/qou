@@ -1,5 +1,6 @@
 ---
 # qou-1nvh
+$schema: bean/1.0.0
 title: 'Session: L2 1ppq mass+binding — light-isotope error attribution'
 status: completed
 type: epic

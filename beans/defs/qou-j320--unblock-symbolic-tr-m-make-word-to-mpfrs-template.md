@@ -1,5 +1,6 @@
 ---
 # qou-j320
+$schema: bean/1.0.0
 title: 'Unblock symbolic tr_M: make word_to_mpfr''s template match structural, not float-based'
 status: completed
 type: task

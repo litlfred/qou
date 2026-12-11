@@ -1,5 +1,6 @@
 ---
 # qou-8jjo
+$schema: bean/1.0.0
 title: 'Standing: 1089 Lean modules never built; use --targets ranking, not another --all sweep'
 status: completed
 type: task

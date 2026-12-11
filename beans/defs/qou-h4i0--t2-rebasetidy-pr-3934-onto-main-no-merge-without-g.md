@@ -1,5 +1,6 @@
 ---
 # qou-h4i0
+$schema: bean/1.0.0
 title: 'T2: rebase+tidy PR #3934 onto main (no merge without go)'
 status: completed
 type: task

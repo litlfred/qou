@@ -1,5 +1,6 @@
 ---
 # qou-t6rw
+$schema: bean/1.0.0
 title: Cross-check queue (P4.SM)
 status: todo
 type: feature

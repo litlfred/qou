@@ -1,5 +1,6 @@
 ---
 # qou-ezhi
+$schema: bean/1.0.0
 title: 'Level-3 channel: do the r=2-annihilated blocks carry a colour observable?'
 status: completed
 type: task

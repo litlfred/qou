@@ -1,5 +1,6 @@
 ---
 # qou-9pbn
+$schema: bean/1.0.0
 title: 'OPS TRAP: an interrupted git fetch leaves tmp_pack_* in .git/objects/pack and NOTHING reaps it — 9.4 GB here, and it bricks the session'
 status: completed
 type: bug

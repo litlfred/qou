@@ -1,5 +1,6 @@
 ---
 # qou-vvv4
+$schema: bean/1.0.0
 title: The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other
 status: todo
 type: task

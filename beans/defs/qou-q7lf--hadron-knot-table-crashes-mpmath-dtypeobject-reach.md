@@ -1,5 +1,6 @@
 ---
 # qou-q7lf
+$schema: bean/1.0.0
 title: 'hadron_knot_table crashes: mpmath dtype=object reaches scipy.sparse (qou-5qwb class)'
 status: completed
 type: task

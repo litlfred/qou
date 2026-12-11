@@ -1,5 +1,6 @@
 ---
 # qou-j3on
+$schema: bean/1.0.0
 title: 'Audit + ledger + #4283 finding: NOT a lead (fit + order-mismatch)'
 status: completed
 type: task

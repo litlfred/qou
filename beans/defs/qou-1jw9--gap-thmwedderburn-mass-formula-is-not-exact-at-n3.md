@@ -1,5 +1,6 @@
 ---
 # qou-1jw9
+$schema: bean/1.0.0
 title: 'GAP (closed): thm:wedderburn-mass-formula''s three invariants were carried — Phi_2/Phi_3 now derived, Phi_1 recomputed under convention D, D table adopted'
 status: todo
 type: task

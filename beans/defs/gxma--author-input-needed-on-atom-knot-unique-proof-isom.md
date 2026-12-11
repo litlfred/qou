@@ -1,5 +1,6 @@
 ---
 # gxma
+$schema: bean/1.0.0
 title: Author input needed on atom-knot-unique-proof isomer violation
 status: completed
 type: task

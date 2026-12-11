@@ -1,5 +1,6 @@
 ---
 # qou-oh6k
+$schema: bean/1.0.0
 title: 'PROVE(lean): burnside — theorem burnside (n : ℕ) (partitions : List (Partition n)) (hcomplete : ∀ μ : Partition n, [cited sagan2001]'
 status: completed
 type: task

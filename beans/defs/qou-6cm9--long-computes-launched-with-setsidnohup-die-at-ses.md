@@ -1,5 +1,6 @@
 ---
 # qou-6cm9
+$schema: bean/1.0.0
 title: Long computes launched with setsid/nohup DIE at session boundaries; the harness's own run_in_background survives — 3 losses traced to this
 status: completed
 type: bug

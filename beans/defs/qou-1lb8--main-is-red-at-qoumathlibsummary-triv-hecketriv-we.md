@@ -1,5 +1,6 @@
 ---
 # qou-1lb8
+$schema: bean/1.0.0
 title: main is RED at QOU.Mathlib.Summary — triv_hecke/triv_wedderburn demoted to def, inferInstance left behind
 status: completed
 type: bug

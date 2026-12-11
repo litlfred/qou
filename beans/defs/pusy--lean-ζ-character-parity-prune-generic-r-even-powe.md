@@ -1,5 +1,6 @@
 ---
 # pusy
+$schema: bean/1.0.0
 title: 'Lean: ζ₄ character-parity prune (generic R) — even-power monomials not faithful'
 status: todo
 type: task

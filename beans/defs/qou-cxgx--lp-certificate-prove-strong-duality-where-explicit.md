@@ -1,5 +1,6 @@
 ---
 # qou-cxgx
+$schema: bean/1.0.0
 title: 'LP certificate: prove strong_duality where explicit certificates exist'
 status: completed
 type: task

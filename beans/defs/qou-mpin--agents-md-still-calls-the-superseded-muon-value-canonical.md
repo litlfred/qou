@@ -1,5 +1,6 @@
 ---
 # qou-mpin
+$schema: bean/1.0.0
 title: 'AGENTS.md still calls the SUPERSEDED muon value "the frozen canonical pin" — the anchor moved to CODATA 2022 by owner ruling on 2026-08-22'
 status: completed
 type: task

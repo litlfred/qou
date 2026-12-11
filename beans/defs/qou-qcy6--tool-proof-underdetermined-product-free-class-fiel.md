@@ -1,5 +1,6 @@
 ---
 # qou-qcy6
+$schema: bean/1.0.0
 title: 'TOOL: proof-underdetermined-product — free class fields that occur only as a product'
 status: todo
 type: task

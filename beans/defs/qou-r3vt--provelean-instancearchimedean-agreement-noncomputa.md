@@ -1,5 +1,6 @@
 ---
 # qou-r3vt
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:archimedean_agreement — noncomputable instance : archimedean_agreement  [cited manuscript]'
 status: scrapped
 type: task

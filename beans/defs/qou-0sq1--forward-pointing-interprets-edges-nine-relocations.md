@@ -1,5 +1,6 @@
 ---
 # qou-0sq1
+$schema: bean/1.0.0
 title: 'Forward-pointing interprets edges: nine relocations, three questions'
 status: todo
 type: task

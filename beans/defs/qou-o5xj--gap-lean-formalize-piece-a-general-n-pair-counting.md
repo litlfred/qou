@@ -1,5 +1,6 @@
 ---
 # qou-o5xj
+$schema: bean/1.0.0
 title: 'GAP: Lean-formalize Piece A general-n (pair-counting identity Sal+Sij=D)'
 status: completed
 type: task

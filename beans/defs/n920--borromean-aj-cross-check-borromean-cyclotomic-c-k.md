@@ -1,5 +1,6 @@
 ---
 # n920
+$schema: bean/1.0.0
 title: 'Borromean AJ: cross-check Borromean cyclotomic c_k against Habiro [H1] (simple links, RIMS Kokyuroku 1172) — NOT Masbaum math/0306345 (twist knots only); ref unavailable, DEFERRED'
 status: todo
 type: task

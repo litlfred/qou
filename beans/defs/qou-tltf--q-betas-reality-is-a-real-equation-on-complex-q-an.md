@@ -1,5 +1,6 @@
 ---
 # qou-tltf
+$schema: bean/1.0.0
 title: Q_beta's reality is a REAL EQUATION on complex q, and on the substrate branch it forces Im q = 0 — candidate (ii) closes on an observable the framework already has
 status: scrapped
 type: task

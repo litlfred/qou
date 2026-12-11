@@ -1,5 +1,6 @@
 ---
 # qou-rpt1
+$schema: bean/1.0.0
 title: 'GAP: EW vev tree term prefactor q*[2]_q/2 is not derived (only [4][6][8] is carrier-reachable)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h7mh
+$schema: bean/1.0.0
 title: 'binding: the gap is coordination geometry, not a missing force term — derive the bond count from the SU(4) partition shape'
 status: todo
 pr: 8284

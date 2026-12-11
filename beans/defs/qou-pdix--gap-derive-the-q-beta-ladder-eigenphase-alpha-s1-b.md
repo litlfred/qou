@@ -1,5 +1,6 @@
 ---
 # qou-pdix
+$schema: bean/1.0.0
 title: 'GAP: derive the Q_beta ladder eigenphase alpha (S1 blocker) — carrier is vacuous, exact-bridge route refuted'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-11-29T10:25:04Z
+updated_at: 2026-12-04T17:58:04Z
 parent: qou-avtq
 ---
 
@@ -3448,3 +3449,111 @@ Mirror projection alpha_D - h^2/4: algebra proved (LadderPhaseMirrorCovariance.l
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-04 — #7441 LANDED on main; correcting my own stale entry above, and one live audit row
+
+**Correcting this bean's own 2026-09-19 entry.** That entry ends *"#7441 OPENED
+… Subscribed"* and reads as a PR awaiting a merge word. It is stale. Verified
+today from primary sources:
+
+  * The owner **ported the locus Lean to `main`** in **`c523d9bf116`**
+    (*"port #7441: the modular involution cannot bridge the two b^2 loci (bean
+    qou-pdix)"*), confirmed an ancestor of `origin/main`, and closed #7441 as
+    superseded on 2026-11-23 with branch
+    `claude/modular-double-locus-separation-2026-09-19` (`20788a8bf1a`) preserved.
+  * The port is **byte-identical** — `diff` of the branch file against the main
+    file is empty. All six theorems present (`fibre_inv_mem`,
+    `substrate_inv_mem`, `substrate_inv_im_neg`, `loci_inter_eq_zero`,
+    `modular_cannot_bridge`, `modular_cannot_bridge'`), **0 `sorry`**.
+  * New path: `folio/quantum-observable-universe/lean/QOU/Nuclear/ModularDoubleLocusSeparation.lean`
+    (was `content/…/QOU/QBeta/…`; `content/` → `folio/`, and it moved `QBeta` → `Nuclear`).
+  * **It is built, not an orphan.** Nothing imports it and it has no `.ts`/`.md`
+    content-block sibling, but the paper lakefile declares
+    `globs = ["QOU", "QOU.+"]`, so it is compiled by naming the `QOU` library
+    target. As a sibling-less library file it is outside every per-block
+    checker — the standing caveat for that class, not a defect here.
+
+### The one thing still wrong on a LIVE surface
+
+`docs/audits/2026-09-13-d2-convention-enters-at-one-rung.md:263`, in the table
+*"The blocker, for whoever takes `α` next — all four named attacks are now
+closed"*, carries:
+
+> **B** Faddeev modular double | pruned (PR #7252: both loci inversion-invariant,
+> dual carrier 375× too steep), then **measured INERT at the substrate**, inside
+> a derivable z-window
+
+Two defects, and **the verdict is NOT one of them** — "pruned" and "inert at the
+substrate" are independently supported (the locus theorems are on `main`, and
+`computations/qbeta/qbeta_modular_double_reciprocity.py` gives the substrate-pin
+exclusion). What is wrong is the support:
+
+  1. **Provenance points at the wrong PR.** The inversion-invariance result is
+     cited to **#7252**, which was closed as superseded and **never landed**. It
+     landed via #7441 / `c523d9bf116`. A reader following #7252 lands on a closed
+     PR and cannot reach the proof. Should cite the landed file.
+  2. **`375×` is quoted without the scope it needs.** I caught this myself on the
+     #7252 branch at the time: it is **not** a like-for-like measurement of the
+     dual carrier's steepness — it is an **inherited factor arriving through the
+     chain rule**, and the probe carrying it (check 14) was never landed. Quoted
+     bare in a summary table it reads as a measured property. Either scope it or
+     drop it; the row's conclusion does not depend on it.
+
+This matters because that audit is the **first thing a successor on `α` reads**
+(*"Read this first if you are picking it up cold"*), it is cited from
+`docs/coordination/2026-09-05-owner-gated-bean-triage.md`, and it is cited by
+**`qou-cds1` itself**. Left as a finding, not fixed: editing another arc's live
+audit is outside what this session was asked to do, and the 2026-09-07
+ASK-OWNER directive gates it.
+
+### Checked and explicitly NOT outstanding
+
+  * `docs/audits/2026-10-04-workplan-and-migration/ORPH_inventory.tsv:5` still
+    lists the file as `branch-only-math` / *"no file of that name anywhere under
+    folio/ on main"* / `owner-review`. **Leave it.** That directory states it is
+    read-only against `origin/main` at `348e299` (2026-10-03) — a dated snapshot,
+    correct for its moment, and the file landed seven weeks later. Same decision
+    as the `4.66e6` drain: dated records of their own analysis stay.
+  * **The two unsalvaged probes** (`qbeta_pdix_step2_holonomy_slope_probe.py`,
+    `qbeta_pdix_target_in_kz_level_probe.py`) exist **nowhere on `main`** — they
+    were never committed, as intended. The specific "re-aim them" item is
+    superseded: the 2026-11-21 pass went well past them on this axis (V³ base,
+    cosh/GPMT levers refuted, `qbeta_pdix_cds1_cosh_gpmt_bridge_probe.py`).
+    Nothing to re-land or re-aim as such.
+  * **The successor question stays open and is not mine.** *"On the ruled base no
+    derived object supplies a factor above 1"* (this bean, 2026-11-21) is the
+    live question; it independently confirms and extends the `F_required > 1`
+    vs `cos ≤ 1` finding. It belongs to `qou-cds1` / this bean's own ladder arc,
+    worked by later sessions — not taken over here.
+
+**Status unchanged (`todo`, rule 13a): the conjecture is unclosed.** This append
+is record-keeping only; nothing about `α` moved today.
+
+
+### 2026-12-04, same session — three corrections to the append immediately above
+
+Verified directly against `origin/main` after a parallel re-read caught them.
+
+  1. **The NAMESPACE did not move; only the directory did.** The append above says
+     *"it moved `QBeta` → `Nuclear`"*, which misreads as a namespace change. The
+     landed file declares `namespace QOU.QBeta.ModularDoubleLocusSeparation`
+     (line 83, closed line 153) — **unchanged**. Only the path moved to
+     `QOU/Nuclear/`. So the declarations are still reached as
+     `QOU.QBeta.ModularDoubleLocusSeparation.*`, and a `lean.ref` or import
+     written against `QOU.Nuclear.…` would not resolve. Directory and namespace
+     disagree in the landed file; that is how it is on `main`, not a defect to
+     "fix" without checking who imports it (today: nobody).
+  2. **Two dates, eight days apart.** The port commit `c523d9bf116` is dated
+     **2026-11-15**; #7441 was closed **2026-11-23T20:46:27Z**. The append above
+     gives only the closure date beside the commit, which invites reading them as
+     one event.
+  3. **The staleness had a longer run than the append implies, and is worse than
+     a date slip.** The 2026-09-19 entry carries
+     `<!-- ported 2026-11-15 from PR #7441 … -->` at line 3394 — it was brought
+     into the beans store **the same day as the port commit** — and this bean was
+     then updated on **2026-11-20, 2026-11-21 and 2026-11-29** without any of
+     them recording the landing. Worse for a cold reader: that entry sits
+     *physically after* the three 2026-10-10 entries while dated 2026-09-19, so
+     scanning the tail meets **"#7441 OPENED … Subscribed"** as the most
+     recent-looking PR state in the file. Append-ordering, not just content.

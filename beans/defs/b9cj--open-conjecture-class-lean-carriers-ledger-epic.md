@@ -1,11 +1,12 @@
 ---
 # b9cj
+$schema: bean/1.0.0
 title: 'Open conjectures (formal mathematics)'
 status: in-progress
 type: milestone
 priority: normal
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-07T13:55:00Z
 ---
 
 Ledger of all 23 open §3b conjecture-class Lean carriers (`instance : X := sorry`) across the QOU lean tree. Per AGENTS.md §3b/§1a these are HONEST conjecture placeholders — the `sorry` IS the conjecture, not missing proof; filling with a fabricated instance is an audit-dodge. Beans below track each for status/backing; famous-open encodings (RH/BSD/Collatz/…) are aspirational and NOT action items to 'prove'. Corpus also has ~153 conj: content-block labels (58 already bean-referenced); this epic scopes the open LEAN carriers specifically. One child bean per carrier.
@@ -52,3 +53,7 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ### Round 51 Update (PR #8206)
 - [x] Devacuified `qou-zzhw`, `qou-1vu3`, `qou-w61k`, `qou-sz98`, `qou-00c5` in PR #8206 (`aecfe3f528c442bfb5e105f53d801fa139604119`).
+
+## 2026-12-07 claim (thread "Close open formal conjectures", session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV)
+
+Claimed by the b9cj milestone sibling. Milestone owned by this sibling: mechanical items first (p88a, 5p7n, za1a), then one research front by owner card.

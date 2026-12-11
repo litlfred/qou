@@ -1,5 +1,6 @@
 ---
 # qou-8p1s
+$schema: bean/1.0.0
 title: 'specht: Stage 2 of specht_form_nondegenerate — general CharZero via Q base change'
 status: completed
 type: task

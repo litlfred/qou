@@ -1,5 +1,6 @@
 ---
 # qou-i7xh
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic Leitner2005 (1 modules)
 status: todo
 type: task

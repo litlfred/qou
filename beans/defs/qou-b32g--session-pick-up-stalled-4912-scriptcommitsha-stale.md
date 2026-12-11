@@ -1,5 +1,6 @@
 ---
 # qou-b32g
+$schema: bean/1.0.0
 title: 'Session: pick up stalled #4912 — scriptCommitSha staleness re-key'
 status: completed
 type: task

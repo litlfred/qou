@@ -1,5 +1,6 @@
 ---
 # qou-zqfj
+$schema: bean/1.0.0
 title: lake-cache.sh seed --push cannot complete for the qou package
 status: completed
 type: bug

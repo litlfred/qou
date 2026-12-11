@@ -1,5 +1,6 @@
 ---
 # qou-85wn
+$schema: bean/1.0.0
 title: he4-two-row-dominance quotes pre-regeneration numbers — thesis survives, every table value is stale, one contribution flips sign
 status: completed
 type: task

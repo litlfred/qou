@@ -1,5 +1,6 @@
 ---
 # o1b7
+$schema: bean/1.0.0
 title: Wire rskBurnsideHolds_le12 → RSKBijection/PlancherelSnData instances n≤12
 status: completed
 type: task

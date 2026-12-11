@@ -1,5 +1,6 @@
 ---
 # qcz4
+$schema: bean/1.0.0
 title: 'Probe: q-Collatz divergence half — forward-orbit boundedness from Skein seeds'
 status: completed
 type: task

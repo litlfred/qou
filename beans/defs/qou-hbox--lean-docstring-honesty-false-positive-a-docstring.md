@@ -1,5 +1,6 @@
 ---
 # qou-hbox
+$schema: bean/1.0.0
 title: 'lean-docstring-honesty false positive: a docstring that DENIES carrying a sorry is flagged as claiming one (descent-lemma.lean:103, not_descentSurjective_diagonal)'
 status: todo
 type: task

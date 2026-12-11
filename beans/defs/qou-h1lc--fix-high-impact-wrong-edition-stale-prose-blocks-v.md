@@ -1,5 +1,6 @@
 ---
 # qou-h1lc
+$schema: bean/1.0.0
 title: Fix High-Impact Wrong-Edition & Stale Prose Blocks via Liquid Variable Substitution
 status: completed
 type: task

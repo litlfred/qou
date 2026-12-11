@@ -1,5 +1,6 @@
 ---
 # qou-xu6t
+$schema: bean/1.0.0
 title: 'EPIC: Delta_lambda mass-binding gap closure — 5 derived routes (post-#4401/#4405 merge)'
 status: completed
 type: epic

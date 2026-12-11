@@ -1,5 +1,6 @@
 ---
 # qou-4wq6
+$schema: bean/1.0.0
 title: Re-tier the 11 ill-posed D-ladder resummation witnesses as scope-(b) closed
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ifot
+$schema: bean/1.0.0
 title: 'Session: q-Collatz arc — refresh stale work plan, general-word cycle forcing'
 status: completed
 type: epic

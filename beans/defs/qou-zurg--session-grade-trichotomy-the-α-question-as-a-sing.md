@@ -1,5 +1,6 @@
 ---
 # qou-zurg
+$schema: bean/1.0.0
 title: 'Session: grade trichotomy — the α question as a single surreal criterion (is ε·Ω infinitesimal?)'
 status: completed
 type: epic

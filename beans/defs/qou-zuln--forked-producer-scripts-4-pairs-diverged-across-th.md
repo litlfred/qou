@@ -1,5 +1,6 @@
 ---
 # qou-zuln
+$schema: bean/1.0.0
 title: 'Forked producer scripts: 4 pairs diverged across the reorg, each writing its own witness copy'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3opz
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:q_gl_fiber_functor — noncomputable instance : q_gl_fiber_functor  [cited manuscript]'
 status: scrapped
 type: task

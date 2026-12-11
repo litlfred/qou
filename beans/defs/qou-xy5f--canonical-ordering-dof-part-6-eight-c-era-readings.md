@@ -1,5 +1,6 @@
 ---
 # qou-xy5f
+$schema: bean/1.0.0
 title: 'canonical-ordering-dof Part 6: eight C-era readings blocked on qou-eea0 pass 2'
 status: todo
 type: task

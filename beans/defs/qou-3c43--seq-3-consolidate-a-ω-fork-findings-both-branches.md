@@ -1,5 +1,6 @@
 ---
 # qou-3c43
+$schema: bean/1.0.0
 title: 'Seq-3: consolidate A_ω fork findings (both branches -> anchor-invariance prune) into audit doc'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nuxb
+$schema: bean/1.0.0
 title: Liouville's third theorem gap (EllipticDivisorDegree.lean)
 status: completed
 type: task

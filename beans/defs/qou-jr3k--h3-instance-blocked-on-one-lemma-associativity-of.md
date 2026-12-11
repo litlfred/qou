@@ -1,5 +1,6 @@
 ---
 # qou-jr3k
+$schema: bean/1.0.0
 title: 'H3 instance: blocked on ONE lemma — associativity of H3.mul (everything else proved)'
 status: completed
 type: task

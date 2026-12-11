@@ -1,5 +1,6 @@
 ---
 # qou-ad4t
+$schema: bean/1.0.0
 title: 111 committed witnesses carry a recorded assertion failure and nothing reads them
 status: todo
 type: bug

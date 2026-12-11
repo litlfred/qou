@@ -1,5 +1,6 @@
 ---
 # qou-qu2t
+$schema: bean/1.0.0
 title: 'Conjecture: qbeta_ck_truncation_canonical'
 status: todo
 type: task

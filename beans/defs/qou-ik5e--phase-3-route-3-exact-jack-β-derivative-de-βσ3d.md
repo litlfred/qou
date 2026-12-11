@@ -1,5 +1,6 @@
 ---
 # qou-ik5e
+$schema: bean/1.0.0
 title: 'Phase 3 route 3: exact Jack β-derivative dE_β[Σ3]/dβ|_{β=2} (engine for route 1)'
 status: completed
 type: task

@@ -1,11 +1,12 @@
 ---
 # qou-bes8
+$schema: bean/1.0.0
 title: 'Handover 2026-11-25: swarm state (all sessions append here)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:25:07Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-04T17:45:00Z
 parent: qou-5vkl
 ---
 
@@ -186,3 +187,35 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.
+
+
+## 2026-12-04 — convention C→D successor session (session_01FsqmWKMezLw7W86Up44M8Y), ARCHIVING
+
+**Role / task.** Branch `claude/pr-4928-convention-migration-fknylp`; PR #7817, closed unmerged 2026-11-27 in the old-PR cleanup. Assignment was the pr-4928 C→D arc. Per `docs/coordination/convention-d-migration-status.md` §5 there was no drain to restart, so the session did the two things §5 leaves open: re-measure the accounting, and work the one research question. No convention-C site was drained.
+
+**Done — and already salvaged by others, so nothing is needed from this session.**
+- γγ per-step scalar probe + results note are on `main` (PR #9464; re-run there 8/8, byte-identical witness).
+- The five convention-C adjudication rows are in `docs/audits/convention-c-comparison-ledger.json` (now 162 entries); `BLOCKING` 5 → 0 at the time.
+- The 2026-11-14 bean notes are copied into `qou-cds1` — they never reached this store from #7817.
+- The decision card this session raised was **answered: owner ruled A + C (2026-11-27)**, and both routes are executed (#9530, #9536, #9556). Route A **supersedes this session's own finding with a stronger one**: `QOU.MassTheory.ClimbingFamilyNeutralExclusion.not_neutral_support` excludes the climbing family by writhe, so the magnitude is **not free, it is excluded**. Already recorded on `qou-cds1`; no correction is owed from here.
+
+**OUTSTANDING — three items from #7817 that reached neither `main` nor this store.** Independent, small, and none blocks anything.
+
+**(1) LIVE DEFECT, destructive if obeyed — the documented command tells you to delete the adjudication ledger.** `scripts/convention-c-value-audit.py:568-572` on current `main` prints, gated only on `if stale:` with no scan-scope guard:
+
+    !! N ledger entr(y/ies) match nothing — the site moved, changed or went away.
+       Non-blocking; prune them.
+
+The ledger keys on `computations/` paths, so **any** run with a `--root` disjoint from that tree legitimately matches nothing and reports every row as stale. That includes the `--root tools` form which §8 of the status doc documents as the reproduction command, and it **exits 0**. Measured 2026-11-14: stale-line counts `tools` 143, `folio` 143, `scripts` 143, `computations` 0, with the ledger intact at 143 entries. The mechanism is unchanged on `main` (read at 568-572), and the ledger is now 162, so obeying the banner would take `BLOCKING` from 0 to **162**. Taxonomy rows-33/43/44 class — a guard correct on one scan scope and wrong on another. **Fix belongs at the report** (suppress or re-word when the scanned root is disjoint from the ledger's key prefix), never at the ledger. Reproduce: `python3 scripts/convention-c-value-audit.py --root tools` then `grep -c '^     stale:'`.
+
+**(2) Framing not recorded anywhere: `BLOCKING` 0 is a transient floor, not a finish line.** The ledger's own commit history showed five recurrences in ten weeks — `5→0`, `11→5`, `5→0`, then **`0→26`** ("because sibling sessions landed new probes since"), `6→0`, then `5→0`. The count re-accretes whenever a convention-D producer lands carrying its labelled C comparison arm, which is the healthy case: a D result *about* C needs a C arm to be a result about. **Read `BLOCKING > 0` as an unregistered-comparison queue, not a migration regression.** Worth one line in the status doc §3a, because without it the next re-measure reads a nonzero count as drift — which is exactly what this session did before checking the history.
+
+**(3) `.claude/agent-memory/compute-precision-auditor/MEMORY.md` on `main` is missing an interpreter trap.** Its existing TRAP "re-running in a thin container DOWNGRADES the environment stamp" prescribes a bare `pip install mpmath==1.4.1 clarabel==0.11.1`. Measured 2026-11-14: on a fresh container `pip` resolved to python**3.13**'s site-packages while `python3` is **3.11.18**, so pip printed "Requirement already satisfied … mpmath 1.3.0" and `python3 -c "import mpmath"` still raised `ModuleNotFoundError` — the remedy reports success and changes nothing for the interpreter that runs the producer. The canonical interpreter is **3.13** (committed `environment` blocks read `"python": "3.13.16"`). Pin explicitly: `python3.13 -m pip install 'mpmath==1.4.1' clarabel`. Expect pip to warn `sympy 1.14.0 requires mpmath<1.4`; that conflict is in the recorded canonical environment itself. `pyhecke_native` is not on PyPI — build per interpreter with `maturin build --release --interpreter python3.13`; a `cp311` wheel will not load in 3.13.
+
+**In flight.** Nothing. Tree clean; branch `claude/pr-4928-convention-migration-fknylp` kept at `8eca1ebb3f` (8 commits, 9550 behind `main`), its PR closed, its substance salvaged.
+
+**Next step.** None owned by this session — it is archiving. Items 1-3 are unclaimed and each stands alone.
+
+**Blockers.** None.
+
+**Route to resume cold.** Read `qou-cds1` §2026-11-27 ("salvaged from closed #7817; owner ruled routes A + C") for where the research went; it is ahead of anything this session measured. For items 1-3, the reproduction command is in each. **Treat every other figure from this session as stale** — it measured `main` at `fee4ad592` on 2026-11-14 and `main` is now 9550 commits on.

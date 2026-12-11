@@ -1,5 +1,6 @@
 ---
 # qou-wx83
+$schema: bean/1.0.0
 title: 'PRECISION: the t7qv binding-gap arc ran entirely in float64 — exact 200-bit re-run'
 status: completed
 type: task

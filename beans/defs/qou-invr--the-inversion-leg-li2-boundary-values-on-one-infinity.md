@@ -1,5 +1,6 @@
 ---
 # qou-invr
+$schema: bean/1.0.0
 title: 'CLOSED: the inversion leg for w₁ = 2.24698 — extend ≡ Re L is proved in all three regimes'
 status: completed
 type: task

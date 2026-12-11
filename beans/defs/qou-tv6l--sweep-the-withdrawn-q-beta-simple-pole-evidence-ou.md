@@ -1,5 +1,6 @@
 ---
 # qou-tv6l
+$schema: bean/1.0.0
 title: Sweep the withdrawn Q_beta simple-pole evidence out of 8 durable artifacts
 status: todo
 type: task

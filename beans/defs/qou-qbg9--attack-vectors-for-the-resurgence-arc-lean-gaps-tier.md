@@ -1,5 +1,6 @@
 ---
 # qou-qbg9
+$schema: bean/1.0.0
 title: 'Attack vectors for the resurgence-arc Lean gaps, TIERED by kind (not by file)'
 status: scrapped
 type: task

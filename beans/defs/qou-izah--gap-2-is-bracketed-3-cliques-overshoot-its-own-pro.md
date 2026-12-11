@@ -1,5 +1,6 @@
 ---
 # qou-izah
+$schema: bean/1.0.0
 title: 'GAP-2 is bracketed: 3-cliques overshoot, its own proposed fix (mu-bar irreducible) gives ZERO at A>=5'
 status: todo
 pr: 8314

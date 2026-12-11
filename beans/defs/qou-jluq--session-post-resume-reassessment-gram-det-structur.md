@@ -1,5 +1,6 @@
 ---
 # qou-jluq
+$schema: bean/1.0.0
 title: 'Session: post-resume reassessment — gram-det structural proof is C-frame stale; realign to active fronts'
 status: completed
 type: epic

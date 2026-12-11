@@ -1,5 +1,6 @@
 ---
 # bwsc
+$schema: bean/1.0.0
 title: 'bwS0-closure: WRT=modular-data agreement across enough roots (OPEN)'
 status: todo
 type: task

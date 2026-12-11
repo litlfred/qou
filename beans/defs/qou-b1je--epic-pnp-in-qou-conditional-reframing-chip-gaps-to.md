@@ -1,5 +1,6 @@
 ---
 # qou-b1je
+$schema: bean/1.0.0
 title: 'EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard'
 status: todo
 type: epic

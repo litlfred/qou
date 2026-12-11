@@ -1,5 +1,6 @@
 ---
 # pw2e
+$schema: bean/1.0.0
 title: 'Playwright simulator E2E flakiness — diagnose + patch + live-verify (folio-assistant)'
 status: completed
 type: task

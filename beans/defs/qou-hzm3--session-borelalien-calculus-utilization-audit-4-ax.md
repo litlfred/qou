@@ -1,5 +1,6 @@
 ---
 # qou-hzm3
+$schema: bean/1.0.0
 title: 'Session: Borel/alien-calculus utilization audit (4 axes)'
 status: completed
 type: epic

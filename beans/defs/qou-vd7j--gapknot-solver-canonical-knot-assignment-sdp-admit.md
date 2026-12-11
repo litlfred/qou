@@ -1,5 +1,6 @@
 ---
 # qou-vd7j
+$schema: bean/1.0.0
 title: 'GAP(knot-solver): canonical knot-assignment SDP admits 0/3558 at Frobenius level — open R5 gap (finitude/search-bounds/K(H) structural id)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xgqg
+$schema: bean/1.0.0
 title: 'Habiro Frob_p != 0 at every prime: the head criterion reduces to a divisibility of P; A closed form proved'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # cdup
+$schema: bean/1.0.0
 title: The cell-content definition exists five times in the Lean tree, under four names
 status: completed
 type: task

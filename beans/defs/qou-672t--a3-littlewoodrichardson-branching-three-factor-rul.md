@@ -1,5 +1,6 @@
 ---
 # qou-672t
+$schema: bean/1.0.0
 title: 'A=3 Littlewood–Richardson branching: three-factor rule + weight identity at H_9 on committed T/³He characters (iterated BranchingData in Lean + probe)'
 status: completed
 type: task

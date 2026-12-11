@@ -1,5 +1,6 @@
 ---
 # qou-awp7
+$schema: bean/1.0.0
 title: 'H4 full rank: 24 = 4! — the 3x24 closure table, now pure symbolic rewriting'
 status: completed
 type: task

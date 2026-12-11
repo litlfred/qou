@@ -1,5 +1,6 @@
 ---
 # qou-ogxc
+$schema: bean/1.0.0
 title: Δ_λ covariance kernel T₃≤0 — structural sign proof attempt (formalize-first)
 status: completed
 type: task

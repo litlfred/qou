@@ -1,5 +1,6 @@
 ---
 # qou-gjg6
+$schema: bean/1.0.0
 title: 'GAP (im9l residual): general-lambda Hoefsmit braid — size-6 S3-orbit Yang-Baxter identity'
 status: completed
 type: task

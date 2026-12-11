@@ -1,5 +1,6 @@
 ---
 # qou-blla
+$schema: bean/1.0.0
 title: 'ROUTE D: Hadamard/creative-telescoping for connected sum - order <= n1*n2, does NOT cross depth'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-uev2
+$schema: bean/1.0.0
 title: Fix status-leak prose in motivic-galois-character.md + motivic-substrate.md ('axiomatized as Lean class')
 status: completed
 type: task

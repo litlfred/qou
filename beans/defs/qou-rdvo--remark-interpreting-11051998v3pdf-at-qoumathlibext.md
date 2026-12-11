@@ -1,5 +1,6 @@
 ---
 # qou-rdvo
+$schema: bean/1.0.0
 title: Remark interpreting 1105.1998v3.pdf at QOU.MathlibExt.QBesselContiguityRecurrence
 status: completed
 type: task

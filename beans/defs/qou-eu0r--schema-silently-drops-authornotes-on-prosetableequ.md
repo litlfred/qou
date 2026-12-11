@@ -1,5 +1,6 @@
 ---
 # qou-eu0r
+$schema: bean/1.0.0
 title: Schema silently drops authorNotes on prose/table/equation/diagram
 status: completed
 type: task

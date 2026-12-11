@@ -1,5 +1,6 @@
 ---
 # qou-us0a
+$schema: bean/1.0.0
 title: 'SW-9 (Phase 3): U_q(gl_N) + V^⊗n + Jimbo double centralizer End_{U_q}(V^⊗n)=im H_n(q)'
 status: todo
 type: task

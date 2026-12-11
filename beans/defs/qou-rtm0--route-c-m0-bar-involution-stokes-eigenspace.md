@@ -1,5 +1,6 @@
 ---
 # qou-rtm0
+$schema: bean/1.0.0
 title: Route C M0 (bounded, Lean) — formalize the bar-involution action on the certified Stokes matrices S+(0)/S-(0) and prove the {3,4} split IS its bar-eigenspace decomposition
 status: completed
 type: task

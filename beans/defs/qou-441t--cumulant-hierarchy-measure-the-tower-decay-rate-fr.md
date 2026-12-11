@@ -1,5 +1,6 @@
 ---
 # qou-441t
+$schema: bean/1.0.0
 title: 'Cumulant hierarchy: measure the tower decay rate from order-zero correlations'
 status: completed
 type: task

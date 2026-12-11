@@ -1,5 +1,6 @@
 ---
 # qou-z8me
+$schema: bean/1.0.0
 title: Gevrey linear coefficient B=8.0001 in -log_q|b_m| = m^2/4 + Bm + C — exactly 8, or a log-correction artifact? (do NOT read as the self-linking 8 until derived)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tbmr
+$schema: bean/1.0.0
 title: 'Prove the two GGZ obstruction hypotheses in Lean (blocked: Mathlib unimportable)'
 status: todo
 type: task

@@ -1,13 +1,14 @@
 ---
 # qou-wapd
+$schema: bean/1.0.0
 title: beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T12:23:07Z
-updated_at: 2026-11-29T10:23:24Z
+updated_at: 2026-12-07T13:42:40Z
 parent: qou-rtxm
 ---
 
@@ -158,3 +159,6 @@ Was in-progress with no bean update since 2026-09-05 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done per this bean's '## Done' section (documentation fix; audit docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md on main). The spun-out question is qou-yk03.

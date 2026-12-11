@@ -1,5 +1,6 @@
 ---
 # fwr7
+$schema: bean/1.0.0
 title: 'retarget the seven edges that want an edit, not a move'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w6zi
+$schema: bean/1.0.0
 title: 'Session: tender-keller — qou-silm stale-figure drain, alpha functional form (pdix/n1dj), qou-6gf9'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1l9q
+$schema: bean/1.0.0
 title: 'Corpus-grep: which paper-derived ideas are already tried/closed'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4pmk
+$schema: bean/1.0.0
 title: 'REGRESSION on main: fcc65c1380 doubled raw float64 in he-nu-sdp-saturation-obstruction (5->11) and the ratchet cannot see it'
 status: completed
 pr: 8186

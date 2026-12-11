@@ -1,5 +1,6 @@
 ---
 # qou-yq50
+$schema: bean/1.0.0
 title: 'Content blocks for the 5_2 lane: ~180 probes + 34 Lean files have no narrative face in the paper'
 status: todo
 pr: 8289

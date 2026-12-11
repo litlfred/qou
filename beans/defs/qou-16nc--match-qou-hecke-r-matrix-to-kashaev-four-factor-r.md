@@ -1,0 +1,18 @@
+---
+# qou-16nc
+$schema: bean/1.0.0
+title: "Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev's four-factor R-matrix through J_N = <K>_N"
+status: todo
+type: task
+priority: normal
+tags:
+    - pentagon
+    - pachner
+    - tracks-conj-pachner-pentagon-borromean
+created_at: 2026-12-10T19:00:00Z
+updated_at: 2026-12-10T19:00:00Z
+---
+
+Tracks `conj:pachner-pentagon-borromean` (folding dictionary, owner card selection 2026-12-10 relayed: *"C2 folding dictionary as beans"* — beans only, no new block). Read first: the conjecture carries the M2 audit verdict INTENT-MISMATCH (Pachner invariance forces the difference between decompositions to 0, contradicting its −3/4 claim; `docs/audits/2026-11-28-conjecture-audit-M2.md`), so this work restates the dictionary without the −3/4 identification. Corrected pentagon form (PR #13377): `Φ(v)Φ(u) = Φ(u)Φ(−vu)Φ(v)` for `uv = q·vu`, corpus `Φ_q(z)=∏(1−q^{−k}z)^{−1}`; Lean `QOU.FaddeevKashaevPentagon`. Analysis: coord/dilog-analysis.md §4 C2 (session 01EucfRpNM1Dk25meq51giGy). Photon ruling applies: the photon is `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`, a Hecke element, not a knot diagram.
+
+Task: state precisely how the QOU per-crossing Hecke factor at q = e^{2πi/N}, through the colour-N cabling and J_N(K; e^{2πi/N}) = ⟨K⟩_N (Murakami–Murakami 2001), relates to Kashaev's cyclic R-matrix, and whether that R-matrix factors as four Φ_q in the order of Kashaev, *Heisenberg double and pentagon relation* (q-alg/9503005, §3 eq. (3.5), ref key kashaev1996-heisenberg-double). Literature first: Kashaev 1995/1997, Baseilhac–Benedetti, McPhail-Snyder–Reshetikhin (already cited at conj:dilog-pentagon-is-associator). Never reorder factors without a commutation proof (owner ruling 2026-12-07). Output: a restated conjecture text, or a scope-limited (a) negative.

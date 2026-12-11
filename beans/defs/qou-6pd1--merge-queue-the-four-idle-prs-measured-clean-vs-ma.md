@@ -1,5 +1,6 @@
 ---
 # qou-6pd1
+$schema: bean/1.0.0
 title: 'MERGE QUEUE: the four idle PRs measured CLEAN vs main (#6948 #6826 #6821 #6817) — prepare-merge-auto, rebase-merge, verify replay'
 status: completed
 type: task

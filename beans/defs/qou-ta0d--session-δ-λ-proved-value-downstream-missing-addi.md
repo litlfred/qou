@@ -1,5 +1,6 @@
 ---
 # qou-ta0d
+$schema: bean/1.0.0
 title: 'Session: Δ_λ proved-value downstream + missing additive-term localization'
 status: completed
 type: task

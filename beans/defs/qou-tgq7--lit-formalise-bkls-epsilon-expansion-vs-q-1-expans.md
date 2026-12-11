@@ -1,5 +1,6 @@
 ---
 # qou-tgq7
+$schema: bean/1.0.0
 title: 'Lit-formalise: BKLS epsilon-expansion vs q-1 expansion (Euler at leading order) as content block'
 status: todo
 type: task

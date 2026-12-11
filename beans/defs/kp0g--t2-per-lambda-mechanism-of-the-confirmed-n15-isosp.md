@@ -1,5 +1,6 @@
 ---
 # kp0g
+$schema: bean/1.0.0
 title: 'T2: per-lambda mechanism of the confirmed n=15 isospin bar-parity antisymmetry'
 status: completed
 type: task

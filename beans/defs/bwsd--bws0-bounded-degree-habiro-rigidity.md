@@ -1,5 +1,6 @@
 ---
 # bwsd
+$schema: bean/1.0.0
 title: 'bwS0-closure: bwS0 is bounded-degree (Habiro rigidity) (OPEN)'
 status: completed
 type: task

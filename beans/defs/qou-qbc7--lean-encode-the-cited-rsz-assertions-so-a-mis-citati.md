@@ -1,5 +1,6 @@
 ---
 # qou-qbc7
+$schema: bean/1.0.0
 title: Lean-encode the CITED RSZ assertions so a mis-citation is a type error, not prose drift
 status: completed
 type: task

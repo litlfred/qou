@@ -1,5 +1,6 @@
 ---
 # qou-cds1
+$schema: bean/1.0.0
 title: 'S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-11-29T10:26:20Z
+updated_at: 2026-12-04T23:25:00Z
 parent: qou-wxhi
 ---
 
@@ -8952,3 +8953,14 @@ Preregistered (cf3b238c1), probe `qbeta_cds1_ladder_on_live_bases_probe.py` 5/5,
 
 ## 2026-12-04 — PR #11270 (issue #11257)
 Error-isolation ledger: biggest free-neutron unknown is the q→1-surviving count of the strong flavour cell (needs 1.803; corpus supplies 3/2 or 2; scope (a)). The E₀ convention (e_E = q(q−1)) is a common O(h) factor ≈ 0.85. E₀-free ratio Q_T³/cell = 0.3689 (3/8 at q=1). computations/probes/np_qbeta_strangle/error_isolation/.
+
+
+## 2026-12-04: exact D-frame ladder of the scored row (qou PR #11616)
+
+The scored D row is one rational function R of x = ℏ_q, R(0) = 3/4, and R = (3/4)∏(1 + c_k x^k) exactly:
+c₁ = −1, c₂ = 3/2, c₃ = 1/2, c₄ = −15, c₅ = −135/4, c₆ = −238/3 (40 rungs in the probe, all in ℤ[1/6]).
+q₀ is the one archimedean step, entered as its rational cut. Tail at q₀: N = 10 6.9e−8, N = 40 2.1e−25.
+Radius (measured) set by the ε_flavour sign flip q* = 1.5733. Tower 1/(1−ℏ²) = Witt rung 2 exactly.
+Lean QOU/Nuclear/DFrameCkLadderExact.lean (CommRing, sorry-free). The ladder IS the closed form, so Q_β
+does not move (−55.3 %); a gap-closing ladder on an admissible base still does not exist. Left todo
+for that reading; the "truncated at N = 0" red-team row is answered.

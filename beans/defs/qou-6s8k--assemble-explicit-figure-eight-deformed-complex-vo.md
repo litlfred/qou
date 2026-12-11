@@ -1,5 +1,6 @@
 ---
 # qou-6s8k
+$schema: bean/1.0.0
 title: Assemble explicit figure-eight deformed complex volume V_41(u)=Vol(u)+i*CS(u) from CuspShapeBarParity + NeumannZagierParity + Clausen; reduce SDeformedVolumeChannel.V from abstract field to concrete NZ function (formalize-first, no fit)
 status: todo
 type: task

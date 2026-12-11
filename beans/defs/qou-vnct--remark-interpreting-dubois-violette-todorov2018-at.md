@@ -1,5 +1,6 @@
 ---
 # qou-vnct
+$schema: bean/1.0.0
 title: Remark interpreting [dubois-violette-todorov2018] at QOU.MathlibExt.OctonionColourActionBaseModule
 status: completed
 type: task

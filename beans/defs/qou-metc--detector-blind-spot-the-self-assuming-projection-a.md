@@ -1,5 +1,6 @@
 ---
 # qou-metc
+$schema: bean/1.0.0
 title: 'DETECTOR BLIND SPOT: the self-assuming-projection audit cannot see an APPLIED single projection — 26 counted becomes 42, and the tuple case was already fixed this way'
 status: completed
 type: bug

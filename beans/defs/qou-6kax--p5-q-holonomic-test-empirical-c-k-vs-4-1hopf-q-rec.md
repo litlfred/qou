@@ -1,5 +1,6 @@
 ---
 # qou-6kax
+$schema: bean/1.0.0
 title: 'P5 q-holonomic TEST: empirical c_k vs 4_1/Hopf q-recurrence (P-C15/KC15 verdict)'
 status: completed
 type: task

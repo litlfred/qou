@@ -1,5 +1,6 @@
 ---
 # qou-g1gz
+$schema: bean/1.0.0
 title: 'TRAP: y_lambda_at returns sympy Float for exact Rational input -- zero-tests on it are normalisation-dependent'
 status: completed
 type: task

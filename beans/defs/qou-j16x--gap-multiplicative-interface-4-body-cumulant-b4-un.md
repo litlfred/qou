@@ -1,5 +1,6 @@
 ---
 # qou-j16x
+$schema: bean/1.0.0
 title: 'GAP: multiplicative interface 4-body cumulant b4 undershoots He4 target (6.3% production / 36% bar-invariant)'
 status: todo
 type: task

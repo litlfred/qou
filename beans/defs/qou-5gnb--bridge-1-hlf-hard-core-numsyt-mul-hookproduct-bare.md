@@ -1,5 +1,6 @@
 ---
 # qou-5gnb
+$schema: bean/1.0.0
 title: 'Bridge-1 (HLF, hard core): numSYT_mul_hookProduct bare sorry = Frame-Robinson-Thrall — coordinate sp09, NOT session-closeable'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fc35
+$schema: bean/1.0.0
 title: PairCoherent prune gate for Delta_lambda candidates (doc + Lean predicate)
 status: completed
 type: task

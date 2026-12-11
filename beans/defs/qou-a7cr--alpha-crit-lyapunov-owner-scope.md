@@ -1,5 +1,6 @@
 ---
 # qou-a7cr
+$schema: bean/1.0.0
 title: 'OWNER-SCOPE: state what "critical Lyapunov alpha_crit = q_0" means before anyone works it'
 status: scrapped
 type: task

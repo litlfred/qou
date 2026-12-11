@@ -1,14 +1,15 @@
 ---
 # qou-dke6
+$schema: bean/1.0.0
 title: 'LP/SDP witnesses: 107 of 241 dual records are f64-era or unattributable; re-running moves residuals ~36 orders'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T08:14:33Z
-updated_at: 2026-11-29T10:23:18Z
+updated_at: 2026-12-07T14:10:50Z
 parent: qou-5vkl
 ---
 
@@ -282,3 +283,6 @@ row.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — status set to completed (thread "Restore repository stability", qou-bstl triage)
+The body's own "## This bean is closed" section answers every question the bean raised (f64-era exposure fixed in #6619; 105 unattributable is really 56; 84 blind is really 15; x_star requirement withdrawn), and the later sections only correct counts downward. The status field lagged that verdict, which is the qou-bstl / qou-y48h failure. Successor work named there (per-producer serialisation on the nucleus-real-sdp family) needs no ruling and is not tracked by this bean.

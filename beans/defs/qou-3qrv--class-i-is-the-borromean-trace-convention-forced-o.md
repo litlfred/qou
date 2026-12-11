@@ -1,5 +1,6 @@
 ---
 # qou-3qrv
+$schema: bean/1.0.0
 title: 'Class I: is the Borromean trace CONVENTION forced, or selected because it lands on CODATA?'
 status: todo
 type: task

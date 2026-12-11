@@ -1,5 +1,6 @@
 ---
 # rmdp
+$schema: bean/1.0.0
 title: Run QA sweep on confinement-lp.md
 status: completed
 type: task

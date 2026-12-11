@@ -1,5 +1,6 @@
 ---
 # qou-0pnj
+$schema: bean/1.0.0
 title: 'GAP: prop:toffoli-lp-stability''s t(q) does not exist — G is 6x6 Hecke-NF, P_77/P_76 are 8x8 strand-ordering entries'
 status: completed
 type: task

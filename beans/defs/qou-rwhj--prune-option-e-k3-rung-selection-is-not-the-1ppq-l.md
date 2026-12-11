@@ -1,5 +1,6 @@
 ---
 # qou-rwhj
+$schema: bean/1.0.0
 title: 'PRUNE: Option E k>=3 rung-selection is NOT the 1ppQ lever — ladder is C-frame-unmoored under D, and the digit budget is ~2 at c_3 / 0 beyond'
 status: completed
 type: task

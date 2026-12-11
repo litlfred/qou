@@ -1,5 +1,6 @@
 ---
 # dgpd
+$schema: bean/1.0.0
 title: 'Tier D: singleton chains — per-compute authoring (the bulk)'
 status: todo
 type: task

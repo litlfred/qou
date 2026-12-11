@@ -1,5 +1,6 @@
 ---
 # qou-2q7r
+$schema: bean/1.0.0
 title: 'Prove UGB reduction_well_founded (Bergman termination), discharging a Diamond-Lemma axiom'
 status: completed
 type: task

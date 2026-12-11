@@ -1,5 +1,6 @@
 ---
 # qou-ec48
+$schema: bean/1.0.0
 title: 'Markov trace symmetries (survey group A): T for all n and traces, P and CPT refuted at sigma_0, mirror law'
 status: completed
 type: task

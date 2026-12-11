@@ -1,5 +1,6 @@
 ---
 # qou-a6ma
+$schema: bean/1.0.0
 title: 'V5: TWO framings in play -- tr_M''s writhe prefactor vs T(t) as a free datum'
 status: todo
 type: task

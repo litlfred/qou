@@ -1,5 +1,6 @@
 ---
 # qou-j22s
+$schema: bean/1.0.0
 title: Investigate A^{(n)} anti-skew projector for channel control
 status: completed
 type: task

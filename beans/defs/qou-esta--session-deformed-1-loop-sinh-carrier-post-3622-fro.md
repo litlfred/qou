@@ -1,5 +1,6 @@
 ---
 # qou-esta
+$schema: bean/1.0.0
 title: 'Session: deformed 1-loop sinh carrier (post-3622 frontier)'
 status: scrapped
 type: epic

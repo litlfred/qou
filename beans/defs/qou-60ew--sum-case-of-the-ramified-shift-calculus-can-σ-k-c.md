@@ -1,5 +1,6 @@
 ---
 # qou-60ew
+$schema: bean/1.0.0
 title: 'Sum case of the ramified shift calculus: can Σ_k c_k σ^k revive the residue slot by cancellation, and what odd-shift forces on the rank-2 A(q,x)'
 status: completed
 type: task

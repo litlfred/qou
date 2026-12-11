@@ -1,5 +1,6 @@
 ---
 # qou-jvav
+$schema: bean/1.0.0
 title: witness_dependency_drift resolver missed subdirectory upstreams — 357 of 688 drift records were false
 status: completed
 type: task

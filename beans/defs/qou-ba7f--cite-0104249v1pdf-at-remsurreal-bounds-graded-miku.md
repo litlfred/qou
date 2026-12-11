@@ -1,5 +1,6 @@
 ---
 # qou-ba7f
+$schema: bean/1.0.0
 title: Cite 0104249v1.pdf at rem:surreal-bounds-graded-mikusinski
 status: completed
 type: task

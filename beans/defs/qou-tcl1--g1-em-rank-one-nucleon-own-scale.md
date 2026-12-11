@@ -1,5 +1,6 @@
 ---
 # qou-tcl1
+$schema: bean/1.0.0
 title: 'G1: EM rank-1 term of m_n − m_p with its own scale'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-03T19:40:00Z
+updated_at: 2026-12-05T09:45:00Z
 parent: qou-tcl0
 ---
 
@@ -24,3 +25,7 @@ The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GA
 
 ## 2026-12-03 — EM energy unit and magnetic sign (PR #11056, issue #11053)
 The EM unit is not open: α·m_π (nucleus) and α·m_N (#10923) are one unit, since only α·ħc⟨1/r⟩ is physical; the open number is the cell c (ruled q₀², Conditional). H-cell at c=q₀²: Coulomb EM(n−p) = −0.3700 MeV. Magnetic term EXCLUDED as a source of missing EM (scope b, sign): same −1/3 charge-spin factor but the opposite operator sign, so it raises m_n−m_p (Lean NucleonEMMagneticSign.magnetic_opposes_coulomb, sorry-free). Arm (Gaussian, m_N/3): +0.0101 MeV, total −0.3599. Left: self-energy r ≥ 0.58, or H-cell wrong. Audit docs/audits/2026-12-03-np-em-unit-and-magnetic-sign.md.
+
+
+## 2026-12-05 — weak-current loop is a unit change (PR #11758, issue #11757)
+Preregistered test: the loop J = Δ(E)Δ(F) (not a function of V³, so outside the #11717 sector no-go) gives 1.912 MeV per state at q₀, near strong targets 1.66–1.87, but loopUnnorm = (tr J/3)·unital state and the state sits in the no-go window [0.9474, 0.9502]. So the ×2 is a unit rescaling, excluded by the per-state premise (#11699); it is axial (g_A), while the strong shift is the scalar charge g_S ≈ 1 (= per-state C1, t/3 = 0.998). Scope (a). Lean QOU/Nuclear/NPCurrentLoopUnit.lean. EM side: unit is one unit (#11056), length is CAL-3 (#11717); only the cell c stays open (owner: two arms). Audit docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md.

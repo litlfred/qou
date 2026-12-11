@@ -1,5 +1,6 @@
 ---
 # qou-tmeq
+$schema: bean/1.0.0
 title: 'GAP: equality in lem:topological-mass-eigenspace-decomp (norm additivity of the multiplicative integral over the descent split)'
 status: todo
 type: task

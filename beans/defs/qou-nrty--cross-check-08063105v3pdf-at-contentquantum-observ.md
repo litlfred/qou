@@ -1,5 +1,6 @@
 ---
 # qou-nrty
+$schema: bean/1.0.0
 title: Cross-check 0806.3105v3.pdf at folio/quantum-observable-universe/appendix-standard-model/sm-hyp…
 status: todo
 type: task

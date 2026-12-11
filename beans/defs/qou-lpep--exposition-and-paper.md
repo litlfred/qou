@@ -1,5 +1,6 @@
 ---
 # qou-lpep
+$schema: bean/1.0.0
 title: 'Exposition & paper'
 status: todo
 type: milestone

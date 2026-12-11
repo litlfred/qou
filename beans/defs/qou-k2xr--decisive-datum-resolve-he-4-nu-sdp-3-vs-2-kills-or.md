@@ -1,5 +1,6 @@
 ---
 # qou-k2xr
+$schema: bean/1.0.0
 title: 'DECISIVE datum: resolve He-4 nu_SDP = 3 vs 2 — kills or saves the whole monotone {sc(n)=A-1} family'
 status: todo
 type: task

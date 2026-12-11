@@ -1,5 +1,6 @@
 ---
 # qou-a5p6
+$schema: bean/1.0.0
 title: 'setup-folio-assistant: platform clone silently sat 65 commits off-pin; qa-sweep dirties it and freezes the checkout'
 status: completed
 type: task

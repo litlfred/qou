@@ -1,5 +1,6 @@
 ---
 # qou-4pzd
+$schema: bean/1.0.0
 title: 'PROVE(lean): markovTrace_branching — theorem markovTrace_branching : markovTrace = (Finset.range nPartitions).sum (fun l => mar [cited manuscript]'
 status: completed
 type: task

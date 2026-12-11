@@ -1,5 +1,6 @@
 ---
 # qou-fk19
+$schema: bean/1.0.0
 title: 'Red-flag ledger(gemini q-saddle): NON-salvageable confabulations — v_offset(q) ODE, q=exp(2pi i tau) pin, closed-form R(q,x) theta-fn — do not chase'
 status: completed
 type: task

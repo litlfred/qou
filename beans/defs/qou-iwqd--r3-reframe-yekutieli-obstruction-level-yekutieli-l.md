@@ -1,5 +1,6 @@
 ---
 # qou-iwqd
+$schema: bean/1.0.0
 title: 'R3: reframe yekutieli_obstruction_level + yekutieli_levi_unification docstrings to ''in a QOU'''
 status: completed
 type: task

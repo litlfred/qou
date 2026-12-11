@@ -1,5 +1,6 @@
 ---
 # qou-rtjc
+$schema: bean/1.0.0
 title: 'Issues-Cluster-7: Skew-Howe Mirror, Jet/Antipode Algebra, PL Knot Topology & Hecke/REV_n (7 Open GitHub Issues)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-09lg
+$schema: bean/1.0.0
 title: 'GAP: fr_pullback_* and binding_depth_stratified_* bind q as a Python float — the f64_into_mpmath half-fix trap is LIVE'
 status: todo
 type: task

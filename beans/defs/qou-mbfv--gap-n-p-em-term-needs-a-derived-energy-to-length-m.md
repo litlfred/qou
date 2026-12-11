@@ -1,11 +1,12 @@
 ---
 # qou-mbfv
+$schema: bean/1.0.0
 title: 'GAP: n-p EM term needs a derived energy-to-length map'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T20:11:35Z
-updated_at: 2026-12-03T19:40:00Z
+updated_at: 2026-12-05T09:55:00Z
 parent: qou-myts
 ---
 
@@ -63,3 +64,17 @@ Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital 
 
 ## 2026-12-04 — PR #11270 (issue #11257)
 Literature: the model's EM objects match only the elastic Born term of the Cottingham sum (GLR elastic 0.75 MeV, subtraction −0.17(16)); no model object for inelastic or subtraction pieces. Strong/EM split is a scheme convention (strong 1.87–3.5 MeV), so compare totals. Ledger: EM length is Conditional, model −0.36…−0.72 MeV. Bean stays open.
+
+
+
+2026-12-04T16:00Z Correction to the 15:55Z note: the sign is NOT settled. EnergyScaleOrientation.lean (#9767), log_chart_np_delta_opposite / mass_chart_np_delta_opposite: in either chart, n−p and Δ−N take opposite signs for any electron unit. The [4]/q³ reading gives n−p +0.805 m_e but Δ−N −0.166 m_e. Orientation open; no thread is deriving E.
+
+
+
+2026-12-04T15:55Z #9767 and #9789 are merged; #9777 is merged. My next-lever card was closed on its recommendation (wait for the orientation). Under ruling A (the framing-corrected trace, def:mass-identity), #9789 gives the cell as +2/U_e m_e = +0.411 MeV, the right sign. Size remains 3.15× short of 1.293. The open lever is a derivation of the scale E. Conjecture still open; the bean stays open.
+
+
+## 2026-12-05 — n–p sign is one label bit (M6, PR #11677)
+Lean `QOU/Nuclear/NPSplittingSignOrientation.lean`, audit `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md`. Convention D cannot fix which flavour sits on the `K = q` line: `K` and `K⁻¹` give the same `z_D` (scope b). In the refined labelled trace and in the pair skein with `μ_a = μ·w_a`, `m_n − m_p` carries the factor `w_d − w_u`. On the γγ base (`1 < q ≤ 23/20`), `m_n > m_p` ⟺ `d`/`e⁻` on `K = q` ⟺ the β⁻ vertex is a positive crossing. The corpus label gives `m_n < m_p` together with a negative-crossing β⁻, and these are one bit, not two. It is a row of the C / isospin-order bit (qou-pm7s), not a new bit. μ_u, μ_d reduce to one scale plus the bit, with ratio q^{∓2} = 1.232 at q₀ (literature ≈ 2.2, comparison only), so the reading is not adopted. Value of the bit: owner's card.
+## 2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")
+Blocked; no change. Owning thread "Derive the n–p break" is blocked. Open levers unchanged since 2026-12-04: a derivation of the energy scale E (cell +0.411 MeV under def:mass-identity, 3.15× short) and the #9767 orientation (n−p and Δ−N take opposite signs for any electron unit). The cell c stays on the owner's two labelled arms. Stays todo.

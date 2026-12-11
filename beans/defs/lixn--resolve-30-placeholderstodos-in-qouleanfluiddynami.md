@@ -1,5 +1,6 @@
 ---
 # lixn
+$schema: bean/1.0.0
 title: Resolve 30 placeholders/TODOs in qou/lean/FluidDynamics
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-p77d
+$schema: bean/1.0.0
 title: 'GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred'
 status: todo
 type: task

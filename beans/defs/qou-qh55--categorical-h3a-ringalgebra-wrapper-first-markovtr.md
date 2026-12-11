@@ -1,5 +1,6 @@
 ---
 # qou-qh55
+$schema: bean/1.0.0
 title: 'Categorical: H3A Ring/Algebra wrapper + FIRST MarkovTrace instance'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3ufj
+$schema: bean/1.0.0
 title: Add reference for 9608020v2.pdf at docs/audits/2026-07-24-covariance-kernel-literature-assessment.md
 status: completed
 type: task

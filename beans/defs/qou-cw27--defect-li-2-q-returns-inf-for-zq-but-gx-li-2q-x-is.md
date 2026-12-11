@@ -1,5 +1,6 @@
 ---
 # qou-cw27
+$schema: bean/1.0.0
 title: 'DEFECT: li_2_q returns inf for |z|>=q, but g(x)=-Li_2^q(-x) is finite for ALL x>0 -- ''atom-word tower diverges'' is false as stated'
 status: todo
 type: task

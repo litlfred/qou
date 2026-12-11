@@ -1,5 +1,6 @@
 ---
 # qou-x09k
+$schema: bean/1.0.0
 title: 'W7: Bridge A without hL (n-body connection of D_nabla, local monodromy, colour singlets)'
 status: completed
 type: task

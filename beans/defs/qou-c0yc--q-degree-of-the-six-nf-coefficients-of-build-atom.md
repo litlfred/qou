@@ -1,5 +1,6 @@
 ---
 # qou-c0yc
+$schema: bean/1.0.0
 title: q-degree of the six NF coefficients of build_atom_nf_sym, all (Z,N)
 status: scrapped
 type: task

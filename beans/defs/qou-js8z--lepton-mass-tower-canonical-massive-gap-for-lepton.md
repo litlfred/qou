@@ -1,5 +1,6 @@
 ---
 # qou-js8z
+$schema: bean/1.0.0
 title: 'lepton-mass-tower-canonical: Massive gap for lepton_mass_ratio and figure_eight_reduction'
 status: todo
 pr: 8183

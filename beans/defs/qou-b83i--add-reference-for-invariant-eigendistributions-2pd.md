@@ -1,5 +1,6 @@
 ---
 # qou-b83i
+$schema: bean/1.0.0
 title: Add reference for Invariant_eigendistributions_2.pdf at alg:delta-lambda-closure
 status: completed
 type: task

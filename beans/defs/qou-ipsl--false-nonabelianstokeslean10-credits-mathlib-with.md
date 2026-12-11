@@ -1,5 +1,6 @@
 ---
 # qou-ipsl
+$schema: bean/1.0.0
 title: 'FALSE: NonAbelianStokes.lean:10 credits Mathlib with manifold differential forms via MFDeriv — wrong module, and misses Analysis/Calculus/DifferentialForm'
 status: completed
 type: task

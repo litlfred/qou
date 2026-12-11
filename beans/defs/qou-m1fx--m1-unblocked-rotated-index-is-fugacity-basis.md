@@ -1,5 +1,6 @@
 ---
 # qou-m1fx
+$schema: bean/1.0.0
 title: 'M1 UNBLOCKED from source: eq (18) rotated index is the FUGACITY basis sum_e I(m,e) zeta^e — my probe used the wrong index object'
 status: completed
 type: task

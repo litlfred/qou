@@ -1,5 +1,6 @@
 ---
 # qou-acu1
+$schema: bean/1.0.0
 title: tetraplectic→Bruhat→Young→partitions reduction probe (transpose≠bar correction)
 status: completed
 type: task

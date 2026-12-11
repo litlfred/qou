@@ -1,5 +1,6 @@
 ---
 # qou-bbr4
+$schema: bean/1.0.0
 title: 'Regenerate canonical-isotope shards and index cleanly after Coulomb shape factor (#9699)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zwnv
+$schema: bean/1.0.0
 title: 'Session: takeover of stalled agent PRs #5526 #5513 #5507 + z11r triage'
 status: completed
 type: task

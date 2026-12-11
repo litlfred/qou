@@ -1,5 +1,6 @@
 ---
 # qou-epmq
+$schema: bean/1.0.0
 title: 'Delta_L''s e_minus coordinate vanishes ONLY in the grouped frame: canonical gives -(q^2-1)^2*Phi_12(q)^2/(2q^6), so net != tr_M(z=1) on the long model'
 status: todo
 pr: 8197

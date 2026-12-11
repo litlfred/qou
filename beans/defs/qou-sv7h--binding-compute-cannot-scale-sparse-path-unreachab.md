@@ -1,5 +1,6 @@
 ---
 # qou-sv7h
+$schema: bean/1.0.0
 title: 'Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T15:41:58Z
-updated_at: 2026-11-29T10:24:55Z
+updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
 ---
 
@@ -1087,3 +1088,31 @@ over −234.18 keV (15575 s), under −251.00 keV (15482 s), both at 3072 bits, 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Cable cut (PR #12649, `QOU/MassTheory/MTower/CableCut.lean`): `cable_chain` factorises the trace of pieces glued along a k-strand cable carrying an absorbing P, one `tr(P)` per interface, and `two_symmetriser_absorbs` gives the colour-2 case with no division by [2]. Convention D is the TL / sl2 quotient, so colour 2 is the case that is already proved. With `pyhecke.support_split` (2026-12-06, one-strand gaps), this is the candidate route from the measured x4.6-per-nucleon cost of the `hecke_tl.py` sweep (12C 15,500 s at 3072 bits) to a cost linear in A. First step: a preregistered exact test of whether the gamma-gamma chain cells cut across 2-strand cables, checked against the A = 6..12 witness `binding-scale-tl.witness.json`. Also unblocks qou-2tuv and qou-53p1 if it holds.
+
+## CLAIMED 2026-12-07 — cable-cut rank test (issue #12702)
+
+Thread "Speed up binding sweeps with cable cuts", session_01Qmmkt7hEahuyVxCnUfJHPD, branch
+`claude/cable-cut-rank-test-2026-12-07`. Scope: the preregistered exact test from the bean-scan note
+above. Already known before any number: the gg-chain cells are one-strand connected sums
+(`towerTr_ggChain`), so the ratio is a product of per-nucleon factors and is already linear in A;
+the 15,500 s cost is the sequential-capture route. The test is the exact rank of the multilinear
+flattening of the cell trace at nucleon bipartitions (blocks over a TL₃ basis); a 2-strand cable
+cut needs rank ≤ 2 there.
+
+## 2026-12-07 RESULT — no fixed-width cable cut (PR #12709, issue #12702)
+
+Preregistered exact test, `computations/probes/cable_cut_rank/RESULTS.md`. The cell trace is
+multilinear in the nucleon blocks; its flattening rank at a nucleon bipartition bounds the width
+of any cable cut there (k strands ⇒ rank ≤ Catalan(k)). Sequential-capture prefix ranks: A = 5
+[1,2,5,2], A = 6 [1,2,5,10,2] (blocks over TL₃); on physical p/n blocks A = 7 [1,2,4,8,4,2],
+A = 8 [1,2,4,8,8,4,2]. **The 2-strand cut is refuted at A = 5 in every nucleon order**; the
+needed width grows with A, so `cable_chain` does not give a linear-cost sweep. gg chain: rank 1
+(already linear). Lower bound on physical blocks ≈ √2 per nucleon against the sweep's ×4.6 —
+the only headroom left, unexplored. Claim released (status back to todo for the remaining
+scaling work).

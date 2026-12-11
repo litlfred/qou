@@ -1,5 +1,6 @@
 ---
 # qou-6gf9
+$schema: bean/1.0.0
 title: 'Class I: derive a correction to m_mu/m_e = Vol(4_1)/hbar_q^2 (the 11.5 ppb mu-p residual)'
 status: todo
 type: task

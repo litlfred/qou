@@ -1,5 +1,6 @@
 ---
 # qou-1ozb
+$schema: bean/1.0.0
 title: W6 Joint Lepton Weight Functional (Hopf + 4_1 Loop Resolvent & mu-p 211 ppb Tension)
 status: scrapped
 type: task

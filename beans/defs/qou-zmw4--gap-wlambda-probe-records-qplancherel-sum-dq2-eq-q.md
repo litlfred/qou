@@ -1,5 +1,6 @@
 ---
 # qou-zmw4
+$schema: bean/1.0.0
 title: 'GAP: wlambda probe records qplancherel_sum_dq2_eq_qfact=False and has reported allPassed=true over it since 2026-07-02'
 status: completed
 type: task

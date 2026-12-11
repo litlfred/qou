@@ -1,5 +1,6 @@
 ---
 # qou-cds3
+$schema: bean/1.0.0
 title: 'S3 (SCIENCE): muon -> proton witness migration — 870 not ~840, and 69 straddle both pins'
 status: scrapped
 type: task

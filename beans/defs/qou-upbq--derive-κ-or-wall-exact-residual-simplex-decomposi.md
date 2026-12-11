@@ -1,5 +1,6 @@
 ---
 # qou-upbq
+$schema: bean/1.0.0
 title: 'Derive κ or wall: exact residual simplex decomposition M(2,3,4)'
 status: todo
 type: task

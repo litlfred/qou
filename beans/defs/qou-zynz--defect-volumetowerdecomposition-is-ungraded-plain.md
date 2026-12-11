@@ -1,5 +1,6 @@
 ---
 # qou-zynz
+$schema: bean/1.0.0
 title: 'DEFECT: VolumeTowerDecomposition is UNGRADED (plain HasSum). The rem:yekutieli-transcendence-shadow inference ''polynomial relation among volumes => tower closes at finite height'' is a non sequitur for a plain convergent sum - a relation among sums imposes ONE equation and cannot force termwise vanishing'
 status: completed
 type: bug

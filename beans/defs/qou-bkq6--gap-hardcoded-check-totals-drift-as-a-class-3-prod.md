@@ -1,5 +1,6 @@
 ---
 # qou-bkq6
+$schema: bean/1.0.0
 title: 'GAP: hardcoded check totals drift as a class — 3 producers print N/N while N+1 checks execute'
 status: completed
 pr: 8248

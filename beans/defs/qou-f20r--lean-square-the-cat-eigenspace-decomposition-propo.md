@@ -1,5 +1,6 @@
 ---
 # qou-f20r
+$schema: bean/1.0.0
 title: 'Lean: square the cat_eigenspace_decomposition proposition and prove it under the orthogonality hypothesis'
 status: todo
 type: task

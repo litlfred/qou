@@ -1,5 +1,6 @@
 ---
 # qou-mx0b
+$schema: bean/1.0.0
 title: 'Massive Kenyon chain: find the critical planar graph realising the colour ladder'
 status: todo
 type: task

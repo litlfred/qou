@@ -1,5 +1,6 @@
 ---
 # qou-8p1g
+$schema: bean/1.0.0
 title: 'qou-8p1x/g: tetraplectic reaches SU(2), not SU(3) — and that SU(2) is already spent'
 status: completed
 type: task

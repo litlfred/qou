@@ -1,5 +1,6 @@
 ---
 # qou-6b9y
+$schema: bean/1.0.0
 title: '1D-D: XXZ n-string band by momentum-resolved ED (measure, do not quote the formula)'
 status: completed
 type: task

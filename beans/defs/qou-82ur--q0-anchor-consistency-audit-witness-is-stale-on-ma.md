@@ -1,5 +1,6 @@
 ---
 # qou-82ur
+$schema: bean/1.0.0
 title: 'q0-anchor-consistency audit witness was stale: the movement is newly-scanned files, NOT reclassification (closed 2026-08-25)'
 status: completed
 type: task

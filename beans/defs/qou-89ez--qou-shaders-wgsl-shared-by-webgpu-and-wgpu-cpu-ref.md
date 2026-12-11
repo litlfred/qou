@@ -1,5 +1,6 @@
 ---
 # qou-89ez
+$schema: bean/1.0.0
 title: 'qou-shaders: WGSL shared by WebGPU and wgpu, CPU reference kernels'
 status: in-progress
 type: feature

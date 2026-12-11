@@ -1,5 +1,6 @@
 ---
 # qou-lkmm
+$schema: bean/1.0.0
 title: 'Probe: involution atlas — which involution each parity word is computed against'
 status: completed
 type: task

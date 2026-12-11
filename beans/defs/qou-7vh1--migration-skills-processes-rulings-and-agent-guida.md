@@ -1,5 +1,6 @@
 ---
 # qou-7vh1
+$schema: bean/1.0.0
 title: 'Migration: skills, processes, rulings and agent guidance'
 status: todo
 type: epic

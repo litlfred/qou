@@ -1,5 +1,6 @@
 ---
 # qou-yuff
+$schema: bean/1.0.0
 title: 'T2 monodromy Hecke module at q=i: Burau-at-i on the chi=i eigenspace; Hecke relation + Jordan non-semisimplicity vs VertexLocalTauModel'
 status: completed
 type: task

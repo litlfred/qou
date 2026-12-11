@@ -1,5 +1,6 @@
 ---
 # qou-cdh3
+$schema: bean/1.0.0
 title: 'H3 (hygiene): regenerate the 14 convention-C witnesses — two hard gates first'
 status: scrapped
 type: task

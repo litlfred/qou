@@ -1,5 +1,6 @@
 ---
 # f0bd
+$schema: bean/1.0.0
 title: 'Paper framing: add AJ-saddle unification findings + rewrite defs (Phi_q/Li2q = one Â_K, two saddles)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-60o2
+$schema: bean/1.0.0
 title: 'Sym2 gate: generalise odd-dim exclusion from irreps to arbitrary objects'
 status: completed
 type: task

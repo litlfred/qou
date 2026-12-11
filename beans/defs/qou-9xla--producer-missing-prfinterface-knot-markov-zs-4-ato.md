@@ -1,5 +1,6 @@
 ---
 # qou-9xla
+$schema: bean/1.0.0
 title: 'PRODUCER (missing): prf:interface-knot-markov-z''s 4-atom table has no producer -- write one, regenerate under D'
 status: scrapped
 type: task

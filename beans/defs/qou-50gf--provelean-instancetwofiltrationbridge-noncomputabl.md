@@ -1,5 +1,6 @@
 ---
 # qou-50gf
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:TwoFiltrationBridge — noncomputable instance : TwoFiltrationBridge  [cited manuscript]'
 status: scrapped
 type: task

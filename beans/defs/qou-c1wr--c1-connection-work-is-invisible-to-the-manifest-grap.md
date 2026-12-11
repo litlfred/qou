@@ -1,5 +1,6 @@
 ---
 # qou-c1wr
+$schema: bean/1.0.0
 title: C1 connection work is invisible to the manifest graph and has no consumer
 status: completed
 type: task

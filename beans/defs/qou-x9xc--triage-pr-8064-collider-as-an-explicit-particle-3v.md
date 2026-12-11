@@ -1,5 +1,6 @@
 ---
 # qou-x9xc
+$schema: bean/1.0.0
 title: 'Triage PR #8064: Collider as an explicit particle: 3V energy quanta and reachable products'
 status: completed
 type: task

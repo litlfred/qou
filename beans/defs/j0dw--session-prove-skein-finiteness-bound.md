@@ -1,5 +1,6 @@
 ---
 # j0dw
+$schema: bean/1.0.0
 title: 'Session: prove-skein-finiteness-bound'
 status: completed
 type: epic

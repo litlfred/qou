@@ -1,5 +1,6 @@
 ---
 # qou-vhxm
+$schema: bean/1.0.0
 title: 'Speculative: match the 4-valent dual graph of an S5-symmetric ideal triangulation with the Bring vertex graph'
 status: todo
 type: task

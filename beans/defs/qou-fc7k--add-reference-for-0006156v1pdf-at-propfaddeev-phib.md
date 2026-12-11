@@ -1,5 +1,6 @@
 ---
 # qou-fc7k
+$schema: bean/1.0.0
 title: Add reference for 0006156v1.pdf at prop:faddeev-phib-uniqueness
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wg3c
+$schema: bean/1.0.0
 title: 'GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap'
 status: todo
 pr: 8192

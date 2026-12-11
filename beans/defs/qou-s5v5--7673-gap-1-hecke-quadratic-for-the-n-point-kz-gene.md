@@ -1,5 +1,6 @@
 ---
 # qou-s5v5
+$schema: bean/1.0.0
 title: '#7673 gap 1: Hecke quadratic for the n-point KZ generator (local monodromy at the collision divisor)'
 status: completed
 type: task

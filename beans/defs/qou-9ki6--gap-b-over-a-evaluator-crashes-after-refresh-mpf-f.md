@@ -1,5 +1,6 @@
 ---
 # qou-9ki6
+$schema: bean/1.0.0
 title: 'GAP: b_over_a_evaluator crashes after refresh (mpf.__format__, held with the assertion failures)'
 status: completed
 type: task

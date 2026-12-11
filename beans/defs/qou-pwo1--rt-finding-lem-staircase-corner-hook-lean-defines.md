@@ -1,5 +1,6 @@
 ---
 # qou-pwo1
+$schema: bean/1.0.0
 title: 'RT finding: lem:staircase-corner-hook — Lean defines hCorner as the arithmetic (k-1)+(k-1)+1; no partition is formalised; rho_k convention unstated in .md'
 status: completed
 type: bug

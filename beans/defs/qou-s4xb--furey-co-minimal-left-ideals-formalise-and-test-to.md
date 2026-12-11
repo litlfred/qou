@@ -1,5 +1,6 @@
 ---
 # qou-s4xb
+$schema: bean/1.0.0
 title: 'Furey C⊗O minimal left ideals: formalise and test tower flavour/chirality embedding'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rp9i
+$schema: bean/1.0.0
 title: 'Cyclic-triple word class re-read under the surviving log binding law (#6611): extensive now, and measured against the log-law residuals'
 status: completed
 type: task

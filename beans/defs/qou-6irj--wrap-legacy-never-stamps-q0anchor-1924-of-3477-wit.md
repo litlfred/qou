@@ -1,5 +1,6 @@
 ---
 # qou-6irj
+$schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
 status: todo
 type: task

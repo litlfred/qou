@@ -1,5 +1,6 @@
 ---
 # qou-4w77
+$schema: bean/1.0.0
 title: Extend precision audits beyond computations/ to tools/ and qou-mass/
 status: completed
 type: task

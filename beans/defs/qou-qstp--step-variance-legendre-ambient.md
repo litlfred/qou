@@ -1,5 +1,6 @@
 ---
 # qou-qstp
+$schema: bean/1.0.0
 title: 'Step conventions Delta+/Delta-/Delta2/h: variance rule, categorical Legendre, ambient aether (U1-U3 thread)'
 status: todo
 type: task

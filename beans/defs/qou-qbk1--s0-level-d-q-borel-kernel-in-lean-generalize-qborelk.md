@@ -1,5 +1,6 @@
 ---
 # qou-qbk1
+$schema: bean/1.0.0
 title: 'S0: level-d q-Borel kernel in Lean — generalize QBorelKernel from d=1, prove the closed-form degree law'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k6s6
+$schema: bean/1.0.0
 title: 'Sweep guard: a witness that DEFINES an anchor is not migratable'
 status: completed
 type: task

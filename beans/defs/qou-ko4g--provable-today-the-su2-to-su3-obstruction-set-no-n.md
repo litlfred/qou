@@ -1,5 +1,6 @@
 ---
 # qou-ko4g
+$schema: bean/1.0.0
 title: 'Provable today: the SU(2) to SU(3) obstruction set, no new Mathlib needed'
 status: completed
 type: task

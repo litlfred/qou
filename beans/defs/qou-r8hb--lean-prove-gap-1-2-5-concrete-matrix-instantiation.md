@@ -1,5 +1,6 @@
 ---
 # qou-r8hb
+$schema: bean/1.0.0
 title: 'Lean-prove Gap 1, 2 & 5: Concrete Matrix Instantiation of CategoricalLagrangian on W_p/W_n, Stokes Boundary Commutator, and E_0 * q(q-1) = m_e Scale Bridge'
 status: completed
 type: task

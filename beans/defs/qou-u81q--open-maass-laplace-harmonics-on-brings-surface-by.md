@@ -1,5 +1,6 @@
 ---
 # qou-u81q
+$schema: bean/1.0.0
 title: 'OPEN: Maass (Laplace) harmonics on Bring''s surface by S5 type (Transcendental)'
 status: todo
 type: task
@@ -38,3 +39,8 @@ Discrete sunset on the Bring vertex graph: spec {0,2^11,4^5,5^4,6^5,7^4}; select
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-07 — length side of the spectrum is exact (PR #12823, https://claude.ai/code/session_01Qmmkt8v14tHunwjYgFuv7Y)
+
+Bring's group = O^1(√5) in the maximal order of (−1, φ / Q(√5)) (Takeuchi; Clark–Voight). Every closed geodesic has length 2 arccosh(t/2), t ∈ Z[φ], t ≡ ±2 mod 5, t ≢ 1 mod 2, |t'| < 2 (Lean `QOU.BringsSurface.BringLengthSpectrum`). Systole 2 arccosh((9+5√5)/4) ≈ 4.6032, 20 geodesics; next 30, 10, 60 (exact conjugacy count, `classes_exact.py`). Selberg Euler factors are q-Pochhammers at q = N(γ)^-1 (`BringSelbergZetaFormal`, divided-power log); the T2 step is `QOU.Transcendental.BringsSurface.BringSelbergEulerLimit`. Eigenvalues stay open; λ1 ≥ 975/4096 cited (Jacquet–Langlands + Blomer–Brumley).

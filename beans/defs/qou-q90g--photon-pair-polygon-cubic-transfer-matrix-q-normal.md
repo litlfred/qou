@@ -1,5 +1,6 @@
 ---
 # qou-q90g
+$schema: bean/1.0.0
 title: 'Photon-pair polygon: cubic, transfer matrix, q-normal, exact three-particle LP'
 status: todo
 type: task

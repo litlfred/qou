@@ -1,5 +1,6 @@
 ---
 # 55pj
+$schema: bean/1.0.0
 title: 'Wire proved prop:hecke-mass-trace into production mass (PR #2510)'
 status: completed
 type: task

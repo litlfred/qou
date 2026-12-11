@@ -1,5 +1,6 @@
 ---
 # qou-hq3m
+$schema: bean/1.0.0
 title: 'Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3'
 status: completed
 type: task
@@ -10,7 +11,7 @@ tags:
     - mathlib-gap
     - lean
 created_at: 2026-08-29T18:40:00Z
-updated_at: 2026-08-29T18:40:00Z
+updated_at: 2026-12-07T18:10:00Z
 ---
 
 Child of `qou-8mtd`, taking its open half: "hyperbolic 3-manifolds in Mathlib,
@@ -172,3 +173,16 @@ beside: **a claim about absence that was never measured.** "Mathlib has no hyper
 corpus without running the corpus-grep, which is the very checklist AGENTS.md gates
 "open" declarations on. The checklist is not only for declaring items open — it applies
 to any assertion that the corpus *lacks* something.
+
+
+## 2026-12-07 — hypvol lane (milestone qou-rtxm): the volume of H³/Γ is now DEFINED (PR #13013, issue #13008)
+
+Branch `claude/rtxm-hypvol-20261207`, draft PR https://github.com/litlfred/qou/pull/13013. All new declarations `#print axioms` = `[propext, Classical.choice, Quot.sound]`; no `sorry`, no new axiom; pinned in `scripts/lean-axiom-guard.py`.
+
+* `QOU/Core/MobiusDivisionRing.lean` (ring-first): `mob g w = (aw+b)(cw+d)⁻¹` over any ring, composition law `mob_mul`, Bruhat decomposition.
+* `QOU/Core/RileyParabolicRepresentation.lean` (ring-first): Riley 4₁ relation at ω²+ω+1=0, 5₂ relation at u³−u²+2u−1=0; 4₁ face pairings of T₁=(∞,−ω,0,1), T₂=(∞,−1,0,ω) and both edge cycles (length 6, identity).
+* `QOU/Transcendental/MassTheory/HyperbolicMobiusAction.lean`: Poincaré extension of SL(2,ℂ) to H³ via quaternions; `poincareExt_mul`, `hypVolume_poincareExt_image` (every element of SL(2,ℂ) preserves `hypVolume`).
+* `QOU/Transcendental/MassTheory/HyperbolicManifoldVolume.lean`: `quotientVolume Γ := covolume Γ ℝ³ hypVolume` for Γ ≤ SL(2,ℂ) countable; well defined (`hypVolume_eq_of_isFundamentalDomain`, `quotientVolume_eq`); placed ideal tetrahedra give Σ Λ-sums / Σ D(zᵢ) (`quotientVolume_eq_sum_lob`, `quotientVolume_eq_sum_D`); non-vacuity via the parabolic slab (`isFundamentalDomain_slab`).
+* `QOU/Transcendental/MassTheory/KnotComplementVolume.lean`: Riley holonomies `rileyHolonomy₄₁`, `rileyHolonomy₅₂` from the presented knot groups; `quotientVolume_figureEight : quotientVolume rileyGroup₄₁ = ofReal VOL_4_1` under class `FigureEightFundamentalDomain`; `quotientVolume_fiveTwo` and `fiveTwoTriangulation_quotientVolume` (FiveTwoTriangulation y₁ vol with vol := the volume of H³/rileyGroup₅₂) under class `FiveTwoFundamentalDomain`. Both classes are Prop-valued, carry no volume, have NO instance.
+
+Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and AE-disjointness of T₁,T₂, elementary), the 5₂ fundamental domain, Riley faithfulness, Mostow rigidity.

@@ -1,5 +1,6 @@
 ---
 # qou-aonn
+$schema: bean/1.0.0
 title: Remark interpreting [frenkel2007] at qou:QOU.QGeometricLanglands
 status: todo
 type: task

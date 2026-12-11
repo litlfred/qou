@@ -1,5 +1,6 @@
 ---
 # qou-0cbe
+$schema: bean/1.0.0
 title: 'Session: Reeb-tetraplectic CS 3-form identification (scope doc + Cartan Lean lemma)'
 status: completed
 type: epic

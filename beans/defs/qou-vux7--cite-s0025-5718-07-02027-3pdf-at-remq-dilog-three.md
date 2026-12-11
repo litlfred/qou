@@ -1,5 +1,6 @@
 ---
 # qou-vux7
+$schema: bean/1.0.0
 title: Cite S0025-5718-07-02027-3.pdf at rem:q-dilog-three-contexts
 status: completed
 pr: 8425

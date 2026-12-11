@@ -1,5 +1,6 @@
 ---
 # qou-wc8f
+$schema: bean/1.0.0
 title: 'GAP: topic2 mirror-pair Phi_8 multiplicities do not reproduce on main, and the fresh values violate the documented scaling law'
 status: completed
 type: task

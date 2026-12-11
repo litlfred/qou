@@ -1,5 +1,6 @@
 ---
 # qou-pa7n
+$schema: bean/1.0.0
 title: 'GAP: q-NS Part A needs a modal model of the actual nonlinearity (triads + Parseval) to be stated non-vacuously'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - needs-owner
 created_at: 2026-11-27T18:05:00Z
-updated_at: 2026-12-04T14:34:39Z
+updated_at: 2026-12-05T08:46:07Z
 parent: qou-a3n3
 ---
 
@@ -56,3 +57,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Parent `qou-innq` -> `qou-a3n3`. The old parent `qou-innq` is a task; its parent `qou-a3n3` is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
 
 2026-12-04: one-link transfer vs dissipation (PR #11301, q_ns_qlegendre_link_flux.lean, sorry-free). rho=Rc/(nu*lam_{s+2})^2 with two-sided bounds; rho infinitesimal iff u infinite (viscous), infinite iff u infinitesimal (inertial). Reading: viscous cut-off s~1/delta precedes coupling edge s~log(1/delta)/delta. Model on one link; Part A stays OPEN (no lower bound on inertial-range enstrophy).
+
+2026-12-04: dissipation window (PR #11338, q_ns_qlegendre_dissipation_window.lean, sorry-free). nu*lambda <= 4u(u+delta)/delta and >= u(u+delta)/(12 delta(1+u)). Finite energy on modes with u(u+delta)/delta uniformly infinitesimal carries infinitesimal dissipation; so saturation (alpha=1, D non-infinitesimal) needs energy at deep modes. Reading: window delta^{-1/2} <~ m <~ delta^{-1}. Part A OPEN: moving energy into the window needs chain dynamics.
+
+2026-12-04: PR #11356. Scales now PROVED in Lean (q_ns_qlegendre_scales, no logs): window n^2 delta/24 <= nu*lambda <= 24 n^2 delta; rho_s of exact order ((s+1)delta)^-2; coupling of order one exactly while delta*2^k is (s+1 ~ k/delta). Chain model (q_ns_chain_cut_flux): cut balance, one-way flux for nonnegative transfers, non-infinitesimal shallow loss forces non-infinitesimal flux into the window. Part A OPEN: shallow loss and transfer signs along a solution unproved.
+
+2026-12-04: PR #11367 eigenvalue cut (q_ns_eigenvalue_cut.lean, sorry-free). Role coeff lambda_k-lambda_m-lambda_n (#11364): at most one gainer per triad, top by eigenvalue and by index; deep never feeds shallow gains across any eigenvalue cut; gain forces m^2+n^2<576k^2 (kdelta<=1/2). Assumes triple products >=0 (numerical only). Gamma is dissipative budget, not advection. Part A OPEN.
+
+2026-12-04: PR #11378 audit. Blocking lemma for the eigenvalue-cut gain rule: h(p_k p_m p_n) >= 0 (nonnegative linearisation of zeta-monic little q-Legendre). Exact-rational check: 0/146 negative zeta-monic (55/146 negative x-monic); corpus jacobiPoly is positive multiple of zeta-monic for q^2>1. Askey criterion fails (negative diagonal coeffs). Proof route = q-CG tensor decomposition (Koornwinder), not in corpus. Part A OPEN.
+
+2026-12-05: Carl's tap (card cmsg_01CLiYvjTLE97k3bqmy2GDQMXjBQcQJrJoT1VgmehzErSi): Part A uses Temam skew form B̃ beside corpus B (def unchanged). PR #11727 q_ns_skew_advection.lean sorry-free: B̃ conserves energy at every q, = B when B skew, modal couplings pairwise skew (feeds ofTransportSkew). Next: C̃ on Peter–Weyl modes. Part A OPEN.

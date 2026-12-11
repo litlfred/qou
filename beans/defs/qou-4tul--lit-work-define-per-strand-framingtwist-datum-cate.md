@@ -1,5 +1,6 @@
 ---
 # qou-4tul
+$schema: bean/1.0.0
 title: 'Lit-work: define per-strand framing/twist datum categorically (qou-q377 step a) then run GMN + Baez-Huerta Y-spectrum battery (steps b,c) — candidate from helon model'
 status: completed
 type: task

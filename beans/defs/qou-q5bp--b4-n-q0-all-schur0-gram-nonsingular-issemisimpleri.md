@@ -1,5 +1,6 @@
 ---
 # qou-q5bp
+$schema: bean/1.0.0
 title: 'B4: [n]_q!≠0 ⟹ all Schur≠0 ⟹ Gram nonsingular ⟹ IsSemisimpleRing H_n(q). Discharges WenzlCriterion as a THEOREM (deep brick, Mathlib IsSemisimpleRing)'
 status: completed
 type: task

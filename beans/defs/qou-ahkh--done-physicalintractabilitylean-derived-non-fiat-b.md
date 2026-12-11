@@ -1,5 +1,6 @@
 ---
 # qou-ahkh
+$schema: bean/1.0.0
 title: 'DONE: PhysicalIntractability.lean — DERIVED (non-fiat) bandwidth lower bound. steps_lower_bound + no_poly_bandwidth_decider (super-poly info ⟹ no poly bandwidth-limited decider) + exp case. Honest ceiling: bandwidth-limited only, weaker than abstract P≠NP. Sorry-free'
 status: completed
 type: task

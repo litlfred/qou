@@ -1,5 +1,6 @@
 ---
 # qou-qgtk
+$schema: bean/1.0.0
 title: Convention C survives in 18 private z re-derivations that library fixes cannot reach
 status: completed
 type: task

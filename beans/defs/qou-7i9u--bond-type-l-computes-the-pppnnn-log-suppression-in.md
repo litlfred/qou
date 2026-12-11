@@ -1,5 +1,6 @@
 ---
 # qou-7i9u
+$schema: bean/1.0.0
 title: _bond_type_L computes the pp/pn/nn log-suppression in float64 inside a witness-emitting producer
 status: completed
 type: task

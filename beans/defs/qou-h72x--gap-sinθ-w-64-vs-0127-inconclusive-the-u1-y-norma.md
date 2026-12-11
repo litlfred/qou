@@ -1,5 +1,6 @@
 ---
 # qou-h72x
+$schema: bean/1.0.0
 title: 'GAP: sin²θ_W — 64 % vs 0.127 % (inconclusive); the U(1)_Y normalisation inherits open Y and N=3'
 status: todo
 type: task

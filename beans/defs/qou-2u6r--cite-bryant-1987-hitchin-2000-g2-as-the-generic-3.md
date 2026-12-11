@@ -1,5 +1,6 @@
 ---
 # qou-2u6r
+$schema: bean/1.0.0
 title: 'CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it'
 status: completed
 type: task

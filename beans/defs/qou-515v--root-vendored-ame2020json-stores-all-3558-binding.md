@@ -1,5 +1,6 @@
 ---
 # qou-515v
+$schema: bean/1.0.0
 title: 'ROOT: vendored ame2020.json stores all 3558 binding energies as JSON float64 (640 with visible artifact tails)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-d2yx
+$schema: bean/1.0.0
 title: Cover the 23 parse-guard-skipped files
 status: todo
 type: task

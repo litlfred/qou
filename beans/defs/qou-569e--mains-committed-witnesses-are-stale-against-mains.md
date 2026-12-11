@@ -1,5 +1,6 @@
 ---
 # qou-569e
+$schema: bean/1.0.0
 title: main's committed witnesses are stale against main's own import cone (23% value move)
 status: scrapped
 type: task

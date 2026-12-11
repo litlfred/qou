@@ -1,7 +1,8 @@
 ---
 # qou-tocm
+$schema: bean/1.0.0
 title: 'Site contents card: disclosure triangle drawn over the theme''s list counter (platform CSS, folio-assistant-core)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -9,7 +10,7 @@ tags:
     - site
     - needs-platform-pr
 created_at: 2026-11-30T23:55:00Z
-updated_at: 2026-12-03T15:30:00Z
+updated_at: 2026-12-05T10:22:28Z
 parent: qou-ufju
 ---
 
@@ -56,3 +57,9 @@ litlfred/folio-assistant-core#929 (issue #923): in `CONTENTS_CARD_STYLE`,
 just-the-docs `step-counter` rule. Before/after screenshots in
 `/mnt/project-files/ui-milestone/` (before/after-contents-card.png). After
 merge qou needs a re-pin of folio-assistant-core; not done here.
+
+
+
+## 2026-12-05 — closed (UI milestone thread, session_0151ZZJx)
+
+The fix PR is merged and qou main's index.lock.json pins a commit that carries it (GitHub compare: pinned sha is ahead of the merge commit). gh-pages was rebuilt 2026-12-05 10:03Z. Closed under bean qou-ufju.

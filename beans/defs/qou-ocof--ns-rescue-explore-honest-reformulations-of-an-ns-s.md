@@ -1,5 +1,6 @@
 ---
 # qou-ocof
+$schema: bean/1.0.0
 title: 'NS rescue: explore honest reformulations of an NS-singularity statement on Bring'
 status: todo
 type: task

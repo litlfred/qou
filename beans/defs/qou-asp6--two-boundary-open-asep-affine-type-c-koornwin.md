@@ -1,5 +1,6 @@
 ---
 # qou-asp6
+$schema: bean/1.0.0
 title: 'Two-boundary open ASEP: affine type C / Koornwinder; what is the QOU boundary? (direction 5/6, parked)'
 status: todo
 type: task

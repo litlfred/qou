@@ -1,5 +1,6 @@
 ---
 # qou-demm
+$schema: bean/1.0.0
 title: 'B2-lift infra (1): land PeriodMapWeight Lean reduction — collapse 2-field TauRhoHodgeLift interface to the single MOC existence field, sorry-free'
 status: completed
 type: task

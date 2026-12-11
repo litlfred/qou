@@ -1,5 +1,6 @@
 ---
 # 36u1
+$schema: bean/1.0.0
 title: 'Session: qa-batch-42'
 status: scrapped
 type: epic

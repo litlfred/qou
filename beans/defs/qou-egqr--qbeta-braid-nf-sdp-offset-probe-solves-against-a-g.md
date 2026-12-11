@@ -1,5 +1,6 @@
 ---
 # qou-egqr
+$schema: bean/1.0.0
 title: qbeta_braid_nf_sdp_offset_probe solves against a Gram that is singular under convention D
 status: todo
 type: task

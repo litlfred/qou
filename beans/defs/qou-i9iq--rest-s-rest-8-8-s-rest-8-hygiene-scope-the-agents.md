@@ -1,5 +1,6 @@
 ---
 # qou-i9iq
+$schema: bean/1.0.0
 title: '[REST S-REST-8] Hygiene'
 status: completed
 type: feature

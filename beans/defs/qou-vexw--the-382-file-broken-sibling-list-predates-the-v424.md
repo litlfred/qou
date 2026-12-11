@@ -1,5 +1,6 @@
 ---
 # qou-vexw
+$schema: bean/1.0.0
 title: The 382-file broken-sibling list predates the v4.24 lambda reservation, so it undercounts
 status: todo
 type: task

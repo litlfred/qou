@@ -1,5 +1,6 @@
 ---
 # qou-veu1
+$schema: bean/1.0.0
 title: Regenerating a witness can DROP its q0Anchor stamp, removing it from the audit's scope
 status: completed
 type: task

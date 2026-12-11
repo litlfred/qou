@@ -1,5 +1,6 @@
 ---
 # qou-zbgu
+$schema: bean/1.0.0
 title: 'RETRACTION of scope: bonded => lk=1 is contradicted by the triton; qou-klgu and qou-izah re-scoped (b)->(a)'
 status: todo
 pr: 8314

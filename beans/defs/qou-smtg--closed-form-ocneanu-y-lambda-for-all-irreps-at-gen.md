@@ -1,5 +1,6 @@
 ---
 # qou-smtg
+$schema: bean/1.0.0
 title: Closed-form Ocneanu y_lambda for ALL irreps at general z (and at z_D)
 status: completed
 type: task

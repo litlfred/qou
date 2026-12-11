@@ -1,5 +1,6 @@
 ---
 # qou-dl1k
+$schema: bean/1.0.0
 title: Lean-prove CategoricalLagrangian -> q-Laplacian / QNavierStokes -> MassTraceIdentity / MassTraceMarkov -> Two-Term Nucleon Splitting Bridge over real QOU types
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-92wo
+$schema: bean/1.0.0
 title: 'q-NS T8: Yekutieli local-cohomology ⟺ Levi ⟺ κ_n|_Σ unification (ns-obstruction-tower c–e)'
 status: completed
 type: task

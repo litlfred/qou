@@ -1,5 +1,6 @@
 ---
 # qou-sn3k
+$schema: bean/1.0.0
 title: 'SW-4 residual: general seminormal rep — SUPERSEDED by qou-im9l (closed 2026-08-19)'
 status: completed
 type: task

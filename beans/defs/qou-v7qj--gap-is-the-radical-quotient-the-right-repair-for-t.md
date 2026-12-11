@@ -1,5 +1,6 @@
 ---
 # qou-v7qj
+$schema: bean/1.0.0
 title: 'GAP: is the radical quotient the right repair for the convention-D operator-selection LP?'
 status: todo
 type: task

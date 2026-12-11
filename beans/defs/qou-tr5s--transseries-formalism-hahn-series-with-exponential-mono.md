@@ -1,5 +1,6 @@
 ---
 # qou-tr5s
+$schema: bean/1.0.0
 title: 'Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics'
 status: todo
 type: task

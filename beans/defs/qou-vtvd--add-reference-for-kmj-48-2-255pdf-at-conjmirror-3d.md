@@ -1,5 +1,6 @@
 ---
 # qou-vtvd
+$schema: bean/1.0.0
 title: Add reference for KMJ-48-2-255.pdf at conj:mirror-3d-3d-correspondence
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qad3
+$schema: bean/1.0.0
 title: Five uploads/ PDFs are un-ingested — library/ registration backlog is no longer zero
 status: completed
 type: task

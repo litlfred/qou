@@ -1,5 +1,6 @@
 ---
 # qou-263a
+$schema: bean/1.0.0
 title: term7_chi5_basis.py uses the CLASSICAL bracket in a q-hook-length dim_q — settle against its own consumer (NOT y_lambda_at, which is SU(2)-Markov not Plancherel)
 status: completed
 type: task

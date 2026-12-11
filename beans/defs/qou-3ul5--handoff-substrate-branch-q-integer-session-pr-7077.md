@@ -1,5 +1,6 @@
 ---
 # qou-3ul5
+$schema: bean/1.0.0
 title: 'HANDOFF: substrate-branch / q-integer session — PR #7077 merged, 6 items open, 3 gated on the owner'
 status: completed
 type: task

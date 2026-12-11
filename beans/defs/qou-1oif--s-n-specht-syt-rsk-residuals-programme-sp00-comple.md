@@ -1,5 +1,6 @@
 ---
 # qou-1oif
+$schema: bean/1.0.0
 title: S_n / Specht / SYT / RSK residuals (programme sp00 completed)
 status: todo
 type: epic

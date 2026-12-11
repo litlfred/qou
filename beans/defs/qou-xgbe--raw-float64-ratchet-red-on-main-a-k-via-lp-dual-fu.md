@@ -1,5 +1,6 @@
 ---
 # qou-xgbe
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet RED on main: a-K-via-lp-dual-full.witness.json regressed 395 -> 867 fields at 75fc8996d7'
 status: completed
 type: task

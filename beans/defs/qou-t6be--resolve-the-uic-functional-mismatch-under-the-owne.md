@@ -1,5 +1,6 @@
 ---
 # qou-t6be
+$schema: bean/1.0.0
 title: Resolve the UIC functional mismatch under the owner's Lean-provability criterion
 status: completed
 type: task

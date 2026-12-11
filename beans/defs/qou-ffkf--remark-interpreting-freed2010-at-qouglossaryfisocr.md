@@ -1,5 +1,6 @@
 ---
 # qou-ffkf
+$schema: bean/1.0.0
 title: Remark interpreting [freed2010] at QOU.Glossary.FIsocrystal
 status: completed
 type: task

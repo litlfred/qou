@@ -1,5 +1,6 @@
 ---
 # qou-ddo8
+$schema: bean/1.0.0
 title: 'INGEST: technical file metadata (size, sha256, timestamps, mimetype) for every asset'
 status: completed
 type: task

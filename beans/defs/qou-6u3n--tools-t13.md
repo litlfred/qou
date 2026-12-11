@@ -1,5 +1,6 @@
 ---
 # qou-6u3n
+$schema: bean/1.0.0
 title: '[TOOLS T13] Retire renderers and deploy into fsh-guts/ (deploy/, paper-builder-image, build-lean-mcp, docs-site.yml,…'
 status: todo
 type: feature

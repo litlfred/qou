@@ -1,5 +1,6 @@
 ---
 # qou-v32l
+$schema: bean/1.0.0
 title: 'GAP: formalise H_n(q) and the Ocneanu trace in Lean, and prove Wenzl 1988'
 status: completed
 type: task

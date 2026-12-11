@@ -1,5 +1,6 @@
 ---
 # qou-4f2x
+$schema: bean/1.0.0
 title: 'fibre-functor-atlas: general ground ring case'
 status: todo
 type: task

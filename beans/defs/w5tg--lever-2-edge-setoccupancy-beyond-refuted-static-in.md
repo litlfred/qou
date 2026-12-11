@@ -1,5 +1,6 @@
 ---
 # w5tg
+$schema: bean/1.0.0
 title: 'Lever 2: edge-set/occupancy beyond refuted static-integer graph (halo-D + magic-α blockers)'
 status: todo
 type: task

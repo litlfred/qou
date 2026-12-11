@@ -1,13 +1,14 @@
 ---
 # qou-q2oa
+$schema: bean/1.0.0
 title: The ladder phase alpha has no derivation from the actual Wedderburn weights
-status: todo
+status: scrapped
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:40:16Z
-updated_at: 2026-11-29T10:24:50Z
+updated_at: 2026-12-04T23:25:00Z
 parent: qou-wxhi
 ---
 
@@ -192,3 +193,12 @@ Was in-progress with no bean update since 2026-08-21 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-04: superseded for the scored row (qou PR #11616)
+
+The scored D-frame row Q_β/m_e = |ε_flavour(V³)|·E₀ (canonical U-1 class unit, tower) is one rational
+function of ℏ_q with no phase factor. Its exact ladder is (3/4)∏(1 + c_k ℏ^k), and its first-order datum is
+the rational rung c₁ = −1 (at N = 1 the ladder is (3/4)/q). No α remains to be derived for the scored row.
+Audit: docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md. Closed as superseded under Carl's standing
+"take the recommended option" rule. Reopen only if the C-frame cos(α − u/2) ansatz is revived.

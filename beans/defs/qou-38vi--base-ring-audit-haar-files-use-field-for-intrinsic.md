@@ -1,5 +1,6 @@
 ---
 # qou-38vi
+$schema: bean/1.0.0
 title: 'base-ring audit: Haar files use Field for intrinsic division (accepted, warn-only)'
 status: todo
 type: task

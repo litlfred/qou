@@ -1,5 +1,6 @@
 ---
 # qou-qmoh
+$schema: bean/1.0.0
 title: 'Lean-prove NucleonWeightSpaceTwoTerm: Gell-Mann-Nishijima hypercharge intertwiner breaking & two-term QCD+QED trace on (2,1) vs (1,2)'
 status: completed
 type: task

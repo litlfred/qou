@@ -1,5 +1,6 @@
 ---
 # qou-aap2
+$schema: bean/1.0.0
 title: 'TL-aj_mem: translate corpus-proved figureEightOperator_annihilates to the QuantumTorus module action (Â∈I on the torus) — depends on z-toruseval torusEval wiring'
 status: completed
 type: task

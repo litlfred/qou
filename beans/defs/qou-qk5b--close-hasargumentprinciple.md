@@ -1,5 +1,6 @@
 ---
 # qou-qk5b
+$schema: bean/1.0.0
 title: Close HasArgumentPrinciple
 status: scrapped
 type: task

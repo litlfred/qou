@@ -1,5 +1,6 @@
 ---
 # qou-ndt5
+$schema: bean/1.0.0
 title: 'Substrate branch: r(q) depends on s=sqrt(q); q=phi^2 is a second degeneration missing from the regime table'
 status: todo
 type: task

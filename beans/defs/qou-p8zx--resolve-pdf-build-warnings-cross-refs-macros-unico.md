@@ -1,5 +1,6 @@
 ---
 # qou-p8zx
+$schema: bean/1.0.0
 title: Resolve PDF build warnings (cross-refs, macros, unicode)
 status: completed
 type: task

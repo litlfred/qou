@@ -1,5 +1,6 @@
 ---
 # qou-09e0
+$schema: bean/1.0.0
 title: 'F5 indexing: find a filtration putting a SECOND central element in F_1, or prove none exists'
 status: completed
 type: task

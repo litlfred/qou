@@ -1,5 +1,6 @@
 ---
 # qou-4jhp
+$schema: bean/1.0.0
 title: 'GAP: qa-sweep cannot load at platform pin b61e856 (sci layer imports moved cat-harness/schemas); first fixing pin a6e5884 needs owner ruling'
 status: completed
 type: bug

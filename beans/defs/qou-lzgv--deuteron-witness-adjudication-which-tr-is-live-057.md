@@ -1,5 +1,6 @@
 ---
 # qou-lzgv
+$schema: bean/1.0.0
 title: 'Deuteron witness adjudication: which tr is live (0.575 vs 0.388), regenerate nucleus-real-sdp-deuteron, propagate to fusion-process Lean/probes/joint solve if active set moves'
 status: completed
 type: task

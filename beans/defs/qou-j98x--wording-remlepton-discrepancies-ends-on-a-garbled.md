@@ -1,5 +1,6 @@
 ---
 # qou-j98x
+$schema: bean/1.0.0
 title: 'WORDING: rem:lepton-discrepancies ends on a garbled sentence with no referent or predicate (''This is likely where the discrepancy tracks specifically with the tau channel'')'
 status: completed
 type: task

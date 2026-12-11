@@ -1,5 +1,6 @@
 ---
 # qou-cqnr
+$schema: bean/1.0.0
 title: Resolve QOU/Molecular/shell_filling_rule.lean sorries
 status: scrapped
 type: task

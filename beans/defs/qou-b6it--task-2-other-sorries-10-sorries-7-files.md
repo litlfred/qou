@@ -1,5 +1,6 @@
 ---
 # qou-b6it
+$schema: bean/1.0.0
 title: 'Task 2: OTHER sorries (10 sorries, 7 files)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-65xt
+$schema: bean/1.0.0
 title: 'Phase 2: Ingest 6 arXiv papers with critical anti-fitting analysis'
 status: todo
 type: task

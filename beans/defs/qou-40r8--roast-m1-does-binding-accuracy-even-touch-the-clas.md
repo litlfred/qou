@@ -1,5 +1,6 @@
 ---
 # qou-40r8
+$schema: bean/1.0.0
 title: 'ROAST-M1: does binding accuracy even touch the Class III L2 misses?'
 status: completed
 type: task

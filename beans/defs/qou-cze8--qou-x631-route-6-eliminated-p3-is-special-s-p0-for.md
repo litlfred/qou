@@ -1,5 +1,6 @@
 ---
 # qou-cze8
+$schema: bean/1.0.0
 title: 'qou-x631 route 6 eliminated: p=3 is special, S_p<=0 for odd p is FALSE (p=5 flips sign)'
 status: completed
 type: task

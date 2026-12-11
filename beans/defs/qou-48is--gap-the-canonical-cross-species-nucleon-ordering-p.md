@@ -1,5 +1,6 @@
 ---
 # qou-48is
+$schema: bean/1.0.0
 title: 'GAP: the canonical cross-species nucleon ordering p...pn...n is an unlicensed choice and tr_M depends on it by O(10%) for A>=3'
 status: todo
 type: task

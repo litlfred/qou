@@ -1,5 +1,6 @@
 ---
 # qou-8p1i
+$schema: bean/1.0.0
 title: 'qou-8p1x/i: multi-fibre groupoid (T3b) — the only untouched native route'
 status: scrapped
 type: task

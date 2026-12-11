@@ -1,5 +1,6 @@
 ---
 # qou-y7ey
+$schema: bean/1.0.0
 title: 'SF4: backscatter shell probe (GOY-class) — does backscatter re-open self-sustainment? [epic qou-a3n3]'
 status: completed
 type: task

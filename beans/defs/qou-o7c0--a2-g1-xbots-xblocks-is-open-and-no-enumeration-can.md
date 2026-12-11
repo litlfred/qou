@@ -1,5 +1,6 @@
 ---
 # qou-o7c0
+$schema: bean/1.0.0
 title: 'A2: G1 (Xbot(s) <= Xblock(s)) is OPEN — and no enumeration can ever settle it'
 status: todo
 type: task

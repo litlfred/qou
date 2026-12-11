@@ -1,5 +1,6 @@
 ---
 # adhb
+$schema: bean/1.0.0
 title: 'Data-integrity: He3 R5 witness multi-term-cost re-run (regen winner diverged)'
 status: completed
 type: task

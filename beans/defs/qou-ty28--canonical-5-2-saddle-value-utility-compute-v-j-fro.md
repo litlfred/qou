@@ -1,5 +1,6 @@
 ---
 # qou-ty28
+$schema: bean/1.0.0
 title: 'Canonical 5_2 saddle-value utility: compute V_j from the cubic, both GGM and GGMW normalizations'
 status: completed
 type: task

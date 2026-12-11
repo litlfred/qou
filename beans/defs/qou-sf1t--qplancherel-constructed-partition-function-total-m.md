@@ -1,5 +1,6 @@
 ---
 # qou-sf1t
+$schema: bean/1.0.0
 title: 'QPlancherel: constructed partition function + total mass one (retroactive claim for merged PR #5372)'
 status: todo
 type: task

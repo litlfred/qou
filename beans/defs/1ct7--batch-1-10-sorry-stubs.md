@@ -1,5 +1,6 @@
 ---
 # 1ct7
+$schema: bean/1.0.0
 title: 'Batch 1: 10 sorry stubs'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a3ps
+$schema: bean/1.0.0
 title: 'Dilog reflection infra (V1 keystone): discharge LiTwo_reflection sorry — the bar-even ArchimedeanLimit flagship gap'
 status: completed
 type: epic

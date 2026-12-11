@@ -1,5 +1,6 @@
 ---
 # qou-vdvS
+$schema: bean/1.0.0
 title: 'Bridge step 1: compute the constant in van der Veen Lemma 3 for the maximal term S~_N'
 status: completed
 type: task

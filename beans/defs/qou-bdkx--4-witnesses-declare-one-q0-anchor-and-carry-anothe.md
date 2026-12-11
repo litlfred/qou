@@ -1,5 +1,6 @@
 ---
 # qou-bdkx
+$schema: bean/1.0.0
 title: 4 witnesses declare one q0 anchor and carry another — declaration/payload contradiction
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-322e
+$schema: bean/1.0.0
 title: 'GAP: hyperbolic dH metric axioms — symmetry, triangle, separation'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8ucb
+$schema: bean/1.0.0
 title: 'PROVE(lean): s_polynomial_decomposition — theorem s_polynomial_decomposition (a₁ a₂ c₁ c₂ : k) (f₁ f₂ : AlgElement G k) (ha₁ : a₁ ≠  [cited manuscript]'
 status: completed
 type: task

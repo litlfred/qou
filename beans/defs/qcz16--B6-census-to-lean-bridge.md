@@ -1,5 +1,6 @@
 ---
 # qcz16
+$schema: bean/1.0.0
 title: 'B6: census -> Lean bridge — "no positive cycle <= period N" as a Lean theorem'
 status: todo
 type: task

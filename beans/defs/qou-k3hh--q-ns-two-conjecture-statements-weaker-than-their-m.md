@@ -1,5 +1,6 @@
 ---
 # qou-k3hh
+$schema: bean/1.0.0
 title: 'q-NS: two conjecture statements weaker than their .md (critical-exponent, ns-counterexample)'
 status: completed
 type: task

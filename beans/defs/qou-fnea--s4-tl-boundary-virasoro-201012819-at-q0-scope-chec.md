@@ -1,5 +1,6 @@
 ---
 # qou-fnea
+$schema: bean/1.0.0
 title: 'S4: TL -> boundary Virasoro (2010.12819) at q0: scope check'
 status: completed
 type: task

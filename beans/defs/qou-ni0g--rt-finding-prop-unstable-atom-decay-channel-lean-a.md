@@ -1,5 +1,6 @@
 ---
 # qou-ni0g
+$schema: bean/1.0.0
 title: 'RT finding: prop:unstable-atom-decay-channel — Lean assumes the uniqueness it claims; IVT conjunct is on an arbitrary function; narrative is self-contradictory'
 status: completed
 type: bug

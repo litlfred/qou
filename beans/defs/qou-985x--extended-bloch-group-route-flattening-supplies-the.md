@@ -1,5 +1,6 @@
 ---
 # qou-985x
+$schema: bean/1.0.0
 title: 'Extended Bloch group route: flattening supplies the canonical log-branch A1 lacked'
 status: todo
 type: task

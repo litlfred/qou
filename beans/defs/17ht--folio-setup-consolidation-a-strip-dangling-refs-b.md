@@ -1,5 +1,6 @@
 ---
 # 17ht
+$schema: bean/1.0.0
 title: Folio setup consolidation (A strip dangling refs / B quiet Lean hooks / C dedupe beans surface) + single f-a doc
 status: completed
 type: task

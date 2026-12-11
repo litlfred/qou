@@ -1,5 +1,6 @@
 ---
 # qou-5a9z
+$schema: bean/1.0.0
 title: 'F10j(c) compute: colour k ≥ 2 on 9–12-strand nucleus words (provisional M, whole word)'
 status: todo
 type: task

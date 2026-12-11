@@ -1,5 +1,6 @@
 ---
 # jzod
+$schema: bean/1.0.0
 title: 'Wenzl A>=3 #1: per-nucleon branching to unlock 16O exact tr_M (multi-day; rank-deficient extracts)'
 status: completed
 type: task

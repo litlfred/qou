@@ -1,5 +1,6 @@
 ---
 # qou-gdc1
+$schema: bean/1.0.0
 title: 'GAP: SkeinObservationBridge is red on main — blocks lean-direct on the Skein cone'
 status: completed
 type: task

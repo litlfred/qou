@@ -1,5 +1,6 @@
 ---
 # qou-si7d
+$schema: bean/1.0.0
 title: Wire the orphaned hook-sum/twist Common modules into QOU.lean and cross-reference the register bridge
 status: completed
 type: task

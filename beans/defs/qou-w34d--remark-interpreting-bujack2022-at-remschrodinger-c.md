@@ -1,5 +1,6 @@
 ---
 # qou-w34d
+$schema: bean/1.0.0
 title: Remark interpreting [bujack2022] at rem:schrodinger-color-falsifiability
 status: completed
 pr: 8425

@@ -1,5 +1,6 @@
 ---
 # qou-d80r
+$schema: bean/1.0.0
 title: Compare resulting matrix against depth-d constraints of R(q,x)
 status: completed
 type: task

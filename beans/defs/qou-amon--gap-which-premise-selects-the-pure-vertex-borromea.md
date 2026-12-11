@@ -1,5 +1,6 @@
 ---
 # qou-amon
+$schema: bean/1.0.0
 title: 'GAP: which premise selects the pure-vertex Borromean photon pair among the 8 two-photon factorisations of V^3'
 status: completed
 type: task

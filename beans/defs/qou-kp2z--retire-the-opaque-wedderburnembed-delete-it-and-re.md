@@ -1,5 +1,6 @@
 ---
 # qou-kp2z
+$schema: bean/1.0.0
 title: 'Retire the opaque wedderburnEmbed: delete it, and repoint every surface that called it opaque'
 status: completed
 type: task

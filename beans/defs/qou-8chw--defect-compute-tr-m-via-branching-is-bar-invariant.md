@@ -1,5 +1,6 @@
 ---
 # qou-8chw
+$schema: bean/1.0.0
 title: 'DEFECT: compute_tr_m_via_branching is BAR-INVARIANT -- returns identical values at q and 1/q, disagreeing with the transfer by 387x at 1/q0'
 status: completed
 type: task

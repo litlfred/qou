@@ -1,5 +1,6 @@
 ---
 # qou-wfvl
+$schema: bean/1.0.0
 title: 'MIGRATION NOT DONE: the Q_beta element is census-derived while the owner''s gamma-gamma ruling forbids census selection'
 status: completed
 type: task

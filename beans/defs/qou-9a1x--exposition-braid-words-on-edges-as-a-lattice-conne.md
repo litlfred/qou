@@ -1,5 +1,6 @@
 ---
 # qou-9a1x
+$schema: bean/1.0.0
 title: 'Exposition: braid words on edges as a lattice connection (holonomy = plaquette word product)'
 status: todo
 type: task

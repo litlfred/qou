@@ -1,0 +1,55 @@
+---
+# qou-9aor
+$schema: bean/1.0.0
+title: 'Issue #10300: Bond rule for any number of particles: what holds, and why the three-particle rule stops at N=3'
+status: todo
+type: task
+priority: normal
+tags:
+    - github-issue
+    - issue-mirror-2026-12-04
+created_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
+parent: qou-5vkl
+---
+
+Mirror of GitHub issue https://github.com/litlfred/qou/issues/10300 (no bean was named in it).
+Merged PRs that reference it: #10301, #10384.
+
+Next step: read the merged PRs against the issue. If they settle it, mark this bean
+completed and close the issue. Otherwise record what is still open here.
+
+## Issue text (copied 2026-12-04)
+
+Tracking issue for the chain confinement ILP (reading 3) beyond three particles.
+
+The three-particle bond rule `ChainLocalDP.bondPair` says one of each adjacent pair (m_i, m_{i+1}) equals 2. It does **not** extend to N=4. Exact characters at the 50-digit proton q0 show:
+
+| N | optimum |
+|---|---|
+| 3 | 30 |
+| 4 | 36 at (3,3,3,3;1,1,1) |
+| 5 | 50 |
+| 6 | 60 |
+| 7 | 70 |
+| 8 | 80 |
+
+The N=7 and N=8 values were computed with k = 3 only.
+
+Other measured facts:
+
+- Feasibility does not depend on k for N = 3 to 6.
+- The feasible set is (N−1)-window-local, and no adjacent-pair rule describes it.
+
+Scope:
+- Lean: the parts of the N=3 argument that hold for every N.
+- Lean: the ILP optimum, given feasibility facts as hypotheses.
+- An exact transfer-matrix probe whose cost is linear in N.
+
+Open gaps:
+- Prove k-independence.
+- Prove the N=5,6 next-level facts that are currently stated as hypotheses.
+
+Project thread: https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1dRDSQD8vXzbHxbibuT7G8
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: #10301 (Lean for the N-general parts, ILP optimum from feasibility hypotheses, linear transfer-matrix probe), #10384 (k-independence near q = 1 reduced to valuation gaps). Open: prove k-independence in general (measured only for N = 3..6, gaps are hypotheses) and the N = 5, 6 next-level facts.

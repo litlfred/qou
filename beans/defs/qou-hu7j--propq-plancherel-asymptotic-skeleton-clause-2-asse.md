@@ -1,5 +1,6 @@
 ---
 # qou-hu7j
+$schema: bean/1.0.0
 title: 'prop:q-plancherel-asymptotic-skeleton clause 2 asserts feray2010 ''holds'' but that theorem has TWO hypotheses the corpus does not meet: measure is M_{n,q} not dim_q^2/[n]_q!, and ''Suppose q < 1'' while substrate q0 = 1.11 > 1'
 status: completed
 type: task

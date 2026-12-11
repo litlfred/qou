@@ -1,5 +1,6 @@
 ---
 # qou-xq2w
+$schema: bean/1.0.0
 title: 'q-NS T3: surface NRŠ (1996) no-go tension against self-similar Leray clause; re-scope to discretely-self-similar / Type-II'
 status: completed
 type: task

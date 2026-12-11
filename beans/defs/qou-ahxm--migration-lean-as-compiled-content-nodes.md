@@ -1,5 +1,6 @@
 ---
 # qou-ahxm
+$schema: bean/1.0.0
 title: 'Migration: Lean as compiled content nodes'
 status: todo
 type: epic

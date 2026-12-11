@@ -1,5 +1,6 @@
 ---
 # qou-cq5g
+$schema: bean/1.0.0
 title: spectral_sequence_collapses_to_centre proves a class-field projection, not the collapse
 status: completed
 type: task

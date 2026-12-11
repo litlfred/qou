@@ -1,5 +1,6 @@
 ---
 # qou-akg0
+$schema: bean/1.0.0
 title: Remark interpreting AFST_2007_6_16_3_665_0.pdf at prop:binding-genfun-qdifference
 status: completed
 type: task

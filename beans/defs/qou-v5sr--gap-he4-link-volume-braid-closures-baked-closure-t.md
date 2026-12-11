@@ -1,5 +1,6 @@
 ---
 # qou-v5sr
+$schema: bean/1.0.0
 title: 'GAP: he4_link_volume_braid_closure''s baked CLOSURE table is stale for the NUCLEON rows, and its own comment is now false'
 status: completed
 type: task

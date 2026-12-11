@@ -1,5 +1,6 @@
 ---
 # qou-4b6g
+$schema: bean/1.0.0
 title: Atlas provenance block cites two deprecated producers; 'no entry is maintained by hand' is unenforced
 status: completed
 type: task

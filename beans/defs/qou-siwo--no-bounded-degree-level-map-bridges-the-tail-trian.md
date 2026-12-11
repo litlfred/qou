@@ -1,5 +1,6 @@
 ---
 # qou-siwo
+$schema: bean/1.0.0
 title: No bounded-degree level map bridges the tail; triangle of reachable (n,m)
 status: completed
 type: task

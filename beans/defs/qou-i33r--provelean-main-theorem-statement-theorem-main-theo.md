@@ -1,5 +1,6 @@
 ---
 # qou-i33r
+$schema: bean/1.0.0
 title: 'PROVE(lean): main_theorem_statement — theorem main_theorem_statement (ord : AdmissibleOrder G) (sys : RewritingSystem G k) (hgs  [cited manuscript]'
 status: completed
 type: task

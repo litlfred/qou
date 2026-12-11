@@ -1,5 +1,6 @@
 ---
 # qou-l3oi
+$schema: bean/1.0.0
 title: Hadamard factorization theorem gap (HadamardFactorization.lean)
 status: scrapped
 type: task

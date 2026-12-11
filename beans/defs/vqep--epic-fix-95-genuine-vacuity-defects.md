@@ -1,5 +1,6 @@
 ---
 # vqep
+$schema: bean/1.0.0
 title: 'EPIC fix 95 genuine Lean vacuity defects'
 status: completed
 type: epic

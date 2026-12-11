@@ -1,5 +1,6 @@
 ---
 # qou-vyij
+$schema: bean/1.0.0
 title: 'Lean build coverage: 582 block lean.refs resolve only to .lean files no CI Lake target compiles'
 status: todo
 type: task

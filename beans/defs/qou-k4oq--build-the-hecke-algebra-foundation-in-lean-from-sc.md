@@ -1,5 +1,6 @@
 ---
 # qou-k4oq
+$schema: bean/1.0.0
 title: Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE
 status: todo
 type: epic

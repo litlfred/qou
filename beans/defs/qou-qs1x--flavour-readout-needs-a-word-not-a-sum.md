@@ -1,5 +1,6 @@
 ---
 # qou-qs1x
+$schema: bean/1.0.0
 title: 'GAP: flavour readout from γγ needs a word (product) of letters, and the photon letter orientation is underived'
 status: todo
 type: task

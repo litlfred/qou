@@ -1,5 +1,6 @@
 ---
 # qou-fk8s
+$schema: bean/1.0.0
 title: 'GAP: generation completeness — reachability from the generator set rests on GenerationScheme.unknotting_realised (the unknotting-number axiom); no knot type is constructed in Lean'
 status: todo
 pr: 8183

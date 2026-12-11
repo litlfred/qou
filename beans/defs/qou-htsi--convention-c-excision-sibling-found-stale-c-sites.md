@@ -1,5 +1,6 @@
 ---
 # qou-htsi
+$schema: bean/1.0.0
 title: 'Convention C excision: sibling-found stale C sites and compute-closed gates to re-examine (owner 2026-09-06)'
 status: completed
 type: task

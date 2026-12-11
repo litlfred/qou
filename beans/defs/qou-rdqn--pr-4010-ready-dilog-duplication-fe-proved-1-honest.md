@@ -1,5 +1,6 @@
 ---
 # qou-rdqn
+$schema: bean/1.0.0
 title: 'PR #4010 READY: dilog duplication FE proved (1 honest cited sorry) — /prepare-merge'
 status: completed
 type: task

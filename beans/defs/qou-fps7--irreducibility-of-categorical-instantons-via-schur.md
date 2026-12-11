@@ -1,0 +1,15 @@
+---
+# qou-fps7
+$schema: bean/1.0.0
+title: Irreducibility of categorical instantons via Schur's lemma
+status: todo
+type: task
+tags:
+    - result-completeness
+    - lean
+created_at: 2026-12-08T00:30:10Z
+updated_at: 2026-12-08T00:30:10Z
+parent: qou-u3jb
+---
+
+Prove conj:categorical-irreducible (block categorical-irreducible). The current Lean QOU.categorical_irreducible assumes HasCategoricalIrreducibility (form_indistinguishes and Mono of Ad -> A -> 1), which fails in Rep(SU(2)), so it is vacuous in the intended model. Repair: over a preadditive (abelian) C with [Simple (unit)] [Simple Ad] and h : IsEmpty (Ad ≅ unit), conclude ∀ f : unit ⟶ Ad, f = 0 via Mathlib's Schur lemma (isIso_of_hom_simple); drop HasCategoricalIrreducibility; then restate the block as a lemma with that lean.ref. The hypothesis that Ad(A) is the simple spin-1 object stays an input from the SU(2) emergence theorem.

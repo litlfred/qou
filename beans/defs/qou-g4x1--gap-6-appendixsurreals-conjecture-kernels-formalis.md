@@ -1,5 +1,6 @@
 ---
 # qou-g4x1
+$schema: bean/1.0.0
 title: 'GAP: 6 AppendixSurreals conjecture kernels formalise nothing — statement-level, not instance-level'
 status: completed
 type: task

@@ -1,12 +1,13 @@
 ---
 # qou-rtxm
+$schema: bean/1.0.0
 title: 'Lean / Mathlib foundations'
 status: in-progress
 type: milestone
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:55Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-07T15:55:00Z
 ---
 
 Foundational Lean infrastructure. Measured 2026-10-04: 9-15 real `sorry` on main; open gaps now sit in axioms and instance-less classes. The only item on the L2 critical path is SW-WIRE (WedderburnDecomp instance, markov_trace_unique_axiom), gated by owner decision qou-ar7f.
@@ -162,3 +163,6 @@ Foundational Lean infrastructure. Measured 2026-10-04: 9-15 real `sorry` on main
 - Formalized in `QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene` (`folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean`).
 - 80-dps `mpmath` probe & 2-commit witness (`5ba819e89853dd16d98b7a750bedb3288386e5e6` -> `c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f`, `scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91`).
 - PR: https://github.com/litlfred/qou/pull/8469
+
+## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
+Owner thread 'Build the Lean and Mathlib foundations' finished. Open children without a live owner: qou-k4oq (Hecke algebra from scratch), qou-o9ge (braided/ribbon categories and the RT functor), qou-1o8n (UGB Gröbner–Shirshov, 20 axioms + 7 sorries), qou-c8p8 (class field debt), qou-dxbw (uninstantiated axiom fields). Schur–Weyl over a commutative ring has its own (blocked) thread.

@@ -1,5 +1,6 @@
 ---
 # qou-spgf
+$schema: bean/1.0.0
 title: Elastic/inelastic braid-network rewrites (Y-Delta, series-parallel), cushion-saturation rebound forces, Quadratic Dirichlet separation & FusionResonance paper integration
 status: completed
 type: task

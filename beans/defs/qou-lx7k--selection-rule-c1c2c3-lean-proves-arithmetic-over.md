@@ -1,5 +1,6 @@
 ---
 # qou-lx7k
+$schema: bean/1.0.0
 title: selection-rule c1/c2/c3 Lean proves arithmetic over hand-substituted literals, not the hook-length formula
 status: completed
 type: task

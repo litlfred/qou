@@ -1,5 +1,6 @@
 ---
 # qou-5zbn
+$schema: bean/1.0.0
 title: Cross-check 0111022v1.pdf at prop:cl3-zeta5-orbit-sum-identity
 status: completed
 pr: 8335

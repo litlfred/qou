@@ -1,5 +1,6 @@
 ---
 # qou-4q9h
+$schema: bean/1.0.0
 title: 'A6: hypernuclei as a parameter-free flavor test of the derived color-tube weight'
 status: todo
 type: task

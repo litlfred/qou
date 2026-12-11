@@ -1,5 +1,6 @@
 ---
 # qou-ll3i
+$schema: bean/1.0.0
 title: '[TOOLS T14] qou-mass vendor drift → a declared Tool with maintains, plus a drift gate'
 status: completed
 type: feature

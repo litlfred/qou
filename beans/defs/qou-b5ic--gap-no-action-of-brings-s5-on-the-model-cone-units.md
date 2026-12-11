@@ -1,5 +1,6 @@
 ---
 # qou-b5ic
+$schema: bean/1.0.0
 title: 'GAP: no action of Bring''s S5/A5 on the model cone''s chirality units u'
 status: todo
 type: task

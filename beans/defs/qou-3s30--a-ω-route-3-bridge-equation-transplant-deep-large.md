@@ -1,5 +1,6 @@
 ---
 # qou-3s30
+$schema: bean/1.0.0
 title: 'A_ω route 3: bridge-equation transplant — deep large-order on exact κ₁..κ₈, complex Borel singularity scan (W5 exemplar method)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rok2
+$schema: bean/1.0.0
 title: 'PR #4884: verification gate — precision-gates, check-sidecars, lean-direct'
 status: completed
 type: task

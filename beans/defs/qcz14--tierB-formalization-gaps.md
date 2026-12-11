@@ -1,5 +1,6 @@
 ---
 # qcz14
+$schema: bean/1.0.0
 title: 'TIER B: achievable q-Collatz-on-QOU Lean formalization gaps'
 status: todo
 type: epic

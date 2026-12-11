@@ -1,5 +1,6 @@
 ---
 # qou-sxyr
+$schema: bean/1.0.0
 title: 'Beans citing a Lean declaration go stale silently: 6 of 10 in sp00 were open while proved'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 29r5
+$schema: bean/1.0.0
 title: 'Remap stale imports: models-of-qous (5) + lifting-and-descent (5) + braids-and-knots (5) siblings'
 status: completed
 type: task

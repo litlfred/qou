@@ -1,5 +1,6 @@
 ---
 # qou-2imn
+$schema: bean/1.0.0
 title: mobius frobenius kernel missing hypotheses
 status: todo
 type: task

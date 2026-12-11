@@ -1,5 +1,6 @@
 ---
 # qou-hmv1
+$schema: bean/1.0.0
 title: 'Figure: q-connection and q-parallel transport'
 status: todo
 type: task

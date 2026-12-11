@@ -1,5 +1,6 @@
 ---
 # qou-jdrx
+$schema: bean/1.0.0
 title: 'VS-2 (P0 Substrate & Facade): refresh stale muon-stamped q-pinning-50-digit.witness.json & align canonical_mass.py _from_witness'
 status: completed
 type: task

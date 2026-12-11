@@ -1,5 +1,6 @@
 ---
 # co7e
+$schema: bean/1.0.0
 title: Review blocks 1-5
 status: completed
 type: task

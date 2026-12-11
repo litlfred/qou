@@ -1,5 +1,6 @@
 ---
 # qou-rjx4
+$schema: bean/1.0.0
 title: 'TG: assess Gavrilik mass sum rules for fit-vs-derivation'
 status: completed
 type: task

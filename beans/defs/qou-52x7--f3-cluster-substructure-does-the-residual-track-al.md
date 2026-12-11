@@ -1,5 +1,6 @@
 ---
 # qou-52x7
+$schema: bean/1.0.0
 title: 'F3 cluster substructure: does the residual track alpha-clustering rather than body order?'
 status: completed
 type: task

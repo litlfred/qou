@@ -1,5 +1,6 @@
 ---
 # qou-bvp0
+$schema: bean/1.0.0
 title: Two content-referenced simulator pages do not exist in either tree
 status: completed
 type: bug

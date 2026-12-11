@@ -1,5 +1,6 @@
 ---
 # qou-tv74
+$schema: bean/1.0.0
 title: The six-path corpus-grep checklist cannot see .qa.json agent verdicts — a prior analysis of the UIC table sat there for four weeks
 status: completed
 type: task

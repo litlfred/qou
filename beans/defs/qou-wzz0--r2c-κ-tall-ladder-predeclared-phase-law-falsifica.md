@@ -1,5 +1,6 @@
 ---
 # qou-wzz0
+$schema: bean/1.0.0
 title: 'R2c: κ̃₅ tall ladder — predeclared phase-law falsification test (arg = −5·arctan(t/π))'
 status: completed
 type: task

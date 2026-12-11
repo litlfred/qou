@@ -1,5 +1,6 @@
 ---
 # qou-jtbo
+$schema: bean/1.0.0
 title: pyhecke.gram.h is a Python float -- a float64 entry point every consumer silently inherits
 status: completed
 type: task

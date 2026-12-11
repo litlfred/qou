@@ -1,5 +1,6 @@
 ---
 # qou-tcl4
+$schema: bean/1.0.0
 title: 'G4: flavour rank-1 entry on nucleus blocks (A ≥ 2)'
 status: completed
 type: task

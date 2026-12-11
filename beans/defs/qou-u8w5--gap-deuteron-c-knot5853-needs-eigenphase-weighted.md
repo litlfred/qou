@@ -1,5 +1,6 @@
 ---
 # qou-u8w5
+$schema: bean/1.0.0
 title: 'GAP: deuteron C_knot=5.853 needs eigenphase-weighted handle-commutator charge on the NON-abelian H_6 interface braid (trefoil H_2 scalar channel proved null)'
 status: todo
 type: task

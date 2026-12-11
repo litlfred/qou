@@ -1,5 +1,6 @@
 ---
 # qou-lb0f
+$schema: bean/1.0.0
 title: 'folio-assistant lake-cache: ''restore'' cannot detect a GUTTED cache — presence check is >0, not expected-count'
 status: completed
 type: task

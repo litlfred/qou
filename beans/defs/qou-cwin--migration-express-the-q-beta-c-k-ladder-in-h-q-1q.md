@@ -1,5 +1,6 @@
 ---
 # qou-cwin
+$schema: bean/1.0.0
 title: 'MIGRATION: express the Q_beta c_k ladder in h = q - 1/q instead of u = b*hbar_q^2'
 status: completed
 type: task

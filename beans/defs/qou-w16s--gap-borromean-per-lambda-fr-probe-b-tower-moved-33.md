@@ -1,5 +1,6 @@
 ---
 # qou-w16s
+$schema: bean/1.0.0
 title: 'GAP: borromean_per_lambda_fr_probe B_tower moved 3.3x on re-run — cause unidentified, witness held back'
 status: completed
 type: task

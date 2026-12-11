@@ -1,5 +1,6 @@
 ---
 # qou-fa5c
+$schema: bean/1.0.0
 title: 'GAP: GNS embedding beyond the quotient step (A/N inner product + left action)'
 status: completed
 type: task

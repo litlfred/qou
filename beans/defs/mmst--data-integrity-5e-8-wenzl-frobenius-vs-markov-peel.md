@@ -1,5 +1,6 @@
 ---
 # mmst
+$schema: bean/1.0.0
 title: 'Data-integrity: ~5e-8 Wenzl-Frobenius vs markov-peel dual-implementation tr_M gap (deuteron 4.8e-8, He-4 1.3e-7)'
 status: completed
 type: task

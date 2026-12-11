@@ -1,5 +1,6 @@
 ---
 # qou-wyy9
+$schema: bean/1.0.0
 title: 'G1-opt3 (flavour Cartan): flavour SU(3)/SU(4) eightfold-way weight lattice from the Bring/icosahedral SUBSTRATE geometry (qou-d7h1 #4600; Elliott SU(3) q=1 corner). S,C = weights in the framework''s own geometry. Framework-native, harder.'
 status: todo
 type: task
@@ -48,3 +49,6 @@ fan: `qou-yw3v` (opt1), `qou-n6ls` (opt2), `qou-10zv` (opt4).
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8159, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — finite-group test of the flavour datum (PR #11307)
+`QOU/EightfoldWay/FiniteFlavourCandidates.lean`: the icosahedral 3 of A5 (Bring, S5 ⊃ A5) is real, Σχ² = |G|, so Hom(𝟙,W⊗W) ≠ 0 — cannot be W (all S5 irreps real too). The Klein-quartic 3 of PSL(2,7) (Σ(168) ⊂ SU(3)) is complex: Σχ² = 0, FS indicator 0, Λ³ = 𝟙. It meets both conditions of the flavour datum. Lead only; W stays postulated (owner 2026-12-04).

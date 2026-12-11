@@ -1,5 +1,6 @@
 ---
 # qou-0iwj
+$schema: bean/1.0.0
 title: Add reference for 0405126v1.pdf at content/schema/references.ts (new id, e.g. murakami2004torus; …
 status: completed
 type: task

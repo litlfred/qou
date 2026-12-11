@@ -1,5 +1,6 @@
 ---
 # 2i8g
+$schema: bean/1.0.0
 title: 'c₄ pin reconcile (owner-gated): q_parameter pin solves with 46·u⁴, producer uses 4143/90·u⁴ — 0.18 ppb on m_p; aligning means a re-pin of Q_50_DIGIT_STR (touches ~840 witnesses). Needs owner ruling; do NOT change unilaterally.'
 status: completed
 type: task

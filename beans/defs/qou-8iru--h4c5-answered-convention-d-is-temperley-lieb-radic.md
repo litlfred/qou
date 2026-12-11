@@ -1,13 +1,14 @@
 ---
 # qou-8iru
+$schema: bean/1.0.0
 title: 'H4/C5 answered: convention D IS Temperley-Lieb. Radical = TL ideal, dim H_n/rad = Catalan(n). Interface gain 2->5 params.'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T14:54:13Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-rtxm
 ---
 
@@ -587,3 +588,48 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-27: "beans(qou-7vht, qou-8iru): item 1 closed and the dimension chain with it — still not an isomorphism"). The work may be partly or fully done. Read the bean before you close it.
+
+---
+
+## 🟩 CLOSE-OUT 2026-12-04T15:58:25Z — the identification is PROVED, and this bean's title overstates it by one involution
+
+Measured on `main` `36dceb9d9b7`. The question "is `rad(wtrace)` the Temperley–Lieb ideal?"
+is now **answered in Lean, sorry-free** — and the answer is **not** the equality this bean's
+title asserts.
+
+**1. The inclusion as stated is FALSE, already on H₃.**
+`TLKernelConvention.tlKernelPulled_not_le_rad` — for every real `q ≠ 0` that is not a root of
+unity, the pulled-back TL relator at `n = 2` lies in `tlKernelPulled` and **not** in
+`rad(wtrace)`. The witness: on a one-row shape every generator matrix is `q • 1`
+(`genMat_eq_smul_one_of_oneRow`), so the relator acts as the nonzero scalar
+`(q² + 1)((q² + 1)² − q²)` (`seminormalRep_skeinRelator_oneRow`) and survives on a shape with
+at most two rows.
+
+**2. The corrected statement, and it is an equality.**
+
+    TLKernelEquality.mem_tlKernelPulled_iff :
+      y ∈ tlKernelPulled hq0 n hδ ↔ theta q hq0 n y ∈ traceRadical (wtrace q hq0 hq2 n)
+
+i.e. **`tlKernelPulled = θ(rad(wtrace))`**, where `theta : σ_i ↦ (q − q⁻¹) − σ_i = −σ_i⁻¹` is
+the algebra involution exchanging the eigenvalues `q` and `−q⁻¹` — **rows and columns**. The
+mechanism is one sign convention: `skeinCoxeterEquiv` sends `σ_i ↦ q⁻¹ • T_i`, so `U_i = T_i + 1`
+pulls back to `q σ_i + 1`, and eigenvalue `q` is axial distance `+1` (same **row**) — putting
+the TL relator on the *symmetriser* side. 0 sorries; purely algebraic, no numerical evaluation.
+
+**3. The exact threshold, separately.** `TLKernelThreshold.rad_eq_tlKernel_iff` — for `q ≠ 0`,
+`q² + 1 ≠ 0`, every `n`: the radical of the Jimbo trace form equals `θ(ker π)` **iff
+`[k]_q ≠ 0` for every `3 ≤ k ≤ n + 2`** (Chebyshev at `δ = q + q⁻¹`). Bridged to convention D
+by `OcneanuTraceFaithful.ocneanuMarkovTraceEveryZ_zD_eq_jimboTrace`. Route: Markov-trace
+nondegeneracy on the TL tower (`TemperleyLiebMarkov.nondegenerate_iff`), **not** the two-row
+seminormal-matrix argument a prior ledger of mine prescribed as "the one live target" — that
+prescription was superseded by a better route and, in its `⊆` direction, refuted by (1).
+
+**So:** convention D is Temperley–Lieb **up to the row/column transpose**, with an explicit
+`[k]_q ≠ 0` genericity threshold. The bean's "Radical = TL ideal" should be read with the
+involution; do not cite the bare equality.
+
+Status left `todo` — the dimension leg (`finrank_traceQuot = catalan (n+1)`) still wants the
+`TwoRowIdx` reindexing, bean `qou-7vht`.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: radical = TL ideal and dim H_n/rad = Catalan are proved over a generic char-0 field: JimboKernelGeneric.lean (`tlTraceQuotEquiv`, `ker_jimbo_eq_traceRadicalIdeal_generic`, `finrank_tl_eq_catalan_generic`).

@@ -1,5 +1,6 @@
 ---
 # qou-akb4
+$schema: bean/1.0.0
 title: 'check-sidecars §7c detector: two false-positive classes'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pi4m
+$schema: bean/1.0.0
 title: 'GAP: _li_2_q_util yekutieli norm (sqrt(q)+1/sqrt(q))^2 - is it 1/z_C^2 or [2]_q+2'
 status: completed
 type: task

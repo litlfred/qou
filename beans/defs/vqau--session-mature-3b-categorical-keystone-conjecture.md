@@ -1,5 +1,6 @@
 ---
 # vqau
+$schema: bean/1.0.0
 title: 'Session: mature §3b categorical-keystone conjecture classes (14)'
 status: completed
 type: epic

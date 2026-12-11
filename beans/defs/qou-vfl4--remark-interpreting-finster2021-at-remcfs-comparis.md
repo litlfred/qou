@@ -1,5 +1,6 @@
 ---
 # qou-vfl4
+$schema: bean/1.0.0
 title: Remark interpreting [finster2021] at rem:cfs-comparison-summary
 status: completed
 type: task

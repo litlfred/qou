@@ -1,5 +1,6 @@
 ---
 # qou-nmqd
+$schema: bean/1.0.0
 title: q-GoL proof cites the wrong stability threshold (1/phi^2 belongs to P_77, not Phi) and asserts unitarity the Hecke eigenvalues forbid
 status: completed
 type: task

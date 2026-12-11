@@ -1,5 +1,6 @@
 ---
 # qou-mpzd
+$schema: bean/1.0.0
 title: 'Session: binding frontier round 11 — 3-factor closure + Lean structural prunes'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-csgy
+$schema: bean/1.0.0
 title: HeckeAlgebra names five declarations across two quadratic conventions
 status: todo
 type: task

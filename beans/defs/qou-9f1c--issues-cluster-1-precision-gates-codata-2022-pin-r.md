@@ -1,5 +1,6 @@
 ---
 # qou-9f1c
+$schema: bean/1.0.0
 title: 'Issues-Cluster-1: Precision Gates, CODATA-2022 Pin Refresh & Retired Muon c3 (4 Open GitHub Issues)'
 status: todo
 type: task

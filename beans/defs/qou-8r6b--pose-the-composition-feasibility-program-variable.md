@@ -1,5 +1,6 @@
 ---
 # qou-8r6b
+$schema: bean/1.0.0
 title: 'Pose the composition feasibility program: variable = interface letter (1−e)σ + eσ⁻¹, feasible set = reading 3 on the composite; first enumeration at A=2'
 status: todo
 type: task

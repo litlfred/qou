@@ -1,5 +1,6 @@
 ---
 # qou-avra
+$schema: bean/1.0.0
 title: 'q-Fourier mode-solve: fit D(m) cofactors to one Habiro element via contiguity ratio (root-of-unity spectrum)'
 status: todo
 type: task

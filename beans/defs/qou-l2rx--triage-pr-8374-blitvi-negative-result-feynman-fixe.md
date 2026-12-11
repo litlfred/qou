@@ -1,5 +1,6 @@
 ---
 # qou-l2rx
+$schema: bean/1.0.0
 title: 'Triage PR #8374: Blitvić negative result, Feynman fixes, general Pieri rule in Lean'
 status: scrapped
 type: task

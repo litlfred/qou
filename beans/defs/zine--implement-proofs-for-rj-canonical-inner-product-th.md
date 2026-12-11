@@ -1,5 +1,6 @@
 ---
 # zine
+$schema: bean/1.0.0
 title: Implement proofs for rj_canonical_inner_product theorems
 status: completed
 type: task

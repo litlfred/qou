@@ -1,5 +1,6 @@
 ---
 # qou-ahys
+$schema: bean/1.0.0
 title: vol-through-tau.md says 'for every braid beta in H_n(R,q)' - conflates BRAID with general HECKE ELEMENT; tighten the quantifier
 status: completed
 type: task

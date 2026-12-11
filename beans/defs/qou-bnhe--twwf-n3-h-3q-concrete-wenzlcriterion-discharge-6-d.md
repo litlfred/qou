@@ -1,5 +1,6 @@
 ---
 # qou-bnhe
+$schema: bean/1.0.0
 title: 'twwf n=3: H_3(q) concrete WenzlCriterion discharge (6-dim, braid relation, non-monogenic)'
 status: completed
 type: task

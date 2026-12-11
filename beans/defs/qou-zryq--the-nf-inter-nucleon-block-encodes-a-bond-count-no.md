@@ -1,5 +1,6 @@
 ---
 # qou-zryq
+$schema: bean/1.0.0
 title: The NF inter-nucleon block encodes a bond COUNT, not a coordination graph — so k is not derivable from it
 status: completed
 type: task

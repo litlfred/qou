@@ -1,5 +1,6 @@
 ---
 # qou-w3yy
+$schema: bean/1.0.0
 title: 'EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate'
 status: todo
 type: epic

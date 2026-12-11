@@ -1,5 +1,6 @@
 ---
 # qou-nwal
+$schema: bean/1.0.0
 title: 'T3: pivot to a different 1ppQ front (α_EM genus-4 follow-up / other L2 miss)'
 status: completed
 type: task

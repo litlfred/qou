@@ -1,5 +1,6 @@
 ---
 # qou-vbjg
+$schema: bean/1.0.0
 title: 'One-voice remediation: 386 blocks fail voice-branch-jargon'
 status: completed
 type: task

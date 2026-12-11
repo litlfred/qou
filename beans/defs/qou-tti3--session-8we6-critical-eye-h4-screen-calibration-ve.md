@@ -1,5 +1,6 @@
 ---
 # qou-tti3
+$schema: bean/1.0.0
 title: 'Session: 8we6 critical-eye — H4 screen calibration verify + derived-cancellation obstruction map'
 status: completed
 type: task

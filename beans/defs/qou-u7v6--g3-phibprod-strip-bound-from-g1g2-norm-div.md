@@ -1,5 +1,6 @@
 ---
 # qou-u7v6
+$schema: bean/1.0.0
 title: 'G3: phiBProd strip bound from G1/G2 (norm_div)'
 status: completed
 type: task

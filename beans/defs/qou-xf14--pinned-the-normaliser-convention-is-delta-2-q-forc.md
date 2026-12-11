@@ -1,5 +1,6 @@
 ---
 # qou-xf14
+$schema: bean/1.0.0
 title: 'PINNED: the normaliser convention is delta = [2]_q, forced by the identity sqrt(b_pp.b_nn) = 1/[2]_q at every q — qou-59j5/qou-78pt family span 1.33x collapses to one member'
 status: todo
 pr: 8197

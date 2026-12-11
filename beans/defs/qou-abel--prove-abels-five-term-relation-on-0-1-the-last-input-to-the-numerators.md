@@ -1,5 +1,6 @@
 ---
 # qou-abel
+$schema: bean/1.0.0
 title: Prove Abel's five-term relation on (0,1) — the LAST open input to the level-7 numerators
 status: completed
 type: task

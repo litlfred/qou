@@ -1,5 +1,6 @@
 ---
 # qou-spud
+$schema: bean/1.0.0
 title: Three more dated banners in prose, surfaced by the 360-block hygiene re-sweep
 status: completed
 type: task

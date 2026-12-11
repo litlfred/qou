@@ -1,5 +1,6 @@
 ---
 # qou-ukqh
+$schema: bean/1.0.0
 title: 'GAP: categorical Higgs mechanism — Goldstone-eating linking, post-breaking Markov traces and the E_x·mu_0 scale are not derived (CategoricalHiggsMechanism has no instance)'
 status: todo
 type: task
@@ -10,7 +11,7 @@ tags:
     - gap
     - 8f-ew
 created_at: 2026-09-03T09:08:31Z
-updated_at: 2026-12-04T16:00:00Z
+updated_at: 2026-12-04T16:30:00Z
 parent: qou-20sx
 ---
 
@@ -37,3 +38,6 @@ Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c
 
 ## 2026-12-04 — inconsistency noted (S4 electroweak sibling)
 `CategoricalHiggsMechanism` asks for three massive bosons with lk = 1, but `conj:electroweak-higgs-torus-link-triplet` gives W, Z, H = T(2,4), T(2,6), T(2,8) with lk = 2, 3, 4. Resolve before either is instanced. Higgs knot: 4₁ and T(2,8) both kept open (Carl's tap, 2026-12-04). Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md`.
+
+## 2026-12-04 — self-conjugacy test (S4)
+`HiggsSelfConjugacyTest.lean` (PR #11308): a self-conjugate word has lk = 0, so T(2,8) (lk 4) and Z = T(2,6) (lk 3) are not their own antiparticles under def:antiparticle; 4₁ passes. By component count 4₁ reads as a fermion and T(2,8) as a boson. No candidate passes both; a boson passing both needs 2 components and lk = 0. Gap map §7.

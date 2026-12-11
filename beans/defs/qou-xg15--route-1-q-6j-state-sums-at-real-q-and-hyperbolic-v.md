@@ -1,5 +1,6 @@
 ---
 # qou-xg15
+$schema: bean/1.0.0
 title: 'Route 1: q-6j state sums at real q and hyperbolic volume (generalise Turaev-Virelizier)'
 status: todo
 type: task

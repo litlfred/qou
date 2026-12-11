@@ -1,5 +1,6 @@
 ---
 # 9oev
+$schema: bean/1.0.0
 title: Prove jp_categorical_jet.lean
 status: completed
 type: task

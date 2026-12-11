@@ -1,5 +1,6 @@
 ---
 # qou-ykgx
+$schema: bean/1.0.0
 title: Cite [vanderveen2008] at qou:QOU.Knot.FigureEightVolume.borromeanKashaev
 status: completed
 pr: 8438

@@ -1,5 +1,6 @@
 ---
 # qou-c4kv
+$schema: bean/1.0.0
 title: 'GAP: 45 class-(a) q0 literal transcriptions blocked on the A->C muon re-pin (#5500)'
 status: todo
 type: task

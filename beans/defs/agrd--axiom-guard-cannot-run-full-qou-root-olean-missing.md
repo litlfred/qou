@@ -1,5 +1,6 @@
 ---
 # agrd
+$schema: bean/1.0.0
 title: 'Keystone axiom guard still cannot run: the full QOU root import is not buildable here'
 status: completed
 type: task

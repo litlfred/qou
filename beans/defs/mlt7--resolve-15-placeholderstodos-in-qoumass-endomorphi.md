@@ -1,5 +1,6 @@
 ---
 # mlt7
+$schema: bean/1.0.0
 title: Resolve 15 placeholders/TODOs in qou/mass-endomorphism
 status: completed
 type: task

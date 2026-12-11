@@ -1,5 +1,6 @@
 ---
 # qou-w6vh
+$schema: bean/1.0.0
 title: 'Pair-locality is what AME refutes: the Brunnian carrier is load-bearing, not incidental'
 status: completed
 type: task

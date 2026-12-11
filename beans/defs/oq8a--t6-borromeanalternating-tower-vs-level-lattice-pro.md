@@ -1,5 +1,6 @@
 ---
 # oq8a
+$schema: bean/1.0.0
 title: 'T6: Borromean/alternating tower vs level lattice probe'
 status: todo
 type: task

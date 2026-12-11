@@ -1,5 +1,6 @@
 ---
 # szkf
+$schema: bean/1.0.0
 title: Remap 64 stale Mathlib imports (post-f897ebcf module renames/splits)
 status: completed
 type: epic

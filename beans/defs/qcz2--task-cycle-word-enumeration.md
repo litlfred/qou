@@ -1,5 +1,6 @@
 ---
 # qcz2
+$schema: bean/1.0.0
 title: 'Cycle-word enumeration compute + witness'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 3iwu
+$schema: bean/1.0.0
 title: 'z-ck-fmap: coordination ledger — consolidate proved inputs, constraints, refuted classes, gates'
 status: completed
 type: task

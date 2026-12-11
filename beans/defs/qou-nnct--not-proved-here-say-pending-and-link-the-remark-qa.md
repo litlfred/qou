@@ -1,17 +1,26 @@
 ---
 # qou-nnct
+$schema: bean/1.0.0
 title: '"Not proved here" → say pending and link the remark (QA Q2): 42 hits'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-07T19:30:00Z
 parent: qou-ufju
 ---
 
 Owner, 2026-12-01, verbatim: "\"not proved here\" ---> we need to lean formalize all we rest upon, so its more that lean is pending/sorry" and "just say pending and link to rmk/section with explanation". Source: docs/coordination/owner-rulings.md, row 2026-12-01 "Site and paper presentation feedback (screenshots)".
 
 QA class Q2 in folio/pipeline/qa-content-audit.ts: 42 hits (run 2026-12-03). Each becomes "pending" plus a link to the remark or section that explains it, with a Lean statement (sorry + -- Ref:) where one is missing.
+
+## 2026-12-07 — UI milestone thread (session_01Qmmkt8jubMAbobwUnGD4eY)
+
+44 Q2 hits on main e38f299, read line by line and split: (a) 5 cited results → Lean-pending link; (b) 7 inputs (CAL-1, measured, Sargent, AME) → labelled as inputs, no Lean; (c) 32 open hypotheses → "pending" + remark link + Lean sorry. Rules in /mnt/project-files/ui-milestone-2026-12-07/content-proposals.md §D; owner card posted. Not applied.
+
+Owner card 2026-12-07 13:39Z: "Use all three rules" (ruling row in docs/coordination/owner-rulings.md). Wording applied in qou PR #12874 commit d9f6ecf: Q2 44 → 0. One (b) line was reclassified to (c): skein-binding-lagrangian's AME comparison now reads "not compared". Still open here: for each (c) line, a link to the remark that explains it, and a Lean `sorry` carrier (with `-- Ref:`) where the pending statement has none; for (a), Lean carriers for Worpitzky/hook-content (schur-weyl-eightfold), the Kashiwara correction (tau-M-asymptotic-rep-theory-proof) and closure(V²) = 4₁ (rem-vol41-from-connector).
+
+Wording for the original 44 merged with qou PR #12874 (2026-12-07 19:25Z). main's narrative-proof merges added 43 new Q2 hits; those, the remark links and the Lean sorry carriers remain.

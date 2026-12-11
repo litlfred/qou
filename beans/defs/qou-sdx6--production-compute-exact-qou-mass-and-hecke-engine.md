@@ -1,0 +1,24 @@
+---
+# qou-sdx6
+$schema: bean/1.0.0
+title: 'Production compute exact: qou-mass and hecke-engine over Q(q), evaluate only at the end'
+status: in-progress
+type: task
+priority: high
+tags:
+    - nonexact-compute
+    - strangler
+created_at: 2026-12-04T19:20:00Z
+updated_at: 2026-12-07T13:50:00Z
+parent: qou-sdx0
+---
+
+Production code first. Baseline (scripts/nonexact-compute-audit.py): qou-mass/src 59 hits (mp.dps 37, typed-in literals 15, quadrature 6, root finder 1 in y_lambda_su_n); crates/hecke-engine 1316 (f64 1080, literals 213). Target: Hecke/Markov/Ocneanu quantities as exact elements of Q(q) or Z[q^±1] (rational functions, cyclotomic integers), with a single closed-form cut at the pinned q₀ at the end. Empirical inputs move to a labelled input table.
+
+## 2026-12-07 — claimed
+
+Claimed by thread "Make all compute exact", branch `claude/exact-compute-sdx6-2026-12-07`. First slice: the typed AME binding literals in qou-mass (`mass_at_3A_proper.py`, `canonical_tower.py` CLI tables) read from `ame_binding_mev`, the CODATA ratio literals in `mass_endomorphism.py` computed from the CODATA validation module, then the `mp.dps` sites in qou-mass that evaluate an algebraic quantity.
+
+## 2026-12-07 — two slices on PR #12883 (draft)
+
+Head `ab3d97c2c71c`. (1) Typed AME/CODATA comparison literals in `mass_at_3A_proper`, `canonical_tower`, `mass_endomorphism` read from `ame_binding_mev` / `qou_substrate.codata` (several were stale: ⁹Be, ⁷Li, ⁶Li). (2) `wenzl_qpoch`, `daha_macdonald`, `demazure` exact over Z[q^±1] / Q(q,t), cut at q0 last; their "never −1" conclusions proved for all real q > 0. Remaining here: the `mp.dps` sites in `y_lambda_su_n`, `y_lambda_wenzl_bridge`, `q_parameter`, `canonical_trm_reference`, the chi transfer modules, and all of `crates/hecke-engine` (f64).

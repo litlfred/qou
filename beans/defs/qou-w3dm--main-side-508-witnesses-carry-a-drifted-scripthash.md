@@ -1,5 +1,6 @@
 ---
 # qou-w3dm
+$schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
 status: todo
 type: task

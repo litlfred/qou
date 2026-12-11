@@ -1,5 +1,6 @@
 ---
 # qou-prjo
+$schema: bean/1.0.0
 title: 'GAP: deuteron Delta_lambda magnitude — naive per-pair z dead across A; surviving object is transverse NA-Stokes surface-curvature (not braid-word, not scale, not level, not edge, not DT-count)'
 status: todo
 type: task

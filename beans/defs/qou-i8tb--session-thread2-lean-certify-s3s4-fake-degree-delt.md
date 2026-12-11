@@ -1,5 +1,6 @@
 ---
 # qou-i8tb
+$schema: bean/1.0.0
 title: 'Session: thread2 Lean-certify S3/S4 fake-degree -> Delta_lambda'
 status: completed
 type: task

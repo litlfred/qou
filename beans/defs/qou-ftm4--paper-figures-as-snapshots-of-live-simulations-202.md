@@ -1,5 +1,6 @@
 ---
 # qou-ftm4
+$schema: bean/1.0.0
 title: Paper figures as snapshots of live simulations (2026-11-29)
 status: todo
 type: epic

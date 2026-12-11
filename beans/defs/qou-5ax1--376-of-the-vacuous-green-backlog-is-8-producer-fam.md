@@ -1,5 +1,6 @@
 ---
 # qou-5ax1
+$schema: bean/1.0.0
 title: 37.6% of the vacuous-green backlog is 8 producer families, not 423 problems
 status: todo
 type: task

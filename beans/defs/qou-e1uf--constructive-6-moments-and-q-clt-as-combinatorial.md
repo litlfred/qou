@@ -1,5 +1,6 @@
 ---
 # qou-e1uf
+$schema: bean/1.0.0
 title: 'Constructive 6: moments and q-CLT as combinatorial identities'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: low
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-11-27T23:15:09Z
+updated_at: 2026-12-05T09:03:10Z
 parent: qou-dk7p
 ---
 
@@ -23,3 +24,6 @@ Doc item 6. 26 files (QClt, Stieltjes, FrechetShohat, Plancherel asymptotics). O
 
 ## 2026-12-03 — triage (dk7p dispatch)
 Class: formalize-first work, now unblocked; not done this session. The qc3e chain on main gives every ingredient for the ClassicalClt (QCltCut K A 1) instance for tr_M: kap_affine (κ_r(S_n) = n c_r + d_r), mom_two / the variance n(δε − ε²), and the moment–cumulant recursion kap. Remaining step (algebraic, over an ordered field): m_{2k}(S_n)/n^k → (2k−1)!!·v^k as a ConvergesTo cut. This holds because m_{2k} is eventually a polynomial in n of degree ≤ k whose leading coefficient comes only from pair partitions. Estimate: one Lean file of ~300–500 lines. Do not close until the instance exists. PR #10949 (qou-4r7y) gives the analytic counterpart: the log-mgf density.
+
+
+2026-12-05: step 2 proved in Lean for every MarkovTower δ ε (tau_S_four, QOU/Observations/QCltMarkovFourthMoment.lean, PR 11728, commit a27f949c61d). Constant 2v at δε = 1. Next: k ≥ 3 moments, then the ClassicalClt instance over an Archimedean field.

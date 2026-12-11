@@ -1,5 +1,6 @@
 ---
 # qou-fxou
+$schema: bean/1.0.0
 title: 'S3: where does the knot-complement ambient S^3 come from'
 status: completed
 type: task

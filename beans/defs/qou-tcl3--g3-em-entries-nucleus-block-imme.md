@@ -1,5 +1,6 @@
 ---
 # qou-tcl3
+$schema: bean/1.0.0
 title: 'G3: EM ranks 0,1,2 on the nucleus block (Coulomb)'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-03T19:40:00Z
+updated_at: 2026-12-05T09:45:00Z
 parent: qou-tcl0
 ---
 
@@ -42,3 +43,7 @@ Criterion N: sector normalisation (q=1 limit −1/3); [2]^3 row (E07 −0.757) f
 
 ## 2026-12-03 — EM energy unit length class (PR #11060, issue #11059)
 The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GAP 1(a) of the 2026-07-13 audit predates the Hopf electron: Δ = σ₀σ₁σ₀ is a cyclic rotation of σ₀²σ₁ (Markov stabilisation of π⁺ = σ₀²); exact D traces equal q³(q⁴+1)/(q²+1)². Fork {m_e, m_π} closed only by data (m_e arm ×270 off). Surviving route: module (colour) data, a reading. Lean trace_aba_eq_aab / aba_isConj_aab. Scope (a). Audit docs/audits/2026-12-03-em-energy-unit-scale-class.md.
+
+
+## 2026-12-05 — status (PR #11758)
+EM ranks derived (#9691, #9839); open item unchanged: the cell c / r_rms (owner: two arms, none adopted). The strong partner of m_n − m_p cannot be enlarged by the weak-current loop (unit change, scope a). Audit docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md.

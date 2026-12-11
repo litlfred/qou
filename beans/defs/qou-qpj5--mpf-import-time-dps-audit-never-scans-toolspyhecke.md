@@ -1,5 +1,6 @@
 ---
 # qou-qpj5
+$schema: bean/1.0.0
 title: mpf_import_time_dps_audit never scans tools/pyhecke, where _PROTON_G0 is frozen — and test_nucleon_gen_chains_q_param fails on main because of it
 status: completed
 type: task

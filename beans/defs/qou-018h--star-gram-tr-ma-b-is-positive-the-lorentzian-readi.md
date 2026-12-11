@@ -1,5 +1,6 @@
 ---
 # qou-018h
+$schema: bean/1.0.0
 title: Star-Gram tr_M(a b*) is POSITIVE -- the Lorentzian reading was a wrong-pairing artifact; metric arc unblocked
 status: todo
 type: task

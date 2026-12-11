@@ -1,5 +1,6 @@
 ---
 # qou-md01
+$schema: bean/1.0.0
 title: 'TRAP: merge endpoint 500s DETERMINISTICALLY when rebase-merging a branch that carries merge commits — not the retryable 5xx of qou-4w5b'
 status: completed
 type: task

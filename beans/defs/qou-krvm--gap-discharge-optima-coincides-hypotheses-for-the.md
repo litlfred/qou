@@ -1,5 +1,6 @@
 ---
 # qou-krvm
+$schema: bean/1.0.0
 title: 'GAP: discharge optima_coincide''s hypotheses for the actual m004/L6a4 polytopes'
 status: completed
 type: feature

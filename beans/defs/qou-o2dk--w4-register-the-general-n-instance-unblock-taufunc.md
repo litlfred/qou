@@ -1,5 +1,6 @@
 ---
 # qou-o2dk
+$schema: bean/1.0.0
 title: 'W4: register the general-n instance; unblock TauFunctorReduction observationFrame_* consumers'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qcz19
+$schema: bean/1.0.0
 title: 'Front B (cycle exclusion): period-4 word-elimination + q-Steiner bound'
 status: completed
 type: task

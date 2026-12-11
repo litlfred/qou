@@ -1,5 +1,6 @@
 ---
 # qou-0pym
+$schema: bean/1.0.0
 title: 'GAP: muon magnitude of SDeformedVolume channel — boost-rapidity factor c=√A≈1.43'
 status: scrapped
 type: task

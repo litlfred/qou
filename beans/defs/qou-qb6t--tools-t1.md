@@ -1,5 +1,6 @@
 ---
 # qou-qb6t
+$schema: bean/1.0.0
 title: '[TOOLS T1] f-a: computation-witness graph kind + Zod computation-witness/v1 (sci)'
 status: completed
 type: feature

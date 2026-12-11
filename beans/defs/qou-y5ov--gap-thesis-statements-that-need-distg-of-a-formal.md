@@ -1,5 +1,6 @@
 ---
 # qou-y5ov
+$schema: bean/1.0.0
 title: 'GAP: thesis statements that need Dist(G) of a formal group in Lean'
 status: in-progress
 type: task

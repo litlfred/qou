@@ -1,5 +1,6 @@
 ---
 # qou-k9yt
+$schema: bean/1.0.0
 title: 'TOOL: definition-collapsed detector — vacuity the axiom audit cannot see'
 status: completed
 type: task

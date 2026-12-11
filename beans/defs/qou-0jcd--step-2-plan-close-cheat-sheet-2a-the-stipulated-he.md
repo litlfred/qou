@@ -1,5 +1,6 @@
 ---
 # qou-0jcd
+$schema: bean/1.0.0
 title: 'Step-2 plan: close cheat-sheet §2a (the stipulated Hecke curvature) — conjecture class + Picard–Lefschetz classical shadow + KZ real-q prune'
 status: todo
 type: task

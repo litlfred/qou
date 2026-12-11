@@ -1,5 +1,6 @@
 ---
 # 7ap5
+$schema: bean/1.0.0
 title: 'Session: Prove Rosso-Jones Non-degenerate Proofs'
 status: completed
 type: epic

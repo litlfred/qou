@@ -1,5 +1,6 @@
 ---
 # qou-n4nr
+$schema: bean/1.0.0
 title: 'Conjectures: volume conjecture and hyperbolic volumes'
 status: completed
 type: epic

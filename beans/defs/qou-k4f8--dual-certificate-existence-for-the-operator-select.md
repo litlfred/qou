@@ -1,5 +1,6 @@
 ---
 # qou-k4f8
+$schema: bean/1.0.0
 title: 'Dual certificate existence for the operator-selection LP: formalize first, then symbolic'
 status: todo
 type: task

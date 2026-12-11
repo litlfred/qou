@@ -1,5 +1,6 @@
 ---
 # qou-6icw
+$schema: bean/1.0.0
 title: Hyperbolic Volume Independence conjecture (HyperbolicVolumeIndependence.lean)
 status: scrapped
 type: task

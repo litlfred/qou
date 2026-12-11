@@ -1,5 +1,6 @@
 ---
 # qou-i3wb
+$schema: bean/1.0.0
 title: 'pyhecke.atom: nucleon_gen_chains'' docstring claims it matches build_nucleon_nf, and it does not'
 status: completed
 type: task

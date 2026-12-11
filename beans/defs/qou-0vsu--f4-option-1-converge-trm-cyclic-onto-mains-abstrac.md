@@ -1,5 +1,6 @@
 ---
 # qou-0vsu
+$schema: bean/1.0.0
 title: 'F4 option-1: converge trM_cyclic onto main''s abstract MarkovStabilization cyclic-trace lemma (no duplicate derivation)'
 status: scrapped
 type: task

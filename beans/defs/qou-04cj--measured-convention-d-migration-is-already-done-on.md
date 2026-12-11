@@ -1,5 +1,6 @@
 ---
 # qou-04cj
+$schema: bean/1.0.0
 title: 'MEASURED: convention-D migration is already DONE on the binding cone and made A>=3 accuracy WORSE by 27-40%'
 status: todo
 type: task

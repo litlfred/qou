@@ -1,5 +1,6 @@
 ---
 # qou-pm48
+$schema: bean/1.0.0
 title: 'prepare-merge + merge PRs #4873 (uniform spread) and #4876 (Wedderburn algebra rung)'
 status: completed
 type: task

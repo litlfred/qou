@@ -1,5 +1,6 @@
 ---
 # qou-xwur
+$schema: bean/1.0.0
 title: Isospin lives in the two-row partition channel, not the bond channel
 status: todo
 type: task

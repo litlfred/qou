@@ -1,5 +1,6 @@
 ---
 # 3vrf
+$schema: bean/1.0.0
 title: Implement proof term in parity_regime_selection.lean
 status: completed
 type: task

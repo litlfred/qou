@@ -1,5 +1,6 @@
 ---
 # qou-an6y
+$schema: bean/1.0.0
 title: 'C1 on the residue tower with the ACTUAL Σ seed: do the Jackson / q-d/dz towers on the branch-point expansion of the colour cubic satisfy L_K from level 2? and how underdetermined is the weight problem?'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0ubf
+$schema: bean/1.0.0
 title: 'Session: P≠NP gap inventory refresh — re-measure the cluster against main, correct the stale 2026-07-25 semisimplicity row'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6gsl
+$schema: bean/1.0.0
 title: 'DEFECT: schur_separatedAt docstring claims ''multiplicity obstruction'' but schurMult is a 0/1 indicator = OCCURRENCE obstruction, which BIP proves cannot separate'
 status: completed
 type: task

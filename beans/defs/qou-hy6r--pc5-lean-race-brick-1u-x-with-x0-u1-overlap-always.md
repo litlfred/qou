@@ -1,5 +1,6 @@
 ---
 # qou-hy6r
+$schema: bean/1.0.0
 title: 'PC5: Lean race brick — (1−u)³ = x² with x>0 ⇒ u<1 (overlap always engages; sorry-free)'
 status: completed
 type: task

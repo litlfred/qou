@@ -1,5 +1,6 @@
 ---
 # qou-a3l1
+$schema: bean/1.0.0
 title: '[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)'
 status: todo
 type: feature

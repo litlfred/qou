@@ -1,5 +1,6 @@
 ---
 # qou-tdp0
+$schema: bean/1.0.0
 title: The WITHDRAWN resurgent/Ecalle inference is still asserted live in 1ppq-qbeta.md
 status: completed
 type: task

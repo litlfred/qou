@@ -1,5 +1,6 @@
 ---
 # qou-d6zx
+$schema: bean/1.0.0
 title: 'Checkpoint 4: 418-Table Caption Drain & Deterministic Block Title/Caption QA Guard'
 status: completed
 type: task

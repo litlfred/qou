@@ -1,5 +1,6 @@
 ---
 # qou-iri6
+$schema: bean/1.0.0
 title: 'A1-s2 (parent qou-2c4t): scaffold — basic-construction interface (conditional expectation, Jones projection, tower step) as honest OPEN classes'
 status: completed
 type: task

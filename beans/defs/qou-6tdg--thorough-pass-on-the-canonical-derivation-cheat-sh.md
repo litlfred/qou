@@ -1,5 +1,6 @@
 ---
 # qou-6tdg
+$schema: bean/1.0.0
 title: 'Thorough pass on the canonical derivation cheat sheet (audit + paper): reflect every 2026-09-15 decision; list gaps/conjectures; name the specific open mass-binding gaps'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5rou
+$schema: bean/1.0.0
 title: Cross-check Ohtsuki-99.pdf at computations/probes/keystone_colored_sigma235_wrt.py
 status: completed
 type: task

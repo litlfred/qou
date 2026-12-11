@@ -1,5 +1,6 @@
 ---
 # qou-w14u
+$schema: bean/1.0.0
 title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading'
 status: todo
 type: task

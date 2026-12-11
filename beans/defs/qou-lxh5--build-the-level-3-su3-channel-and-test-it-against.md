@@ -1,5 +1,6 @@
 ---
 # qou-lxh5
+$schema: bean/1.0.0
 title: Build the level-3 (SU(3)) channel and test it against a colour observable
 status: todo
 pr: 8192

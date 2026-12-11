@@ -1,5 +1,6 @@
 ---
 # qou-k448
+$schema: bean/1.0.0
 title: 'Sweep: ''X = X := rfl'' + non-compiling un-sidecar''d library Lean files'
 status: todo
 type: task

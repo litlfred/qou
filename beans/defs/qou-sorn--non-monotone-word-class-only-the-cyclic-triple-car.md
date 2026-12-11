@@ -1,5 +1,6 @@
 ---
 # qou-sorn
+$schema: bean/1.0.0
 title: 'Non-monotone word class: only the cyclic triple carries a cross term; measured on 2H-4He it is intensive-suppressed (<=1 MeV, shrinking with A) against a 7-27 MeV extensive residual'
 status: completed
 type: task

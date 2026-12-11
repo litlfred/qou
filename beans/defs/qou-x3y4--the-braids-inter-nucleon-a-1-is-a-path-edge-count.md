@@ -1,5 +1,6 @@
 ---
 # qou-x3y4
+$schema: bean/1.0.0
 title: The braid's inter-nucleon A-1 is a PATH edge count, not the coordination degree z=A-1
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gz37
+$schema: bean/1.0.0
 title: 'Third knot found in-corpus: GZ rank grading is NOT s(x) (guard), a source erratum adjudicated, and W_0 as S_3 partition blocks'
 status: completed
 type: task
@@ -283,3 +284,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8301, closed o
 The (-2,3,7) pretzel's six holomorphic blocks are derived in closed form from the 1-dim level-2 state integral and certified against the triangulation 3D index at every flux m in -2..2 (to q^7 via GZ's printed total index and the 1-dim series), with e = meridian as pinned in PR #9739. Rank 6 = 2 unit + 2x2 doubled families, matching GZ's 1+4+1. The H_Ad polynomial test still needs the integer Stokes matrix, which now needs only the four region matrices M_R(x;q). See PR #9778 and audit docs/audits/2026-11-27-pretzel-level2-blocks-from-index.md.
 
 Closed post-merge: landed on origin/main in PR #10288 (2cf9834341c).
+
+- 2026-12-05T09:17:55Z: (−2,3,7) block orthogonality found (qou-x3iv Part 19): Hankel, unimodular in ℤ[χ], χ = x+1/x. Branch claude/pretzel-237-orthogonality-2026-12-05.

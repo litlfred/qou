@@ -1,5 +1,6 @@
 ---
 # qou-e524
+$schema: bean/1.0.0
 title: 'Infra: categorical Frobenius descent (mass functor)'
 status: todo
 type: task

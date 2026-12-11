@@ -1,5 +1,6 @@
 ---
 # qou-kr8a
+$schema: bean/1.0.0
 title: 'PROVE(lean): mass_categorical_descent — theorem mass_categorical_descent [ctx : MassCategoricalDescentContext] : ctx.B = ctx.B_des [cited manuscript]'
 status: todo
 type: task

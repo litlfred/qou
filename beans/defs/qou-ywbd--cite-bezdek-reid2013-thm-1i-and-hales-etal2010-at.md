@@ -1,5 +1,6 @@
 ---
 # qou-ywbd
+$schema: bean/1.0.0
 title: Cite [bezdek-reid2013] Thm 1(i) and [hales-etal2010] at rem:bk-coordination-multiplicity / prop:coordination-saturation — the close-packing coordination bound is unsourced
 status: completed
 type: task

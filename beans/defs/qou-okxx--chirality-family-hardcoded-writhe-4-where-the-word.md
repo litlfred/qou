@@ -1,5 +1,6 @@
 ---
 # qou-okxx
+$schema: bean/1.0.0
 title: 'chirality family: hardcoded writhe 4 where the word gives 2; (s1 s2)^3 mislabelled as the trefoil in two files; <c> for s1^3 recorded at two levels 43% apart'
 status: completed
 type: task

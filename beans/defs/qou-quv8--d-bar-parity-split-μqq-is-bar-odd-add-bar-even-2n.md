@@ -1,5 +1,6 @@
 ---
 # qou-quv8
+$schema: bean/1.0.0
 title: 'D: bar-parity split — μ₀∝(q−q⁻¹) is bar-odd; add bar-even 2nd-order term (mirrors Q_β c_k); cross-check A'
 status: todo
 type: task

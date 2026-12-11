@@ -1,5 +1,6 @@
 ---
 # qou-n3xv
+$schema: bean/1.0.0
 title: 'RT finding: lem:mobius-energy-frobenius-kernel — Lean is a composition of two class fields; narrative restates the claim; qou-15oa was completed on a projection'
 status: completed
 type: bug

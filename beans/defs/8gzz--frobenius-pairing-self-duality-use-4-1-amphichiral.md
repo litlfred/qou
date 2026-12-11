@@ -1,5 +1,6 @@
 ---
 # 8gzz
+$schema: bean/1.0.0
 title: 'Frobenius-pairing + self-duality: use 4_1 amphichirality (self-mirror) + Markov-trace Frobenius form in Â_K construction'
 status: completed
 type: task

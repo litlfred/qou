@@ -1,5 +1,6 @@
 ---
 # qou-dwf4
+$schema: bean/1.0.0
 title: 'Re-posed: is the cone condition a RESTRICTED-form relation in the 8x8 entries?'
 status: todo
 type: task

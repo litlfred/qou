@@ -1,5 +1,6 @@
 ---
 # qou-u87j
+$schema: bean/1.0.0
 title: 46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref
 status: todo
 type: task

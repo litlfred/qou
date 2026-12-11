@@ -1,5 +1,6 @@
 ---
 # qou-odiq
+$schema: bean/1.0.0
 title: 'Categorical: weight filtration + typed tau-assignment obligation (target B brick)'
 status: completed
 type: task

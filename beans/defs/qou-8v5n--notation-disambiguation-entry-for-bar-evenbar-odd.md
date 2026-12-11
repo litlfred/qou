@@ -1,5 +1,6 @@
 ---
 # qou-8v5n
+$schema: bean/1.0.0
 title: 'Notation: disambiguation entry for bar-even/bar-odd across the four gradings'
 status: completed
 type: task

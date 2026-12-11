@@ -1,5 +1,6 @@
 ---
 # qou-jdck
+$schema: bean/1.0.0
 title: Add reference for 1104.0755v2.pdf at content/schema/references.ts
 status: completed
 type: task

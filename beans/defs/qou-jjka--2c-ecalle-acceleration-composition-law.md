@@ -1,5 +1,6 @@
 ---
 # qou-jjka
+$schema: bean/1.0.0
 title: '2C: Ecalle acceleration composition law'
 status: completed
 type: task

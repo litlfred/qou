@@ -1,5 +1,6 @@
 ---
 # yfat
+$schema: bean/1.0.0
 title: 'Session: AJ-conjecture dialog assessment (external re-pitch audit)'
 status: completed
 type: task

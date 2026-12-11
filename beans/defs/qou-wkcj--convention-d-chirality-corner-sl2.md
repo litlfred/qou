@@ -1,5 +1,6 @@
 ---
 # qou-wkcj
+$schema: bean/1.0.0
 title: 'Convention-D chirality remark + corner sl2 persistence (n>=4): exclusive at n=4 only, weighted [3]_q:1'
 status: todo
 type: task

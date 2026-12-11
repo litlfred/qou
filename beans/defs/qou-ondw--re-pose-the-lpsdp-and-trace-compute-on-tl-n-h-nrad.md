@@ -1,5 +1,6 @@
 ---
 # qou-ondw
+$schema: bean/1.0.0
 title: Re-pose the LP/SDP and trace compute on TL_n = H_n/rad instead of H_n
 status: scrapped
 type: task

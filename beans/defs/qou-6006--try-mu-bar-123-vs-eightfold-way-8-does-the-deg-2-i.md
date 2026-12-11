@@ -1,5 +1,6 @@
 ---
 # qou-6006
+$schema: bean/1.0.0
 title: 'TRY: mu-bar-123 vs eightfold-way §8 -- does the deg-2 invariant fill the falsified-writhe Y slot?'
 status: completed
 type: task

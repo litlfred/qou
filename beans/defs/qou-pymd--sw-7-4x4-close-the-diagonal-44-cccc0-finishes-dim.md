@@ -1,5 +1,6 @@
 ---
 # qou-pymd
+$schema: bean/1.0.0
 title: 'SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)'
 status: completed
 type: task

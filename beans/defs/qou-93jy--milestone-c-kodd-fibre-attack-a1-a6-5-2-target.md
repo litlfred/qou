@@ -1,5 +1,6 @@
 ---
 # qou-93jy
+$schema: bean/1.0.0
 title: 'Milestone: c_k^odd fibre attack (A1-A6, 5_2 target)'
 status: scrapped
 type: epic

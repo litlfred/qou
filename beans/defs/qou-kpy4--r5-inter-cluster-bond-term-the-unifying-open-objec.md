@@ -1,5 +1,6 @@
 ---
 # qou-kpy4
+$schema: bean/1.0.0
 title: 'R5: inter-cluster bond term — the unifying open object (n>=4 non-single-volume term = alpha-cluster deficit = composite interface)'
 status: completed
 type: task

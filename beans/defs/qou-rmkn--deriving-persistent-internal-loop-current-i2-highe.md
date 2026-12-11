@@ -1,5 +1,6 @@
 ---
 # qou-rmkn
+$schema: bean/1.0.0
 title: Deriving persistent internal loop current I^2 & higher colour-slot k >= 2 amplification via spectral transforms & q-averaged activated eigenvalues
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qf20
+$schema: bean/1.0.0
 title: 'vacuity-audit tail: 1 real defect of 4, three already adjudicated'
 status: completed
 type: task

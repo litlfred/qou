@@ -1,5 +1,6 @@
 ---
 # qou-j3js
+$schema: bean/1.0.0
 title: 'R8: formalize ''classical flow embeds in an NS-singular QOU ⇒ classical blowup'' (transport; antecedent open)'
 status: completed
 type: task

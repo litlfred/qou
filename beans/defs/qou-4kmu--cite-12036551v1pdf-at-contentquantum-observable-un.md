@@ -1,5 +1,6 @@
 ---
 # qou-4kmu
+$schema: bean/1.0.0
 title: Cite 1203.6551v1.pdf at folio/quantum-observable-universe/mass-theory/hyperbolic-knot-positive-…
 status: completed
 type: task

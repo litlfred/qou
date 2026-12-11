@@ -1,5 +1,6 @@
 ---
 # qou-t88s
+$schema: bean/1.0.0
 title: 'STALE: 2026-05-30 atom-braid audit says Mathlib CoxeterSystem API is in flux — it is 1612 lines across four stable files at the pin'
 status: completed
 type: task

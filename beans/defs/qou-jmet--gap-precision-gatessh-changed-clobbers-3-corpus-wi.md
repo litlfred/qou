@@ -1,5 +1,6 @@
 ---
 # qou-jmet
+$schema: bean/1.0.0
 title: precision-gates.sh double-run clobbers 3 corpus-wide audit witnesses (shared output path, NOT --changed) — CLOSED
 status: completed
 type: task

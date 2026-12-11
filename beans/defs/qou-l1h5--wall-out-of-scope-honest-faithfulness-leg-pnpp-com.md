@@ -1,5 +1,6 @@
 ---
 # qou-l1h5
+$schema: bean/1.0.0
 title: 'WALL (out of scope, honest): faithfulness leg / P,NP,#P complexity theory — NO Mathlib infra exists AND #P-hardness⇏P≠NP is a real barrier. Keep PNeqNPInQOU opaque; do NOT fabricate'
 status: todo
 type: task

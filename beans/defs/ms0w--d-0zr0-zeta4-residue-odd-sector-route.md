@@ -1,5 +1,6 @@
 ---
 # ms0w
+$schema: bean/1.0.0
 title: 'D: 0zr0 zeta4-residue odd-sector route'
 status: completed
 type: task

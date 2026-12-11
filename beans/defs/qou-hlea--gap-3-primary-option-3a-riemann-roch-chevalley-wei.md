@@ -1,5 +1,6 @@
 ---
 # qou-hlea
+$schema: bean/1.0.0
 title: 'Gap 3 Primary (Option 3A): Riemann-Roch + Chevalley-Weil zero-mode count h^0(K_B tensor L) = g-1 = 3 on Bring''s curve'
 status: completed
 type: task

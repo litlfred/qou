@@ -1,5 +1,6 @@
 ---
 # qou-y8p4
+$schema: bean/1.0.0
 title: 'Library ingestion from closed PR #7608: 12 docs need image narratives'
 status: todo
 type: task

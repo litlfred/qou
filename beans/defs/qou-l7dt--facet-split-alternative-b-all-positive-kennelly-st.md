@@ -1,5 +1,6 @@
 ---
 # qou-l7dt
+$schema: bean/1.0.0
 title: 'Facet split alternative B: all-positive Kennelly star with assigned area shares'
 status: todo
 type: task

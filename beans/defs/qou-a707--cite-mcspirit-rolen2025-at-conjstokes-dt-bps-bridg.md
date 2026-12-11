@@ -1,5 +1,6 @@
 ---
 # qou-a707
+$schema: bean/1.0.0
 title: Cite [mcspirit-rolen2025] at conj:stokes-dt-bps-bridge
 status: completed
 type: task

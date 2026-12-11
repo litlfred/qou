@@ -1,5 +1,6 @@
 ---
 # qou-pn77
+$schema: bean/1.0.0
 title: 'Lean: Lie derivatives of forms + Cartan''s magic formula L_x = d i_x + i_x d (Chevalley-Eilenberg, proved)'
 status: todo
 type: task

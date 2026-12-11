@@ -1,5 +1,6 @@
 ---
 # qou-t2sc
+$schema: bean/1.0.0
 title: Whitehead VC squeeze proof — Lean bricks (à la 4₁ E1-E5 / Borromean B1-B5), gated on the positive-sum form
 status: completed
 type: task

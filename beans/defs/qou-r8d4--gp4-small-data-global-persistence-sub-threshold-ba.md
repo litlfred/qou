@@ -1,5 +1,6 @@
 ---
 # qou-r8d4
+$schema: bean/1.0.0
 title: 'GP4: small-data GLOBAL persistence — sub-threshold basin cΩ₀ ≤ νμ ⇒ Ω non-increasing forever'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wfhf
+$schema: bean/1.0.0
 title: 'Sorry: cat_descended_is_base_mass sub-theorems (2)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9obv
+$schema: bean/1.0.0
 title: 'GAP: closed form of the little q-Legendre Haar norm on the O_q(SU(2)) Cartan block'
 status: completed
 type: task

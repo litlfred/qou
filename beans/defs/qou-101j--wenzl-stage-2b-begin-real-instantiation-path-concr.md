@@ -1,5 +1,6 @@
 ---
 # qou-101j
+$schema: bean/1.0.0
 title: 'Wenzl stage 2b: begin real instantiation path — concrete H_2(q) semisimplicity instance (AdjoinRoot separable quadratic) as first WenzlCriterion content'
 status: completed
 type: task

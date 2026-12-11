@@ -1,5 +1,6 @@
 ---
 # qou-2q85
+$schema: bean/1.0.0
 title: Depth-0 to depth-2 bridge - six attack routes for the convolution/volume gap
 status: todo
 type: feature

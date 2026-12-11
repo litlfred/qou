@@ -1,5 +1,6 @@
 ---
 # qou-vkmt
+$schema: bean/1.0.0
 title: 'Mathlib infra: close class field debt'
 status: scrapped
 type: epic

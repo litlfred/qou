@@ -1,5 +1,6 @@
 ---
 # qou-t0fc
+$schema: bean/1.0.0
 title: 'VS-4 (P2/P3 Manuscript Tables & 119 Isotope Atlas Witnesses): Migrate 440 Unwired Table-Data Blocks and Regenerate Z00..Z118 Isotope Witnesses'
 status: todo
 type: task

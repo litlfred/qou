@@ -1,5 +1,6 @@
 ---
 # 60iz
+$schema: bean/1.0.0
 title: 'T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side'
 status: todo
 type: task

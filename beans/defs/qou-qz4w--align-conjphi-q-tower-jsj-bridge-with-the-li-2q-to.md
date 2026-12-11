@@ -1,5 +1,6 @@
 ---
 # qou-qz4w
+$schema: bean/1.0.0
 title: Align conj:phi-q-tower-jsj-bridge with the Li_2^q tower
 status: todo
 type: task

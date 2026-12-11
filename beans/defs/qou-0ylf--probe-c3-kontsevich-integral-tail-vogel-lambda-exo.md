@@ -1,5 +1,6 @@
 ---
 # qou-0ylf
+$schema: bean/1.0.0
 title: 'PROBE C3: Kontsevich-integral tail / Vogel Lambda exotic non-Lie weight system as the residue'
 status: todo
 type: task

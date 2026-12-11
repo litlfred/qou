@@ -1,5 +1,6 @@
 ---
 # qou-zfl0
+$schema: bean/1.0.0
 title: 'Attack E: falsifier-first — one computable subleading consequence that refutes the identification if it fails'
 status: completed
 type: task

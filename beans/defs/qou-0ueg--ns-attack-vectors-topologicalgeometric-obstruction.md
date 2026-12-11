@@ -1,5 +1,6 @@
 ---
 # qou-0ueg
+$schema: bean/1.0.0
 title: 'NS attack vectors: topological/geometric obstructions for unforced NS, mapped to QOU'
 status: todo
 type: task

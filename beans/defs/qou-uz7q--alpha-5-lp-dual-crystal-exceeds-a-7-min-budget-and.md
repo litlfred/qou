@@ -1,5 +1,6 @@
 ---
 # qou-uz7q
+$schema: bean/1.0.0
 title: alpha_5_lp_dual_crystal exceeds a 7-min budget and lacks the required progress logging — but editing it drifts scriptHash for zero payload change
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nbx7
+$schema: bean/1.0.0
 title: 'resolve the delta split: separate the two roles (mass observable vs crossing tilt); subleading coefficient is 1.3147, not 1'
 status: todo
 type: task

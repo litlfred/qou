@@ -1,5 +1,6 @@
 ---
 # qou-oiza
+$schema: bean/1.0.0
 title: Audit + ledger + honest verdict (scope-a lead vs wall)
 status: completed
 type: task

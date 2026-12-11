@@ -1,5 +1,6 @@
 ---
 # qou-e3hz
+$schema: bean/1.0.0
 title: 'Session: Matsumoto braid-relation layer + TauRhoHodgeLift naturality (Lean)'
 status: completed
 type: task

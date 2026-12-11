@@ -1,5 +1,6 @@
 ---
 # qou-7fi2
+$schema: bean/1.0.0
 title: 'U3: Crow-instability dispersion relation — content block + probe [qou-ohaz]'
 status: completed
 type: task

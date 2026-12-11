@@ -1,5 +1,6 @@
 ---
 # qou-brng
+$schema: bean/1.0.0
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
 status: completed
 type: task
@@ -3627,6 +3628,20 @@ Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows
 
 ## 2026-12-04 13:50Z — W6 reading, Conditional row (PR #11260)
 Bonds on one fundamental port of the 6-port density web (cap min(1,6/deg) on edges; cells keep the strand-pair cap): mean 30.1% → 8.1%, median 6.0%, 2218/2548 within 10%. Light +49% (|N−Z|≥2 +66%, N≈Z +12%), heavy +5.3%. Lean: QOU/Nuclear/BondFundamentalPortConjecture.lean (class BondUsesOneFundamentalPort, no instance) + StrandPairCapHalfBudget.lean (strand-pair rule ≤ 3A/2 = half the density-web budget), both sorry-free. Open: derive which port count a bond uses (do not close on the reading).
+
+## 2026-12-04 — strand routing: pair bonds reach half the merge ceiling (PR #11330 merged, #11351)
+Lean `QOU/Nuclear/StrandRoutingMergeCount.lean` (Mathlib only, sorry-free): a closed routing of the 3A strands is a permutation; merges = #cycles + Σ(ℓ − 2). Strand-pair bonds (two-cycles) give 2·merges ≤ 3A; the log-law ceiling 3A − 1 is attained by one long cycle; everything above the half comes only from cycles of length ≥ 3 (genuinely many-body, not a pair product, so it escapes Ursell b3 < 0). Corpus object for W6's doubled budget (#11260); does not give W6's per-nucleon shape, no instance of BondUsesOneFundamentalPort. Measured (scope a, probe `strand_routing_cycle_type`): at A = 3 and 4 the top q0-passing merge count (4) is reached only by long-cycle routings (pair-only (2,2,2,2) 72/72 fail); nothing passes above ⌊3A/2⌋ (A = 3 L ≤ 4: 522 words; A = 4 L5: 92; A = 4 L6 eight merges: 60 classes, #11351). Positive b3(q0) is not specific to long cycles (82/105 pair-only passers also positive). Open: a q0 passer above the pair bound at A = 5 or longer words. Audit docs/audits/2026-12-04-strand-routing-many-body-merges.md. Bean stays open.
+
+## 2026-12-04 (later) — search above the pair bound, Lean, confinement blocks
+Lean (sorry-free, Mathlib only): bond words merge evenly; k-body routings reach (k−1)/k (#11353); each vertex merges ≤ 2, orbit count = cycle-type count (#11358); confinement → complete block idempotents, trace sees only diagonal bond blocks (`ConfinementBlockDecomposition`, #11474). Search at q0 above ⌊3A/2⌋ (scope a): A = 4 lengths 6–7 (454 classes, 10 merges classically excluded), A = 5 lengths ≤ 6 (450 classes, 8 and 10 merges): **none pass** (#11454, #11491, #11603). Probe speedup ~40× (nucleon prefix built once, sparse by confinement; #11467). Open: A = 6, longer words, nucleon-adapted (q-6j) basis. Bean stays open.
+
+## 2026-12-04 — M1 sibling (PR #11613): refuted at the pin for every derived form
+
+In the production bond-count form B(A) = (A−1)·b(G), so B/A saturates at b(G) by construction. At q₀, in unit U-1,
+b(G)/(ℏ_q² m_N) with ℏ_q = 1 − 1/q₀ is: herm 0.079, centre chart E_Z 0.057, E_Z read on a common strand space 0.121.
+An identity in q that fails at one q is false, so "saturated fraction = ℏ_q²" is refuted for every derived form on file.
+The Lean dichotomy (binding is O(ℏ_q²), QOU.Mass.BindingMassRung) stands. The exact rung still has no mechanism.
+Audit docs/audits/2026-12-04-m1-centre-chart-fusion-loss.md §Summary 4.
 
 ## 2026-12-04/05 — strand routing and the reading-3 cap (PRs #11454 … #11734, all merged)
 Merges do not cap binding at q0 (#11710). Reading 3 gives a length-free cap: readout ≤ A·log₂(τ₃(V³)[2]³) − log₂[3A+1] (`ReadingThreeTraceFloor`, #11711). At q = 1 the cap needs an odd merge count, which bond words never have (`ReadingThreeCapParity`, #11734). No positive basis expands V(s) (#11703). The M4 thread used the cap to show that bonds and cycles grow binding per nucleon by at most ×1.28 against the ×1.53 needed. **All of this concerns the V³ bond word, which the owner ruling of 2026-12-07 superseded.**

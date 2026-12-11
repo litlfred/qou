@@ -1,5 +1,6 @@
 ---
 # cj3fb
+$schema: bean/1.0.0
 title: 'Conjecture carrier: BringTrilogDepth3Witness (BringTrilogDepth3Witness.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task

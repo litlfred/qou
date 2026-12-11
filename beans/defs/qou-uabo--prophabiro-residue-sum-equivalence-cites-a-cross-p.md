@@ -1,5 +1,6 @@
 ---
 # qou-uabo
+$schema: bean/1.0.0
 title: prop:habiro-residue-sum-equivalence cites a cross-pipeline witness that does not exist
 status: completed
 pr: 8250

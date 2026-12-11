@@ -1,5 +1,6 @@
 ---
 # qou-8a1h
+$schema: bean/1.0.0
 title: 'PR #3948 WIP (blocked): octonion rank6 finrank su3=8 — unverified, stacked on #3860'
 status: completed
 type: task

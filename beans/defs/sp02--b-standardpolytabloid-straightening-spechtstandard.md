@@ -1,5 +1,6 @@
 ---
 # sp02
+$schema: bean/1.0.0
 title: 'B: standardPolytabloid_straightening (SpechtStandardBasis.lean ~291) — Garnir straightening'
 status: completed
 type: task

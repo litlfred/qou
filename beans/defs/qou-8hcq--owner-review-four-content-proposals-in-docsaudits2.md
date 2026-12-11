@@ -1,5 +1,6 @@
 ---
 # qou-8hcq
+$schema: bean/1.0.0
 title: 'Owner review: four content proposals in docs/audits/2026-09-07-substrate-branch-and-the-q-eq-1-interface.md section 7'
 status: todo
 type: task

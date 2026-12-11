@@ -1,5 +1,6 @@
 ---
 # b4bp
+$schema: bean/1.0.0
 title: Resolve 26 placeholders/TODOs in qou/lean/Observations
 status: completed
 type: task

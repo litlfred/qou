@@ -1,5 +1,6 @@
 ---
 # qou-bun3
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.BraidsAndKnots (326 modules)
 status: todo
 type: task

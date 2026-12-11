@@ -1,5 +1,6 @@
 ---
 # qou-0qmr
+$schema: bean/1.0.0
 title: A=4 / mu_4 helium interface operator
 status: todo
 type: task

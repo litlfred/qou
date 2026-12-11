@@ -1,5 +1,6 @@
 ---
 # qou-ur6j
+$schema: bean/1.0.0
 title: Rename fusion 'channel' -> 'process' across probes + audit (owner directive)
 status: completed
 type: task

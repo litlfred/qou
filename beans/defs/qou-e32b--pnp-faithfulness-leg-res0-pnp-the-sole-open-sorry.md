@@ -1,5 +1,6 @@
 ---
 # qou-e32b
+$schema: bean/1.0.0
 title: P≠NP faithfulness leg (res≠0 ⇒ P≠NP) = the sole open sorry in QouPNeqNp — needs formal complexity-theory layer (P,NP as opaque Prop); large research gap, NOT a quick chip
 status: scrapped
 type: task

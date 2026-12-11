@@ -1,5 +1,6 @@
 ---
 # qou-3e5m
+$schema: bean/1.0.0
 title: 'GAP: 56 self-fulfilling MEASURED assertions, hidden by a positional-only detector'
 status: completed
 type: task

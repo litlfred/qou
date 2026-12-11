@@ -1,5 +1,6 @@
 ---
 # qou-dx8j
+$schema: bean/1.0.0
 title: 'Triage PR #7909: Bring''s surface: colour-ratio Möbius matrix at a branch point'
 status: completed
 type: task

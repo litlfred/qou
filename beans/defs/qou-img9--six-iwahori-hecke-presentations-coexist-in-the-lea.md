@@ -1,5 +1,6 @@
 ---
 # qou-img9
+$schema: bean/1.0.0
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
 status: todo
 type: task

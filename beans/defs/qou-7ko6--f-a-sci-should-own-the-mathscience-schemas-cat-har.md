@@ -1,5 +1,6 @@
 ---
 # qou-7ko6
+$schema: bean/1.0.0
 title: 'f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open'
 status: todo
 type: task

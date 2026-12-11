@@ -1,5 +1,6 @@
 ---
 # qou-85cg
+$schema: bean/1.0.0
 title: 'Retire the chernSimons_volume_correspondence tautology (NonAbelianStokes.lean:738): ∃ vol, ∀ h, vol h = vol h is witnessed by the zero function; the honest §3b carrier VolumeBridge already exists, so retire rather than add a second carrier'
 status: completed
 type: task

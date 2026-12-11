@@ -1,5 +1,6 @@
 ---
 # qou-m3ad
+$schema: bean/1.0.0
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
 status: todo
 type: task
@@ -244,3 +245,5 @@ From qou-x3iv Part 18 (six certified blocks of the (-2,3,7) pretzel). Meridian e
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-05T09:17:55Z: (−2,3,7) block orthogonality found (qou-x3iv Part 19): Hankel, unimodular in ℤ[χ], χ = x+1/x. Branch claude/pretzel-237-orthogonality-2026-12-05.

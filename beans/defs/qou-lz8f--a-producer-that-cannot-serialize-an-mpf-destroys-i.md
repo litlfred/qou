@@ -1,5 +1,6 @@
 ---
 # qou-lz8f
+$schema: bean/1.0.0
 title: Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh & guard atomic witness writes
 status: todo
 type: task

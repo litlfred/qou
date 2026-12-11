@@ -1,5 +1,6 @@
 ---
 # qou-k4ul
+$schema: bean/1.0.0
 title: operator_selection_lp is false as stated, not merely unproved
 status: completed
 type: bug

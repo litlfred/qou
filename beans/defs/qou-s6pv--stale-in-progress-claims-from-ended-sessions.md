@@ -1,5 +1,6 @@
 ---
 # qou-s6pv
+$schema: bean/1.0.0
 title: 'Hygiene: ~560 beans stay in-progress after the session that claimed them ended (measure, then ask owner)'
 status: completed
 type: task

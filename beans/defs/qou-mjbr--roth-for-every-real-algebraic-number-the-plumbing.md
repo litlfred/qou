@@ -1,5 +1,6 @@
 ---
 # qou-mjbr
+$schema: bean/1.0.0
 title: 'Roth for every real algebraic number: the plumbing from IsAlgebraic to psi alpha_0'
 status: completed
 type: task

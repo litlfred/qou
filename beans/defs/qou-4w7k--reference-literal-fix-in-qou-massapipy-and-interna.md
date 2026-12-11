@@ -1,5 +1,6 @@
 ---
 # qou-4w7k
+$schema: bean/1.0.0
 title: Reference-literal fix in qou_mass/api.py and _internal/y_lambda_su_n.py
 status: completed
 type: task

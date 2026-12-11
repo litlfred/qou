@@ -1,5 +1,6 @@
 ---
 # qou-jqjx
+$schema: bean/1.0.0
 title: Nucleon LP instability is an artefact of the retired tr_M(e-) = z^3 weight
 status: completed
 type: task

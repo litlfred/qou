@@ -1,5 +1,6 @@
 ---
 # qou-utbr
+$schema: bean/1.0.0
 title: 'Migrate .beans/ to the platform''s beans/ layout: beans.json, defs/, defs/archive/, workflows/'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-x0th
+$schema: bean/1.0.0
 title: 'OPEN (not a verify-and-close): the SU(2) -> SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification'
 status: todo
 pr: 8192

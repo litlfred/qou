@@ -1,5 +1,6 @@
 ---
 # qou-o9um
+$schema: bean/1.0.0
 title: 'Negative: D_nabla star-symmetry does not derive the A-hat carrier q^{1/2}-q^{-1/2}'
 status: todo
 type: task

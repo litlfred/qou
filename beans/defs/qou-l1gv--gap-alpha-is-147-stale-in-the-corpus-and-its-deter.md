@@ -1,5 +1,6 @@
 ---
 # qou-l1gv
+$schema: bean/1.0.0
 title: 'GAP: alpha* is 14.7% stale in the corpus and its determining producer cannot run'
 status: todo
 type: task

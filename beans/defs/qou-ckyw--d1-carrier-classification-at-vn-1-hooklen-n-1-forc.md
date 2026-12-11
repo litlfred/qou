@@ -1,5 +1,6 @@
 ---
 # qou-ckyw
+$schema: bean/1.0.0
 title: 'D1: carrier classification at v=n-1 — hookLen = n-1 forces two-corner (a,2,1^c) at (0,0), row (n) at (0,1), or column (1^n) at (1,0)'
 status: completed
 type: task

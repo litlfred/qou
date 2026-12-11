@@ -1,5 +1,6 @@
 ---
 # qou-vpj2
+$schema: bean/1.0.0
 title: 'Lean: bar-reflection grid selection — fixed classes = {1, q̃^{1/2}} (conj:schwinger closing question)'
 status: completed
 type: task

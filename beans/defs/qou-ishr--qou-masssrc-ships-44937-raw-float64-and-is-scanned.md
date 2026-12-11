@@ -1,5 +1,6 @@
 ---
 # qou-ishr
+$schema: bean/1.0.0
 title: qou-mass/src ships 44,937 raw float64 and is scanned by no ratchet — 97.7% from one producer
 status: completed
 type: task

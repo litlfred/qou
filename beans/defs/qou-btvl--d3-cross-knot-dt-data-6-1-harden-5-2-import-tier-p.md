@@ -1,5 +1,6 @@
 ---
 # qou-btvl
+$schema: bean/1.0.0
 title: 'D3: cross-knot DT data — 6_1 + harden 5_2 (import tier; parent qou-rtec)'
 status: completed
 type: task

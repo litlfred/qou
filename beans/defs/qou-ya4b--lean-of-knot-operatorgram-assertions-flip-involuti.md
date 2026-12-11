@@ -1,5 +1,6 @@
 ---
 # qou-ya4b
+$schema: bean/1.0.0
 title: 'Lean of knot-operator/Gram assertions: flip involution + decay=ghost, indefinite Gram'
 status: completed
 type: task

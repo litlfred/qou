@@ -1,5 +1,6 @@
 ---
 # qou-s39m
+$schema: bean/1.0.0
 title: 'conj:crossing-graded-mass-expansion: xi -> +inf in the classical limit; the block is wrong as written'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3oz7
+$schema: bean/1.0.0
 title: 'S2: q-integer perturbation — [k]_{1−ε} − k is infinitesimal for fixed k (sorry-free)'
 status: completed
 type: task

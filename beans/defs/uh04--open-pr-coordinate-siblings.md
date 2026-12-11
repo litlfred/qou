@@ -1,5 +1,6 @@
 ---
 # uh04
+$schema: bean/1.0.0
 title: Open PR + coordinate siblings
 status: completed
 type: task

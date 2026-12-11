@@ -1,5 +1,6 @@
 ---
 # qou-fm7s
+$schema: bean/1.0.0
 title: 'NS vector 1: geometric depletion (Constantin–Fefferman) mapped to the QOU direction/Levi field'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-egvf
+$schema: bean/1.0.0
 title: 'closed form: W(q) = tr_M((σ₁σ₂)⁵) in H₃(q) — the weak-vertex form factor, Wedderburn-derived under convention D'
 status: completed
 type: task

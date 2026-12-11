@@ -1,5 +1,6 @@
 ---
 # qou-8mgu
+$schema: bean/1.0.0
 title: 'Phase 2: Write §1 A₂ root system from three-strand braiding'
 status: completed
 type: task

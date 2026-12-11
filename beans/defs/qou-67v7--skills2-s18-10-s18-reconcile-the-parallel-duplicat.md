@@ -1,5 +1,6 @@
 ---
 # qou-67v7
+$schema: bean/1.0.0
 title: '[SKILLS2 S18] Reconcile the "parallel duplication OK" ruling against f-a duplicate detection'
 status: todo
 type: feature

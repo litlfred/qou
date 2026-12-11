@@ -1,5 +1,6 @@
 ---
 # qou-zlr6
+$schema: bean/1.0.0
 title: Cite 0903.2472v1.pdf at qou:QOU.QBeta.StateIntegralRecursionLattice
 status: completed
 pr: 8289

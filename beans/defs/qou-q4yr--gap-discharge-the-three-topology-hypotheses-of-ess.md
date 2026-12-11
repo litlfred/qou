@@ -1,5 +1,6 @@
 ---
 # qou-q4yr
+$schema: bean/1.0.0
 title: 'GAP: discharge the three topology hypotheses of EssentialSeparatingLinkCount'
 status: todo
 type: task

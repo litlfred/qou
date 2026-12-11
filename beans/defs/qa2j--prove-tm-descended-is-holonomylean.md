@@ -1,5 +1,6 @@
 ---
 # qa2j
+$schema: bean/1.0.0
 title: Prove tm_descended_is_holonomy.lean
 status: completed
 type: task

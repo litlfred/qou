@@ -1,5 +1,6 @@
 ---
 # qou-83o7
+$schema: bean/1.0.0
 title: Remark interpreting the-dilogarithm-function-514sniwxl7.pdf at content/quantum-observable-univers…
 status: completed
 type: task

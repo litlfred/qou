@@ -1,5 +1,6 @@
 ---
 # qou-yaqm
+$schema: bean/1.0.0
 title: 'BUG: hecke offset drops generator sign in load_atom_braids (delta_lambda_jsj_phase3)'
 status: completed
 pr: 8849

@@ -1,5 +1,6 @@
 ---
 # qou-0hu2
+$schema: bean/1.0.0
 title: 15 stalled PRs carry live unlanded work — needs per-PR disposition (not supersession)
 status: scrapped
 type: task

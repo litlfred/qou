@@ -1,5 +1,6 @@
 ---
 # dgpe
+$schema: bean/1.0.0
 title: 'Tier E: orphan witnesses — producer missing from disk'
 status: scrapped
 type: task

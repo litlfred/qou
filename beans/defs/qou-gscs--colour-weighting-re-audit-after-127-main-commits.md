@@ -1,5 +1,6 @@
 ---
 # qou-gscs
+$schema: bean/1.0.0
 title: Colour-weighting re-audit after 127 main commits
 status: completed
 type: task

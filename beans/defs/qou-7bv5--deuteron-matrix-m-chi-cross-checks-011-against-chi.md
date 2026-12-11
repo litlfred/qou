@@ -1,5 +1,6 @@
 ---
 # qou-7bv5
+$schema: bean/1.0.0
 title: Deuteron matrix-M chi cross-checks 0/11 against chi_q_via_gp; helium-3 is 30/30
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ophe
+$schema: bean/1.0.0
 title: Remark interpreting [kucharski-reineke-stosic-sulkowski2017] at prop:stokes-dt-bps-bridge
 status: completed
 type: task

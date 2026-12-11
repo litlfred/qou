@@ -1,5 +1,6 @@
 ---
 # qou-q6jg
+$schema: bean/1.0.0
 title: Cite 0305275v1.pdf at rem:knot-complement-group
 status: completed
 type: task

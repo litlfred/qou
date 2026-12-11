@@ -1,5 +1,6 @@
 ---
 # qou-cc4t
+$schema: bean/1.0.0
 title: Remark interpreting 1203.6551v1.pdf at folio/quantum-observable-universe/information-theory/qua…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xipk
+$schema: bean/1.0.0
 title: 'Step-2 B: Picard-Lefschetz classical shadow of the colour cubic (probe + Lean)'
 status: completed
 type: task

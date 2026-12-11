@@ -1,5 +1,6 @@
 ---
 # qou-7ot6
+$schema: bean/1.0.0
 title: 'GAP: drain the 443 source sites carrying a stale CODATA edition'
 status: completed
 type: task

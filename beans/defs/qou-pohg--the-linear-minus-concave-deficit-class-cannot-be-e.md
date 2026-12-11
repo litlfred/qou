@@ -1,5 +1,6 @@
 ---
 # qou-pohg
+$schema: bean/1.0.0
 title: 'The linear-minus-concave-deficit class cannot be excluded by three points: it is convexity restated'
 status: completed
 type: task

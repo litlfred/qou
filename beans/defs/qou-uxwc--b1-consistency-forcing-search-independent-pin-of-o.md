@@ -1,5 +1,6 @@
 ---
 # qou-uxwc
+$schema: bean/1.0.0
 title: 'B1: consistency-forcing search — independent pin of order-u2 Im normalization vs the two conventions (parent qou-yh67)'
 status: completed
 type: task

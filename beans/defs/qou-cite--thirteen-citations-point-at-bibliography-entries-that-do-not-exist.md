@@ -1,5 +1,6 @@
 ---
 # qou-cite
+$schema: bean/1.0.0
 title: 13 citations point at bibliography entries that do not exist — the check had never run
 status: completed
 type: bug

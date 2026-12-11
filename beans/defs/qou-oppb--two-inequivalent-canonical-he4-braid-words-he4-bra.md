@@ -1,5 +1,6 @@
 ---
 # qou-oppb
+$schema: bean/1.0.0
 title: 'Two inequivalent canonical-He4 braid words: he4_braid_canonical vs atom_braid_word_3A'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m3xr
+$schema: bean/1.0.0
 title: Prove YoungTableauStandard.sum_dimSYT_eq_involution
 status: completed
 type: task

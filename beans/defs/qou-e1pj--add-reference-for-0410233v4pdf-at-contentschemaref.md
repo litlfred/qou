@@ -1,5 +1,6 @@
 ---
 # qou-e1pj
+$schema: bean/1.0.0
 title: Add reference for 0410233v4.pdf at content/schema/references.ts (new id, e.g. purcell2008cusp), c…
 status: completed
 type: task

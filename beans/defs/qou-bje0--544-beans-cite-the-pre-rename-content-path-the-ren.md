@@ -1,11 +1,12 @@
 ---
 # qou-bje0
+$schema: bean/1.0.0
 title: 544 beans cite the pre-rename content/ path; the rename bean closed without sweeping them
-status: todo
+status: scrapped
 type: task
 priority: normal
 created_at: 2026-10-11T07:33:48Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T18:30:00Z
 parent: qou-n4r9
 ---
 
@@ -186,3 +187,6 @@ depends on.
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Unchanged: only the 789-path question remains, which this bean already recommends leaving. Nothing depends on it.
+
+## 2026-12-07 — scrapped (owner)
+Owner card 2026-12-07 18:14:59Z, verbatim option "Yes, all of them" on "Go ahead with the remaining cat-harness migration recommendations?" (thread "Finish the cat-harness migration", session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se; recorded in docs/coordination/owner-rulings.md, qou#13033). Only the 789-path question remained, and this bean already recommended leaving them: they are historical records and bean prose no tool reads.

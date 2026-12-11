@@ -1,5 +1,6 @@
 ---
 # qou-zexs
+$schema: bean/1.0.0
 title: 'Infra: Bourbaki parabolic coset lifting lemma conditional on exchange (Mathlib-gap isolation)'
 status: completed
 type: task

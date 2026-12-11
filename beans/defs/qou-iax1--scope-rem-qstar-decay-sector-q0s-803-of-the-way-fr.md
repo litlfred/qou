@@ -1,5 +1,6 @@
 ---
 # qou-iax1
+$schema: bean/1.0.0
 title: 'SCOPE: rem-qstar-decay-sector-q0''s ''80.3% of the way from proton to muon'' is convention-C; under D q* leaves the anchor interval entirely'
 status: completed
 type: task

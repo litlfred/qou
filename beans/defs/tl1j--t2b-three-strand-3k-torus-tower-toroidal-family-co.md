@@ -1,5 +1,6 @@
 ---
 # tl1j
+$schema: bean/1.0.0
 title: 'T2b: three-strand (3,k) torus tower toroidal family + color winding'
 status: completed
 type: task

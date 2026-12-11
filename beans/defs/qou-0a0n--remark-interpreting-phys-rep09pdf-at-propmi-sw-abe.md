@@ -1,5 +1,6 @@
 ---
 # qou-0a0n
+$schema: bean/1.0.0
 title: Remark interpreting phys-rep09.pdf at prop:mi-sw-abelianisation
 status: completed
 pr: 8445

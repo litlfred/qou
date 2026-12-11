@@ -1,5 +1,6 @@
 ---
 # qou-v8qx
+$schema: bean/1.0.0
 title: w_3 second base case via the ramified double cover (adjoin q^1/2, x^1/2) — the one route nothing excludes
 status: todo
 pr: 8199

@@ -1,5 +1,6 @@
 ---
 # qou-5lw7
+$schema: bean/1.0.0
 title: 'raw-float64: 1712 payload floats across 18 producers — scope, classification, and why it is not a serialization sweep'
 status: todo
 type: task

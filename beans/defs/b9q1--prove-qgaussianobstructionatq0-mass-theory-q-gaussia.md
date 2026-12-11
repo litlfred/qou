@@ -1,5 +1,6 @@
 ---
 # b9q1
+$schema: bean/1.0.0
 title: 'Prove qGaussianObstructionAtQ0 (mass-theory/q-gaussian-obstruction-at-q0.lean:29)'
 status: completed
 type: task

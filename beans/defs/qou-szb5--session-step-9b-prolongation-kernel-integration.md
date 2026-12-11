@@ -1,5 +1,6 @@
 ---
 # qou-szb5
+$schema: bean/1.0.0
 title: 'Session: Step 9b Prolongation Kernel Integration'
 status: scrapped
 type: epic

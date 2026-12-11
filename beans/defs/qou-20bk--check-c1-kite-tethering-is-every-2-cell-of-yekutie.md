@@ -1,5 +1,6 @@
 ---
 # qou-20bk
+$schema: bean/1.0.0
 title: 'Check C1: kite tethering — is every 2-cell of Yekutieli''s multiplicative integral a basepoint-tethered (pair-local) object, with the balloon the first 3-body object?'
 status: completed
 type: task

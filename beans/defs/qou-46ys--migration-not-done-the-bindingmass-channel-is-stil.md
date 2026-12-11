@@ -1,5 +1,6 @@
 ---
 # qou-46ys
+$schema: bean/1.0.0
 title: 'MIGRATION NOT DONE: the binding/mass channel is still convention C while the decay channel is on D'
 status: completed
 type: task

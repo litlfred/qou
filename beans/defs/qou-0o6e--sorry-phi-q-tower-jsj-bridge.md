@@ -1,5 +1,6 @@
 ---
 # qou-0o6e
+$schema: bean/1.0.0
 title: 'Sorry: phi_q_tower_jsj_bridge'
 status: completed
 type: task

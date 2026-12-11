@@ -1,5 +1,6 @@
 ---
 # qou-cxon
+$schema: bean/1.0.0
 title: 'ADJUDICATED (qou-iayk): the D(u) closed-form law is convention-C by construction and must be re-derived in D'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ghum
+$schema: bean/1.0.0
 title: '[CONTENT C3] (platform, cat-harness): computation.consumers, and nested unknown-field reporting'
 status: todo
 type: feature

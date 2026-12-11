@@ -1,5 +1,6 @@
 ---
 # qou-siin
+$schema: bean/1.0.0
 title: 'Pull through Solleveld: affine-Hecke HH is nonzero in higher degrees, and nothing cites it'
 status: todo
 type: task

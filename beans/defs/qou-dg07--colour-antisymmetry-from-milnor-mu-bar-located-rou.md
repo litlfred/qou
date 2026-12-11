@@ -1,5 +1,6 @@
 ---
 # qou-dg07
+$schema: bean/1.0.0
 title: 'Colour antisymmetry from Milnor mu-bar: located route for eightfold items 4 and 7, gap is one identification'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-26f2
+$schema: bean/1.0.0
 title: 266 witness assertions compare an expression to itself and pass by construction
 status: todo
 type: task

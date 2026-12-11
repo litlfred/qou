@@ -1,5 +1,6 @@
 ---
 # b9z8
+$schema: bean/1.0.0
 title: 'Prove qPoch_seven_eq_eight (zeta8-witness-level2-su2.lean:68)'
 status: completed
 type: task

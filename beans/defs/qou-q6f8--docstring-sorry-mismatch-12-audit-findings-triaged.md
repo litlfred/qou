@@ -1,5 +1,6 @@
 ---
 # qou-q6f8
+$schema: bean/1.0.0
 title: 'docstring-sorry-mismatch: 12 audit findings triaged, one tripwire fired'
 status: completed
 type: task

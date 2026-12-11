@@ -1,5 +1,6 @@
 ---
 # qou-j3bs
+$schema: bean/1.0.0
 title: 'MAGNITUDE ATTACK B: super-pairwise extensive term - measure what shape closes R/A = B_AME/A - 2.998 across A=2..238'
 status: todo
 pr: 8306

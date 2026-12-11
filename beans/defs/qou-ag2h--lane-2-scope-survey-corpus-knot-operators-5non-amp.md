@@ -1,5 +1,6 @@
 ---
 # qou-ag2h
+$schema: bean/1.0.0
 title: 'Lane 2 SCOPE: survey corpus knot operators (5₂/non-amphichiral, recurrence kernel, θ eigenvalues)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hkab
+$schema: bean/1.0.0
 title: 'Odd-A near-regular bond graphs at A = 5, 7: test the ±3 staggering prediction'
 status: todo
 type: task

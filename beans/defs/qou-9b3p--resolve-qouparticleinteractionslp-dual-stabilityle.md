@@ -1,5 +1,6 @@
 ---
 # qou-9b3p
+$schema: bean/1.0.0
 title: Resolve QOU/ParticleInteractions/lp_dual_stability.lean sorries
 status: completed
 type: task

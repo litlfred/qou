@@ -1,5 +1,6 @@
 ---
 # qou-pa4q
+$schema: bean/1.0.0
 title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downstream impact recorded)'
 status: todo
 type: task

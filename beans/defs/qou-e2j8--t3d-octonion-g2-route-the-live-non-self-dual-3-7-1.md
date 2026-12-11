@@ -1,5 +1,6 @@
 ---
 # qou-e2j8
+$schema: bean/1.0.0
 title: 'T3d: octonion G2 route -- the live non-self-dual 3 (7 = 1+3+3bar)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 9fnm
+$schema: bean/1.0.0
 title: 'c3^even measurement: Hoefsmit Stage-B order-u^3 extension (1jrh unblock)'
 status: completed
 type: task

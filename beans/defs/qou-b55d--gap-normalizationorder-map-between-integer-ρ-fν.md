@@ -1,5 +1,6 @@
 ---
 # qou-b55d
+$schema: bean/1.0.0
 title: 'GAP: normalization/order map between integer ρ_F=ν_SDP and non-integer √-torsion τ_adj (Kashaev density identification tension, bean qou-iyf6 A)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k4ud
+$schema: bean/1.0.0
 title: 'FRONTIER A: Δ_λ MAGNITUDE assembly — sign done (valuation); is |Δ_λ|=dim_λ closed-form? tr(g_ρ)→B wiring'
 status: todo
 type: task

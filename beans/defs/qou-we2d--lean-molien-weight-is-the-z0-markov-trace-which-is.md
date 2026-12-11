@@ -1,5 +1,6 @@
 ---
 # qou-we2d
+$schema: bean/1.0.0
 title: 'Lean: Molien weight is the z=0 Markov trace, which is the symmetrising trace'
 status: completed
 type: task

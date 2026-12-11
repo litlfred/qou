@@ -1,5 +1,6 @@
 ---
 # qou-ml0e
+$schema: bean/1.0.0
 title: 'Infra: IwahoriHecke + Specht modules in Mathlib'
 status: scrapped
 type: task

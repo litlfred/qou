@@ -1,5 +1,6 @@
 ---
 # qou-n7ue
+$schema: bean/1.0.0
 title: Two in-scope producers CRASH and cannot be regenerated — and one crashes only when it has a finding to report
 status: completed
 type: task

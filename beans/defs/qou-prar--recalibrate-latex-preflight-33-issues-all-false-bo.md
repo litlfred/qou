@@ -1,5 +1,6 @@
 ---
 # qou-prar
+$schema: bean/1.0.0
 title: Recalibrate latex-preflight — 33 issues, all false, both real aborts missed
 status: completed
 type: task

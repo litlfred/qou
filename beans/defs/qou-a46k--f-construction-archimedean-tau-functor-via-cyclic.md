@@ -1,5 +1,6 @@
 ---
 # qou-a46k
+$schema: bean/1.0.0
 title: 'F-construction: archimedean tau-functor via cyclic-cover monodromy (McMullen route)'
 status: completed
 type: epic

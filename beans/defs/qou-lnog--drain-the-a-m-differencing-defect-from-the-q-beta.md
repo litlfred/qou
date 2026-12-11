@@ -1,5 +1,6 @@
 ---
 # qou-lnog
+$schema: bean/1.0.0
 title: Drain the a_m-differencing defect from the Q_beta Habiro-element cluster
 status: completed
 type: task

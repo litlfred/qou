@@ -1,5 +1,6 @@
 ---
 # qou-jqla
+$schema: bean/1.0.0
 title: 'Witness prose contradicts witness data: su4-connected-1111-magnitude and b4-framework-connected-cumulant-deficit carry hardcoded convention-C-era verdict strings'
 status: completed
 type: task

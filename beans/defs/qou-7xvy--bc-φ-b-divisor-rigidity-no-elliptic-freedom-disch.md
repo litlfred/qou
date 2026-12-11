@@ -1,5 +1,6 @@
 ---
 # qou-7xvy
+$schema: bean/1.0.0
 title: 'b/c: Φ_b divisor rigidity (no elliptic freedom) — discharge hr_entire via PhiBProd'
 status: todo
 type: task

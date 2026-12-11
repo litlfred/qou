@@ -1,5 +1,6 @@
 ---
 # qou-4r5y
+$schema: bean/1.0.0
 title: 'AUDIT: LWC-2 namespace sweep (22728b8801) touched 20+ Lean files; 2 confirmed breaks (ext_toSsyt, Partition.*) — audit the rest for stripped type-name prefixes'
 status: completed
 type: task

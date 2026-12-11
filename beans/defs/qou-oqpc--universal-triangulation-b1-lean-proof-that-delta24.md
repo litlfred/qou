@@ -1,5 +1,6 @@
 ---
 # qou-oqpc
+$schema: bean/1.0.0
 title: 'Universal triangulation B1: Lean proof that Delta(2,4,5) traces lie in Z[phi]'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0z4i
+$schema: bean/1.0.0
 title: 'GAP: AGENTS.md L1 row states 65/50 dps; live default is 70/60'
 status: completed
 type: task

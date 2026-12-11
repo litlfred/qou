@@ -1,5 +1,6 @@
 ---
 # qou-oomz
+$schema: bean/1.0.0
 title: 'Triage PR #8134: Braid closure: what it cannot see (commutator span), two-step split, cheat-sheet'
 status: completed
 type: task

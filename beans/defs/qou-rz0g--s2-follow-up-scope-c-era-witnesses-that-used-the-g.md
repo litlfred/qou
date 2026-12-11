@@ -1,5 +1,6 @@
 ---
 # qou-rz0g
+$schema: bean/1.0.0
 title: 'S2 follow-up: scope C-era witnesses that used the Gram inverse'
 status: todo
 pr: 8359

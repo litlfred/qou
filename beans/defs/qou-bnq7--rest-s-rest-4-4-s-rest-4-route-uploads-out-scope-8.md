@@ -1,14 +1,15 @@
 ---
 # qou-bnq7
+$schema: bean/1.0.0
 title: '[REST S-REST-4] Route uploads/ out'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - rest
 created_at: 2026-10-04T16:35:59Z
-updated_at: 2026-11-29T10:28:04Z
+updated_at: 2026-12-07T16:10:00Z
 parent: qou-n4r9
 ---
 
@@ -40,3 +41,6 @@ Traced every PDF that was in `uploads/` on 2026-10-04 (40 files):
 
 ## 2026-11-29 — owner card: destination is qou-private
 Owner tapped "Yes, qou-private" (thread "Drain the stability epic"). The 8 agentic-SE / MCDM PDFs go to litlfred/qou-private, as with the 11-25 rulings; done-when is restated as: PDFs in qou-private, listed in uploads/PDFS-IN-QOU-PRIVATE.md.
+
+## 2026-12-07 — moved to qou-private (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+None of the 10 files removed in a0fbe79bf0 were in qou-private (checked by path through the API). All 10 (the bean said 8; the commit removed 10) were pushed to litlfred/qou-private#9, each git blob sha verified equal to the removed qou blob. qou#12948 lists them in uploads/PDFS-IN-QOU-PRIVATE.md. Close when both merge.

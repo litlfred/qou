@@ -1,5 +1,6 @@
 ---
 # 2s3s
+$schema: bean/1.0.0
 title: Credit existing sorry-free Lean for prop:isovector-chiral-residue (checker false-negative)
 status: completed
 type: task

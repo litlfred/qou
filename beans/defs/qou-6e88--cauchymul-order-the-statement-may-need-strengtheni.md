@@ -1,5 +1,6 @@
 ---
 # qou-6e88
+$schema: bean/1.0.0
 title: 'cauchyMul_order: the statement may need strengthening before it is provable'
 status: scrapped
 type: task

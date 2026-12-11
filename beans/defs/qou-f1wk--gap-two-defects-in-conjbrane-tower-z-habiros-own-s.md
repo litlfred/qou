@@ -1,5 +1,6 @@
 ---
 # qou-f1wk
+$schema: bean/1.0.0
 title: 'GAP: two defects in conj:brane-tower-z-habiro''s own STATEMENT — the cyclotomic projection is undefined at generic eigenvalues, and the dimensionless-to-MeV map is unspecified'
 status: todo
 type: task

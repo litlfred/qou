@@ -1,5 +1,6 @@
 ---
 # qou-qs4c
+$schema: bean/1.0.0
 title: Relations among colour x spin x flavour x chirality x momentum; settle the colour channel
 status: todo
 type: task

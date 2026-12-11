@@ -1,11 +1,12 @@
 ---
 # qou-80x0
+$schema: bean/1.0.0
 title: 'S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T15:36:29Z
-updated_at: 2026-11-29T10:23:38Z
+updated_at: 2026-12-07T23:30:03Z
 parent: qou-y2o9
 ---
 
@@ -22,3 +23,5 @@ ROUTE: research child; final heads to merge manager session_01EucfRm2khmNLbMgiuT
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-07: named as tracking bean of conj:photon-stopping-depth (result-completeness conjecture-untracked) by claude/bring-surface-drain-2026-12-07.

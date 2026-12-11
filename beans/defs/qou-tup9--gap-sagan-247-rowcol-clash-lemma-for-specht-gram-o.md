@@ -1,5 +1,6 @@
 ---
 # qou-tup9
+$schema: bean/1.0.0
 title: 'GAP: Sagan 2.4.7 row/col clash lemma for specht_gram_orthogonal'
 status: completed
 type: task

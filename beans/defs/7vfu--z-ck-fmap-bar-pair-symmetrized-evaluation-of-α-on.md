@@ -1,5 +1,6 @@
 ---
 # 7vfu
+$schema: bean/1.0.0
 title: 'z-ck-fmap: bar-pair symmetrized evaluation of α₁ on the golden locus (T1)'
 status: completed
 type: task

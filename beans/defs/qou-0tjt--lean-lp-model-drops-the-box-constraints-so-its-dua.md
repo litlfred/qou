@@ -1,5 +1,6 @@
 ---
 # qou-0tjt
+$schema: bean/1.0.0
 title: Lean LP model drops the box constraints, so its dual is an equality not an inequality
 status: completed
 type: bug

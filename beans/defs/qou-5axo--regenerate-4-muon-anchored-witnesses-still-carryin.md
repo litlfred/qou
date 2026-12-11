@@ -1,5 +1,6 @@
 ---
 # qou-5axo
+$schema: bean/1.0.0
 title: Regenerate 4 muon-anchored witnesses still carrying the proton-y_lambda straddle
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b9xt
+$schema: bean/1.0.0
 title: Inventory open conjectures, GAP beans, and where symbolic forms are assumed rather than derived
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-awxv
+$schema: bean/1.0.0
 title: 'PR #9180: CFT/holography review — Frobenius tower, Jones index, charge Cartan; next L_cal route 1'
 status: completed
 type: task

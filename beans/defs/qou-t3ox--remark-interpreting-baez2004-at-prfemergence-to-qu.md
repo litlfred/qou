@@ -1,5 +1,6 @@
 ---
 # qou-t3ox
+$schema: bean/1.0.0
 title: Remark interpreting [baez2004] at prf:emergence-to-quantum-flat
 status: completed
 type: task

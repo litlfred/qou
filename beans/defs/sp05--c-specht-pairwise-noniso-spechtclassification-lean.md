@@ -1,5 +1,6 @@
 ---
 # sp05
+$schema: bean/1.0.0
 title: 'C: specht_pairwise_noniso (SpechtClassification.lean:414) — distinct shapes non-isomorphic'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vdvT
+$schema: bean/1.0.0
 title: 'Extend one_loop_torsion.py to general peripheral curves, and test the a-twisted Whitehead chains'
 status: completed
 type: task

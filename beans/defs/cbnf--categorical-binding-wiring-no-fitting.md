@@ -1,5 +1,6 @@
 ---
 # cbnf
+$schema: bean/1.0.0
 title: Categorical binding wiring (NO fitting) — derive (1+q)/2, not a 7th Δ_λ ansatz
 status: completed
 type: task

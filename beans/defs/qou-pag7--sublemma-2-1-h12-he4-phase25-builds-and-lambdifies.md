@@ -1,5 +1,6 @@
 ---
 # qou-pag7
+$schema: bean/1.0.0
 title: sublemma_2_1_h12_he4_phase25 builds and lambdifies all 77 H12 reps to read 77 integers — 67 h of work for a hook-length formula
 status: completed
 type: bug

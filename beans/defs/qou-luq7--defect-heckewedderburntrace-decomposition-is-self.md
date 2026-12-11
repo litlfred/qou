@@ -1,13 +1,14 @@
 ---
 # qou-luq7
+$schema: bean/1.0.0
 title: 'DEFECT: Hecke/Wedderburn.trace_decomposition is SELF-ASSUMING -- tr_M = sum y_lambda chi_lambda is a class FIELD, and the class has no instance'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T18:03:43Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-59vq
 ---
 
@@ -361,3 +362,6 @@ formalisation" -- that was wrong too, and for the same reason.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-30: "beans(qou-luq7): item 2 closed — blockDim computed, y_lambda determined"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: `QOU.Hecke.WedderburnDecomp` (BraidKnotOctonion/Wedderburn.lean) has no `trace_decomp` field; `trace_decomposition` is derived from `complete` + `block_scaling` (PR #5710), `chi_lambda` is computed from a block representation, and `blockDim` is the hook-length dimension. The instance question is bean qou-hah4.

@@ -1,5 +1,6 @@
 ---
 # qou-evxz
+$schema: bean/1.0.0
 title: '[CONTENT C2] Shim conformance'
 status: completed
 type: feature

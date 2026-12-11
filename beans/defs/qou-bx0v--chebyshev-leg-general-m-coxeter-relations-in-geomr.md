@@ -1,5 +1,6 @@
 ---
 # qou-bx0v
+$schema: bean/1.0.0
 title: 'Chebyshev leg: general-m Coxeter relations in geomRep — full simple_ne'
 status: completed
 type: task

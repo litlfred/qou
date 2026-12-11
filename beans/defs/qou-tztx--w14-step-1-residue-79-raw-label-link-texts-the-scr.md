@@ -1,5 +1,6 @@
 ---
 # qou-tztx
+$schema: bean/1.0.0
 title: 'W14 step-1 residue: 79 raw-label link texts the script skipped'
 status: completed
 type: task

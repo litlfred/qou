@@ -1,11 +1,12 @@
 ---
 # qou-ufju
+$schema: bean/1.0.0
 title: 'UI and site presentation'
 status: in-progress
 type: milestone
 priority: high
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-11T14:45:00Z
 ---
 
 Owner, 2026-12-03 (relayed by the coordinator), verbatim: "there are also some UI issues that needed to be take care of. maybe collected into new milestone".
@@ -16,3 +17,18 @@ Platform items (CSS, navbar, contents card) go to the platform repo that owns th
 
 Inventory: /mnt/project-files/ui-milestone/inventory.md (project files, ui-milestone/).
 Built by session_0151ZZJy1AVkFZ7kVUxgipSw.
+
+## 2026-12-11: scope widened to the whole qou site
+
+Owner card tap (2026-12-11 14:25Z, project thread "Plan the UI milestone"): "The qou site (all of it)" on "Which UI should the UI milestone cover?". The milestone now covers navigation, block and KG pages, the Lean viewer, paper pages, previews and the PDF, not only the Dec 1 screenshot items.
+
+Still open from the first round: qou-nnct ("not proved here" -> pending + link), qou-wwb2 (intro jargon), qou-xjkq (SM comparison as narrative). qou-lcr2 (lean-cache-restore) is tooling, not UI; it stays listed here only until it closes.
+
+New children, in suggested order:
+1. qou-uist: site and PDF status on the site (PDF red since 13:48Z Dec 11; root cause in qou-h0v1).
+2. qou-uivm: navigation by MEQOU volumes, README contents generated (after #13378 and SM-1).
+3. qou-uiln: Lean viewer status chips, human statement beside Lean, two-way links.
+4. qou-uipv: previews used for every content PR the owner reviews.
+5. qou-uimb: phone layout.
+6. qou-uirq: render QA ratchet on the built site (absorbs qou-k8q6, qou-h59j checks).
+7. qou-uipl: per-paper Lean overview pages (mockup to the owner first).

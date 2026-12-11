@@ -1,5 +1,6 @@
 ---
 # qou-8318
+$schema: bean/1.0.0
 title: 'Constructive 3: drain 87 base-ring warnings (gratuitous R/C on algebraic side)'
 status: completed
 type: task

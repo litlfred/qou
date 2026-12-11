@@ -1,5 +1,6 @@
 ---
 # qou-3c2j
+$schema: bean/1.0.0
 title: 'W1: labelling bijection — blocks of the abstract Wedderburn split <-> PartitionIndex n (uses specht_isSimple + specht_exhausts_irreducibles + spechtIso_imp_dom_both, all now closed)'
 status: completed
 type: task

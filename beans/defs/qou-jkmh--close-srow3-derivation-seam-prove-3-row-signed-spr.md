@@ -1,5 +1,6 @@
 ---
 # qou-jkmh
+$schema: bean/1.0.0
 title: 'Close sRow3 Derivation Seam: Prove >=3-Row Signed Springer-Dimension Table from Frame-Robinson-Thrall Hook-Length dimHLF & nStatList in Lean'
 status: completed
 type: task

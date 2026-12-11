@@ -1,5 +1,6 @@
 ---
 # qou-avt5
+$schema: bean/1.0.0
 title: 'FLAG: two H_3 "neutron minus proton" elements differ 39% at the substrate, with no disambiguation row'
 status: completed
 type: task

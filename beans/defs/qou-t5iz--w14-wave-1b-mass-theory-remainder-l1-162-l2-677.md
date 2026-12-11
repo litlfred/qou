@@ -1,5 +1,6 @@
 ---
 # qou-t5iz
+$schema: bean/1.0.0
 title: 'W14 wave 1b: mass-theory remainder (L1 162, L2 677)'
 status: todo
 type: task

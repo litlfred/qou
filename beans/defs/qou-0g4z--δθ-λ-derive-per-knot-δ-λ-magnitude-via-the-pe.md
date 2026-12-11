@@ -1,5 +1,6 @@
 ---
 # qou-0g4z
+$schema: bean/1.0.0
 title: 'Δθ_λ: derive per-knot Δ_λ magnitude via the per-vertex q-Reeb eigenphase (surviving qou-3q7t lead)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7ga7
+$schema: bean/1.0.0
 title: 'P1: RSK correspondence'
 status: scrapped
 type: task

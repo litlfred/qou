@@ -1,5 +1,6 @@
 ---
 # qou-3bu9
+$schema: bean/1.0.0
 title: 'Foreground: convention-D re-derivation of H3 gram matrix'
 status: completed
 type: task

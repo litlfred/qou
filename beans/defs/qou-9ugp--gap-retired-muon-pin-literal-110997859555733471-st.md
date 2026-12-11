@@ -1,5 +1,6 @@
 ---
 # qou-9ugp
+$schema: bean/1.0.0
 title: 'GAP: retired muon pin literal 1.10997859555733471 still hardcoded in ~180 computations/ producers outside the alpha cluster — all unstamped, invisible to the qou-3f7a anchor drain'
 status: todo
 type: task

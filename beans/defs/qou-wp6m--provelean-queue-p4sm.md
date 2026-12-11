@@ -1,5 +1,6 @@
 ---
 # qou-wp6m
+$schema: bean/1.0.0
 title: PROVE(lean) queue (P4.SM)
 status: todo
 type: feature

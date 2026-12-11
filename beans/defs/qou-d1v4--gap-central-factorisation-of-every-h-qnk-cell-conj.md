@@ -1,5 +1,6 @@
 ---
 # qou-d1v4
+$schema: bean/1.0.0
 title: 'GAP: central factorisation of every H_q^(n,K) cell (conj:joint-galois-braid-action)'
 status: todo
 type: task

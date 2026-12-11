@@ -1,5 +1,6 @@
 ---
 # qou-kok7
+$schema: bean/1.0.0
 title: Formalize bond-frustration sign-change window κ∈(3/2,3) (Lean, sorry-free)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ny4j
+$schema: bean/1.0.0
 title: 'BUG: committed z in q-beta-spectral-bridge-table-data is 73.6 ppQ off'
 status: completed
 type: bug

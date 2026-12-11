@@ -1,5 +1,6 @@
 ---
 # qou-pnzy
+$schema: bean/1.0.0
 title: Canonical layered/veering triangulation of 3-braid closure-plus-axis complements from the Farey word
 status: todo
 type: task

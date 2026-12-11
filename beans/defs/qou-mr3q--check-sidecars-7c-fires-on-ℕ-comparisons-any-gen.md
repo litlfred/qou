@@ -1,5 +1,6 @@
 ---
 # qou-mr3q
+$schema: bean/1.0.0
 title: 'check-sidecars §7c fires on ℕ comparisons: any generic file with ≤ is flagged archimedean'
 status: completed
 type: task

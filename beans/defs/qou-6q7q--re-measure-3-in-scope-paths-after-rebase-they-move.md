@@ -1,5 +1,6 @@
 ---
 # qou-6q7q
+$schema: bean/1.0.0
 title: 'Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran'
 status: completed
 type: task

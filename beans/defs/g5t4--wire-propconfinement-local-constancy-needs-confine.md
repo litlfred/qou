@@ -1,5 +1,6 @@
 ---
 # g5t4
+$schema: bean/1.0.0
 title: 'Wire prop:confinement-local-constancy: needs confinement-level topology + shadow-price continuity formalization'
 status: todo
 type: task

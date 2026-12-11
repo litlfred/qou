@@ -1,5 +1,6 @@
 ---
 # qou-px38
+$schema: bean/1.0.0
 title: unified_iterative_correction_jet still carries the disproved sign gate (zero callers, so not changed)
 status: todo
 type: task

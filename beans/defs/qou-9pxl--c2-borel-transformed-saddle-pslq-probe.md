@@ -1,5 +1,6 @@
 ---
 # qou-9pxl
+$schema: bean/1.0.0
 title: C2 Borel-transformed saddle PSLQ probe
 status: completed
 type: task

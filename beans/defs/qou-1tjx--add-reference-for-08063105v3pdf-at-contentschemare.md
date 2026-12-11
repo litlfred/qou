@@ -1,5 +1,6 @@
 ---
 # qou-1tjx
+$schema: bean/1.0.0
 title: Add reference for 0806.3105v3.pdf at content/schema/references.ts
 status: completed
 type: task

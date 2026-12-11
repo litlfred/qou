@@ -1,5 +1,6 @@
 ---
 # qou-t2ht
+$schema: bean/1.0.0
 title: 'Two-route A_ω cross-pin probe (zeta_N face vs substrate face vs N_odd; coordinate #3805 first)'
 status: completed
 type: task

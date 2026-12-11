@@ -1,5 +1,6 @@
 ---
 # qou-6pns
+$schema: bean/1.0.0
 title: 'Prior-art positioning: octonionic colour and algebraic SM (Günaydin-Gürsey, Furey, Dubois-Violette-Todorov, Boyle)'
 status: completed
 type: task

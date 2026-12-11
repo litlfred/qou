@@ -1,5 +1,6 @@
 ---
 # qou-5bca
+$schema: bean/1.0.0
 title: Delete 8 already-ingested files from uploads/ (platform bean fgkb)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1bh0
+$schema: bean/1.0.0
 title: 'Iterate the Kennelly stellar refinement over a whole triangulation (multi-vertex Kron)'
 status: completed
 type: task

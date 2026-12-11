@@ -1,5 +1,6 @@
 ---
 # qou-z9hf
+$schema: bean/1.0.0
 title: Cross-check [hakimoglu-brown2025] at computations/probes/qbeta_fourone_habiro_tail_action_probe.py
 status: completed
 pr: 8298

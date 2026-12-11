@@ -1,5 +1,6 @@
 ---
 # qou-21oc
+$schema: bean/1.0.0
 title: 'Drop the UIC Pass-2 sign gate: enacted; the ungated total is ALSO wrong-signed'
 status: completed
 type: task

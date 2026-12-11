@@ -1,5 +1,6 @@
 ---
 # qou-e4eu
+$schema: bean/1.0.0
 title: '19 Lean -- Ref: keys resolve to nothing — 7 of them are not citations at all'
 status: completed
 type: bug

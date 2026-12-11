@@ -1,5 +1,6 @@
 ---
 # 989t
+$schema: bean/1.0.0
 title: 'Session: derive the D (1−h/2) binding dressing — Lean exact identity + bar-even smoothing argument'
 status: completed
 type: epic

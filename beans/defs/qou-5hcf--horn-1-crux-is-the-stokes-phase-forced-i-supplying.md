@@ -1,5 +1,6 @@
 ---
 # qou-5hcf
+$schema: bean/1.0.0
 title: 'Horn 1 (crux): is the Stokes phase forced ±i, supplying the Δ_λ chirality sign? StokesPhaseSign carrier; test vs mixed-sign target n=3(1+/2−),n=6(6+/5−). cf descent qou-yju0'
 status: todo
 type: task

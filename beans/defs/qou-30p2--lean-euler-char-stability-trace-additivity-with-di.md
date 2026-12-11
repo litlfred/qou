@@ -1,5 +1,6 @@
 ---
 # qou-30p2
+$schema: bean/1.0.0
 title: 'Lean: euler-char-stability trace additivity with dim_q(C_n)=0 hypothesis'
 status: todo
 type: task

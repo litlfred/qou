@@ -1,5 +1,6 @@
 ---
 # qou-p49y
+$schema: bean/1.0.0
 title: 'OPEN: derive genus-4 saturation (why the Bring bound picks genus exactly 4)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5pgl
+$schema: bean/1.0.0
 title: 'AUDIT: hecke_core.z flipped C->D under every importer — 8 files carry constants calibrated before it'
 status: completed
 type: task

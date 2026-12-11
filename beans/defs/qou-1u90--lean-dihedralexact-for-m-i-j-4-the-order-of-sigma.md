@@ -1,5 +1,6 @@
 ---
 # qou-1u90
+$schema: bean/1.0.0
 title: 'Lean: DihedralExact for M i j >= 4 — the order of sigma_i sigma_j'
 status: completed
 type: task

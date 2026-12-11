@@ -1,5 +1,6 @@
 ---
 # qou-0ms0
+$schema: bean/1.0.0
 title: 'KSEL2-ID follow-ups: Friedrichs atoms vs u=1 Jackson grid + Nevanlinna bar-reflection + Stieltjes-Wigert/q-Laguerre literature mapping (verified citations)'
 status: completed
 type: task

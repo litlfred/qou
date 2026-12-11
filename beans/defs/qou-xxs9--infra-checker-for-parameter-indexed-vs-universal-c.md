@@ -1,5 +1,6 @@
 ---
 # qou-xxs9
+$schema: bean/1.0.0
 title: 'INFRA: checker for parameter-indexed-vs-universal-closure conflation (4 instances in one session)'
 status: completed
 type: task

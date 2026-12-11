@@ -1,5 +1,6 @@
 ---
 # qou-b10e
+$schema: bean/1.0.0
 title: Resolve RSK identity sorries in YoungTableauStandard (branching and involution)
 status: completed
 type: feature

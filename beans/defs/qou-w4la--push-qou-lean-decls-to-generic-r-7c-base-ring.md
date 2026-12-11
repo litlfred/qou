@@ -1,5 +1,6 @@
 ---
 # qou-w4la
+$schema: bean/1.0.0
 title: Push QOU Lean decls to generic R (§7c base-ring)
 status: todo
 type: feature
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-03T13:40:00Z
+updated_at: 2026-12-07T03:47:41Z
 parent: qou-dk7p
 ---
 
@@ -33,3 +34,5 @@ Progress update (post-merge, 2026-12-01T20:22:32Z): HabiroAdicCutAndHahnTransser
 
 ## 2026-12-03 — measured (PR #10918, docs/audits/2026-12-03-dk7p-volume-baseRing-triage.md)
 base-ring-audit after a trial --shrink (not kept): 399 algebraic-side files above baseline (MassTheory 71, Nuclear 41, Observations 37, BraidsAndKnots 33, FluidDynamics 27, MathlibExt/Electrical 23). Baseline last changed 2026-12-02. --shrink + drain by directory is mechanical but belongs to the post-merge QA lane; not changed here.
+
+- **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):** StrongCP: Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension restated over CommRing R without fractions, per-theorem debt 12 → 0 (PR #12715 merged; PR #12733 with ThetaQcdFramingCp.IsPurePhase as bar x · x = 1, ColorSectorCPEven over CommRing; base-ring ThetaQcdFramingCp field-class 5 → 1).

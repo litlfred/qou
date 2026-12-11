@@ -1,5 +1,6 @@
 ---
 # qou-yq2u
+$schema: bean/1.0.0
 title: 'Bar-parity chip: sibling even/odd closed forms (BindingHyperbolicRecurrence, NaStokesKeystone)'
 status: completed
 type: task

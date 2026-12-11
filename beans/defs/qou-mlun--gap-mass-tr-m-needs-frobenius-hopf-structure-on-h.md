@@ -1,11 +1,12 @@
 ---
 # qou-mlun
+$schema: bean/1.0.0
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
 status: todo
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-04T08:06:21Z
+updated_at: 2026-12-07T08:30:00Z
 ---
 
 Pairing degenerate under D (exists_nonzero_wtrace_orthogonal); int_A = eps assumed never built; equality with |tr_M| unformalised; 'modulus = bar-even' sentence false (owner excision 2026-11-15), needs consent. Report C.
@@ -13,3 +14,11 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 
 
 2026-12-04 (commit 26bf9820a, PR #11213): steps 1-2 (quotient, nondegenerate trace) were already proved (MarkovTraceQuotient.lean, TraceQuotGeneric.lean). New BraidKnotOctonion/MarkovQuotientCounit.lean: wtrace_not_multiplicative; no_algHom_eq_quotTrace = Negative (b): trace on H_n/rad never a bialgebra counit (n>=2). singleLevelMass = Reading (definition). Proposed, not made: drop 'assume ∫_A = ε' from the block; consider demoting to definition. OPEN: rho(beta) onto Hecke carrier; H_n/rad ≅ TL_n by relations; any derivation of mass = trace.
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Not closable yet: 26bf9820a (MarkovQuotientCounit.lean) and 2e081f757 are on PR #11213, still OPEN with conflicts. The 'modulus = bar-even' excision needs the owner's consent (card posted in the thread).
+
+2026-12-05 (thread "Prove mass is |tr_M| and step-8 convergence", PR #11794): (1) STALE ITEM: "H_n/rad ≅ TL_n by relations" is already proved on main for every n (TLKernelThreshold.rad_eq_tlKernel_iff, TLKernelEquality, JimboKernelGeneric.tlTraceQuotEquiv); remove it from OPEN. (2) NEW: BraidKnotOctonion/MassAmplitudeCharacterisation.lean, sorry-free, standard axioms: any MarkovTraceFamily whose Jones normalisation survives positive stabilisation has z = z_D (forced) and equals wtrace, so |T.tr| = singleLevelMass. "Mass = |tr_M|" is now a theorem under named hypotheses M1-M5 (linear, normalised, Markov I, Markov II, link-invariant amplitude). OPEN (Reading, not closed): why mass is the modulus of a linear link-invariant amplitude; rho(beta) onto the Hecke carrier. Sibling #11741 holds the counit/Hopf front. Keep open.
+
+## 2026-12-07 — Wenzl-weight audit (thread "Write the Markov trace as weighted characters", branch claude/project-thread-b83pp0)
+The Markov trace as a Wenzl-weighted character sum is proved on main at every z: `SeminormalRep.ocneanuMarkovTraceEveryZ` (tr = wtraceW (ocneanuWeight q z)), uniqueness `eq_ocneanuWtrace_of_markov`, Wenzl lattice `ocneanuWeight_wenzlZ`, gl_d case `JimboGL.jimboTrace_eq_wenzl`. New on the branch (sorry-free, standard axioms, preregistered in docs/audits/2026-12-07-markov-row-weight-prereg.md): `RowColumnWeight.ocneanuWeight_row` [k]!·w_(k) = Π_{j<k}(1+zq[j]_{q²}), `ocneanuWeight_col` (z ↦ h−z), `wenzlWeight_row` (level d), and `CableSymmetriser.tr_symL_eq_rowWeight` tr(SymL 0 k) = [k+1]!·w_(k+1) on H_∞ at every z.
+Weights are explicit at every z (above), but the gap here is the Frobenius–Hopf structure and why mass is |tr|; the Wenzl weights do not address it. Keep open.

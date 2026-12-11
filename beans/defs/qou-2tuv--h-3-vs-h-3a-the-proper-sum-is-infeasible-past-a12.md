@@ -1,5 +1,6 @@
 ---
 # qou-2tuv
+$schema: bean/1.0.0
 title: 'H_3 vs H_{3A}: the proper sum is infeasible past A~12, so substitution cannot fix the heavy-atom rows'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:25:45Z
-updated_at: 2026-11-20T16:15:58Z
+updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
 ---
 
@@ -1721,3 +1722,24 @@ Key points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The rul
 - In the full-cross tower on A ≤ 12, the clipped binding is about 1e7 per nucleon. It comes from z²Φ_q(|V̂_pole·V̂_j|), which reaches the clip whenever the partner slot has V̂ = 1, as it does at every interface of the free word. So the tower binding is set by the 0.98 clip.
 - The exact alternatives are pole-free: ⟨P₋,ᵢ⟩ lies in [0.19, 0.31] for all Z ≤ 118. The O(A) evaluator is exact_atom_trace.py, and the Lean is #10479, #10482 and #10484.
 - **Correction (same day, #10485).** The clip finding above concerns the historical Φ_q form only. The paper's tower uses −Li₂^q(−x), which has no clip; on A ≤ 12 its binding is finite, 0.75–4.65 per nucleon.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Possible route around p(3A): `cable_chain` (PR #12649) factorises a chain of pieces glued along k-strand cables carrying an absorbing projector. If the atom word is such a chain, the H_{3A} sum becomes A local traces. Colour 3 is named gap 1 of that PR (needs the Hecke coset basis, `OcneanuExpectationHecke.cosetBasis`); colour 2 is proved. Tested first on the convention-D TL sweep under qou-sv7h.
+
+## 2026-12-07 — bean-scan cable route tested: does not apply (PR #12709)
+
+The `cable_chain` route matched for this bean assumed the atom word is a chain of fixed-width
+cable pieces. Tested under qou-sv7h (`computations/probes/cable_cut_rank/RESULTS.md`): for the
+sequential-capture (all-pairs) word the cut rank at the middle nucleon boundary grows with A
+(5 at A = 5, 10 at A = 6; 8 at A = 7, 8 on physical blocks), so no fixed-width cable cut exists.
+Not unblocked by this route.
+
+## 2026-12-07 — convention D removes the p(3A) wall; the gating pole is Φ_q-only (PR #10488)
+
+Probe `computations/probes/heavy_atoms/convention_d_tower_heavy_atoms.py` (owner's plan of 2026-11-29, rank 3).
+- Under convention D the H_{3A} slot volumes have an O(A) closed form (`_V_hat_3A_jones_wenzl_exact`), matching the character sum to 3.7e-16 at A ≤ 3. 56Fe, 208Pb and 238U run in seconds. The p(3A) wall in this bean's title applies only to the retired non-Markov weight schemes.
+- On D volumes the paper's tower (−Li₂^q(−x), the default `tower_term`) is finite: p 3.2517, n 2.9397, 2H 5.4340, 4He 10.697. Only the historical Φ_q form diverges (about 1e7). So the pole that gated the 2026-11-20 ruling ("keep the mixture until the Φ_q pole is resolved") is absent on the paper's tower.
+- Not resolved: whether mass context may use the Li₂^q tower (the `_li_2_q_util` rule reserves Li₂^q for binding). Under every weight scheme the paper tower gives n/p ≈ 0.90–0.91, so the tower puts the neutron below the proton. Switching the eight labelled producers is an owner decision.

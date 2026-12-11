@@ -1,5 +1,6 @@
 ---
 # qou-79yj
+$schema: bean/1.0.0
 title: 'Riemann model of the Bring map: glue 24 right-angled hyperbolic pentagons / (2,4,5) Belyi quotient (Transcendental, backup)'
 status: todo
 type: task

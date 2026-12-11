@@ -1,5 +1,6 @@
 ---
 # qou-2s8t
+$schema: bean/1.0.0
 title: 'decay=binding route: S as LP/SDP dual shadow price on the ghost channel of β(4₁)'
 status: completed
 type: task

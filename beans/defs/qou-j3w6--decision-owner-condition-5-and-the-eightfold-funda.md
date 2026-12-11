@@ -1,14 +1,15 @@
 ---
 # qou-j3w6
+$schema: bean/1.0.0
 title: 'DECISION (owner): condition 5 and the eightfold fundamental — keep N=2 + second object W, weaken to epimorphism, top-power Λ^N, or nothing'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - 8f-decide
 created_at: 2026-09-03T15:35:48Z
-updated_at: 2026-11-29T10:24:16Z
+updated_at: 2026-12-07T13:33:28Z
 parent: qou-8lxd
 ---
 
@@ -47,3 +48,7 @@ Owner (Carl), project thread 'Close gaps in 8-fold and Standard Model derivation
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
+
+Owner chose option A on 2026-11-27 (ledger row above); PR #9450 merged 2026-11-27T14:42Z, `QOU/Core/FlavouredQuantumObservableUniverse.lean` on main. The entry above said "leave in-progress until merged"; it merged, so the decision is made and recorded.

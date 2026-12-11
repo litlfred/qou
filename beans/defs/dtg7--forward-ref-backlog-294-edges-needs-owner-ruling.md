@@ -1,5 +1,6 @@
 ---
 # dtg7
+$schema: bean/1.0.0
 title: 'forward-ref backlog: 294 edges, diffuse — needs a uses[] semantics ruling first'
 status: todo
 type: task

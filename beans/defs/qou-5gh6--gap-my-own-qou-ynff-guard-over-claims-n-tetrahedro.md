@@ -1,5 +1,6 @@
 ---
 # qou-5gh6
+$schema: bean/1.0.0
 title: 'GAP: my own qou-ynff guard over-claims — ''n-tetrahedron knot has degree-n trace field'' is false (Whitehead, Borromean)'
 status: completed
 type: bug

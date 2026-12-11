@@ -1,5 +1,6 @@
 ---
 # qou-fx5g
+$schema: bean/1.0.0
 title: Update the ell-1 binding ceiling from 59% to 69.2% in downstream artifacts (D frame, proton pin)
 status: todo
 pr: 8302

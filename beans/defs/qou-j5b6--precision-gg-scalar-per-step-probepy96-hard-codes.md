@@ -1,5 +1,6 @@
 ---
 # qou-j5b6
+$schema: bean/1.0.0
 title: 'precision: gg_scalar_per_step_probe.py:96 hard-codes 1.75923699418 copied from a witness'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-q05m
+$schema: bean/1.0.0
 title: 5₂ cross-knot narrowed the bar-odd normalization fork (qou-yh67/qou-pzzl) to 'which ι-odd combination of {3,4}'
 status: todo
 type: task

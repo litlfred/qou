@@ -1,13 +1,14 @@
 ---
 # qou-xzd5
+$schema: bean/1.0.0
 title: 'confinement_categorical: MarkovTraceContext has NO instance anywhere — may be vacuously true, not unclosable'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T11:07:51Z
-updated_at: 2026-11-29T10:25:09Z
+updated_at: 2026-12-07T13:42:08Z
 parent: qou-rtxm
 ---
 
@@ -126,3 +127,6 @@ missing infra the manuscript keeps citing.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Answered per this bean's 2026-08-09 RESOLVED section: `MarkovTraceContext` is inhabited at n ≤ 1 (empty generator index), so the question this bean asked is settled.

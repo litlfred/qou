@@ -1,5 +1,6 @@
 ---
 # qou-r47m
+$schema: bean/1.0.0
 title: The 33,702-field raw-float64 backlog has no central fix — measured, and it refutes the assertion-API lever
 status: completed
 type: task

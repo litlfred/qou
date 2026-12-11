@@ -1,5 +1,6 @@
 ---
 # t7qv
+$schema: bean/1.0.0
 title: Mass/binding gap review + θ_λ via Reeb/na-Stokes jet-filtration (+ 4 gaps)
 status: completed
 type: task

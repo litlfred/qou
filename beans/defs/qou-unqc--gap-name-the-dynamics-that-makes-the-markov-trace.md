@@ -1,5 +1,6 @@
 ---
 # qou-unqc
+$schema: bean/1.0.0
 title: 'GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state'
 status: todo
 type: task

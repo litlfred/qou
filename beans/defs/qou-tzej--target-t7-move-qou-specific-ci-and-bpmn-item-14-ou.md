@@ -1,5 +1,6 @@
 ---
 # qou-tzej
+$schema: bean/1.0.0
 title: '[TARGET T7] Move qou-specific CI and BPMN (item 14) out of the platform'
 status: todo
 type: feature

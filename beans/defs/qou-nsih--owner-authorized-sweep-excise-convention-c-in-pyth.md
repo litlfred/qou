@@ -1,5 +1,6 @@
 ---
 # qou-nsih
+$schema: bean/1.0.0
 title: 'OWNER-AUTHORIZED SWEEP: excise convention C in python AND rust, everywhere'
 status: scrapped
 type: task

@@ -1,0 +1,20 @@
+---
+# qou-kmno
+$schema: bean/1.0.0
+title: 'Formalise the selection rule (S) of prop:bring-spectral-sunset-selection (invariance plus Schur) in Lean'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+    - brings-surface
+created_at: 2026-12-11T14:38:49Z
+updated_at: 2026-12-11T14:38:49Z
+---
+
+Result-completeness drain vol3, 2026-12-11 (owner standing rule, rule 2: hidden hypothesis stated). prop:bring-spectral-sunset-selection now assumes (S): C_abc = 0 unless N(rho_a, rho_b, rho_c) != 0 and an even number of reflection-odd factors. In Lean (S) is the field TypedCut.selection (QOU/Core/BringSpectralSunset.lean). The argument is in rem:bring-sunset-selection-schur: the triple integral is an isometry-invariant trilinear form, and an invariant linear functional on rho_a (x) rho_b (x) rho_c is zero when that tensor product has no invariants (Schur; serre1977).
+
+## Done when
+
+A Lean theorem shows, for a finite group G acting linearly on finite-dimensional spaces over a field of characteristic 0, that a G-invariant trilinear form restricted to isotypic pieces with <chi_a chi_b chi_c, 1> = 0 vanishes (and the parity version), and TypedCut.selection is derived from it for a type-adapted basis; then (S) moves from hypothesis to conclusion in the block.

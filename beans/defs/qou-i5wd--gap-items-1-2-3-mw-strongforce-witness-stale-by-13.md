@@ -1,5 +1,6 @@
 ---
 # qou-i5wd
+$schema: bean/1.0.0
 title: 'GAP: items-1-2-3-mw-strongforce witness stale by +1.350 ppb after the m_e drain (PR #4975)'
 status: completed
 type: task

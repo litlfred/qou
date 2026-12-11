@@ -1,5 +1,6 @@
 ---
 # qou-s6ff
+$schema: bean/1.0.0
 title: 'Prune P2: honest HH_1 example — H2 over Z[q^±] has a Kähler degree, inverting [2]_q kills it (Lean)'
 status: completed
 type: task

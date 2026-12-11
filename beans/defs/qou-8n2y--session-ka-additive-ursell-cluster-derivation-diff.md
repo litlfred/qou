@@ -1,5 +1,6 @@
 ---
 # qou-8n2y
+$schema: bean/1.0.0
 title: 'Session: k(A) additive Ursell-cluster derivation (different-context, post R11-a multiplicative refutation)'
 status: scrapped
 type: epic

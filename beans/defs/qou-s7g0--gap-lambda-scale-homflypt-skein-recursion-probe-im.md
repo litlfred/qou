@@ -1,5 +1,6 @@
 ---
 # qou-s7g0
+$schema: bean/1.0.0
 title: 'GAP: lambda_scale_homflypt_skein_recursion_probe imports a module that does not exist'
 status: completed
 type: task

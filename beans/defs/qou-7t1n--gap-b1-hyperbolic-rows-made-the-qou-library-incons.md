@@ -1,5 +1,6 @@
 ---
 # qou-7t1n
+$schema: bean/1.0.0
 title: 'GAP: b1_hyperbolic_rows made the QOU library inconsistent (FIXED); audit the same shape elsewhere'
 status: todo
 type: task

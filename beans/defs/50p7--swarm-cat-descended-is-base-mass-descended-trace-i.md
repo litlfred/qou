@@ -1,5 +1,6 @@
 ---
 # 50p7
+$schema: bean/1.0.0
 title: 'Swarm: cat_descended_is_base_mass descended_trace_is_base_trace (assess: closeable vs honest wall)'
 status: scrapped
 type: task

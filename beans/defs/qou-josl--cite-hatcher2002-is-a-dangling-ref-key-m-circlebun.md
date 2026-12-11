@@ -1,5 +1,6 @@
 ---
 # qou-josl
+$schema: bean/1.0.0
 title: 'CITE: [hatcher2002] is a dangling Ref key — M — CircleBundleBettiObstruction.lean:63, and the Gysin count is ''cited not derived'''
 status: completed
 type: task

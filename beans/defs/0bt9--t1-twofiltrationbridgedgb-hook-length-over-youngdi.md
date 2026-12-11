@@ -1,5 +1,6 @@
 ---
 # 0bt9
+$schema: bean/1.0.0
 title: 'T1: TwoFiltrationBridge.dGB → hook-length over YoungDiagram'
 status: completed
 type: task

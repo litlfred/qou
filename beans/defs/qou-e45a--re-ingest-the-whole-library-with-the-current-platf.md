@@ -1,5 +1,6 @@
 ---
 # qou-e45a
+$schema: bean/1.0.0
 title: Re-ingest the whole library with the current platform tool, then fix cited section paths
 status: completed
 type: task

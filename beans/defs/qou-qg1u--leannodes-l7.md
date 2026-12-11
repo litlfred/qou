@@ -1,5 +1,6 @@
 ---
 # qou-qg1u
+$schema: bean/1.0.0
 title: '[LEANNODES L7] Upstream tools and skills'
 status: todo
 type: feature

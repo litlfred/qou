@@ -1,5 +1,6 @@
 ---
 # qou-v88c
+$schema: bean/1.0.0
 title: 'Successor A: Q_β SHAPE leg — dim HH¹(H₅(ζ₅)) at Bring root + cocenter bar-parity (subsumes qou-68ge; live=qou-jcmw)'
 status: completed
 type: task

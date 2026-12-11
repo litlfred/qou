@@ -1,5 +1,6 @@
 ---
 # qou-bfdq
+$schema: bean/1.0.0
 title: 'T4: weight-value transport (3/4,1/4) — corpus y-family + forced q=1 anchor + Lean (milestone qou-a46k)'
 status: completed
 type: task

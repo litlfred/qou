@@ -1,5 +1,6 @@
 ---
 # yaq1
+$schema: bean/1.0.0
 title: 'Doc-currency: AGENTS.md still cites deleted bun run validate (miga)'
 status: completed
 type: task

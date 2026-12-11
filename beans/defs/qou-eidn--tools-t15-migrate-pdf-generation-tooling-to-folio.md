@@ -1,5 +1,6 @@
 ---
 # qou-eidn
+$schema: bean/1.0.0
 title: '[TOOLS T15] Migrate PDF generation tooling to folio-assistant-sci'
 status: scrapped
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-56qy
+$schema: bean/1.0.0
 title: lean-direct exit 0 is a claim about the olean snapshot, not about the library source (305 modules stale)
 status: completed
 type: task

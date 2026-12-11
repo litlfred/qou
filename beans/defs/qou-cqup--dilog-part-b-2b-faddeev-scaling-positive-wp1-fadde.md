@@ -1,5 +1,6 @@
 ---
 # qou-cqup
+$schema: bean/1.0.0
 title: 'dilog Part-B 2b: Faddeev-scaling positive wp1_faddeev_tendsto (unconditional cusp-reaching W-P1 -> Li2 x - pi^2/6 via moving target 2-q); a.e. equidistribution residual remains (qou-jplv)'
 status: todo
 type: task

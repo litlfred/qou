@@ -1,5 +1,6 @@
 ---
 # t886
+$schema: bean/1.0.0
 title: 'q-Bessel tower gate: build H6/H9 chi_lambda(B_n - B_p) via canonical A-nucleon braid lift (T2/T3 trace-invariance frontier)'
 status: todo
 type: task

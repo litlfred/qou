@@ -1,5 +1,6 @@
 ---
 # qou-y2o7
+$schema: bean/1.0.0
 title: compute_tau_M_nucleon_H3 is locked to the grouped ordering by its monotone-only chi kernel; 18 consumers inherit it
 status: completed
 type: bug

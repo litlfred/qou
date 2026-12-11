@@ -1,5 +1,6 @@
 ---
 # qou-h4xk
+$schema: bean/1.0.0
 title: raw-float64 ratchet cannot distinguish a clean witness from an empty one
 status: completed
 type: task

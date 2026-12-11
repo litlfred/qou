@@ -1,5 +1,6 @@
 ---
 # qou-nrex
+$schema: bean/1.0.0
 title: 'EPIC: RSK inverse — reverse bumping to the Robinson-Schensted bijection (taken over from the Schensted programme)'
 status: completed
 type: epic

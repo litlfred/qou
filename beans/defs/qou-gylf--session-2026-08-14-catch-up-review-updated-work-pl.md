@@ -1,5 +1,6 @@
 ---
 # qou-gylf
+$schema: bean/1.0.0
 title: 'Session: 2026-08-14 catch-up review + updated work plan (3467-commit sweep)'
 status: completed
 type: epic

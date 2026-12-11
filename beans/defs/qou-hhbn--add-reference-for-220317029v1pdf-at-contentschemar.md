@@ -1,5 +1,6 @@
 ---
 # qou-hhbn
+$schema: bean/1.0.0
 title: 'Add reference for 2203.17029v1.pdf at content/schema/references.ts (proposed id: garoufalidis-whe…'
 status: completed
 type: task

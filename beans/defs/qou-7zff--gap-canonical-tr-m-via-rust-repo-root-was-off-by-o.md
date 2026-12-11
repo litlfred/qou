@@ -1,5 +1,6 @@
 ---
 # qou-7zff
+$schema: bean/1.0.0
 title: 'GAP: canonical_tr_m_via_rust REPO_ROOT was off by one — the canonical tr_M was never computed'
 status: todo
 type: task

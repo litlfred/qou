@@ -1,5 +1,6 @@
 ---
 # qou-ypc5
+$schema: bean/1.0.0
 title: 'GAP: Möbius-energy objective for the composition program — no argument in H_n(q), constant free (qou-uh5f), no word→curve map (qou-pzsi); derived: any objective sees only δ on the hyperplane Σyδ = tr(free)(∏(z+d)−1)'
 status: todo
 type: task

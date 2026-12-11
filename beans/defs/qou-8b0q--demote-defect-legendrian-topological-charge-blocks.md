@@ -1,5 +1,6 @@
 ---
 # qou-8b0q
+$schema: bean/1.0.0
 title: Demote defect-legendrian + topological-charge blocks to conjecture (post-q407)
 status: completed
 type: task

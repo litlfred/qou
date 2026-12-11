@@ -1,5 +1,6 @@
 ---
 # qou-9sj3
+$schema: bean/1.0.0
 title: W7 Continuous Chen/Yekutieli Multiplicative Integral & MassTraceIdentity nablaEndo
 status: completed
 type: task

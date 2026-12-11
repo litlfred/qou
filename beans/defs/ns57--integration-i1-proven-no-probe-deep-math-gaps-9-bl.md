@@ -1,5 +1,6 @@
 ---
 # ns57
+$schema: bean/1.0.0
 title: 'Integration: I1-proven-no-probe deep math gaps (9 blocks)'
 status: scrapped
 type: task

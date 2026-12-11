@@ -1,5 +1,6 @@
 ---
 # qou-hey2
+$schema: bean/1.0.0
 title: 'GAP: feynman-eigenbasis.md:29 claims balanced HOMFLY skein IS the braiding characteristic equation — false, nonzero Hecke residual; 11 blocks carry Form B'
 status: completed
 type: task

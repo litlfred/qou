@@ -1,5 +1,6 @@
 ---
 # qou-2k68
+$schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
 status: in-progress
 type: task
@@ -100,3 +101,7 @@ Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sb
 
 
 - **2026-12-01T20:45Z (`merge-steward`):** Landed **`PR #10759`** (`02435d3c2fa5` -> **`efc3bdec6625854587550fdd70e44418a2a5c8ca`**, `rebase`): `QStep` moved to `MathlibExt/QStep.lean` under namespace `QOU.Core.QStep` with `QOU/Core/QStep.lean` shim and 18 local `q`-step copies wired to it. Keeping `qou-2k68` `in-progress` as Step (1) (`BraidBoostInertialEquivalence`) remains open.
+
+## 2026-12-05 — G2 first pass: f-sum-rule stiffness (thread "Drive the mass tower formula milestone", PR #11765)
+Kinetic functional L_f = ½τ([X,[H,X]]) on H_3(q) (TRK f-sum rule / Kohn–SWZ Drude kinetic term), X = content of strand 3 (J_3), H = −(e₁+e₂), convention D. Tracial τ: L_f = 0 identically (X²=1 ⇒ 2(XHX−H), cyclicity; scope (b) for tracial states). Electron-weighted τ(e·)/τ(e): L_f = 4q(q⁴+q²+1)/((q²+1)²(q⁴+1)), 3/2 at q=1; not L_U2 = (q²+1)²/(2q⁵(q⁴+1)) nor L_U1. Scope (a). Probe computations/probes/electron_fsum_stiffness/. Step stays OPEN (Rule 13a).
+2026-12-05 (2nd pass, PR #11765 9e7807288): the electron-weighted functional τ(e·)/τ(e) is not positive (negative spread), so its 3/2 is withdrawn. In the GNS state τ(e*·e)/τ(e*e) the f-sum term is 0: e = Δ (half twist), Δ² central ⇒ the state is tracial. Scope (b) for f-sum functionals in electron-word states; spread 2(5q⁸+5q⁴+2)/(q⁸+q⁴+2)² ≠ 1/(2L_U2). Next: a state/position outside the electron word (bond letter/environment). OPEN.

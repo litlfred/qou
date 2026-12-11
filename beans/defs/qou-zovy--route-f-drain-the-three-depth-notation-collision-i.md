@@ -1,5 +1,6 @@
 ---
 # qou-zovy
+$schema: bean/1.0.0
 title: 'ROUTE F: drain the three-depth notation collision in the notation register'
 status: completed
 type: task

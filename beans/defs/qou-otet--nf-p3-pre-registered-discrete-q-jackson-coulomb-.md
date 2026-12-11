@@ -1,5 +1,6 @@
 ---
 # qou-otet
+$schema: bean/1.0.0
 title: 'NF-P3: Pre-registered discrete q-Jackson Coulomb 3H-3He mirror split, ofHecke at z_D, A=4 GS ordering and K2-to-G gauge'
 status: completed
 type: task

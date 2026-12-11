@@ -1,5 +1,6 @@
 ---
 # tqcp
+$schema: bean/1.0.0
 title: 'GAP: θ_QCD framing route — <10⁻¹⁰ smallness residual + ColorSectorCPEven instance (needs SU(3) 3×3 writhe cancellation)'
 status: todo
 type: task
@@ -9,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-12-04T16:10:00Z
+updated_at: 2026-12-04T16:40:00Z
 parent: qou-8lxd
 blocked_by:
     - qou-ni4b
@@ -65,3 +66,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-04 — CP-even step now conditional only on Λ³W ≅ 𝟙 (PR #11305)
 `QOU/StandardModel/ColourSingletFramingPhase.lean` (0 sorry, standard axioms). Full twist on the H₃(q) Specht modules is q⁶ / 1 / q⁻⁶ (explicit seminormal check for (2,1)). Ribbon axiom + θ_𝟙 = id + Λ³W ≅ 𝟙 fix the three-strand normalisation ν = q⁶, giving framing phases decuplet q¹², octet q⁶, singlet 1. `colorSectorCPEvenOfSinglet` builds `ColorSectorCPEven` from the computed singlet twist (θ = 0, not π, at every q), replacing the assumed mirror pair; octet and decuplet are not CP-even at real q > 0, q ≠ 1. Tier standard. Still open: the colour object W on the Hecke space (qou-ni4b), smallness |θ| < 10⁻¹⁰, confinement (qou-1jqd), multi-baryon singlets (A,A,A) (bean qou-c3kt).
+
+## 2026-12-04 later — framing θ is exactly 0 on every singlet (PR #11305, head 9c6698b907e)
+`twist_eq_id_of_iso_unit`: θ_X = id for every X ≅ 𝟙, so the colour framing phase is 1 on the whole singlet sector, all baryon numbers, all q; no residual at any order in h. The smallness question becomes θ̄ = θ + arg det M: the framing part is 0, the rest is the quark-mass phase (lead in the gap map §3b; blocked on quark words). Confinement leads handed to the confinement sibling.

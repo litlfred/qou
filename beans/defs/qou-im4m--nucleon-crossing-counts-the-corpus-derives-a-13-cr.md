@@ -1,5 +1,6 @@
 ---
 # qou-im4m
+$schema: bean/1.0.0
 title: 'Nucleon crossing counts: the corpus derives a 13-crossing neutron, hecke_core implements 11'
 status: todo
 type: task

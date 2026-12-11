@@ -1,5 +1,6 @@
 ---
 # qou-yvkz
+$schema: bean/1.0.0
 title: 'Session: assess QOU four-framework claims (CCC/TQFT/QG/QCD) — real vs narrative'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-33tf
+$schema: bean/1.0.0
 title: 'Reading (b) of prop:confinement-universality: universality over the photon states that produce the nucleon flavours'
 status: todo
 type: task

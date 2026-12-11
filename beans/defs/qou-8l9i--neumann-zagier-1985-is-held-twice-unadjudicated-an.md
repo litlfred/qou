@@ -1,5 +1,6 @@
 ---
 # qou-8l9i
+$schema: bean/1.0.0
 title: Neumann-Zagier 1985 is held TWICE, unadjudicated and doubly indexed (found while re-measuring the library counts)
 status: completed
 type: task

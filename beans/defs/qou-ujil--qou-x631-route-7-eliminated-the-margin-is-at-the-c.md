@@ -1,5 +1,6 @@
 ---
 # qou-ujil
+$schema: bean/1.0.0
 title: 'qou-x631 route 7 eliminated: the margin is at the CLT scale k^{3/2}, so concentration arguments cannot work'
 status: completed
 type: task

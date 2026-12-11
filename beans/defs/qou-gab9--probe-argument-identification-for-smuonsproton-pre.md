@@ -1,5 +1,6 @@
 ---
 # qou-gab9
+$schema: bean/1.0.0
 title: 'Probe: argument identification for S(muon)/S(proton) — predeclared candidates + inversion measurement'
 status: completed
 type: task

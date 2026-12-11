@@ -1,5 +1,6 @@
 ---
 # qou-idd2
+$schema: bean/1.0.0
 title: 'VALIDATE ERRORS (2, blocking): alg:delta-lambda-closure fails the algorithm-cites-a-provable rule'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-hkwd
+$schema: bean/1.0.0
 title: 'RENAME TRANCHE: the atomic object is a Hecke word, not a braid word — 5 mathematically-false lines, not a 672-file rename'
 status: completed
 type: feature

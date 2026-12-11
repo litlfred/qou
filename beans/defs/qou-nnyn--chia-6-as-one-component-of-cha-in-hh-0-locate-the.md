@@ -1,5 +1,6 @@
 ---
 # qou-nnyn
+$schema: bean/1.0.0
 title: 'chi(A)=-6 as one component of ch(A) in HH_0: locate the implicit scalar assumption and the resolution options'
 status: todo
 type: task

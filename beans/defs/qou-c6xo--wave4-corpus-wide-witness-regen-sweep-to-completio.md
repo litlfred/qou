@@ -1,5 +1,6 @@
 ---
 # qou-c6xo
+$schema: bean/1.0.0
 title: 'wave4: corpus-wide witness regen sweep to completion (162 producers)'
 status: completed
 type: task

@@ -1,11 +1,12 @@
 ---
 # qou-cf3m
+$schema: bean/1.0.0
 title: H_n(q)/rad ≅ TL_n over ℂ for q not a root of unity; kernel of the Hecke action on (ℂ²)^{⊗n} (also OS kernel r>n at n=2)
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-12T20:03:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-59vq
 ---
 
@@ -36,3 +37,6 @@ H_n(q)/rad ≅ TL_n over ℂ at q not a root of unity is proved (#7768, merged 2
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8394, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: BraidKnotOctonion/JimboKernelGeneric.lean proves `tlTraceQuotEquiv : TL_{m+1}(q+q⁻¹) ≃ₐ[K] H_{m+1}(q)/rad(wtrace)` and `ker_jimbo_eq_traceRadicalIdeal_generic` over any char-0 field K, q ≠ 0 not a root of unity (so over ℂ, with `_complex` forms). Root-of-unity regime stays with qou-4lft.

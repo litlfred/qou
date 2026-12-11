@@ -1,5 +1,6 @@
 ---
 # cl0y
+$schema: bean/1.0.0
 title: 'Session: Prove PhiQConvergence sorry stub'
 status: completed
 type: epic

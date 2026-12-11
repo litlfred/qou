@@ -1,5 +1,6 @@
 ---
 # qou-i140
+$schema: bean/1.0.0
 title: 'ROAST: adversarially review the counterfactual machine-check (rm42) — is it vacuous / self-assuming?'
 status: completed
 type: task

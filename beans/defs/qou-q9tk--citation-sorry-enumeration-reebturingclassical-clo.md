@@ -1,5 +1,6 @@
 ---
 # qou-q9tk
+$schema: bean/1.0.0
 title: Citation-sorry enumeration + ReebTuringClassical closure (false-encoding fix)
 status: completed
 type: task

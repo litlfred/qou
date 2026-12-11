@@ -1,5 +1,6 @@
 ---
 # qou-y0mc
+$schema: bean/1.0.0
 title: 'GAP: the binding law''s interpretation block names two inequivalent objects (trace-ratio free energy vs channel-measure entropy)'
 status: completed
 type: task

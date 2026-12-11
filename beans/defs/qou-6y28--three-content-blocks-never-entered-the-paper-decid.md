@@ -1,5 +1,6 @@
 ---
 # qou-6y28
+$schema: bean/1.0.0
 title: 'Three content blocks never entered the paper — decide: wire in or remove'
 status: completed
 type: task

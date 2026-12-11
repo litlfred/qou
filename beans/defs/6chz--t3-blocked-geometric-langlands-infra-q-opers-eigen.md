@@ -1,15 +1,17 @@
 ---
 # 6chz
+$schema: bean/1.0.0
 title: 'T3 [BLOCKED]: geometric-Langlands infra (q-opers, eigensheaves, LocSys, Bun_G) → q-GL family'
-status: todo
+status: draft
 type: task
 priority: normal
 tags:
+    - documented-wall
     - keystone-infra
     - tier3
     - reorg-2026-10-04
 created_at: 2026-06-25T17:06:54Z
-updated_at: 2026-11-29T10:23:26Z
+updated_at: 2026-12-07T16:34:22Z
 parent: qou-rtxm
 ---
 
@@ -31,3 +33,6 @@ Round-91 note cites open batch PR #8487, not evidence.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; reversible bookkeeping, no content change). Marked a documented wall: geometric-Langlands objects (q-opers, Bun_G, LocSys) are absent from Mathlib and QOU, and nothing on the current derivation chain reads the q-GL family. Status draft + tag documented-wall; reopen to todo if the q-GL family becomes load-bearing.

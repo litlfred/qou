@@ -1,13 +1,14 @@
 ---
 # qou-mtx9
+$schema: bean/1.0.0
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T07:11:37Z
-updated_at: 2026-11-29T10:24:54Z
+updated_at: 2026-12-07T02:45:00Z
 parent: qou-5vkl
 ---
 
@@ -297,3 +298,21 @@ prefix numbers as a calibration curve.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Still tractable with existing tools: today 7 files call the batched `chi_lambdas_via_gp` and 26 call the per-shape path. Add `pyhecke.support_split.factored_trace` (2026-12-06): a word whose generator support has a gap splits into shorter-strand runs before any GP reduction, which also shortens the word length that drives the cliff. Pairs with qou-za3q (row cap: 7 shapes, not 77).
+
+## 2026-12-07 — claimed (thread "Batch the chi computations")
+Claimed by branch `claude/project-thread-v9j24d`, session https://claude.ai/code/session_01Qmmkt7QwJrEfnNh2Tyq6iX. Task (owner card "Do all of these" on the bean scan): move per-shape `chi_q_via_gp` callers to the batched `chi_lambdas_via_gp`, with `support_split` and the row cap only where exact. Pass criterion, preregistered before code: byte-identical committed outputs.
+
+## 2026-12-07 — batched conversion done, PR #12734 (issue #12720)
+Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless cache, general lossless gp backend, matrix-M cross-check, catalogue consumer, catalogue sweep default). Preregistered P1–P3 pass: exact Laurent equality per shape on D/T/³He/⁴He; 11 witnesses identical on main vs branch with timing fields dropped; ⁴He 466 s → 6.6 s (71×), 4-thread sweep 116 s → 6.6 s. Row cap already applied where exact; `support_split` does not apply to per-λ characters (atomic words also have full support). Evidence: `computations/probes/chi_batched_gp/RESULTS.md`. Left alone: per-shape benchmark harnesses and the n ≤ 6 bridge-factor harness. za3q's Plancherel-weight decision 1 is untouched (still open).
+
+## 2026-12-07 — follow-up: catalogue atom cells were on the pre-ruling word (issue #12735, PR #12740)
+`derived-chi-catalogue.witness.json` atom cells were on the grouped word; consumer_q0 failed vs Rust on main. PR #12740 re-derives D/T/³He/⁴He (148 cells) on the canonical word and adds a guard. **Open:** ⁵Li (n = 15, 176 cells) still on the old word — one batched GP reduction on the canonical ⁵Li word had not finished after 10 min (4 cores). Needs an engine that returns exact q-Laurents without the GP cliff, or a longer run.
+
+## 2026-12-07 06:25Z — ⁵Li exact recompute in progress
+One batched `chi_lambdas_via_gp` on the canonical ⁵Li word (n = 15, 176 shapes), single core, running since ~04:00Z (>2.5 h, not finished; no progress signal). Output will land at /tmp/li5_laurents.json in the "Batch the chi computations" thread's container; branch `claude/catalogue-li5-1796616835` holds the builder change (skip atoms already canonical). Decision card in the thread offers: keep running here / run on the owner's computer / leave ⁵Li refused.

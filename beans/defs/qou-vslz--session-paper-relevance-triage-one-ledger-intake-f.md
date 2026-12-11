@@ -1,5 +1,6 @@
 ---
 # qou-vslz
+$schema: bean/1.0.0
 title: 'Session: paper relevance triage — one-ledger intake + folio-assistant surfacing'
 status: completed
 type: task

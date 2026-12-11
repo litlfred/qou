@@ -1,5 +1,6 @@
 ---
 # vred
+$schema: bean/1.0.0
 title: Content validation is RED on main — 32 issues, of which 10 are mechanical and 22 editorial
 status: completed
 type: bug

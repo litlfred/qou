@@ -1,5 +1,6 @@
 ---
 # qou-ju05
+$schema: bean/1.0.0
 title: 'B (convention C): 14 actionable z_C sites + 2 C-specialised closed forms'
 status: todo
 type: task

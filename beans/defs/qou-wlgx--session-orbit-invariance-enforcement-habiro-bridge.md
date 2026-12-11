@@ -1,5 +1,6 @@
 ---
 # qou-wlgx
+$schema: bean/1.0.0
 title: 'Session: orbit-invariance enforcement + Habiro bridge (coherence phase 2)'
 status: scrapped
 type: epic

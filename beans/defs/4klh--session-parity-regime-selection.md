@@ -1,5 +1,6 @@
 ---
 # 4klh
+$schema: bean/1.0.0
 title: 'Session: Parity Regime Selection'
 status: completed
 type: epic

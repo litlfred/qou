@@ -1,11 +1,12 @@
 ---
 # qou-7vht
+$schema: bean/1.0.0
 title: The hook length formula at general n is what blocks finrank(H_n/rad) = catalan(n+1) — NOT the Catalan combinatorics (qou-7wf6 already closed that)
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-09-27T05:30:10Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-0cyu
 ---
 
@@ -383,3 +384,39 @@ spend a session looking for it.
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-0cyu`: old parent `qou-weeq` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+---
+
+## 🟩 CLOSE-OUT 2026-12-04T15:57:30Z — the stated blocker is SUPPLIED on the shapes this chain uses
+
+This bean names the hook length formula at general `n` as **THE gap**, "research-grade,
+absent from Mathlib", proved in-corpus only for `n ≤ 4` (`shapesLE4`, by `decide`) plus
+`n = 5`. That is true **of the general-shape FRT theorem** and remains open there.
+
+**It is not what this chain needs.** `WtraceRadicalSemisimple.finrank_traceQuot` sums over
+`TwoRowIdx n`, so the only identification required is on **two-row** shapes — and that is
+proved at general `(m, k)`, sorry-free:
+
+    QOU.SchurWeyl.TwoRowSYTBallot.numSYT_twoRow_eq_dimHLF (m k : ℕ) (h : k ≤ m) :
+      (numStandardYoungTableaux (twoRow m k h) : ℤ) = ((dimHLF [m, k] : ℕ) : ℤ)
+
+(`folio/quantum-observable-universe/lean/BraidKnotOctonion/TwoRowSYTBallot.lean:229`), via
+`numSYT_twoRow_eq_ballot` ∘ `dimHLF_two_row_eq_ballot`. No `decide`, no shape enumeration,
+no hypothesis confining `n`.
+
+**What remains is bridge 2 only:** the reindexing of `TwoRowIdx n` by second-row length to
+meet `dimHLF_two_row_sq_sum`'s `∑ k ∈ Finset.range (n / 2 + 1)`. Bounded finite
+combinatorics — mechanical, not research-grade.
+
+**Also repaired:** the `TwoRowDimCatalan` "actual standard-Young-tableau counts" over-claim
+this bean's source docstring flagged is fixed — that module now cites
+`numSYT_twoRow_eq_dimHLF` directly (`TwoRowDimCatalan.lean:32`). Do not re-flag it.
+
+`WtraceRadicalSemisimple.lean`'s docstring still carried the stale `n ≤ 4` framing and has
+been corrected in this pass (corpus-derived; the deciding artifact is the theorem above).
+
+**Status left `todo` deliberately** — bridge 2 is still open, so the bean's subject is not
+closed. Only the blocker's identity changed: research-grade → mechanical.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: BraidKnotOctonion/TraceQuotCatalan.lean `finrank_traceQuot_eq_catalan` (two-row HLF suffices), restated over any char-0 field in TraceQuotGeneric.lean; general-n HLF is also proved (`SYTEnum.numSYTenum_mul_prodHooks`, BraidKnotOctonion/HookLengthFormula.lean). The isomorphism with TL is JimboKernelGeneric (see qou-cf3m).

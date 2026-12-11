@@ -1,5 +1,6 @@
 ---
 # qou-sx5r
+$schema: bean/1.0.0
 title: 'opt1-inductive: Ocneanu cyclicity via induction — abstract bricks (gen-trace-commute, one-g coset); two-g core residual'
 status: scrapped
 type: task

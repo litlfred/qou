@@ -1,5 +1,6 @@
 ---
 # qou-ps5c
+$schema: bean/1.0.0
 title: Add reference for agt-v7-n2-p13-s.pdf at conj:borromean-bloch-group-element
 status: completed
 type: task

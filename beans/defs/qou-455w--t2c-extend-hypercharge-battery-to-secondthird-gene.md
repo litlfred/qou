@@ -1,5 +1,6 @@
 ---
 # qou-455w
+$schema: bean/1.0.0
 title: 'T2c: extend hypercharge battery to second/third generation'
 status: completed
 type: task

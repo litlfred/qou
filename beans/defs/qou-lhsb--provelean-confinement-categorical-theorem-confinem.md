@@ -1,5 +1,6 @@
 ---
 # qou-lhsb
+$schema: bean/1.0.0
 title: 'PROVE(lean): confinement_categorical — theorem confinement_categorical [ctx : ConfinementCategoricalContext] : ctx.E_infinity_00  [cited manuscript]'
 status: todo
 type: task

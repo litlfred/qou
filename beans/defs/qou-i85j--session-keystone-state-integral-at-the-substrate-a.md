@@ -1,5 +1,6 @@
 ---
 # qou-i85j
+$schema: bean/1.0.0
 title: 'Session: keystone state integral at the substrate anchor'
 status: completed
 type: epic

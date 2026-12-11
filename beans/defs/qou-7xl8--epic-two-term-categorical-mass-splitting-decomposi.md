@@ -1,5 +1,6 @@
 ---
 # qou-7xl8
+$schema: bean/1.0.0
 title: "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
 status: completed
 type: epic

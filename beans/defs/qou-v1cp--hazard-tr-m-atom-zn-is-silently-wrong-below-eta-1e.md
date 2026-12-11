@@ -1,5 +1,6 @@
 ---
 # qou-v1cp
+$schema: bean/1.0.0
 title: 'HAZARD: tr_m_atom_zn is silently wrong below eta ~ 1e-10 -- flavour degeneracy'
 status: completed
 type: bug

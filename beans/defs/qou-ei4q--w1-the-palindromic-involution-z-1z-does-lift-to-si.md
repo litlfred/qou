@@ -1,5 +1,6 @@
 ---
 # qou-ei4q
+$schema: bean/1.0.0
 title: 'W1: the palindromic involution z -> 1/z DOES lift to Sigma, and it is the elliptic involution'
 status: todo
 type: task

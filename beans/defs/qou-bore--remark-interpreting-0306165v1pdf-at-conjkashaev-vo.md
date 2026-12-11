@@ -1,5 +1,6 @@
 ---
 # qou-bore
+$schema: bean/1.0.0
 title: Remark interpreting 0306165v1.pdf at conj:kashaev-volume-conjecture
 status: completed
 type: task

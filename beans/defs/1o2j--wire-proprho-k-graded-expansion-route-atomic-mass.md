@@ -1,5 +1,6 @@
 ---
 # 1o2j
+$schema: bean/1.0.0
 title: 'Wire prop:rho-k-graded-expansion: route atomic mass thru proved LO+single-gen, flag pair-gen open'
 status: completed
 type: task

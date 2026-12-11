@@ -1,5 +1,6 @@
 ---
 # qou-0jo7
+$schema: bean/1.0.0
 title: 'Post-merge stability QA: refresh stale ACCURACY.md scorecard + witnesses, fix JonesTractableOrders transcendental boundary, and shrink base-ring-audit'
 status: completed
 type: task

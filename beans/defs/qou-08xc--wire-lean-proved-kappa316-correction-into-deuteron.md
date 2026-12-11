@@ -1,5 +1,6 @@
 ---
 # qou-08xc
+$schema: bean/1.0.0
 title: Wire Lean-proved kappa=3/16 correction into Deuteron gap compute
 status: completed
 type: task

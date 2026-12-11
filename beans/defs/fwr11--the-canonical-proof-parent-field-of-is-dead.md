@@ -1,5 +1,6 @@
 ---
 # fwr11
+$schema: bean/1.0.0
 title: the canonical proof-parent field `of` is dead — 12 blocks, and the upstream fix
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # alyr
+$schema: bean/1.0.0
 title: 'Analyze: SU_q(2) q-rotor Casimir E_I = (1/2θ)[I]_q[I+1]_q + E_0 vs QOU q-angular-momentum'
 status: completed
 type: task

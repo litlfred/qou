@@ -1,5 +1,6 @@
 ---
 # qou-jz80
+$schema: bean/1.0.0
 title: 'A6: land PR #7419 — the conflicts are TWO PATH MIGRATIONS, not a content conflict'
 status: completed
 type: task

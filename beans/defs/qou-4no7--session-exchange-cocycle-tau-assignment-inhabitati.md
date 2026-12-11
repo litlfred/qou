@@ -1,5 +1,6 @@
 ---
 # qou-4no7
+$schema: bean/1.0.0
 title: 'Session: exchange-cocycle + tau-assignment inhabitation'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # 48hv
+$schema: bean/1.0.0
 title: 'wall-side §7c: bloch-group-quotient-construction — de-R/split R instances'
 status: completed
 type: task

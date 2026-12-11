@@ -1,5 +1,6 @@
 ---
 # km42
+$schema: bean/1.0.0
 title: 'Dashboard m_can brane tower: level-0 E0·Δtr + convergent higher orders (fix divergent impl)'
 status: todo
 type: task

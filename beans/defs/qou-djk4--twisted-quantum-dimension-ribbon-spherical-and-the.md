@@ -1,5 +1,6 @@
 ---
 # qou-djk4
+$schema: bean/1.0.0
 title: 'Twisted quantum dimension: ribbon => spherical, and the qDimObj borrowed name'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yau0
+$schema: bean/1.0.0
 title: 'Residual shape on the normalised bond-counting law: which of symmetry / surface / Coulomb / pairing survives once the writhe artifact is removed'
 status: completed
 type: task

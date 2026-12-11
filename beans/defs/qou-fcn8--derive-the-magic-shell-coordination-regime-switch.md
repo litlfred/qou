@@ -1,5 +1,6 @@
 ---
 # qou-fcn8
+$schema: bean/1.0.0
 title: Derive the magic-shell coordination regime switch (chain z=A-1 -> magic M~2); fill BondExtensiveBinding
 status: todo
 pr: 8306

@@ -1,5 +1,6 @@
 ---
 # qou-0nqs
+$schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
 status: todo
 type: task
@@ -18,3 +19,5 @@ q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stok
 2026-11-30: OWNER RULING 'Keep open' (card, relayed by coordinator). nu_q = hbar_q/2 stays a derivation target; paper unchanged. Three regularity negatives + nelson_consistency kept as recorded results (merged in PR #9434). Recorded in docs/coordination/owner-rulings.md.
 
 2026-11-30 (research child, branch claude/nu-q-derivation-options-2026-11-30): options memo docs/audits/2026-11-30-qns-nu-q-derivation-options.md. Key: Q_q coefficient 1/2 hbar_q^2 is Madelung at m=1, but rem:schrodinger-jet-coaction has -1/2 hbar_q Delta (m=hbar_q => Nelson D=1/2). Options M (normalisation, first), C (Euclidean Cole-Hopf: Bohm <-> viscosity, exact 1-D), B (q-BGK from q-PV=NT), A (Jackson truncation), D (Yasue). Beans qou-s7gn qou-la5e qou-jvlg qou-u8n4 qou-a9s4 qou-ep3y. Stays open.
+
+2026-12-07 (thread "Derive the quantum pressure coefficient nu_q", PR #13091): given nu = Nelson D, the 1/2 is derived (D m/hbar = 1/2 in every normalisation), and nu = 1/(2c), where c is the fluid time per Reeb unit. In the q-connection chart (Reeb step weight hbar_q, one edge per step at c_q), nu = hbar_q c_q^2/2, which is hbar_q/2 in units with c_q = 1. OWNER chose this chart (card 21:39Z, "q-connection: Reeb step weight hbar_q"). The spinor q-half q^-1/[2]_q of #13051 is a different 1/2 (the Hecke coin). Lean: QOU/FluidDynamics/NuQWhichHalf.lean. Follow-up for the dependants: qou-jwjg.

@@ -1,5 +1,6 @@
 ---
 # qmk2
+$schema: bean/1.0.0
 title: '#2306 drain #11: fix boundary_compat Peiffer bug — add inv_H, correct b·a·b → b·a·b⁻¹, model conjugation, derive both axioms'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-i2ir
+$schema: bean/1.0.0
 title: 'Route C (f-map): Φ_b amplitude expansion → c_k ladder, BAR-EVEN channel — the sole open f-map frontier'
 status: completed
 type: task

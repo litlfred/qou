@@ -1,5 +1,6 @@
 ---
 # qou-6ome
+$schema: bean/1.0.0
 title: Library QOU.SubstrateParameter never made the §7c split its own block and siblings made — 22 files, 85 field sites, carries q0
 status: completed
 type: task

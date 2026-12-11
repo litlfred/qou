@@ -1,5 +1,6 @@
 ---
 # f2pz
+$schema: bean/1.0.0
 title: 'z-ck-fmap: prevention tranche — kernel-constraints registry + validator, _of_ naming rule, a1/Phi2 disambiguation rows'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-u96j
+$schema: bean/1.0.0
 title: Walk the canonical derivation chain step by step and catalogue where CONDITIONS emerge
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T07:49:59Z
-updated_at: 2026-11-29T10:24:19Z
+updated_at: 2026-12-05T09:30:00Z
 parent: qou-v2om
 ---
 
@@ -505,3 +506,40 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — two corrections to this bean's step-7 entry (session archiving; claim not taken)
+
+**1. Defect #4's block is `conj:`, not `prop:`.** The 2026-09-14 step-7 entry
+says the labels *"should name `prop:jet-prefix-gb-filtration`"*. Measured on
+`origin/main`: `folio/quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.ts:3-4`
+is `export default conjecture({ label: "conj:jet-prefix-gb-filtration" … })`.
+The step-7 probe has it right; this bean's prose does not. Not cosmetic — `prop:`
+vs `conj:` is the §3b conjectural-propagation discipline, so a durable note
+carrying the wrong kind invites a reader to treat a conjecture's antecedent as
+established, which is the "conditional-proved ≠ premise-established" failure.
+
+**2. Defect #4 is ABSORBED, not stranded — stop carrying it here.** This bean
+ends with *"ONE genuine judgement (#4) plus #5's disposition choice remain for
+the owner"*, and #4 appears as the one-line gesture *"still a judgement (is the
+arrow a dependency claim?)"* — which supplies nothing to decide with and reads
+as an orphaned decision. It is neither orphaned nor one line: **report F row 2**
+(`docs/audits/2026-12-04-gg-red-team/F-gb-jet-truncation.md`, 2026-12-04) frames
+the same thing better and larger — *"Step 7: which `J^•` — ASSERTED (four
+readings, none canonical) … needs: owner choice of `J^•`, then a statement over
+that one; owner call: yes"* — and routes it to bean **`qou-sw8n`** (todo, high).
+The framed options, the measured state of the prose, and a recommendation are
+appended to `qou-sw8n` today. Read #4 there, not here.
+
+**3. Minor, recorded not fixed.** `computations/audits/step7_bridge_disposition_probe.py:150`
+prints a citation pointer `"content/.../lean/QOU/BraidKnot/GSFiltrationUnitObstruction.lean:131"`.
+`content/` no longer exists on `main` (renamed to `folio/`), so a reader
+following that pointer lands nowhere. It is a **display string with `...`
+elision**, never a path the probe opens, so nothing is broken and the probe
+still runs — which is exactly why it survived the rename. Left alone under
+§🟥 ASK THE OWNER rather than swept.
+
+**Not re-measured:** this bean records the step-7 probe at `23/23`. The probe's
+count is a dynamic `CHECKS` counter (27 top-level `check(` calls on main, some in
+loops), and running it needs the `folio/`, `docs/` and Lean trees, which was not
+done today. Treat `23/23` as a snapshot of its own date, not a current figure.

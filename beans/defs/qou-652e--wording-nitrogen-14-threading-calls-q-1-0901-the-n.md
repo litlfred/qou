@@ -1,5 +1,6 @@
 ---
 # qou-652e
+$schema: bean/1.0.0
 title: 'WORDING: nitrogen-14-threading calls q^{-1} = 0.901 ''the negative weight''; it is the NEGATIVE-CROSSING weight and is positive (numbers are correct, do not add a minus)'
 status: completed
 type: task

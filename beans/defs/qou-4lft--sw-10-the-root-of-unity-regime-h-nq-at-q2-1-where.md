@@ -1,13 +1,14 @@
 ---
 # qou-4lft
+$schema: bean/1.0.0
 title: 'SW-10: the root-of-unity regime — H_n(q) at q^2 = 1, where seminormal form fails'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T17:26:26Z
 parent: qou-59vq
 ---
 
@@ -108,3 +109,15 @@ actually decides the question.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8394, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-07: claimed (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+The 2026-08-19 measurement above is STALE. On origin/main f9b4305a8 the q-deformed cellular side exists in part, all sorry-free:
+- `HeckeTemperleyLieb/HeckeCellular.lean`: the anti-involution (Graham-Lehrer C2), index and sign reps.
+- `HeckeMurphy`, `CompositionMurphy`, `MathasYoungEigen`: x_mu eigenvector property, Mathas Lemma 3.2.
+- `BraidKnotOctonion/CompositionDoubleCoset`, `CompositionIdeal`: Mathas Lemma 3.9 (span form).
+- `HeckeMurphyYoung.basisOfSpanning`: Murphy basis (Thm 3.20) given spanning; `RowStandardTableau.lean`: the row-standard index type.
+Open, in order: (1) Mathas Lemma 3.14 straightening, which discharges spanning (bean qou-phir); (2) the cellular datum (C1)-(C3) and cell modules S^lambda with the bilinear form; (3) the root-of-unity statements: radical quotient D^lambda, D^lambda != 0 iff lambda is e-restricted / e-regular (Mathas Thm 3.43, Dipper-James). Coordination: thread "Unify the Hecke presentations in Lean" owns presentation unification and asks that Quotient.lean, Tw.lean, HeckeInf, HeckeTower and HeckeSectorRep.Hecke be left alone; new work goes in new HeckeCellular* modules.
+
+- 2026-12-07: step 1 (Hecke half of Cor 3.8) pushed as draft PR #13015, issue #13014. Next: tableau/composition Young subgroup bridge on the same branch.
+- 2026-12-07: Mathas Cor 3.8 PROVED on #13015 (d8c700dcf): HeckeCellularSubwordSupport (Thm 1.11 support), HeckeCellularYoungBridge (tableau = composition Young subgroup; d(t) distinguished iff row standard), HeckeCellularCorollary38.corollary_3_8. Next on the chain: Lemma 3.12 algebra half, then 3.14, then discharge basisOfSpanning.

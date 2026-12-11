@@ -1,5 +1,6 @@
 ---
 # qou-wjbd
+$schema: bean/1.0.0
 title: 'wpdb attempt: prove or refute the word-depth -> partition-depth bridge'
 status: scrapped
 type: task

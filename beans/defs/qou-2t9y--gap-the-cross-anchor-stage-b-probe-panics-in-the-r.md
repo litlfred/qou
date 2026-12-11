@@ -1,5 +1,6 @@
 ---
 # qou-2t9y
+$schema: bean/1.0.0
 title: 'GAP: the cross-anchor Stage B probe panics in the Rust engine — its committed PASS is 70 days old and records the mu-p separation 0.719% wrong'
 status: todo
 type: task

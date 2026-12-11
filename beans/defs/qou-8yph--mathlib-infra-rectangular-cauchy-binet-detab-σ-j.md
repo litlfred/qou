@@ -1,5 +1,6 @@
 ---
 # qou-8yph
+$schema: bean/1.0.0
 title: 'MATHLIB-INFRA: rectangular Cauchy-Binet det(AB) = Σ_J det(A_J)det(B^J) — absent from Mathlib, gates sp01'
 status: completed
 type: task

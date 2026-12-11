@@ -1,5 +1,6 @@
 ---
 # qou-rlay
+$schema: bean/1.0.0
 title: Cross-repo Stall-Safe Epic Continuity, Write-Ahead Lease Table & Bidirectional Relay Re-Entry skills + BPMN
 status: completed
 type: task

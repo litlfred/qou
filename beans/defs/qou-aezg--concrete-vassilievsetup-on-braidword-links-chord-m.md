@@ -1,5 +1,6 @@
 ---
 # qou-aezg
+$schema: bean/1.0.0
 title: Concrete VassilievSetup on BraidWord links + chord map (Sing m -> ChordDiagram m)
 status: completed
 type: task

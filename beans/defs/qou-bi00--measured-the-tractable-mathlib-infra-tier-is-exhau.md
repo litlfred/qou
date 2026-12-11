@@ -1,5 +1,6 @@
 ---
 # qou-bi00
+$schema: bean/1.0.0
 title: 'MEASURED: the tractable Mathlib-infra tier is exhausted — 38 carriers triaged'
 status: scrapped
 type: task

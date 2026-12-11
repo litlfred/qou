@@ -1,5 +1,6 @@
 ---
 # 7n3p
+$schema: bean/1.0.0
 title: Render-QA + qa-sweep touched blocks, open PR, prepare-merge
 status: scrapped
 type: task

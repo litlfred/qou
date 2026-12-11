@@ -1,5 +1,6 @@
 ---
 # qou-kc7y
+$schema: bean/1.0.0
 title: 'QDM-4: keystone identification — prolongation symbol = R(q,x) binding kernel (the deep open core; composes QDM-3 + the C1 kernel; multi-month research, do NOT axiomatize)'
 status: todo
 type: task

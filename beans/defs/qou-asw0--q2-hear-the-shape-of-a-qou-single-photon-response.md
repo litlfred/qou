@@ -1,5 +1,6 @@
 ---
 # qou-asw0
+$schema: bean/1.0.0
 title: 'Q2: hear the shape of a QOU — single-photon response, cocenter/isobar non-injectivity, Bring/Sunada'
 status: todo
 type: task

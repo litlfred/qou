@@ -1,5 +1,6 @@
 ---
 # qou-hfoa
+$schema: bean/1.0.0
 title: 'Categorical: monodromy Jordan structure at every rank (functor-assignment brick) + Mathlib exchange-gap finding'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qphb
+$schema: bean/1.0.0
 title: 'Sync & verify litlfred/folio-assistant-sci PR #215 (BPMN checklist/SVG generation + landing-page survey)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o7qo
+$schema: bean/1.0.0
 title: Sweep context-class sorries in the 870 always-compiled modules — never audited
 status: completed
 type: task

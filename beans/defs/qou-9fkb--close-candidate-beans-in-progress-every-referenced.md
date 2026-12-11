@@ -1,5 +1,6 @@
 ---
 # qou-9fkb
+$schema: bean/1.0.0
 title: 'Close-candidate beans: in-progress, every referenced PR merged, none open (W6 list)'
 status: scrapped
 type: task

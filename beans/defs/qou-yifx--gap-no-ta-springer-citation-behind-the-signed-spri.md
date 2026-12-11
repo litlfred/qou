@@ -1,5 +1,6 @@
 ---
 # qou-yifx
+$schema: bean/1.0.0
 title: 'GAP: no T.A. Springer citation behind the ''signed Springer dimension'' (Delta_lambda)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h8i0
+$schema: bean/1.0.0
 title: 'INGEST: tabular metadata from CSV/Excel (sheets, headers, dimensions, description)'
 status: completed
 type: task

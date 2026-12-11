@@ -1,5 +1,6 @@
 ---
 # qou-tnvz
+$schema: bean/1.0.0
 title: 'GAP: A=3 Delta_lambda magnitude 1.585x lives OUTSIDE the finite-type filtration of the single Borromean deficit'
 status: todo
 type: task

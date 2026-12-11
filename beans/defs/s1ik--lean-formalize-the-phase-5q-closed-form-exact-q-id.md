@@ -1,5 +1,6 @@
 ---
 # s1ik
+$schema: bean/1.0.0
 title: 'Lean-formalize the Phase-5q closed-form exact-Q identity (currently sympy-verified only, 11/11): product identity over generic CommRing'
 status: completed
 type: task

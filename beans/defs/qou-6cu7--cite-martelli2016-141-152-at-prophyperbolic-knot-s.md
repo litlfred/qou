@@ -1,5 +1,6 @@
 ---
 # qou-6cu7
+$schema: bean/1.0.0
 title: Cite [martelli2016] §14.1 + §15.2 at prop:hyperbolic-knot-shape-fields and the NZ-from-braid Lean (qou-n2cl / qou-yvyd) — held source for Thurston's equations and the Lagrangian NZ rows
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sr22
+$schema: bean/1.0.0
 title: 'Front 2b: bridge rightAdjointMate = LinearMap.dualMap in FGModuleCat'
 status: scrapped
 type: task

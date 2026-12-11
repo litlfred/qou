@@ -1,5 +1,6 @@
 ---
 # qou-zmuu
+$schema: bean/1.0.0
 title: 'wall-side-statement: 21 live fails remain after qou-7q0a''s five — 4 templated, 15 ''missing Lean sibling'', 2 ''Lean fails'' — re-adjudicate / n-a'
 status: completed
 type: task

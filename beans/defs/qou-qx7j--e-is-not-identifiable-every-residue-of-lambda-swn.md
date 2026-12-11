@@ -1,5 +1,6 @@
 ---
 # qou-qx7j
+$schema: bean/1.0.0
 title: 'E is not identifiable: every residue of lambda_SW^(n) vanishes locally, and the branch locus is bar-symmetric with two points exactly on |z|=1'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hfei
+$schema: bean/1.0.0
 title: 'GAP: source of the ~1e-4 error in the legacy 5₂ V literals'
 status: scrapped
 type: task

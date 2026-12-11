@@ -1,5 +1,6 @@
 ---
 # qou-ki4u
+$schema: bean/1.0.0
 title: Cite [yekutieli2015] at prop:topological-mass-eigenspace-decomp
 status: completed
 type: task

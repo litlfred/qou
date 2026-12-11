@@ -1,5 +1,6 @@
 ---
 # qou-tfj0
+$schema: bean/1.0.0
 title: 'GAP: canonical_tr_m_three_path_comparison asserts bridge = markov_peel while its own numbers disagree by 32-55%, and He-4 bridge is 0.0'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-x0su
+$schema: bean/1.0.0
 title: 'GAP: CoordinationSaturation''s premise is not instantiated in the channel binding_canonical uses'
 status: todo
 pr: 8284

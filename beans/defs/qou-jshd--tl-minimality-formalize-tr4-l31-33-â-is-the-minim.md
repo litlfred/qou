@@ -1,5 +1,6 @@
 ---
 # qou-jshd
+$schema: bean/1.0.0
 title: 'TL-minimality: formalize [Tr4] L3.1-3.3 (Â is the minimal-order annihilator) — the genuine open wall; BLOCKED on TL-intake; honest-wall assess first (likely multi-week, do NOT axiomatize)'
 status: completed
 type: task

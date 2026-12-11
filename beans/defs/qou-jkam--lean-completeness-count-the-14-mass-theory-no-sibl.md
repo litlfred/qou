@@ -1,5 +1,6 @@
 ---
 # qou-jkam
+$schema: bean/1.0.0
 title: 'lean-completeness: count the 14 mass-theory ''no sibling .lean'' blocks by lean.ref RESOLUTION, not sibling presence'
 status: completed
 type: task

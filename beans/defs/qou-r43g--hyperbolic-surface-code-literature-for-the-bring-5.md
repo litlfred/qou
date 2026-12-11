@@ -1,5 +1,6 @@
 ---
 # qou-r43g
+$schema: bean/1.0.0
 title: Hyperbolic surface-code literature for the Bring {5,4} code [[60,8]]
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xo1e
+$schema: bean/1.0.0
 title: 'GAP: surreal_enstrophy_finite_modes.lean is red on main — add/neg declared twice in QOU.FluidDynamics'
 status: completed
 type: task

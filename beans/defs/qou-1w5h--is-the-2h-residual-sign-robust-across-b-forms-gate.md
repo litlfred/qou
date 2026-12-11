@@ -1,5 +1,6 @@
 ---
 # qou-1w5h
+$schema: bean/1.0.0
 title: Is the 2H residual sign robust across B forms (gates the scope-(b) exclusion)
 status: completed
 type: task

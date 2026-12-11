@@ -1,5 +1,6 @@
 ---
 # qou-g1f4
+$schema: bean/1.0.0
 title: check-sidecars canonical-mass guard fires on binding_hbarq_rung_forward_test.py (pre-existing on main)
 status: completed
 type: bug

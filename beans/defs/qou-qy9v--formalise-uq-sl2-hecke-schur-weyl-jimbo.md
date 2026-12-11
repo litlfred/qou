@@ -1,0 +1,20 @@
+---
+# qou-qy9v
+$schema: bean/1.0.0
+title: 'Formalise in Lean the U_q(sl2)-H_n(q) Schur-Weyl decomposition of V^{⊗n} for q not a root of unity (cited jimbo1986 in cor:descartes-knot-eigenbasis)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - citation-lean
+    - brings-surface
+created_at: 2026-12-11T18:10:00Z
+updated_at: 2026-12-11T18:10:00Z
+---
+
+Result-completeness drain vol3, 2026-12-11. cor:descartes-knot-eigenbasis is now provedIn jimbo1986 (main theorem at N = 2): for q not a root of unity, H_n(q) acts semisimply on V^{⊗n} (dim V = 2) and V^{⊗n} = ⊕_{λ ⊢ n, ℓ(λ) ≤ 2} V_λ ⊗ S_λ. Detection of each summand (identity braid, nonzero Markov weight) and spanning of the algebraic direct limit are argued in prf:descartes-knot-eigenbasis. The current Lean declaration descartes_knot_eigenbasis uses a placeholder trace and does not formalise any of this. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
+
+## Done when
+
+A Lean statement of the decomposition of V^{⊗n} under H_n(q) at q not a root of unity (at least for a fixed small n with general q, then all n), proved without context-structure fields that carry the conclusion, and cited from cor:descartes-knot-eigenbasis.

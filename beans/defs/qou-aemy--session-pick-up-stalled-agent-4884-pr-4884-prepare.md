@@ -1,5 +1,6 @@
 ---
 # qou-aemy
+$schema: bean/1.0.0
 title: 'Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge'
 status: completed
 type: epic

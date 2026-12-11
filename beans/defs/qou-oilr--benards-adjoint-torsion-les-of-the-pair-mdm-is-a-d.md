@@ -1,5 +1,6 @@
 ---
 # qou-oilr
+$schema: bean/1.0.0
 title: Benard's adjoint-torsion LES of the pair (M,dM) is a dim-H1 machine — and Reidemeister torsion is genuinely ABSENT from the corpus
 status: todo
 type: task

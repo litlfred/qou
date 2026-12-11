@@ -1,5 +1,6 @@
 ---
 # qou-rav3
+$schema: bean/1.0.0
 title: 'GUARD: inverting the plateau for a coordination number k is generic (73.7% of [2,12] reachable)'
 status: completed
 type: task

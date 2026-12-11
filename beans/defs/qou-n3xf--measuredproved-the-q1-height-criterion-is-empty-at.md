@@ -1,5 +1,6 @@
 ---
 # qou-n3xf
+$schema: bean/1.0.0
 title: 'MEASURED+PROVED: the q=1 height criterion is empty at the critical ratio — bounds the whole height approach'
 status: completed
 type: task

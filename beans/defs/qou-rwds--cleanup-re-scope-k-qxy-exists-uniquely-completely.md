@@ -1,5 +1,6 @@
 ---
 # qou-rwds
+$schema: bean/1.0.0
 title: 'Cleanup: re-scope ''K_q(x,y) exists uniquely, completely rigid'' over-claim to (a)-hypothesis wherever it appears live'
 status: completed
 type: bug

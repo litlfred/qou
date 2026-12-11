@@ -1,5 +1,6 @@
 ---
 # ch5g
+$schema: bean/1.0.0
 title: Verify (lean-direct + render-QA) + update conjecture-triage audit doc
 status: completed
 type: task

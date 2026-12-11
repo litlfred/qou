@@ -1,5 +1,6 @@
 ---
 # qou-o37w
+$schema: bean/1.0.0
 title: F4 derive R(q,x) from the BindingEigenfunctionTwoTier target, not by tuning
 status: completed
 type: task

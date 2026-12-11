@@ -1,5 +1,6 @@
 ---
 # qou-xsmr
+$schema: bean/1.0.0
 title: General-K H_K(q) GPMT Modified Quantum Dimension Generating Function & Mayer/Ursell Cluster Resummation
 status: completed
 type: task

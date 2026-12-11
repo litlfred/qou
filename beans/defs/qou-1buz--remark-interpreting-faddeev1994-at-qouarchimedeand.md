@@ -1,5 +1,6 @@
 ---
 # qou-1buz
+$schema: bean/1.0.0
 title: Remark interpreting [faddeev1994] at QOU.Archimedean.DilogarithmArchimedeanLimit
 status: completed
 type: task

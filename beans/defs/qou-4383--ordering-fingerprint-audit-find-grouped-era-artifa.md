@@ -1,5 +1,6 @@
 ---
 # qou-4383
+$schema: bean/1.0.0
 title: 'Ordering fingerprint audit: find grouped-era artifacts by VALUE, not by symptom'
 status: completed
 type: task

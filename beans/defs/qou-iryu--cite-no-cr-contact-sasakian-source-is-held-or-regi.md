@@ -1,5 +1,6 @@
 ---
 # qou-iryu
+$schema: bean/1.0.0
 title: 'CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91'
 status: completed
 type: task

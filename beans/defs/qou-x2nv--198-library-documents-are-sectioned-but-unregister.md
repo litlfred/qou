@@ -1,5 +1,6 @@
 ---
 # qou-x2nv
+$schema: bean/1.0.0
 title: 198 library documents are sectioned but UNREGISTERED — and bulk registration is unsafe from extracted metadata
 status: todo
 type: task

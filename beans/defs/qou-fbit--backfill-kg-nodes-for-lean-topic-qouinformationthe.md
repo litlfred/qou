@@ -1,5 +1,6 @@
 ---
 # qou-fbit
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.InformationTheory (42 modules)
 status: todo
 type: task

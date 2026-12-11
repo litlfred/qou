@@ -1,5 +1,6 @@
 ---
 # qou-10zv
+$schema: bean/1.0.0
 title: 'G1-opt4 (flavour Cartan): S/C as a q-graded / bar-grade flavour index (speculative).'
 status: todo
 type: task

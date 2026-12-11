@@ -1,13 +1,14 @@
 ---
 # qou-bmyx
+$schema: bean/1.0.0
 title: 'ArgPrinciple: argument-principle scaffold for PI-3 (zero-counting via contour/residues) — the least-Analysis-blocked of the three walls'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T11:53:39Z
-updated_at: 2026-11-29T10:26:10Z
+updated_at: 2026-12-07T17:24:46Z
 parent: qou-rtxm
 ---
 
@@ -29,3 +30,7 @@ Was in-progress with no bean update since 2026-07-20 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## Closed 2026-12-07 (thread milestone qou-rtxm)
+Verified on origin/main f9b4305a8: `ArgumentPrinciple.argument_principle` and `entire_zero_count` (QOU/Transcendental/MathlibExt/ArgumentPrinciple.lean) compile via lean-direct-cone (6 modules ok) and `#print axioms` gives only [propext, Classical.choice, Quot.sound]. Every `sorry` match in the files is in a comment. Done before this sweep; closing with evidence.

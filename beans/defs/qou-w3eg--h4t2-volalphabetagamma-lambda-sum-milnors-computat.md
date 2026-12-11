@@ -1,5 +1,6 @@
 ---
 # qou-w3eg
+$schema: bean/1.0.0
 title: 'H4/T2: Vol(alpha,beta,gamma) = Lambda-sum — Milnor''s computation, decomposed into H4-1..H4-5'
 status: todo
 type: task

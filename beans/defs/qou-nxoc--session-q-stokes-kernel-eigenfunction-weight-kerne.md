@@ -1,5 +1,6 @@
 ---
 # qou-nxoc
+$schema: bean/1.0.0
 title: 'Session: q-Stokes kernel eigenfunction → weight-kernel link'
 status: scrapped
 type: epic

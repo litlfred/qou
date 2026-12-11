@@ -1,5 +1,6 @@
 ---
 # qou-2aqj
+$schema: bean/1.0.0
 title: 'Z3: PR + Copilot'
 status: completed
 type: task

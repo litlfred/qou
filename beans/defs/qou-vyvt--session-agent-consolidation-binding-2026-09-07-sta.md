@@ -1,5 +1,6 @@
 ---
 # qou-vyvt
+$schema: bean/1.0.0
 title: 'Session: agent-consolidation-binding 2026-09-07 — stalled-agent takeover (round 2), merge sweep, chi scaling, Q_β elements, binding SHAPE toward L2'
 status: completed
 type: task

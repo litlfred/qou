@@ -1,5 +1,6 @@
 ---
 # qou-tqab
+$schema: bean/1.0.0
 title: 'Infra 5: wire seminormal-sum into QHeckeSeminormalCharacterClosure + PieceASpechtCharacter downstream'
 status: todo
 type: task

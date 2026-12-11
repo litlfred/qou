@@ -1,5 +1,6 @@
 ---
 # qou-gue2
+$schema: bean/1.0.0
 title: 'prop:chi-sym-alt-closed-form: create the missing block, un-orphan the Lean'
 status: completed
 type: task

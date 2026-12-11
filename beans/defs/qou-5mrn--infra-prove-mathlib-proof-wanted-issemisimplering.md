@@ -1,5 +1,6 @@
 ---
 # qou-5mrn
+$schema: bean/1.0.0
 title: 'Infra: prove Mathlib proof_wanted IsSemisimpleRing (Matrix n n K) over a DivisionRing — column-module simplicity route; unlocks Prop-level H2/H3 semisimplicity'
 status: completed
 type: task

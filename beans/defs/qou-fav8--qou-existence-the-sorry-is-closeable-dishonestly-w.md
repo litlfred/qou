@@ -1,5 +1,6 @@
 ---
 # qou-fav8
+$schema: bean/1.0.0
 title: 'QOU existence: the sorry is closeable DISHONESTLY, which is the real finding'
 status: todo
 type: task

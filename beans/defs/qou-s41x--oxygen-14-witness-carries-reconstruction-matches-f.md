@@ -1,5 +1,6 @@
 ---
 # qou-s41x
+$schema: bean/1.0.0
 title: 'oxygen-14 witness carries reconstruction_matches: false — pre-existing, undecided, two live readers'
 status: completed
 type: task

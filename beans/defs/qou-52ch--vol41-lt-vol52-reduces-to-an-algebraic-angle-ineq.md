@@ -1,5 +1,6 @@
 ---
 # qou-52ch
+$schema: bean/1.0.0
 title: Vol(4_1) < Vol(5_2) reduces to an ALGEBRAIC angle inequality — no certified transcendental needed
 status: completed
 type: task

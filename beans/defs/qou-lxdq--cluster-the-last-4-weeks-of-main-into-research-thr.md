@@ -1,5 +1,6 @@
 ---
 # qou-lxdq
+$schema: bean/1.0.0
 title: Cluster the last 4 weeks of main into research threads; find uncoordinated/duplicated work
 status: completed
 type: task

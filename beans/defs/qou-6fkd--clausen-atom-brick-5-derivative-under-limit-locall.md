@@ -1,5 +1,6 @@
 ---
 # qou-6fkd
+$schema: bean/1.0.0
 title: 'Clausen atom brick 5: derivative-under-limit (locally-uniform conv) → discharge hasDerivAt_Cl_2_series'
 status: completed
 type: task

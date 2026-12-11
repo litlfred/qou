@@ -1,5 +1,6 @@
 ---
 # qou-llew
+$schema: bean/1.0.0
 title: 'q_ns_wellposedness: prose denies the self-assuming projection it contains'
 status: completed
 type: task

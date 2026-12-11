@@ -1,5 +1,6 @@
 ---
 # qou-p1di
+$schema: bean/1.0.0
 title: 'PROVE(lean): ugb_pbw_corollary — theorem ugb_pbw_corollary (qs : QSerreRelations k) : (∀ m : PBWMonomial, isNormalForm degL [cited manuscript]'
 status: completed
 type: task

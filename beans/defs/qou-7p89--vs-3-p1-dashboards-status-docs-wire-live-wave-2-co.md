@@ -1,5 +1,6 @@
 ---
 # qou-7p89
+$schema: bean/1.0.0
 title: 'VS-3 (P1 Dashboards & Status Docs): Wire Live Wave-2 Compute and Liquid Variable Substitution Across Status Scorecards & Appendix Dashboards'
 status: completed
 type: task

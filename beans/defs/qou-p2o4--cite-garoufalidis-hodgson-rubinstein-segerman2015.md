@@ -1,5 +1,6 @@
 ---
 # qou-p2o4
+$schema: bean/1.0.0
 title: Cite [garoufalidis-hodgson-rubinstein-segerman2015] at folio/quantum-observable-universe/lean/Q…
 status: completed
 type: task

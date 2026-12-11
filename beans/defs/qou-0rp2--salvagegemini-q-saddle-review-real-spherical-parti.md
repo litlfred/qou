@@ -1,5 +1,6 @@
 ---
 # qou-0rp2
+$schema: bean/1.0.0
 title: 'Salvage(gemini q-saddle): review real ''spherical partition algebra'' (arXiv 2402.01890, Ormeno-Bastias/Martin/Ryom-Hansen — NOT Bowman-Orellana) as driver-(x) grounding for nu_SDP'
 status: scrapped
 type: task

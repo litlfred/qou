@@ -1,5 +1,6 @@
 ---
 # qou-jeb1
+$schema: bean/1.0.0
 title: 'Session: retarget PR #5500 muon anchor A->C onto the real witness set'
 status: completed
 type: epic

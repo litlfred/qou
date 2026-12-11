@@ -1,5 +1,6 @@
 ---
 # qou-b1k4
+$schema: bean/1.0.0
 title: 'GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order'
 status: todo
 type: task

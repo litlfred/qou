@@ -1,5 +1,6 @@
 ---
 # qou-r9a6
+$schema: bean/1.0.0
 title: 'Ingest Murota (or prove the L-natural optimality criterion): the Xbot arc''s one load-bearing citation resolves to nothing in the corpus'
 status: completed
 type: task

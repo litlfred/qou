@@ -1,5 +1,6 @@
 ---
 # qou-8ms1
+$schema: bean/1.0.0
 title: 'LEAD: m_e*Vol(6_2) gives 2H binding to 1.09% vs production B_sym''s 27.34% - knot-ID route, gated on open conj:canonical-knot-id-sdp'
 status: todo
 type: task

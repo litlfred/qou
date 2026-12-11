@@ -1,14 +1,15 @@
 ---
 # qou-hok7
+$schema: bean/1.0.0
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T15:02:55Z
-updated_at: 2026-11-29T10:25:59Z
+updated_at: 2026-12-07T07:48:00Z
 parent: qou-3e6w
 ---
 
@@ -2191,3 +2192,47 @@ Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+The q-Borel kernel for divisor q0^{n^2} is a theta / Euler q-exponential object. PR #12683 puts the Euler q-exponential and its q-difference equation on located cuts over Q, so the q-Borel-Laplace step can be built as a certified cut rather than a float sum. Research, not mechanical; check overlap with the strong-volume binding thread first.
+
+
+## 2026-12-07 — claimed (thread "Research q-Borel–Laplace on located cuts")
+Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan card. Work: q-Borel–Laplace resummation with divisor q0^{n^2}, built on the Euler q-exponential on located cuts (PR #12683); literature first (Ramis, Zhang, Sauloy, Di Vizio); preregister before computing; exact arithmetic only. Joint with qou-hok7 / qou-ix0x.
+
+## 2026-12-07 — RESULT: with divisor q0^{n^2} the q-Borel transform is ENTIRE and the theta q-Laplace sum is +∞ (PR #12706, issue #12704)
+
+Preregistered (P1–P7), all pass. Audit `docs/audits/2026-12-07-qborel-deuteron-wall-entire-transform.md`; probe `computations/probes/qborel_deuteron_wall_entire/probe.py` (exact: integers, fmpz_poly, Arb q0 ball).
+
+- `H_min(n) = n + (m−1)m(m+1)/3 + m(n − T_m)` (greedy antidiagonals; equals this bean's 2026-09-07 formula for n ≤ 2000) and `deg Z_n = n² − H_min(n)` follows from Stanley's q-hook-length formula (proof, not only a check).
+- So `b_n = Z_n(q0)/(n q0^{n²}) ≤ n^n q0^{−H_min(n)}`: the q-Borel transform φ is **entire** for every q > 1, and of **infinite q-exponential order** (`log M(r) ≳ (log r)³`).
+- By Ramis 1992 Thm 4.8 the series solves **no linear q0-difference equation** with polynomial coefficients: Ramis–Zhang–Di Vizio summation does not apply at this level.
+- By Tonelli and the theta moment, the theta q-Laplace sum equals `Σ a_n x^n = +∞` for **every x > 0**. A single certified term exceeds 10⁶ at n = 33 (x = ℏ_q, ln q0) and n = 55 (x = ℏ_q²).
+
+**Correction to the 2026-09-07 MAJOR CORRECTION entry and to `qou-3e6w`'s applicability note:** "best 2.745 % of B_D, reaching B_D only through the Borel singularity" is a Padé / theta-cutoff artefact. There is no Borel singularity (radius 0.955 was the root test at the truncation n = 30: exact `b_30^{1/30} = 1.0466`, falling to 0.9490 at n = 40). The negative stands, stronger: the resummation gives no finite value at all. The bean-scan plan (certify the step on the Euler q-exponential cuts of PR #12683) has nothing to certify at this level.
+
+Open: the kernel matched to the full growth, `q0^{deg Z_n}` (radius 1 if REV_n = o(n); positive direction singular by Pringsheim; not a q-Gevrey level). Status stays in-progress until the PR is merged.
+
+
+## 2026-12-07 — PR #12706 merged; claim released
+Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).
+
+
+## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
+Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.
+
+## 2026-12-07 — RESULT: the exact-growth divisor q0^{deg Z_n} has no positive Laplace kernel (PR #12727, issue #12723)
+`t_n = q0^{n² − H_min(n)}` is not a moment sequence of any positive measure: order-3 Hankel determinant −0.0485320 (certified; also negative at k = 4–7, 10). With `b_n = e^{REV_n}/n ≥ 1/n` the positive direction is singular (Pringsheim). Together with #12706, the deuteron-wall series has no positive-kernel q-Borel–Laplace sum at either divisor. Measured: REV_n/n falls 0.7295 → 0.6457 on n = 20..45; REV_n/√n still rises (3.26 → 4.33), so Θ(√n) is not settled by this range. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.
+
+## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
+The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ALREADY-DONE (close candidate, owner card).** The title's open step, the q-Borel–Laplace resummation of `Z_n(q0)`, is answered: no positive-kernel q-Borel–Laplace sum exists at the q-Gevrey divisor q0^{n²} (#12706: entire transform, sum +∞ for every x > 0) or at the exact-growth divisor q0^{deg Z_n} (#12727: positive direction singular, order-3 Hankel determinant −0.04853 certified). The remaining REV_n asymptotics are combinatorics questions held by `qou-3e6w`, `qou-0ie7` and `qou-fxym`; they no longer gate a resummation. Closing keeps this file as the arc's ledger; nothing in it is deleted.
+
+## 2026-12-07 — closed (owner card)
+Owner tapped "Close all five" (07:46Z) on "Close the five beans the q-Borel no-gos answer?", thread "Close the resurgence and answered beans". Status → completed; evidence in the applicability review entry above. Recorded in `docs/coordination/owner-rulings.md`.

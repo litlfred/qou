@@ -1,5 +1,6 @@
 ---
 # qou-j11h
+$schema: bean/1.0.0
 title: 'prop:mass-endomorphism-tower: tr_M vs tr_reg, and classical vs q weights (from #2481)'
 status: completed
 type: task

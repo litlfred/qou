@@ -1,5 +1,6 @@
 ---
 # qou-3xk6
+$schema: bean/1.0.0
 title: 'Un-defer F3: wire the symbolic-q path into hecke_characters.chi_lambda_braid'
 status: completed
 type: task

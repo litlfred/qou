@@ -1,5 +1,6 @@
 ---
 # qou-notr
+$schema: bean/1.0.0
 title: The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-28c0
+$schema: bean/1.0.0
 title: 'Follow-up: C6 complex-meridian wiring — feed deformed-saddle tower z(m) into the transseries generator'
 status: completed
 type: task

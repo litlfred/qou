@@ -1,5 +1,6 @@
 ---
 # qou-dk8a
+$schema: bean/1.0.0
 title: 'OPEN: the connection matrix of the binding kernel L_K between 0 and infinity — the one surviving resurgence route'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T07:17:06Z
-updated_at: 2026-11-29T10:26:35Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-v2om
 ---
 
@@ -75,3 +76,7 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **NEEDS-OWNER (re-scope), not closed.** The no-gos do not reach this bean's object. #12706 and #12768 prove that the deuteron-wall series and the derived binding period `a_D^{(n)} = S^bal(n;q)/n` solve no linear q-difference equation (q-Borel transform entire of infinite q-order; Ramis 1992 Thm 4.8). `L_K` is a q-difference operator, the module of the involution series `G` (`qou-ix0x`), so its connection matrix is a well-posed question about `G`. What changed is the motivation: `G` is not the binding period (no 1/n, no energy scale; #12727 audit), and #12768 shows the derived period has no q-difference module at all. So the connection matrix of `L_K` reaches the binding gap only through a named q-lift (`f_n/[n]_q` or `f_n/n`, `docs/audits/2026-12-07-qborel-derived-period.md` §What remains), which is the owner's choice. The title's "the one surviving resurgence route" no longer holds as written. #12727 also computed `G`'s q-Borel transform (meromorphic, poles on ±RQ^k, R = 0.3230914…) and its theta q-Laplace sum at X = ℏ_q (1.12418675–1.12418716 over one period of λ), which is the data a connection-matrix computation would start from.

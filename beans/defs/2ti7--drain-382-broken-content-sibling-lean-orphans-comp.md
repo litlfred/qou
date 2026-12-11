@@ -1,5 +1,6 @@
 ---
 # 2ti7
+$schema: bean/1.0.0
 title: Drain 382 broken content-sibling .lean orphans (compile sweep 2026-06-28)
 status: completed
 type: task

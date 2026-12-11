@@ -1,5 +1,6 @@
 ---
 # qou-acfc
+$schema: bean/1.0.0
 title: A >= 5 alpha-cluster FCC saturation, 3-row Delta_lambda, & parameter-free r_0^FCC Coulomb iron-peak turnover
 status: completed
 type: task

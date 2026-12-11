@@ -1,5 +1,6 @@
 ---
 # qou-g71v
+$schema: bean/1.0.0
 title: 'CITE: Murakami-Murakami 2001 (Acta Math. 186) is not held — U — 63 citers, the volume conjecture''s founding statement'
 status: completed
 type: task

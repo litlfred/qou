@@ -1,5 +1,6 @@
 ---
 # sp06
+$schema: bean/1.0.0
 title: 'C: specht_exhausts_irreducibles (SpechtClassification.lean:436) — completeness of S^mu'
 status: completed
 type: task

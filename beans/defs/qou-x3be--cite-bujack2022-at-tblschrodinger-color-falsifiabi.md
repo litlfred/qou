@@ -1,5 +1,6 @@
 ---
 # qou-x3be
+$schema: bean/1.0.0
 title: Cite [bujack2022] at tbl:schrodinger-color-falsifiability-table3-data
 status: completed
 type: task

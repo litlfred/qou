@@ -1,5 +1,6 @@
 ---
 # 4big
+$schema: bean/1.0.0
 title: 'Session: Bekenstein/VSL literature review vs QOU'
 status: scrapped
 type: epic

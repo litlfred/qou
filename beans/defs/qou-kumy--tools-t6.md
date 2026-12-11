@@ -1,5 +1,6 @@
 ---
 # qou-kumy
+$schema: bean/1.0.0
 title: '[TOOLS T6] witness-refresh BPMN process over run_pipeline.py (+ the overnight drivers)'
 status: completed
 type: feature

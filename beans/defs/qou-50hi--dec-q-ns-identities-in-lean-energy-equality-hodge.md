@@ -1,5 +1,6 @@
 ---
 # qou-50hi
+$schema: bean/1.0.0
 title: 'DEC q-NS identities in Lean: energy equality, Hodge orthogonality, vorticity eq, harmonic circulation, mass conservation'
 status: completed
 type: task

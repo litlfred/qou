@@ -1,5 +1,6 @@
 ---
 # kmmr
+$schema: bean/1.0.0
 title: Kummer's identity (Λ-sum = dilogarithm form) — now UNBLOCKED by cLiTwoExt
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-132p
+$schema: bean/1.0.0
 title: '3B: Categorical Borel = Weyl algebra Fourier-Laplace'
 status: completed
 type: task

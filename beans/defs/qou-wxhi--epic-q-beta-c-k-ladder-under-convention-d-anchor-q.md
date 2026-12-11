@@ -1,5 +1,6 @@
 ---
 # qou-wxhi
+$schema: bean/1.0.0
 title: 'EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)'
 status: in-progress
 type: epic

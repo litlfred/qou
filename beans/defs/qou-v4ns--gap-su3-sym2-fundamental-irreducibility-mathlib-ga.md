@@ -1,5 +1,6 @@
 ---
 # qou-v4ns
+$schema: bean/1.0.0
 title: 'GAP: SU(3) Sym^2 fundamental irreducibility (Mathlib gap) — Sym2Gate'
 status: scrapped
 type: task

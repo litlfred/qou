@@ -1,5 +1,6 @@
 ---
 # qou-fivt
+$schema: bean/1.0.0
 title: Prove the three numerators 17, 5, −1 by five-term/Abel — the route that AVOIDS the Bloch group
 status: completed
 type: task

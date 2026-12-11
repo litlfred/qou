@@ -1,5 +1,6 @@
 ---
 # vvcw
+$schema: bean/1.0.0
 title: 'Swarm: frobenius_positivity_filter claim_ii_exclusion_count (Config cardinality — likely closeable)'
 status: todo
 type: task

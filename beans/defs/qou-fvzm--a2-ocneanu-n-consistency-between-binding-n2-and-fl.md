@@ -1,5 +1,6 @@
 ---
 # qou-fvzm
+$schema: bean/1.0.0
 title: 'A2: Ocneanu N consistency between binding (N=2) and flavor (N=3)'
 status: completed
 type: task

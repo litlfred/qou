@@ -1,5 +1,6 @@
 ---
 # qou-byu8
+$schema: bean/1.0.0
 title: Add reference for cspaper.pdf at conj:binding-qbeta-complex-volume
 status: completed
 type: task

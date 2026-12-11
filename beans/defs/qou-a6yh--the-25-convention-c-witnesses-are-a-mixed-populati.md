@@ -1,5 +1,6 @@
 ---
 # qou-a6yh
+$schema: bean/1.0.0
 title: 'The 25 convention-C witnesses are a mixed population: 7 real weights, 4 audit mentions, 14 needing judgement'
 status: completed
 type: task

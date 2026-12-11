@@ -1,5 +1,6 @@
 ---
 # qou-hxz4
+$schema: bean/1.0.0
 title: 'Level-locality of the binding producer''s braid words (unified_iterative_correction / hecke_core_legacy): if the per-atom words factor by seminormal level, apply the #7160 path-sum and collapse the O(dim³) wall of qou-sv7h'
 status: completed
 type: task

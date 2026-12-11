@@ -1,5 +1,6 @@
 ---
 # qou-bhcl
+$schema: bean/1.0.0
 title: Update .md narratives + verify lean-direct + PR
 status: completed
 type: task

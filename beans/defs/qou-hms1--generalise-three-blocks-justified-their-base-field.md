@@ -1,5 +1,6 @@
 ---
 # qou-hms1
+$schema: bean/1.0.0
 title: 'GENERALISE?: three blocks justified their base field / R codomain by a square root convention D does not have'
 status: todo
 type: task

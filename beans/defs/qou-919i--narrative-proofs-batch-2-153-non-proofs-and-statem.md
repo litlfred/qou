@@ -1,5 +1,6 @@
 ---
 # qou-919i
+$schema: bean/1.0.0
 title: 'Narrative proofs batch 2: 153 non-proofs and statement mismatches'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-clx8
+$schema: bean/1.0.0
 title: Prove cLiTwoExt analytic on ℂ ∖ [1,∞) — closes the last Route 5 plumbing link
 status: completed
 type: task

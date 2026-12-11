@@ -1,5 +1,6 @@
 ---
 # qou-55w2
+$schema: bean/1.0.0
 title: 'Audit: proof-gap-axis opportunities (bridge equation / alien derivative)'
 status: completed
 type: task

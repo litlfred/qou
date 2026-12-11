@@ -1,5 +1,6 @@
 ---
 # qou-sbgk
+$schema: bean/1.0.0
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
 status: todo
 type: task

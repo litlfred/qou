@@ -1,5 +1,6 @@
 ---
 # qou-1834
+$schema: bean/1.0.0
 title: 'z-skewdiv: close exists_skew_right_division (2nd Ore-gap sorry in QuantumTorusDivision.lean) — well-founded recursion on topDeg'
 status: completed
 type: task

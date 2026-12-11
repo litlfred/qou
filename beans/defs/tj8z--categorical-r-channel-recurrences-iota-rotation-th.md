@@ -1,5 +1,6 @@
 ---
 # tj8z
+$schema: bean/1.0.0
 title: Categorical-R channel recurrences + iota rotation theorem in binding-qbeta-complex-volume.lean
 status: completed
 type: task

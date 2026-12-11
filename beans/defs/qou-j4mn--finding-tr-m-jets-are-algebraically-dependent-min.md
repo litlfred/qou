@@ -1,5 +1,6 @@
 ---
 # qou-j4mn
+$schema: bean/1.0.0
 title: 'FINDING: tr_M jets are ALGEBRAICALLY DEPENDENT (min degree 7, nullspace dim 3, stability-verified) - forced since all three are in Q(sqrt q), trdeg 1. So JetTransportImpliesIndependence cannot be a transfer of independence; JetOrderIndependence is only a LINEAR rank certificate'
 status: completed
 type: bug

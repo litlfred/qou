@@ -1,5 +1,6 @@
 ---
 # qou-ny58
+$schema: bean/1.0.0
 title: Adversarial Audit of GPMTThreeRowCumulantBridge.lean
 status: completed
 type: task

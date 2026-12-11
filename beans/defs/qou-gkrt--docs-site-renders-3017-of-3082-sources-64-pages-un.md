@@ -1,5 +1,6 @@
 ---
 # qou-gkrt
+$schema: bean/1.0.0
 title: docs site rendered 3017 of 3082 sources — RESOLVED, all 65 were audits/_deprecated/
 status: completed
 type: bug

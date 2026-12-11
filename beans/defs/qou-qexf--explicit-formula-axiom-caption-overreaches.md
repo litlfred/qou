@@ -1,5 +1,6 @@
 ---
 # qou-qexf
+$schema: bean/1.0.0
 title: 'q-RH: BOTH axioms in explicit-formula.lean prove False — not merely assumed'
 status: completed
 type: task

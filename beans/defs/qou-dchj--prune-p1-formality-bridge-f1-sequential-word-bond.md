@@ -1,5 +1,6 @@
 ---
 # qou-dchj
+$schema: bean/1.0.0
 title: 'Prune P1: formality bridge F1 — sequential word ⇒ bond sum ⇒ b3=0; interleaving breaks it (Lean composition)'
 status: completed
 type: task

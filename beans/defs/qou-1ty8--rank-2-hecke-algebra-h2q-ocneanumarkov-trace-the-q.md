@@ -1,5 +1,6 @@
 ---
 # qou-1ty8
+$schema: bean/1.0.0
 title: 'Rank-2 Hecke algebra H2(q) + Ocneanu/Markov trace — the q!=1 non-degenerate witness (PR #7203)'
 status: completed
 type: task

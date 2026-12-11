@@ -1,5 +1,6 @@
 ---
 # qou-p494
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:HyperbolicVolumeIndependence — noncomputable instance : HyperbolicVolumeIndependence where no_relation  [cited manuscript,zagier1986]'
 status: todo
 type: task

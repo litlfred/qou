@@ -1,5 +1,6 @@
 ---
 # qou-r6wy
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.FluidDynamics (52 modules)
 status: todo
 type: task

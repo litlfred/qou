@@ -1,5 +1,6 @@
 ---
 # qou-cy96
+$schema: bean/1.0.0
 title: Cite 0006156v1.pdf at rem:q-dilogarithm-pentagon-associator
 status: completed
 type: task

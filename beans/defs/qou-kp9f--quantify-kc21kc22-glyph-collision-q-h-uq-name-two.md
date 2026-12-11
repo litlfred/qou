@@ -1,5 +1,6 @@
 ---
 # qou-kp9f
+$schema: bean/1.0.0
 title: 'Quantify KC21/KC22 glyph collision: q*, h*, u~(q*) name two different points'
 status: completed
 type: task

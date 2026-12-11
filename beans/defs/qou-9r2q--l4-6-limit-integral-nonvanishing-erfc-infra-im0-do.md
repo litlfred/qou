@@ -1,5 +1,6 @@
 ---
 # qou-9r2q
+$schema: bean/1.0.0
 title: 'L4-6: limit integral nonvanishing — erfc infra + Im>0 domination; then instance VdVWhiteheadLemma4'
 status: completed
 type: task

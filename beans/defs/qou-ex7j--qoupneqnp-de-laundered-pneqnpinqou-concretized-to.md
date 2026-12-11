@@ -1,5 +1,6 @@
 ---
 # qou-ex7j
+$schema: bean/1.0.0
 title: QouPNeqNp de-laundered + PNeqNPInQOU concretized to not-FamilyPolyBounded
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rhfk
+$schema: bean/1.0.0
 title: 'N2 [Heavy Nuclei ^56Fe -> ^208Pb -> ^238U Compute + Lean]: 3D Simplicial Multi-Crossing Saturation, Pauli Content-Sum Asymmetry & Discrete Step-Graph Coulomb Audit'
 status: completed
 type: task

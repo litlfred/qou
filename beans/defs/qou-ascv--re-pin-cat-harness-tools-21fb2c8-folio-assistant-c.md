@@ -1,5 +1,6 @@
 ---
 # qou-ascv
+$schema: bean/1.0.0
 title: Re-pin cat-harness-tools 21fb2c8, folio-assistant-core bd9f4d3, folio-assistant-sci 2c9c322
 status: completed
 type: task

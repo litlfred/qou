@@ -1,5 +1,6 @@
 ---
 # qou-8t06
+$schema: bean/1.0.0
 title: Prove SpechtIrreducible.specht_form_nondegenerate
 status: completed
 type: task

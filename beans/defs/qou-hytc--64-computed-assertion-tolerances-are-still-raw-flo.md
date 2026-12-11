@@ -1,5 +1,6 @@
 ---
 # qou-hytc
+$schema: bean/1.0.0
 title: 64 COMPUTED assertion tolerances are still raw float64 — a producer fix, not a serialization one
 status: todo
 type: task

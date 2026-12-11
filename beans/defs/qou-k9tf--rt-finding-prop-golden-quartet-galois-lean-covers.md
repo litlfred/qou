@@ -1,5 +1,6 @@
 ---
 # qou-k9tf
+$schema: bean/1.0.0
 title: 'RT finding: prop:golden-quartet-galois — Lean covers 2 of ~5 claims (roots, phi*psi=1); Galois orbits, iota-exchange, regular action, disc=400 unformalised'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-63ih
+$schema: bean/1.0.0
 title: 'Attack C: operator route — binding OGF as semigroup trace of (an isospectral relative of) the Jacobian Laplacian'
 status: todo
 type: task

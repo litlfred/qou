@@ -1,5 +1,6 @@
 ---
 # x5az
+$schema: bean/1.0.0
 title: 'λ_A: re-examine refuted binding/shell closures vs per-knot tr_M (artifact hypothesis)'
 status: completed
 type: task

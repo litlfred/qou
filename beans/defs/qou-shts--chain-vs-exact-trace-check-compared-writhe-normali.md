@@ -1,5 +1,6 @@
 ---
 # qou-shts
+$schema: bean/1.0.0
 title: chain-vs-exact-trace check compared writhe-normalised chain to un-normalised trace (FIXED); the 0.4909 MeV/unit-d residual was mislabelled float64 noise
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-n6u5
+$schema: bean/1.0.0
 title: lean-build-bg.sh calls two functions that do not exist, so the local-mathlib redirect never runs
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # yu5t
+$schema: bean/1.0.0
 title: Port (B) HLF machinery into Identity-I file (prodHooks/dimHLF/partitionsOf + 2 decide thms)
 status: completed
 type: task

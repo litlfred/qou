@@ -1,5 +1,6 @@
 ---
 # qou-pin3
+$schema: bean/1.0.0
 title: 'alpha_5_lp_dual_crystal: regeneration picks a DIFFERENT optimal LP dual vertex — excluded from the tnjb batch'
 status: completed
 type: task

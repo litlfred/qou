@@ -1,5 +1,6 @@
 ---
 # qou-li9a
+$schema: bean/1.0.0
 title: chi_at_q0_via_matrix_m_mpfr prints n_match/n_total and exits 0 regardless — the qou-7bv5 silence, unfixed
 status: completed
 type: bug

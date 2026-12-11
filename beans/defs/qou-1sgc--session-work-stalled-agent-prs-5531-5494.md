@@ -1,5 +1,6 @@
 ---
 # qou-1sgc
+$schema: bean/1.0.0
 title: 'Session: work stalled agent PRs #5531 + #5494'
 status: completed
 type: task

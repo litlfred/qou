@@ -1,5 +1,6 @@
 ---
 # qou-jk6g
+$schema: bean/1.0.0
 title: 'V3: L at braid/framing level + check L=0 on a single quark'
 status: todo
 type: task

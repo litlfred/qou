@@ -1,5 +1,6 @@
 ---
 # 46xt
+$schema: bean/1.0.0
 title: 'Promote g_reeb derivation chain (§2b–§2e) to content blocks: proposition (Lean exists) + §3b conjecture for the CWF linking postulate + appendix-mass-binding sync'
 status: completed
 type: task

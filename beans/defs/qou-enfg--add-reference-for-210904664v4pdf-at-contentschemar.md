@@ -1,5 +1,6 @@
 ---
 # qou-enfg
+$schema: bean/1.0.0
 title: Add reference for 2109.04664v4.pdf at content/schema/references.ts
 status: completed
 type: task

@@ -1,11 +1,12 @@
 ---
 # qou-0pe3
+$schema: bean/1.0.0
 title: 'GAP: SpechtDimension assumes a dimension that Partition.dimIrrep already proves -- blocked by a Partition type collision'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-08-21T15:17:07Z
-updated_at: 2026-11-29T10:26:12Z
+updated_at: 2026-12-07T16:24:13Z
 parent: qou-1oif
 ---
 
@@ -88,3 +89,10 @@ Parent `(none)` → `qou-1oif`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Claimed: pin `SpechtDimension` to the proved hook-length dimension (`blockDim`, = #SYT by `blockDim_eq_numSYT`) and give it an instance. Branch claude/project-thread-n7g1c5.
+- PR https://github.com/litlfred/qou/pull/12879 (issue #12878), head 429a98f379d4. Merge needs the owner. Status stays in-progress until it lands.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Done: PR #12879 merged 2026-12-07.

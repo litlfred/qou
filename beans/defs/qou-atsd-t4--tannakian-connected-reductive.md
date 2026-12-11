@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t4
+$schema: bean/1.0.0
 title: 'T4: hard Mathlib gap — Tannakian reconstruction gives G connected reductive positive-dim (rank exactly 1, not finite SL2 subgroup)'
 status: todo
 type: task

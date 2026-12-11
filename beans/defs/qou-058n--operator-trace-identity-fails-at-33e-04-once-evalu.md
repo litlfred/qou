@@ -1,5 +1,6 @@
 ---
 # qou-058n
+$schema: bean/1.0.0
 title: operator-trace identity fails at 3.3e-04 once evaluated consistently in mpmath — tolerance is 1e-6
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-etfq
+$schema: bean/1.0.0
 title: 'PROVE(lean): lp_dual_stability — theorem lp_dual_stability [ctx : LpDualStabilityContext] : (∀ i : Fin ctx.channels, 0 ≤ (F [cited bertsimas1997,manuscript]'
 status: completed
 type: task

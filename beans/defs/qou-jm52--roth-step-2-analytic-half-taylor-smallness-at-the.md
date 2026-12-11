@@ -1,5 +1,6 @@
 ---
 # qou-jm52
+$schema: bean/1.0.0
 title: 'Roth step 2, analytic half: Taylor smallness at the rational point'
 status: completed
 type: task

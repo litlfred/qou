@@ -1,5 +1,6 @@
 ---
 # qou-u5z0
+$schema: bean/1.0.0
 title: 'AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class'
 status: todo
 type: task

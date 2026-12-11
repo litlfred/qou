@@ -1,5 +1,6 @@
 ---
 # qou-jeqf
+$schema: bean/1.0.0
 title: Add reference for 1712.04887v3.pdf at content/schema/references.ts
 status: completed
 type: task

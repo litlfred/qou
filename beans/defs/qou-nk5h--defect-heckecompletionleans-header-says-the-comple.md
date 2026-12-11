@@ -1,5 +1,6 @@
 ---
 # qou-nk5h
+$schema: bean/1.0.0
 title: 'DEFECT: HeckeCompletion.lean''s header says the completed-system GS basis is NOT established, 18,663 lines above the theorem that proves it'
 status: completed
 type: bug

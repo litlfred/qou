@@ -1,13 +1,14 @@
 ---
 # qou-u2jg
+$schema: bean/1.0.0
 title: 'KEYSTONE: convention D is the UNIQUE non-trivial Markov trace on H3 killing the antisymmetriser -- z is free at n=2, forced at n=3'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T16:17:25Z
-updated_at: 2026-11-29T10:26:09Z
+updated_at: 2026-12-07T13:41:55Z
 parent: qou-rtxm
 ---
 
@@ -193,3 +194,6 @@ Was in-progress with no bean update since 2026-08-09 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: `conventionD_unique_nontrivial` in HeckeTemperleyLieb/TemperleyLiebTower.lean (ordered field, 0 < q); the every-z uniqueness is `SeminormalRep.eq_ocneanuWtrace_of_markov` (BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean, any field).

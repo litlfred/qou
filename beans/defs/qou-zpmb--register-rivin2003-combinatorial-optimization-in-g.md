@@ -1,5 +1,6 @@
 ---
 # qou-zpmb
+$schema: bean/1.0.0
 title: Register rivin2003 (Combinatorial optimization in geometry) in references.ts
 status: completed
 type: task

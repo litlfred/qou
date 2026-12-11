@@ -1,5 +1,6 @@
 ---
 # qou-0seq
+$schema: bean/1.0.0
 title: Cross-check 1992EvansBerger.pdf at computations/deltalambda/mixed_multibond_mubar_integrality_pro…
 status: completed
 pr: 8347

@@ -1,5 +1,6 @@
 ---
 # qou-4cfh
+$schema: bean/1.0.0
 title: s5-so3 W_lambda Sigma(2,3,5) WRT positivity probe — does the squeeze skeleton apply?
 status: completed
 type: task

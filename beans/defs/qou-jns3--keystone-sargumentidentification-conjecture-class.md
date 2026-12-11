@@ -1,5 +1,6 @@
 ---
 # qou-jns3
+$schema: bean/1.0.0
 title: 'Keystone: SArgumentIdentification conjecture class over constructed phiB phase + IVT zero-crossing theorem'
 status: completed
 type: task

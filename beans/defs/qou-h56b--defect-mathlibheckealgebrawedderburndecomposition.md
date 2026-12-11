@@ -1,13 +1,14 @@
 ---
 # qou-h56b
+$schema: bean/1.0.0
 title: 'DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:25:51Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-59vq
 ---
 
@@ -110,3 +111,6 @@ before `M_{f^λ}` means anything.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: `WedderburnDecomposition` in HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean now carries real fields (`blocks_sum`, `blocks_orthogonal`, `blocks_idem` over `Nat.Partition n`); `triv_wedderburn` is a `def` under `[Subsingleton carrier]`, not a global instance; `bridge_identity : Prop` was replaced the same way.

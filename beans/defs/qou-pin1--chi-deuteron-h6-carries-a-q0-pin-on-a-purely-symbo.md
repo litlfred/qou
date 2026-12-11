@@ -1,5 +1,6 @@
 ---
 # qou-pin1
+$schema: bean/1.0.0
 title: 'chi-deuteron-h6 carries a q0 pin on a purely SYMBOLIC artifact (declared muon, recorded proton)'
 status: completed
 type: task

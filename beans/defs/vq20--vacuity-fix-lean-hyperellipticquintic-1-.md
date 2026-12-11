@@ -1,5 +1,6 @@
 ---
 # vq20
+$schema: bean/1.0.0
 title: 'Vacuity fix: lean/HyperellipticQuintic (1 defect)'
 status: completed
 type: task

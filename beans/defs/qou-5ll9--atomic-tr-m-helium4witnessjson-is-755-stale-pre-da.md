@@ -1,5 +1,6 @@
 ---
 # qou-5ll9
+$schema: bean/1.0.0
 title: atomic-tr-m-helium4.witness.json is 7.55% stale — pre-dates the C→D excision
 status: completed
 type: task

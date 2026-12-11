@@ -1,5 +1,6 @@
 ---
 # qou-isu5
+$schema: bean/1.0.0
 title: 'DEFECT: the H_3 TR_M weight vector [1,z,z,z2,z2,z3] is NOT A TRACE — not cyclic'
 status: completed
 type: task

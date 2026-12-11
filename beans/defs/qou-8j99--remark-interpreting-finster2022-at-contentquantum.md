@@ -1,5 +1,6 @@
 ---
 # qou-8j99
+$schema: bean/1.0.0
 title: Remark interpreting [finster2022] at folio/quantum-observable-universe/observations/cfs-compari…
 status: todo
 type: task

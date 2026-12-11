@@ -1,5 +1,6 @@
 ---
 # sy7b
+$schema: bean/1.0.0
 title: 'SYT HLF: close dimAitkenIdentity via branching bijection (numSYTenum_branching + dimHLF_branching)'
 status: completed
 type: task

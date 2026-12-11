@@ -1,5 +1,6 @@
 ---
 # qou-jv64
+$schema: bean/1.0.0
 title: 'A=3 magnitude ROUTE 1: operator-valued branching combiner'
 status: completed
 type: task

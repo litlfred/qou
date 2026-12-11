@@ -1,5 +1,6 @@
 ---
 # qou-vh1o
+$schema: bean/1.0.0
 title: 'GAP: 13 self-assuming-projection candidates never reach the review ledger (derivation-pending exemption arms)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vsqh
+$schema: bean/1.0.0
 title: 'GAP: derived_bond_graph_binding computes in float64 and emits a witness'
 status: completed
 type: task

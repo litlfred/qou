@@ -1,5 +1,6 @@
 ---
 # qou-7fhj
+$schema: bean/1.0.0
 title: Add reference for 1202.4698.pdf at rem:channel-rotation-askey-lit
 status: completed
 type: task

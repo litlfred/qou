@@ -1,5 +1,6 @@
 ---
 # qou-qbg2
+$schema: bean/1.0.0
 title: 'S1: settle the q-Borel growth budget — no unramified level d absorbs deg_q(c_n)=n^2 (do BEFORE S2/S3)'
 status: scrapped
 type: task

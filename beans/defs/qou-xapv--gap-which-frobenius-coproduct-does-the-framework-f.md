@@ -1,5 +1,6 @@
 ---
 # qou-xapv
+$schema: bean/1.0.0
 title: 'GAP: which Frobenius coproduct does the framework fix (density u in m = |∫(u·ϱ)|)?'
 status: todo
 type: task

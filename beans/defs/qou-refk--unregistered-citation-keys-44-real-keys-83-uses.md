@@ -1,5 +1,6 @@
 ---
 # qou-refk
+$schema: bean/1.0.0
 title: 'UNREGISTERED CITATION KEYS: 46 real bibliography keys cited with no references.ts entry'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # z4no
+$schema: bean/1.0.0
 title: 'clarity-defterm-bold: defined term bolded at definition site'
 status: completed
 type: task

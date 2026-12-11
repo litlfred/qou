@@ -1,5 +1,6 @@
 ---
 # qou-z2l7
+$schema: bean/1.0.0
 title: 'Add reference for 2301.02038v1.pdf at content/schema/references.ts (proposed id: pugliese-sparano…'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c50n
+$schema: bean/1.0.0
 title: 'Route A step 2: the categorified cross term as a VIRTUAL Soergel object — KL-basis decomposition of the two n=4 Bott–Samelson words (Elias–Williamson) and the Markov trace on indecomposables'
 status: completed
 type: task

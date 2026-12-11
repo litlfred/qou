@@ -1,5 +1,6 @@
 ---
 # qou-k49o
+$schema: bean/1.0.0
 title: 'Session: Whitehead 4G third instance — vdV/Habiro sources landed (commit 8ffce0a1)'
 status: completed
 type: epic

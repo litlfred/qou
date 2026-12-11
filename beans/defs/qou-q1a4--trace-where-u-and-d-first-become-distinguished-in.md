@@ -1,5 +1,6 @@
 ---
 # qou-q1a4
+$schema: bean/1.0.0
 title: Trace where u and d first become distinguished in the γγ chain (photons → condensate → nucleons)
 status: todo
 type: task

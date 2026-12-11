@@ -1,5 +1,6 @@
 ---
 # qou-9s8k
+$schema: bean/1.0.0
 title: 'GK bilinear block pairing: odd channel as off-diagonal block product (successor to B1 wall)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-p2wv
+$schema: bean/1.0.0
 title: 'Charge-Unit L_cal Route 1: Self-Consistent Size & Pre-Registered Borromean Shape Factor f (Delta_EM = alpha * m_model * f, No m_pi Unit)'
 status: completed
 type: task

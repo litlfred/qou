@@ -1,5 +1,6 @@
 ---
 # qou-mfx1
+$schema: bean/1.0.0
 title: 'Fix the mass formula'
 status: in-progress
 type: milestone

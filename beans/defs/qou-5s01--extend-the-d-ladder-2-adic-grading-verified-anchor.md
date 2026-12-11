@@ -1,5 +1,6 @@
 ---
 # qou-5s01
+$schema: bean/1.0.0
 title: Extend the D-ladder 2-adic grading verified anchor from K=5 to K=21 (data already committed)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yev9
+$schema: bean/1.0.0
 title: 'W8b+A6: cusp-factorization identity + bar<->Fricke candidate class + K_Q/invariant-characteristic twisted dictionary (sign leg)'
 status: completed
 type: task

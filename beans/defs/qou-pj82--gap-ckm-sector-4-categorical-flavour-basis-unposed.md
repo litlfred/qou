@@ -1,5 +1,6 @@
 ---
 # qou-pj82
+$schema: bean/1.0.0
 title: 'GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object'
 status: todo
 type: task

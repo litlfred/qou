@@ -1,5 +1,6 @@
 ---
 # qou-mln9
+$schema: bean/1.0.0
 title: 'main validate gate RED: 20 unresolved-ref errors from eightfold-way / mass-binding-appendix landings (def:hecke-algebra, def:octonion-algebra, alg:delta-lambda-closure, prop:q-deformation-weight-lattice)'
 status: completed
 type: task

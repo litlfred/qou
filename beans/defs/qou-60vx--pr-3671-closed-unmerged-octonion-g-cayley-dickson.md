@@ -1,5 +1,6 @@
 ---
 # qou-60vx
+$schema: bean/1.0.0
 title: 'PR #3671 CLOSED-unmerged: octonion G₂ Cayley-Dickson infra — superseded, confirm abandon'
 status: completed
 type: task

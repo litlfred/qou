@@ -1,5 +1,6 @@
 ---
 # qou-gpb5
+$schema: bean/1.0.0
 title: 'Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt'
 status: todo
 type: task

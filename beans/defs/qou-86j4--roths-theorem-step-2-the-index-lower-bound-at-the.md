@@ -1,5 +1,6 @@
 ---
 # qou-86j4
+$schema: bean/1.0.0
 title: 'Roth''s theorem step 2: the index lower bound at the rational point'
 status: completed
 type: task

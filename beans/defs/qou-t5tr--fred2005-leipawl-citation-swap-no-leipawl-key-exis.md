@@ -1,5 +1,6 @@
 ---
 # qou-t5tr
+$schema: bean/1.0.0
 title: 'fred2005->LeiPawl citation swap: no ''LeiPawl'' key exists; fred2005 (owner dissertation) abstract matches GS/Dist(G) claim — confirm intent + add ref if new'
 status: todo
 type: task

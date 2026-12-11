@@ -1,5 +1,6 @@
 ---
 # qou-qqyb
+$schema: bean/1.0.0
 title: PROVE(lean) queue (P1.BIND)
 status: todo
 type: feature

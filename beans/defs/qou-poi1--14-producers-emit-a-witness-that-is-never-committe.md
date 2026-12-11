@@ -1,5 +1,6 @@
 ---
 # qou-poi1
+$schema: bean/1.0.0
 title: 14 producers emit a witness that is never committed, so the raw-float64 ratchet cannot see it
 status: completed
 type: task

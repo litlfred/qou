@@ -1,5 +1,6 @@
 ---
 # qou-df74
+$schema: bean/1.0.0
 title: 'Rendering junk: margin markers (∀ draft ∇ # +) leak into Proposition titles + duplicated title (depth-2 Bloch-Suslin block)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-p6tm
+$schema: bean/1.0.0
 title: 'NS vector 2: vortex-line topology (helicity, linking, reconnection) via braid machinery'
 status: todo
 type: task

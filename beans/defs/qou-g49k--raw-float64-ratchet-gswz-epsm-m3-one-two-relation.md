@@ -1,5 +1,6 @@
 ---
 # qou-g49k
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet: gswz_epsm_m3_one_two_relation_closure carries a wall-clock float'
 status: completed
 type: bug

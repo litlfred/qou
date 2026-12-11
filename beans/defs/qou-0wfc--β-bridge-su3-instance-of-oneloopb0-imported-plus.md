@@ -1,5 +1,6 @@
 ---
 # qou-0wfc
+$schema: bean/1.0.0
 title: 'β₀ bridge: SU(3) instance of oneLoopB0 (IMPORTED) plus C_A from the N = 3 braid representation'
 status: todo
 type: task

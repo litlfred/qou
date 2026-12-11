@@ -1,5 +1,6 @@
 ---
 # qou-l5j4
+$schema: bean/1.0.0
 title: '[TOOLS T8] script-qa/v1 → qa nodeSchema; publish the 1,230 sidecars via qa-store.ts'
 status: todo
 type: feature

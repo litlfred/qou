@@ -1,5 +1,6 @@
 ---
 # qou-8pl1
+$schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Bring → Klein quartic genus degeneration'
 status: todo
 type: task
@@ -127,3 +128,6 @@ it. Renaming is the owner's call.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8155, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — finite-group test of the flavour datum (PR #11307)
+`QOU/EightfoldWay/FiniteFlavourCandidates.lean`: the icosahedral 3 of A5 (Bring, S5 ⊃ A5) is real, Σχ² = |G|, so Hom(𝟙,W⊗W) ≠ 0 — cannot be W (all S5 irreps real too). The Klein-quartic 3 of PSL(2,7) (Σ(168) ⊂ SU(3)) is complex: Σχ² = 0, FS indicator 0, Λ³ = 𝟙. It meets both conditions of the flavour datum. Lead only; W stays postulated (owner 2026-12-04).

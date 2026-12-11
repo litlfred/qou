@@ -1,5 +1,6 @@
 ---
 # qou-cdx1
+$schema: bean/1.0.0
 title: 'MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)'
 status: in-progress
 type: epic

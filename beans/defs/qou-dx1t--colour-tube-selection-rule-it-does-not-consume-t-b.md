@@ -1,5 +1,6 @@
 ---
 # qou-dx1t
+$schema: bean/1.0.0
 title: 'Colour-tube selection rule: it does NOT consume t, but it cannot produce it either -- floor overshoots 2H by 3.2%'
 status: completed
 type: task

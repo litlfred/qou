@@ -1,5 +1,6 @@
 ---
 # qou-ulxr
+$schema: bean/1.0.0
 title: ylambda-sign-content-threshold witness asserts PASS on main; the producer now returns FAIL
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 2huw
+$schema: bean/1.0.0
 title: 'Lean: C(beta_Bor) closed form from M1-M3 (parallel to BorromeanMarkovTrace)'
 status: completed
 type: task

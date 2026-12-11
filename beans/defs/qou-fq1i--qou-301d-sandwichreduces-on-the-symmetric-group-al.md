@@ -1,5 +1,6 @@
 ---
 # qou-fq1i
+$schema: bean/1.0.0
 title: 'qou-301d: SandwichReduces on the symmetric-group algebra tower — a growing filtration with a NON-multiplicative trace'
 status: completed
 type: task

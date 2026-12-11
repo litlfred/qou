@@ -1,5 +1,6 @@
 ---
 # qou-opjb
+$schema: bean/1.0.0
 title: 'GAP: neutron-prediction-comparison displays p*(A) while naming n_pred(p), and its c = 0.01497 traces to an SEMF ratio, not to a definition in the corpus'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-52sn
+$schema: bean/1.0.0
 title: Harden the 5_2 boundary-slope / connection-count data (SnapPy) — Route-A cross-knot gate currently uses literature-recalled values
 status: completed
 type: task

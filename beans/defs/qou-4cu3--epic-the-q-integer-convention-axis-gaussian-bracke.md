@@ -1,5 +1,6 @@
 ---
 # qou-4cu3
+$schema: bean/1.0.0
 title: 'EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both'
 status: todo
 type: epic

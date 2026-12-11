@@ -1,5 +1,6 @@
 ---
 # qou-pjx4
+$schema: bean/1.0.0
 title: sigma^2 unbinding is framing-dependent; even-NEGATIVE stacking unbinds after writhe normalisation (scope-a, magnitudes still 6-9x)
 status: todo
 type: task

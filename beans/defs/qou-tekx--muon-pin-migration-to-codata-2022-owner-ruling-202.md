@@ -1,5 +1,6 @@
 ---
 # qou-tekx
+$schema: bean/1.0.0
 title: Muon pin migration to CODATA 2022 (owner ruling 2026-08-30) — staging, not a sweep
 status: todo
 type: task

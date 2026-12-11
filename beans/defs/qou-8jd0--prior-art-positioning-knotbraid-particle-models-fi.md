@@ -1,5 +1,6 @@
 ---
 # qou-8jd0
+$schema: bean/1.0.0
 title: 'Prior-art positioning: knot/braid particle models (Finkelstein, Bilson-Thompson programme)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # sp08
+$schema: bean/1.0.0
 title: 'D [independent]: seminormalVector_data_exists (JucysMurphy.lean:440) — OV seminormal eigenvector'
 status: completed
 type: task

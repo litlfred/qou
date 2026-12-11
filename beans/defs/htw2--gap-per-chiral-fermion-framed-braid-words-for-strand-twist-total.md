@@ -1,5 +1,6 @@
 ---
 # htw2
+$schema: bean/1.0.0
 title: 'GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.'
 status: scrapped
 type: task

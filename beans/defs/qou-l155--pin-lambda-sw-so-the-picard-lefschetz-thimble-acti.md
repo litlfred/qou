@@ -1,5 +1,6 @@
 ---
 # qou-l155
+$schema: bean/1.0.0
 title: Pin lambda_SW so the Picard-Lefschetz thimble action is computable
 status: todo
 type: task

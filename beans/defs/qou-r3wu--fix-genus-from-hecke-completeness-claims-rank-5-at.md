@@ -1,5 +1,6 @@
 ---
 # qou-r3wu
+$schema: bean/1.0.0
 title: 'FIX: genus-from-hecke-completeness claims rank 5 at g=4; measured rank 4, structurally — and it carries a non-circularity assertion'
 status: completed
 type: task

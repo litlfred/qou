@@ -1,5 +1,6 @@
 ---
 # qou-zzhw
+$schema: bean/1.0.0
 title: PentagonUvCommutation's placeholder theorem is vacuous (∨ True) — now that it compiles, the vacuity scanner will see it
 status: completed
 pr: 8206

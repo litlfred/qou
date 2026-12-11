@@ -1,5 +1,6 @@
 ---
 # qou-vipn
+$schema: bean/1.0.0
 title: 'DP-3 ToddDilogExpansion: integer Todd recursion over R'
 status: completed
 type: task

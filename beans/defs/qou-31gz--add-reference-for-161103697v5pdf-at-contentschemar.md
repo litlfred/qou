@@ -1,5 +1,6 @@
 ---
 # qou-31gz
+$schema: bean/1.0.0
 title: Add reference for 1611.03697v5.pdf at content/schema/references.ts (new id, e.g. bridgeland2019rh)
 status: completed
 type: task

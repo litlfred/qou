@@ -1,5 +1,6 @@
 ---
 # qou-892m
+$schema: bean/1.0.0
 title: 'GAP: two unreconciled kT assignments -- hbar_q in information-theory vs E_0 in the binding law'
 status: todo
 type: task

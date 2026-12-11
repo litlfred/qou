@@ -1,5 +1,6 @@
 ---
 # qou-ngf9
+$schema: bean/1.0.0
 title: 'Stalled-agent pickup: disposition of #7420/#7421/#7422/#7423 and the #7424 open items'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-39bx
+$schema: bean/1.0.0
 title: 'F1 deuteron overshoot: is alpha*L_pn = 2.833 vs B_AME = 2.225 a parameter-free prediction failure?'
 status: completed
 type: task

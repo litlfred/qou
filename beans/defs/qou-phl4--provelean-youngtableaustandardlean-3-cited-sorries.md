@@ -1,5 +1,6 @@
 ---
 # qou-phl4
+$schema: bean/1.0.0
 title: 'PROVE(lean): YoungTableauStandard.lean — 3 cited sorries [cited sagan2001]'
 status: completed
 type: task

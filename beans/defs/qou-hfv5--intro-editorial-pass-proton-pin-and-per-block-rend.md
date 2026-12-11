@@ -1,5 +1,6 @@
 ---
 # qou-hfv5
+$schema: bean/1.0.0
 title: Intro editorial pass, proton pin, and per-block render QA (2026-11-28)
 status: todo
 type: task

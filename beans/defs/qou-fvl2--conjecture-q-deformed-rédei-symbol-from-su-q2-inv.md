@@ -1,5 +1,6 @@
 ---
 # qou-fvl2
+$schema: bean/1.0.0
 title: 'CONJECTURE: q-deformed Rédei symbol from SU_q(2) invariants of continued-fraction links of three primes'
 status: todo
 type: task

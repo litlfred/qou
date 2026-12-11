@@ -1,5 +1,6 @@
 ---
 # qou-la8r
+$schema: bean/1.0.0
 title: Hodge-side facts as non-closing Lean lemma (class instantiable by Hodge Gram; conjugated from Hodge reality)
 status: completed
 type: task

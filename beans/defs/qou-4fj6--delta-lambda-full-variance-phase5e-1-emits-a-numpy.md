@@ -1,5 +1,6 @@
 ---
 # qou-4fj6
+$schema: bean/1.0.0
 title: delta_lambda_full_variance_phase5e_1 emits a numpy Gram inverse as raw float64 once its try/except path succeeds
 status: todo
 type: task

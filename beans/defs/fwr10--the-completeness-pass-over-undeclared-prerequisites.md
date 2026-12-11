@@ -1,5 +1,6 @@
 ---
 # fwr10
+$schema: bean/1.0.0
 title: completeness pass over blocks that declare no prerequisites
 status: todo
 type: task

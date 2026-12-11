@@ -1,5 +1,6 @@
 ---
 # qou-zufe
+$schema: bean/1.0.0
 title: 'ROAST: m_e carries 11 CODATA digits so every MeV claim in the corpus is capped at ~11 - audit how many quote more'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dchz
+$schema: bean/1.0.0
 title: Convention D breaks three exploratory constructions that were valid under C — Phi_q divergence, Im-cancellation failure, 4-body determinant ceiling
 status: todo
 type: task

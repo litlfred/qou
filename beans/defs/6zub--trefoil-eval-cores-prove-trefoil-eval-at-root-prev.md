@@ -1,5 +1,6 @@
 ---
 # 6zub
+$schema: bean/1.0.0
 title: 'Trefoil eval cores: prove trefoil_eval_at_root_prev/_next (RJ sum root-of-unity periodicity; the two remaining cited sorries in AJTrefoilAnnihilation)'
 status: completed
 type: task

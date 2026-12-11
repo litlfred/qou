@@ -1,5 +1,6 @@
 ---
 # qou-nsyh
+$schema: bean/1.0.0
 title: 'Session: electron arc drain on copilot/eight-fold'
 status: completed
 type: epic

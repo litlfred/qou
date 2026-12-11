@@ -1,5 +1,6 @@
 ---
 # qou-dhsi
+$schema: bean/1.0.0
 title: '[LEANNODES L8] Branch-only Lean salvage'
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-fv70
+$schema: bean/1.0.0
 title: 'GAP: QOU.Archimedean.BlochWigner_unit_circle is declared TWICE in one namespace — opaque vs defined, masked by a commented-out import, and it decides qou-006b''s epistemic status'
 status: completed
 pr: 8240

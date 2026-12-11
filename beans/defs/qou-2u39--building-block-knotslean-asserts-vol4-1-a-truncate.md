@@ -1,5 +1,6 @@
 ---
 # qou-2u39
+$schema: bean/1.0.0
 title: building-block-knots.lean asserts Vol(4_1) = a truncated decimal with an equals sign
 status: completed
 type: bug

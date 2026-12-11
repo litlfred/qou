@@ -1,5 +1,6 @@
 ---
 # qou-wy51
+$schema: bean/1.0.0
 title: Add reference for [ame2020] at content/quantum-observable-universe/mass-theory/mass-from-generato…
 status: completed
 type: task

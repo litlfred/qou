@@ -1,5 +1,6 @@
 ---
 # qou-kqdn
+$schema: bean/1.0.0
 title: 'Boundary deficit of a bounded-degree bond count: does it produce the SEMF surface term, and how sharp is the parameter-free magnitude?'
 status: completed
 type: task

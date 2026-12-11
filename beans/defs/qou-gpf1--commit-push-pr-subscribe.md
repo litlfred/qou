@@ -1,5 +1,6 @@
 ---
 # qou-gpf1
+$schema: bean/1.0.0
 title: Commit + push + PR + subscribe
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-f64d
+$schema: bean/1.0.0
 title: 'main is RED on audits-tree raw-float64 — two coverage percentages serialized as float'
 status: completed
 type: bug

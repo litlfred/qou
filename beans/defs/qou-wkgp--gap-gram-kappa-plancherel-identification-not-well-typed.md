@@ -1,5 +1,6 @@
 ---
 # qou-wkgp
+$schema: bean/1.0.0
 title: 'GAP: conj:gram-determinant-plancherel-ratio has no well-typed statement — Plancherel product vs det G_cl/det G_q'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # 1c24
+$schema: bean/1.0.0
 title: 'Swarm: shell_filling_rule shell_filling_inner_shells (assess: closeable vs honest wall)'
 status: todo
 type: task

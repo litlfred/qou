@@ -1,5 +1,6 @@
 ---
 # qou-9c5t
+$schema: bean/1.0.0
 title: 'qou-tower: sparse normal-form vectors, generator actions, word sweep, mod-p sweep'
 status: in-progress
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-inh5
+$schema: bean/1.0.0
 title: 'Precision gates: repair atomic-mass generator path, witness-provenance alias, dps-via-import detection'
 status: todo
 type: task

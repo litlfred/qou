@@ -1,5 +1,6 @@
 ---
 # qou-8pl3
+$schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: routes to N = 3 for the flavour fundamental'
 status: todo
 type: task

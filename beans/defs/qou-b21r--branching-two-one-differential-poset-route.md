@@ -1,5 +1,6 @@
 ---
 # qou-b21r
+$schema: bean/1.0.0
 title: 'branching_two_one: the differential-poset route (needs ONE lemma, not RSK)'
 status: completed
 type: task

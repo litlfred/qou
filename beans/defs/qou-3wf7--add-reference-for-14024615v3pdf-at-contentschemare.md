@@ -1,5 +1,6 @@
 ---
 # qou-3wf7
+$schema: bean/1.0.0
 title: Add reference for 1402.4615v3.pdf at content/schema/references.ts (new id, e.g. dolega-feray2015)
 status: completed
 type: task

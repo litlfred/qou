@@ -1,5 +1,6 @@
 ---
 # qou-m1tr
+$schema: bean/1.0.0
 title: 'Transcription audit: verify the hand-typed GGM Stokes matrices / A-polynomial / 5_2 slopes against the source PDFs now that we have them all'
 status: completed
 type: task

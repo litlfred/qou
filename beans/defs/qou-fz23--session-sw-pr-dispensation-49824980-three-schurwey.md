@@ -1,5 +1,6 @@
 ---
 # qou-fz23
+$schema: bean/1.0.0
 title: 'Session: SW PR dispensation (#4982/#4980) + three SchurWeyl residuals'
 status: completed
 type: task

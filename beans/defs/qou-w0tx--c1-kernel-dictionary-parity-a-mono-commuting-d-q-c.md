@@ -1,5 +1,6 @@
 ---
 # qou-w0tx
+$schema: bean/1.0.0
 title: 'C1 kernel dictionary parity: a mono-commuting D_q carries no (−1)^m residual — does Door-v force σ = unit shift?'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qz5a
+$schema: bean/1.0.0
 title: Run lean-verify.sh and check output
 status: completed
 type: task

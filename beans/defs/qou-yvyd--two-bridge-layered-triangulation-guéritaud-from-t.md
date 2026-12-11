@@ -1,5 +1,6 @@
 ---
 # qou-yvyd
+$schema: bean/1.0.0
 title: 'Two-bridge layered triangulation (Guéritaud) from the Farey word of p/q: NZ data for 5₂ = S(7,3) and the cross-knot gate'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-csat
+$schema: bean/1.0.0
 title: Add reference for 67-6-1860.pdf at qou:QOU.Tetraplectic.su2L_su2R_commute
 status: completed
 type: task

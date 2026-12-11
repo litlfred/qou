@@ -1,5 +1,6 @@
 ---
 # qou-kb25
+$schema: bean/1.0.0
 title: 'The e_pn sign dissolves: writhe normalisation of a mixed bond is not an exponent'
 status: completed
 type: task

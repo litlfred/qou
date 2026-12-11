@@ -1,5 +1,6 @@
 ---
 # qou-rwvm
+$schema: bean/1.0.0
 title: 'X1: grade trichotomy (regular / saturated / intermediate) — exhaustive + exclusive, sorry-free'
 status: completed
 type: task

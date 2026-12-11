@@ -1,5 +1,6 @@
 ---
 # qou-bypn
+$schema: bean/1.0.0
 title: 'TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source'
 status: todo
 type: task

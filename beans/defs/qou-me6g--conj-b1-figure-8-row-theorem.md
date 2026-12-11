@@ -1,0 +1,20 @@
+---
+# qou-me6g
+$schema: bean/1.0.0
+title: 'Prove or refute conj:b1-figure-8-row-theorem (figure-8 row of the depth correspondence)'
+status: todo
+type: task
+tags:
+    - result-completeness
+    - conjecture-tracking
+created_at: 2026-12-08T00:45:00Z
+updated_at: 2026-12-08T00:45:00Z
+parent: qou-vwtg
+---
+
+folio/quantum-observable-universe/appendix-surreals/b1-figure-8-row-theorem.ts was demoted from prop: to conj: on 2026-12-08 (owner card 2026-12-08, 'Fix all 16 in one math PR'). Its Lean (QOU.AppendixSurreals.B1Figure8RowTheorem.b1_figure_8_row) only returns fields of an uninstantiated context class.
+
+The claim rests on three inputs that this paper does not prove: (1) conj:depth-2-identification-bloch-suslin (tracked by qou-d61q); (2) the trace evaluation: the Markov-trace pairing of the central idempotent e_(2,2) of H_4(q) with Li_2^q(zeta_6), through the Hoefsmit seminormal form, equals 2 D(zeta_6); (3) a formal model of tau_arch and of the quotient P_2/P_1 in which 'generates [Vol(4_1)]' can be stated.
+
+## Done when
+Either a Lean proof states and proves the generation statement (with only cited external theorems -- Bloch, Suslin, Borel, Thurston, Murakami--Murakami -- as class hypotheses, and the trace evaluation either proved or named as the conjecture's hypothesis), after which the block is restored to prop: with an agreement review; or a counter-example to the trace evaluation is recorded and the conjecture is refuted.

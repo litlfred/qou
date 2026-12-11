@@ -1,5 +1,6 @@
 ---
 # qou-e9pp
+$schema: bean/1.0.0
 title: 'Witness-refresh advice is unsafe: ZERO of ~700 self-stale witnesses are safe to re-run'
 status: todo
 type: task

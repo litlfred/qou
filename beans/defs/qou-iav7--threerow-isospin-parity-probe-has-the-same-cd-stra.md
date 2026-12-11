@@ -1,5 +1,6 @@
 ---
 # qou-iav7
+$schema: bean/1.0.0
 title: threerow_isospin_parity_probe has the same C/D straddle as qou-qdtk, and emits NO witness
 status: completed
 type: task

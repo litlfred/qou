@@ -1,5 +1,6 @@
 ---
 # qou-yt29
+$schema: bean/1.0.0
 title: 'GAP: categorical-linking-operation.lean still carries LkMultiplicative / LkTraceCutSymmetric := True and a global instance canonical (outside the SM sweep''s file list)'
 status: completed
 type: task

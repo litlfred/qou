@@ -1,5 +1,6 @@
 ---
 # qou-i7o4
+$schema: bean/1.0.0
 title: Add reference for Download (1).pdf at prop:cusp-shape-bar-parity
 status: completed
 type: task

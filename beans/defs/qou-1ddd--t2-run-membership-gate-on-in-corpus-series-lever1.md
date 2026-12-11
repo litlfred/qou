@@ -1,5 +1,6 @@
 ---
 # qou-1ddd
+$schema: bean/1.0.0
 title: 'T2: run membership gate on in-corpus series — lever1 Habiro-tail + #1713 candidates'
 status: completed
 type: task

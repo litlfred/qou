@@ -1,5 +1,6 @@
 ---
 # qou-o70d
+$schema: bean/1.0.0
 title: 'Rebase+refresh #4594 charm Frobenius-block negative onto current main'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fdxf
+$schema: bean/1.0.0
 title: Cross-link the two P≠NP carriers (conj:qou-p-neq-np ↔ conj:p-vs-np-qou) + disambiguate near-identical labels
 status: completed
 type: task

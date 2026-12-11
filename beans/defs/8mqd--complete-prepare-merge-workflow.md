@@ -1,5 +1,6 @@
 ---
 # 8mqd
+$schema: bean/1.0.0
 title: Complete /prepare-merge workflow
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9w2m
+$schema: bean/1.0.0
 title: 'Citations at mass-endomorphism chapter blocks: six references.ts keys cited in no block'
 status: completed
 type: task

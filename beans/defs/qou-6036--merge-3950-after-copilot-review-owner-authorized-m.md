@@ -1,5 +1,6 @@
 ---
 # qou-6036
+$schema: bean/1.0.0
 title: 'Merge #3950 after Copilot review (owner authorized: ''merge 3950 after copilot review'')'
 status: completed
 type: task

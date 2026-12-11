@@ -1,5 +1,6 @@
 ---
 # qou-l39s
+$schema: bean/1.0.0
 title: 'Wire proved Δ_λ=(-1)^{n(λ)}·dim (signed Springer dim) as canonical per-partition factor; retire the 6 deprecated ansätze refs; mass-binding appendix sync. DERIVED (sign=jet-order parity, mag=Wedderburn dim), production-legal. Does NOT close binding (extensive term separate). Consumers: binding_K_direct.py (delta_lambda_gate_open), conj:binding-manybody-eq-jet-filtration.'
 status: completed
 type: task

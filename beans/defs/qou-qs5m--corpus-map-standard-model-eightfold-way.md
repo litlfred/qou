@@ -1,5 +1,6 @@
 ---
 # qou-qs5m
+$schema: bean/1.0.0
 title: 'Corpus map: existing connections to the Standard Model and the eightfold way'
 status: todo
 type: task

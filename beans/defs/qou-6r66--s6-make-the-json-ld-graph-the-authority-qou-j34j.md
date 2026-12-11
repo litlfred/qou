@@ -1,5 +1,6 @@
 ---
 # qou-6r66
+$schema: bean/1.0.0
 title: S6 Make the JSON-LD graph the authority (qou-j34j)
 status: todo
 type: feature

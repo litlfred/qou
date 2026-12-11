@@ -1,5 +1,6 @@
 ---
 # qou-o41q
+$schema: bean/1.0.0
 title: 'GAP: complex Bloch-Suslin hypotheses (BlochWignerFiveTerm, BlochSuslinRigidity) have no instance'
 status: completed
 pr: 8235

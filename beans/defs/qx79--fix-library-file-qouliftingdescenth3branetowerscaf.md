@@ -1,5 +1,6 @@
 ---
 # qx79
+$schema: bean/1.0.0
 title: Fix LIBRARY file QOU/LiftingDescent/H3BraneTowerScaffold.lean (imports removed LinearAlgebra.Basic + FiniteDimensional) — highest priority, build-graph risk; verify lean-direct
 status: completed
 type: task

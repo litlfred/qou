@@ -1,5 +1,6 @@
 ---
 # qou-f0p8
+$schema: bean/1.0.0
 title: 'Bridge stage 1: formalize ''q not a k-th root of unity, 2<=k<=n'' hypothesis class + link to nontorsion_of_one_lt'
 status: completed
 type: task

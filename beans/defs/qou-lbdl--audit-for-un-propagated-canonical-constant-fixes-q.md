@@ -1,5 +1,6 @@
 ---
 # qou-lbdl
+$schema: bean/1.0.0
 title: 'Audit for un-propagated canonical-constant fixes (qou-usft class): duplicated physical constants in computations/'
 status: completed
 type: task

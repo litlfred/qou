@@ -1,5 +1,6 @@
 ---
 # qou-dk7p
+$schema: bean/1.0.0
 title: Analytic / transcendental stratification
 status: in-progress
 type: epic
@@ -7,7 +8,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-03T15:55:06Z
+updated_at: 2026-12-05T10:20:00Z
 parent: qou-ifwe
 ---
 
@@ -105,3 +106,6 @@ Progress update (post-merge, 2026-12-01T20:35:50Z): Batch W3c landed in PR #1081
 Milestone consolidation (2026-12-02T10:49:17Z): moved from top-level `type: milestone` to `type: epic` under unified constructive/analytic/divided-power milestone `qou-ifwe`, and reopened to `status: in-progress` while its 15 open constructive/algebraic child tasks remain active.
 
 2026-12-03 (session_0151ZZJx): owner ruled 'whole corpus divided powers until post archimedean ... it should be caught'. divided-power-survey.py now has --check, a ratchet over scripts/divided-power-survey-baseline.json (21 files, hit counts); exit 1 on a new file or grown count; wired into scripts/check-sidecars.sh. PR #11001 (a9dee5acb). Drain = these 21 files.
+
+## 2026-12-05 — divided-power ratchet drained 20 -> 0 (PR #11783, issue #11782, thread "Strangle the analytic and transcendental epic")
+Owner ruling 2026-12-03 ("whole corpus divided powers until post archimedean"). scripts/divided-power-survey-baseline.json is now {} and --check is green, so any NEW pre-archimedean factorial division fails the gate. 11 files got a denominator-free n!-multiplied lemma (lean-direct, sorry-free) and are kept as Q-comparison bridges; 5 already had a same-file dpow/Hurwitz twin; 3 are finite Plancherel ratios or ordered-field bounds; Sl2HeckeAndMassTrace is a proof-internal unfolding of expTrunc (= dpExpTrunc). Each exclusion names its twin. Reviewer may move any entry back. Remaining dk7p children: most wait on owner option picks (134z, gvuu, qcip, 38vi); q-CLT (e1uf) is held by PR #11728.

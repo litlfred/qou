@@ -1,5 +1,6 @@
 ---
 # qou-orpc
+$schema: bean/1.0.0
 title: Four orphan .md blocks render nowhere; one is a c₃ correction the corpus later retracted work for not having
 status: completed
 type: task

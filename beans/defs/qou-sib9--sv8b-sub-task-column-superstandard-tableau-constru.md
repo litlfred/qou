@@ -1,5 +1,6 @@
 ---
 # qou-sib9
+$schema: bean/1.0.0
 title: 'sv8b sub-task: column-superstandard tableau — construction FOUND (orderIsoOfFin on col-then-row lex), but blocked by a Prod LinearOrder instance diamond'
 status: completed
 type: task

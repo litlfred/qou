@@ -1,5 +1,6 @@
 ---
 # qou-20sx
+$schema: bean/1.0.0
 title: Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y
 status: todo
 type: feature

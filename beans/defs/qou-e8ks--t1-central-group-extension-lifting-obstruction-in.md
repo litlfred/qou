@@ -1,5 +1,6 @@
 ---
 # qou-e8ks
+$schema: bean/1.0.0
 title: 'T1: central group extension lifting obstruction in H^2 (lift iff class = 0)'
 status: completed
 type: task

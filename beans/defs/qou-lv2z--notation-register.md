@@ -1,5 +1,6 @@
 ---
 # qou-lv2z
+$schema: bean/1.0.0
 title: Notation register
 status: todo
 type: epic

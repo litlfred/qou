@@ -1,5 +1,6 @@
 ---
 # qou-rsrg
+$schema: bean/1.0.0
 title: 'SEPARATE LANE (not a dependency): resurgence / Stokes as an INDEPENDENT check on S(0) = 3·S(π) = −3π²/2'
 status: todo
 type: task
@@ -11,7 +12,7 @@ tags:
     - qou-0yqu
     - reorg-2026-10-04
 created_at: 2026-08-08T17:30:00Z
-updated_at: 2026-11-29T10:25:15Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-frzo
 ---
 
@@ -98,3 +99,7 @@ it is the nearest prior art and it went wrong once already.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **APPLIES, unaffected.** This bean's object is the 5₂ (or 4₁) knot series and its state integrals, which are q-holonomic (Garoufalidis–Gu–Mariño, arXiv:2007.10190: the Stokes data are fixed by linear q-difference equations). The no-gos of #12706 and #12768 concern the deuteron-wall series and the derived binding period, which solve no linear q-difference equation, so they say nothing here. The progress block above cites a PR closed unmerged (#8204 or #8235), so its Lean file is not evidence on main.

@@ -1,5 +1,6 @@
 ---
 # qou-f7je
+$schema: bean/1.0.0
 title: 'NOTATION: rename the non-Q_beta c_i cluster coefficients to an unused symbol'
 status: completed
 type: task

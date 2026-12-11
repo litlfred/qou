@@ -1,5 +1,6 @@
 ---
 # qou-l2t2
+$schema: bean/1.0.0
 title: 'A2b: kill-or-confirm the ln[3]_q/ln[2]_q ~ r* coincidence'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gw96
+$schema: bean/1.0.0
 title: 'Delta element fork: the bar involution separates the two models — Delta_S is exactly bar-odd, Delta_L has no definite parity'
 status: todo
 type: task

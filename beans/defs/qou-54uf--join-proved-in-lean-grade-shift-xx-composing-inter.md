@@ -1,5 +1,6 @@
 ---
 # qou-54uf
+$schema: bean/1.0.0
 title: 'Join proved in Lean: grade shift = xX, composing interfaces multiplies'
 status: completed
 type: task

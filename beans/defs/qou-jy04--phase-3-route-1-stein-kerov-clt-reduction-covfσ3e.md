@@ -1,5 +1,6 @@
 ---
 # qou-jy04
+$schema: bean/1.0.0
 title: 'Phase 3 route 1: Stein + Kerov-CLT reduction Cov(f,Σ3)~E[f]Cov(ln f,Σ3)'
 status: completed
 type: task

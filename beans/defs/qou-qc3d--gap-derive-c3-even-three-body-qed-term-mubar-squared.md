@@ -1,5 +1,6 @@
 ---
 # qou-qc3d
+$schema: bean/1.0.0
 title: 'GAP: derive c3, the coefficient of the even three-body QED term c3·Q1Q2Q3·mubar^2 on V^3'
 status: todo
 type: task

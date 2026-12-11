@@ -1,5 +1,6 @@
 ---
 # cj21f
+$schema: bean/1.0.0
 title: 'Conjecture carrier: SingleVolumeIrrationality (SingleVolumeIrrationality.lean) — §3b, famous-open (aspirational §3b encoding)'
 status: todo
 type: task

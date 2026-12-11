@@ -1,5 +1,6 @@
 ---
 # qou-jqjc
+$schema: bean/1.0.0
 title: 'FIBRE-F: complex-volume witness emits assertions:[] with allPassed -- machine surface reads as verified while nothing is checked'
 status: completed
 type: task

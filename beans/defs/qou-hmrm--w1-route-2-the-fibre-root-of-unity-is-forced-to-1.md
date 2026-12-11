@@ -1,5 +1,6 @@
 ---
 # qou-hmrm
+$schema: bean/1.0.0
 title: 'W1 route 2: the fibre root of unity is forced to -1 by squarefreeness, and C1 degenerates there'
 status: todo
 type: task

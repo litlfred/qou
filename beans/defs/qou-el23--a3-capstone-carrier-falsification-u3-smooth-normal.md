@@ -1,5 +1,6 @@
 ---
 # qou-el23
+$schema: bean/1.0.0
 title: 'A3: capstone-carrier falsification — u^3-smooth normalization of Im V_q(5_2) vs N_odd constraints'
 status: completed
 type: task
