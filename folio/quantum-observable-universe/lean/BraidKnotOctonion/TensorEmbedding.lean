@@ -770,12 +770,12 @@ noncomputable def heckeActionTensor (hqi : q * qi = 1) :
       Module.End R (⨂[R] _ : Fin (m + 1), (Fin 2 → R)) :=
   AlgHom.comp
     (AlgEquiv.toAlgHom
-      ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R))
+      ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.conjAlgEquiv R))
     (AlgHom.comp (AlgEquiv.toAlgHom Matrix.toLinAlgEquiv') (heckeActionN q qi hqi))
 
 @[simp] theorem heckeActionTensor_sigma (hqi : q * qi = 1) (a : Fin m) :
     heckeActionTensor q qi hqi (QOU.IwahoriHecke.Balanced.sigma (coxA m) q qi a)
-      = ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R)
+      = ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.conjAlgEquiv R)
           (Matrix.toLinAlgEquiv' (strandBraid q qi a)) := by
   simp [heckeActionTensor]
 

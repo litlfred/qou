@@ -91,7 +91,7 @@ lemma card_arm_filter_eq_sub (ν : YoungDiagram) (x : ℕ × ℕ) :
   have heq :
       ν.cells.filter (fun d => d.1 = x.1 ∧ x.2 ≤ d.2) =
         (Finset.Ico x.2 (ν.rowLen x.1)).map
-          ⟨fun j => (x.1, j), fun a b h => by simpa using h⟩ := by
+          ⟨fun j => (x.1, j), Prod.mk_right_injective x.1⟩ := by
     ext ⟨a, b⟩
     simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
       Finset.mem_map, Finset.mem_Ico, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -108,7 +108,7 @@ lemma card_leg_filter_eq_sub (ν : YoungDiagram) (x : ℕ × ℕ) :
   have heq :
       ν.cells.filter (fun d => d.2 = x.2 ∧ x.1 < d.1) =
         (Finset.Ico (x.1 + 1) (ν.colLen x.2)).map
-          ⟨fun i => (i, x.2), fun a b h => by simpa using h⟩ := by
+          ⟨fun i => (i, x.2), Prod.mk_left_injective x.2⟩ := by
     ext ⟨a, b⟩
     simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen,
       Finset.mem_map, Finset.mem_Ico, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -187,7 +187,7 @@ private lemma card_eq_card_filter_add_card_filter_not {α : Type*} (s : Finset �
 /-- Cells of `ν` in row `r` form `(range (ν.rowLen r)).map (r, ·)`. -/
 private lemma cells_filter_row_eq_map (ν : YoungDiagram) (r : ℕ) :
     ν.cells.filter (fun x => x.1 = r) =
-      (Finset.range (ν.rowLen r)).map ⟨fun j => (r, j), fun a b h => by simpa using h⟩ := by
+      (Finset.range (ν.rowLen r)).map ⟨fun j => (r, j), Prod.mk_right_injective r⟩ := by
   ext ⟨a, b⟩
   simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
     Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -200,7 +200,7 @@ private lemma cells_filter_row_eq_map (ν : YoungDiagram) (r : ℕ) :
 /-- Cells of `ν` in column `c` form `(range (ν.colLen c)).map (·, c)`. -/
 private lemma cells_filter_col_eq_map (ν : YoungDiagram) (c : ℕ) :
     ν.cells.filter (fun x => x.2 = c) =
-      (Finset.range (ν.colLen c)).map ⟨fun i => (i, c), fun a b h => by simpa using h⟩ := by
+      (Finset.range (ν.colLen c)).map ⟨fun i => (i, c), Prod.mk_left_injective c⟩ := by
   ext ⟨a, b⟩
   simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen,
     Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -255,7 +255,7 @@ theorem card_cells_four_quadrant_of_isAddableCell (ν : YoungDiagram) (s : ℕ �
   have hNE :
       top.filter (fun x => ¬ x.2 < c) =
         (Finset.range r).biUnion (fun i =>
-          (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), fun a b h => by simpa using h⟩) := by
+          (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), Prod.mk_right_injective i⟩) := by
     ext ⟨a, b⟩
     simp only [top, Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
       Finset.mem_biUnion, Finset.mem_range, Finset.mem_map, Finset.mem_Ico,
@@ -284,7 +284,7 @@ theorem card_cells_four_quadrant_of_isAddableCell (ν : YoungDiagram) (s : ℕ �
   have hSW :
       bot =
         (Finset.range c).biUnion (fun j =>
-          (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), fun a b h => by simpa using h⟩) := by
+          (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), Prod.mk_left_injective j⟩) := by
     ext ⟨a, b⟩
     simp only [bot, Finset.mem_filter, YoungDiagram.mem_cells, Finset.mem_biUnion,
       Finset.mem_range, Finset.mem_map, Finset.mem_Ico, Function.Embedding.coeFn_mk,
@@ -682,7 +682,6 @@ theorem hookMultiplicity_eq_maya_particle_hole (ν : YoungDiagram) (M : ℕ)
     have hsub_eq : betaNum ν M x.1 - v = holePos ν M x.1 x.2 := by
       unfold holePos
       rw [← hhv]
-    dsimp only
     rw [Finset.mem_filter]
     refine ⟨Finset.mem_image.mpr ⟨x.1, Finset.mem_range.mpr hi, rfl⟩, ?_, ?_⟩
     · rw [← hhv]
@@ -768,19 +767,17 @@ theorem hookMultiplicity_eq_sum_mayaOcc (ν : YoungDiagram) (M L : ℕ)
     have hlt_L : betaNum ν M i - v < L := by
       unfold betaNum
       omega
-    dsimp only
     rw [Finset.mem_filter, Finset.mem_range]
     refine ⟨hlt_L, hnot, ?_⟩
     rwa [Nat.sub_add_cancel hvb]
   · intro b₁ hb₁ b₂ hb₂ heq
-    dsimp only at heq
     have hvb₁ := (Finset.mem_filter.mp hb₁).2.1
     have hvb₂ := (Finset.mem_filter.mp hb₂).2.1
     omega
   · intro a ha
     obtain ⟨_, hnot, hav_mem⟩ := Finset.mem_filter.mp ha
     exact ⟨a + v, Finset.mem_filter.mpr ⟨hav_mem, by omega, by simpa using hnot⟩, by
-      dsimp only; omega⟩
+      omega⟩
 
 /-- **Zeroth Moment of `hookMultiplicity` (`∑_{v=1}^n N_v(ν) = |ν|`):**
 For any `n` with `ν.cells.card ≤ n`, `∑_{v=1}^n hookMultiplicity ν v = ν.cells.card`. -/
@@ -1043,7 +1040,6 @@ theorem second_moment_nuCoeff_eq_covW_contentSq {R : Type*} [CommRing R]
     (fun ν => ∑ v ∈ Finset.Icc 1 n, (v : R) ^ 2 * (hookMultiplicity ν v : R)) ω₃
     ((n : R) ^ 2) ?_
   intro ν hν
-  dsimp only
   rw [sum_pow_mul_hookMultiplicity ν n (hcard ν hν).le 2, sum_hookSq_cast_eq ν, hcard ν hν]
 
 /-- **Variance Reduction (`∑_{v=1}^n v² ν_v = covW S w ω₃ ω₃`):**

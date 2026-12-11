@@ -85,7 +85,7 @@ theorem cell_defect_repr {N : ℕ} (n : ℕ) (hN : 1 ≤ N) :
   have hIcc : ∀ g : ℕ → ℝ,
       (∑ j ∈ Finset.Icc 1 n, g j) = ∑ k ∈ Finset.range n, g (1 + k) := by
     intro g
-    rw [← Nat.Ico_succ_right, Finset.sum_Ico_eq_sum_range]
+    rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
     simp
   rw [hIcc, hIcc, Finset.mul_sum]
   -- rewrite each summand with the cell identity, then telescope with hadd

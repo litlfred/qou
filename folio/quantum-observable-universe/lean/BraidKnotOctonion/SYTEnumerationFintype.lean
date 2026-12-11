@@ -11,16 +11,16 @@ import Mathlib.SetTheory.Cardinal.Finite
 
 This closes the second half of the bridge from `SYTEnumerationBridge`: the brute-force list
 enumeration `numSYTenum l` equals the structure-level genuine count
-`numStandardYoungTableaux (ofRowLens l hl) = Nat.card (StandardYoungTableau _)`.
+`numStandardYoungTableaux (ofRowLens l hl.sortedGE) = Nat.card (StandardYoungTableau _)`.
 
 The proof builds an explicit equivalence
 
-    StandardYoungTableau (ofRowLens l hl)  ≃  { a : List ℕ // a ∈ standardFillings l }
+    StandardYoungTableau (ofRowLens l hl.sortedGE)  ≃  { a : List ℕ // a ∈ standardFillings l }
 
 (row-major flatten one way; reshape via `chunk` + the four `SemistandardYoungTableau` obligations
 the other), then chases cardinalities:
 
-    numStandardYoungTableaux (ofRowLens l hl)
+    numStandardYoungTableaux (ofRowLens l hl.sortedGE)
       = Nat.card (StandardYoungTableau _)
       = Nat.card { a // a ∈ standardFillings l }     (Nat.card_congr the equiv)
       = (standardFillings l).length                  (standardFillings is Nodup)
@@ -117,7 +117,7 @@ theorem strictInc_iff_chain (r : List ℕ) : strictInc r = true ↔ List.IsChain
 theorem strictInc_getElem (r : List ℕ) (h : strictInc r = true) (j1 j2 : ℕ) (hj : j1 < j2)
     (h2 : j2 < r.length) : r[j1]'(by omega) < r[j2]'h2 := by
   have hs : r.Pairwise (· < ·) := by rwa [strictInc_iff_chain, List.isChain_iff_pairwise] at h
-  exact hs.get_strictMono (show (⟨j1, by omega⟩ : Fin r.length) < ⟨j2, h2⟩ from hj)
+  exact hs.sortedLT.strictMono_get (show (⟨j1, by omega⟩ : Fin r.length) < ⟨j2, h2⟩ from hj)
 
 /-- `colsOK rows` gives strict column inequality between **adjacent** rows: for every `j` valid in
 both rows `i` and `i+1`, `rows[i][j] < rows[i+1][j]`. -/
@@ -327,7 +327,7 @@ variable {l : List ℕ}
 /-- The semistandard Young tableau reshaped from a flat standard filling `a`. -/
 def listToSsyt (hl : List.Pairwise (· ≥ ·) l) (a : List ℕ)
     (hstd : isStdFilling l a = true) (hlen : a.length = l.sum) :
-    SemistandardYoungTableau (YoungDiagram.ofRowLens l hl) where
+    SemistandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE) where
   entry := entryFn l a
   row_weak' := by
     intro i j1 j2 hj hmem
@@ -351,12 +351,12 @@ def listToSsyt (hl : List.Pairwise (· ≥ ·) l) (a : List ℕ)
 `[1,…,∑l]`): its entry map bijects the cells onto `{1,…,∑l}`. -/
 def listToSYT (hl : List.Pairwise (· ≥ ·) l) (a : List ℕ)
     (hp : a.Perm ((List.range l.sum).map (· + 1))) (hstd : isStdFilling l a = true) :
-    QOU.Mathlib.StandardYoungTableau (YoungDiagram.ofRowLens l hl) where
+    QOU.Mathlib.StandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE) where
   toSsyt := listToSsyt hl a hstd (hp.length_eq.trans (by simp))
   bijOn := by
-    set μ := YoungDiagram.ofRowLens l hl with hμ
+    set μ := YoungDiagram.ofRowLens l hl.sortedGE with hμ
     have hlen : a.length = l.sum := hp.length_eq.trans (by simp)
-    have hcard : μ.cells.card = l.sum := QOU.Mathlib.SYTEnum.card_cells_ofRowLens l hl
+    have hcard : μ.cells.card = l.sum := QOU.Mathlib.SYTEnum.card_cells_ofRowLens l hl.sortedGE
     set f : ℕ × ℕ → ℕ := fun c => (listToSsyt hl a hstd hlen).entry c.1 c.2 with hf
     -- entry on a cell equals a[idx]
     have hentry : ∀ i j, (hi : i < l.length) → (hj : j < l[i]'hi) →
@@ -437,7 +437,7 @@ theorem rowsOf_map_length (l : List ℕ) (e : ℕ → ℕ → ℕ) :
   rw [List.map_map]
   have : ((fun x => x.length) ∘ fun i : Fin l.length => (List.range (l.get i)).map (e i.val))
       = fun i : Fin l.length => l.get i := by funext i; simp
-  rw [this, List.finRange_map_get]
+  rw [this]; exact List.map_get_finRange l
 
 theorem chunk_sytToList (l : List ℕ) (e : ℕ → ℕ → ℕ) :
     chunk l (sytToList l e) = rowsOf l e :=
@@ -474,11 +474,10 @@ theorem chunk_row_eq_map (l a : List ℕ) (i : ℕ) (hi : i < l.length) (hlen : 
 theorem strictInc_map_range (n : ℕ) (f : ℕ → ℕ)
     (hf : ∀ j1 j2, j1 < j2 → j2 < n → f j1 < f j2) :
     strictInc ((List.range n).map f) = true := by
-  rw [strictInc_iff_chain, List.isChain_iff_get]
+  rw [strictInc_iff_chain, List.isChain_iff_getElem]
   intro k hk
   simp only [List.length_map, List.length_range] at hk
-  rw [List.get_eq_getElem, List.get_eq_getElem, List.getElem_map, List.getElem_map,
-    List.getElem_range, List.getElem_range]
+  rw [List.getElem_map, List.getElem_map, List.getElem_range, List.getElem_range]
   exact hf k (k + 1) (by omega) (by omega)
 
 /-- `colsOK` from a per-adjacent-pair column inequality. -/
@@ -647,13 +646,13 @@ theorem StandardYoungTableau.ext_toSsyt {μ : YoungDiagram} {T1 T2 : StandardYou
 
 /-- A standard tableau's entry map is grid-injective on its cells. -/
 theorem syt_entry_gridInj (hl : List.Pairwise (· ≥ ·) l)
-    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
+    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE)) :
     ∀ i1 j1 i2 j2, (h1 : i1 < l.length) → j1 < l[i1]'h1 → (h2 : i2 < l.length) →
       j2 < l[i2]'h2 → T.entry i1 j1 = T.entry i2 j2 → i1 = i2 ∧ j1 = j2 := by
   intro i1 j1 i2 j2 h1 hj1 h2 hj2 heq
-  have hc1 : (i1, j1) ∈ YoungDiagram.ofRowLens l hl :=
+  have hc1 : (i1, j1) ∈ YoungDiagram.ofRowLens l hl.sortedGE :=
     YoungDiagram.mem_ofRowLens.mpr ⟨h1, hj1⟩
-  have hc2 : (i2, j2) ∈ YoungDiagram.ofRowLens l hl :=
+  have hc2 : (i2, j2) ∈ YoungDiagram.ofRowLens l hl.sortedGE :=
     YoungDiagram.mem_ofRowLens.mpr ⟨h2, hj2⟩
   have := T.injOn_cells (StandardYoungTableau.mem_coe_cells hc1)
     (StandardYoungTableau.mem_coe_cells hc2) heq
@@ -661,7 +660,7 @@ theorem syt_entry_gridInj (hl : List.Pairwise (· ≥ ·) l)
 
 /-- The flatten of a standard tableau is a standard filling. -/
 theorem sytToList_mem_standardFillings (hl : List.Pairwise (· ≥ ·) l)
-    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
+    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE)) :
     sytToList l T.entry ∈ standardFillings l := by
   rw [mem_standardFillings_iff]
   have hlen : (sytToList l T.entry).length = l.sum := sytToList_length l T.entry
@@ -673,12 +672,12 @@ theorem sytToList_mem_standardFillings (hl : List.Pairwise (· ≥ ·) l)
       · intro v hv
         rw [mem_sytToList] at hv
         obtain ⟨i, j, hi, hj, hje⟩ := hv
-        have hc : (i, j) ∈ YoungDiagram.ofRowLens l hl :=
+        have hc : (i, j) ∈ YoungDiagram.ofRowLens l hl.sortedGE :=
           YoungDiagram.mem_ofRowLens.mpr ⟨hi, hj⟩
         have hmaps := T.mapsTo_cells (StandardYoungTableau.mem_coe_cells hc)
         rw [Set.mem_Icc] at hmaps
-        have hcard : (YoungDiagram.ofRowLens l hl).cells.card = l.sum :=
-          QOU.Mathlib.SYTEnum.card_cells_ofRowLens l hl
+        have hcard : (YoungDiagram.ofRowLens l hl.sortedGE).cells.card = l.sum :=
+          QOU.Mathlib.SYTEnum.card_cells_ofRowLens l hl.sortedGE
         rw [hcard] at hmaps
         simp only [StandardYoungTableau.entry] at hje hmaps
         rw [hje] at hmaps
@@ -702,7 +701,7 @@ theorem sytToList_mem_standardFillings (hl : List.Pairwise (· ≥ ·) l)
 
 /-- The SYT roundtrip: reshaping a tableau's flatten recovers the tableau. -/
 theorem listToSYT_sytToList (hl : List.Pairwise (· ≥ ·) l)
-    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
+    (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE)) :
     listToSYT hl (sytToList l T.entry)
         ((mem_standardFillings_iff l _).mp (sytToList_mem_standardFillings hl T)).1
         ((mem_standardFillings_iff l _).mp (sytToList_mem_standardFillings hl T)).2 = T := by
@@ -711,7 +710,7 @@ theorem listToSYT_sytToList (hl : List.Pairwise (· ≥ ·) l)
   apply SemistandardYoungTableau.ext
   intro i j
   show entryFn l (sytToList l T.entry) i j = T.entry i j
-  by_cases hij : (i, j) ∈ YoungDiagram.ofRowLens l hl
+  by_cases hij : (i, j) ∈ YoungDiagram.ofRowLens l hl.sortedGE
   · rw [YoungDiagram.mem_ofRowLens] at hij
     obtain ⟨hi, hj⟩ := hij
     exact entryFn_sytToList l _ i j hi hj
@@ -723,9 +722,9 @@ theorem listToSYT_sytToList (hl : List.Pairwise (· ≥ ·) l)
     · exact entryFn_zero_of_col l _ i j hi (hij hi)
     · exact entryFn_zero_of_row l _ i j (by omega)
 
-/-- **The equivalence** `StandardYoungTableau (ofRowLens l hl) ≃ {a // a ∈ standardFillings l}`. -/
+/-- **The equivalence** `StandardYoungTableau (ofRowLens l hl.sortedGE) ≃ {a // a ∈ standardFillings l}`. -/
 noncomputable def sytEquivStandardFillings (hl : List.Pairwise (· ≥ ·) l) :
-    StandardYoungTableau (YoungDiagram.ofRowLens l hl) ≃ {a : List ℕ // a ∈ standardFillings l} where
+    StandardYoungTableau (YoungDiagram.ofRowLens l hl.sortedGE) ≃ {a : List ℕ // a ∈ standardFillings l} where
   toFun T := ⟨sytToList l T.entry, sytToList_mem_standardFillings hl T⟩
   invFun a := listToSYT hl a.1 ((mem_standardFillings_iff l _).mp a.2).1
     ((mem_standardFillings_iff l _).mp a.2).2
@@ -764,9 +763,9 @@ theorem nat_card_standardFillings (l : List ℕ) :
     numSYTenum_eq_length_standardFillings]
 
 /-- **The SYT counting bridge.** The brute-force list enumeration `numSYTenum l` equals the
-structure-level count `numStandardYoungTableaux (ofRowLens l hl) = Nat.card (StandardYoungTableau)`. -/
+structure-level count `numStandardYoungTableaux (ofRowLens l hl.sortedGE) = Nat.card (StandardYoungTableau)`. -/
 theorem numSYTenum_eq_numStandardYoungTableaux (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
-    numSYTenum l = numStandardYoungTableaux (YoungDiagram.ofRowLens l hl) := by
+    numSYTenum l = numStandardYoungTableaux (YoungDiagram.ofRowLens l hl.sortedGE) := by
   simp only [numStandardYoungTableaux_eq_natCard]
   rw [Nat.card_congr (sytEquivStandardFillings hl), nat_card_standardFillings]
 
@@ -774,6 +773,6 @@ theorem numSYTenum_eq_numStandardYoungTableaux (l : List ℕ) (hl : List.Pairwis
 brute-force enumeration of the sorted parts. -/
 theorem dimSYT_eq_numSYTenum {n : ℕ} (p : Nat.Partition n) :
     QOU.Mathlib.dimSYT p = numSYTenum (p.parts.sort (· ≥ ·)) :=
-  (numSYTenum_eq_numStandardYoungTableaux (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _)).symm
+  (numSYTenum_eq_numStandardYoungTableaux (p.parts.sort (· ≥ ·)) (Multiset.pairwise_sort ..)).symm
 
 end QOU.Mathlib.SYTEnum

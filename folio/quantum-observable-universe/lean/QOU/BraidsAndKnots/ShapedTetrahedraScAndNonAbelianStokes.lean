@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Commutator
 import Mathlib.Algebra.Group.Commute.Defs
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Ring.Hom.Defs
@@ -94,6 +95,8 @@ Unites four previously separate algebraic structures in the corpus strictly at
 set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
+
+open scoped commutatorElement
 
 /-! ## Part I: Simplicial Non-Abelian 2-Stokes & Bianchi Boundary Theorem on $\Delta^3$ (`[Group G]`) -/
 

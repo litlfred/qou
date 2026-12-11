@@ -187,7 +187,7 @@ private lemma sum_nw_evenPowSecondDiff {m : ℕ} (hm : 1 ≤ m) (r c : ℕ) :
 
 private lemma cells_filter_row_eq_map (ν : YoungDiagram) (r : ℕ) :
     ν.cells.filter (fun x => x.1 = r) =
-      (Finset.range (ν.rowLen r)).map ⟨fun j => (r, j), fun a b h => by simpa using h⟩ := by
+      (Finset.range (ν.rowLen r)).map ⟨fun j => (r, j), Prod.mk_right_injective r⟩ := by
   ext ⟨a, b⟩
   simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
     Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -199,7 +199,7 @@ private lemma cells_filter_row_eq_map (ν : YoungDiagram) (r : ℕ) :
 
 private lemma cells_filter_col_eq_map (ν : YoungDiagram) (c : ℕ) :
     ν.cells.filter (fun x => x.2 = c) =
-      (Finset.range (ν.colLen c)).map ⟨fun i => (i, c), fun a b h => by simpa using h⟩ := by
+      (Finset.range (ν.colLen c)).map ⟨fun i => (i, c), Prod.mk_left_injective c⟩ := by
   ext ⟨a, b⟩
   simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen,
     Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -321,7 +321,7 @@ theorem sum_hookEvenPow_addCell {m : ℕ} (hm : 1 ≤ m) (ν : YoungDiagram) (s 
   have hNE_set :
       top.filter (fun x => ¬ x.2 < c) =
         (Finset.range r).biUnion (fun i =>
-          (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), fun a b h => by simpa using h⟩) := by
+          (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), Prod.mk_right_injective i⟩) := by
     ext ⟨a, b⟩
     simp only [top, Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
       Finset.mem_biUnion, Finset.mem_range, Finset.mem_map, Finset.mem_Ico,
@@ -338,7 +338,7 @@ theorem sum_hookEvenPow_addCell {m : ℕ} (hm : 1 ≤ m) (ν : YoungDiagram) (s 
             (r : ℤ) ^ (2 * m) := by
     rw [hNE_set, Finset.sum_biUnion]
     · have hrow_ne : ∀ i ∈ Finset.range r,
-          (∑ x ∈ (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), fun a b h => by simpa using h⟩, f x) =
+          (∑ x ∈ (Finset.Ico c (ν.rowLen i)).map ⟨fun j => (i, j), Prod.mk_right_injective i⟩, f x) =
             evenPowFirstDiff m (((r - 1 - i : ℕ) : ℤ) + ((ν.rowLen i - c : ℕ) : ℤ)) -
               evenPowFirstDiff m ((r - 1 - i : ℕ) : ℤ) := by
         intro i hi
@@ -382,7 +382,7 @@ theorem sum_hookEvenPow_addCell {m : ℕ} (hm : 1 ≤ m) (ν : YoungDiagram) (s 
   have hSW_set :
       bot =
         (Finset.range c).biUnion (fun j =>
-          (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), fun a b h => by simpa using h⟩) := by
+          (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), Prod.mk_left_injective j⟩) := by
     ext ⟨a, b⟩
     simp only [bot, Finset.mem_filter, YoungDiagram.mem_cells, Finset.mem_biUnion,
       Finset.mem_range, Finset.mem_map, Finset.mem_Ico, Function.Embedding.coeFn_mk,
@@ -402,7 +402,7 @@ theorem sum_hookEvenPow_addCell {m : ℕ} (hm : 1 ≤ m) (ν : YoungDiagram) (s 
             (c : ℤ) ^ (2 * m) := by
     rw [hSW_set, Finset.sum_biUnion]
     · have hcol_sw : ∀ j ∈ Finset.range c,
-          (∑ x ∈ (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), fun a b h => by simpa using h⟩, f x) =
+          (∑ x ∈ (Finset.Ico r (ν.colLen j)).map ⟨fun i => (i, j), Prod.mk_left_injective j⟩, f x) =
             evenPowFirstDiff m (((c - 1 - j : ℕ) : ℤ) + ((ν.colLen j - r : ℕ) : ℤ)) -
               evenPowFirstDiff m ((c - 1 - j : ℕ) : ℤ) := by
         intro j hj

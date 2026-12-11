@@ -22,7 +22,7 @@ theorem poly_constant_of_finite_values {R : Type*} [CommRing R] [IsDomain R]
       simp only [Set.mem_iUnion]
       exact ⟨p.eval x, h x hx, hx, rfl⟩
     refine Set.Finite.subset ?_ this
-    exact Set.Finite.biUnion S.finite_toSet (fun k hk => Set.not_infinite.mp (hcon k hk))
+    exact Set.Finite.biUnion S.finite_toSet (fun k hk => hcon k hk)
   obtain ⟨k, -, hk⟩ := this
   refine ⟨k, ?_⟩
   have hz : p - C k = 0 := by

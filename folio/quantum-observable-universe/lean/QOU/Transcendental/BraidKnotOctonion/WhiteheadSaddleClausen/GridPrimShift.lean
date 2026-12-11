@@ -39,8 +39,8 @@ theorem gridPrim_shift {N n k : ℕ} :
   have htel : ∑ m ∈ Finset.Icc (k + 1) (k + n), g m
       = (∑ m ∈ Finset.Icc 1 (k + n), g m) - (∑ m ∈ Finset.Icc 1 k, g m) := by
     rw [eq_sub_iff_add_eq, add_comm,
-        ← Nat.Ico_succ_right 1 k, ← Nat.Ico_succ_right (k + 1) (k + n),
-        ← Nat.Ico_succ_right 1 (k + n)]
+        ← Finset.Ico_add_one_right_eq_Icc 1 k, ← Finset.Ico_add_one_right_eq_Icc (k + 1) (k + n),
+        ← Finset.Ico_add_one_right_eq_Icc 1 (k + n)]
     exact Finset.sum_Ico_consecutive g (by omega) (by omega)
   rw [hreindex, htel, mul_sub]
   simp only [gridPrim, hg]

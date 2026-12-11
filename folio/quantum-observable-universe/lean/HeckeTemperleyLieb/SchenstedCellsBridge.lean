@@ -30,22 +30,22 @@ namespace Schensted
 open YoungDiagram Finset
 
 theorem rowLen_getD (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) (i : ℕ) :
-    (ofRowLens L hsort).rowLen i = L.getD i 0 := by
+    (ofRowLens L hsort.sortedGE).rowLen i = L.getD i 0 := by
   by_cases hi : i < L.length
-  · have h := rowLen_ofRowLens (w := L) (hw := hsort) ⟨i, hi⟩
+  · have h := rowLen_ofRowLens (w := L) (hw := hsort.sortedGE) ⟨i, hi⟩
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some]
     simpa using h
   · push_neg at hi
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none hi, Option.getD_none]
     by_contra h
-    have hpos : 0 < (ofRowLens L hsort).rowLen i := Nat.pos_of_ne_zero h
-    have hmem : (i, 0) ∈ ofRowLens L hsort := mem_iff_lt_rowLen.mpr hpos
+    have hpos : 0 < (ofRowLens L hsort.sortedGE).rowLen i := Nat.pos_of_ne_zero h
+    have hmem : (i, 0) ∈ ofRowLens L hsort.sortedGE := mem_iff_lt_rowLen.mpr hpos
     rw [mem_ofRowLens] at hmem
     obtain ⟨hlt, _⟩ := hmem
     omega
 
 theorem cells_biUnion (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
-    (ofRowLens L hsort).cells = (Finset.range L.length).biUnion (ofRowLens L hsort).row := by
+    (ofRowLens L hsort.sortedGE).cells = (Finset.range L.length).biUnion (ofRowLens L hsort.sortedGE).row := by
   ext ⟨i, j⟩
   simp only [mem_cells, mem_biUnion, mem_range, mem_row_iff]
   constructor
@@ -100,7 +100,7 @@ theorem sum_range_getD (l : List ℕ) :
     row-length diagram equals the tableau content. -/
 theorem content_eq_cells_map (Q : List (List ℕ))
     (hsort : (tableauShape Q).Pairwise (· ≥ ·)) :
-    ((ofRowLens (tableauShape Q) hsort).cells.val.map
+    ((ofRowLens (tableauShape Q) hsort.sortedGE).cells.val.map
         (fun c => (Q.getD c.1 []).getD c.2 0)) = content Q := by
   rw [val_map_eq_sum, cells_biUnion (tableauShape Q) hsort,
     Finset.sum_biUnion (rows_pairwiseDisjoint _ (tableauShape Q).length)]
@@ -110,5 +110,6 @@ theorem content_eq_cells_map (Q : List (List ℕ))
   intro i _
   rw [row_eq_prod, Finset.sum_product, Finset.sum_singleton, rowLen_getD, shape_getD,
     sum_range_getD]
+  exact hsort
 
 end Schensted

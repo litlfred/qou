@@ -541,7 +541,7 @@ noncomputable def liftLocal2AlgHom (d n : ℕ) (k : Fin n) :
     by_cases hoff : AgreeOffPair k c c''
     · rw [if_pos hoff]
       let emb : (Fin d × Fin d) ↪ ColorConfig n d :=
-        ⟨updatePair k c, fun p q_pair h => by
+        ⟨updatePair k c, show Function.Injective (updatePair k c) from fun p q_pair h => by
           rw [← updatePair_pair k c p, ← updatePair_pair k c q_pair, h]⟩
       have hsub : ∀ c' ∈ (Finset.univ : Finset (ColorConfig n d)),
           c' ∉ Finset.univ.map emb →
@@ -672,7 +672,7 @@ noncomputable def liftLocal3AlgHom (d n : ℕ) (k : Fin n) (hk : k.val + 1 < n) 
     by_cases hoff : AgreeOffTriple k hk c c''
     · rw [if_pos hoff]
       let emb : (Fin d × Fin d × Fin d) ↪ ColorConfig n d :=
-        ⟨updateTriple k hk c, fun t₁ t₂ h => by
+        ⟨updateTriple k hk c, show Function.Injective (updateTriple k hk c) from fun t₁ t₂ h => by
           rw [← updateTriple_triple k hk c t₁, ← updateTriple_triple k hk c t₂, h]⟩
       have hsub : ∀ c' ∈ (Finset.univ : Finset (ColorConfig n d)),
           c' ∉ Finset.univ.map emb →
@@ -1180,8 +1180,7 @@ theorem jimboHeckeHom_comm_weightDiag {q qi : R} (hqi : q * qi = 1) (d n : ℕ)
     rw [jimboHeckeHom_σ]
     exact jimboGen_comm_weightDiag R q qi d n k
   · rw [map_mul, map_mul, ← Matrix.mul_assoc, ha, Matrix.mul_assoc, hb, ← Matrix.mul_assoc]
-  · dsimp only at ha hb ⊢
-    rw [map_add, map_add, Matrix.mul_add, Matrix.add_mul, ha, hb]
+  · rw [map_add, map_add, Matrix.mul_add, Matrix.add_mul, ha, hb]
 
 /-- **General-`n`, Rank-`d` Unnormalized Ocneanu–Turaev Markov Trace (`ocneanuRankTrace`):**
 `τ_{d, n}(x) = tr(D_{n, d} * ρ_{d, n}(x))` as an `R`-linear functional `Hecke R q qi n →ₗ[R] R`. -/

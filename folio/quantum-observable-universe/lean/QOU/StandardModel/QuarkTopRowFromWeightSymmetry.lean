@@ -98,7 +98,7 @@ line occurs exactly `n` times. -/
 theorem flavour_counts_equal (n : ℕ) (w : Fin 2) :
     (Finset.univ.filter (fun p : Fin n × Fin 2 => p.2 = w)).card = n := by
   rw [show (Finset.univ.filter (fun p : Fin n × Fin 2 => p.2 = w)) =
-      Finset.univ.map ⟨fun k => (k, w), fun a b h => by simpa using h⟩ by
+      Finset.univ.map ⟨fun k => (k, w), Prod.mk_left_injective w⟩ by
     ext ⟨k, w'⟩; simp [eq_comm]]
   simp
 

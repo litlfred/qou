@@ -877,7 +877,7 @@ theorem sum_log_sin_le_integral_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
       ≤ ∫ u in ((π : ℝ) / N)..(((k : ℝ) + 1) * (π / N)),
           Real.log (2 * Real.sin u) := by
   have h := sum_log_sin_le_integral hN hk hhalf
-  rwa [Nat.Ico_succ_right] at h
+  rwa [Finset.Ico_add_one_right_eq_Icc] at h
 
 /-- **Saddle brick E4e-i, lower (sorry-free).** The Kashaev-indexed rising-half
     lower bound: `∫_{π/N}^{kπ/N} + (π/N)·log(2sin(π/N)) ≤ (π/N)·Σ_{j∈Icc 1 k}` —
@@ -900,9 +900,9 @@ theorem integral_le_sum_log_sin_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
     rw [h1, Finset.sum_insert (by simp [Finset.mem_Icc])]
     congr 1
     · norm_num
-    · rw [← Nat.Ico_succ_right,
+    · rw [← Finset.Ico_add_one_right_eq_Icc,
         show Finset.Ico 2 (k + 1)
-          = Finset.map ⟨fun i => i + 1, fun a b h => by simpa using h⟩ (Finset.Ico 1 k) from ?_,
+          = Finset.map ⟨fun i => i + 1, add_left_injective 1⟩ (Finset.Ico 1 k) from ?_,
         Finset.sum_map]
       · refine Finset.sum_congr rfl (fun i _ => ?_)
         simp only [Function.Embedding.coeFn_mk]
@@ -1322,8 +1322,8 @@ theorem abs_deviation_le {N k : ℕ} (hN : 4 ≤ N) (hk : 1 ≤ k) (hkN : k ≤ 
                 Real.log (2 * Real.sin ((j : ℝ) * (π / N))))
               + ∑ j ∈ Finset.Icc (m₀ + 1 + 1) k,
                   Real.log (2 * Real.sin ((j : ℝ) * (π / N))) := by
-          rw [← Nat.Ico_succ_right 1 k, ← Nat.Ico_succ_right 1 (m₀ + 1),
-            ← Nat.Ico_succ_right (m₀ + 1 + 1) k]
+          rw [← Finset.Ico_add_one_right_eq_Icc 1 k, ← Finset.Ico_add_one_right_eq_Icc 1 (m₀ + 1),
+            ← Finset.Ico_add_one_right_eq_Icc (m₀ + 1 + 1) k]
           exact (Finset.sum_Ico_consecutive _
             (by omega : 1 ≤ m₀ + 1 + 1) (by omega : m₀ + 1 + 1 ≤ k + 1)).symm
         rw [hsplit, mul_add]

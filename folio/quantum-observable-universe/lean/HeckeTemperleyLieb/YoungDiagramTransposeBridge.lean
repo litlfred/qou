@@ -53,7 +53,7 @@ open Finset
 /-- The cell set `{(i, j) : i < len l, j < l_i}` of a list diagram, as a disjoint union of rows. -/
 def cells (l : List ℕ) : Finset (ℕ × ℕ) :=
   (Finset.range l.length).biUnion fun i =>
-    (Finset.range (l.getD i 0)).map ⟨fun j => (i, j), fun a b h => by simpa using h⟩
+    (Finset.range (l.getD i 0)).map ⟨fun j => (i, j), Prod.mk_right_injective i⟩
 
 /-- Cell membership is exactly `j < l_i` (the row bound `i < len` is implied: out-of-range rows
 are empty since `getD` defaults to `0`). No sortedness needed. -/

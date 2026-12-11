@@ -246,7 +246,7 @@ theorem log_borromeanDen {N l : ℕ} (hN : 1 ≤ N) (hsurv : N ≤ 2 * l + 1)
       = ∑ j ∈ Finset.Icc 1 (2 * l + 1 - N),
           2 * Real.log (2 * Real.sin ((j : ℝ) * (π / N))) := by
     have hmap : Finset.Icc (N + 1) (2 * l + 1)
-        = Finset.map ⟨fun i => i + N, fun a b h => by simpa using h⟩
+        = Finset.map ⟨fun i => i + N, add_left_injective N⟩
             (Finset.Icc 1 (2 * l + 1 - N)) := by
       ext x
       simp only [Finset.mem_Icc, Finset.mem_map, Function.Embedding.coeFn_mk]

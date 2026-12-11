@@ -154,7 +154,7 @@ theorem sum_card_filter_comm (s : Finset (ℕ × ℕ)) (P : ℕ × ℕ → ℕ �
 theorem card_row_prefix (mu : YoungDiagram) {d : ℕ × ℕ} (hd : d ∈ mu.cells) :
     (mu.cells.filter (fun c => d.1 = c.1 ∧ c.2 ≤ d.2)).card = d.2 + 1 := by
   have : mu.cells.filter (fun c => d.1 = c.1 ∧ c.2 ≤ d.2)
-      = (Finset.range (d.2 + 1)).map ⟨fun j => (d.1, j), fun a b h => by simpa using h⟩ := by
+      = (Finset.range (d.2 + 1)).map ⟨fun j => (d.1, j), Prod.mk_right_injective d.1⟩ := by
     ext ⟨a, b⟩
     simp only [Finset.mem_filter, Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk,
       Prod.mk.injEq]
@@ -170,7 +170,7 @@ theorem card_row_prefix (mu : YoungDiagram) {d : ℕ × ℕ} (hd : d ∈ mu.cell
 theorem card_col_prefix (mu : YoungDiagram) {d : ℕ × ℕ} (hd : d ∈ mu.cells) :
     (mu.cells.filter (fun c => d.2 = c.2 ∧ c.1 < d.1)).card = d.1 := by
   have : mu.cells.filter (fun c => d.2 = c.2 ∧ c.1 < d.1)
-      = (Finset.range d.1).map ⟨fun i => (i, d.2), fun a b h => by simpa using h⟩ := by
+      = (Finset.range d.1).map ⟨fun i => (i, d.2), Prod.mk_left_injective d.2⟩ := by
     ext ⟨a, b⟩
     simp only [Finset.mem_filter, Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk,
       Prod.mk.injEq]
