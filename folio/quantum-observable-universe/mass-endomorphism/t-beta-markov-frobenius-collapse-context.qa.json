@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1b4e571e5c6",
+          "ts": "e8d0c159da37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.332Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: (I),(P) for general n cite BraidKnotOctonion/WtraceTwistedPositivity.lean:459 wtrace_dag and :467 wtrace_mul_dag_nonneg (ordered field, 1 < q), as the text says; the null-cone identification is marked not formalised (bean qou-ifuw). TBetaMarkovFrobeniusCollapse.lean docstring updated to match; file recompiles."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:58:08.332Z"
+}

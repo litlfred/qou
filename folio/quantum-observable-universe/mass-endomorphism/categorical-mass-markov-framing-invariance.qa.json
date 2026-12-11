@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "156bc21f1db9",
+          "ts": "1ab8ad4e7a45",
+          "lean": "53bb4a10b1b6",
+          "lean_statement": "9ebaee5c356a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:48.240Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "lean/BraidKnotOctonion/HeckeCarrierMarkovInvariance.lean:194 heckeJones_markov_invariant (CommRing K, q*qi=1, (1+q^2)*wi=1, z(1+q^2)=q^3, any MarkovTraceFamily T: linear, tr 1=1, cyclic, tr_incl, tr_markov) states the three moves for J = ((1+q^2)qi)^(m+1) (qi^2)^w T(rho beta), exactly the .md statement; :218 heckeJones_unique + MarkovTraceInstance.ocneanuMarkovTrace / eq_wtrace_of_markov give the field clause. Hand-checked z_- = z-(q-qi) = qi*wi and the prefactor cancellations in prf. Compiled after rebase onto 08e06d9628; #print axioms propext, Classical.choice, Quot.sound. Markov's theorem is cited (prop:markov-theorem), not hypothesised. Proof narrative explains, not a copy."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:48.240Z"
+}

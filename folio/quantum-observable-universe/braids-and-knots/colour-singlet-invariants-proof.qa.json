@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ccbf50978761",
+          "ts": "78cad4d58361"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:53.643Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Proof explains the elimination (26 coordinates solved one at a time with signed powers of q as coefficients); examples (1,1,3) of D2E1 = q w213 + w123 and (1,1,2) of D2F1 = q^-2 w111 checked against DE3R/DF3R definitions (JimboGl3Invariants.lean:49-59)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:53.643Z"
+}
