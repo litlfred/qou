@@ -189,7 +189,7 @@ noncomputable def evalU4 [Algebra ℚ (T4 k A)] (N : ℕ) (c : k) (hc : c ^ N = 
 
 theorem evalU4_t [Algebra ℚ (T4 k A)] (N : ℕ) (c : k) (hc : c ^ N = 0) (i : Fin 6) :
     D.evalU4 N c hc (RationalAssociator.t N i) = c • D.t4 i := by
-  rw [evalU4, HAdicDrinfeld.evalU4_t]
+  rw [evalU4]; erw [HAdicDrinfeld.evalU4_t]
   exact (Algebra.smul_def (A := T4 k A) c (D.t4 i)).symm
 
 end CasimirData

@@ -109,12 +109,12 @@ def tensorHom {X X' Y Y' : Rep.{u, w, v} D} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
 
 theorem tensorHom_id (X Y : Rep.{u, w, v} D) :
     tensorHom (𝟙 X) (𝟙 Y) = 𝟙 (tensorObj X Y) := by
-  ext1; simp [TensorProduct.map_id]
+  ext1; simp [TensorProduct.map_id]; rfl
 
 theorem tensorHom_comp {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Rep.{u, w, v} D} (φ₁ : X₁ ⟶ X₂) (φ₂ : X₂ ⟶ X₃)
     (ψ₁ : Y₁ ⟶ Y₂) (ψ₂ : Y₂ ⟶ Y₃) :
     tensorHom (φ₁ ≫ φ₂) (ψ₁ ≫ ψ₂) = tensorHom φ₁ ψ₁ ≫ tensorHom φ₂ ψ₂ := by
-  ext1; simp [TensorProduct.map_comp]
+  ext1; simp [TensorProduct.map_comp]; rfl
 
 end Rep
 

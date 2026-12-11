@@ -256,7 +256,7 @@ theorem le_orderTop_sub_hahnTruncLt (f : HahnSeries Γ R) (M : Γ) :
     exact le_top
   · rw [← order_eq_orderTop_of_ne_zero h0]
     exact WithTop.coe_le_coe.mpr (le_of_not_gt fun hlt =>
-      coeff_order_ne_zero h0 (coeff_hahnRemGe_of_lt_eq_zero f hlt))
+      h0 (coeff_order_eq_zero.mp (coeff_hahnRemGe_of_lt_eq_zero f hlt)))
 
 end HahnValuationErrorTracking
 
