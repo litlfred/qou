@@ -54,8 +54,25 @@
         "reviewed_at": "2026-12-11T16:30:15.260Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Statement md:1-9 with IM facts as hypotheses vs photon_depth_lower_bound (photon-filtration-depth-bounds.lean:24): monotone multiplicative C, 1 in C0, F1 <= C2, x notin C(N-1) => x in F1^k or F1^k = top gives ceil(N/2) <= k. The step F1 <= C2 is derived in the proof (sigma_i = T_si in C1, sigma^-1 = sigma - h) and is a hypothesis of the Lean. Upper bound in rem:photon-filtration-depth-upper-bound. Compiled, standard axioms. Note: existence of L(n) and L(n) <= N are elementary (T_w = product of l(w) sigmas lies in F_l(w)), so 'whenever it exists' and the dependents' 'argued, not proved' about photons spanning H_n are over-cautious."
+      },
+      {
+        "field_hash": {
+          "md": "fe848f41be5d",
+          "ts": "61631abd2980",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:03:45.621Z",
+        "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
+        "evidence": "Lean photon_depth_lower_bound proves the lower bound from the stated Iwahori-Matsumoto hypotheses, matching the italic statement and proof. New paragraph (.md:9): T_w = sigma_{i1}...sigma_{il} with each sigma_i in F_1 (0<=i<=n-2), 1 in F_1, l(w)<=N, so T_w in F_N and the T_w span H_n(q) (iwahori1964): L(n) exists and L(n)<=N, correct, prose-only (not in Lean, not claimed to be). Dropping 'whenever it exists' is justified by it. Dependents photon-stopping-depth and bring-isospectrality-question reworded consistently. Compiled, axioms propext Classical.choice Quot.sound."
       }
     ]
   },
-  "updated_at": "2026-12-11T16:30:15.260Z"
+  "updated_at": "2026-12-11T17:03:45.621Z"
 }
