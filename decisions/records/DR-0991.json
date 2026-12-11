@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0991",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Bridge A: pair-local residue reduced to cluster factorization",
+  "decides": "Should PR #13110 land: Bridge A: pair-local residue reduced to cluster factorization?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13110",
+      "url": "https://github.com/litlfred/qou/pull/13110"
+    }
+  ],
+  "raisedAt": "2026-12-07T19:46:58Z",
+  "history": [
+    {
+      "at": "2026-12-07T19:46:58Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

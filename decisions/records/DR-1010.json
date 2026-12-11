@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1010",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "N=Z Wigner-cusp shape test (preregistered, zero-fit): T(T+1) fits best, T(T+4) does not; T(T+4) arm preregistered",
+  "decides": "Should PR #13406 land: N=Z Wigner-cusp shape test (preregistered, zero-fit): T(T+1) fits best, T(T+4) does not; T(T+4) arm preregistered?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13406",
+      "url": "https://github.com/litlfred/qou/pull/13406"
+    }
+  ],
+  "raisedAt": "2026-12-11T00:25:54Z",
+  "history": [
+    {
+      "at": "2026-12-11T00:25:54Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ This page says only what is specific to qou.
 | Records, one file each | [`decisions/records/DR-*.json`](../../decisions/records/) |
 | Viewer (open / closed, timeline, filters) | [`decisions/index.html`](../../decisions/index.html), reads `decisions/index.json` |
 | Validate and rebuild the index | `python3 scripts/decision-log/build_index.py` (`--check` to validate only) |
+| Import open PRs as change-set records (and move known ones on when they merge or close) | `python3 scripts/decision-log/import_change_sets.py` |
 | Back-fill from the rulings ledger | `python3 scripts/decision-log/backfill_owner_rulings.py` (idempotent; ids pinned in `decisions/backfill-map.json`) |
 
 ## When to write a record
@@ -40,6 +41,10 @@ The rulings ledger, `docs/coordination/owner-rulings.md`, stays the verbatim
 record for now; each ledger row has one record, and a new ruling gets both, in
 the same turn. Re-running the back-fill adds records for new rows and keeps
 hand-cleaned ones (those whose history has a `clean` entry).
+
+## Pull requests are open questions
+
+Every qou PR is a change-set record (`kind: change-set`): draft = raised, ready for review = recommended, merged = enacted, closed unmerged = withdrawn. The ones that never landed stay in the closed list as provenance of what was tried. A PR body's `Decisions: DR-…` line becomes a `decision` source on its record.
 
 ## Cleaned wording
 

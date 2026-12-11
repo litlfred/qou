@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1004",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Trace kernels: opt-in two-row cap, exact at convention D (#11190)",
+  "decides": "Should PR #13242 land: Trace kernels: opt-in two-row cap, exact at convention D (#11190)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13242",
+      "url": "https://github.com/litlfred/qou/pull/13242"
+    }
+  ],
+  "raisedAt": "2026-12-08T01:22:33Z",
+  "history": [
+    {
+      "at": "2026-12-08T01:22:33Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

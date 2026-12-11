@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1048",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "qou-x4qm: colour-singlet cycles on Bring's surface are null-homologous",
+  "decides": "Should PR #13467 land: qou-x4qm: colour-singlet cycles on Bring's surface are null-homologous?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13467",
+      "url": "https://github.com/litlfred/qou/pull/13467"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:04:28Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:04:28Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

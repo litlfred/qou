@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0999",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "N-table 19 → 21 honest: rank two given N46, declare N48/N49, restate N43(a), reword N13/N24/N33 (qou-nt00)",
+  "decides": "Should PR #13181 land: N-table 19 → 21 honest: rank two given N46, declare N48/N49, restate N43(a), reword N13/N24/N33 (qou-nt00)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13181",
+      "url": "https://github.com/litlfred/qou/pull/13181"
+    }
+  ],
+  "raisedAt": "2026-12-07T22:50:31Z",
+  "history": [
+    {
+      "at": "2026-12-07T22:50:31Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

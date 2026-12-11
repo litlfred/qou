@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0974",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Weak couplings: σ_pred rows, τ_n error budget, two-sector state lemma (qou-wk5c)",
+  "decides": "Should PR #12975 land: Weak couplings: σ_pred rows, τ_n error budget, two-sector state lemma (qou-wk5c)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#12975",
+      "url": "https://github.com/litlfred/qou/pull/12975"
+    }
+  ],
+  "raisedAt": "2026-12-07T16:31:03Z",
+  "history": [
+    {
+      "at": "2026-12-07T16:31:03Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1018",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Label the D(D+4) half of the symmetry term 'Reading (virial), not derived' (label only)",
+  "decides": "Should PR #13415 land: Label the D(D+4) half of the symmetry term 'Reading (virial), not derived' (label only)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13415",
+      "url": "https://github.com/litlfred/qou/pull/13415"
+    }
+  ],
+  "raisedAt": "2026-12-11T01:29:15Z",
+  "history": [
+    {
+      "at": "2026-12-11T01:29:15Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1059",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Base-ring drain shard C: Core + BringsSurface over CommRing (50 → 11 markers)",
+  "decides": "Should PR #13485 land: Base-ring drain shard C: Core + BringsSurface over CommRing (50 → 11 markers)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13485",
+      "url": "https://github.com/litlfred/qou/pull/13485"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:28:48Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:28:48Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1075",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Base-ring: slotCoeff over CommRing, HornRepackAlgebra field-free (stacked on #13485)",
+  "decides": "Should PR #13501 land: Base-ring: slotCoeff over CommRing, HornRepackAlgebra field-free (stacked on #13485)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13501",
+      "url": "https://github.com/litlfred/qou/pull/13501"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:50:05Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:50:05Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

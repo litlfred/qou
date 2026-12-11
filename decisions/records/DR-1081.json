@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1081",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Result-completeness drain: Vol IV, part a",
+  "decides": "Should PR #13507 land: Result-completeness drain: Vol IV, part a?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13507",
+      "url": "https://github.com/litlfred/qou/pull/13507"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:53:43Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:53:43Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0982",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "skills: replace qou's forks of sci PDF/rendering skills with short overlays (qou-feso Q3)",
+  "decides": "Should PR #13049 land: skills: replace qou's forks of sci PDF/rendering skills with short overlays (qou-feso Q3)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13049",
+      "url": "https://github.com/litlfred/qou/pull/13049"
+    }
+  ],
+  "raisedAt": "2026-12-07T18:33:45Z",
+  "history": [
+    {
+      "at": "2026-12-07T18:33:45Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

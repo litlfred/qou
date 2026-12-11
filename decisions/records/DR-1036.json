@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1036",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "QA: proved-here results rest on a sorry-free, axiom-clean Lean theorem",
+  "decides": "Should PR #13447 land: QA: proved-here results rest on a sorry-free, axiom-clean Lean theorem?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13447",
+      "url": "https://github.com/litlfred/qou/pull/13447"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:32:59Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:32:59Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

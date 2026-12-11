@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1038",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "catalan_binding: evaluate formulas 2/2b by the Φ_q product past |z| = q₀ (meromorphic continuation)",
+  "decides": "Should PR #13453 land: catalan_binding: evaluate formulas 2/2b by the Φ_q product past |z| = q₀ (meromorphic continuation)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13453",
+      "url": "https://github.com/litlfred/qou/pull/13453"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:40:44Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:40:44Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}
