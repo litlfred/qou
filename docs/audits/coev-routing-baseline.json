@@ -127,25 +127,8 @@
     "limit-existence"
    ]
   },
-  "MassTheory/MTower/ColourFidelityReal.lean": {
-   "slotF": [
-    "limit-existence"
-   ],
-   "towerMass": [
-    "limit-existence"
-   ],
-   "towerMassD": [
-    "limit-existence"
-   ],
-   "towerMassS": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/MTower/SuqHaarReal.lean": {
    "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ],
-   "towerSum": [
     "limit-existence"
    ]
   },
@@ -167,17 +150,6 @@
   },
   "MassTheory/MobiusRegulator.lean": {
    "regEnergy": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
     "limit-existence"
    ]
   },
@@ -222,11 +194,6 @@
   },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonSeries": [
     "limit-existence"
    ]
   },

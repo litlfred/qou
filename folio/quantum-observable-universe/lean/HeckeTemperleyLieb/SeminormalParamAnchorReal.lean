@@ -57,7 +57,7 @@ theorem S1_eq_seminormalParam (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     rw [hfac]
     exact mul_ne_zero hq (by positivity)
   have hparam : seminormalParam q (-2) = -1 / (q ^ 3 + q) := by
-    rw [seminormalParam, h4]
+    rw [seminormalParam_eq_div, h4]
     field_simp
     ring
   rw [hparam]

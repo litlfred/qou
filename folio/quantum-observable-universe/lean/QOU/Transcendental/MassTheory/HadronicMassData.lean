@@ -15,6 +15,17 @@ real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
 instantiation. Same namespace and names as before.
 -/
 
+namespace QOU.MassDerivation
+
+/-- The muon-pin decimal `q ≈ 1.1097` (stale; the production pin is the proton pin).
+    Moved here from `QOU.MassTheory.MassDerivation` on 2026-12-11 (owner card "Restate symbolic,
+    retire windows"): `MassDerivation` is now symbolic in the mass ratio, and this measured-data
+    file is the only remaining consumer. It is retired together with this file's measured-value
+    statements, which have their own audit (PR #13491). -/
+noncomputable def substrate_q : ℝ := 1.1097
+
+end QOU.MassDerivation
+
 open QOU.MassDerivation QOU.KnotRegistry
 open QOU.KnotTheory hiding vol_figure_eight
 

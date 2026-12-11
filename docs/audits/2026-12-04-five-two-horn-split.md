@@ -69,3 +69,11 @@ F(ζ) = N⁻²·conj(Σ ζ^{n+1}a_n²) and F(1) = N⁻²·conj(Σ a_n²).
 - Exact check (`boundary_strange.py`, integer arithmetic in Z[x]/Φ_N): both identities hold for N = 2..40. Measured (floating-point, outside the probe) Σa_n² ≈ i·N²·e^{−iπN/6} and Σa_n² = F_KZ(ζ)²/N + O(N^{3/2}).
 - Literature: Hikami math/0303250 and math-ph/0305039 treat Σ(q)_n and torus links. The T(2,4) Kashaev invariant is N·Σ_{c<N}(−1)^cζ^{c(c+1)/2} = N·Ψ_{N−1}, the same false theta. Neither paper treats Σ(q)_n². Chen–Zhu arXiv 2307.13670 treat twist-knot colored Jones asymptotics by saddle point.
 - Open: a growth bound for Σ_n Ψ_n b_n (polynomial is expected, ≈ N²). It is a linear strange-type sum, a false-theta-weighted Kontsevich–Zagier sum, so the natural route is a strange identity / Eichler integral as in Zagier and Hikami. Elementary summation by parts fails: the step ratio r = (1−ζ^k)² has |1−r| ≥ 1, but a complex saddle at ζ^k = 2 limits the gain to e^{−0.11N} against term growth e^{0.32N}.
+
+## Follow-up 6: boundary lemma reduced to two named growth statements (Dec 11)
+- `QOU/BraidsAndKnots/StrangeFineRootOfUnity.lean` (ring-first, no division): `apoch_reflect` (a_j·b_{N−1−j} = a_{N−1}), `inner_at_zeta` (N²·Σ ζ^j c_j² = Σ a_n where c_j a_j = 1), `inner_at_one` (N²·Σ c_j² = Σ b_m²).
+- `QOU/Transcendental/MassTheory/FiveTwoBoundaryStrange/Identities.lean`, `innerF_boundary_strange`: F(ζ) = (Σ_{n<N}(ζ;ζ)_n)/N² exactly, and |F(1)| = |Σ_{n<N}(ζ;ζ)_n²|/N², both at ζ = e^{2πi/N}.
+- `QOU/Transcendental/MassTheory/FiveTwoBoundaryStrange.lean`, `innerF_boundary_poly`: both boundary values grow at most polynomially, under two named hypotheses.
+  - `KontsevichZagierPolyGrowth` is cited (Zagier, Topology 40 (2001)).
+  - `SquareStrangePolyGrowth` is a conjecture, tracked by bean qou-sq52.
+- Measured (floating point, not in any proof): Σ(ζ;ζ)_n² = K²/N + ½·conj K + O(√N), where K = Σ(ζ;ζ)_n. The recurrence at y = ζ⁻¹ makes the ½·conj K term exact: S = (1 + conj K)/2 − (1−ζ⁻¹)G(ζ⁻¹)/2, with G(y) = Σyⁿ(ζ;ζ)_n².

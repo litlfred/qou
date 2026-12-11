@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0783",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Direct β⁻ Q: run route C first (charge-symmetric per-conversion strong step, preregistered probe), then route B (the tritium 15-strand decay word generalised to a nucleon inside…",
+  "decides": "Which direct β− Q route should I build, now that the simple one is already scored?",
+  "statement": "Direct β⁻ Q: run route C first (charge-symmetric per-conversion strong step, preregistered probe), then route B (the tritium 15-strand decay word generalised to a nucleon inside any nucleus).",
+  "topics": [
+    "decision-cards",
+    "site",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these, C first",
+      "chosen": true
+    },
+    {
+      "label": "B: decay word inside a nucleus",
+      "chosen": false
+    },
+    {
+      "label": "C: fix the conversion step",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L91",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L91",
+      "quote": "Do all of these, C first … Can we compute charge? Not as a difference but more directly?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2A2BBwnovwz4PQGV6Y6Es1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12526",
+      "url": "https://github.com/litlfred/qou/pull/12526"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12862",
+      "url": "https://github.com/litlfred/qou/pull/12862"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #12862; `computations/probes/beta_conversion_charge_symmetric/`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 91"
+    }
+  ],
+  "summary": "Direct β⁻ Q: run route C first (charge-symmetric per-conversion strong step, preregistered probe), then route B (the tritium 15-strand decay word generalised to a nucleon inside…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L91",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12526",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12862",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
