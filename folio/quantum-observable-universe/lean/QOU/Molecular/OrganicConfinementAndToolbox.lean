@@ -290,6 +290,52 @@ def actGen4Fast : LinkState4 → Fin 3 → Bool × LinkState4
   | .we2_3,   ⟨0, _⟩ => (false, .we21_3)  | .we2_3,   ⟨1, _⟩ => (false, .we2)      | .we2_3,   _ => (true,  .we2_3)
   | .we1_2_3, ⟨0, _⟩ => (false, .we1_3)   | .we1_2_3, ⟨1, _⟩ => (false, .we1_2)    | .we1_2_3, _ => (true,  .we1_2_3)
 
+/-! Lean 4.35 port: the table of `actGen4Fast` on `Fin 3` literals, as `rfl` simp lemmas, so
+`simp` evaluates the generators without reducing the `Fin`-pattern match. -/
+
+@[simp] theorem actGen4Fast_w1_0 : actGen4Fast .w1 0 = (false, .we1) := rfl
+@[simp] theorem actGen4Fast_w1_1 : actGen4Fast .w1 1 = (false, .we2) := rfl
+@[simp] theorem actGen4Fast_w1_2 : actGen4Fast .w1 2 = (false, .we3) := rfl
+@[simp] theorem actGen4Fast_we1_0 : actGen4Fast .we1 0 = (true, .we1) := rfl
+@[simp] theorem actGen4Fast_we1_1 : actGen4Fast .we1 1 = (false, .we1_2) := rfl
+@[simp] theorem actGen4Fast_we1_2 : actGen4Fast .we1 2 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we2_0 : actGen4Fast .we2 0 = (false, .we21) := rfl
+@[simp] theorem actGen4Fast_we2_1 : actGen4Fast .we2 1 = (true, .we2) := rfl
+@[simp] theorem actGen4Fast_we2_2 : actGen4Fast .we2 2 = (false, .we2_3) := rfl
+@[simp] theorem actGen4Fast_we21_0 : actGen4Fast .we21 0 = (true, .we21) := rfl
+@[simp] theorem actGen4Fast_we21_1 : actGen4Fast .we21 1 = (false, .we2) := rfl
+@[simp] theorem actGen4Fast_we21_2 : actGen4Fast .we21 2 = (false, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we3_0 : actGen4Fast .we3 0 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we3_1 : actGen4Fast .we3 1 = (false, .we32) := rfl
+@[simp] theorem actGen4Fast_we3_2 : actGen4Fast .we3 2 = (true, .we3) := rfl
+@[simp] theorem actGen4Fast_we32_0 : actGen4Fast .we32 0 = (false, .we321) := rfl
+@[simp] theorem actGen4Fast_we32_1 : actGen4Fast .we32 1 = (true, .we32) := rfl
+@[simp] theorem actGen4Fast_we32_2 : actGen4Fast .we32 2 = (false, .we3) := rfl
+@[simp] theorem actGen4Fast_we321_0 : actGen4Fast .we321 0 = (true, .we321) := rfl
+@[simp] theorem actGen4Fast_we321_1 : actGen4Fast .we321 1 = (false, .we32) := rfl
+@[simp] theorem actGen4Fast_we321_2 : actGen4Fast .we321 2 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we1_2_0 : actGen4Fast .we1_2 0 = (false, .we1) := rfl
+@[simp] theorem actGen4Fast_we1_2_1 : actGen4Fast .we1_2 1 = (true, .we1_2) := rfl
+@[simp] theorem actGen4Fast_we1_2_2 : actGen4Fast .we1_2 2 = (false, .we1_2_3) := rfl
+@[simp] theorem actGen4Fast_we1_3_0 : actGen4Fast .we1_3 0 = (true, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we1_3_1 : actGen4Fast .we1_3 1 = (false, .we1_32) := rfl
+@[simp] theorem actGen4Fast_we1_3_2 : actGen4Fast .we1_3 2 = (true, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we1_32_0 : actGen4Fast .we1_32 0 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we1_32_1 : actGen4Fast .we1_32 1 = (true, .we1_32) := rfl
+@[simp] theorem actGen4Fast_we1_32_2 : actGen4Fast .we1_32 2 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we21_3_0 : actGen4Fast .we21_3 0 = (true, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we21_3_1 : actGen4Fast .we21_3 1 = (false, .we21_32) := rfl
+@[simp] theorem actGen4Fast_we21_3_2 : actGen4Fast .we21_3 2 = (true, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we21_32_0 : actGen4Fast .we21_32 0 = (false, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we21_32_1 : actGen4Fast .we21_32 1 = (true, .we21_32) := rfl
+@[simp] theorem actGen4Fast_we21_32_2 : actGen4Fast .we21_32 2 = (false, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we2_3_0 : actGen4Fast .we2_3 0 = (false, .we21_3) := rfl
+@[simp] theorem actGen4Fast_we2_3_1 : actGen4Fast .we2_3 1 = (false, .we2) := rfl
+@[simp] theorem actGen4Fast_we2_3_2 : actGen4Fast .we2_3 2 = (true, .we2_3) := rfl
+@[simp] theorem actGen4Fast_we1_2_3_0 : actGen4Fast .we1_2_3 0 = (false, .we1_3) := rfl
+@[simp] theorem actGen4Fast_we1_2_3_1 : actGen4Fast .we1_2_3 1 = (false, .we1_2) := rfl
+@[simp] theorem actGen4Fast_we1_2_3_2 : actGen4Fast .we1_2_3 2 = (true, .we1_2_3) := rfl
+
 theorem actGen4Fast_eq_actGen4 :
     ∀ s ∈ allLinkState4, ∀ i : Fin 3, actGen4Fast s i = actGen4 s i := by
   decide
@@ -350,12 +396,12 @@ theorem tl4_temperley_lieb_relations (d : R) :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     fin_cases i <;>
-      (funext f s; cases s <;> dsimp [tl4Mul, tl4Smul, tl4Gen, actGen4Fast] <;> ring)
-  · funext f s; cases s <;> dsimp [tl4Mul, tl4Gen, actGen4Fast] <;> ring
-  · funext f s; cases s <;> dsimp [tl4Mul, tl4Gen, actGen4Fast] <;> ring
-  · funext f s; cases s <;> dsimp [tl4Mul, tl4Gen, actGen4Fast] <;> ring
-  · funext f s; cases s <;> dsimp [tl4Mul, tl4Gen, actGen4Fast] <;> ring
-  · funext f s; cases s <;> dsimp [tl4Mul, tl4Gen, actGen4Fast] <;> ring
+      (funext f s; cases s <;> (try simp [tl4Mul, tl4Smul, tl4Gen]) <;> ring)
+  · funext f s; cases s <;> (try simp [tl4Mul, tl4Gen]) <;> ring
+  · funext f s; cases s <;> (try simp [tl4Mul, tl4Gen]) <;> ring
+  · funext f s; cases s <;> (try simp [tl4Mul, tl4Gen]) <;> ring
+  · funext f s; cases s <;> (try simp [tl4Mul, tl4Gen]) <;> ring
+  · funext f s; cases s <;> (try simp [tl4Mul, tl4Gen]) <;> ring
 
 end TL4Algebra
 
