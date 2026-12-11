@@ -1,6 +1,6 @@
 1. **The pre-$\tau$ object.** By definition
    $\mathrm{Vol}_q(\beta) = \mathrm{tr}_M(\beta)$. The
-   [cleared mass trace](#prop:full-pole-structure-mass-trace) writes it as a
+   [cleared mass trace](#conj:full-pole-structure-mass-trace) writes it as a
    polynomial in $z = q^{3}/(q^{2}+1)$ with coefficients in $\mathbb{Z}[h]$,
    $h = q - q^{-1}$. Since $z$ and $h$ lie in
    $\mathbb{Z}[q^{\pm 1}][(q^{2}+1)^{-1}]$, so does $\mathrm{Vol}_q(\beta)$.
