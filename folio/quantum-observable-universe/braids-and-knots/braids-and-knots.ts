@@ -128,6 +128,8 @@ export default chapter({
             "knot-eigenbasis-intro",
             "knot-eigenbasis-complete",
             "knot-eigenbasis-complete-proof",
+            "knot-eigenbasis-detection",
+            "knot-eigenbasis-spanning",
             "knot-eigenbasis-complete-reading",
           ],
         }),
