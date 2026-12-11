@@ -1,0 +1,59 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0252",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The τ energy-balance test is kept as a test of how the τ word factors",
+  "decides": "The τ energy-balance test is kept as a test of how the τ word factors",
+  "statement": "The τ energy-balance test is kept as a test of how the τ word factors.",
+  "topics": [
+    "nuclear",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L165",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L165",
+      "quote": "A. Keep it as a test of how the τ word factors."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/lepton-ratio-2026-11-29/tau-derivation/prereg-2.md`"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 165"
+    }
+  ]
+}

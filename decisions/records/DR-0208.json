@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0208",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The title is The Mechanics and Elements of Quantum Observable Universes (MEQOU), not MEQOW",
+  "decides": "The title is The Mechanics and Elements of Quantum Observable Universes (MEQOU), not MEQOW",
+  "statement": "The title is The Mechanics and Elements of Quantum Observable Universes (MEQOU), not MEQOW.",
+  "topics": [
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L177",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L177",
+      "quote": "Need to change title MEQOW to MEQOU and U=universes … (with a preceding 'The' to)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/quantum-observable-universe/identity.ts`; `folio/quantum-observable-universe/meqou-volumes.ts`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 177"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0014",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Lepton placement for the β-decay GB reduction: compute both B (pair created one-sided) and C (active lepton strand, premise L); neither is chosen",
+  "decides": "Lepton placement for the β-decay GB reduction: compute both B (pair created one-sided) and C (active lepton strand, premise L); neither is chosen",
+  "statement": "Lepton placement for the β-decay GB reduction: compute both B (pair created one-sided) and C (active lepton strand, premise L); neither is chosen.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L219",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L219"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8904",
+      "url": "https://github.com/litlfred/qou/pull/8904"
+    },
+    {
+      "kind": "file",
+      "ref": "`computations/probes/qbeta_energy_map/PREREGISTRATION.md` Addendum 6b; PR #8904"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 219"
+    }
+  ]
+}

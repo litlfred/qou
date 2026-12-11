@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0728",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`Module.finrank` stays the Zorn boundary: statements that name `finrank` are not restated with basis counts (qou-wb99 option A)",
+  "decides": "`Module.finrank` stays the Zorn boundary: statements that name `finrank` are not restated with basis counts (qou-wb99 option A)",
+  "statement": "`Module.finrank` stays the Zorn boundary: statements that name `finrank` are not restated with basis counts (qou-wb99 option A).",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: keep finrank as the boundary",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L856",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L856",
+      "quote": "A: keep finrank as the boundary … Restate finrank statements with basis counts (option B), or keep finrank as the Zorn boundary?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNDZjrWb4aLDPxQ4bfibVSn"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-wb99"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 856"
+    }
+  ]
+}

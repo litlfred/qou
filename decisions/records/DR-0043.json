@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0043",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Retire, do not implement, the `proof-build-green` and `proof-no-axiom-growth` stub checkers",
+  "decides": "Retire, do not implement, the `proof-build-green` and `proof-no-axiom-growth` stub checkers",
+  "statement": "Retire, do not implement, the `proof-build-green` and `proof-no-axiom-growth` stub checkers",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L307",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L307",
+      "quote": "Fix issuws"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8914",
+      "url": "https://github.com/litlfred/qou/pull/8914"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 307"
+    }
+  ]
+}

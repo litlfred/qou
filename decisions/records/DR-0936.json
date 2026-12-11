@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0936",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Three small Vol I items beside the closed-diagram and full-twist blocks: a corollary that closed diagrams are frame-coinvariant (frame coaction natural for all morphisms + unit…",
+  "decides": "Three small Vol I items beside the closed-diagram and full-twist blocks: a corollary that closed diagrams are frame-coinvariant (frame coaction natural for all morphisms + unit…",
+  "statement": "Three small Vol I items beside the closed-diagram and full-twist blocks: a corollary that closed diagrams are frame-coinvariant (frame coaction natural for all morphisms + unit coaction on 𝟏 ⇒ (id_A⊗f)∘δ_X = η_A⊗f), with one-line Lean; a notation remark separating the frame (coaction into A) from the framing (ribbon twist θ, Casimir-valued on channels, not from the Cartan U(1) weight) and E₀ = End(𝟏) from A; a remark that a Haar integral is a hypothesis (exists for cosemisimple A, generic q after transcription; fails at roots of unity). Then a cited proposition: after transcription, natural endomorphisms of τ ↔ functionals on A_τ = Coend(τ), those of Id_𝒞 ↔ cocentral functionals; a twist ↔ a cocentral invertible τ_θ with θ_X = (id⊗τ_θ)∘δ_X for the right coaction; balancing ↔ τ_θ multiplicative up to r₂₁*r, duality ↔ τ_θ∘S = τ_θ; τ_θ = pairing with the ribbon element; caveats on the braided coend in Ind(𝒞) and the symplectic snake sign ν = −1. The frame/framing remark reads the framing as the frame against one central functional.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "knots",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Corollary: closed diagrams frame-coinvariant (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L973",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L973",
+      "quote": "Corollary: closed diagrams frame-coinvariant (Recommended) … Notation remark: frame vs framing (Recommended) … Haar integral remark, with hypotheses … Cited proposition + update frame/framing remark (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13399",
+      "url": "https://github.com/litlfred/qou/pull/13399"
+    },
+    {
+      "kind": "file",
+      "ref": "cor:closed-diagram-frame-coinvariant (`T0FrameCoinvariance.lean`), rem:frame-vs-framing, rem:haar-integral-hypotheses, prop:coend-ribbon-functional (draft PR #13399)"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 973"
+    }
+  ]
+}

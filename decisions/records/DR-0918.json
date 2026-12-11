@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0918",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Structural moves ahead of the particle chapters: no full particle restructure; move the structural blocks that can sit earlier, as draft PRs: the clean moves, the neutral…",
+  "decides": "Which structural-move groups should go into draft PRs?",
+  "statement": "Structural moves ahead of the particle chapters: no full particle restructure; move the structural blocks that can sit earlier, as draft PRs: the clean moves, the neutral rewordings, the Markov-trace core (G03 + C class), and the split of the mass formulas.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L24",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L24",
+      "quote": "dont do full particle restructure, but see what structral bits can be moved before. … Clean moves (27 groups) … Neutral rewording (7 groups) … Markov-trace core (G03 + C class) … Split the mass formulas"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "coordinator notes `/home/claude/coord/detangle.md` §Q6 and `structural-moves.json`; branches `claude/structural-moves-{a,b,c}-2026-12-10`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 24"
+    }
+  ]
+}

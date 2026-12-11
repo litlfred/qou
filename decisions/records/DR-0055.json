@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0055",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Drop the reading \"nucleon energy = linear sum of crossing trace values\"",
+  "decides": "Drop the reading \"nucleon energy = linear sum of crossing trace values\"",
+  "statement": "Drop the reading \"nucleon energy = linear sum of crossing trace values\".",
+  "topics": [
+    "pull-requests",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L327",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L327",
+      "quote": "Drop nucleon energy is sum"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8955",
+      "url": "https://github.com/litlfred/qou/pull/8955"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 327"
+    }
+  ]
+}

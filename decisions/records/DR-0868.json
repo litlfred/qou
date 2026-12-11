@@ -1,0 +1,80 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0868",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Stochastic mechanics: reclassify the two unproved statements",
+  "decides": "Reclassify the two unproved stochastic-mechanics statements?",
+  "statement": "Stochastic mechanics: reclassify the two unproved statements.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, both",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L933",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L933",
+      "quote": "Yes, both"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX54Ze32REXRKZDP1zS6TER"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12936",
+      "url": "https://github.com/litlfred/qou/pull/12936"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12896",
+      "url": "https://github.com/litlfred/qou/pull/12896"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12936; issue #12896"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 933"
+    }
+  ]
+}

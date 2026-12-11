@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0925",
+  "status": "duplicate",
+  "kind": "ruling",
+  "title": "Second cumulant of a Sklyanin double-row transfer matrix: the \"n–p 3/2 → 2.73\" framing is dropped and no probe is run; the `a_kin` 8.025 vs 11.673 discrepancy is resolved as a…",
+  "decides": "Second cumulant of a Sklyanin double-row transfer matrix: the \"n–p 3/2 → 2.73\" framing is dropped and no probe is run; the `a_kin` 8.025 vs 11.673 discrepancy is resolved as a…",
+  "statement": "Second cumulant of a Sklyanin double-row transfer matrix: the \"n–p 3/2 → 2.73\" framing is dropped and no probe is run; the `a_kin` 8.025 vs 11.673 discrepancy is resolved as a radius convention.",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Drop this framing (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L39",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L39",
+      "quote": "Drop this framing (Recommended) … Record the finding in an audit doc; no probe … Yes, mark resolved (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-8d6i"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-10-second-cumulant-double-row.md`; bean `qou-8d6i`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 39"
+    }
+  ],
+  "duplicateOf": "DR-0925"
+}

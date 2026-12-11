@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0686",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The free-neutron Q_β row (and m_n, Δm_np, which read it) uses the per-state normalisation: ε = ([2]³/3)·ε_flavour(V³); the master atlas follows `derived_masses.q_beta_scored_mev`",
+  "decides": "Which normalisation should the free-neutron Q_β reading use?",
+  "statement": "The free-neutron Q_β row (and m_n, Δm_np, which read it) uses the per-state normalisation: ε = ([2]³/3)·ε_flavour(V³); the master atlas follows `derived_masses.q_beta_scored_mev`.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "q0",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Per-state, divide by 3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L263",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L263",
+      "quote": "Per-state, divide by 3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPTKzXm6bvwE7USSsfJUztR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11828",
+      "url": "https://github.com/litlfred/qou/pull/11828"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-v3oz"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #11828, bean `qou-v3oz`"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 263"
+    }
+  ]
+}

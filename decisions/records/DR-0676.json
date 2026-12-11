@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0676",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "conj:descended-level-zero gets rem:descended-level-zero-commutative-model: it fails at the unknot in the commutative jet model when qdim A ≠ 0; it stays open for the QOU algebra",
+  "decides": "Record descended-level-zero as refuted in the commutative jet model?",
+  "statement": "conj:descended-level-zero gets rem:descended-level-zero-commutative-model: it fails at the unknot in the commutative jet model when qdim A ≠ 0; it stays open for the QOU algebra.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add refuted-in-model remark",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L817",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L817",
+      "quote": "Add refuted-in-model remark"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFNgYwB2qRKgRR8fMzrYLj7"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11621",
+      "url": "https://github.com/litlfred/qou/pull/11621"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 817"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0711",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Production strong binding is mirror-symmetric: for Z > N the strong part is evaluated with min(Z, N) protons, wired as a Conditional row on the Lean class `StrongChargeSymmetric`…",
+  "decides": "Production strong binding is mirror-symmetric: for Z > N the strong part is evaluated with min(Z, N) protons, wired as a Conditional row on the Lean class `StrongChargeSymmetric`…",
+  "statement": "Production strong binding is mirror-symmetric: for Z > N the strong part is evaluated with min(Z, N) protons, wired as a Conditional row on the Lean class `StrongChargeSymmetric` (`QOU/Nuclear/MirrorPlacementSymmetry.lean`).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Test it as a probe first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L835",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L835",
+      "quote": "Test it as a probe first … Wire it as a Conditional row"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuEQ5cvwgiuXUGp5wXAWYrBG"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuDQeaNYV8XmZTpmqzoKLPFN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11776",
+      "url": "https://github.com/litlfred/qou/pull/11776"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ymc9"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 835"
+    }
+  ]
+}

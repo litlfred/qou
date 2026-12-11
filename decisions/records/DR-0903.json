@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0903",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The 34 mass-theory results (names a to h) whose Lean proves less than the text are fixed Lean first: add the missing Lean (ring-first, no fractions) so it proves what the text…",
+  "decides": "How should I fix the 34 a–h results whose Lean proves less?",
+  "statement": "The 34 mass-theory results (names a to h) whose Lean proves less than the text are fixed Lean first: add the missing Lean (ring-first, no fractions) so it proves what the text says, and where that is out of reach move the unproved sentence out of the statement into the prose; draft math PRs in batches of about 8, each shown to the owner before it merges.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Lean first, narrow if stuck",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L43",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L43",
+      "quote": "Lean first, narrow if stuck … Add the missing Lean where possible, narrow the text where not; draft PRs in batches of about 8."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-6q2c"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-6q2c; batch PRs from branch `claude/mass-theory-ah-fixes-b1-1208`"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 43"
+    }
+  ]
+}

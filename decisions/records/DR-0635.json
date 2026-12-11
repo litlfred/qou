@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0635",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The labelled colour ⊠ weak mass goes in beside def:mass-identity as a named conditional; the colour-singlet channel rule is named choice N30",
+  "decides": "Should the labelled colour-weak mass trace, with the singlet rule, go in?",
+  "statement": "The labelled colour ⊠ weak mass goes in beside def:mass-identity as a named conditional; the colour-singlet channel rule is named choice N30.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Wire as a named conditional",
+      "chosen": true
+    },
+    {
+      "label": "Adopt as def:mass-identity",
+      "chosen": false
+    },
+    {
+      "label": "Record only, adopt none",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L772",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L772",
+      "quote": "Wire as a named conditional … Adopt as def:mass-identity … Record only, adopt none"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFUQ4MnkcrctYE8qYCXJewS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-wp3y"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 772"
+    }
+  ]
+}

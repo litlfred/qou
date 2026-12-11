@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0896",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Before compiling paper modules, check for a warm Lean cache and use it; if there is none, build it and publish it for other agents, claiming the build as a work item with an ETA…",
+  "decides": "Before compiling paper modules, check for a warm Lean cache and use it; if there is none, build it and publish it for other agents, claiming the build as a work item with an ETA…",
+  "statement": "Before compiling paper modules, check for a warm Lean cache and use it; if there is none, build it and publish it for other agents, claiming the build as a work item with an ETA so others can tell if it failed. Break long batches into small pieces.",
+  "topics": [
+    "lean",
+    "paper",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L961",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L961"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"constructive strata round 2\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 961"
+    }
+  ]
+}

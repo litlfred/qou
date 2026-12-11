@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0648",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Core `MassInRing` is restated over a commutative ring (`Ring.inverse`), and ProtonMuonCarrier is drained with it",
+  "decides": "Generalize Core's MassInRing definition so ProtonMuonCarrier can move off fields?",
+  "statement": "Core `MassInRing` is restated over a commutative ring (`Ring.inverse`), and ProtonMuonCarrier is drained with it.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Generalize MassInRing",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L785",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L785",
+      "quote": "Generalize MassInRing"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM5hdSTVvRfEwSbcxfxWsPUP"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 785"
+    }
+  ]
+}

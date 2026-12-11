@@ -1,0 +1,63 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0722",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "m_τ/m_e row keeps its Derived label, with the selection-history and Koide-priority caveat added",
+  "decides": "m_τ/m_e row keeps its Derived label, with the selection-history and Koide-priority caveat added",
+  "statement": "m_τ/m_e row keeps its Derived label, with the selection-history and Koide-priority caveat added.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "alpha-em",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep Derived, add the caveat",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L850",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L850",
+      "quote": "Keep Derived, add the caveat"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 850"
+    }
+  ]
+}

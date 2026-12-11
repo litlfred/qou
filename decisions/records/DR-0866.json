@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0866",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Observations statements: fix 5, reclassify 7",
+  "decides": "Apply the recommended fixes for the 12 observations statements?",
+  "statement": "Observations statements: fix 5, reclassify 7.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "mass",
+    "alpha-em",
+    "q0",
+    "conjectures",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All recommended (fix 5, reclassify 7)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L931",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L931",
+      "quote": "All recommended (fix 5, reclassify 7)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJm8DnWcBL8QAzxG28G26wU"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12909",
+      "url": "https://github.com/litlfred/qou/pull/12909"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12896",
+      "url": "https://github.com/litlfred/qou/pull/12896"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12909; issue #12896"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 931"
+    }
+  ]
+}

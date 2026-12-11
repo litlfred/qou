@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0856",
+  "status": "duplicate",
+  "kind": "standing-rule",
+  "title": "Retire the Li₃-only route to the Bloch defect expansion and derive `BlochDefectJetExpansion` from the all-weight Bernoulli jet…",
+  "decides": "Retire the Li₃-only route and derive it from the all-weight Bernoulli jet?",
+  "statement": "Retire the Li₃-only route to the Bloch defect expansion and derive `BlochDefectJetExpansion` from the all-weight Bernoulli jet (`Polylog.BernoulliJet.hasSum_realPolylog_exp_neg_bernoulli` at weight 3).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire, derive from general jet",
+      "chosen": true
+    },
+    {
+      "label": "Keep both, split into steps",
+      "chosen": false
+    },
+    {
+      "label": "Do all of these",
+      "chosen": false
+    },
+    {
+      "label": "Leave it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L925",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L925",
+      "quote": "Retire, derive from general jet"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9v5RVCQmuFvFukkhkp8feT"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12834",
+      "url": "https://github.com/litlfred/qou/pull/12834"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 925"
+    }
+  ],
+  "duplicateOf": "DR-0856"
+}

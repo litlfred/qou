@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0830",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Coulomb, the shell term and the Pauli ladder share one density as a Conditional column; production keeps its three coefficients (q₀² / 1 / c_fcc) and the compensation is recorded",
+  "decides": "Which radius convention should Coulomb, shell term and ladder share?",
+  "statement": "Coulomb, the shell term and the Pauli ladder share one density as a Conditional column; production keeps its three coefficients (q₀² / 1 / c_fcc) and the compensation is recorded.",
+  "topics": [
+    "decision-cards",
+    "q0",
+    "conjectures",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record + one-density column",
+      "chosen": true
+    },
+    {
+      "label": "Record only",
+      "chosen": false
+    },
+    {
+      "label": "Shared c = q0² in production",
+      "chosen": false
+    },
+    {
+      "label": "Hold",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L893",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L893",
+      "quote": "Record + one-density column"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFVDZAUr9tjvo9neT2TdDCa"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12686",
+      "url": "https://github.com/litlfred/qou/pull/12686"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12687",
+      "url": "https://github.com/litlfred/qou/pull/12687"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-one-density-three-radii.md`; issue #12686, PR #12687"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 893"
+    }
+  ]
+}

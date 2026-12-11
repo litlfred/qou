@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0595",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "U-1 is the electron's class unit m_e/f, not the truncated E₀ (master-unit change, owner's own tap)",
+  "decides": "Make U-1 the exact class unit m_e/f instead of truncated E₀?",
+  "statement": "U-1 is the electron's class unit m_e/f, not the truncated E₀ (master-unit change, owner's own tap).",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "q0",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt m_e/f as U-1",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L132",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L132",
+      "quote": "Adopt m_e/f as U-1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11275",
+      "url": "https://github.com/litlfred/qou/pull/11275"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-b7w0"
+    },
+    {
+      "kind": "file",
+      "ref": "`computations/qbeta/qbeta_e0.py` (`canonical`), `crates/qou-values/src/solvers.rs` (`e0_class_unit_mev_at`); `QOU/Observations/E0BraidClassUnit.lean`; `docs/audits/2026-12-04-e0-pole-in-decay.md` §T12 (PR #11275); bean `qou-b7w0`"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 132"
+    }
+  ]
+}

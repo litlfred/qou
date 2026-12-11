@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0559",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Bond words may use only the two junction vertices V(1), V(2) (option 2 of the bond-letter comparison); ¹⁴C moves to the T3 graph (option 4)",
+  "decides": "Bond words may use only the two junction vertices V(1), V(2) (option 2 of the bond-letter comparison); ¹⁴C moves to the T3 graph (option 4)",
+  "statement": "Bond words may use only the two junction vertices V(1), V(2) (option 2 of the bond-letter comparison); ¹⁴C moves to the T3 graph (option 4).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L716",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L716"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#7876",
+      "url": "https://github.com/litlfred/qou/pull/7876"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11078",
+      "url": "https://github.com/litlfred/qou/pull/11078"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 716"
+    }
+  ]
+}

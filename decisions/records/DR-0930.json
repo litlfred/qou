@@ -1,0 +1,133 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0930",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "After independent review passed, merge #13375, #13363, #13366, #13386, #13365, #13367 and #13371; #13360 after its sentence fix; #13369 after its lean.ref repoint",
+  "decides": "After independent review passed, merge #13375, #13363, #13366, #13386, #13365, #13367 and #13371; #13360 after its sentence fix; #13369 after its lean.ref repoint",
+  "statement": "After independent review passed, merge #13375, #13363, #13366, #13386, #13365, #13367 and #13371; #13360 after its sentence fix; #13369 after its lean.ref repoint.",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All seven (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L40",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L40",
+      "quote": "All seven (Recommended) … #13360 after sentence fix (Recommended) … #13369 after lean.ref repoint (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13375",
+      "url": "https://github.com/litlfred/qou/pull/13375"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13363",
+      "url": "https://github.com/litlfred/qou/pull/13363"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13366",
+      "url": "https://github.com/litlfred/qou/pull/13366"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13386",
+      "url": "https://github.com/litlfred/qou/pull/13386"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13365",
+      "url": "https://github.com/litlfred/qou/pull/13365"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13367",
+      "url": "https://github.com/litlfred/qou/pull/13367"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13371",
+      "url": "https://github.com/litlfred/qou/pull/13371"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13360",
+      "url": "https://github.com/litlfred/qou/pull/13360"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13369",
+      "url": "https://github.com/litlfred/qou/pull/13369"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13362",
+      "url": "https://github.com/litlfred/qou/pull/13362"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13373",
+      "url": "https://github.com/litlfred/qou/pull/13373"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13387",
+      "url": "https://github.com/litlfred/qou/pull/13387"
+    },
+    {
+      "kind": "file",
+      "ref": "coordinator thread; merge-steward lane; PR #13387"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 40"
+    }
+  ]
+}

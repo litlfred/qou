@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0810",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "No numeric root solver past the exactness check for the BCS pairing probe: find an exact route first",
+  "decides": "No numeric root solver past the exactness check for the BCS pairing probe: find an exact route first",
+  "statement": "No numeric root solver past the exactness check for the BCS pairing probe: find an exact route first.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "No, find an exact route first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L120",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L120",
+      "quote": "No, find an exact route first … Write it on the tower/filtration to keep it solvable"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgG2HRAm45D4UwLsRsut1pey"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12654",
+      "url": "https://github.com/litlfred/qou/pull/12654"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12654; `computations/probes/pairing_strand_scale/PREREGISTRATION_TOWER.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 120"
+    }
+  ]
+}

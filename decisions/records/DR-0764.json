@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0764",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The antineutrino is the CP image of the neutrino: dual weights plus mirror",
+  "decides": "How should the antineutrino relate to Route A antiparticles?",
+  "statement": "The antineutrino is the CP image of the neutrino: dual weights plus mirror. N8's antineutrino stays σ₁⁻¹ (framing −1), and `def:antiparticle` is to be restated as the CP image; the Route A sites are re-checked under bean qou-nt10.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "CP image: dual weights plus mirror",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L72",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L72",
+      "quote": "CP image: dual weights plus mirror"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12973",
+      "url": "https://github.com/litlfred/qou/pull/12973"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nt10"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-07-n-table-words-orientation.md §N8; PR #12973"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 72"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0346",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Clarification: no approval has been given for any change to the selection rule",
+  "decides": "Clarification: no approval has been given for any change to the selection rule",
+  "statement": "Clarification: no approval has been given for any change to the selection rule.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L519",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L519",
+      "quote": "no approbal given yet -- changes to selection rule"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ales"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 519"
+    }
+  ]
+}

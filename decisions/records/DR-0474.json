@@ -1,0 +1,62 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0474",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The resistance network as a collision cushion; operators act at sub-q scales (the downward tower)",
+  "decides": "The resistance network as a collision cushion; operators act at sub-q scales (the downward tower)",
+  "statement": "The resistance network as a collision cushion; operators act at sub-q scales (the downward tower).",
+  "topics": [
+    "nuclear",
+    "accuracy",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L647",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L647",
+      "quote": "resistence elecrticla network act as cushinos ontwo particles interactingcollding. it is where collision energy is absorbed and districbuted through the tetrahdra k graph tower.. … all forces/ lie-braid operators act on network in sub q-scale lengths... (see recent discussion on not jsut going up but going down to subplanck tower)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10604",
+      "url": "https://github.com/litlfred/qou/pull/10604"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 647"
+    }
+  ]
+}

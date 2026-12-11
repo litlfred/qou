@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0547",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Binding table: measure B against the bond-free word on 3A strands (level-consistent zero point); do not score the full 9/12-strand word at A = 3, 4",
+  "decides": "Keep full-word helium-4 in the scored table, given Q_α drops to 0 of 1051?",
+  "statement": "Binding table: measure B against the bond-free word on 3A strands (level-consistent zero point); do not score the full 9/12-strand word at A = 3, 4.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Also use full word at A=3,4",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L704",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L704",
+      "quote": "Also use full word at A=3,4 … Zero point only, word as note"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10984",
+      "url": "https://github.com/litlfred/qou/pull/10984"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 704"
+    }
+  ]
+}

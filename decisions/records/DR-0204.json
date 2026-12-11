@@ -1,0 +1,69 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0204",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "When QOU quotes a source that contains a mistake, record the mistake and the deviation",
+  "decides": "When QOU quotes a source that contains a mistake, record the mistake and the deviation",
+  "statement": "When QOU quotes a source that contains a mistake, record the mistake and the deviation.",
+  "topics": [
+    "lean",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L173",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L173",
+      "quote": "When quoting the paper with a mistake, make sure that it is indicated somewhere with the nature of the mistake and the deviation reason for that from what was in the paper to what is in qou. May be added to the bibliographic data/ provenance data"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10107",
+      "url": "https://github.com/litlfred/qou/pull/10107"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10142",
+      "url": "https://github.com/litlfred/qou/pull/10142"
+    },
+    {
+      "kind": "file",
+      "ref": "`folio/references/leitner2005.json`, `leitnerpawloski2004.json`, `garoufalidis-gu-marino2023peacock.json`; qou#10115, #10107, #10142"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 173"
+    }
+  ]
+}

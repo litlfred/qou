@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0833",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The eight V̂ producers keep the pre-convention-D mixture; convention D is reported beside it; nothing switches",
+  "decides": "The eight V̂ producers keep the pre-convention-D mixture; convention D is reported beside it; nothing switches",
+  "statement": "The eight V̂ producers keep the pre-convention-D mixture; convention D is reported beside it; nothing switches.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: Report D beside, switch nothing",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L896",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L896",
+      "quote": "A: Report D beside, switch nothing"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPbNq7V9Y3c1UfogFcMch9j"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10488",
+      "url": "https://github.com/litlfred/qou/pull/10488"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-2tuv"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-2tuv`, `computations/vhat_convention_d_beside.py`, PR #10488"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 896"
+    }
+  ]
+}

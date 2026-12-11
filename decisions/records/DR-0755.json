@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0755",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Nuclear length (structural gap 3): open the PR with the one-length reduction, the no-tower-length bound and the Planck-step conjecture; put m_π as the nuclear length on the…",
+  "decides": "Open a PR for the nuclear-length results, and test the Planck-step reading?",
+  "statement": "Nuclear length (structural gap 3): open the PR with the one-length reduction, the no-tower-length bound and the Planck-step conjecture; put m_π as the nuclear length on the N-table (N47); preregister a test of the Planck-step reading.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    },
+    {
+      "label": "PR with the proved parts only",
+      "chosen": false
+    },
+    {
+      "label": "PR, Planck step as conjecture",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L63",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L63",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7kQefviCoU1CW9m38b32JL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-nuclear-length-from-q0.md`; `QOU/Nuclear/NuclearLengthReduction.lean`; `computations/probes/nuclear_length_from_q0/`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 63"
+    }
+  ]
+}

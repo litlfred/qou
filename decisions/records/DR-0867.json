@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0867",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Seven Standard Model beans whose work had landed are closed: `qou-z03j`, `qou-a2d7`, `qou-4khc`, `qou-ogj5`, `qou-gl34`, `qou-gl344`, `qou-gld3`",
+  "decides": "Close 7 beans whose work already landed?",
+  "statement": "Seven Standard Model beans whose work had landed are closed: `qou-z03j`, `qou-a2d7`, `qou-4khc`, `qou-ogj5`, `qou-gl34`, `qou-gl344`, `qou-gld3`.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Close all 7",
+      "chosen": true
+    },
+    {
+      "label": "Close scope 3 only",
+      "chosen": false
+    },
+    {
+      "label": "Keep all open",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L932",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L932",
+      "quote": "Close all 7 … Work all including the three generations"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5cwMtCcAdPKyq9AsqBTy6e"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8824",
+      "url": "https://github.com/litlfred/qou/pull/8824"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12821",
+      "url": "https://github.com/litlfred/qou/pull/12821"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12839",
+      "url": "https://github.com/litlfred/qou/pull/12839"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z03j"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-a2d7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4khc"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ogj5"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gl34"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gld3"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Derive the Standard Model scope\"; PRs #8824, #12821, #12839"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 932"
+    }
+  ]
+}

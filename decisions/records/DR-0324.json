@@ -1,0 +1,59 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0324",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Bond topology before stopping rule; framed (ribbon) mass explored, others kept as backup; look at networks/resistance for stopping rules",
+  "decides": "Bond topology before stopping rule; framed (ribbon) mass explored, others kept as backup; look at networks/resistance for stopping rules",
+  "statement": "Bond topology before stopping rule; framed (ribbon) mass explored, others kept as backup; look at networks/resistance for stopping rules.",
+  "topics": [
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L497",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L497",
+      "quote": "keep others as backup … , so pp/nn/pn bonds give identical values. --> not good... unless the real mass is this trace and another trace/invaraint that pivks up single bond? options? … 1. Revisit the bonds first. Since single-crossing bonds are invisible, decide the bond topology before the stopping rule. … also look at work on networks/graphs and resistance etc for stopping rules maybe … so weights are the resistance weights of travsersing the graph somehow? … explore Framed (ribbon) mass w/ others as backip"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 497"
+    }
+  ]
+}

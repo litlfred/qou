@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0817",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Every result block is exactly one of three things: a narrative statement with an explanatory narrative proof and a consistent, non-vacuous Lean proof; a conjecture with tracking…",
+  "decides": "Every result block is exactly one of three things: a narrative statement with an explanatory narrative proof and a consistent, non-vacuous Lean proof; a conjecture with tracking…",
+  "statement": "Every result block is exactly one of three things: a narrative statement with an explanatory narrative proof and a consistent, non-vacuous Lean proof; a conjecture with tracking beans (\"stories\"); or a citation to an external paper. It is checked at authoring, at review and in post-publication QA; it is not an explicit gate on the existing backlog, and a NEW structural gap or a new missing, stale or disagreeing narrative–Lean verdict blocks in the merge queue (owner card 18:47:39Z, \"Three-way check plus agreement ratchet\").",
+  "topics": [
+    "lean",
+    "merge",
+    "beans",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L276",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L276",
+      "quote": "Three-way check plus agreement ratchet … And we need to start putting in a commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent … It can't be an explicit gate because we might not have approved, but in that case, there should be proper stories and it should be stated as a conjecture or there should be a citation to an external paper … This is for offering, review/post publication QA"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 276"
+    }
+  ]
+}

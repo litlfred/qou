@@ -1,0 +1,77 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0900",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The 11 AlphaEm `…_field` corollaries that #13137 kept in Transcendental are dropped; each Core ring statement implies its field form",
+  "decides": "Drop the AlphaEm field-form corollaries kept in PR 13137?",
+  "statement": "The 11 AlphaEm `…_field` corollaries that #13137 kept in Transcendental are dropped; each Core ring statement implies its field form. The pre-edit module is copied to fsh-guts.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Drop them (drains 11)",
+      "chosen": true
+    },
+    {
+      "label": "Keep them",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L966",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L966",
+      "quote": "Drop them (drains 11)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWAN6Eo6kmQPB63X8vMVeBQ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13137",
+      "url": "https://github.com/litlfred/qou/pull/13137"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 966"
+    }
+  ]
+}

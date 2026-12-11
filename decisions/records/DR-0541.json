@@ -1,0 +1,56 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0541",
+  "status": "duplicate",
+  "kind": "working-instruction",
+  "title": "Standing: when a thread has a new result (positive or negative, or a new proposal), it opens a PR without asking",
+  "decides": "Standing: when a thread has a new result (positive or negative, or a new proposal), it opens a PR without asking",
+  "statement": "Standing: when a thread has a new result (positive or negative, or a new proposal), it opens a PR without asking. Merging still needs the owner's tap.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L286",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L286",
+      "quote": "yes.... standing - if child has new result(positive or negative, new proposal, etc.) it should open PR … (this is per author prefernece)"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 286"
+    }
+  ],
+  "duplicateOf": "DR-0532"
+}

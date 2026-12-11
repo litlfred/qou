@@ -1,0 +1,80 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0789",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N32 retired as derived under Route A (dual weights leave every weighted and sector trace unchanged); N11 merged into N35/N36 (the cup–cap bond e = q − σ is [2] times the projector…",
+  "decides": "Which proved links should come off the N-table now?",
+  "statement": "N32 retired as derived under Route A (dual weights leave every weighted and sector trace unchanged); N11 merged into N35/N36 (the cup–cap bond e = q − σ is [2] times the projector onto the −q⁻¹ Fermi channel). Active named choices 22 → 20.",
+  "topics": [
+    "merge",
+    "decision-cards",
+    "named-choices",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A. Both: retire N32, merge N11",
+      "chosen": true
+    },
+    {
+      "label": "Retire N32 only",
+      "chosen": false
+    },
+    {
+      "label": "Merge N11 into N35/N36 only",
+      "chosen": false
+    },
+    {
+      "label": "Neither for now",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L97",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L97",
+      "quote": "A. Both: retire N32, merge N11"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md`; Lean `AntiparticleDualWeightTrace`, `BondWordFermiChannel`; audit `docs/audits/2026-12-07-n-table-dependency-pass.md`; PR 12910"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 97"
+    }
+  ]
+}

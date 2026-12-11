@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0792",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The A^θ surface-law cluster leaves the transcendental layer by substituting A = t^d: rational exponents (1/3, 1/2, 2/3) become integer powers of t over an ordered commutative ring…",
+  "decides": "How should the A^θ surface-law cluster leave the transcendental layer?",
+  "statement": "The A^θ surface-law cluster leaves the transcendental layer by substituting A = t^d: rational exponents (1/3, 1/2, 2/3) become integer powers of t over an ordered commutative ring in Core; statements over every real θ stay as each module's one step.",
+  "topics": [
+    "decision-cards",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Substitute A = t^d",
+      "chosen": true
+    },
+    {
+      "label": "Power-family interface",
+      "chosen": false
+    },
+    {
+      "label": "Do all of these",
+      "chosen": false
+    },
+    {
+      "label": "Leave this cluster",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L102",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L102",
+      "quote": "Substitute A = t^d"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKzkZ2x9jPkJua7yYHPEzh9"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12834",
+      "url": "https://github.com/litlfred/qou/pull/12834"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/Core/SurfaceLawTower.lean`; issue #12834"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 102"
+    }
+  ]
+}

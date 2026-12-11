@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0942",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "D1: derive the Wigner SU(4) term from the full twist",
+  "decides": "D1: derive the Wigner SU(4) term from the full twist",
+  "statement": "D1: derive the Wigner SU(4) term from the full twist.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "q0",
+    "accuracy",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "D1 Wigner from full twist (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L983",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L983",
+      "quote": "D1 Wigner from full twist (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-8d6i"
+    },
+    {
+      "kind": "file",
+      "ref": "coordinator thread; bean qou-8d6i"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 983"
+    }
+  ]
+}

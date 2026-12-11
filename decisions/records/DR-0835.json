@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0835",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The strong extensive term is built on both Coulomb bases, as Conditional rows: production keeps the q₀² Coulomb; the one-density (site-sum) Coulomb plus the octahedral-cell term…",
+  "decides": "Which Coulomb base should the strong extensive term be built on?",
+  "statement": "The strong extensive term is built on both Coulomb bases, as Conditional rows: production keeps the q₀² Coulomb; the one-density (site-sum) Coulomb plus the octahedral-cell term gets its own Conditional row beside it.",
+  "topics": [
+    "decision-cards",
+    "site",
+    "q0",
+    "conjectures",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Both, as Conditional rows",
+      "chosen": true
+    },
+    {
+      "label": "One density in production",
+      "chosen": false
+    },
+    {
+      "label": "Keep q₀² production base",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L898",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L898",
+      "quote": "Both, as Conditional rows"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCELEAJKCWxtVp3ZCiNPM4m"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12698",
+      "url": "https://github.com/litlfred/qou/pull/12698"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12741",
+      "url": "https://github.com/litlfred/qou/pull/12741"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-one-density-three-radii.md`; `docs/audits/2026-12-07-octahedral-cells-extensive-term.md`; PRs #12698, #12741"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 898"
+    }
+  ]
+}

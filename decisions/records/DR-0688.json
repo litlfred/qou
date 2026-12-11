@@ -1,0 +1,75 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0688",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N39 (essential Seifert boundary) is retired as superseded by the lepton ladder N5; the row stays in the register's retired list",
+  "decides": "Retire N39 now on PR 11770 (superseded by the N5 lepton ladder)?",
+  "statement": "N39 (essential Seifert boundary) is retired as superseded by the lepton ladder N5; the row stays in the register's retired list.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire N39",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L265",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L265",
+      "quote": "Retire N39"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11770",
+      "url": "https://github.com/litlfred/qou/pull/11770"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 265"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
+    }
+  ]
+}

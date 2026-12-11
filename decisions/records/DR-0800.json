@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0800",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open the colour-antisymmetriser PR (N30 word factor, antisymmetriser cut and chain, item-9 check); the item-9 ledger edit follows #12785's merge",
+  "decides": "Open the colour-antisymmetriser PR (N30 word factor, antisymmetriser cut and chain, item-9 check); the item-9 ledger edit follows #12785's merge",
+  "statement": "Open the colour-antisymmetriser PR (N30 word factor, antisymmetriser cut and chain, item-9 check); the item-9 ledger edit follows #12785's merge.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L110",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L110",
+      "quote": "Open PR, item 9 edit after #12785"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHP8w6FhMfQ9RcNMvupN5CJ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12785",
+      "url": "https://github.com/litlfred/qou/pull/12785"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 110"
+    }
+  ]
+}

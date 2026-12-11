@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0691",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The averaged mass-tower chart is taken per prime piece and multiplied: R̂_k(L₁ # L₂) = R̂_k(L₁)·R̂_k(L₂) on the canonical decomposition",
+  "decides": "Which multiplicative chart should I develop next?",
+  "statement": "The averaged mass-tower chart is taken per prime piece and multiplied: R̂_k(L₁ # L₂) = R̂_k(L₁)·R̂_k(L₂) on the canonical decomposition.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Centre average per prime piece",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L806",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L806",
+      "quote": "Centre average per prime piece … I think we need one that is has multiplicative or at least search for one."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMH761WyzRSwihYQLVXuREn1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11420",
+      "url": "https://github.com/litlfred/qou/pull/11420"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 806"
+    }
+  ]
+}

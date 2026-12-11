@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0718",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The neutral-lepton input of the hypercharge is named choice N42: electric charge vanishes on one line of V (equivalently, the level-one Z/6 glue)",
+  "decides": "How should the neutral-lepton input (level-one glue) be recorded?",
+  "statement": "The neutral-lepton input of the hypercharge is named choice N42: electric charge vanishes on one line of V (equivalently, the level-one Z/6 glue).",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: named choice N42",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L846",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L846",
+      "quote": "A: named choice N42"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11831",
+      "url": "https://github.com/litlfred/qou/pull/11831"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11648",
+      "url": "https://github.com/litlfred/qou/pull/11648"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 846"
+    }
+  ]
+}

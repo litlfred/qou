@@ -1,0 +1,56 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0414",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Derived mass tower adopted PROVISIONALLY for production; keep researching",
+  "decides": "Derived mass tower adopted PROVISIONALLY for production; keep researching",
+  "statement": "Derived mass tower adopted PROVISIONALLY for production; keep researching.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L587",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L587",
+      "quote": "I expected the accuracy tables to update cause I thought there would be a new formula so please let us figure out what we need to do to get there … keep researcing even though adopted... it is provisiional"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 587"
+    }
+  ]
+}

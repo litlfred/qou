@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0603",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The six content edits proposed by the γγ gap audits are applied",
+  "decides": "Apply the six proposed content edits from the gap audits?",
+  "statement": "The six content edits proposed by the γγ gap audits are applied.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all 6",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L740",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L740",
+      "quote": "Apply all 6"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11213",
+      "url": "https://github.com/litlfred/qou/pull/11213"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 740"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0821",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Colour A₂ spider follow-ups: run all four (two-trace test, ingest CKM and Evans–Pugh, Bring S₃ check, a card to restate N34)",
+  "decides": "Colour A₂ spider follow-ups: run all four (two-trace test, ingest CKM and Evans–Pugh, Bring S₃ check, a card to restate N34)",
+  "statement": "Colour A₂ spider follow-ups: run all four (two-trace test, ingest CKM and Evans–Pugh, Bring S₃ check, a card to restate N34).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L862",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L862",
+      "quote": "Do all of these … Which follow-ups should I run next on the colour A2 spider result?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUv5gQbKnNTdPyoN7WLMhpK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12650",
+      "url": "https://github.com/litlfred/qou/pull/12650"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12664",
+      "url": "https://github.com/litlfred/qou/pull/12664"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 862"
+    }
+  ]
+}

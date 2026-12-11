@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0554",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The qou knowledge graph depends on the litlfred/mathlib4 fork's knowledge graph, and the no-forward-reference-warning rule follows from that declaration for any paper",
+  "decides": "The qou knowledge graph depends on the litlfred/mathlib4 fork's knowledge graph, and the no-forward-reference-warning rule follows from that declaration for any paper",
+  "statement": "The qou knowledge graph depends on the litlfred/mathlib4 fork's knowledge graph, and the no-forward-reference-warning rule follows from that declaration for any paper.",
+  "topics": [
+    "lean",
+    "knowledge-graph",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L711",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L711",
+      "quote": "What we need to say is that the qou knowledge graph depends on the little Fred fork mathlib4 knowledge graph. Then that general rule applies for anytime. There's a glossary and a paper that references an external knowledge graph automatically. It's as long as it's linked"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11033",
+      "url": "https://github.com/litlfred/qou/pull/11033"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 711"
+    }
+  ]
+}

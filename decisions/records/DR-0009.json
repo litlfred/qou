@@ -1,0 +1,63 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0009",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "⁴He all-pairs bonds: derive the nucleon order before any γγ compute",
+  "decides": "⁴He all-pairs bonds: derive the nucleon order before any γγ compute",
+  "statement": "⁴He all-pairs bonds: derive the nucleon order before any γγ compute.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L213",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L213",
+      "quote": "Are you using \\\\g\\\\g production for this? P-n-p-n seems chosen, not derived … Order is from GB reduction?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8960",
+      "url": "https://github.com/litlfred/qou/pull/8960"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-he4-binding-breakdown.md` §6; issue #8960"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 213"
+    }
+  ]
+}

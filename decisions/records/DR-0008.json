@@ -1,0 +1,52 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0008",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Rulings are conjectures until derived: formalize first (Lean conjecture), then attempt proof and derivation",
+  "decides": "Rulings are conjectures until derived: formalize first (Lean conjecture), then attempt proof and derivation",
+  "statement": "Rulings are conjectures until derived: formalize first (Lean conjecture), then attempt proof and derivation.",
+  "topics": [
+    "lean",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L302",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L302"
+    }
+  ],
+  "decidedAt": "2026-11-20",
+  "raisedAt": "2026-11-20",
+  "history": [
+    {
+      "at": "2026-11-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 302"
+    }
+  ]
+}

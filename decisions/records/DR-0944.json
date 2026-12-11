@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0944",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Every numerical search behind a paper-cited value is to be replaced by an exact solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial…",
+  "decides": "Every numerical search behind a paper-cited value is to be replaced by an exact solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial…",
+  "statement": "Every numerical search behind a paper-cited value is to be replaced by an exact solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial over ℚ(q), evaluated in mpmath. Tracked as a bean epic.",
+  "topics": [
+    "beans",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L978",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L978",
+      "quote": "bean to find exact solutions"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13420",
+      "url": "https://github.com/litlfred/qou/pull/13420"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n72n"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0wma"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7k0l"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ysqm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-zxm2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-zl0p"
+    },
+    {
+      "kind": "file",
+      "ref": "beans branch `cat/cat-harness/beans` @ 82ce84f; PR #13420"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 978"
+    }
+  ]
+}

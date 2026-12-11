@@ -1,0 +1,69 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0236",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "A cited result is escalated: claim node, then a Lean statement as a named hypothesis (minimum), then a proof (goal); a result that builds on an external result uses that result's…",
+  "decides": "A cited result is escalated: claim node, then a Lean statement as a named hypothesis (minimum), then a proof (goal); a result that builds on an external result uses that result's…",
+  "statement": "A cited result is escalated: claim node, then a Lean statement as a named hypothesis (minimum), then a proof (goal); a result that builds on an external result uses that result's own node.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "knowledge-graph",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, open it with a bean",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L441",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L441",
+      "quote": "update processes for ingestion. math papers should get key results (i think already does) for paper KG. if an author acutally cites a particular result then fuller KG ingestion should start. including formalization of result statment in lean at a minimum and ideally proof to build out full KG. if paper builds on external result it should use / refernece it. … Yes, open it with a bean"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-qjkc"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 441"
+    }
+  ]
+}

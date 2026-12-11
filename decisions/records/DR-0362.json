@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0362",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Work the remaining open part: why the categorical definition picks M(−ρ), i.e",
+  "decides": "Work the remaining open part: why the categorical definition picks M(−ρ), i.e",
+  "statement": "Work the remaining open part: why the categorical definition picks M(−ρ), i.e. the symmetric [n]_q. The radial-trace statement becomes a proposition (proved, conditional on the symmetric [n]_q), and F9 adds F10b's ladder log-determinant.",
+  "topics": [
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L535",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L535",
+      "quote": "work - f10 is done, so the radial-trace conjecture becomes a proposition: proved, conditional on the symmetric [n]_q. The remaining open part is why the categorical definition picks M(−ρ). F9 also adds F10b's ladder log-determinant."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 535"
+    }
+  ]
+}

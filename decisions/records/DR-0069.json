@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0069",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The working assumption m_p = m_n at q = 1 is shared with every sibling thread, and its proof is tracked",
+  "decides": "The working assumption m_p = m_n at q = 1 is shared with every sibling thread, and its proof is tracked",
+  "statement": "The working assumption m_p = m_n at q = 1 is shared with every sibling thread, and its proof is tracked.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "alpha-em",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L252",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L252",
+      "quote": "Also inform all the siblings of the working assumption and to track the being in progress of trying to prove and formalize it"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8804",
+      "url": "https://github.com/litlfred/qou/pull/8804"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-az9l"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-az9l`; PR #8804 §37–§41"
+    }
+  ],
+  "decidedAt": "2026-11-22",
+  "raisedAt": "2026-11-22",
+  "history": [
+    {
+      "at": "2026-11-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 252"
+    }
+  ]
+}

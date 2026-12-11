@@ -1,0 +1,65 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0112",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The landing page points to the web view, PDF, Lean rendering, QA report and so on",
+  "decides": "The landing page points to the web view, PDF, Lean rendering, QA report and so on",
+  "statement": "The landing page points to the web view, PDF, Lean rendering, QA report and so on.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "site"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L358",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L358"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9194",
+      "url": "https://github.com/litlfred/qou/pull/9194"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w478"
+    }
+  ],
+  "decidedAt": "2026-11-23",
+  "raisedAt": "2026-11-23",
+  "history": [
+    {
+      "at": "2026-11-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 358"
+    }
+  ]
+}

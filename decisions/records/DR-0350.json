@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0350",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Use the SU(2)/lattice/network discussion to close what can be closed in the mass-tower derivation; send to siblings as needed",
+  "decides": "Use the SU(2)/lattice/network discussion to close what can be closed in the mass-tower derivation; send to siblings as needed",
+  "statement": "Use the SU(2)/lattice/network discussion to close what can be closed in the mass-tower derivation; send to siblings as needed.",
+  "topics": [
+    "mass",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L523",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L523",
+      "quote": "use that discussion to close what we can of mass tower derivation. send to siblings as needed"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 523"
+    }
+  ]
+}

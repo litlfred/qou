@@ -1,0 +1,81 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0766",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Add two short reader-facing remarks for the new Kirby and volume results: a Kirby remark in the braids/knots chapter (`rem:kirby-moves-chain-surgery`: linking-matrix moves…",
+  "decides": "Add short reader-facing remarks for the new Kirby and volume results?",
+  "statement": "Add two short reader-facing remarks for the new Kirby and volume results: a Kirby remark in the braids/knots chapter (`rem:kirby-moves-chain-surgery`: linking-matrix moves preserve \\ | det A\\ | and H₁ = coker A; blow-up and slam-dunk invariance of the RT sum on framed-unknot chains given the modular relations, with SU(2)_k data satisfying them; the killing property; arbitrary framed links stay the named hypothesis `RTKirbyInvariance`), and the Vol(4₁)/Vol(5₂) text says the volume of H³/Γ for Riley's group is proved equal to the value conditional on the named fundamental-domain hypothesis (`FigureEightFundamentalDomain`, `FiveTwoFundamentalDomain`).",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Both remarks (recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L74",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L74",
+      "quote": "Both remarks (recommended) … A short Kirby remark goes in the braids/knots chapter, and the Vol(4_1)/Vol(5_2) text says proved conditional on the named fundamental-domain hypothesis."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13010",
+      "url": "https://github.com/litlfred/qou/pull/13010"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13013",
+      "url": "https://github.com/litlfred/qou/pull/13013"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rtxm"
+    },
+    {
+      "kind": "file",
+      "ref": "milestone `qou-rtxm`, bean `rtkb`; PRs #13010 (Kirby), #13013 (volume)"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 74"
+    }
+  ]
+}

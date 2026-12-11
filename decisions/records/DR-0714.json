@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0714",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The sign of hypercharge is a convention, recorded as named choice N41: the electron (σ₀σ₁σ₀ with primal weights) has charge −1",
+  "decides": "How should the sign of hypercharge be recorded?",
+  "statement": "The sign of hypercharge is a convention, recorded as named choice N41: the electron (σ₀σ₁σ₀ with primal weights) has charge −1.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: convention tied to crossings",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L839",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L839",
+      "quote": "A: convention tied to crossings"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11805",
+      "url": "https://github.com/litlfred/qou/pull/11805"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-h0zz"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 839"
+    }
+  ]
+}

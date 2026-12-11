@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0626",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "E₀ = m_e/(q(q−1)) is labelled convention U-1 (electron weight e_E = q(q−1)), a Reading, not a derivation; both classical limits of Q_β are recorded and the choice between them…",
+  "decides": "How should E0 be labelled now that it cannot be derived?",
+  "statement": "E₀ = m_e/(q(q−1)) is labelled convention U-1 (electron weight e_E = q(q−1)), a Reading, not a derivation; both classical limits of Q_β are recorded and the choice between them stays open.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A. Name it U-1, a Reading",
+      "chosen": true
+    },
+    {
+      "label": "Leave open, record both",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L763",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L763",
+      "quote": "A. Name it U-1, a Reading … Need reason for this. Electron does not interact … Leave open, record both"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11264",
+      "url": "https://github.com/litlfred/qou/pull/11264"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 763"
+    }
+  ]
+}

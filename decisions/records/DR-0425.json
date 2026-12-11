@@ -1,0 +1,76 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0425",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Merge as is; abstract WIP in bold, all definitions provisional; merge all green; flag open questions in text and as work items; dispatch promising research",
+  "decides": "Merge as is; abstract WIP in bold, all definitions provisional; merge all green; flag open questions in text and as work items; dispatch promising research",
+  "statement": "Merge as is; abstract WIP in bold, all definitions provisional; merge all green; flag open questions in text and as work items; dispatch promising research.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L598",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L598",
+      "quote": "Merge as is. Update the abstract work in progress so the work in progress words are in bold. Also say all definitions are provisional and things are in the state of flux b … Merge all that is green and ready domain and acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items. … For any promising research areas, dispatch or cue up agents"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10543",
+      "url": "https://github.com/litlfred/qou/pull/10543"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10544",
+      "url": "https://github.com/litlfred/qou/pull/10544"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 598"
+    }
+  ]
+}

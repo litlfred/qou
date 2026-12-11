@@ -1,0 +1,70 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0623",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Higgs knot left open: `conj:higgs-t28` (T(2,8)) and the knot-notation table (Higgs = 4₁) both stay, each with a caveat; no assignment changes",
+  "decides": "Which knot should the Higgs be?",
+  "statement": "Higgs knot left open: `conj:higgs-t28` (T(2,8)) and the knot-notation table (Higgs = 4₁) both stay, each with a caveat; no assignment changes.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Leave both open",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L760",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L760",
+      "quote": "Leave both open"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11294",
+      "url": "https://github.com/litlfred/qou/pull/11294"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 760"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0631",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The bond range is a named Lean hypothesis: each crossing strand's bond amplitude decays multiplicatively with separation, range λ̄_π (over ℝ, e^(−r/λ̄_π))",
+  "decides": "Add a Lean hypothesis that each crossing strand's bond decays as e^(−r/λ̄_π)?",
+  "statement": "The bond range is a named Lean hypothesis: each crossing strand's bond amplitude decays multiplicatively with separation, range λ̄_π (over ℝ, e^(−r/λ̄_π)).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "transcendental",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, as a named hypothesis class",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L768",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L768",
+      "quote": "Yes, as a named hypothesis class"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11336",
+      "url": "https://github.com/litlfred/qou/pull/11336"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jn4w"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 768"
+    }
+  ]
+}

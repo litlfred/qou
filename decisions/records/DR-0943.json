@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0943",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Keep a general decision log for every decision, human or agent",
+  "decides": "Which scope for the general decision log should be built first?",
+  "statement": "Keep a general decision log for every decision, human or agent: who took part, what was decided, what was debated and which alternatives were considered; open and closed items in one list; documented in the knowledge graph with a skill, a contract and a viewer; used as provenance for PRs and references; read when a new research thread starts and when work heads for publication; built by generalising the reference-architecture public-comment adjudication; views show cleaned wording, not verbatim dictation.",
+  "topics": [
+    "decision-cards",
+    "decision-log",
+    "knowledge-graph",
+    "provenance",
+    "pull-requests",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "General + backfill + viewer",
+      "chosen": true
+    },
+    {
+      "label": "General, new decisions only",
+      "chosen": false
+    },
+    {
+      "label": "qou only, generalize later",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L273",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L273",
+      "quote": "General + backfill + viewer … General, new decisions only … qou only, generalize later"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQxtEyCTfoQPULkha2FG1H5"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM47w7QJa55jYNLvNtxEYWFX"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTD9Erc1fVNzj7DKf7YPCWx"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTkq6bEddXBeoSRiuyWUY2B"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM36cWS5ENREt3XGHV9S6a2T"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#1498",
+      "url": "https://github.com/litlfred/qou/pull/1498"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 273"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "clean",
+      "by": "agent:decision-log-thread",
+      "note": "title shortened, question and options taken from the card"
+    }
+  ]
+}

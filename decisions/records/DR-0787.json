@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0787",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Three statement fixes from the narrative-proof pass: (1) `prop:a2-from-three-strands` labels U_q(sl₃) irreducibles (not H₃(q)) by dominant weights, and states adjacent roots π/3…",
+  "decides": "Apply the recommended fix to all three statements?",
+  "statement": "Three statement fixes from the narrative-proof pass: (1) `prop:a2-from-three-strands` labels U_q(sl₃) irreducibles (not H₃(q)) by dominant weights, and states adjacent roots π/3 apart with simple roots at 120°; (2) `prop:borromean-decuplet` states the symmetriser in the chapter normalisation, e = Σ q^ℓ T_σ, c = (1+q²)(1+q²+q⁴); (3) `prop:hadron-operations-closure` is retired to fsh-guts (false in a non-symmetric braided category; its Lean holds by definition in a bookkeeping model), and `rem:hadron-operations` stays as informal description.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All three recommended (1A, 2A, 3A)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L95",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L95",
+      "quote": "All three recommended (1A, 2A, 3A)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12902",
+      "url": "https://github.com/litlfred/qou/pull/12902"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12906",
+      "url": "https://github.com/litlfred/qou/pull/12906"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12896",
+      "url": "https://github.com/litlfred/qou/pull/12896"
+    },
+    {
+      "kind": "file",
+      "ref": "PRs #12902 (1, 2), #12906 (3); issue #12896"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 95"
+    }
+  ]
+}

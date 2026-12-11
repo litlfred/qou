@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0882",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Aether shunt: own PR with a new block and Lean",
+  "decides": "Open a PR for the derived aether shunt?",
+  "statement": "Aether shunt: own PR with a new block and Lean.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L947",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L947"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCDFdRxfMzmnscaRnHFsbRn"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13070",
+      "url": "https://github.com/litlfred/qou/pull/13070"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #13070; thread \"Derive the aether network and its shunt\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 947"
+    }
+  ]
+}

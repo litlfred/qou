@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0675",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Assumed principle 5 is stated in ring form: the slot series converges t-adically (t = q⁻¹) at every fugacity of ℤ[q, q⁻¹]; positivity of the slot product is its real-number view",
+  "decides": "State assumed principle 5 (exclusion statistic) in ring form instead of positivity?",
+  "statement": "Assumed principle 5 is stated in ring form: the slot series converges t-adically (t = q⁻¹) at every fugacity of ℤ[q, q⁻¹]; positivity of the slot product is its real-number view.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Ring form primary, P+ as view",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L816",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L816",
+      "quote": "Ring form primary, P+ as view"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSD7MY4wUpzvC8cZL7hG4hK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11621",
+      "url": "https://github.com/litlfred/qou/pull/11621"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 816"
+    }
+  ]
+}

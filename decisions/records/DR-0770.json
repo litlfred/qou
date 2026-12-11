@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0770",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Mass-theory results with no possible proof: the 12 whose only support is a fit, a data match or a benchmark become remarks; each of the 11 ill-posed statements gets a bean",
+  "decides": "What should I do with the 23 mass-theory results that got no proof?",
+  "statement": "Mass-theory results with no possible proof: the 12 whose only support is a fit, a data match or a benchmark become remarks; each of the 11 ill-posed statements gets a bean.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "mass",
+    "alpha-em",
+    "accuracy",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reclassify 12, bean the other 11",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L78",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L78",
+      "quote": "Reclassify 12, bean the other 11"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12903",
+      "url": "https://github.com/litlfred/qou/pull/12903"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12913",
+      "url": "https://github.com/litlfred/qou/pull/12913"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12918",
+      "url": "https://github.com/litlfred/qou/pull/12918"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uisz"
+    },
+    {
+      "kind": "file",
+      "ref": "epic `qou-uisz`; PRs #12903, #12913, #12918 and the reclassification PR"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 78"
+    }
+  ]
+}

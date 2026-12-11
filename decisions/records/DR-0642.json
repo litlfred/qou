@@ -1,0 +1,63 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0642",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Library sources that are not openly licensed are recorded by reference, not copied: fair use for Lean, with attribution and links back to the source",
+  "decides": "Library sources that are not openly licensed are recorded by reference, not copied: fair use for Lean, with attribution and links back to the source",
+  "statement": "Library sources that are not openly licensed are recorded by reference, not copied: fair use for Lean, with attribution and links back to the source.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "knowledge-graph",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L779",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L779",
+      "quote": "want propoer attribution... this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11376",
+      "url": "https://github.com/litlfred/qou/pull/11376"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 779"
+    }
+  ]
+}

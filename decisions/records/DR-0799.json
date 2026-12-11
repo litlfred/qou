@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0799",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Site spacing and Fermi spacing reductions go in by PR, and the five binding conditional classes (`SitePackedCharge`, `OneDensity`, `FermiSpacing`, `ShellTerm`, `PairBonus`) are…",
+  "decides": "Open a PR for the spacing and Fermi reductions, and fix the empty classes?",
+  "statement": "Site spacing and Fermi spacing reductions go in by PR, and the five binding conditional classes (`SitePackedCharge`, `OneDensity`, `FermiSpacing`, `ShellTerm`, `PairBonus`) are restated so their lengths and corrections are fixed and only the Reading is a field.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "site",
+    "nuclear",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L109",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L109",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgK5PXhAKYwLTSGR3qpvQUiP"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive the shell, Fermi and Coulomb classes\"; `docs/audits/2026-12-07-shell-fermi-coulomb-classes.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 109"
+    }
+  ]
+}

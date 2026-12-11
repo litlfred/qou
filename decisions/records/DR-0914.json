@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0914",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Compute ↔ paper parity follow-up (compute audit §0): (a) the accuracy dashboard's nuclear aggregate rows show the production arm #13354 `arm_4` only (its Lipkin–Nogami row had…",
+  "decides": "The dashboard's β⁻ rows (82%, 129.5%, 69%, 70%, 60.3%) are all superseded arms … What should the dashboard show?",
+  "statement": "Compute ↔ paper parity follow-up (compute audit §0): (a) the accuracy dashboard's nuclear aggregate rows show the production arm #13354 `arm_4` only (its Lipkin–Nogami row had taken B from arm_3, Q_β⁻ from arm_1 and WKB from arm_5; legacy-arm rows leave the dashboard), including the derived Q_α 18.44 % median; (b) the nuclear rest-mass headline is recomputed on arm_4; (c) negative results go to the auto log and audit documents, not the paper, unless a negative contradicts an external published result; (d) parity fixes: witnesses for paper-only numbers, fix failing/stale citations, and a colour-tube rest-mass Conditional row plus Kenyon-chain witnesses.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "site",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Production arm only (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L20",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L20",
+      "quote": "Read arm_4 only (Recommended) … Add Qα 18.44% column … Recompute on arm_4 (Recommended) … These are generally for the auto log/documentts, unless it is the negation of an external result … Witnesses for paper-only numbers … Fix failing/stale citations … Colour-tube rest mass row + Kenyon witnesses … Production arm only (Recommended) … One β⁻ row at 9.63%, with its conditions; legacy arms leave the dashboard … arm_4 only, others in §3 (Recommended) … have agent check if derived or not … Reinstall all four (Recommended) … Yes, draft + trace cause (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13354",
+      "url": "https://github.com/litlfred/qou/pull/13354"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13381",
+      "url": "https://github.com/litlfred/qou/pull/13381"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13394",
+      "url": "https://github.com/litlfred/qou/pull/13394"
+    },
+    {
+      "kind": "file",
+      "ref": "`scripts/generate-accuracy-scorecard.py` (dashboard row reads `PRODUCTION_NUCLEAR_ARM`); `introduction/accuracy-dashboard.md` (generated); parity PR series, compute audit 2026-12-10 §0"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 20"
+    }
+  ]
+}

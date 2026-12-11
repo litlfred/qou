@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0775",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The five conjectures whose own notes call them superseded (bean `qou-z4ti`) get a dated superseded caveat now; each is then restated block by block on its own card, starting with…",
+  "decides": "What should happen to the 5 conjectures whose own notes call them superseded?",
+  "statement": "The five conjectures whose own notes call them superseded (bean `qou-z4ti`) get a dated superseded caveat now; each is then restated block by block on its own card, starting with the least-used.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Caveat now, restate block by block",
+      "chosen": true
+    },
+    {
+      "label": "Add a superseded caveat to all 5",
+      "chosen": false
+    },
+    {
+      "label": "Retire the least-used one only",
+      "chosen": false
+    },
+    {
+      "label": "Retire all 5 to fsh-guts",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L83",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L83",
+      "quote": "Caveat now, restate block by block"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQuyGHjdZ9icXUcGebevHxG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-z4ti"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-z4ti`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 83"
+    }
+  ]
+}

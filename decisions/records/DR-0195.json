@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0195",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "G5 follow-up: a nucleon's own relaxation to its trivial block is NOT yet counted as binding, and NOT excluded; both readings stay on record",
+  "decides": "G5 follow-up: a nucleon's own relaxation to its trivial block is NOT yet counted as binding, and NOT excluded; both readings stay on record",
+  "statement": "G5 follow-up: a nucleon's own relaxation to its trivial block is NOT yet counted as binding, and NOT excluded; both readings stay on record.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L419",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L419",
+      "quote": "Keep it open, record both"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9721",
+      "url": "https://github.com/litlfred/qou/pull/9721"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-myts"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 419"
+    }
+  ]
+}

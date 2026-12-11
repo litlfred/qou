@@ -1,0 +1,75 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0594",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "U-1 stays; derive which braid fixes the electron unit before any swap",
+  "decides": "Which electron unit should replace U-1's E₀, if any?",
+  "statement": "U-1 stays; derive which braid fixes the electron unit before any swap.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep U-1, derive the braid first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L131",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L131",
+      "quote": "Keep U-1, derive the braid first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11275",
+      "url": "https://github.com/litlfred/qou/pull/11275"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-b7w0"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-04-e0-pole-in-decay.md` §T9–T12; `QOU/Observations/E0ParityNoGo.lean`, `QOU/Observations/E0BraidClassUnit.lean`; PR #11275; bean `qou-b7w0`"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 131"
+    }
+  ]
+}

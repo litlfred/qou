@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0435",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Introduction restructured: one level of sections; §0.0 Overview and key results, §0.1 Philosophical Ramblings, §0.2 Physics, §0.3 Mathematics",
+  "decides": "Introduction restructured: one level of sections; §0.0 Overview and key results, §0.1 Philosophical Ramblings, §0.2 Physics, §0.3 Mathematics",
+  "statement": "Introduction restructured: one level of sections; §0.0 Overview and key results, §0.1 Philosophical Ramblings, §0.2 Physics, §0.3 Mathematics.",
+  "topics": [
+    "pull-requests",
+    "paper",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L617",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L617",
+      "quote": "I also want the introduction to be updated a little bit. First of all, it is weird when it shows then table of contents as two subsections with each their own two subsections. They should all be one. … I want a section proceeding the physics and math intro section to that's called philosophical ramblings. It comes after a very, very brief introduction to the paper and section 0.0 and in that 0.0 it says the philosophical ramblings are. What are I used to motivate the acts of miatic definitions and choice of mathematical tools. … 0.0 is 'Overview' 0.1 is 'Philosophical Ramblings ' ... … I think"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10549",
+      "url": "https://github.com/litlfred/qou/pull/10549"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 617"
+    }
+  ]
+}

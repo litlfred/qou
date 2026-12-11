@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0339",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "F8 scope = candidates 4 + 1, both",
+  "decides": "F8 scope = candidates 4 + 1, both",
+  "statement": "F8 scope = candidates 4 + 1, both.",
+  "topics": [
+    "lean",
+    "nuclear",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L512",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L512",
+      "quote": "Define conductance on the Bratteli tower from the Markov walk and check that 1/R_k equals the Kron energy ratio, in Lean if cheap. Then put derived bond conductances on the nucleus graph and compute the Kirchhoff-index binding for chain vs tetrahedral ⁴He. No fitting."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 512"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0804",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Binding period for the q-Borel–Laplace sum: look for a derived period, not a named q-lift",
+  "decides": "Sum the binding period f_m/[m]_q, the q-holonomic stand-in for f_m/m?",
+  "statement": "Binding period for the q-Borel–Laplace sum: look for a derived period, not a named q-lift.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Look for a derived period",
+      "chosen": true
+    },
+    {
+      "label": "Yes, as a named choice",
+      "chosen": false
+    },
+    {
+      "label": "Stop here",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L114",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L114",
+      "quote": "Look for a derived period"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ix0x"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hok7"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-qborel-derived-period.md`; beans `qou-ix0x`, `qou-hok7`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 114"
+    }
+  ]
+}

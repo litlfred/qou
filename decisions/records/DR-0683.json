@@ -1,0 +1,55 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0683",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "INDEX.md is user-authored; README.md is generated from it; landing pages list rendered standard pages; \"what changed from main\" only on feature builds; key results in plain…",
+  "decides": "INDEX.md is user-authored; README.md is generated from it; landing pages list rendered standard pages; \"what changed from main\" only on feature builds; key results in plain…",
+  "statement": "INDEX.md is user-authored; README.md is generated from it; landing pages list rendered standard pages; \"what changed from main\" only on feature builds; key results in plain PBS-Spacetime voice.",
+  "topics": [],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L884",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L884"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`topics/landing-organization.md`"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 884"
+    }
+  ]
+}

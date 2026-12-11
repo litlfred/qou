@@ -1,0 +1,63 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0183",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "No CODATA literal inside a formal Lean class: `codata_consistent` (α_EM fixed point) and `proton_matches_codata` / `neutron_matches_codata` (Borromean baryon mass) are removed…",
+  "decides": "No CODATA literal inside a formal Lean class: `codata_consistent` (α_EM fixed point) and `proton_matches_codata` / `neutron_matches_codata` (Borromean baryon mass) are removed…",
+  "statement": "No CODATA literal inside a formal Lean class: `codata_consistent` (α_EM fixed point) and `proton_matches_codata` / `neutron_matches_codata` (Borromean baryon mass) are removed; comparisons stay in prose.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Also fix baryon mass class",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L407",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L407",
+      "quote": "Also fix baryon mass class"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 407"
+    }
+  ]
+}

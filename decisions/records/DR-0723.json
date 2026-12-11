@@ -1,0 +1,78 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0723",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "JonesMarkovWenzl is restated over the half-power variable `t` with `q = t²`; the q-integer and `MarkovTrace` take `t`; the name `JonesMarkovCoefficient` and the reader-facing…",
+  "decides": "JonesMarkovWenzl is restated over the half-power variable `t` with `q = t²`; the q-integer and `MarkovTrace` take `t`; the name `JonesMarkovCoefficient` and the reader-facing…",
+  "statement": "JonesMarkovWenzl is restated over the half-power variable `t` with `q = t²`; the q-integer and `MarkovTrace` take `t`; the name `JonesMarkovCoefficient` and the reader-facing chain are kept.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate over t = √q",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L851",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L851",
+      "quote": "Restate over t = √q"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11847",
+      "url": "https://github.com/litlfred/qou/pull/11847"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 851"
+    }
+  ]
+}

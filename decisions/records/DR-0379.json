@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0379",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Derive the M_tower polylog from the categorical path-ordered product; folded into F3c",
+  "decides": "Derive the M_tower polylog from the categorical path-ordered product; folded into F3c",
+  "statement": "Derive the M_tower polylog from the categorical path-ordered product; folded into F3c.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L552",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L552",
+      "quote": "in the mass tower formula what are we doing now going from cat defintion, to na-stokes to formula? ar we doing pexp/polylogs? exlpain step by step. maybe missing something obviosh … Fold into F3c"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mtwr"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 552"
+    }
+  ]
+}

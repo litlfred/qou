@@ -1,0 +1,54 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0115",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The authors' note carries the generated Accuracy dashboard, and its binding rows keep the scorecard's labels",
+  "decides": "The authors' note carries the generated Accuracy dashboard, and its binding rows keep the scorecard's labels",
+  "statement": "The authors' note carries the generated Accuracy dashboard, and its binding rows keep the scorecard's labels.",
+  "topics": [
+    "paper",
+    "nuclear",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L359",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L359",
+      "quote": "there is a accuracy dashboard that should be here instead (and call it such, no 'How close the numbers are.') … 1"
+    }
+  ],
+  "decidedAt": "2026-11-24",
+  "raisedAt": "2026-11-24",
+  "history": [
+    {
+      "at": "2026-11-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 359"
+    }
+  ]
+}

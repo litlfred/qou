@@ -1,0 +1,84 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0528",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The branched-cover existence step (monodromy half of Riemann's existence theorem, hypothesis `hMono` of the S5 genus bound) is to be proved in Lean for surfaces built from…",
+  "decides": "How should the branched-cover existence step be supplied?",
+  "statement": "The branched-cover existence step (monodromy half of Riemann's existence theorem, hypothesis `hMono` of the S5 genus bound) is to be proved in Lean for surfaces built from combinatorial maps, under the map-first ruling.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "transcendental",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Prove it for map surfaces",
+      "chosen": true
+    },
+    {
+      "label": "Build Riemann existence in Mathlib",
+      "chosen": false
+    },
+    {
+      "label": "Keep it as a named hypothesis",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L136",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L136",
+      "quote": "Prove it for map surfaces"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11138",
+      "url": "https://github.com/litlfred/qou/pull/11138"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gu23"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close the Bring surface gaps\"; PR #11138; bean `qou-gu23`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 136"
+    }
+  ]
+}

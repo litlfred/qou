@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0190",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Nucleon split: work on all strands on the full tower, derive the K-weight exponent, do not stop at the leading term",
+  "decides": "Nucleon split: work on all strands on the full tower, derive the K-weight exponent, do not stop at the leading term",
+  "statement": "Nucleon split: work on all strands on the full tower, derive the K-weight exponent, do not stop at the leading term.",
+  "topics": [
+    "lean",
+    "beans",
+    "nuclear",
+    "mass",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L414",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L414",
+      "quote": "where could the error come from? other options? … look at new main results … make sure you work on all strands on the full tower … dervie k-weight expoentn … dont look at leadgin term only"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-myts"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-99qc"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 414"
+    }
+  ]
+}

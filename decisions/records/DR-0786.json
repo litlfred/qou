@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0786",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Exposition milestone (qou-lpep): after the validator fix, do all three next items: check the ten mathematical errors reported by the 2026-11-29 proof review, move the last…",
+  "decides": "Which exposition work should I take on next, after the validator fix?",
+  "statement": "Exposition milestone (qou-lpep): after the validator fix, do all three next items: check the ten mathematical errors reported by the 2026-11-29 proof review, move the last measured values out of narrative proofs, and write the missing narrative proofs one chapter at a time, starting with braids-and-knots.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L94",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L94",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAv7rHW8Yje41KcCX7uXabk"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12884",
+      "url": "https://github.com/litlfred/qou/pull/12884"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12887",
+      "url": "https://github.com/litlfred/qou/pull/12887"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lpep"
+    },
+    {
+      "kind": "file",
+      "ref": "PRs #12884, #12887 and the braids-and-knots proofs PR"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 94"
+    }
+  ]
+}

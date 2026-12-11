@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0645",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Tritium: the kinematic identity becomes a theorem, the conjecture is strong charge symmetry χpp = χnn, and the row is re-scored on the model's Coulomb, not AME's mirror split",
+  "decides": "Fix the tritium row, which feeds the measured mirror split in as Coulomb?",
+  "statement": "Tritium: the kinematic identity becomes a theorem, the conjecture is strong charge symmetry χpp = χnn, and the row is re-scored on the model's Coulomb, not AME's mirror split.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate as χpp = χnn, re-score",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L782",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L782",
+      "quote": "Restate as χpp = χnn, re-score"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11363",
+      "url": "https://github.com/litlfred/qou/pull/11363"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 782"
+    }
+  ]
+}

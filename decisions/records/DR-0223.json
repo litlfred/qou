@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0223",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Two photon vertices on a fermion loop join by the signed bar-odd rule (Form B); the θ-graph reading stays a labelled fallback",
+  "decides": "Two photon vertices on a fermion loop join by the signed bar-odd rule (Form B); the θ-graph reading stays a labelled fallback",
+  "statement": "Two photon vertices on a fermion loop join by the signed bar-odd rule (Form B); the θ-graph reading stays a labelled fallback.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "mass",
+    "alpha-em"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L428",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L428",
+      "quote": "Bar-odd (Form B), θ as fallback"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9909",
+      "url": "https://github.com/litlfred/qou/pull/9909"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-l4t2"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 428"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0242",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Whether the 0.325 MeV nucleon cell is Q_β or m_n − m_p is decided after the energy map (`qou-91w7`); the 2026-11-20 reading stands until then",
+  "decides": "Whether the 0.325 MeV nucleon cell is Q_β or m_n − m_p is decided after the energy map (`qou-91w7`); the 2026-11-20 reading stands until then",
+  "statement": "Whether the 0.325 MeV nucleon cell is Q_β or m_n − m_p is decided after the energy map (`qou-91w7`); the 2026-11-20 reading stands until then.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L452",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L452",
+      "quote": "Decide after the energy map"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10120",
+      "url": "https://github.com/litlfred/qou/pull/10120"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-91w7"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 452"
+    }
+  ]
+}

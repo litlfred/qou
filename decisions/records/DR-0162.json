@@ -1,0 +1,75 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0162",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "[SUPERSEDED 2026-11-28 by the least-crossing ladder; kept as backup (5)]",
+  "decides": "Which lepton words should replace or keep the Δ ladder?",
+  "statement": "[SUPERSEDED 2026-11-28 by the least-crossing ladder; kept as backup (5)]",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "mass",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Least-trace ladder (pseudo-Anosov)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L188",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L188",
+      "quote": "Least-trace ladder (pseudo-Anosov) … Revisit the universality ruling … Work anosov … Make sure you keep the alternatives. Beat up as a fallback"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`QOU/Observations/LeptonChargeClassTrace.lean`; `computations/probes/tau_word/charge_class_pseudo_anosov_probe.py`; `docs/audits/2026-11-27-tau-lepton-word.md` §Pseudo-Anosov"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 188"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
+    }
+  ]
+}

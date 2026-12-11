@@ -1,0 +1,74 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0927",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge every open PR that is ready (not draft) and green, repinning as needed, for a 12-hour window (to 2026-12-11 07:00Z)",
+  "decides": "Merge every open PR that is ready (not draft) and green, repinning as needed, for a 12-hour window (to 2026-12-11 07:00Z)",
+  "statement": "Merge every open PR that is ready (not draft) and green, repinning as needed, for a 12-hour window (to 2026-12-11 07:00Z).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "knowledge-graph",
+    "transcendental",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L35",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L35",
+      "quote": "merge all green and ready/repin as neeeded. + 12hrs window"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13381",
+      "url": "https://github.com/litlfred/qou/pull/13381"
+    },
+    {
+      "kind": "file",
+      "ref": "coordinator thread; merge-steward lane; PR #13381"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 35"
+    }
+  ]
+}

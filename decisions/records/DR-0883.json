@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0883",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Apply all 18 statement fixes from the 51-proof QA rerun: restate, narrow or reclassify each statement so it claims only what its proof proves; no number moves",
+  "decides": "Apply the 18 statement fixes the proof QA rerun found?",
+  "statement": "Apply all 18 statement fixes from the 51-proof QA rerun: restate, narrow or reclassify each statement so it claims only what its proof proves; no number moves. Reclassified: hadron-half-life and hadron-q-self-correction to def (plus prop:hadron-q-self-correction-sign), quantum-dilogarithm-volume to def plus conj:quantum-dilogarithm-binding-energy, eos-borromean-cfl to rem.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all 18",
+      "chosen": true
+    },
+    {
+      "label": "Only the 9 still failing",
+      "chosen": false
+    },
+    {
+      "label": "Leave the statements",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L948",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L948",
+      "quote": "Apply all 18"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgYWcTw4iW7gFcH7MQmHMw4N"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13074",
+      "url": "https://github.com/litlfred/qou/pull/13074"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13074 (reruns); fix list `/mnt/project-files/narrative-proofs-2026-12-07/split-1810/statement-fixes-rerun.md`; branch `claude/proof-statement-fixes-2026-12-07`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 948"
+    }
+  ]
+}

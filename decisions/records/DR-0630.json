@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0630",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The five draft conjectures for the remaining Conditional rows (ruled deuteron trace, colour-fidelity bond premise, Seifert Gram Jacobian, uniform-sphere FCC charge, α preformation…",
+  "decides": "The five draft conjectures for the remaining Conditional rows (ruled deuteron trace, colour-fidelity bond premise, Seifert Gram Jacobian, uniform-sphere FCC charge, α preformation…",
+  "statement": "The five draft conjectures for the remaining Conditional rows (ruled deuteron trace, colour-fidelity bond premise, Seifert Gram Jacobian, uniform-sphere FCC charge, α preformation S_αα = 1) are adopted as written.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt all five as written",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L767",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L767",
+      "quote": "Adopt all five as written"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSGdoxYyyxTyrtL7sB88VRD"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11340",
+      "url": "https://github.com/litlfred/qou/pull/11340"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 767"
+    }
+  ]
+}

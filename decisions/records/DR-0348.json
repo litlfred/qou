@@ -1,0 +1,59 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0348",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Owner-pasted external analysis on SU(2), the A₃ lattice and networks/polylogs: triage it, verify, do not trust",
+  "decides": "Owner-pasted external analysis on SU(2), the A₃ lattice and networks/polylogs: triage it, verify, do not trust",
+  "statement": "Owner-pasted external analysis on SU(2), the A₃ lattice and networks/polylogs: triage it, verify, do not trust.",
+  "topics": [
+    "paper",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L521",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L521",
+      "quote": "We're missing a lot of summer [lattice]. I think it has to do with our quantum groups like SU(2)Q and it's a choice of eigenbasis and that makes a Q power of Q towers. And on this we get a volume… … What I was interested in the lattices was for the electrical Network viewpoint. Does this give us the graph structure on which the lattice can be built upon? Can we look at harmonic modes on the lattice that align to to we see on brings surface like q jacobe and the q bessel? … Is there anything in the literature that would help with networks and and polylogs in this way? … So I had a lot of the bi"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 521"
+    }
+  ]
+}

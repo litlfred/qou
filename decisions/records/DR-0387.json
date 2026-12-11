@@ -1,0 +1,55 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0387",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "M_tower: work the q-tetrahedron and the knot-operator eigenvalues as the route to an isoradial (Kenyon) derivation of the ladder weights",
+  "decides": "M_tower: work the q-tetrahedron and the knot-operator eigenvalues as the route to an isoradial (Kenyon) derivation of the ladder weights",
+  "statement": "M_tower: work the q-tetrahedron and the knot-operator eigenvalues as the route to an isoradial (Kenyon) derivation of the ladder weights.",
+  "topics": [
+    "lean",
+    "q0",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L560",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L560",
+      "quote": "are we wokring on q-tetrahedar? can we lok at eignvlaues of knot operatiors?"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 560"
+    }
+  ]
+}

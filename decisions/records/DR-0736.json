@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0736",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "No project memory, again",
+  "decides": "No project memory, again",
+  "statement": "No project memory, again.",
+  "topics": [
+    "knowledge-graph",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L874",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L874",
+      "quote": "No project memory. We're swarming across multiple agents. When you put it in project memory, it is hiding it from other agents which is not good. I think the processes already say that you shouldn't be using project memory as a tool, but you should be using the knowledge, graph and work items as a way to store project memory. There's also a memory.md that can be used."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12571",
+      "url": "https://github.com/litlfred/qou/pull/12571"
+    },
+    {
+      "kind": "file",
+      "ref": "`MEMORY.md`; `project-memory-migration/ROOT-CAUSE.md`; issue #12571"
+    }
+  ],
+  "decidedAt": "2026-12-06",
+  "raisedAt": "2026-12-06",
+  "history": [
+    {
+      "at": "2026-12-06",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 874"
+    }
+  ]
+}

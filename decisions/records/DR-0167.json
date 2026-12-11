@@ -1,0 +1,64 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0167",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Transcendental and analytic results form one isolated subgraph, shrunk strangler-style; the rest stays algebraic",
+  "decides": "Transcendental and analytic results form one isolated subgraph, shrunk strangler-style; the rest stays algebraic",
+  "statement": "Transcendental and analytic results form one isolated subgraph, shrunk strangler-style; the rest stays algebraic.",
+  "topics": [
+    "mass",
+    "transcendental",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L193",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L193",
+      "quote": "Transcendentals are allowed to exist, I just want to isolate everything as much as possible into the constructivists realm so and leave as much algebra ic structure in place as possible (such as using surreal numbers to track error Rather than traditional epsilon Delta). So but I want that to be an isolated knowledge subgraph, everything about transcendental results.... And apply the strangulation pattern to get there and get it a small as possible. … Make a QA report to on these subgraphs.... For transcendental and analytic work"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    },
+    {
+      "kind": "file",
+      "ref": "`scripts/transcendental-boundary-audit.py` (drain-only baseline `docs/audits/transcendental-boundary-baseline.json`); report `docs/audits/2026-11-27-transcendental-boundary-qa.md`; bean `qou-dk7p`"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 193"
+    }
+  ]
+}

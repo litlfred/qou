@@ -1,0 +1,53 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0404",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Pursue all five complex-geometry leads with the siblings already on those questions",
+  "decides": "Pursue all five complex-geometry leads with the siblings already on those questions",
+  "statement": "Pursue all five complex-geometry leads with the siblings already on those questions.",
+  "topics": [
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L577",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L577",
+      "quote": "do -- Lead 1 is the cheapest and most decisive. Since we are scaling down, I would give these to siblings already on those questions: F3c takes 1, 3 and 4 alongside its isoradial work, and F10, once its paired-word probe returns, takes 2 and 5."
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 577"
+    }
+  ]
+}

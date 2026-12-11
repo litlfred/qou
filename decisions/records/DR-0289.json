@@ -1,0 +1,80 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0289",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Brane-fluid mass normalisation (m = 1 in Q_q vs m = ℏ_q in `rem:schrodinger-jet-coaction` vs the q-energy readings): no ruling; let the intrinsic kinetic route B* derive it",
+  "decides": "Brane-fluid mass normalisation (m = 1 in Q_q vs m = ℏ_q in `rem:schrodinger-jet-coaction` vs the q-energy readings): no ruling; let the intrinsic kinetic route B* derive it",
+  "statement": "Brane-fluid mass normalisation (m = 1 in Q_q vs m = ℏ_q in `rem:schrodinger-jet-coaction` vs the q-energy readings): no ruling; let the intrinsic kinetic route B* derive it.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "mass",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L154",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L154",
+      "quote": "Brane-fluid mass ... How do we settle it? … Let B* decide … it m=1 is result---- warn me … q-PV = NT kinetic route -- lets figure that out. need something more inntrisic"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10495",
+      "url": "https://github.com/litlfred/qou/pull/10495"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ep3y"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-s7gn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jvlg"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-30-qns-nu-q-derivation-options.md` §3 B*; beans `qou-s7gn`, `qou-jvlg`; PR #10495"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 154"
+    }
+  ]
+}

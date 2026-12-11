@@ -1,0 +1,72 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0562",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Touching-ball sizes for the nucleon and its strands are kept as a candidate, not adopted",
+  "decides": "Adopt the touching-ball sizes for the nucleon and its strands?",
+  "statement": "Touching-ball sizes for the nucleon and its strands are kept as a candidate, not adopted.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep as candidate, no adoption",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L719",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L719",
+      "quote": "Keep as candidate, no adoption"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11082",
+      "url": "https://github.com/litlfred/qou/pull/11082"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11085",
+      "url": "https://github.com/litlfred/qou/pull/11085"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 719"
+    }
+  ]
+}

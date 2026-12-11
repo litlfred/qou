@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0165",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The nucleus bond count (gap G5) is fixed by the colour valence cap T3: each quark strand carries at most one inter-nucleon bond, and bonds carry one colour label, distinct at each…",
+  "decides": "Which valence cap should fix the nucleus bond word for G5?",
+  "statement": "The nucleus bond count (gap G5) is fixed by the colour valence cap T3: each quark strand carries at most one inter-nucleon bond, and bonds carry one colour label, distinct at each nucleon.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "T3: one coloured bond per quark",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L191",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L191",
+      "quote": "T3: one coloured bond per quark"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9710",
+      "url": "https://github.com/litlfred/qou/pull/9710"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/MassTheory/NucleusBondValence.lean`; `docs/audits/2026-11-27-nucleus-bond-valence.md`; `computations/probes/nucleus_bond_valence/`; PR #9710"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 191"
+    }
+  ]
+}

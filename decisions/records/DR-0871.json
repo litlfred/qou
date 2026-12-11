@@ -1,0 +1,65 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0871",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "α-decay labelling probe: score both the quartet (2p2n core plus neutron skin) and the shell-averaged proton labellings under one preregistration; nothing wired",
+  "decides": "Which labelling should the next α-decay probe score?",
+  "statement": "α-decay labelling probe: score both the quartet (2p2n core plus neutron skin) and the shell-averaged proton labellings under one preregistration; nothing wired.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L936",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L936",
+      "quote": "Both, one preregistration"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPh1aXZXn4r283kg9LGZ79P"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`computations/probes/alpha_q_labelling/PREREGISTRATION.md`; `docs/audits/2026-12-07-alpha-q-structure.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 936"
+    }
+  ]
+}

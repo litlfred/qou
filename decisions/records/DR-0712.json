@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0712",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Constructive items 4 and 8 are done in their current shape: hyperbolic volume as an algebraic Bloch-group class with the regulator only at comparison (option 4.1), and q-NS fluid…",
+  "decides": "Constructive items 4 and 8 are done in their current shape: hyperbolic volume as an algebraic Bloch-group class with the regulator only at comparison (option 4.1), and q-NS fluid…",
+  "statement": "Constructive items 4 and 8 are done in their current shape: hyperbolic volume as an algebraic Bloch-group class with the regulator only at comparison (option 4.1), and q-NS fluid dynamics fenced as an analytic chapter (option 8.3); the ℝ-mentioning fluid files stay in the base-ring drain qou-w4la.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record both as done",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L837",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L837",
+      "quote": "Record both as done … Record hyperbolic-volume (item 4) and fluid-dynamics (item 8) beans as done?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11783",
+      "url": "https://github.com/litlfred/qou/pull/11783"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w4la"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-qcip"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gvuu"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 837"
+    }
+  ]
+}

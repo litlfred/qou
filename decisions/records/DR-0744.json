@@ -1,0 +1,75 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0744",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Premise H adopted: a ratio of two physical masses is a ratio of class masses, homogeneous of degree 0, so it does not depend on how the trace is normalised",
+  "decides": "Adopt premise H: a mass ratio doesn't depend on how the trace is normalised?",
+  "statement": "Premise H adopted: a ratio of two physical masses is a ratio of class masses, homogeneous of degree 0, so it does not depend on how the trace is normalised. U-1 (`Λ = m_e/f`, degree 1) is replaced in the n–p cell by the covariant rewrite-channel unit `m_e/m_rw` (handedness +2); the remaining classical count (≈ 4) is to be derived before anything is wired.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt H, then derive the count 4",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L52",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L52",
+      "quote": "Adopt H, then derive the count 4"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCiujCBU1rpS9S8XvFtVME6"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13117",
+      "url": "https://github.com/litlfred/qou/pull/13117"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-np-u1-unit-covariance.md`; `QOU/Nuclear/NPU1UnitCovariance.lean`; PR #13117"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 52"
+    }
+  ]
+}

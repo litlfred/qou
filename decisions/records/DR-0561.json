@@ -1,0 +1,62 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0561",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The categorical Reeb derivation uses a general step: no periodicity",
+  "decides": "The categorical Reeb derivation uses a general step: no periodicity",
+  "statement": "The categorical Reeb derivation uses a general step: no periodicity. Wick time is the thermal circle, and EM is a separate charge circle.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L718",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L718",
+      "quote": "can we just make two defintoins to keep it clear, align wick time to physics … General step, no periodicity"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11076",
+      "url": "https://github.com/litlfred/qou/pull/11076"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 718"
+    }
+  ]
+}

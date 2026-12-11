@@ -1,0 +1,68 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0777",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Fermion/boson split uses the weight split: a boson is a particle of torus weight zero ($T$-invariant, $\\alpha_{\\neq 0} = 0$), a fermion a particle with a non-zero-weight component…",
+  "decides": "Should the fermion/boson split use the weight split or the contact split?",
+  "statement": "Fermion/boson split uses the weight split: a boson is a particle of torus weight zero ($T$-invariant, $\\alpha_{\\neq 0} = 0$), a fermion a particle with a non-zero-weight component ($\\alpha_{\\neq 0} \\neq 0$, winding). `def:fermion-boson-decomposition` and its dependants are rewritten with $\\mathrm{wt}_0$, $\\mathrm{wt}_{\\neq 0}$; $\\pi_V$, $\\pi_H$ stay reserved for the contact projection $\\varTheta_A \\wedge \\iota_\\xi$.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "alpha-em",
+    "knots",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Weight split (wt0, wt≠0)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L85",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L85",
+      "quote": "Weight split (wt0, wt≠0) … def:fermion-boson-decomposition and its 4 dependants are rewritten with wt₀, wt≠0. A fermion is a mode with non-zero torus weight (winding)."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/fermion-boson-weight-split`; `folio/quantum-observable-universe/quantum-observable-universes/fermion-boson-decomposition.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 85"
+    }
+  ]
+}

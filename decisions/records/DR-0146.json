@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0146",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The merge-manager grant is extended 12 hours, to 2026-11-25T22:00Z, on the same terms",
+  "decides": "The merge-manager grant is extended 12 hours, to 2026-11-25T22:00Z, on the same terms",
+  "statement": "The merge-manager grant is extended 12 hours, to 2026-11-25T22:00Z, on the same terms.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L384",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L384",
+      "quote": "merge 9406 and rebuild pdf, extend grant 12 hrs"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9105",
+      "url": "https://github.com/litlfred/qou/pull/9105"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8751",
+      "url": "https://github.com/litlfred/qou/pull/8751"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8896",
+      "url": "https://github.com/litlfred/qou/pull/8896"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 384"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
+    }
+  ]
+}

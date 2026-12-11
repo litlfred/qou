@@ -1,0 +1,77 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0752",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "R2 n–p cell: open the structure diagnosis as a draft PR, then derive the handedness of the mass unit (structural gap 2); no factor on ε moves until then",
+  "decides": "Open a draft PR for the R2 n–p structure audit, probe and Lean?",
+  "statement": "R2 n–p cell: open the structure diagnosis as a draft PR, then derive the handedness of the mass unit (structural gap 2); no factor on ε moves until then.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Draft PR, then derive the unit",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L60",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L60",
+      "quote": "Draft PR, then derive the unit"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg62jxpEutdGQagEHfnrpT7y"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13022",
+      "url": "https://github.com/litlfred/qou/pull/13022"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-np-splitting-r2-structure.md`; `QOU/Nuclear/NPSplitR2Structure.lean`; issue #13022"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 60"
+    }
+  ]
+}

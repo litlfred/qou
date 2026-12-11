@@ -1,0 +1,67 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0174",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "§7c base ring: restate algebraic-side Lean over units (`q : Rˣ`) instead of a field, smallest files first, and hold it with a shrink-only Lean QA check",
+  "decides": "Restate the remaining 76 files over units (Rx) instead of a field?",
+  "statement": "§7c base ring: restate algebraic-side Lean over units (`q : Rˣ`) instead of a field, smallest files first, and hold it with a shrink-only Lean QA check.",
+  "topics": [
+    "lean",
+    "merge",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do units, small files first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L293",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L293",
+      "quote": "Do units, small files first … make that a QA check on lean..."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-8318"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 293"
+    }
+  ]
+}
