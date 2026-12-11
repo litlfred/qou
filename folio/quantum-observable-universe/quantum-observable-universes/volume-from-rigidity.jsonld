@@ -12,7 +12,7 @@
   ],
   "label": "lem:volume-from-rigidity",
   "kind": "lemma",
-  "title": "Volume form from rigidity and symplectic self-duality",
+  "title": "Skew pairings are alternating; antisymmetric rank one forces rank two",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",

@@ -20,12 +20,14 @@ export default theorem({
   // the two element-wise constraints. Sorry-free, `#print axioms` clean
   // (propext / Classical.choice / Quot.sound only), verified `lean`-direct
   // against its real import cone.
-  // REPOINTED 2026-12-07 (bean `qou-ihvf`, fix L2): the rank count is discharged
-  // from named choice N46 rather than taken as the input `hvol`.
-  lean: { ref: "qou:QOU.BraidsAndKnots.FibreRankGrowth.su2_emergence_of_growth", validation: "not_checked" },
+  // REPOINTED 2026-12-08: the statement is headed "derived through
+  // conj:fibre-rank-naturality", so the ref is the rank-naturality route
+  // `QOU.su2_emergence_of_rankNaturality` (same file); the classical-count
+  // variant `QOU.su2_emergence_rank_forced` is kept as its companion.
+  lean: { ref: "qou:QOU.su2_emergence_of_rankNaturality", validation: "not_checked" },
   title: "Emergence of the gauge group",
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". The coend O_q(SU(2)) is the coend at rank two, given named choice N46; at a fibre of rank n ≥ 3 the coend is Bichon's B(E) (bichon2003). lean.ref now points at QOU.BraidsAndKnots.FibreRankGrowth.su2_emergence_of_growth (QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean): N = 2 ∧ G ⊆ SU(N), with the count C(N,2) = 1 discharged from N46 rather than taken as input. Sorry-free; #print axioms gives propext, Classical.choice, Quot.sound; compiled lean-direct 2026-12-07. Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R8, L2." },
+    { kind: "note", date: "2026-12-08", body: "lean.ref now names `QOU.su2_emergence_of_rankNaturality` (class hypothesis `RankNaturality N s 1`, the route the statement and proof take); `QOU.su2_emergence_rank_forced` is the companion stated with the classical count. The split real form SL(2,ℝ) moved from the statement to a marked remark, since it is not formalised." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The rank conjunct `N = 2` uses the classical count of the antisymmetric channel. The Lean theorem `su2_emergence_of_rankNaturality` (Core/SU2EmergenceRankForced.lean) carries it as the class hypothesis `RankNaturality N s 1`; the subgroup conjunct is unchanged. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {

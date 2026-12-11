@@ -72,6 +72,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the ref `weight_function_cannot_separate_lambda_sigma0` is immediate once the two weights are equal, and `octetWeights` is a literal list, so a Scope note now says the decomposition is cited Schur--Weyl duality at $N = 3$, the weight table comes from the narrative subtraction count, the Lean starts from that table, and the diquark identities are checked in `HyperbolicMesonClaspAndDiquarkSplit.lean` (now named in the proof). Proof: corrected the $(2,2)$ entry of $\\sigma_2$ from $q/(q^2+1)$ to $-1/(q(q^2+1))$ (the old matrix had trace $q$ and satisfied neither relation); the corrected matrix satisfies the braid relation with $\\sigma_1 = \\mathrm{diag}(-q^{-1}, q)$ and $(\\sigma - q)(\\sigma + q^{-1}) = 0$, and the stated traces ($q^{\\pm 2}$, ratio $q^6$, the $V^3$ difference) were rechecked in exact rationals at $q = 2, 3/2, 7/5$." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): and the difference is machine-checked\nin `QOU/EightfoldWay/OctetWeightDegeneracy.lean`:" },
     {
       kind: "note",

@@ -1206,6 +1206,25 @@
         "reviewed_at": "2026-11-21T16:29:49.000Z",
         "reviewed_sha": "d8c74f6949d",
         "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "49e1722d0baa",
+          "ts": "42faa8684adf",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:00.339Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: items 1 (bundle triviality) and 2 (unique H,E+- decomposition) not formalised; item 3 is transitivity of two class fields (mi_sw_cartan_reduction.lean:121-149).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -6466,6 +6485,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T16:29:49.000Z",
+  "updated_at": "2026-12-07T23:36:00.339Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

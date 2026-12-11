@@ -15,7 +15,7 @@
   "title": "Proof of block-multiplicativity of per-generator $\\hat{V}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
   ],
   "text": "block-multiplicativity-v-free-proof.md",

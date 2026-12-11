@@ -13,9 +13,6 @@
   "label": "sec:introduction-named-choices",
   "kind": "prose",
   "title": "Named choices",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
-  ],
   "defines": [
     "named-choice-n1",
     "named-choice-n2",

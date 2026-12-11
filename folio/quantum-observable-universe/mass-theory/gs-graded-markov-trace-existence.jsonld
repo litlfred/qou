@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
     "papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "tags": [
     "tier:keystone",

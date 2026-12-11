@@ -146,17 +146,22 @@ def trL3 {R : Type*} [CommRing R] (mu lam d α : R) : R :=
   -(mu ^ 3) * d ^ 3 + mu ^ 2 * (2 * (α * d ^ 2)) - mu * (2 * (α ^ 2 * d))
     + α * ((mu + lam) * (α * d) - mu * lam * d ^ 2)
 
-/-- **Markov trace of the antisymmetriser.** The hypotheses are the Markov values
-`Tr 1 = d³`, `Tr c_i = α d²`, `Tr(c₁c₂) = Tr(c₂c₁) = α² d`, and
+/-- **Markov trace of the antisymmetriser.** The hypotheses are `R`-linearity of `T : A → R` and
+the Markov values `Tr 1 = d³`, `Tr c_i = α d²`, `Tr(c₁c₂) = Tr(c₂c₁) = α² d`, and
 `Tr(c₁c₂c₁) = α · Tr₂(c²) = α((mu + lam) α d − mu lam d²)` (partial trace `ptr c = α`,
 `ptr 1 = d`, conjugation invariance). -/
-theorem trace_anti3 (mu lam d α : R) (a b : A) (T : A →ₗ[R] R) (h1 : T 1 = d ^ 3)
+theorem trace_anti3 (mu lam d α : R) (a b : A) (T : A → R)
+    (hadd : ∀ x y : A, T (x + y) = T x + T y)
+    (hsub : ∀ x y : A, T (x - y) = T x - T y)
+    (hneg : ∀ x : A, T (-x) = -T x)
+    (hsmul : ∀ (r : R) (x : A), T (r • x) = r * T x)
+    (h1 : T 1 = d ^ 3)
     (ha : T a = α * d ^ 2) (hb : T b = α * d ^ 2) (hab : T (a * b) = α ^ 2 * d)
     (hba : T (b * a) = α ^ 2 * d)
     (haba : T (a * b * a) = α * ((mu + lam) * (α * d) - mu * lam * d ^ 2)) :
     T (anti3 mu a b) = trL3 mu lam d α := by
   unfold anti3 trL3
-  simp only [map_add, map_sub, map_smul, smul_eq_mul, h1, ha, hb, hab, hba, haba]
+  simp only [hadd, hsub, hneg, hsmul, h1, ha, hb, hab, hba, haba]
   ring
 
 end Algebra

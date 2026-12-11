@@ -8,7 +8,7 @@ export default proposition({
   },
   uses: [
     "def:q-dilogarithm",
-    "prop:q-logarithm-exists",
+    "conj:q-logarithm-exists",
   ],
   proofs: ["prf:q-dilogarithm-exists"],
   tags: ["existence", "q-dilogarithm", "pentagon-identity"],
@@ -28,7 +28,7 @@ export default proposition({
         "is inhabitation of the structure, not the shuffle-recursion " +
         "construction of Li2^q; the prose has been narrowed to match, and " +
         "its previous claim of uniqueness moved to the conditional " +
-        "`prop:q-dilogarithm-unique`.",
+        "`conj:q-dilogarithm-unique`.",
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],

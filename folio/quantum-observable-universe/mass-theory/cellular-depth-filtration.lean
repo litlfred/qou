@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Algebra.Algebra.Operations
 import Mathlib.Tactic
+import Mathlib.Algebra.Ring.Invertible
 
 /-!
 # QOU.MassCore.CellularDepth — the provable algebraic core of
@@ -257,6 +258,53 @@ theorem map_gen_add (φ : Z →ₐ[R] Z) (τ : ι → ι) (hτ : ∀ i, τ (τ i
     (hφ : ∀ i, φ (e i) = e (τ i)) (i : ι) :
     φ (e i + e (τ i)) = e i + e (τ i) := by
   rw [map_add, hφ, hφ, hτ, add_comm]
+
+/-- **Eigenspace decomposition.** If `φ` is an involution and `2` is invertible, every `x`
+splits uniquely as `x = x⁺ + x⁻` with `φ x⁺ = x⁺` and `φ x⁻ = -x⁻`: so `Z = Z⁺ ⊕ Z⁻`. -/
+theorem hash_eigen_decomposition [Invertible (2 : R)] (φ : Z →ₐ[R] Z)
+    (hφφ : ∀ x, φ (φ x) = x) (x : Z) :
+    (∃ p m : Z, φ p = p ∧ φ m = -m ∧ x = p + m) ∧
+      ∀ p m p' m' : Z, φ p = p → φ m = -m → φ p' = p' → φ m' = -m' →
+        p + m = p' + m' → p = p' ∧ m = m' := by
+  have h2 : (2 : R) • (⅟(2 : R) • (1 : Z)) = 1 := by
+    rw [smul_smul, mul_invOf_self, one_smul]
+  have hhalf : φ (⅟(2 : R) • (1 : Z)) = ⅟(2 : R) • (1 : Z) := by
+    rw [map_smul, map_one]
+  refine ⟨⟨(⅟(2 : R) • (1 : Z)) * (x + φ x), (⅟(2 : R) • (1 : Z)) * (x - φ x), ?_, ?_, ?_⟩, ?_⟩
+  · rw [map_mul, hhalf, map_add, hφφ, add_comm]
+  · rw [map_mul, hhalf, map_sub, hφφ, ← mul_neg, neg_sub]
+  · rw [← mul_add, show x + φ x + (x - φ x) = (2 : R) • x by rw [two_smul]; abel,
+      mul_smul_comm, smul_mul_assoc, one_mul, smul_smul, mul_invOf_self, one_smul]
+  · intro p m p' m' hp hm hp' hm' heq
+    -- apply φ: p - m = p' - m'; add to p + m = p' + m'
+    have heq' : p - m = p' - m' := by
+      have := congrArg φ heq
+      rw [map_add, map_add, hp, hm, hp', hm'] at this
+      rw [sub_eq_add_neg, sub_eq_add_neg]; exact this
+    have h2p : (2 : R) • p = (2 : R) • p' := by
+      rw [two_smul, two_smul]
+      calc p + p = (p + m) + (p - m) := by abel
+        _ = (p' + m') + (p' - m') := by rw [heq, heq']
+        _ = p' + p' := by abel
+    have hp_eq : p = p' := by
+      have := congrArg (fun y => ⅟(2 : R) • y) h2p
+      simpa [smul_smul, invOf_mul_self] using this
+    exact ⟨hp_eq, by rw [hp_eq] at heq; exact add_left_cancel heq⟩
+
+/-- **Item 3, bundled.** For `φ` permuting nonzero orthogonal idempotents by an involution `τ`,
+with `φ` itself an involution and `2` invertible: `e i` is `φ`-fixed iff `τ i = i`;
+`e i + e (τ i)` and `e i - e (τ i)` are `(+1)`- and `(-1)`-eigenvectors; and `Z = Z⁺ ⊕ Z⁻`. -/
+theorem hash_eigenvectors [Invertible (2 : R)] (he : OrthIdem e) (hne : ∀ i, e i ≠ 0)
+    (φ : Z →ₐ[R] Z) (τ : ι → ι) (hτ : ∀ i, τ (τ i) = i)
+    (hφ : ∀ i, φ (e i) = e (τ i)) (hφφ : ∀ x, φ (φ x) = x) :
+    (∀ i, φ (e i) = e i ↔ τ i = i) ∧
+    (∀ i, φ (e i + e (τ i)) = e i + e (τ i)) ∧
+    (∀ i, φ (e i - e (τ i)) = -(e i - e (τ i))) ∧
+    (∀ x, (∃ p m : Z, φ p = p ∧ φ m = -m ∧ x = p + m) ∧
+      ∀ p m p' m' : Z, φ p = p → φ m = -m → φ p' = p' → φ m' = -m' →
+        p + m = p' + m' → p = p' ∧ m = m') :=
+  ⟨map_gen_eq_self_iff he hne φ τ hφ, map_gen_add φ τ hτ hφ, map_gen_sub φ τ hτ hφ,
+    hash_eigen_decomposition φ hφφ⟩
 
 end Hash
 

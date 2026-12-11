@@ -70,7 +70,6 @@ variable {R : Type*} [CommRing R]
 /-- A nonzero `P(q, Y) ∈ R[q][Y]` stays nonzero at `Y = q^a` for all large `a`. -/
 theorem eval_X_pow_ne_zero (P : Polynomial (Polynomial R)) (hP : P ≠ 0) :
     ∃ M, ∀ a, M ≤ a → P.eval (X ^ a) ≠ 0 := by
-  classical
   refine ⟨(Finset.range (P.natDegree + 1)).sup (fun j => (P.coeff j).natDegree) + 1,
     fun a ha h0 => ?_⟩
   set t := P.natDegree with ht

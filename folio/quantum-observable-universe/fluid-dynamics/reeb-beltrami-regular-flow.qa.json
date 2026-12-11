@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c7d8bb8b2fc1",
+          "ts": "c6037f972780",
+          "lean": "36caa58bd997",
+          "lean_statement": "27b718bffce3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-A-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:15.183Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "ReebBeltramiRegularFlow.lean:59 is substantive and sorry-free: nab from Koszul (BeltramiSteadyEuler.lean:421-424), ric/rough/curl derived; proves Killing, div V = 0, ∇_V V = 0, curl V = -sV, curl curl V = s^2 V, Ric V = s^2/2 V, ∇*∇V = s^2/2 V, and NS residual vanishing for the three flows. But only on the Lie-algebra model: header 'the descent of left-invariant data to Γ\\PSL₂(ℝ) and the identification of the manifold operators with the Lie-algebra formulas are standard and not formalised', and L_H uses Delta_H := curl curl by definition. .md item 3 claims a smooth solution on M×[0,∞). Narrative is explanatory and matches step-by-step. Class B (Lie-algebra core); closest to pass in group.",
+        "notes": "State in the .md that items 1-3 are computed on the left-invariant model and the descent to M is a cited standard fact (narrative already says so), so the Lean claim matches."
+      },
+      {
+        "field_hash": {
+          "md": "96b78b7ec48c",
+          "ts": "e85037125d64",
+          "lean": "36caa58bd997",
+          "lean_statement": "27b718bffce3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:28:01.175Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Statement scopes items 1-3 to 'the left-invariant model' and names descent + operator identification (incl. Δ_H = curl curl) as cited inputs. QOU/Transcendental/FluidDynamics/ReebBeltramiRegularFlow.lean:59 reeb_beltrami_regular_flow gives V_killing (ad_V skew), 'divL s eV = 0', 'nab s eV eV = 0', 'curl s eV = smul (-s) eV', curl(e3)=-s e3, curl curl V = s^2 V, 'ric s eV = smul (s ^ 2 / 2) eV', 'rough s eV = smul (s ^ 2 / 2) eV', and nsResV = 0 for a0 V (LDef), a0 e^{-νs^2 t} V (LH), a0 e^{-νs^2 t/2} V (LB) for all a0, ν, t. Koszul nab, curv, curl defined from brackets (BeltramiSteadyEuler Part C), not assumed. No sorry/axiom. Narrative prf computes the Koszul table, Ricci and rough Laplacian and the ODE reduction, i.e. explains the Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e86943df35bd",
+          "ts": "f5e46931e671",
+          "lean": "3ef11a8d1c03",
+          "lean_statement": "b1dade0f2372"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:27.866Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Braiding.ColourFlavourMirror.singlet_exterior_iff (lean/QOU/BraidsAndKnots/ColourFlavourMirror.lean:97) proves item 1 only: '(X12 q B1 (pure (eps q) f) = -pure (eps q) f ∧ X23 ...) ↔ (B1 f = q • f ∧ B2 f = q • f)'. Item 2 (X1 eigenvalue q^-2 for B1 f = -q^-1 f, and q^-2 ≠ -1 when q^2+1 ≠ 0) is proved in separate declarations singlet_antisym_eigen (:106) and inv_sq_ne_neg_one (:114), not the referenced one. Named Lean statement is a strict part of the proposition; content agrees, sorry-free.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "e86943df35bd",
+          "ts": "bd738c553f88",
+          "lean": "ab462221cfa3",
+          "lean_statement": "8b17c91a4aa1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:53.420Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.Braiding.ColourFlavourMirror.colour_singlet_exterior_flavour_symmetric (lean/QOU/BraidsAndKnots/ColourFlavourMirror.lean:124): Field K, q!=0, B1 B2 linear on K-module M: (X12, X23 act by -1 on eps_q tensor f) <-> (B1 f = q f and B2 f = q f) [item 1]; B1 f = -q^-1 f -> X12 scales by q^-2, and q^2+1!=0 -> q^-2 != -1 [item 2]. X12/X23 are Jimbo R-check tensor B, eps_q explicit with R12_eps/R23_eps proved by fin_cases. Sorry-free incl. JimboGl3Singlet.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:53.420Z"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-dq-squared-horizontal",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-dq-squared-horizontal",
+  "kind": "conjecture",
+  "title": "$d_q^2$ on horizontal forms through the Lie derivative along $\\xi$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+  ],
+  "tags": [
+    "exterior-derivative",
+    "deformation",
+    "contact-projection"
+  ],
+  "text": "categorical-dq-squared-horizontal.md",
+  "provenance": "authored"
+}

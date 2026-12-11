@@ -17,7 +17,7 @@ trivially true (`partA_trivial_over_weakened_class`). This file supplies the
 missing structure, taken from the corpus:
 
 * **Modes.** The `Δ_q` eigenmodes are labelled by `SU_q(2)` irreducibles
-  (`thm:quantum-peter-weyl`, `prop:q-laplacian-spectral-tower`). Here the label is
+  (`conj:quantum-peter-weyl`, `prop:q-laplacian-spectral-tower`). Here the label is
   the doubled spin `n = 2j`.
 * **Triads.** A quadratic nonlinearity couples mode `n` to the pair `(p, r)` only
   when `V_n` occurs in `V_p ⊗ V_r`. For generic `q` that is the `SU_q(2)` fusion
@@ -63,7 +63,7 @@ No empirical value enters any proof.
 
 - [leitner2026] fluid-dynamics/q-navier-stokes.md (`def:q-navier-stokes`)
 - [leitner2026] fluid-dynamics/regularity-breakdown.md (`conj:regularity-breakdown`)
-- [leitner2026] fluid-dynamics/quantum-peter-weyl.md (`thm:quantum-peter-weyl`)
+- [leitner2026] fluid-dynamics/quantum-peter-weyl.md (`conj:quantum-peter-weyl`)
 -/
 
 namespace QOU.FluidDynamics.ModalTriad

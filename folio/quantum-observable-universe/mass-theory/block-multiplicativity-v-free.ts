@@ -11,7 +11,7 @@ export default proposition({
   uses: [
     // broken-ref removed (Phase 7): def:ew-interface-knot
     "def:atomic-mass-gb-nf",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   proofs: ["prf:block-multiplicativity-v-free"],
   computation: {
