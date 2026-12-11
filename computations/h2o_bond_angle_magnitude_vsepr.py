@@ -61,7 +61,7 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401
-from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — exact first-order condition
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from pyhecke.gram import z, nf_of_word, nf_tr
 from q_parameter import HA as h  # h = q − q⁻¹
 from witness_base import WitnessBuilder
@@ -83,7 +83,7 @@ def _energy(x, wH, wL, n=1.0):
 
 
 def _minimise(wH, wL, n=1.0):
-    """(θ_HOH, φ_LL) in degrees at the minimum of `_energy`: the exact
+    """(θ_HOH, φ_LL) in degrees at the minimum of `_energy`: the certified
     stationary point (vsepr_c2v_stationary), was scipy Nelder–Mead."""
     th, ph = c2v_vsepr_stationary(wH, wL, n)
     return float(th), float(ph)  # float64-ok: this probe reports float64 degrees

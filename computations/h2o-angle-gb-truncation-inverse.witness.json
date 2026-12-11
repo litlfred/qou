@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T18:34:48.106206+00:00",
-  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
+  "computedAt": "2026-12-11T19:05:49.178674+00:00",
+  "commitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
   "assertions": [
     {
       "name": "inverse solve reproduces the observed angle",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 827,
+  "durationMs": 208,
   "computation": "h2o-angle-gb-truncation-inverse",
   "scriptFile": "h2o_angle_gb_truncation_inverse.py",
-  "scriptHash": "c051ef84582a",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "aae7db8ed428",
+  "scriptCommitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

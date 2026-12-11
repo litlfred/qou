@@ -188,7 +188,7 @@ class BraidGeometry:
 
     def _vsepr_exact(self, n_bond: int, n_lone: int, double_bonds: int,
                      kernel: float) -> Optional[float]:
-        """Exact stationary angle for the symmetric domain sets (was the
+        """Certified stationary angle for the symmetric domain sets (was the
         random-restart Nelder–Mead below; agrees with it to its xatol).
 
         AX₄ is the regular tetrahedron, arccos(−1/3). AX₃E (C3v), AX₂E₂ (C2v)
@@ -196,11 +196,11 @@ class BraidGeometry:
         vsepr_c2v_stationary. Other sets keep the numerical minimiser."""
         from vsepr_c2v_stationary import (  # noqa: E402
             c2v_vsepr_bond_angle_deg, c3v_vsepr_bond_angle_deg,
-            planar3_vsepr_bond_angle_deg)
+            planar3_vsepr_bond_angle_deg, tetrahedral_angle_deg)
         from mpmath import mp
         q = mp.mpf(self.q)
         if (n_bond, n_lone, double_bonds) == (4, 0, 0):
-            th = mp.degrees(mp.acos(mp.mpf(-1) / 3))
+            th = tetrahedral_angle_deg()
         elif (n_bond, n_lone, double_bonds) == (3, 1, 0):
             th = c3v_vsepr_bond_angle_deg(q, q ** 3, kernel)
         elif (n_bond, n_lone, double_bonds) == (2, 2, 0):
