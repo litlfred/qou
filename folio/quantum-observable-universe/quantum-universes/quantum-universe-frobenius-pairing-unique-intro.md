@@ -1,4 +1,4 @@
-Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $A$ makes the $\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice.
+Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $V$ makes the $\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice.
 
 This sub-section proves the pairing unique and exhibits the $\mathrm{SU}(2)$ realisation. The arc proceeds through:
 

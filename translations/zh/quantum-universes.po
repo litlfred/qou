@@ -1129,8 +1129,8 @@ msgid "Physical reconstruction from superselection. Take an electric charge and 
 msgstr "由超选择进行的物理重构。取一个电荷及其共轭反电荷。代数量子场论通过超选择扇区得到相同的结构。超选择扇区的范畴自动是刚性辫幺半范畴。张量积编码电荷的复合。辫结编码交换统计。刚性编码反电荷。局域性与协变性迫使出现幺半结构。"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md:1
-msgid "Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $A$ makes the $\\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice."
-msgstr "在:refterm[基本对象]{#fundamental-object} $A$ 上固定:refterm[Frobenius 配对]{#frobenius-pairing}，使 $\\mathrm{SU}(2)$ 实现成为典范的。该配对是唯一的，从而迫使其具有显式的 $\\mathrm{SU}(2)$ 形式。每个下游构造都继承这一固定的选择。"
+msgid "Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $V$ makes the $\\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice."
+msgstr "在:refterm[基本对象]{#fundamental-object} $V$ 上固定:refterm[Frobenius 配对]{#frobenius-pairing}，使 $\\mathrm{SU}(2)$ 实现成为典范的。该配对是唯一的，从而迫使其具有显式的 $\\mathrm{SU}(2)$ 形式。每个下游构造都继承这一固定的选择。"
 
 #: folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md:13
 msgid "Points of the topos (cited). In each $\\downarrow w$, every prefix is the join of the join-irreducible prefixes below it. A join-irreducible prefix is a prime trace, one with a single maximal occurrence. A prime trace $p$ is covered only by sieves that contain $p$, so the topology induced on prime traces is trivial. The comparison lemma \\cite[Theorem C2.2.3]{johnstone2002} then gives"

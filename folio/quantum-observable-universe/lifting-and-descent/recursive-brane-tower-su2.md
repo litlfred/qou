@@ -10,7 +10,7 @@ the sections of the frame bundle. Each Peter–Weyl summand $V_j \otimes V_j^*$ 
 
 **Level 2.** $A_2 = J^1(A_1) \cong \Gamma(J^2(\mathrm{SU}(2)))$, the sections of the second jet bundle. Each representation factor gains another tensor with $V_1$, yielding summands of the form $(V_j \otimes V_1 \otimes V_1) \otimes V_j^*$. The Clebsch–Gordan decomposition $V_1 \otimes V_1 \cong V_0 \oplus V_1 \oplus V_2$ bounds the spin growth: at level $2$, no irreducible summand exceeds spin $j + 2$.
 
-**Stabilization.** Because $\dim \mathrm{SU}(2) = 3$, the jet bundle $J^k(\mathrm{SU}(2))$ has a polynomially growing fibre dimension $\binom{k + 3}{3}$. However, the *tower of gerbes* $\mathfrak{G}_0 \to \mathfrak{G}_1 \to \mathfrak{G}_2 \to \cdots$ stabilizes at level $n = 3$: for $n \geq 3$, the obstruction classes $\kappa_n$ repeat the pattern set by $\kappa_0, \kappa_1, \kappa_2$, since $H^2(\mathbb{CP}^1, \mathcal{O}^{\times}) \cong \mathbb{Z}$ is cyclic.
+**Stabilization.** Because $\dim \mathrm{SU}(2) = 3$, the jet bundle $J^k(\mathrm{SU}(2))$ has a polynomially growing fibre dimension $\binom{k + 3}{3}$. However, the *tower of gerbes* $\mathfrak{G}_0 \to \mathfrak{G}_1 \to \mathfrak{G}_2 \to \cdots$ stabilizes at level $n = 3$: for $n \geq 3$, the obstruction classes $\kappa_n$ repeat the pattern set by $\kappa_0, \kappa_1, \kappa_2$, since $H^2(\mathbb{CP}^1, \mathbb{Z}) \cong \mathbb{Z}$ is cyclic.
 
 **The tower.** The complete brane tower for $\mathrm{SU}(2)$ is:
 $$
