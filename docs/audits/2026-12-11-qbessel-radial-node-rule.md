@@ -9,8 +9,12 @@ Exploratory, nothing wired; AME2020 is comparison only.
 ## Rule
 
 The radial state (n_r, l) is the q-Hankel dilate J_{l+½}(p^{k+n_r}; p²) of the nodeless
-orbital, p = 1/q₀. It is orthogonal to the n_r = 0 state by Koornwinder–Swarttouw
-orthogonality, and larger by q₀ in every radius.
+orbital, p = 1/q₀, and is larger by q₀ in every radius. Orthogonality of states with the same l
+is already proved in Lean, with no sorry and no custom axiom:
+`QOU.Transcendental.Nuclear.QHankelReal.qhankel_orthogonality_int`
+(`QHankelOrthogonalityAndInversionReal.lean`). It states
+Σ_k (p²)^k F(k+m) F(k+n) = 0 for m ≠ n, with t = p^ν ∈ (0, 1] for ν = l + ½. The rule's
+states are exactly these shifts, with m = n_r.
 
 ## Results
 
