@@ -31,9 +31,11 @@
   ],
   "tags": [
     "existence",
-    "connection"
+    "connection",
+    "kaehler-differentials",
+    "universal-derivation"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.exists_kaehler",
+  "leanRef": "qou:QOU.CategoricalConnection.exists_kaehler_universal",
   "text": "categorical-connection-exists.md",
   "leanSource": "categorical-connection-exists.lean",
   "provenance": "authored"
@@ -78,8 +80,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-connection-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-exists">en/quantum-observable-universe/#prop:categorical-connection-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.43</span> <strong>Existence of categorical connections.</strong> A categorical connection equips the observable algebra <code class="language-math math-inline">A</code> with a covariant-derivative structure. The abstract triple carries the same differential geometry as a bundle with connection. Here <code class="language-math math-inline">\Omega^1(A)</code> plays the role of one-forms, and <code class="language-math math-inline">\nabla</code> sends an observable to its differential.</p>
-<p>Every <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> admits a <a href="../../../../../en/quantum-observable-universe/#def:categorical-connection">categorical connection</a>, which is a morphism <code class="language-math math-inline">\nabla \colon A \to \Omega^1(A)</code> satisfying the Leibniz rule. Uniqueness up to gauge is the next proposition.</p>
+<p><span class="fa-block-kind">Proposition I.1.43</span> <strong>Existence of categorical connections.</strong> A categorical connection equips the observable algebra <code class="language-math math-inline">A</code> with a covariant-derivative structure. The abstract triple carries the same differential geometry as a bundle with connection. Here <code class="language-math math-inline">\Omega^1(A)</code> plays the role of one-forms, and <code class="language-math math-inline">\nabla</code> sends an observable to its differential. The statement below is the case of a commutative observable algebra, where <code class="language-math math-inline">\Omega^1(A)</code> is the module of Kähler differentials and <code class="language-math math-inline">A \otimes_A \Omega^1(A) = \Omega^1(A)</code>.</p>
+<p><em>Let <code class="language-math math-inline">A</code> be a commutative algebra over a commutative ring <code class="language-math math-inline">R</code>, let <code class="language-math math-inline">\Omega^1(A) = \Omega^1_{A/R}</code> be its module of Kähler differentials, and let <code class="language-math math-inline">d \colon A \to \Omega^1(A)</code> be the de Rham differential. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">d</code> satisfies the Leibniz rule <code class="language-math math-inline">d(ab) = a\,db + b\,da</code> for all <code class="language-math math-inline">a, b \in A</code>; that is, <code class="language-math math-inline">\nabla_0 = d</code> is the module-model form of a <a href="../../../../../en/quantum-observable-universe/#def:categorical-connection">categorical connection</a>, with <code class="language-math math-inline">A \otimes_A \Omega^1(A) = \Omega^1(A)</code> in place of <code class="language-math math-inline">A \otimes \Omega^1(A)</code>;</em></li>
+<li><em><code class="language-math math-inline">d</code> is universal: for every <code class="language-math math-inline">A</code>-module <code class="language-math math-inline">M</code> that is compatibly an <code class="language-math math-inline">R</code>-module and every <code class="language-math math-inline">R</code>-linear derivation <code class="language-math math-inline">\delta \colon A \to M</code> there is exactly one <code class="language-math math-inline">A</code>-linear map <code class="language-math math-inline">\varphi \colon \Omega^1(A) \to M</code> with <code class="language-math math-inline">\delta = \varphi \circ d</code>;</em></li>
+<li><em><code class="language-math math-inline">\Omega^1(A)</code> is spanned over <code class="language-math math-inline">A</code> by <code class="language-math math-inline">d(A)</code>.</em></li>
+</ol>
+<p>The zero map also satisfies the Leibniz rule, so the content of the statement is items 2 and 3, which single out <code class="language-math math-inline">d</code> as the connection through which every derivation factors. Uniqueness of connections up to gauge is the next proposition.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -92,8 +100,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>title</dt><dd>Existence of categorical connections</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-connection</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-connection-exists</dd>
-<dt>tags</dt><dd><ul><li>existence</li><li>connection</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.CategoricalConnection.exists_kaehler</dd>
+<dt>tags</dt><dd><ul><li>existence</li><li>connection</li><li>kaehler-differentials</li><li>universal-derivation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.CategoricalConnection.exists_kaehler_universal</dd>
 <dt>text</dt><dd>categorical-connection-exists.md</dd>
 <dt>leanSource</dt><dd>categorical-connection-exists.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -28,13 +28,16 @@
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/jones1987"
+  ],
   "tags": [
     "archimedean-universe",
     "knot-invariant",
     "hecke-algebra",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_knot_eigenbasis",
   "text": "descartes-knot-eigenbasis.md",
   "leanSource": "descartes-knot-eigenbasis.lean",
   "provenance": "authored"
@@ -79,7 +82,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:descartes-knot-eigenbasis">en/quantum-observable-universe/#cor:descartes-knot-eigenbasis</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Corollary</span> <strong>Knot eigenbasis completeness for a Descartes universe.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a Descartes universe (<a href="../../../../../en/quantum-observable-universe/#def:archimedean-condition">Descartes condition</a>) with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> and <code class="language-math math-inline">V</code> the fundamental representation, and assume that <code class="language-math math-inline">q</code> is not a root of unity (in the archimedean realisation, <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> suffices). The knot-type eigenbasis of the algebraic direct limit <code class="language-math math-inline">V_{\mathrm{phys}} = \varinjlim V^{\otimes n}</code> is complete.</p>
+<p><span class="fa-block-kind">Corollary</span> <strong>Knot eigenbasis completeness for a Descartes universe.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a Descartes universe (<a href="../../../../../en/quantum-observable-universe/#def:archimedean-condition">Descartes condition</a>) with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> and <code class="language-math math-inline">V</code> the fundamental representation, and assume that <code class="language-math math-inline">q</code> is not a root of unity (in the archimedean realisation, <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> suffices). Then for every <code class="language-math math-inline">n</code> the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> acts semisimply on <code class="language-math math-inline">V^{\otimes n}</code>, with</p>
+<pre><code class="language-math math-display">  V^{\otimes n} \cong \bigoplus_{\substack{\lambda \vdash n \\ \ell(\lambda) \le 2}} V_\lambda \otimes S_\lambda,</code></pre>
+<p>each summand <code class="language-math math-inline">S_\lambda</code> is detected by the Markov trace of some braid closure, and these summands span the algebraic direct limit <code class="language-math math-inline">V_{\mathrm{phys}} = \varinjlim V^{\otimes n}</code>. This is the sense in which the knot-type eigenbasis of <code class="language-math math-inline">V_{\mathrm{phys}}</code> is complete; the summands are labelled by partitions, not by individual knot types.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -91,8 +96,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>kind</dt><dd>corollary</dd>
 <dt>title</dt><dd>Knot eigenbasis completeness for a Descartes universe</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-descartes-braid-structure</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/jones1987</li></ul></dd>
 <dt>tags</dt><dd><ul><li>archimedean-universe</li><li>knot-invariant</li><li>hecke-algebra</li><li>schur-weyl</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.descartes_knot_eigenbasis</dd>
 <dt>text</dt><dd>descartes-knot-eigenbasis.md</dd>
 <dt>leanSource</dt><dd>descartes-knot-eigenbasis.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

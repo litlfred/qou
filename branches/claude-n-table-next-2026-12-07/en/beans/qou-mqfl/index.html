@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T16:28:00Z",
-  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:modified": "2026-12-11T18:42:08Z",
   "dcterms:isPartOf": {
     "@id": "../qou-qrrb/",
     "dcterms:identifier": "qou-qrrb",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mqfl--route-3-bring-608-homological-code-logical-space-h.md"
   },
-  "dcterms:description": "Statement: (a) the closed Bring surface code has logical space H_1(Bring; Z2) of dimension 8, identified with the 8 harmonic 1-cochains (over Q) of bring54_cochain_complex_probe; (b) the universal-cover {5,4} HaPPY code descends to the quotient only without its boundary isometry. Source: pastawski2015 §3 pp. 8-11 Thm 1 ({5,4} pentagon code), §4.1 pp. 11-13. Derived: the k = 8 identification is the cellular homology of the exact map; d_Z = 6 and d_X = 4 are measured. Lean candidate: the GF(2) rank statement on the explicit incidence matrices (decide / norm_num on 24x60). Scope: no perfect tensors in QOU; a closed surface has no boundary.\nProcess (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its own setting, with its proof as the template; (2) round-trip check of statement and result (hypotheses, quantifiers, arity): equivalent / stronger / weaker / different; (3) the GENERAL real-q0 / QOU statement as a separate declaration, proving general -> paper where possible; (4) stages: conjectured -> attempted (keep the log) -> proved / refuted (a)/(b), with carriers and no sorry-laundering; (5) provenance in the .md and in -- Ref: keys. Done when: a sorry-free Lean declaration or an honest §3b conjecture carrier, plus a content block (.ts/.md/.lean, with .jsonld regenerated) that validates. Library PDFs go to qou-private.\n\n2026-11-25 handover: created, not started. Stage: conjectured. Literature to ingest first is named in the body (PDFs go to qou-private).\n\n2026-11-30: GF(2) ranks of d0 and d1 are 29 and 23, equal to the Q ranks (exact; probe check C8a, witness 12/12), so k = 8 = b1. PR #10492 (draft). The code's logical space and the harmonic modes are both H^1 of the surface (over Z2 and R; universal coefficients, torsion-free H_1). NEXT: Lean proof of the GF(2) ranks via an explicit row-echelon certificate over ZMod 2. Earlier work is on main via #9513.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nStatus in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it."
+  "dcterms:description": "Statement: (a) the closed Bring surface code has logical space H_1(Bring; Z2) of dimension 8, identified with the 8 harmonic 1-cochains (over Q) of bring54_cochain_complex_probe; (b) the universal-cover {5,4} HaPPY code descends to the quotient only without its boundary isometry. Source: pastawski2015 §3 pp. 8-11 Thm 1 ({5,4} pentagon code), §4.1 pp. 11-13. Derived: the k = 8 identification is the cellular homology of the exact map; d_Z = 6 and d_X = 4 are measured. Lean candidate: the GF(2) rank statement on the explicit incidence matrices (decide / norm_num on 24x60). Scope: no perfect tensors in QOU; a closed surface has no boundary.\nProcess (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its own setting, with its proof as the template; (2) round-trip check of statement and result (hypotheses, quantifiers, arity): equivalent / stronger / weaker / different; (3) the GENERAL real-q0 / QOU statement as a separate declaration, proving general -> paper where possible; (4) stages: conjectured -> attempted (keep the log) -> proved / refuted (a)/(b), with carriers and no sorry-laundering; (5) provenance in the .md and in -- Ref: keys. Done when: a sorry-free Lean declaration or an honest §3b conjecture carrier, plus a content block (.ts/.md/.lean, with .jsonld regenerated) that validates. Library PDFs go to qou-private.\n\n2026-11-25 handover: created, not started. Stage: conjectured. Literature to ingest first is named in the body (PDFs go to qou-private).\n\n2026-11-30: GF(2) ranks of d0 and d1 are 29 and 23, equal to the Q ranks (exact; probe check C8a, witness 12/12), so k = 8 = b1. PR #10492 (draft). The code's logical space and the harmonic modes are both H^1 of the surface (over Z2 and R; universal coefficients, torsion-free H_1). NEXT: Lean proof of the GF(2) ranks via an explicit row-echelon certificate over ZMod 2. Earlier work is on main via #9513.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nStatus in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.\n\n\n2026-12-11: PR #10492 merged. It adds probe check C8a: the GF(2) ranks of d0 and d1 are 29 and 23, so k = 8 = b1. Still open: a Lean certificate for these ranks over ZMod 2 (a row-echelon certificate)."
 }
 </script>
 <style>
@@ -1199,7 +1199,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-25T16:28:00Z">2026-11-25 16:28 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T18:42:08Z">2026-12-11 18:42 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mqfl--route-3-bring-608-homological-code-logical-space-h.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mqfl--route-3-bring-608-homological-code-logical-space-h.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1214,7 +1214,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-qrrb/">Session: holography / q-NS essay review (PR #9428)</a> <a href="../qou-qrrb/"><code>qou-qrrb</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-25T16:28:00Z">2026-11-25 16:28 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T18:42:08Z">2026-12-11 18:42 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1234,6 +1234,7 @@ Process (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its ow
 <p>2026-11-30: GF(2) ranks of d0 and d1 are 29 and 23, equal to the Q ranks (exact; probe check C8a, witness 12/12), so k = 8 = b1. <a href="https://github.com/litlfred/qou/pull/10492">PR #10492</a> (draft). The code's logical space and the harmonic modes are both H^1 of the surface (over Z2 and R; universal coefficients, torsion-free H_1). NEXT: Lean proof of the GF(2) ranks via an explicit row-echelon certificate over ZMod 2. Earlier work is on main via <a href="https://github.com/litlfred/qou/issues/9513">#9513</a>.</p>
 <h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
 <p>Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with <code>beans update &#x3C;id> --status in-progress</code> when working it.</p>
+<p>2026-12-11: <a href="https://github.com/litlfred/qou/pull/10492">PR #10492</a> merged. It adds probe check C8a: the GF(2) ranks of d0 and d1 are 29 and 23, so k = 8 = b1. Still open: a Lean certificate for these ranks over ZMod 2 (a row-echelon certificate).</p>
 
 
 </section>

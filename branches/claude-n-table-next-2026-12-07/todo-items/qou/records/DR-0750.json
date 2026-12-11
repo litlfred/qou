@@ -1,0 +1,140 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0750",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Apply the four owner proposals from the Lean residual PRs: retire the `QCollatz` conjecture class and the `R_q` class `HasConfinementSDPStrongDuality` to fsh-guts (consumers that…",
+  "decides": "Which owner proposals from the Lean residual PRs should I apply?",
+  "statement": "Apply the four owner proposals from the Lean residual PRs: retire the `QCollatz` conjecture class and the `R_q` class `HasConfinementSDPStrongDuality` to fsh-guts (consumers that exist only to use them go too; the rest keep compiling), point `prop:confinement-sdp`'s `lean.ref` at `confinement_strong_duality`, and fix the stale \"three sorrys\" prose of `prop:confinement-nf-partial-proof`.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L58",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L58",
+      "quote": "Do all of these … Retire the QCollatz class and HasConfinementSDPStrongDuality to fsh-guts, repoint confinement-sdp lean.ref, fix the stale 'three sorrys' prose."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX5gyELX5MA27AriKiuhgTb"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12979",
+      "url": "https://github.com/litlfred/qou/pull/12979"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12982",
+      "url": "https://github.com/litlfred/qou/pull/12982"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rtxm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-k7ra"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-yc05"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tm3c"
+    },
+    {
+      "kind": "file",
+      "ref": "milestone `qou-rtxm`, beans `qou-k7ra` (item 5), `qou-yc05`, `qou-tm3c`; fsh-guts `retired-decls/2026-12-07-owner-proposals/`; PRs #12979, #12982 (proposals)"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 58"
+    }
+  ],
+  "summary": "Apply the four owner proposals from the Lean residual PRs: retire the `QCollatz` conjecture class and the `R_q` class `HasConfinementSDPStrongDuality` to fsh-guts (consumers that…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L58",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12979",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12982",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

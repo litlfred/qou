@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81413,
+ "pages": 81491,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2327,6 +2327,10 @@
    "href": "branches/"
   },
   {
+   "page": "index.html",
+   "href": "decisions/"
+  },
+  {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
@@ -2607,6 +2611,10 @@
    "href": "../../../../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation/index.html",
+   "href": "../../../../../en/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-poincare-lefschetz-borromean/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
   },
@@ -2851,10 +2859,6 @@
    "href": "../../../../../en/quantum-observable-universe/strand-charges-are-holomorphic-differentials.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-categorical-mass-markov/index.html",
-   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
   },
@@ -2905,10 +2909,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-markov-trace-closed-form.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-branching-trace-decomposition/index.html",
-   "href": "../../../../../en/quantum-observable-universe/operator-valued-magnitude-budget.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi/index.html",
@@ -2969,10 +2969,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation/index.html",
-   "href": "../../../../../en/observations/q-plancherel-asymptotic-skeleton.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-qbeta-canonical-markov-weights-explicit-instance/index.html",
@@ -3317,6 +3313,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs/index.html",
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing/index.html",
+   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",
@@ -12617,8 +12617,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ar/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ar/processes/lean-docs-publish/index.html",
@@ -12653,8 +12661,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/es/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/es/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/es/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/es/processes/lean-docs-publish/index.html",
@@ -12689,8 +12705,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/fr/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/fr/processes/lean-docs-publish/index.html",
@@ -12729,8 +12753,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/ru/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/ru/processes/lean-docs-publish/index.html",
@@ -12765,8 +12797,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/estimate-with-error/"
   },
   {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalise-literature-result/"
+  },
+  {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalized-publication-authoring/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/formalized-publication-authoring/"
+  },
+  {
+   "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/generalise-literature-result/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-n-table-next-2026-12-07/en/cat-harness/translation-status/folio-assistant-sci/zh/processes/generalise-literature-result/"
   },
   {
    "page": "en/cat-harness/translation-status/folio-assistant-sci/zh/processes/lean-docs-publish/index.html",
@@ -13746,6 +13786,6 @@
   }
  ],
  "content": [],
- "diagrams": 33,
+ "diagrams": 37,
  "inDiagrams": []
 }

@@ -27,6 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-brane-tower-q-laplacian-decay",
     "papers/quantum-observable-universe/blocks/def-q-resolvent"
   ],
+  "leanRef": "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le",
   "text": "brane-tower-q-laplacian-decay-proof.md",
   "provenance": "authored"
 }
@@ -72,13 +73,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of the brane-tower convergence bound.</strong> The statement is diagonal in the eigenbasis, so it suffices to prove it on one mode. Fix <code class="language-math math-inline">k</code> and write <code class="language-math math-inline">x = \hbar_q^2\lambda_k^{(q)} \geq 0</code>. On <code class="language-math math-inline">e_k</code> the operator <code class="language-math math-inline">T</code> acts by <code class="language-math math-inline">x/(1+x)</code> and <code class="language-math math-inline">\hbar_q^2\Delta_q</code> acts by <code class="language-math math-inline">x</code>.</p>
 <p><strong>Step 1: Resolvent form.</strong> By definition of the <code class="language-math math-inline">q</code>-resolvent, <code class="language-math math-inline">s R_q(s) e_k = s/(s + \lambda_k^{(q)})\, e_k</code>. At <code class="language-math math-inline">s = \hbar_q^{-2}</code> this is <code class="language-math math-inline">(1+x)^{-1} e_k</code>, so <code class="language-math math-inline">T(e_k) = \bigl(1 - (1+x)^{-1}\bigr) e_k = x/(1+x)\, e_k</code>.</p>
-<p><strong>Step 2: Bounded on every mode.</strong> For <code class="language-math math-inline">x \geq 0</code>, <code class="language-math math-inline">0 \leq x/(1+x) &#x3C; 1</code>. Summing over modes with Parseval gives <code class="language-math math-inline">\|T(\rho)\| \leq \|\rho\|</code>.</p>
+<p><strong>Step 2: Contraction.</strong> For <code class="language-math math-inline">x \geq 0</code>, <code class="language-math math-inline">0 \leq x/(1+x) &#x3C; 1</code>, so each coordinate of <code class="language-math math-inline">T(\rho)</code> is at most the corresponding <code class="language-math math-inline">|c_k|</code> in size. Summing the squares over modes, which is Parseval for the orthonormal basis <code class="language-math math-inline">e_k</code>, gives <code class="language-math math-inline">\|T(\rho)\| \leq \|\rho\|</code>; the series of squares converges because it is dominated termwise by <code class="language-math math-inline">\sum_k c_k^2</code>.</p>
 <p><strong>Step 3: Single-jet remainder.</strong> On <code class="language-math math-inline">e_k</code>,</p>
 <pre><code class="language-math math-display">  \frac{x}{1+x} - x \;=\; -\frac{x^2}{1+x},
   \qquad
   \Bigl|\frac{x}{1+x} - x\Bigr| \;\leq\; x^2 \;=\; \hbar_q^4\,(\lambda_k^{(q)})^2.</code></pre>
-<p>Squaring, summing over modes and applying Parseval gives <code class="language-math math-inline">\|T(\rho) - \hbar_q^2\Delta_q\rho\| \leq \hbar_q^4\|\Delta_q^2\rho\|</code>.</p>
-<p><strong>Step 4: The series.</strong> For <code class="language-math math-inline">0 \leq x &#x3C; 1</code> the geometric series gives <code class="language-math math-inline">\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)</code>. For <code class="language-math math-inline">x \geq 1</code> the terms <code class="language-math math-inline">x^n</code> do not tend to <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\sum_{n\geq 1} x^n</code> diverges. <code class="language-math math-inline">\square</code></p>
+<p>Squaring, multiplying by <code class="language-math math-inline">c_k^2</code> and summing over modes gives, by Parseval, <code class="language-math math-inline">\|T(\rho) - \hbar_q^2\Delta_q\rho\| \leq \hbar_q^4\|\Delta_q^2\rho\|</code>.</p>
+<p><strong>Step 4: The series.</strong> For <code class="language-math math-inline">0 \leq x &#x3C; 1</code> the geometric series gives <code class="language-math math-inline">\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)</code>. For <code class="language-math math-inline">x \geq 1</code> the terms <code class="language-math math-inline">x^n</code> do not tend to <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\sum_{n\geq 1} x^n</code> diverges. The formal check is <code>QOU.Observations.BraneTowerResolvent.brane_tower_q_laplacian_decay</code>, which proves items 1 and 2 in the coordinates <code class="language-math math-inline">c_k</code> (as inequalities between sums of squares) and item 3 mode by mode. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -90,6 +91,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the brane-tower convergence bound</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-brane-tower-q-laplacian-decay</li><li>papers/quantum-observable-universe/blocks/def-q-resolvent</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le</dd>
 <dt>text</dt><dd>brane-tower-q-laplacian-decay-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

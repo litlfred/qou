@@ -2,27 +2,27 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "448ef488105471ca493c235f4b1e2c18cd7fa1f5f8daa7d51a31afa1ed6dd8ed",
-    "entries": 11865,
-    "bytes": 89719304
+    "sha256": "8be270ad27bb929be6a57761b062b39b88b56b111fb0e6196af11adf2a07596e",
+    "entries": 11927,
+    "bytes": 90360787
   },
   "scopes": [
     {
       "id": "_platform",
       "kind": "platform",
       "path": "assets/js/search/_platform.json",
-      "entries": 26,
-      "bytes": 31472
+      "entries": 28,
+      "bytes": 32509
     },
     {
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 8961,
-      "bytes": 20376099,
+      "entries": 9021,
+      "bytes": 20540804,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 54863798
+        "bytes": 55251705
       }
     },
     {
@@ -44,10 +44,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 10996571,
+      "bytes": 11070172,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 32445407
+        "bytes": 32621355
       }
     },
     {
@@ -55,7 +55,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 266046
+      "bytes": 268191
     },
     {
       "id": "doc-ar-unital-groebner-bases",
@@ -90,10 +90,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 414,
-      "bytes": 11053535,
+      "bytes": 11135725,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 32669860
+        "bytes": 32829726
       }
     },
     {
@@ -101,7 +101,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 267944
+      "bytes": 270089
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -136,10 +136,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 10974716,
+      "bytes": 11053667,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 32807488
+        "bytes": 32904610
       }
     },
     {
@@ -147,7 +147,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 265910
+      "bytes": 268055
     },
     {
       "id": "doc-es-unital-groebner-bases",
@@ -182,10 +182,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 10982263,
+      "bytes": 11060579,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 32781323
+        "bytes": 32887193
       }
     },
     {
@@ -193,7 +193,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 266094
+      "bytes": 268239
     },
     {
       "id": "doc-fr-unital-groebner-bases",
@@ -228,10 +228,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11064888,
+      "bytes": 11132574,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 32454579
+        "bytes": 32629745
       }
     },
     {
@@ -239,7 +239,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 266935
+      "bytes": 269080
     },
     {
       "id": "doc-ru-unital-groebner-bases",
@@ -274,10 +274,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 10927146,
+      "bytes": 11009707,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 32381575
+        "bytes": 32571981
       }
     },
     {
@@ -285,7 +285,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 265120
+      "bytes": 267265
     },
     {
       "id": "doc-zh-unital-groebner-bases",

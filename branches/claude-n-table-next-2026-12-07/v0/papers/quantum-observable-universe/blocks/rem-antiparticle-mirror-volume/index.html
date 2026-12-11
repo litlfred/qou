@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:antiparticle-mirror-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-antiparticle-mirror-volume",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:antiparticle-mirror-volume",
+  "kind": "remark",
+  "title": "The mirror complement, the topological mass and the antilepton charge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+  "tags": [
+    "antiparticle",
+    "mirror",
+    "hyperbolic-volume",
+    "chirality"
+  ],
+  "text": "antiparticle-mirror-volume.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-antiparticle-mirror-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:antiparticle-mirror-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-antiparticle-mirror-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:antiparticle-mirror-volume">en/quantum-observable-universe/#rem:antiparticle-mirror-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The mirror complement, the topological mass and the antilepton charge.</strong> This remark collects two consequences of <a href="../../../../../en/quantum-observable-universe/#prop:antiparticle-crossing-reversal">crossing reversal</a> that are not part of its formal statement.</p>
+<p><strong>The mirror complement and the topological mass.</strong> The mirror operation need not preserve the knot type (the trefoil is chiral), but the complement of the mirror is homeomorphic to the original complement by an orientation-reversing map, so the hyperbolic volume is preserved. The topological mass of a particle equals that of its mirror, and so that of its antiparticle, whose closure is the mirror closure: <code class="language-math math-inline">m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) = m_{\mathrm{topological}}(\mathfrak{H})</code>. The volume statement is classical (Mostow–Prasad rigidity); the mass statement is conditional on <a href="../../../../../en/quantum-observable-universe/#conj:topological-mass-formula">the topological mass formula</a>, which is a conjecture.</p>
+<p><em>Argument.</em> A reflection of <code class="language-math math-inline">S^3</code> in a plane is an orientation-reversing homeomorphism carrying the closure of <code class="language-math math-inline">\beta</code> onto the closure of <code class="language-math math-inline">\beta^{\sigma}</code>, so the two link complements are homeomorphic. By Mostow–Prasad rigidity a complete hyperbolic structure on a finite-volume complement is unique, hence the two hyperbolic volumes are equal; when neither complement is hyperbolic both volumes are <code class="language-math math-inline">0</code>. The mirror link need not be isotopic to the original as an oriented link, since the trefoil is chiral, so what the mirror preserves is the complement up to homeomorphism and with it the volume. The topological mass is computed from the volume alone, as <code class="language-math math-inline">\mathrm{Vol}/\hbar_q^2</code> in <a href="../../../../../en/quantum-observable-universe/#conj:topological-mass-formula">the topological mass formula</a>, so it takes the same value on <code class="language-math math-inline">\mathfrak{H}</code> and <code class="language-math math-inline">\mathfrak{H}^{\sigma}</code>. The closure of the antiparticle is the mirror closure, so its topological mass agrees as well.</p>
+<p><strong>The electric charge of the antilepton.</strong> The quantity <code class="language-math math-inline">Q</code> in item 3 is the Coulomb channel of <a href="../../../../../en/quantum-observable-universe/#def:coulomb-charge">the Coulomb charge</a>, which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, <code class="language-math math-inline">(\sigma_0\sigma_1\sigma_0)^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>), so the mirror closes to the same link with its orientation reversed; this is the word of the antilepton. The sign of the antilepton's electric charge comes from the dual weights of the <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> map, which dualise the whole strand weight (weak isospin, baryon number and hypercharge together). Dualising weak isospin alone would give the positron charge <code class="language-math math-inline">0</code>. The electric charge itself lives on the module (<a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">what a lepton word carries</a>).</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/antiparticle-mirror-volume.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/antiparticle-mirror-volume.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:antiparticle-mirror-volume</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The mirror complement, the topological mass and the antilepton charge</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal</li><li>papers/quantum-observable-universe/blocks/conj-topological-mass-formula</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li><li>papers/quantum-observable-universe/blocks/def-coulomb-charge</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal</dd>
+<dt>tags</dt><dd><ul><li>antiparticle</li><li>mirror</li><li>hyperbolic-volume</li><li>chirality</li></ul></dd>
+<dt>text</dt><dd>antiparticle-mirror-volume.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

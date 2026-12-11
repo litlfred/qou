@@ -22,9 +22,9 @@
   ],
   "label": "prf:full-pole-structure-mass-trace",
   "kind": "proof",
-  "title": "Proof of Cyclotomic expansion of the cleared mass trace",
+  "title": "Proof sketch (the claim is a conjecture): Cyclotomic expansion of the cleared mass trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
+    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace"
   ],
   "text": "full-pole-structure-mass-trace-proof.md",
   "provenance": "authored"
@@ -69,7 +69,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-full-pole-structure-mass-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:full-pole-structure-mass-trace">en/quantum-observable-universe/#prf:full-pole-structure-mass-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Cyclotomic expansion of the cleared mass trace.</strong> <em>Part 1.</em> Induct on <code class="language-math math-inline">n</code>. On <code class="language-math math-inline">H_1(q) = R</code> the trace is <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>. For <code class="language-math math-inline">w \in S_{n+1} \setminus S_n</code> the coset decomposition gives <code class="language-math math-inline">T_w = T_u\,\sigma_n\,T_v</code> with <code class="language-math math-inline">u, v \in S_n</code>, so the Markov property and cyclicity give
+<p><span class="fa-block-kind">Proof</span> <strong>Proof sketch (the claim is a conjecture): Cyclotomic expansion of the cleared mass trace.</strong> <em>Part 1.</em> Induct on <code class="language-math math-inline">n</code>. On <code class="language-math math-inline">H_1(q) = R</code> the trace is <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>. For <code class="language-math math-inline">w \in S_{n+1} \setminus S_n</code> the coset decomposition gives <code class="language-math math-inline">T_w = T_u\,\sigma_n\,T_v</code> with <code class="language-math math-inline">u, v \in S_n</code>, so the Markov property and cyclicity give
 <code class="language-math math-inline">\mathrm{tr}_M(T_w) = z\,\mathrm{tr}_M(T_v T_u)</code>.
 The product <code class="language-math math-inline">T_v T_u</code> expands in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-su2-basis">standard basis</a> of <code class="language-math math-inline">H_n(q)</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[h]</code>, because the only relation used is <code class="language-math math-inline">\sigma_i^{2} = h\,\sigma_i + 1</code>. By induction each <code class="language-math math-inline">\mathrm{tr}_M(T_x)</code>, <code class="language-math math-inline">x \in S_n</code>, is a polynomial in <code class="language-math math-inline">z</code> of degree at most <code class="language-math math-inline">n-1</code> over <code class="language-math math-inline">\mathbb{Z}[h]</code>, so <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> has degree at most <code class="language-math math-inline">n</code>. For <code class="language-math math-inline">w \in S_n</code> the induction hypothesis applies directly. Since <code class="language-math math-inline">h \in \mathbb{Z}[q^{\pm 1}]</code> and <code class="language-math math-inline">(q^{2}+1)z = q^{3}</code>, multiplying by <code class="language-math math-inline">(q^{2}+1)^{n-1}</code> clears every denominator.</p>
 <p><em>Part 2.</em> <code class="language-math math-inline">\mathbb{Z}[q^{\pm1}] \subset \widehat{\mathbb{Z}[q]}</code> because <code class="language-math math-inline">q</code> is a unit there. Sequential division by <code class="language-math math-inline">(1 - q^{m+1})</code> produces the coefficients <code class="language-math math-inline">a_m</code> (<a href="../../../../../en/quantum-observable-universe/#cor:habiro-expansion-atomic">atomic Habiro expansion</a>, Step 2) <span class="cite" data-keys="habiro2004cyclotomic">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2004cyclotomic/">Habiro 2004</a>]</span>.</p>
@@ -94,7 +94,7 @@ The Habiro expansion converges in the <code class="language-math math-inline">q<
 modulo <code class="language-math math-inline">(q;q)_m</code> at every truncation order.</li>
 </ol>
 <p>Accordingly, the residue spectral sum
-(<a href="../../../../../en/quantum-observable-universe/#prop:gb-residue-spectral-sum">GB residue spectral sum</a>) serves as
+(<a href="../../../../../en/quantum-observable-universe/#conj:gb-residue-spectral-sum">GB residue spectral sum</a>) serves as
 the <strong>symbolic feeding lemma</strong> that produces the cyclotomic
 coefficients <code class="language-math math-inline">a_m</code> from the Wedderburn-stratum residues
 <code class="language-math math-inline">r_n^{(j)}</code> inside the Habiro ring, without claiming a global
@@ -108,8 +108,8 @@ coefficients <code class="language-math math-inline">a_m</code> from the Wedderb
 <dl>
 <dt>label</dt><dd>prf:full-pole-structure-mass-trace</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Cyclotomic expansion of the cleared mass trace</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace</dd>
+<dt>title</dt><dd>Proof sketch (the claim is a conjecture): Cyclotomic expansion of the cleared mass trace</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace</dd>
 <dt>text</dt><dd>full-pole-structure-mass-trace-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -73,20 +73,24 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <ol>
 <li><strong>The pre-<code class="language-math math-inline">\tau</code> object.</strong> By definition
 <code class="language-math math-inline">\mathrm{Vol}_q(\beta) = \mathrm{tr}_M(\beta)</code>. The
-<a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">cleared mass trace</a> writes it as a
+<a href="../../../../../en/quantum-observable-universe/#conj:full-pole-structure-mass-trace">cleared mass trace</a> writes it as a
 polynomial in <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[h]</code>,
 <code class="language-math math-inline">h = q - q^{-1}</code>. Since <code class="language-math math-inline">z</code> and <code class="language-math math-inline">h</code> lie in
-<code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}][(q^{2}+1)^{-1}]</code>, so does <code class="language-math math-inline">\mathrm{Vol}_q(\beta)</code>.
-No absolute value, logarithm or limit is used at this stage.</li>
+<code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}][(q^{2}+1)^{-1}]</code>, so does <code class="language-math math-inline">\mathrm{Vol}_q(\beta)</code>:
+that subring contains <code class="language-math math-inline">z = q^3 \cdot (q^2+1)^{-1}</code> (a product of a power of <code class="language-math math-inline">q</code>
+and the inverted element) and <code class="language-math math-inline">h = q - q^{-1}</code>, and a subring is closed under
+the sums and products that build a polynomial in <code class="language-math math-inline">z</code> with coefficients in
+<code class="language-math math-inline">\mathbb{Z}[h]</code>. No absolute value, logarithm or limit is used at this stage.
+The formal check is <code>QOU.Torsion.preTau_mem</code>.</li>
 <li><strong>The specialisation.</strong> <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> evaluates this element at
 <code class="language-math math-inline">q = q_0</code>, which is defined because <code class="language-math math-inline">q_0^{2} + 1 \neq 0</code>. Only then are the
 archimedean operations applied: the absolute value and, since <code class="language-math math-inline">\mathrm{Vol}_{q_0}(\beta)\neq0</code> by hypothesis, the logarithm give
 <code class="language-math math-inline">\Phi_1(\beta) = \ln\lvert\mathrm{Vol}_{q_0}(\beta)\rvert</code>, and dividing by
 <code class="language-math math-inline">\hbar_{q_0}^{2}</code> gives <code class="language-math math-inline">\mathfrak{m}_{\mathrm{alg}}(\beta)</code>.</li>
 </ol>
-<p>This proves the displayed identity, which is a definition of
-<code class="language-math math-inline">\mathfrak{m}_{\mathrm{alg}}</code> together with the claim that its only pre-<code class="language-math math-inline">\tau</code>
-input is algebraic. The tower terms <code class="language-math math-inline">\Phi_q(|\hat V_i|)</code> of the
+<p>For item 2, if <code class="language-math math-inline">\hbar_q^2</code> is a unit then multiplying <code class="language-math math-inline">\mathfrak{m}\,\hbar_q^{2} = \Phi_1</code> by its inverse gives <code class="language-math math-inline">\mathfrak{m} = \Phi_1 \hbar_q^{-2}</code>, and conversely; so the closed form is the only solution (<code>QOU.Torsion.algebraicMass_unique</code>). The displayed identity is thus a well-defined definition of
+<code class="language-math math-inline">\mathfrak{m}_{\mathrm{alg}}</code>, and item 1 says its only pre-<code class="language-math math-inline">\tau</code>
+input is algebraic. Both items are bundled in <code>QOU.Torsion.topological_mass_formula_algebraic</code>. The tower terms <code class="language-math math-inline">\Phi_q(|\hat V_i|)</code> of the
 <a href="../../../../../en/quantum-observable-universe/#conj:knot-mass-formula-unified">unified knot mass formula</a> are not used: they
 contain an absolute value and are themselves archimedean.</p>
 <p>The identification of <code class="language-math math-inline">\Phi_1(\beta)</code> with the hyperbolic volume

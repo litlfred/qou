@@ -22,14 +22,16 @@
   ],
   "label": "tbl:intro-gg-hadron-highlights",
   "kind": "table",
-  "title": "Highlights of the two-photon hadron and nuclear junction datum",
+  "title": "From two photons to nucleons and nuclei",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gamma-gamma-generates-particles",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
     "papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean",
     "papers/quantum-observable-universe/blocks/prose-master-atlas-calibration-jacobian",
     "papers/quantum-observable-universe/blocks/tbl-master-atlas-hadrons",
-    "papers/quantum-observable-universe/blocks/app-knot-periodic-table"
+    "papers/quantum-observable-universe/blocks/app-knot-periodic-table",
+    "papers/quantum-observable-universe/blocks/ex-nucleon-hecke-element-normal-form",
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
   ],
   "cites": [
     "references/codata2022",
@@ -86,91 +88,89 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights">en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights</a>.</p>
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
-<p><strong>Table 5.</strong> <em>Highlights of the two-photon hadron and nuclear junction datum</em> <a href="../../../../../en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights" class="block-anchor" aria-label="Link to Table 5" title="Link to Table 5"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
-<p>Numerical columns are evaluated at <code class="language-math math-inline">q_0^{(p)} = 1.1099785827513808\ldots</code>, fixed by the proton-to-electron mass ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> with <code class="language-math math-inline">h = q - q^{-1}</code> and Markov parameter <code class="language-math math-inline">z = q^3/(q^2 + 1)</code> (<a href="../../../../../en/quantum-observable-universe/#tbl:master-atlas-hadrons">hadron spectrum</a>; <a href="../../../../../en/quantum-observable-universe/#app:knot-periodic-table">reference atlas</a>).</p>
+<p><strong>Table 5.</strong> <em>From two photons to nucleons and nuclei</em> <a href="../../../../../en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights" class="block-anchor" aria-label="Link to Table 5" title="Link to Table 5"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<p>In this framework a particle is a braid: a word in the crossings <code class="language-math math-inline">\sigma_0, \sigma_1, \ldots</code> of a few strands, read in the Hecke algebra <code class="language-math math-inline">H_n(q)</code> of <code class="language-math math-inline">n</code>-strand braids. The table follows one chain. Two photons meet, their product contains a three-crossing word, that word closes into the proton and neutron, and two nucleons share a bond. For each object the table gives the braid it is built from, the number it produces at the proton-pinned value <code class="language-math math-inline">q_0^{(p)} = 1.1099785827513808\ldots</code>, and how much of that is proved. Throughout, <code class="language-math math-inline">h = q - q^{-1}</code> and the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> uses the parameter <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Sector / object</th>
-<th>Braid or Hecke datum</th>
-<th>Neutrality and positivity</th>
-<th>Invariant or comparison (<code class="language-math math-inline">q = q_0^{(p)}</code>)</th>
-<th>Selection status</th>
+<th>Object</th>
+<th>Built from</th>
+<th>What it gives at <code class="language-math math-inline">q_0^{(p)}</code></th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Chiral four-term photons <code class="language-math math-inline">\gamma_\pm</code></td>
-<td><code class="language-math math-inline">\gamma(0, 0, \pm q^{\pm 1}h) = \mathbf{1} \pm q^{\pm 1}h\,\sigma_0\sigma_1^{-1}</code></td>
-<td>Central <code class="language-math math-inline">\mathrm{U}(1)</code> neutral generator</td>
-<td><code class="language-math math-inline">\gamma_+\gamma_-</code> spans the six-element basis of <code class="language-math math-inline">H_3(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:gamma-gamma-generates-particles">pair production</a>)</td>
-<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N1</a>); weights derived from <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N2</a>; algebra proved</td>
+<td><strong>Photons</strong> <code class="language-math math-inline">\gamma_\pm</code>: the two light quanta, one of each handedness</td>
+<td><code class="language-math math-inline">\gamma_\pm = \mathbf{1} \pm q^{\pm 1}h\,\sigma_0\sigma_1^{-1}</code>, with no net charge</td>
+<td>The product <code class="language-math math-inline">\gamma_+\gamma_-</code> reaches every element of the six-element basis of <code class="language-math math-inline">H_3(q)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:gamma-gamma-generates-particles">pair production</a>)</td>
+<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N1</a>); weights derived from <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N2</a>; the algebra is proved</td>
 </tr>
 <tr>
-<td>Neutral pair-production step <code class="language-math math-inline">V</code></td>
-<td><code class="language-math math-inline">V = \sigma_0\sigma_1^{-1} = -h\sigma_0 + \sigma_0\sigma_1 \in H_3(q)</code></td>
-<td>Writhe <code class="language-math math-inline">0</code>; neutral crossing pair</td>
-<td>Gröbner normal-form net <code class="language-math math-inline">\approx +0.7909</code>; unconfined interior step (<code class="language-math math-inline">\chi_{(2,1)}(V) = -(1 + h^2) &#x3C; 0</code>); <code class="language-math math-inline">V^3</code> is the first confined power</td>
+<td><strong>Pair-production step</strong> <code class="language-math math-inline">V</code>: one crossing over and one under</td>
+<td><code class="language-math math-inline">V = \sigma_0\sigma_1^{-1} = -h\sigma_0 + \sigma_0\sigma_1</code>; its two crossings cancel in sign (writhe <code class="language-math math-inline">0</code>)</td>
+<td>Net <code class="language-math math-inline">\approx +0.7909</code>; <code class="language-math math-inline">V</code> alone fails the positivity test (<code class="language-math math-inline">\chi_{(2,1)}(V) = -(1 + h^2) &#x3C; 0</code>), and <code class="language-math math-inline">V^3</code> is its first power that passes</td>
 <td>Named choice (part of <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N1</a>); the Hecke identity is proved</td>
 </tr>
 <tr>
-<td>Two-photon Borromean core <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code></td>
-<td><code class="language-math math-inline">V^3 = (\sigma_0\sigma_1^{-1})^3</code> inside <code class="language-math math-inline">\gamma_+\gamma_-</code></td>
-<td>Whole-word linking neutral; Frobenius positive on <code class="language-math math-inline">(3), (2,1)</code></td>
-<td><code class="language-math math-inline">\mathrm{tr}_M(V^3) \approx 0.998562</code>; unique feasible neutral word up to <code class="language-math math-inline">10</code> crossings (<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>)</td>
-<td>Proved selection under <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N3</a> (<a href="../../../../../en/quantum-observable-universe/#thm:borromean-word-minimal">minimality</a>); neutrality proved</td>
+<td><strong>Borromean core</strong> <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>: three rings, no two linked, all three inseparable</td>
+<td><code class="language-math math-inline">V^3 = (\sigma_0\sigma_1^{-1})^3</code>, found inside <code class="language-math math-inline">\gamma_+\gamma_-</code></td>
+<td><code class="language-math math-inline">\mathrm{tr}_M(V^3) \approx 0.998562</code>; among neutral words of up to <code class="language-math math-inline">10</code> crossings it is the only one that passes (<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>)</td>
+<td>Selection proved under <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N3</a> (<a href="../../../../../en/quantum-observable-universe/#thm:borromean-word-minimal">minimality</a>); neutrality proved</td>
 </tr>
 <tr>
-<td>Typed nucleon normal forms (<code class="language-math math-inline">\mathfrak{p}, \mathfrak{n}</code>)</td>
-<td><code class="language-math math-inline">\mathcal{B}_3(\mathfrak{u}\mathfrak{u}\mathfrak{d})</code> and <code class="language-math math-inline">\mathcal{B}_3(\mathfrak{u}\mathfrak{d}\mathfrak{d})</code></td>
-<td>Colour-singlet <code class="language-math math-inline">B = 1</code> closure</td>
-<td><code class="language-math math-inline">\mathrm{net}(\mathfrak{p}) \approx +0.9991</code>, <code class="language-math math-inline">\mathrm{net}(\mathfrak{n}) \approx +0.8108</code> (<code class="language-math math-inline">\Delta\mathrm{net} \approx -0.1883</code>; <a href="../../../../../en/quantum-observable-universe/#rem:meson-to-proton-via-borromean">typed crossings</a>)</td>
-<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N4</a>); <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (modulus); <code class="language-math math-inline">\Delta m_{np}</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> (<code class="language-math math-inline">-1.333\%</code>)</td>
+<td><strong>Proton and neutron</strong> <code class="language-math math-inline">\mathfrak{p}, \mathfrak{n}</code></td>
+<td>The core with its strands labelled by quark flavour, <code class="language-math math-inline">\mathcal{B}_3(\mathfrak{u}\mathfrak{u}\mathfrak{d})</code> and <code class="language-math math-inline">\mathcal{B}_3(\mathfrak{u}\mathfrak{d}\mathfrak{d})</code>, closed to a colourless state with baryon number <code class="language-math math-inline">1</code></td>
+<td>Net <code class="language-math math-inline">\approx +0.9991</code> for <code class="language-math math-inline">\mathfrak{p}</code> and <code class="language-math math-inline">\approx +0.8108</code> for <code class="language-math math-inline">\mathfrak{n}</code>, a difference of <code class="language-math math-inline">\approx -0.1883</code> (<a href="../../../../../en/quantum-observable-universe/#rem:meson-to-proton-via-borromean">typed crossings</a>)</td>
+<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N4</a>); <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (modulus); <code class="language-math math-inline">\Delta m_{np}</code> is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> (<code class="language-math math-inline">-1.333\%</code>)</td>
 </tr>
 <tr>
-<td>Orthogonal <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> and strange fusion (<code class="language-math math-inline">\pi^\pm, K^\pm</code>)</td>
-<td><code class="language-math math-inline">\sigma_0^2 \in B_2</code> (Hopf class); <code class="language-math math-inline">(3,4)</code> fusion channel</td>
-<td><code class="language-math math-inline">B = 0</code> quark--antiquark closure</td>
-<td><code class="language-math math-inline">m_{\pi^\pm}</code> fixes meson scale; <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm} \approx 3.5371186</code> (<code class="language-math math-inline">51.4\;\mathrm{ppb}</code>, <code class="language-math math-inline">&#x3C; 0.002\,\sigma</code>; <a href="../../../../../en/quantum-observable-universe/#tbl:master-atlas-hadrons">hadron spectrum</a>)</td>
-<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N26</a>) for <a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a>; <code class="language-math math-inline">m_{\pi^\pm}</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (scale); <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm}</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><strong>Pion and kaon</strong> <code class="language-math math-inline">\pi^\pm, K^\pm</code>: quark–antiquark pairs (<a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a>)</td>
+<td>Two-strand word <code class="language-math math-inline">\sigma_0^2</code> (the Hopf link) with baryon number <code class="language-math math-inline">0</code>; the kaon uses the <code class="language-math math-inline">(3,4)</code> fusion channel</td>
+<td><code class="language-math math-inline">m_{\pi^\pm}</code> sets the meson scale; <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm} \approx 3.5371186</code> (<code class="language-math math-inline">51.4\;\mathrm{ppb}</code>, <code class="language-math math-inline">&#x3C; 0.002\,\sigma</code>; <a href="../../../../../en/quantum-observable-universe/#tbl:master-atlas-hadrons">hadron spectrum</a>)</td>
+<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N26</a>); <code class="language-math math-inline">m_{\pi^\pm}</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (scale); <code class="language-math math-inline">m_{K^\pm}/m_{\pi^\pm}</code> is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
 </tr>
 <tr>
-<td>Two-nucleon <code class="language-math math-inline">H_6(q)</code> junction and valence cap</td>
-<td><code class="language-math math-inline">V(k)^3 = (\sigma_k\sigma_{k+1}^{-1})^3</code>; at most <code class="language-math math-inline">3\lfloor A/2 \rfloor</code> pair bonds</td>
-<td>Unique Frobenius-positive interface bond; proper colouring</td>
-<td>Ruled trace deuteron bond <code class="language-math math-inline">6.84\;\mathrm{keV}</code> (<code class="language-math math-inline">-99.7\%</code>); pair-bond saturation <code class="language-math math-inline">4.293\;\mathrm{MeV}/A</code> (<code class="language-math math-inline">\approx 52\%</code> of heavy <code class="language-math math-inline">B/A</code>)</td>
-<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N11</a>); valence cap proved; nuclear binding magnitude <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-open">open</a></td>
+<td><strong>Two-nucleon bond</strong> (deuteron and heavier nuclei)</td>
+<td>The same step <code class="language-math math-inline">V</code> placed between neighbouring nucleons, <code class="language-math math-inline">V(k)^3 = (\sigma_k\sigma_{k+1}^{-1})^3</code> in <code class="language-math math-inline">H_6(q)</code>; a nucleus of <code class="language-math math-inline">A</code> nucleons has room for at most <code class="language-math math-inline">3\lfloor A/2 \rfloor</code> such bonds</td>
+<td>Deuteron bond <code class="language-math math-inline">6.84\;\mathrm{keV}</code> (<code class="language-math math-inline">-99.7\%</code>); with every bond filled, <code class="language-math math-inline">4.293\;\mathrm{MeV}</code> per nucleon (<code class="language-math math-inline">\approx 52\%</code> of the heavy-nucleus <code class="language-math math-inline">B/A</code>)</td>
+<td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N11</a>); the bond cap is proved; the size of nuclear binding is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-open">open</a></td>
 </tr>
 <tr>
-<td>Electron</td>
-<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code>, closing to the positive Hopf link (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>)</td>
-<td>—</td>
-<td><code class="language-math math-inline">m_e</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (scale)</td>
+<td><strong>Electron</strong></td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code>, which closes to the positive Hopf link (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>)</td>
+<td><code class="language-math math-inline">m_e</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a> (scale)</td>
 <td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N5</a>)</td>
 </tr>
 <tr>
-<td>Muon and tau</td>
-<td>the words of the <a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">lepton word ledger</a>; the tau is the <code class="language-math math-inline">T(2,6)</code> link class</td>
-<td>—</td>
+<td><strong>Muon and tau</strong></td>
+<td>The words of the <a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">lepton word ledger</a>; the tau is the <code class="language-math math-inline">T(2,6)</code> link class</td>
 <td>—</td>
 <td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N5</a>, lepton ladder)</td>
 </tr>
 <tr>
-<td>Neutrino</td>
-<td>the unknot (<a href="../../../../../en/quantum-observable-universe/#def:neutrino-knot">neutrino</a>)</td>
-<td>—</td>
+<td><strong>Neutrino</strong></td>
+<td>The unknot (<a href="../../../../../en/quantum-observable-universe/#def:neutrino-knot">neutrino</a>)</td>
 <td>—</td>
 <td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N8</a>)</td>
 </tr>
 <tr>
-<td>Up and down quarks</td>
-<td>unknot strands of the Borromean word (<a href="../../../../../en/quantum-observable-universe/#def:up-quark">up quark</a>; <a href="../../../../../en/quantum-observable-universe/#def:down-quark">down quark</a>)</td>
-<td>—</td>
+<td><strong>Up and down quarks</strong></td>
+<td>The unknotted strands of the Borromean word (<a href="../../../../../en/quantum-observable-universe/#def:up-quark">up quark</a>; <a href="../../../../../en/quantum-observable-universe/#def:down-quark">down quark</a>)</td>
 <td>—</td>
 <td>Named choice (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">N26</a>, one strand per constituent); the weight is the strand label of the <a href="../../../../../en/quantum-observable-universe/#def:labelled-mass-trace">labelled mass</a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Terms used in the table.</strong></p>
+<ul>
+<li><em>Net</em>: reduce the element to its normal form, a combination of the six basis braids of <code class="language-math math-inline">H_3(q)</code>, and add the six coefficients at <code class="language-math math-inline">q_0^{(p)}</code> (<a href="../../../../../en/quantum-observable-universe/#ex:nucleon-hecke-element-normal-form">normal form</a>).</li>
+<li><em>Positivity test</em>: the trace of the word restricted to each irreducible block labelled by the partitions <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(2,1)</code> must be non-negative. This is the confinement condition the framework uses to decide which words are stable.</li>
+<li><em>Writhe</em>: the number of over-crossings minus the number of under-crossings. A word with writhe <code class="language-math math-inline">0</code> carries no net twist.</li>
+<li><em>Calibration</em>: one of the three measured inputs (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code>, <code class="language-math math-inline">m_{\pi^\pm}</code>). Every other number in the table is computed, not fitted (<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>).</li>
+<li><em>Conditional</em>: the computation is done, but it rests on an assumption that is not yet proved.</li>
+<li><em>Selected</em>: the reading was chosen among candidates by comparison with the measured value, so its agreement is not a test.</li>
+</ul>
 </div>
 
 </section>
@@ -179,8 +179,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dl>
 <dt>label</dt><dd>tbl:intro-gg-hadron-highlights</dd>
 <dt>kind</dt><dd>table</dd>
-<dt>title</dt><dd>Highlights of the two-photon hadron and nuclear junction datum</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gamma-gamma-generates-particles</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li><li>papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean</li><li>papers/quantum-observable-universe/blocks/prose-master-atlas-calibration-jacobian</li><li>papers/quantum-observable-universe/blocks/tbl-master-atlas-hadrons</li><li>papers/quantum-observable-universe/blocks/app-knot-periodic-table</li></ul></dd>
+<dt>title</dt><dd>From two photons to nucleons and nuclei</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gamma-gamma-generates-particles</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li><li>papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean</li><li>papers/quantum-observable-universe/blocks/prose-master-atlas-calibration-jacobian</li><li>papers/quantum-observable-universe/blocks/tbl-master-atlas-hadrons</li><li>papers/quantum-observable-universe/blocks/app-knot-periodic-table</li><li>papers/quantum-observable-universe/blocks/ex-nucleon-hecke-element-normal-form</li><li>papers/quantum-observable-universe/blocks/rem-calibration-inputs</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/ame2020tables</li></ul></dd>
 <dt>tags</dt><dd><ul><li>introduction</li><li>hadrons</li><li>gamma-gamma</li><li>summary-table</li></ul></dd>
 <dt>text</dt><dd>intro-gg-hadron-highlights.md</dd>

@@ -85,15 +85,24 @@ Therefore <code class="language-math math-inline">xy - yx = 2(x \cdot y)</code> 
 (\mathbf{k},\mathbf{i})</code> gives the three stated brackets. Right-multiplication
 rather than left is what produces the <code class="language-math math-inline">+2</code> rather than <code class="language-math math-inline">-2</code>; the same
 computation with left multiplication yields the opposite sign.</p>
+<p>The split case runs the same computation with a different multiplication
+table. In the split quaternions <code class="language-math math-inline">\mathbf{i}^2 = -1</code> but <code class="language-math math-inline">\mathbf{j}^2 =
+\mathbf{k}^2 = +1</code>, with <code class="language-math math-inline">\mathbf{k} = \mathbf{i}\mathbf{j}</code>. The products
+<code class="language-math math-inline">\mathbf{i}\mathbf{j} = \mathbf{k}</code> and <code class="language-math math-inline">\mathbf{k}\mathbf{i} = \mathbf{j}</code>
+are unchanged, and the units still anticommute, so <code class="language-math math-inline">[M_i, M_j] = 2M_k</code> and
+<code class="language-math math-inline">[M_k, M_i] = 2M_j</code> as before. But <code class="language-math math-inline">\mathbf{j}\mathbf{k} =
+\mathbf{j}\mathbf{i}\mathbf{j} = -\mathbf{i}\mathbf{j}^2 = -\mathbf{i}</code>,
+so <code class="language-math math-inline">[M_j, M_k] = -2M_i</code>: the sign of <code class="language-math math-inline">\mathbf{j}^2</code> is the sign that flips.
+Evaluated at <code class="language-math math-inline">p = 1</code> the two brackets <code class="language-math math-inline">[M_j, M_k]</code> are <code class="language-math math-inline">-2\mathbf{i}</code> and
+<code class="language-math math-inline">+2\mathbf{i}</code>; their <code class="language-math math-inline">\mathbf{i}</code>-components differ by <code class="language-math math-inline">4</code>, which is non-zero
+when <code class="language-math math-inline">R</code> has characteristic zero, so the two are distinct.</p>
 <p>Nothing in the argument uses an ordering, a radical, or any other archimedean
 construct — only the quaternion multiplication table — so the statement holds
 over a generic commutative ring and specializes to <code class="language-math math-inline">\mathbb{H} =
-\mathrm{Quaternion}\,\mathbb{R}</code>, the local model of the cone at its smooth points. The
-bracket is therefore a statement about that model, not about the link
-<code class="language-math math-inline">UT(\Sigma_4)</code>, whose own triad is the split <code class="language-math math-inline">\mathfrak{sl}_2(\mathbb{R})</code>.
+\mathrm{Quaternion}\,\mathbb{R}</code>, the local model of the cone at its smooth points.
 <code class="language-math math-inline">\blacksquare</code></p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist-proof.md</a>.</p>

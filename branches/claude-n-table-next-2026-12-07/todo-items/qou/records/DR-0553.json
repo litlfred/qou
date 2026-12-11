@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0553",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "A term whose glossary entry is referenced in an external knowledge graph does not raise the \"used before defined\" warning",
+  "decides": "A term whose glossary entry is referenced in an external knowledge graph does not raise the \"used before defined\" warning",
+  "statement": "A term whose glossary entry is referenced in an external knowledge graph does not raise the \"used before defined\" warning.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "knowledge-graph",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L710",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L710",
+      "quote": "If a term is referenced in an external gloss frame, then it shouldn't trigger a warning."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11033",
+      "url": "https://github.com/litlfred/qou/pull/11033"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11035",
+      "url": "https://github.com/litlfred/qou/pull/11035"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 710"
+    }
+  ],
+  "summary": "A term whose glossary entry is referenced in an external knowledge graph does not raise the \"used before defined\" warning",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L710",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11033",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11035",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:transfer-matrix-level-independence",
+  "kind": "conjecture",
+  "title": "Transfer matrix level independence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hadron",
+    "vertex-operator",
+    "markov-trace",
+    "level-independence"
+  ],
+  "leanRef": "qou:QOU.transfer_matrix_level_independence_of_derived",
+  "text": "transfer-matrix-level-independence.md",
+  "leanSource": "transfer-matrix-level-independence.lean",
+  "provenance": "authored"
+}

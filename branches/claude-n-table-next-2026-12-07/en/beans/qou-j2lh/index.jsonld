@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-j2lh",
   "dcterms:title": "Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T18:00:00Z",
-  "dcterms:modified": "2026-12-11T18:00:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j2lh--exact-knot-match-and-snappy-seeding.md"
   },
-  "dcterms:description": "- `computations/intermediate_knot_detection.py` lines 69-137: nearest reference knot by float cosine similarity (`np.linalg.norm` x1080, `argmin`). The output is a label, but a float near-tie could flip it. Exact route: compare squared cosines as Fractions (or in Q(q) at the pinned q) and record the margin.\n- `computations/snappy_cusp_seeding.py`: not run in the triage (`snappy` not installed). Exact route: SnapPy verified shapes (interval Newton) or exact shape fields; to be confirmed by a runtime count once snappy is available.\n\n## Done when\n\nThe knot match is decided exactly with a recorded margin, and snappy_cusp_seeding is counted and moved to verified or exact shapes.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method."
+  "dcterms:description": "- `computations/intermediate_knot_detection.py` lines 69-137: nearest reference knot by float cosine similarity (`np.linalg.norm` x1080, `argmin`). The output is a label, but a float near-tie could flip it. Exact route: compare squared cosines as Fractions (or in Q(q) at the pinned q) and record the margin.\n- `computations/snappy_cusp_seeding.py`: not run in the triage (`snappy` not installed). Exact route: SnapPy verified shapes (interval Newton) or exact shape fields; to be confirmed by a runtime count once snappy is available.\n\n## Done when\n\nThe knot match is decided exactly with a recorded margin, and snappy_cusp_seeding is counted and moved to verified or exact shapes.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.\n\n## Progress (2026-12-11, PR 13585)\n\nintermediate_knot_detection: the knot label is certified. NFs are built in mpmath iv at 400 dps around the pin's exact q, and the winner's margin interval must exclude 0. All labels are unchanged; the smallest margin is 2.8e-4. Exact rationals do not finish for Ca-40. snappy_cusp_seeding is still open (snappy not installed in the cloud container)."
 }

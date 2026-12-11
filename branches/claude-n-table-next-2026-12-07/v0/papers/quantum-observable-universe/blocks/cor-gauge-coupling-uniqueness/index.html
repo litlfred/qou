@@ -33,7 +33,7 @@
     "central-idempotent",
     "no-other-alpha"
   ],
-  "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness_two_strand",
   "text": "gauge-coupling-uniqueness.md",
   "leanSource": "gauge-coupling-uniqueness.lean",
   "provenance": "authored"
@@ -78,7 +78,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:gauge-coupling-uniqueness">en/quantum-observable-universe/#cor:gauge-coupling-uniqueness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Corollary</span> <strong>Uniqueness of the scalar gauge coupling on <code class="language-math math-inline">A \otimes A</code>.</strong> <em>Any <code class="language-math math-inline">R</code>-linear, braid-invariant, scalar coupling <code class="language-math math-inline">A \otimes A \to \mathbf{1}</code> is a multiple of <code class="language-math math-inline">\mathrm{tr}_\tau(e_-) \cdot e_-</code>. Up to the global normalisation <code class="language-math math-inline">\lambda \in R</code>, exactly one non-trivial scalar coupling exists on the two-strand sector of <code class="language-math math-inline">\mathbf{C}</code>.</em></p>
+<p><span class="fa-block-kind">Corollary</span> <strong>Uniqueness of the scalar gauge coupling on <code class="language-math math-inline">A \otimes A</code>.</strong> <em>Let <code class="language-math math-inline">E = \mathrm{End}_{\mathbf{C}}(A \otimes A)</code>, which by <a href="../../../../../en/quantum-observable-universe/#thm:em-spectral-completeness">two-strand spectral completeness</a> is free of rank two over <code class="language-math math-inline">R</code> on the central idempotents <code class="language-math math-inline">e_+, e_-</code>, and assume that <code class="language-math math-inline">\mathrm{tr}_\tau(e_-)</code> is a unit of <code class="language-math math-inline">R</code>. Any <code class="language-math math-inline">R</code>-linear, braid-invariant, scalar coupling <code class="language-math math-inline">\phi \colon E \to R</code> that vanishes on the symmetric summand <code class="language-math math-inline">e_+ E</code> is a multiple of <code class="language-math math-inline">\mathrm{tr}_\tau(e_-) \cdot e_-</code>, read as the functional <code class="language-math math-inline">x_+ e_+ + x_- e_- \mapsto \mathrm{tr}_\tau(e_-)\,x_-</code>: precisely, <code class="language-math math-inline">\phi = \lambda \cdot \mathrm{tr}_\tau(e_-) \cdot e_-</code> with <code class="language-math math-inline">\lambda = \phi(e_-)\,\mathrm{tr}_\tau(e_-)^{-1}</code>, and this <code class="language-math math-inline">\lambda \in R</code> is unique. Up to the global normalisation <code class="language-math math-inline">\lambda</code>, exactly one non-trivial scalar coupling of this kind exists on the two-strand sector of <code class="language-math math-inline">\mathbf{C}</code>.</em></p>
+<p>The two hypotheses are what the argument needs: vanishing on <code class="language-math math-inline">e_+ E</code> expresses that a scalar coupling sees only a trivial summand, and <code class="language-math math-inline">V_+</code> is not trivial; invertibility of <code class="language-math math-inline">\mathrm{tr}_\tau(e_-)</code> makes the reference coupling a basis of the coupling space rather than merely an element of it.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -91,7 +92,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>title</dt><dd>Uniqueness of the scalar gauge coupling on $A \otimes A$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-em-spectral-completeness</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>gauge-coupling</li><li>singlet</li><li>central-idempotent</li><li>no-other-alpha</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.gauge_coupling_uniqueness</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.gauge_coupling_uniqueness_two_strand</dd>
 <dt>text</dt><dd>gauge-coupling-uniqueness.md</dd>
 <dt>leanSource</dt><dd>gauge-coupling-uniqueness.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -24,9 +24,10 @@
   "kind": "proof",
   "title": "Proof of the pair Skein nucleon identities",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-terminal-resolution",
+    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula"
   ],
+  "leanRef": "qou:QOU.MassTheory.PairSkeinNucleon.terminal_resolution",
   "text": "terminal-resolution-proof.md",
   "provenance": "authored"
 }
@@ -70,7 +71,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-terminal-resolution</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:terminal-resolution">en/quantum-observable-universe/#prf:terminal-resolution</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pair Skein nucleon identities.</strong> Write <code class="language-math math-inline">w_+ = q^3/(q^2+1)</code> and <code class="language-math math-inline">w_- = q^{-1}/(q^2+1)</code> for the two crossing weights of the <a href="../../../../../en/quantum-observable-universe/#lem:pair-skein-mass-formula">pair Skein mass formula</a>, so that <code class="language-math math-inline">\mathcal{S}_{ab} = w_+\mu_a + w_-\mu_b</code> and <code class="language-math math-inline">w_+ + w_- = \kappa</code>. Substituting into the two nucleon sums gives</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pair Skein nucleon identities.</strong> The idea is that both nucleon masses are linear in the two dressed quark masses, with coefficients built from the two crossing weights. The cross term <code class="language-math math-inline">\mathcal{S}_{\mathfrak{u}\mathfrak{d}}</code> enters both nucleons twice, so it cancels in the difference, which gives (i). For (ii), a linear map of the plane is a bijection exactly when its determinant is invertible, and here the determinant is <code class="language-math math-inline">3\kappa^2</code>.</p>
+<p>Write <code class="language-math math-inline">w_+ = q^3/(q^2+1)</code> and <code class="language-math math-inline">w_- = q^{-1}/(q^2+1)</code> for the two crossing weights of the <a href="../../../../../en/quantum-observable-universe/#lem:pair-skein-mass-formula">pair Skein mass formula</a>, so that <code class="language-math math-inline">\mathcal{S}_{ab} = w_+\mu_a + w_-\mu_b</code> and <code class="language-math math-inline">w_+ + w_- = \kappa</code>. Substituting into the two nucleon sums gives</p>
 <pre><code class="language-math math-display">  m_p = (3w_+ + w_-)\,\mu_{\mathfrak{u}} + 2w_-\,\mu_{\mathfrak{d}},
   \qquad
   m_n = 2w_+\,\mu_{\mathfrak{u}} + (w_+ + 3w_-)\,\mu_{\mathfrak{d}}.</code></pre>
@@ -85,6 +87,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   \qquad
   \mu_{\mathfrak{d}} = \frac{(3w_+ + w_-)\,m_n - 2w_+\,m_p}{3\kappa^2}.</code></pre>
 <p>Substituting these into the linear form returns <code class="language-math math-inline">(m_p, m_n)</code>, and substituting the linear form into these returns <code class="language-math math-inline">(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}})</code>, so the map is a bijection. Both parts are identities in <code class="language-math math-inline">q</code>; no value of <code class="language-math math-inline">q</code> and no measured mass is used. <code class="language-math math-inline">\square</code></p>
+<p>In Lean, <code>QOU.MassTheory.PairSkeinNucleon</code> proves (i) as <code>neutron_sub_proton</code>, the linear forms as <code>proton_linear</code> and <code>neutron_linear</code>, the determinant as <code>det_eq</code>, the inverse formulas as <code>up_eq</code> and <code>down_eq</code>, and the bijection as <code>injective</code> and <code>surjective</code>, collected in <code>terminal_resolution</code>, over any field.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 
@@ -95,7 +98,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>prf:terminal-resolution</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the pair Skein nucleon identities</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-terminal-resolution</li><li>papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.PairSkeinNucleon.terminal_resolution</dd>
 <dt>text</dt><dd>terminal-resolution-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

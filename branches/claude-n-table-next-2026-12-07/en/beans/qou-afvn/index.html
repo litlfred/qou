@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-afvn",
   "dcterms:title": "master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)",
   "schema:additionalType": "bug",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-11T18:10:00Z",
-  "dcterms:modified": "2026-12-11T18:10:00Z",
+  "dcterms:modified": "2026-12-11T19:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afvn--master-atlas-render-markdown-is-stale-it-reverts.md"
   },
-  "dcterms:description": "Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-zl0p.\n\n`python3 computations/master_atlas_jacobian_80dps.py --render-markdown` rewrites the five Annex A tables (`folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-{particles,hadrons,decays,nuclides-summary,molecules}.md`) from templates that main has since edited by hand. Running it on main d3a3c08 / f42d66e reverts owner-ruled content, for example:\n- \"aether\" goes back to \"substrate\" (owner ruling: *aether*, not substrate);\n- the `:refterm[...]` links are lost;\n- the muon row goes back to \"Cinquefoil T(2,5) carrier\" from sigma_0^4 sigma_1^-1 / T(2,4);\n- the tau row goes back to *Open* from the Koide derived row;\n- the electron goes back to \"2W scale\" from \"2(W ⊗ sgn)\".\n24 lines change across the 5 files. Nobody should run `--render-markdown` until this is fixed. The witness path (no flag) is safe.\n\nFix: either port the hand edits back into `render_annex_a_tables` / `scrub_registry_markdown`, or retire the renderer to fsh-guts and let the tables read only `:val[...]` values (they already do for the numbers). This is the owner's call: put it on a card.\n\nDone when: `--render-markdown` on main produces no diff, or the flag is retired."
+  "dcterms:description": "Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-zl0p.\n\n`python3 computations/master_atlas_jacobian_80dps.py --render-markdown` rewrites the five Annex A tables (`folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-{particles,hadrons,decays,nuclides-summary,molecules}.md`) from templates that main has since edited by hand. Running it on main d3a3c08 / f42d66e reverts owner-ruled content, for example:\n- \"aether\" goes back to \"substrate\" (owner ruling: *aether*, not substrate);\n- the `:refterm[...]` links are lost;\n- the muon row goes back to \"Cinquefoil T(2,5) carrier\" from sigma_0^4 sigma_1^-1 / T(2,4);\n- the tau row goes back to *Open* from the Koide derived row;\n- the electron goes back to \"2W scale\" from \"2(W ⊗ sgn)\".\n24 lines change across the 5 files. Nobody should run `--render-markdown` until this is fixed. The witness path (no flag) is safe.\n\nFix: either port the hand edits back into `render_annex_a_tables` / `scrub_registry_markdown`, or retire the renderer to fsh-guts and let the tables read only `:val[...]` values (they already do for the numbers). This is the owner's call: put it on a card.\n\nDone when: `--render-markdown` on main produces no diff, or the flag is retired.\n\nClaimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner: 'do all. launch sibling'."
 }
 </script>
 <style>
@@ -1192,14 +1192,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-afvn</span>
     <span class="bb-pill is-type is-bug">bug</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-high">priority: high</span>
   </div>
   <h1>master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T18:10:00Z">2026-12-11 18:10 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T18:10:00Z">2026-12-11 18:10 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T19:55:00Z">2026-12-11 19:55 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afvn--master-atlas-render-markdown-is-stale-it-reverts.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-afvn--master-atlas-render-markdown-is-stale-it-reverts.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,12 +1209,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-afvn</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T18:10:00Z">2026-12-11 18:10 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T18:10:00Z">2026-12-11 18:10 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T19:55:00Z">2026-12-11 19:55 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1240,6 +1240,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </ul>
 <p>Fix: either port the hand edits back into <code>render_annex_a_tables</code> / <code>scrub_registry_markdown</code>, or retire the renderer to fsh-guts and let the tables read only <code>:val[...]</code> values (they already do for the numbers). This is the owner's call: put it on a card.</p>
 <p>Done when: <code>--render-markdown</code> on main produces no diff, or the flag is retired.</p>
+<p>Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch <code>claude/sleepy-sagan-34c977</code>, via a background sibling. Owner: 'do all. launch sibling'.</p>
 
 
 </section>

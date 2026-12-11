@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ctx",
+  "dcterms:title": "Prove or refute conj:qbeta-toroidal-harmonics-basis (continuum limit of the Habiro trefoil trace governed by toroidal harmonics P_{n-1/2}^m)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T21:00:00Z",
+  "dcterms:modified": "2026-12-11T21:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ctx--qbeta-toroidal-harmonics-basis-conjecture.md"
+  },
+  "dcterms:description": "Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:qbeta-toroidal-harmonics-basis is now conj:qbeta-toroidal-harmonics-basis. Its own proof sketch said none of its three steps is proved (span of toroidal harmonics, mode projection, Liouville-Green reduction with c_4 = 2, C = -22 stated not derived) and it had no Lean. The block is not wired into the chapter manifest (c_k claims are convention-C-frame pending qou-cds1).\n\n## Done when\n\nA derivation of the toroidal-harmonic expansion from the Habiro trace and of the constants c_4, C, with a non-vacuous Lean statement, or a refutation; then decide wiring after qou-cds1."
+}

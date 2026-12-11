@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/decision-log.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-next-2026-12-07",
+    "sha": "0cdb1942a1dd57fe93a84c864d2f7093cc9077e9",
+    "pr": "claude/n-table-next-2026-12-07",
+    "run": "48857195560"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/decision-log",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "decision-log",
+      "title": "Decision log (qou)",
+      "description": "\"qou's use of the cat-harness decision-log skill: every decision (an owner tap, an owner instruction, a gate verdict, an agent's choice inside a grant) becomes a decision-record/1.0.0 file in decisions/records/, open and closed items in one list, viewed at decisions/index.html. Use when a card is answered, a ruling is given, a decision is relayed, a research thread starts, work heads for publication, or a PR enacts a decision.\"",
+      "instructionsPath": "skills/local/decision-log.md",
+      "instructionLines": 77,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
