@@ -61,10 +61,31 @@ VENDORED_SNAPSHOT_DATE = "2026-05-23"
 
 # ── Precision-safe literal loader ───────────────────────────────────
 
+#: The exact source decimal of every constant parsed here (and by `codata_constants`),
+#: keyed by the parsed mpf's exact binary value (bean qou-sdx10). The mpf itself
+#: depends on the precision active at import (`max(50, mp.dps)`), so a certified
+#: consumer reads the published decimal through `source_fraction` instead.
+SOURCE_DECIMALS: dict = {}
+
+
+def register_source(value: _mp.mpf, exact) -> _mp.mpf:
+    """Record `exact` (a decimal string or Fraction) as the source of `value`."""
+    from fractions import Fraction
+    SOURCE_DECIMALS[value._mpf_] = Fraction(exact)
+    return value
+
+
+def source_fraction(value):
+    """The exact source decimal (Fraction) of a constant parsed by these modules, or
+    None when `value` is not one of them."""
+    key = getattr(value, "_mpf_", None)
+    return SOURCE_DECIMALS.get(key) if key is not None else None
+
+
 def _load_mpf(literal: str) -> _mp.mpf:
     """Parse a decimal literal at ≥50 dps regardless of caller state."""
     with _mp.workdps(max(50, _mp.mp.dps)):
-        return +_mp.mpf(literal)
+        return register_source(+_mp.mpf(literal), literal)
 
 
 # ── Electron mass ───────────────────────────────────────────────────

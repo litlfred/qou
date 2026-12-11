@@ -2,7 +2,7 @@ The $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H
 
 ## Statement
 
-*Let $q > 1$ be real, $h = q - q^{-1}$, and let $a = -h/2$ and $b = -3(q^2-1)(q^2+1)^2/(4q^3)$ be the proton and neutron channel sums of the [spectator normalisation](#def:spectator-normalization). Assume that the tritium $Q$-value is the branching configuration sum at $(Z, N) = (1, 2)$ times $m_e$, $Q = a\,b\,(a - b)\,m_e$, which is the [parity offset](#rem:positron-correction) identification $Q = (\Sigma_{\mathrm{char}} + \delta_A)\,m_e$ with $\delta_3 = 0$, a modelling input. Then*
+*Let $q > 1$ be real, $h = q - q^{-1}$, and let $a = -h/2$ and $b = -3(q^2-1)(q^2+1)^2/(4q^3)$ be the proton and neutron channel sums of the [spectator normalisation](#def:spectator-normalization). Assume that the tritium $Q$-value is the branching configuration sum at $(Z, N) = (1, 2)$ times $m_e$, $Q = a\,b\,(a - b)\,m_e$, which is the [parity offset](#rem:positron-correction) identification $Q = (\Sigma_{\mathrm{char}} + \delta_A)\,m_e$ with $\delta_3 = 0$, a modelling input that is not derived (tracked in bean `qou-ue9e`). Then*
 
 $$
   Q({}^3\mathrm{H} \to {}^3\mathrm{He})

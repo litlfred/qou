@@ -14,7 +14,7 @@ export default theorem({
     "topological-invariant",
   ],
   lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
-    validation: "not_checked",
+    validation: "validated",
   },
   uses: [
     "unital-groebner-bases:thm:ugb-main",
@@ -22,16 +22,17 @@ export default theorem({
     "def:habiro-ring",
     "def:archimedean-realization-functor",
   ],
+  cites: ["bergman1978"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-11",
-      body: "lean.ref now points to the theorem groebner_shirshov_energy_statement, which bundles items 1-5: length-preserving rewrites of an isolated monomial leave E unchanged, telescoping with equal totals for paths with the same end, the single Hecke step formula and a lowering example, the skein and Markov evaluations, and the short-model beta-decay difference. Confluence itself is the cited unital-groebner-bases main theorem. The aether-value and 11-letter-model observations moved to rem:groebner-shirshov-energy-scope (standing rule 3).",
+      body: "Merge with main (2026-12-11): statement items 1-2 and the Lean bundle groebner_shirshov_energy_statement are main's (owner card 2026-12-07: item 1 for terms isolated in xi, with the merge counterexample; item 2 given a common endpoint, confluence cited). From the drain branch: the aether-value and 11-letter-model observations moved to rem:groebner-shirshov-energy-scope (standing rule 3), and the narrative proof explains each item.",
     },
     {
       kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration groebner_shirshov_energy is a definition, and the same file proves telescoping along a path (energyPath_telescopes), the single-step change (heckeStep_energy_change) and that a Hecke step can lower $E$; confluence of the Bokut--Shiao rules, and that only Hecke steps change $E$ for actual reductions, are not formalised.",
+      date: "2026-12-07",
+      body: "Updated 2026-12-07 (owner card, Lean-backing pass): the ref `groebner_shirshov_energy_statement` proves Part 1 for isolated terms, Part 2 with confluence as a hypothesis (cited, bergman1978), Parts 3 and 4, and the short-model β-decay difference; `lengthPreserving_step_can_change_energy_on_merge` proves the merge counterexample that narrowed Part 1.",
     },
     {
       kind: "caveat",

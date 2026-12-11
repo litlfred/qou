@@ -63,44 +63,73 @@ warnings.filterwarnings("ignore")
 import mpmath as mp  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS + 10  # guard digits
+#: Arb working precision (bits). No mpmath working precision is set: every number in
+#: this ledger is a certified Arb ball (bean qou-sdx10), and each string is emitted
+#: at DPS digits only when the whole ball rounds to it (`certified_cut.nstr`).
+PREC = 400
 
-from q_parameter import (  # noqa: E402
-    Q_50_DIGIT_STR, q_at, q_muon_at, vol_4_1_at,
-)
+from flint import arb, ctx, fmpq  # noqa: E402
+
+from fractions import Fraction  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.exact import q0_ball, q_muon_ball, vol_4_1_ball  # noqa: E402
+import certified_cut  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV,
     M_P_MEV_VALIDATION, M_N_MEV_VALIDATION, M_D_MEV_VALIDATION,
     M_MU_MEV_VALIDATION,
     AME_B_DEUTERON_MEV_VALIDATION,
 )
-from knot_volumes import VOL_6_2_MPF  # noqa: E402
+from knot_volumes import VOL_6_2_MPF  # noqa: E402,F401  (the source; the ball is _vol_6_2_ball)
 from witness_base import WitnessBuilder  # noqa: E402
 
 from m_p_substrate_identity_50dps import F_Bor  # noqa: E402
-from derived_masses import q_beta_kashiwara_n2_mev  # noqa: E402
+from derived_masses import q_beta_kashiwara_n2_ball  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from closed_form_tau_M import (  # noqa: E402
     compute_tau_M_nucleon_H3, closed_form_tau_M, markov_z, hecke_h,
 )
-from per_braid_tower import deuteron_tower  # noqa: E402
-from borromean_binding_recompute import borromean_binding  # noqa: E402
-from binding_canonical import binding_canonical  # noqa: E402
+from per_braid_tower import deuteron_tower_ball  # noqa: E402
+from borromean_binding_recompute import borromean_binding_legacy_ball  # noqa: E402
+from binding_canonical import binding_canonical_transfer_ball  # noqa: E402
 
 
-def rel(pred: mp.mpf, ref: mp.mpf) -> mp.mpf:
-    return (mp.mpf(pred) - mp.mpf(ref)) / mp.mpf(ref)
+def _q(x) -> arb:
+    """A source value (mpf, int, decimal string) read as the rational it is, as a ball."""
+    f = Fraction(x) if isinstance(x, str) else certified_cut.src(x)
+    return arb(fmpq(f.numerator, f.denominator))
 
 
-def ppb(x: mp.mpf) -> str:
+def _vol_6_2_ball() -> arb:
+    """Vol(6₂) from the SnapPy 51-digit string in `knot_volumes._vol_6_2`, with a
+    radius of one unit in its last digit (SnapPy's value is not interval-certified)."""
+    import knot_volumes
+    import inspect
+    import re
+    src = inspect.getsource(knot_volumes._vol_6_2)
+    digits = re.search(r'_SNAPPY_HP_50 = "([0-9.]+)"', src).group(1)
+    ulp = Fraction(1, 10 ** (len(digits.split(".")[1])))
+    b = _q(digits)
+    return arb(b.mid(), arb(fmpq(ulp.numerator, ulp.denominator)))
+
+
+#: (field digits requested, digits certified) for every string the ball could not
+#: certify at the requested width; reported in the witness, never widened away.
+UNCERTIFIED: list = []
+
+
+def rel(pred, ref):
+    return (pred - ref) / ref
+
+
+def ppb(x) -> str:
     """Serialize a relative quantity in ppb.
 
-    NOT `float(...)`: the arithmetic upstream is `mp.mpf` at DPS+10 guard
-    digits, so a float64 cast at the write truncates ~45 determined digits
-    (AGENTS.md NO-FLOAT64; drained 2026-09-13). Rendered at `DPS` via
-    `q_str`, i.e. the guard digits are dropped rather than published.
+    NOT `float(...)`: a float64 cast at the write truncates ~45 determined
+    digits (AGENTS.md NO-FLOAT64; drained 2026-09-13). Rendered at `DPS`
+    via `q_str`, which emits only certified digits.
     """
-    return q_str(x * mp.mpf(10) ** 9)
+    return q_str(x * 10 ** 9)
 
 
 # ---------------------------------------------------------------- S0
@@ -115,10 +144,10 @@ def stage0_q_pin() -> dict:
     reparametrized). Consequence: the μ–p anchor tension in q-space is
     the documented ~11.5 ppb (≈ ×21 sensitivity ⇒ ~242 ppb on masses;
     the AGENTS m_μ-prediction narrative is CURRENT)."""
-    vol41 = vol_4_1_at(DPS)
-    q_p = q_at(DPS)          # proton anchor  (phys-obs precision layer)
-    q_mu = q_muon_at(DPS)    # muon anchor    (canonical CAL-2 proxy)
-    pinned = mp.mpf(Q_50_DIGIT_STR)
+    vol41 = vol_4_1_ball(PREC)
+    q_p = +q0_ball(PREC)       # proton anchor (certified ball of the cut q_at solves)
+    q_mu = +q_muon_ball(PREC)  # muon anchor   (canonical CAL-2 proxy)
+    pinned = _q(Q_50_DIGIT_STR)
     tension = rel(q_mu, q_p)
     return {
         "vol_4_1": q_str(vol41),
@@ -138,8 +167,24 @@ def stage0_q_pin() -> dict:
     }
 
 
-def q_str(x: mp.mpf, digits: int = DPS) -> str:
-    return mp.nstr(x, digits)
+def q_str(x, digits: int = DPS) -> str:
+    """`mp.nstr(x, digits)` of the value, emitted only when the ball certifies it.
+
+    A ball too wide for `digits` is printed at the most digits it does certify, and
+    the shortfall is recorded in UNCERTIFIED (a P1 finding of the sdx10
+    preregistration, not something to widen away)."""
+    try:
+        return certified_cut.nstr(x, digits, dps=DPS + 10)
+    except ArithmeticError:
+        for n in range(digits - 1, 0, -1):
+            try:
+                out = certified_cut.nstr(x, n, dps=DPS + 10)
+            except ArithmeticError:
+                continue
+            UNCERTIFIED.append({"digits_requested": digits, "digits_certified": n,
+                                "value": out})
+            return out
+        raise
 
 
 # ---------------------------------------------------------------- S1
@@ -158,7 +203,7 @@ PRODUCTION_BLOCKS = (
 )
 
 
-def stage1_gamma_gamma(q: mp.mpf) -> dict:
+def stage1_gamma_gamma(q) -> dict:
     """γγ production entry — structural stage.
 
     Chain (content-block backed):  3(γγ) → 3(qq̄) → (q₁,q₂,q₃)
@@ -191,16 +236,16 @@ def stage1_gamma_gamma(q: mp.mpf) -> dict:
 
 
 # ---------------------------------------------------------------- S2
-def habiro_ratio(q: mp.mpf, c4: mp.mpf) -> mp.mpf:
+def habiro_ratio(q, c4):
     """s5bb Habiro 4-loop correction (1+c₄u⁴)(1+4u⁵)(1−29u⁶),
     u = b·ℏ_q², b = √((q⁴+q²+1)/(q²+1)²)."""
     hbar_q_sq = ((q - 1) / q) ** 2
-    b_val = mp.sqrt((q ** 4 + q ** 2 + 1) / (q ** 2 + 1) ** 2)
+    b_val = ((q ** 4 + q ** 2 + 1) / (q ** 2 + 1) ** 2).sqrt()
     u = b_val * hbar_q_sq
     return (1 + c4 * u ** 4) * (1 + 4 * u ** 5) * (1 - 29 * u ** 6)
 
 
-def nucleon_masses_at(q: mp.mpf) -> dict:
+def nucleon_masses_at(q) -> dict:
     """Nucleon masses via the muon-anchored Hecke energy, recomputed
     live at q. Headline = the BARE (raw-pin) identity — the canonical
     form per the owner ruling 2026-07-03 (fitted habiro tower stripped
@@ -208,15 +253,15 @@ def nucleon_masses_at(q: mp.mpf) -> dict:
     4143/90) are reported as FIT-TIER diagnostics: at the raw pin they
     miss CODATA m_p by ~+242 ppb, which IS the μ–p tension
     reparametrized (PR #3280 pin-offset linearity)."""
-    m_e = mp.mpf(str(M_E_MEV))
-    vol41 = vol_4_1_at(DPS)
+    m_e = _q(M_E_MEV)
+    vol41 = vol_4_1_ball(PREC)
     hbar_q_sq = ((q - 1) / q) ** 2
     m_mu = m_e * vol41 / hbar_q_sq
     fbor = F_Bor(q)
     m_p_bare = 2 * (m_mu * fbor - 6 * m_e)
-    m_p_pin46 = m_p_bare * habiro_ratio(q, mp.mpf(46))
-    m_p_prod = m_p_bare * habiro_ratio(q, mp.mpf(4143) / 90)
-    q_beta = q_beta_kashiwara_n2_mev()   # evaluated at the canonical pin
+    m_p_pin46 = m_p_bare * habiro_ratio(q, arb(46))
+    m_p_prod = m_p_bare * habiro_ratio(q, arb(fmpq(4143, 90)))
+    q_beta = q_beta_kashiwara_n2_ball(PREC)   # evaluated at the canonical pin
     m_n = m_p_bare + q_beta + m_e
     return {"m_mu": m_mu, "F_Bor": fbor,
             "m_p": m_p_bare, "m_p_bare": m_p_bare,
@@ -224,7 +269,7 @@ def nucleon_masses_at(q: mp.mpf) -> dict:
             "m_n": m_n, "Q_beta": q_beta}
 
 
-def stage2_nucleons(q_p: mp.mpf, q_mu: mp.mpf) -> dict:
+def stage2_nucleons(q_p, q_mu) -> dict:
     out = {}
     for label, q in (("proton_anchor", q_p), ("muon_anchor", q_mu)):
         r = nucleon_masses_at(q)
@@ -235,13 +280,13 @@ def stage2_nucleons(q_p: mp.mpf, q_mu: mp.mpf) -> dict:
             "m_n_MeV": q_str(r["m_n"], 20),
             "Q_beta_MeV": q_str(r["Q_beta"], 20),
             "F_Bor": q_str(r["F_Bor"], 20),
-            "err_m_mu_ppb": ppb(rel(r["m_mu"], M_MU_MEV_VALIDATION)),
-            "err_m_p_bare_ppb": ppb(rel(r["m_p_bare"], M_P_MEV_VALIDATION)),
-            "err_m_p_pin46_ppb": ppb(rel(r["m_p_pin46"], M_P_MEV_VALIDATION)),
+            "err_m_mu_ppb": ppb(rel(r["m_mu"], _q(M_MU_MEV_VALIDATION))),
+            "err_m_p_bare_ppb": ppb(rel(r["m_p_bare"], _q(M_P_MEV_VALIDATION))),
+            "err_m_p_pin46_ppb": ppb(rel(r["m_p_pin46"], _q(M_P_MEV_VALIDATION))),
             "err_m_p_habiro_prod_ppb":
-                ppb(rel(r["m_p_habiro_prod"], M_P_MEV_VALIDATION)),
-            "err_m_p_ppb": ppb(rel(r["m_p"], M_P_MEV_VALIDATION)),
-            "err_m_n_ppb": ppb(rel(r["m_n"], M_N_MEV_VALIDATION)),
+                ppb(rel(r["m_p_habiro_prod"], _q(M_P_MEV_VALIDATION))),
+            "err_m_p_ppb": ppb(rel(r["m_p"], _q(M_P_MEV_VALIDATION))),
+            "err_m_n_ppb": ppb(rel(r["m_n"], _q(M_N_MEV_VALIDATION))),
             "_raw": r,
         }
     out["mismatch_flags"] = [
@@ -256,12 +301,13 @@ def stage2_nucleons(q_p: mp.mpf, q_mu: mp.mpf) -> dict:
 
 
 # ---------------------------------------------------------------- S3
-def stage3_trace(q: mp.mpf) -> dict:
+def stage3_trace(q) -> dict:
     """Deuteron H₆ Markov trace, two independent routes + conventions."""
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=DPS)
-    ta, tf = mp.mpf(ta), mp.mpf(tf)
-    tau_p = compute_tau_M_nucleon_H3("p", q, dps=DPS)
-    tau_n = compute_tau_M_nucleon_H3("n", q, dps=DPS)
+    # the transfer route evaluates χ at the pinned 50-digit q (as its mpf route
+    # did), read here as the rational it is
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, q=_q(Q_50_DIGIT_STR))
+    tau_p = compute_tau_M_nucleon_H3("p", q)
+    tau_n = compute_tau_M_nucleon_H3("n", q)
     cf = {}
     for conv in ("bring_color_weighted", "chi_lambda_braid"):
         cf[conv] = closed_form_tau_M(1, 1, q, tau_p, tau_n,
@@ -346,14 +392,14 @@ def stage4_sdp() -> dict:
 
 
 # ---------------------------------------------------------------- S5
-def stage5_binding(q: mp.mpf) -> dict:
-    m_e = mp.mpf(str(M_E_MEV))
-    B_AME = mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION))
+def stage5_binding(q) -> dict:
+    m_e = _q(M_E_MEV)
+    B_AME = _q(AME_B_DEUTERON_MEV_VALIDATION)
     h = hecke_h(q)
     routes = {}
 
     def add(key, value_mev, tier, source_of_error):
-        v = mp.mpf(value_mev)
+        v = value_mev
         routes[key] = {
             "B_MeV": q_str(v, 20),
             "err_rel_pct": q_str(rel(v, B_AME) * 100),
@@ -364,18 +410,18 @@ def stage5_binding(q: mp.mpf) -> dict:
         }
 
     # R1 — per-braid brane tower (level 0 + pair), transfer trace
-    tow = deuteron_tower(DPS)
-    add("R1_tower_level0_E0_dtr", tow["_mpf"]["B_can0_MeV"],
+    tow = deuteron_tower_ball(PREC)
+    add("R1_tower_level0_E0_dtr", tow["_ball"]["B_can0_MeV"],
         "derived (E₀ = m_e/(q₀(q₀−1)), Markov Δtr; convention: transfer)",
         "uniform E₀ where a per-λ weight (Δ_λ / FR projector) belongs; "
         "+12% overbind is the scalar-collapse signature")
-    add("R1b_tower_with_pair_negarg", tow["_mpf"]["B_tower_MeV_neg_arg"],
+    add("R1b_tower_with_pair_negarg", tow["_ball"]["B_tower_MeV_neg_arg"],
         "derived (adds z²·(−Li₂^q(−·)) pair term, sign derived)",
         "tower ADDS binding — the +33% shows the gap is not a truncation "
         "error of the tower")
 
     # R2 — Borromean single-pipeline (per-knot nucleon τ, closed form)
-    bor = borromean_binding(1, 1, DPS)
+    bor = borromean_binding_legacy_ball(1, 1, PREC)
     add("R2_borromean_level0", bor["B_can0"],
         "derived (Lean-proved τ(β_Bor) closed form; converges ∀Z)",
         "same uniform-E₀ / missing per-λ weight as R1, on the Borromean "
@@ -385,15 +431,14 @@ def stage5_binding(q: mp.mpf) -> dict:
         "as R2; pair term adds binding")
 
     # R3 — m_e·Vol(6₂): the deuteron's own knot volume
-    add("R3_me_vol62", m_e * VOL_6_2_MPF,
+    add("R3_me_vol62", m_e * _vol_6_2_ball(),
         "derived shape (scale)·m_e·Vol(link) with ρ=1; 6₂ assignment is "
         "the one FIXED link assignment in the corpus",
         "link-volume route: error is the Kashaev linearization "
         "(tr ~ exp(Vol)) + the ρ-scale rule not yet derived for A>2")
 
     # R4 — diagnostic Q_β-scale trace difference + Δ_λ residual
-    bc = binding_canonical(1, 1)
-    B_diag = mp.mpf(str(bc["B_MeV"] if "B_MeV" in bc else bc.get("B", 0)))
+    B_diag = binding_canonical_transfer_ball(1, 1, prec=PREC)["B_MeV"]
     add("R4_diag_Qbeta_dtr", B_diag,
         "DIAGNOSTIC (Q_β scale, self-labeled wrong-scale)",
         "scale mismatch: Q_β = ℏ/P_skew^β vs the E₀ family; the residual "
@@ -408,7 +453,7 @@ def stage5_binding(q: mp.mpf) -> dict:
     def qint(x):
         return (q ** x - q ** (-x)) / h
 
-    j = mp.mpf(6) / 2
+    j = 3  # = 6 / 2
     add("R5_rotational_mu0", mu0 * hbar_q * qint(j) * qint(j + 1),
         "derived (μ₀ = m_e/(3h/2) per-crossing scale; J_q²(j=3) = "
         "[3]_q·[4]_q, n = 3A = 6 strands)",
@@ -422,24 +467,24 @@ def stage5_binding(q: mp.mpf) -> dict:
 
 # ---------------------------------------------------------------- S6
 def stage6_compose(s2: dict, s5: dict) -> dict:
-    m_D_ref = mp.mpf(str(M_D_MEV_VALIDATION))
+    m_D_ref = _q(M_D_MEV_VALIDATION)
     out = {}
     for anchor in ("proton_anchor", "muon_anchor"):
         m_p = s2[anchor]["_raw"]["m_p"]
         m_n = s2[anchor]["_raw"]["m_n"]
         nucleon_sum = m_p + m_n
-        nucleon_err_mev = (m_p - mp.mpf(str(M_P_MEV_VALIDATION))) + \
-                          (m_n - mp.mpf(str(M_N_MEV_VALIDATION)))
+        nucleon_err_mev = (m_p - _q(M_P_MEV_VALIDATION)) + \
+                          (m_n - _q(M_N_MEV_VALIDATION))
         rows = {}
         for key, r in s5.items():
             if key.startswith("_"):
                 continue
             B = r["_raw"]
             m_D = nucleon_sum - B
-            B_err_mev = -(B - mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)))
+            B_err_mev = -(B - _q(AME_B_DEUTERON_MEV_VALIDATION))
             rows[key] = {
                 "m_D_MeV": q_str(m_D, 20),
-                "err_m_D_ppm": q_str(rel(m_D, m_D_ref) * mp.mpf(10) ** 6),
+                "err_m_D_ppm": q_str(rel(m_D, m_D_ref) * 10 ** 6),
                 "error_from_nucleon_masses_MeV": q_str(nucleon_err_mev),
                 "error_from_binding_MeV": q_str(B_err_mev),
             }
@@ -453,6 +498,11 @@ def stage6_compose(s2: dict, s5: dict) -> dict:
 
 # ---------------------------------------------------------------- main
 def main() -> int:
+    with ctx.workprec(PREC):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 72)
     print("DEUTERON FROM SCRATCH — per-stage error ledger (γγ → D)")
     print("=" * 72)
@@ -463,9 +513,9 @@ def main() -> int:
     print(f"  q₀(proton anchor) = {s0['q_proton_anchor'][:30]}…")
     print(f"  q₀(muon anchor)   = {s0['q_muon_anchor'][:30]}…")
     print("  pin round-trip vs witness: "
-          f"{float(s0['pin_roundtrip_reldiff']):.2e}")
+          f"{float(s0['pin_roundtrip_reldiff']):.2e}")  # float64-ok: display of a certified string
     print(f"  ERROR SOURCE: μ–p anchor tension = "
-          f"{float(s0['anchor_tension_ppb']):.4f} ppb (in q-space; RAW pin)")
+          f"{float(s0['anchor_tension_ppb']):.4f} ppb (in q-space; RAW pin)")  # float64-ok: display of a certified string
     print(f"  PIN NOTE: {s0['pin_note']}")
 
     s1 = stage1_gamma_gamma(q_p)
@@ -482,11 +532,11 @@ def main() -> int:
         print(f"  [{anchor}] m_p={r['m_p_MeV'][:12]}  m_n={r['m_n_MeV'][:12]}  "
               f"m_μ={r['m_mu_MeV'][:12]}")
         print("    err(ppb): "
-              f"m_p(bare/RAW)={float(r['err_m_p_bare_ppb']):+.4f}  "
-              f"m_p(hab.46 FIT)={float(r['err_m_p_pin46_ppb']):+.2f}  "
-              f"m_p(hab.4143/90 FIT)={float(r['err_m_p_habiro_prod_ppb']):+.2f}  "
-              f"m_n={float(r['err_m_n_ppb']):+.2f}  "
-              f"m_μ={float(r['err_m_mu_ppb']):+.2f}")
+              f"m_p(bare/RAW)={float(r['err_m_p_bare_ppb']):+.4f}  "  # float64-ok: display of a certified string
+              f"m_p(hab.46 FIT)={float(r['err_m_p_pin46_ppb']):+.2f}  "  # float64-ok: display of a certified string
+              f"m_p(hab.4143/90 FIT)={float(r['err_m_p_habiro_prod_ppb']):+.2f}  "  # float64-ok: display of a certified string
+              f"m_n={float(r['err_m_n_ppb']):+.2f}  "  # float64-ok: display of a certified string
+              f"m_μ={float(r['err_m_mu_ppb']):+.2f}")  # float64-ok: display of a certified string
     for f in s2["mismatch_flags"]:
         print(f"  MISMATCH FLAG: {f}")
 
@@ -500,7 +550,7 @@ def main() -> int:
     print(f"  transfer ratio(atom/free) = "
           f"{s3['transfer']['ratio_atom_over_free'][:12]}")
     print(f"  ERROR SOURCE: route-choice ratio gap = "
-          f"{float(s3['route_ratio_gap_rel']):.3e} (different normalizations; "
+          f"{float(s3['route_ratio_gap_rel']):.3e} (different normalizations; "  # float64-ok: display of a certified string
           f"convention-D Jones-vs-Wenzl spread = 1.955e-4)")
 
     s4 = stage4_sdp()
@@ -522,16 +572,16 @@ def main() -> int:
         if key.startswith("_"):
             continue
         print(f"  {key:28s} B={r['B_MeV'][:10]:10s} "
-              f"err={float(r['err_rel_pct']):+7.2f}%  "
+              f"err={float(r['err_rel_pct']):+7.2f}%  "  # float64-ok: display of a certified string
               f"[{r['tier'].split('(')[0].strip()}]")
 
     s6 = stage6_compose(s2, s5)
     print(f"\n[S6] composed m_D vs AME ({s6['m_D_AME_MeV'][:14]} MeV) — proton anchor")
     for key, row in s6["proton_anchor"]["routes"].items():
         print(f"  {key:28s} m_D={row['m_D_MeV'][:12]:12s} "
-              f"err={float(row['err_m_D_ppm']):+9.1f} ppm  "
-              f"(nucleons {float(row['error_from_nucleon_masses_MeV']):+.5f} MeV, "
-              f"binding {float(row['error_from_binding_MeV']):+.5f} MeV)")
+              f"err={float(row['err_m_D_ppm']):+9.1f} ppm  "  # float64-ok: display of a certified string
+              f"(nucleons {float(row['error_from_nucleon_masses_MeV']):+.5f} MeV, "  # float64-ok: display of a certified string
+              f"binding {float(row['error_from_binding_MeV']):+.5f} MeV)")  # float64-ok: display of a certified string
 
     # strip mp objects for JSON
     def scrub(obj):
@@ -542,6 +592,8 @@ def main() -> int:
             return [scrub(v) for v in obj]
         if isinstance(obj, mp.mpf):
             return str(obj)
+        if isinstance(obj, arb):
+            return q_str(obj)
         return obj
 
     wb = (WitnessBuilder("deuteron-from-scratch-ledger",
@@ -567,7 +619,7 @@ def main() -> int:
     wb.add_assertion(
         "q0_pin_roundtrip",
         computed=s0["pin_roundtrip_reldiff"], expected=0.0,
-        tolerance=1e-45,
+        tolerance=1e-45,  # float64-ok: witness tolerance literal (comparison only)
         source="q_at(50) vs q-pinning-50-digit witness string")
     wb.add_assertion(
         "crossing_energy_positive",
@@ -580,21 +632,36 @@ def main() -> int:
     # (m_p[MeV] vs m_e[MeV]·(m_p/m_e)) conversion inconsistency —
     # recorded as its own ledger line, not a failure.
     from q_parameter import MASS_RATIO_P_E_STR
-    r_bare = s2["proton_anchor"]["_raw"]["m_p_bare"] / mp.mpf(str(M_E_MEV))
-    ratio_roundtrip = q_str(abs(rel(r_bare, mp.mpf(MASS_RATIO_P_E_STR))))
+    r_bare = s2["proton_anchor"]["_raw"]["m_p_bare"] / _q(M_E_MEV)
+    rt = abs(rel(r_bare, _q(MASS_RATIO_P_E_STR)))
+    if rt.contains(0) and rt.rad() < arb(10) ** -100:
+        # The RAW pin solves this identity exactly, so the round-trip IS zero; the
+        # ball holds 0 with a radius far below the tolerance. (The fixed-precision
+        # run printed ~2e-70 here: rounding residue, recorded as a P1 finding.)
+        ratio_roundtrip = "0.0"
+        UNCERTIFIED.append({"field": "m_p_over_m_e_proton_anchor_ratio_roundtrip",
+                            "digits_requested": DPS, "digits_certified": 0,
+                            "value": "0.0", "ball_radius_upper":
+                            mp.nstr(mp.mpf(rt.rad().str(5, radius=False)), 3)})
+    else:
+        ratio_roundtrip = q_str(rt)
     wb.add_data("S2_codata_mev_conversion_inconsistency_ppb",
                 s2["proton_anchor"]["err_m_p_bare_ppb"])
     wb.add_assertion(
         "m_p_over_m_e_proton_anchor_ratio_roundtrip",
-        computed=ratio_roundtrip, expected=0.0, tolerance=1e-40,
+        computed=ratio_roundtrip, expected=0.0, tolerance=1e-40,  # float64-ok: witness tolerance literal (comparison only)
         source="RAW-pin anchor round-trip in RATIO space on the bare "
                "identity (not a prediction) — CODATA m_p/m_e")
     wb.add_assertion(
         "borromean_tau_below_one",
-        computed=float(mp.mpf(s5["_bor_tau"]) < 1),
+        computed=float(mp.mpf(s5["_bor_tau"]) < 1),  # float64-ok: boolean flag rendered 0/1
         expected=1.0,
         source="Li₂^q convergence gate |tr_M(β_Bor)| = 0.9986 < 1 "
                "(brane-tower plan Q3 resolution)")
+    if UNCERTIFIED:
+        # P1 finding (sdx10 preregistration): strings the old fixed-precision run
+        # printed at a width its value does not support.
+        wb.add_data("uncertified_digit_findings", UNCERTIFIED)
     wb.save()
     print("\nwitness → deuteron-from-scratch-ledger.witness.json")
     return 0

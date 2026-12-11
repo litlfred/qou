@@ -28,7 +28,8 @@
     "symbolic",
     "lean-verified"
   ],
-  "leanRef": "qou:QOU.Interactions.QBetaEnergyScale.qbeta_counit_closed_form_statement",
+  "leanRef": "qou:QOU.Nuclear.QbetaCounitClosedForm.qbeta_counit_closed_form",
   "text": "qbeta-counit-closed-form.md",
+  "leanSource": "qbeta-counit-closed-form.lean",
   "provenance": "authored"
 }

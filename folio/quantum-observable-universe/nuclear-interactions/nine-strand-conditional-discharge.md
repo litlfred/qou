@@ -38,4 +38,4 @@ Let $R$ and $K$ be commutative rings with $R$ nontrivial, let $q, u \in R^\times
    \mathfrak{Q}_\beta({}^3\mathrm{H}) \;=\; \bigl(2\mathfrak{m}_{\mathfrak{n}} + \mathfrak{m}_{\mathfrak{p}} - B({}^3\mathrm{H})\bigr) - \bigl(\mathfrak{m}_{\mathfrak{n}} + 2\mathfrak{m}_{\mathfrak{p}} - B({}^3\mathrm{He}) + \mathfrak{m}_e\bigr) \;=\; \mathfrak{Q}_\beta(\mathfrak{n}) - \bigl(E_{\mathrm{Coul}}({}^3\mathrm{He}) - E_{\mathrm{Coul}}({}^3\mathrm{H})\bigr) \;=\; 2\Lambda\,L(q) - \Delta E_{\mathrm{Coul}}.
    $$
 
-A numerical placement of the scales of item 5 at a rational window for $q_0$ is in [Numerical scale window for the nine-strand reduction](#rem:nine-strand-scale-window).
+A numerical placement of the scales of item 5 at a rational window for $q_0$ is in [Scale hierarchy of the nine-strand discharge near the aether parameter](#rem:nine-strand-conditional-discharge-comparison).

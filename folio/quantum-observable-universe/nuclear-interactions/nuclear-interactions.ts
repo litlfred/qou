@@ -483,7 +483,7 @@ export default chapter({
         "gamma-gamma-two-nucleon-tower-scope",
         "nine-strand-conditional-discharge",
         "nine-strand-conditional-discharge-proof",
-        "nine-strand-scale-window",
+        "nine-strand-conditional-discharge-comparison",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
         "kazhdan-lusztig-classical-limit",

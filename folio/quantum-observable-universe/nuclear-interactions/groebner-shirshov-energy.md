@@ -8,8 +8,8 @@ $$
 
 where $\xi = \sum_{w \in B} c_w(q)\,w$ is the normal form and $\ell(w)$ is the word length. Then:
 
-1. **Only Hecke reductions change $E$.** The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths, so applied to an isolated monomial they leave $E$ unchanged. The Hecke relation is the only generator that can change $E$ (item 3).
-2. **Telescoping path independence.** Along any reduction path $\xi_0 \to \xi_1 \to \cdots \to \xi_m$ the step changes sum to $E(\xi_m) - E(\xi_0)$, so two paths from $\xi_0$ with the same end have the same total change. By confluence of the Gröbner--Shirshov basis ([the main theorem](#unital-groebner-bases:thm:ugb-main)) every complete reduction path ends at the same normal form, so the total change depends only on $\xi_0$.
+1. **Only Hecke reductions change $E$ on isolated terms.** The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths. Applied to a term whose old and new words occur in no other term of $\xi$, they leave $E$ unchanged, and the Hecke relation is the only generator that changes $E$ on such a term. When the rewritten word merges with an existing term, $E$ can change under any rule: $\sigma_1\sigma_2\sigma_1 - \sigma_2\sigma_1\sigma_2$ has $E = 6$ and reduces to $0$.
+2. **Telescoping path independence.** Along any reduction path $\xi_0 \to \xi_1 \to \cdots \to \xi_m$ the step changes sum to $E(\xi_m) - E(\xi_0)$. By confluence of the Bokut--Shiao rules (the Gröbner--Shirshov composition-diamond theorem, cited \cite{bergman1978}; Lean statement pending), every path ends at the same normal form, so the total change depends only on $\xi_0$.
 3. **Single-step word-length change.** Let $h = q - q^{-1}$. Applied to an isolated monomial $c\,w$ with $w = u\,\sigma_i\sigma_i\,v$ of length $\ell$, the replacement of $\sigma_i^2$ by $h\,\sigma_i + 1$ changes $E$ by
 
 $$
