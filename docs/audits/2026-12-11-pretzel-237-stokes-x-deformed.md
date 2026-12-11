@@ -126,8 +126,15 @@ with an odd power of σ̃. Two qualifications:
 
 ## Reproduce
 
-Run the scripts in `computations/probes/pretzel237_stokes/`, in this order:
-1. `DPS=300 python3 series.py 70 0.05 k` for k = −3..3. This takes about 15 minutes per k.
-2. `DPS=90 python3 stokes.py 0.05 r τ° θ₁ θ₂ 70` for each segment, as in `k70.sh` and `b3.sh`.
-
-The witness is `pretzel-237-stokes-x-deformed.witness.json`.
+- **Exact checks (in the repo):** `python3 computations/probes/aomega_m3_pretzel_stokes_x_exact_probe.py`. This is sympy only, with no floats. It checks four things about the S_{I→II} table and the region data:
+  - G1: the diagonal is the unit diagonal, and det S = 1 mod Q².
+  - G2: every entry has the form Q^c·p(σ) with p in ℤ[σ].
+  - G3: the level-2 parity holds.
+  - G4: the region data lie in ℤ[x̃^{±1/2}].
+- **What that does not show:** the entries are recorded at leading order only, so the Q² terms of the determinant need the next order in q̃.
+- **Numerical producers (outside the repo):** the Borel–Padé producers are mpmath, so they sit outside the strangler boundary and live in the project files folder `pretzel-237-stokes-2026-12-11/producers/`.
+  - Thimble series: `DPS=300 python3 series.py 70 0.05 k` for k = −5..5, about 15 minutes per value of k.
+  - Segment Stokes matrices: `stokes.py`, run as in `k70.sh` and `b3.sh`.
+  - Region decompositions: `region.py`, run as in `reg5.sh` with KMAX=5, then `decomp.py` and `dec2.py`.
+  - The S_{I→II} product: `exactS.py`.
+- **Witnesses:** `aomega-m3-pretzel-stokes-x-deformed.witness.json` (numerical) and `aomega-m3-pretzel-stokes-x-exact.witness.json` (exact checks).
