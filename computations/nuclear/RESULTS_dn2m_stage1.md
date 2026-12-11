@@ -215,3 +215,15 @@ At `N_max = 26` every particle number in `S_full` is certified.
 - Comparison targets (not inputs) for E_shell, δP and β₂/β₄: FRDM2012 (Möller et al., arXiv 1508.06294). The ²⁰⁸Pb E_shell plateau against oscillator shell count is in Niu et al. 2009 (arXiv 0910.4463).
 - Both papers are library entries in PR #13633.
 - The "−12 to −14 MeV at ²⁰⁸Pb" quoted in the thread was from memory and is not yet checked against those tables.
+
+## Stage 5 (exploratory, labelled): the l² strength from the corpus well
+
+Carl tapped "A-dependent l·s and l² strengths" (card cmsg_01CLiYvjTLE97k3bqmy2GDQM5tBeTXu2rGkGy1hcpwhMBv). D_N = 11/500 is a chosen point inside the magic-number chamber (0.020137, 0.025560); the nuclear-constants audit labels it chosen. The corpus does have its own radial well: the folded-Yukawa well of `conj:folded-yukawa-shell-term` (`nuclear_shell_term.py`).
+
+**Derivation.** `D_N(A)` is the l(l+1) slope of that well's levels within oscillator shell N, by weighted projection (weights 2l+1), in ħω(A) units. Script: `dn2m_stage5_l2_from_folded_yukawa_exploratory.py`. It reads no data and does no scoring.
+
+- **Bound shells (N = 2..5): D ≈ 0.040–0.047.** This is nearly A-independent: 0.0438 at A = 150 against 0.0434 at A = 240, for shell N = 2 with no added depth. It is about twice 11/500 and outside the chamber, so by the chamber theorem it would lose magic numbers.
+- **Fermi shells (N ≥ 5 at A ≥ 150): the levels sit at or above threshold.** The corpus well is only E_F + B/A ≈ 24–32 MeV deep (the D9 "well too shallow" finding), so the projection there is near zero or negative. D cannot be read at the Fermi surface.
+- **l·s: both corpus spin-orbit forms are A-independent in ħω units.** These are C_K = ρ(q₀−1)/2 in the oscillator and C = −(q₀−1) in the well (`RadialSpinOrbitReductionHypothesis`). They differ by the factor ρ. An A-dependent l·s would need a new hypothesis, such as a Thomas term from the well's gradient, and that has no corpus normalisation yet.
+
+**Conclusion.** Neither strength gets an A-dependence from the corpus as it stands. The blocker is the well depth: until the depth is derived, the Fermi-shell l² strength is not defined. No scored stage was run, because the chamber theorem already says D ≈ 0.044 breaks the magic numbers.
