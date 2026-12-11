@@ -226,6 +226,15 @@ theorem wtrace_apply (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUn
     wtrace q hq0 hq2 n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
       ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 * (seminormalRep q hq0 hq2 n ν.2 x).trace := rfl
 
+/-- Over a field `wtrace` is the ring trace `wtraceOf` at `qi = q⁻¹`: `q³/(q²+1)` is
+`q³ · Ring.inverse (q²+1)`. -/
+theorem wtrace_apply_eq_wtraceOf (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (n : ℕ) (x : Hecke K q q⁻¹ n) :
+    wtrace q hq0 hq2 n x = wtraceOf q q⁻¹ (mul_inv_cancel₀ hq0)
+      (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n x := by
+  rw [wtrace_apply, wtraceOf_apply, Ring.inverse_eq_inv', div_eq_mul_inv]
+  rfl
+
 theorem wtrace_cyclic (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
     (x y : Hecke K q q⁻¹ n) :
     wtrace q hq0 hq2 n (x * y) = wtrace q hq0 hq2 n (y * x) := by
