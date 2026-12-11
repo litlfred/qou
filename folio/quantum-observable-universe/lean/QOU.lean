@@ -1168,7 +1168,9 @@ import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.QGammaAtlas
 import QOU.Core.QGammaStep
 import QOU.Core.QGammaTower
+import QOU.Core.QHankelEulerCut
 import QOU.Core.QHankelPochhammer
+import QOU.Core.QHankelSeriesCut
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
@@ -1722,6 +1724,12 @@ import QOU.MassTheory.MTower.CableSymmetriserTrace
 import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.CableOctetCut
+import QOU.MassTheory.MTower.CableH4Cut
+import QOU.MassTheory.MTower.CableH4Certs
+import QOU.MassTheory.MTower.CableH4Cert22
+import QOU.MassTheory.MTower.CableH4Cert31
+import QOU.MassTheory.MTower.CableH4Shape22
+import QOU.MassTheory.MTower.CableH4Shape31
 import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.CentreTraceChart
 import QOU.MassTheory.MTower.ChainChartFactorisation
@@ -1734,6 +1742,7 @@ import QOU.MassTheory.MTower.ColourTailBound
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourCableChart
 import QOU.MassTheory.MTower.ColourWeightFromTrace
+import QOU.MassTheory.MTower.TauJWSl2
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.FaceTerms

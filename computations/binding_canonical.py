@@ -230,6 +230,33 @@ def build_atom_symbolic(Z: int, N: int, *, include_inter: bool = True,
     return elem
 
 
+def binding_canonical_transfer_ball(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
+                                    Q_beta_n_mev=_Q_BETA_N, prec: int = 400) -> dict:
+    """The default (transfer) route of `binding_canonical` as certified Arb balls
+    (bean qou-sdx10).
+
+    Same superseded law B = Q_beta(n) * (tr_M(W_free) - tr_M(W_atom)), kept for
+    provenance exactly as the mpf route is: the traces come from `tr_m_atom_zn` at the
+    pinned 50-digit q read as the rational it is (the mpf route evaluates chi at that
+    same string), and Q_beta(n) is its published decimal when it has one (`certified_cut.src`).
+    """
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    from q_parameter import Q_50_DIGIT_STR
+    from certified_cut import src
+    from tr_m_atom_via_transfer import tr_m_atom_zn
+    with ctx.workprec(prec):
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+        ta, tf, chi_atom, _wall = tr_m_atom_zn(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn, q=q)
+        fq = src(Q_beta_n_mev)  # the published decimal when it is one (qou-sdx10)
+        qb = arb(fmpq(fq.numerator, fq.denominator))
+        delta_tr = tf - ta
+        return {"Z": Z, "N": N, "A": Z + N, "tr_M_atom": ta, "tr_M_free": tf,
+                "delta_tr": delta_tr, "B_MeV": qb * delta_tr,
+                "n_partitions": len(chi_atom)}
+
+
 def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
                         Q_beta_n_mev=_Q_BETA_N,
                         reduce_before_trace: bool = True,

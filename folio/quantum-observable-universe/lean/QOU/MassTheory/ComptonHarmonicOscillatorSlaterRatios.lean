@@ -50,9 +50,11 @@ def comptonOscScale (me q : K) : K := me / (q - 1) ^ 2
 theorem planckCarrier_eq_q_sq_mul_comptonOscScale (me q : K) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
     me / (1 - q⁻¹) ^ 2 = q ^ 2 * comptonOscScale me q := by
   unfold comptonOscScale
-  have hsub : 1 - q⁻¹ = (q - 1) / q := by field_simp
-  rw [hsub]
-  field_simp [hq, hq1]
+  have e := mul_inv_cancel₀ hq
+  have hsub : 1 - q⁻¹ = (q - 1) * q⁻¹ := by linear_combination -e
+  rw [hsub, mul_pow]
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  ring
 
 /-- Normalized Gaussian moment functional `𝔼[c₀ + c₁ t + c₂ t² + c₃ t³] = c₀ + c₁ + 3 c₂ + 15 c₃`
 for `t = k²` against `(2/π)^{1/2} ∫₀^∞ k^{2m} exp(-k²/2) dk = (2m - 1)!!`. -/
@@ -80,8 +82,13 @@ theorem formFactor_1p_sq (t : K) (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
   have h6 : (6 : K) = 2 * 3 := by ring
   have h36 : (36 : K) = (2 * 3) ^ 2 := by ring
   rw [h6, h36]
-  field_simp [h2, h3]
-  ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-t*Ring.inverse 3) * e2
 
 theorem formFactor_1p_mul_1d (t : K) (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
     (1 - t / 6) * (1 - t / 3 + t ^ 2 / 60) =
@@ -91,8 +98,30 @@ theorem formFactor_1p_mul_1d (t : K) (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (
   have h180 : (180 : K) = 2 ^ 2 * 3 ^ 2 * 5 := by ring
   have h360 : (360 : K) = 2 ^ 3 * 3 ^ 2 * 5 := by ring
   rw [h6, h60, h180, h360]
-  field_simp [h2, h3, h5]
-  ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (t*(6*t*Ring.inverse 2^3*Ring.inverse 3^2*Ring.inverse 5
+      - 2*t*Ring.inverse 2^3*Ring.inverse 3*Ring.inverse 5
+      + 13*t*Ring.inverse 2^2*Ring.inverse 3^2*Ring.inverse 5
+      - 2*t*Ring.inverse 2^2*Ring.inverse 3^2 - t*Ring.inverse 2^2*Ring.inverse 3*Ring.inverse 5
+      - t*Ring.inverse 2*Ring.inverse 3^2 + 60*Ring.inverse 2^2*Ring.inverse 3^2*Ring.inverse 5
+      + 2*Ring.inverse 2^2*Ring.inverse 3 - 2*Ring.inverse 2^2
+      + 3*Ring.inverse 2*Ring.inverse 3 - Ring.inverse 2 + Ring.inverse 3)) * e2
+      + (-4*t*Ring.inverse 2^2*(t*Ring.inverse 2^2*Ring.inverse 3*Ring.inverse 5
+      - 15*t*Ring.inverse 2*Ring.inverse 3^3*Ring.inverse 5
+      + 3*t*Ring.inverse 2*Ring.inverse 3^3 - 5*t*Ring.inverse 2*Ring.inverse 3^2*Ring.inverse 5
+      + t*Ring.inverse 2*Ring.inverse 3^2
+      + 15*Ring.inverse 2*Ring.inverse 3^2*Ring.inverse 5 - 3*Ring.inverse 2*Ring.inverse 3^2
+      + 2*Ring.inverse 2*Ring.inverse 3 + Ring.inverse 2
+      + 15*Ring.inverse 3^2*Ring.inverse 5 - 3*Ring.inverse 3^2 - Ring.inverse 3)) * e3
+      + (-36*t*Ring.inverse 2^2*Ring.inverse 3^2*(t*Ring.inverse 2*Ring.inverse 3^2
+      - Ring.inverse 2*Ring.inverse 3 + Ring.inverse 2 - Ring.inverse 3)) * e5
 
 theorem slaterF0_1s1s_eq : (slaterF0_1s1s : K) = 1 := by
   unfold slaterF0_1s1s gaussianMoment3; ring
@@ -101,20 +130,48 @@ theorem slaterF0_1s1p_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
     (slaterF0_1s1p : K) = 5 / 6 := by
   have h6 : (6 : K) = 2 * 3 := by ring
   unfold slaterF0_1s1p gaussianMoment3
-  rw [h6]; field_simp [h2, h3]; ring
+  rw [h6];
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-1) * e2 + (-2*Ring.inverse 2) * e3
 
 theorem slaterF0_1p1p_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
     (slaterF0_1p1p : K) = 3 / 4 := by
   have h4 : (4 : K) = 2 ^ 2 := by ring
   have h36 : (36 : K) = 2 ^ 2 * 3 ^ 2 := by ring
   unfold slaterF0_1p1p gaussianMoment3
-  rw [h4, h36]; field_simp [h2, h3]; ring
+  rw [h4, h36];
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-(2*Ring.inverse 2
+      + 1)*(27*Ring.inverse 2^2*Ring.inverse 3^2 - 3*Ring.inverse 2^2 - Ring.inverse 3 + 1)) * e2
+      + (4*Ring.inverse 2^2*(9*Ring.inverse 2^2*Ring.inverse 3
+      + 3*Ring.inverse 2^2 - 2*Ring.inverse 3 - 1)) * e3
 
 theorem slaterF0_1s1d_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
     (slaterF0_1s1d : K) = 43 / 60 := by
   have h60 : (60 : K) = 2 ^ 2 * 3 * 5 := by ring
   unfold slaterF0_1s1d gaussianMoment3
-  rw [h60]; field_simp [h2, h3, h5]; ring
+  rw [h60];
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination ((2*Ring.inverse 2 + 1)*(Ring.inverse 3 - 1)) * e2
+      + (-4*Ring.inverse 2^2*(5*Ring.inverse 3*Ring.inverse 5 - Ring.inverse 3 + 1)) * e3
+      + (12*Ring.inverse 2^2*Ring.inverse 3*(Ring.inverse 3 - 1)) * e5
 
 theorem slaterF0_1p1d_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
     (slaterF0_1p1d : K) = 27 / 40 := by
@@ -122,7 +179,24 @@ theorem slaterF0_1p1d_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K)
   have h180 : (180 : K) = 2 ^ 2 * 3 ^ 2 * 5 := by ring
   have h360 : (360 : K) = 2 ^ 3 * 3 ^ 2 * 5 := by ring
   unfold slaterF0_1p1d gaussianMoment3
-  rw [h40, h180, h360]; field_simp [h2, h3, h5]; ring
+  rw [h40, h180, h360];
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-972*Ring.inverse 2^5*Ring.inverse 3^2*Ring.inverse 5
+      + 108*Ring.inverse 2^5*Ring.inverse 5
+      - 486*Ring.inverse 2^4*Ring.inverse 3^2*Ring.inverse 5
+      + 54*Ring.inverse 2^4*Ring.inverse 5 - 423*Ring.inverse 2^3*Ring.inverse 3^2*Ring.inverse 5
+      + 27*Ring.inverse 2^3*Ring.inverse 5
+      + 4*Ring.inverse 2^3 - 39*Ring.inverse 2^2*Ring.inverse 3^2*Ring.inverse 5
+      - 2*Ring.inverse 2^2 - Ring.inverse 2 - 1) * e2 + (8*Ring.inverse 2^3*(3*Ring.inverse 3
+      + 1)*(27*Ring.inverse 2^3*Ring.inverse 5 + Ring.inverse 2 - 1)) * e3
+      + (72*Ring.inverse 2^3*Ring.inverse 3^2*(Ring.inverse 2 - 1)) * e5
 
 /-! ## Section 2: Multipole Exchange Integrals, Seniority Pairing, and `A = 3..17` Step Ladder -/
 
@@ -138,7 +212,12 @@ theorem p32_closed_shell_pair_sum (F0 F2 : K) (h5 : (5 : K) ≠ 0) :
     1 * (F0 + (1 / 5 : K) * F2) + 5 * (F0 - (3 / 25 : K) * F2) =
       6 * F0 - (2 / 5 : K) * F2 := by
   have h25 : (25 : K) = 5 ^ 2 := by ring
-  rw [h25]; field_simp [h5]; ring
+  rw [h25];
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-3*F2*Ring.inverse 5) * e5
 
 /-- Direct `F⁰` mirror-pair step coefficients across `A = 3, 7, 11, 13, 15, 17`. -/
 def stepDirect3 : K := slaterF0_1s1s
@@ -173,7 +252,15 @@ theorem stepDirect15_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
   have h12 : (12 : K) = 2 ^ 2 * 3 := by ring
   unfold stepDirect15
   rw [slaterF0_1s1p_eq h2 h3, slaterF0_1p1p_eq h2 h3, h6, h4, h12]
-  field_simp [h2, h3]; ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (5*Ring.inverse 2*(18*Ring.inverse 2^2*Ring.inverse 3 - 6*Ring.inverse 2^2
+      + 9*Ring.inverse 2*Ring.inverse 3 - 3*Ring.inverse 2 - 2*Ring.inverse 3)) * e2
+      + (-60*Ring.inverse 2^4) * e3
 
 theorem stepDirect17_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
     (stepDirect17 : K) = 329 / 60 := by
@@ -181,7 +268,18 @@ theorem stepDirect17_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) 
   have h40 : (40 : K) = 2 ^ 3 * 5 := by ring
   unfold stepDirect17
   rw [slaterF0_1s1d_eq h2 h3 h5, slaterF0_1p1d_eq h2 h3 h5, h60, h40]
-  field_simp [h2, h3, h5]; ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (81*Ring.inverse 2^2*Ring.inverse 5*(24*Ring.inverse 2^3*Ring.inverse 3
+      - 8*Ring.inverse 2^3 + 12*Ring.inverse 2^2*Ring.inverse 3 - 4*Ring.inverse 2^2
+      + 6*Ring.inverse 2*Ring.inverse 3 - 2*Ring.inverse 2 + 3*Ring.inverse 3)) * e2
+      + (-1296*Ring.inverse 2^6*Ring.inverse 5) * e3
 
 /-- **Direct `F⁰` slope compression across `Z = 8 → 9` (`A = 15 → 17` vs `A = 13 → 15`):**
 `stepDirect15 - stepDirect13 = 3/4`, whereas `stepDirect17 - stepDirect15 = 1/15` (`11.25×` smaller). -/
@@ -197,7 +295,18 @@ theorem direct_jump_13_15_and_15_17 (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h
     have h15 : (15 : K) = 3 * 5 := by ring
     have h60 : (60 : K) = 2 ^ 2 * 3 * 5 := by ring
     rw [stepDirect17_eq h2 h3 h5, stepDirect15_eq h2 h3, h60, h12, h15]
-    field_simp [h2, h3, h5]; ring
+    have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+    have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+    have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    simp only [← Ring.inverse_eq_inv]
+    · linear_combination (-Ring.inverse 3*(2*Ring.inverse 2
+        + 1)*(325*Ring.inverse 2^2*Ring.inverse 5 - 65*Ring.inverse 2^2 - Ring.inverse 5)) * e2
+        + (-260*Ring.inverse 2^4*Ring.inverse 3*(5*Ring.inverse 5 - 1)) * e3
+        + (780*Ring.inverse 2^4*Ring.inverse 3^2) * e5
 
 theorem stepAntisym15_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
     (stepAntisym15 : K) = 61 / 12 := by
@@ -206,7 +315,23 @@ theorem stepAntisym15_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K)
   have h12 : (12 : K) = 2 ^ 2 * 3 := by ring
   unfold stepAntisym15 slaterG1_1s1p slaterF2_1p1p
   rw [slaterF0_1s1p_eq h2 h3, slaterF0_1p1p_eq h2 h3, h4, h6, h12]
-  field_simp [h2, h3, h5]; ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-Ring.inverse 2*(160*Ring.inverse 2^2*Ring.inverse 3*Ring.inverse 5
+      - 122*Ring.inverse 2^2*Ring.inverse 3
+      + 30*Ring.inverse 2^2 - 10*Ring.inverse 2*Ring.inverse 3*Ring.inverse 5
+      - 43*Ring.inverse 2*Ring.inverse 3 + 15*Ring.inverse 2 + 9*Ring.inverse 3)) * e2
+      + (-4*Ring.inverse 2^3*(305*Ring.inverse 2*Ring.inverse 3*Ring.inverse 5
+      - 61*Ring.inverse 2*Ring.inverse 3 + 15*Ring.inverse 2 - 45*Ring.inverse 3*Ring.inverse 5
+      + 9*Ring.inverse 3)) * e3
+      + (12*Ring.inverse 2^3*Ring.inverse 3*(61*Ring.inverse 2*Ring.inverse 3 - 15*Ring.inverse 2
+      - 9*Ring.inverse 3)) * e5
 
 theorem stepAntisym17_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (h5 : (5 : K) ≠ 0) (h7 : (7 : K) ≠ 0) :
@@ -218,7 +343,29 @@ theorem stepAntisym17_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
   have h60 : (60 : K) = 2 ^ 2 * 3 * 5 := by ring
   unfold stepAntisym17 slaterG2_1s1d slaterG1_1p1d slaterG3_1p1d
   rw [slaterF0_1s1d_eq h2 h3 h5, slaterF0_1p1d_eq h2 h3 h5, h4, h24, h35, h40, h60]
-  field_simp [h2, h3, h5, h7]; ring
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+  have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+  have e7 : (7 : K) * Ring.inverse 7 = 1 := by
+    rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h7
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  simp only [← Ring.inverse_eq_inv]
+  · linear_combination (-Ring.inverse 2^2*Ring.inverse 5*(4396*Ring.inverse 2^3*Ring.inverse 3*
+      Ring.inverse 7 - 88*Ring.inverse 2^3*Ring.inverse 3 - 180*Ring.inverse 2^3
+      - 126*Ring.inverse 2^2*Ring.inverse 3*Ring.inverse 7
+      + 300*Ring.inverse 2^2*Ring.inverse 3 - 94*Ring.inverse 2^2
+      - 63*Ring.inverse 2*Ring.inverse 3*Ring.inverse 7
+      + 150*Ring.inverse 2*Ring.inverse 3 - 47*Ring.inverse 2 + 86*Ring.inverse 3 - 1)) * e2
+      + (-8*Ring.inverse 2^5*Ring.inverse 5*(154*Ring.inverse 2*Ring.inverse 3*Ring.inverse 7
+      - 22*Ring.inverse 2*Ring.inverse 3 - 45*Ring.inverse 2 - 602*Ring.inverse 3*Ring.inverse 7
+      + 86*Ring.inverse 3 - 1)) * e3
+      + (-24*Ring.inverse 2^5*Ring.inverse 3*Ring.inverse 5*(7*Ring.inverse 7
+      - 1)*(22*Ring.inverse 2*Ring.inverse 3 + 45*Ring.inverse 2 - 86*Ring.inverse 3 + 1)) * e5
+      + (120*Ring.inverse 2^5*Ring.inverse 3*Ring.inverse 5^2*(22*Ring.inverse 2*Ring.inverse 3
+      + 45*Ring.inverse 2 - 86*Ring.inverse 3 + 1)) * e7
 
 /-- **Antisymmetrized `jj`-seniority slope compression across `Z = 8 → 9`:**
 `stepAntisym15 - stepAntisym13 = 3/4` (`90/120`), whereas `stepAntisym17 - stepAntisym15 = 11/120`. -/
@@ -238,6 +385,21 @@ theorem antisym_jump_15_17_vs_13_15 (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     have h40 : (40 : K) = 2 ^ 3 * 5 := by ring
     have h120 : (120 : K) = 2 ^ 3 * 3 * 5 := by ring
     rw [stepAntisym17_eq h2 h3 h5 h7, stepAntisym15_eq h2 h3 h5, h40, h12, h120]
-    field_simp [h2, h3, h5]; ring
+    have e2 : (2 : K) * Ring.inverse 2 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h2
+    have e3 : (3 : K) * Ring.inverse 3 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h3
+    have e5 : (5 : K) * Ring.inverse 5 = 1 := by
+      rw [Ring.inverse_eq_inv]; exact mul_inv_cancel₀ h5
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    simp only [← Ring.inverse_eq_inv]
+    · linear_combination (Ring.inverse 2^2*(2484*Ring.inverse 2^3*Ring.inverse 3*Ring.inverse 5
+        - 828*Ring.inverse 2^3*Ring.inverse 5 + 22*Ring.inverse 2^2*Ring.inverse 3*Ring.inverse 5
+        + 244*Ring.inverse 2^2*Ring.inverse 3 - 414*Ring.inverse 2^2*Ring.inverse 5
+        + 11*Ring.inverse 2*Ring.inverse 3*Ring.inverse 5
+        + 122*Ring.inverse 2*Ring.inverse 3 - 207*Ring.inverse 2*Ring.inverse 5
+        + 61*Ring.inverse 3)) * e2 + (-8*Ring.inverse 2^5*(207*Ring.inverse 2*Ring.inverse 5
+        + 305*Ring.inverse 3*Ring.inverse 5 - 61*Ring.inverse 3)) * e3
+        + (1464*Ring.inverse 2^5*Ring.inverse 3^2) * e5
 
 end QOU.AtomicMass.ComptonHarmonicOscillatorSlaterRatios
