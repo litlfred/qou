@@ -78,7 +78,7 @@ independent data:
 ## Significance for the Borromean derivation
 
 The $1/4$ factor in
-[$h^4(\mathrm{tr}_M(\beta_{\mathrm{Bor}})) = (-3) \cdot (1/4) = -3/4$](borromean-h4-categorical-derivation.md)
+[$h^4(\mathrm{tr}_M(\beta_{\mathrm{Bor}})) = (-3) \cdot (1/4) = -3/4$](../mass-theory/borromean-h4-categorical-derivation.md)
 is $y_{(2,1)}(q = 1) = 1/[2]_q^2|_{q=1}$ from this proposition — and
 the identity $y_{(2,1)}(q) = 1/[2]_q^2$ holds **exactly for all $q$**,
 not only at the symmetric point. The Borromean $h^4$ separation into
