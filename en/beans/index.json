@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2278,
+      "count": 2283,
       "unit": "open beans"
     }
   },
@@ -8818,6 +8818,21 @@
       "page": "qou-06wh/"
     },
     {
+      "id": "qou-0744",
+      "title": "Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:19:31Z",
+      "updatedAt": "2026-12-11T14:19:31Z",
+      "preview": "Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The Lean (averaging-resonance-rule.lean) only defines kRes n w := n/2 + w and proves it by rfl, with the wrap indicator a free parameter; the resonance of sigma_avg, the cancellation above the half-fill floor, the uniqueness of the resona",
+      "file": "beans/defs/qou-0744--prove-averaging-resonance-rung-selection.md",
+      "page": "qou-0744/"
+    },
+    {
       "id": "qou-0775",
       "title": "Add reference for 1810.11563v1 (1).pdf at rem:p-vs-np-event-horizon",
       "status": "completed",
@@ -16863,7 +16878,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T08:27:45Z",
-      "updatedAt": "2026-12-07T13:33:28Z",
+      "updatedAt": "2026-12-11T14:06:00Z",
       "preview": "Split out of `qou-nmib` on 2026-10-10. **Blocked by `qou-j3w6`, and the block is\nproved rather than assumed.**\n\n`qou-nmib` bundled the `Δ` isospin quartet with the full flavour-`SU(3)`\ndecuplet. They have different dimensional requirements, so they are different\nbeans:\n\n| `N` | `dim Sym³(k^N) = C(N+2,3)` | multiplet |\n|---:|---:|---|\n| 2 | **4** | the `Δ(1232)` quartet `Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻` — **ungate",
       "file": "beans/defs/qou-3oi0--formalize-the-full-flavour-su3-baryon-decuplet-dim.md",
       "page": "qou-3oi0/"
@@ -35811,7 +35826,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-25T20:32:48Z",
-      "updatedAt": "2026-12-07T13:33:27Z",
+      "updatedAt": "2026-12-11T14:06:00Z",
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Note (2026-11-16)\n- Formalized T2 atomicity reduction skeleton (`dimV = 2*m`, `chooseTwo dimV = 1`, `rankG <= m`, `cardS <= rankG` => `dimV = 2, m = 1, rankG <= 1, cardS <= 1`) in `QOU/E",
       "file": "beans/defs/qou-atsd-t2--reduction-skeleton-rank-sp-residual.md",
       "page": "qou-atsd-t2/"
@@ -35826,7 +35841,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-26T00:55:56Z",
-      "updatedAt": "2026-12-07T13:33:28Z",
+      "updatedAt": "2026-12-11T14:06:00Z",
       "preview": "DONE (#4285, AtomicityFromSelfDuality.lean, sorry-free) — the m=1 diagonal torus, fully pinned:\n- diagEmbedHom + diagEmbedHom_injective: faithful Gm diagonal torus (rank SL2 >= 1, LOWER).\n- sl2_diagonal_eq_diagEmbed: a diagonal SL2 matrix IS diag(t,t^-1) => diagonal torus = Gm\n  EXACTLY (torus-level UPPER bound; this torus cannot be larger).\n- commute_diagMat_imp_diagonal (over a Field): a matrix ",
       "file": "beans/defs/qou-atsd-t3--rank-sp-2m-eq-m-root-system.md",
       "page": "qou-atsd-t3/"
@@ -45523,6 +45538,21 @@
       "page": "qou-e7ku/"
     },
     {
+      "id": "qou-e7uk",
+      "title": "Prove or refute that the Bring residue integral yields the resolvent 1/(1 - h_q q^n) (conj:bring-residue-resolvent)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:19:42Z",
+      "updatedAt": "2026-12-11T14:19:42Z",
+      "preview": "Demoted from prop:bring-residue-resolvent by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The Lean bring-residue-resolvent.lean defines canonicalResolvent n q := (1 - h_q q^n)^{-1} and proves (1 - h_q q^n) * canonicalResolvent = 1 from a class field asserting the denominator is nonzero; the residue or Schwarz integral on Bring",
+      "file": "beans/defs/qou-e7uk--prove-bring-residue-resolvent-form.md",
+      "page": "qou-e7uk/"
+    },
+    {
       "id": "qou-e7xv",
       "title": "38 content-block sibling .lean files do not compile — nothing in the corpus checks them",
       "status": "completed",
@@ -52476,6 +52506,21 @@
       "preview": "## 2026-09-15 — DIAGNOSIS CONFIRMED, and a rank-2 field space is now formalized\nBranch `claude/qg-rank-two-field-space-2026-09-15`. Audit:\n`docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md`.\n\n### Diagnosis verified, blast radius measured and SMALL\n`MonoidalCalcVar.lean:67` `HasAction.action : ((1_C) -> (1_C)) -> R` — domain is\n`End(1_C)`, the SCALARS, so there is no fi",
       "file": "beans/defs/qou-h0ou--gap-hasactionaction-is-scalar-scalar-so-einsteinte.md",
       "page": "qou-h0ou/"
+    },
+    {
+      "id": "qou-h0v1",
+      "title": "2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:05:00Z",
+      "updatedAt": "2026-12-11T14:05:00Z",
+      "preview": "The owner asked on 2026-12-11 (verbatim): *\"please wrap uo your work and create a handover workitem and provide link here. ask siblings to contirbute\"*. This bean is the handover from the coordinator. Each sibling adds its own `## Sibling: <name>` section at the end.\n\n## 1. Landed\n\n- **Merge window 1** (2026-12-10 19:00Z → 12-11 07:00Z): 31 PRs, #13360–#13400. They cover:\n  - the Vol 0 and Vol I c",
+      "file": "beans/defs/qou-h0v1--2026-12-11-coordinator-handover-merge-windows-drain-arms.md",
+      "page": "qou-h0v1/"
     },
     {
       "id": "qou-h0vg",
@@ -80933,6 +80978,21 @@
       "page": "qou-rbfr/"
     },
     {
+      "id": "qou-rbib",
+      "title": "references.bib: 4 cited entries have no source JSON; check-references-bib --write cannot reproduce main",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:10:00Z",
+      "updatedAt": "2026-12-11T14:10:00Z",
+      "preview": "Found by the merge steward on 2026-12-11 while resolving #13377 (issue #13427).\n\n`bun run scripts/check-references-bib.ts --write` cannot reproduce main's `references.bib`. Four entries that blocks cite have no CSL-JSON source under `folio/references/` and no line in the `folio/schema/references.ts` ORDER list: `kauffman-lins1994` (6 citing files), `difrancesco-golinelli-guitter1997` (2), `biedenh",
+      "file": "beans/defs/qou-rbib--references-bib-cited-entries-without-source-json.md",
+      "page": "qou-rbib/"
+    },
+    {
       "id": "qou-rbqu",
       "title": "Session: q-NS post-SF4 tranche — honest wellposedness/cascade re-treatment + pair-channel Lean brick + PDE-uniformity + doc currency",
       "status": "completed",
@@ -83455,7 +83515,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:30:00Z",
-      "updatedAt": "2026-12-07T13:33:27Z",
+      "updatedAt": "2026-12-11T14:06:00Z",
       "preview": "Opened by S1 of the stability epic (`qou-5vkl`), gap map `docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md` (PR #11307).\n\n**Gap.** `docs/audits/2026-11-21-octet-gmo-operator-level.md` §4: the q-dependent GMO of the weighted Jucys–Murphy operator (`GMO/(Ξ − N) = q²h²(2q²+3)/((q²+3)(q⁴+q²+1))` for order u<d<s) and the wrong-way Λ–Σ ordering are exact **probe** output (`computations/flavour_str",
       "file": "beans/defs/qou-s9zb--lean-q-deformed-operator-gmo-octet-isospin-projectors.md",
       "page": "qou-s9zb/"
@@ -105372,6 +105432,21 @@
       "page": "qou-zy94/"
     },
     {
+      "id": "qou-zyed",
+      "title": "Prove or refute that Frobenius self-duality of (TL_n(q), tau) makes tau-extraction produce LP-dual variables (conj:frobenius-self-duality-forces-lp-dual-extraction)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T14:22:19Z",
+      "updatedAt": "2026-12-11T14:22:19Z",
+      "preview": "Demoted from prop:frobenius-self-duality-forces-lp-dual-extraction by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The lean.ref names a structure that takes the trace and the pairing as data. Not formalised: the radical I_n of the Markov trace is the sum of the blocks with three or more rows at z = q^3/(q^2+1); H_n/I_n = TL_n(",
+      "file": "beans/defs/qou-zyed--prove-frobenius-self-duality-lp-dual-extraction.md",
+      "page": "qou-zyed/"
+    },
+    {
       "id": "qou-zymu",
       "title": "Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix",
       "status": "todo",
@@ -111057,8 +111132,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 446,
-    "openTotal": 2278,
+    "orphanOpen": 451,
+    "openTotal": 2283,
     "coveredOpen": 1819,
     "duplicateIds": 0
   }

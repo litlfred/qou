@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T15:30:00Z",
-  "dcterms:modified": "2026-12-07T13:33:27Z",
+  "dcterms:modified": "2026-12-11T14:06:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s9zb--lean-q-deformed-operator-gmo-octet-isospin-projectors.md"
   },
-  "dcterms:description": "Opened by S1 of the stability epic (`qou-5vkl`), gap map `docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md` (PR #11307).\n\n**Gap.** `docs/audits/2026-11-21-octet-gmo-operator-level.md` §4: the q-dependent GMO of the weighted Jucys–Murphy operator (`GMO/(Ξ − N) = q²h²(2q²+3)/((q²+3)(q⁴+q²+1))` for order u<d<s) and the wrong-way Λ–Σ ordering are exact **probe** output (`computations/flavour_strange_strand/octet_gmo_operator_probe.py`), not theorems. The Lean bridge `IsospinMurphyOctetThreeStrand.weightSpaceTrace_eq` covers the weight-space traces but not the octet and isospin projectors.\n\n**Plan.** The Hecke action and the u–d U_q(sl₂) preserve weight spaces, so everything restricts to the 3-dim `uud`, `uus`, `uss` blocks and the 6-dim `uds` block. Define `P_oct = 1 − P_sym − P_anti` from the Hecke sums on each block, the isospin Casimir projector on the `uds` block, and prove `tr(Q M_w)/tr(Q)` closed forms over a `[Field K]` with the needed nonvanishing hypotheses on q. Then GMO(q) and `m_Λ − m_{Σ⁰}` are theorems.\n\n**Tier.** Standard algebra on a fixed operator; the flavour order is an input (not derived). No measured value enters.\n\n## 2026-12-04 — done on PR #11307 (head c3f8e32bb4cb61eb63b039f1cba2d55f58890eef)\n`QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean`, sorry-free, standard axioms. The probe's closed forms are reproduced exactly. Both time orientations are proved (owner card 2026-12-04, \"Record both, adopt neither\"). `signs_of_orientation` shows that one bit decides both the GMO sign and the Λ–Σ⁰ order. This completes when the PR merges.\n\n## 2026-12-07 — closed on merge (thread \"Derive the Standard Model scope\", qou-0uga triage)\n\nPR #11307 merged 2026-12-05T10:04Z; `QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean` is on main, 0 sorry. The bean's own completion condition (\"completes when the PR merges\") is met."
+  "dcterms:description": "Opened by S1 of the stability epic (`qou-5vkl`), gap map `docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md` (PR #11307).\n\n**Gap.** `docs/audits/2026-11-21-octet-gmo-operator-level.md` §4: the q-dependent GMO of the weighted Jucys–Murphy operator (`GMO/(Ξ − N) = q²h²(2q²+3)/((q²+3)(q⁴+q²+1))` for order u<d<s) and the wrong-way Λ–Σ ordering are exact **probe** output (`computations/flavour_strange_strand/octet_gmo_operator_probe.py`), not theorems. The Lean bridge `IsospinMurphyOctetThreeStrand.weightSpaceTrace_eq` covers the weight-space traces but not the octet and isospin projectors.\n\n**Plan.** The Hecke action and the u–d U_q(sl₂) preserve weight spaces, so everything restricts to the 3-dim `uud`, `uus`, `uss` blocks and the 6-dim `uds` block. Define `P_oct = 1 − P_sym − P_anti` from the Hecke sums on each block, the isospin Casimir projector on the `uds` block, and prove `tr(Q M_w)/tr(Q)` closed forms over a `[Field K]` with the needed nonvanishing hypotheses on q. Then GMO(q) and `m_Λ − m_{Σ⁰}` are theorems.\n\n**Tier.** Standard algebra on a fixed operator; the flavour order is an input (not derived). No measured value enters.\n\n## 2026-12-04 — done on PR #11307 (head c3f8e32bb4cb61eb63b039f1cba2d55f58890eef)\n`QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean`, sorry-free, standard axioms. The probe's closed forms are reproduced exactly. Both time orientations are proved (owner card 2026-12-04, \"Record both, adopt neither\"). `signs_of_orientation` shows that one bit decides both the GMO sign and the Λ–Σ⁰ order. This completes when the PR merges.\n\n## 2026-12-07 — closed on merge (thread \"Derive the Standard Model scope\", qou-0uga triage)\n\nPR #11307 merged 2026-12-05T10:04Z; `QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean` is on main, 0 sorry. The bean's own completion condition (\"completes when the PR merges\") is met.\n\n## 2026-12-11 — completed\nLanded with PR #11307 (merged 2026-12-05)."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T15:30:00Z">2026-12-04 15:30 UTC</time></span>
-      <span>Updated <time datetime="2026-12-07T13:33:27Z">2026-12-07 13:33 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T14:06:00Z">2026-12-11 14:06 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s9zb--lean-q-deformed-operator-gmo-octet-isospin-projectors.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s9zb--lean-q-deformed-operator-gmo-octet-isospin-projectors.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T15:30:00Z">2026-12-04 15:30 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:33:27Z">2026-12-07 13:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T14:06:00Z">2026-12-11 14:06 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1228,6 +1228,8 @@ details.bb-more > .bb-log-list {
 <p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean"><code>QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean</code></a>, sorry-free, standard axioms. The probe's closed forms are reproduced exactly. Both time orientations are proved (owner card 2026-12-04, "Record both, adopt neither"). <code>signs_of_orientation</code> shows that one bit decides both the GMO sign and the Λ–Σ⁰ order. This completes when the PR merges.</p>
 <h2>2026-12-07 — closed on merge (thread "Derive the Standard Model scope", <a href="../qou-0uga/">qou-0uga</a> triage)</h2>
 <p><a href="https://github.com/litlfred/qou/pull/11307">PR #11307</a> merged 2026-12-05T10:04Z; <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean"><code>QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean</code></a> is on main, 0 sorry. The bean's own completion condition ("completes when the PR merges") is met.</p>
+<h2>2026-12-11 — completed</h2>
+<p>Landed with <a href="https://github.com/litlfred/qou/pull/11307">PR #11307</a> (merged 2026-12-05).</p>
 
 
 </section>

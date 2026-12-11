@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:dirac-square-varying-parameter</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-square-varying-parameter",
+  "kind": "proposition",
+  "title": "The square of the Dirac operator with a varying parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dirac-square-varying-parameter"
+  ],
+  "cites": [
+    "references/connes1994"
+  ],
+  "tags": [
+    "dirac",
+    "laplacian",
+    "varying-parameter",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "text": "dirac-square-varying-parameter.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:dirac-square-varying-parameter</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:dirac-square-varying-parameter">en/quantum-observable-universe/#prop:dirac-square-varying-parameter</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.110</span> <strong>The square of the Dirac operator with a varying parameter.</strong> Let <code class="language-math math-inline">\mathcal{D} = q^{-1}N + (1 - q^{-1})P</code> be the <a href="../../../../../en/quantum-observable-universe/#def:categorical-dirac-operator">categorical Dirac operator</a>, with connection term <code class="language-math math-inline">N</code> and Reeb term <code class="language-math math-inline">P = \mu \circ (1_A \otimes \iota) \circ \nabla</code> in the ring <code class="language-math math-inline">E = \mathrm{End}_{\mathbf{C}}(A)</code>. Let the parameter vary: replace the scalar <code class="language-math math-inline">q</code> by multiplication by a unit <code class="language-math math-inline">\hat q</code> of <code class="language-math math-inline">A</code> that is central in <code class="language-math math-inline">A</code>, and write <code class="language-math math-inline">q, q^{-1} \in E</code> for multiplication by <code class="language-math math-inline">\hat q</code> and by its inverse, so that <code class="language-math math-inline">q q^{-1} = q^{-1} q = 1</code> in <code class="language-math math-inline">E</code>. These elements need not commute with <code class="language-math math-inline">N</code> or <code class="language-math math-inline">P</code>. Write <code class="language-math math-inline">[X, Y] = XY - YX</code> and <code class="language-math math-inline">M = N - P</code>. Then:</p>
+<ol>
+<li><strong>The correction is one commutator.</strong></li>
+</ol>
+<pre><code class="language-math math-display">  \mathcal{D}^2 = P^2 + q^{-1}(PM + MP) + q^{-2}M^2 + [\mathcal{D}, q^{-1}]\,M .</code></pre>
+<ol start="2">
+<li><strong>The commutator mixes the two derivatives with the Dirac weights.</strong> <code class="language-math math-inline">[\mathcal{D}, q^{-1}] = (1 - q^{-1})[P, q^{-1}] + q^{-1}[N, q^{-1}]</code>.</li>
+<li><strong>No division is needed.</strong> For every <code class="language-math math-inline">X \in E</code>, <code class="language-math math-inline">[X, q^{-1}] = -q^{-1}[X, q]\,q^{-1}</code>.</li>
+<li><strong>In terms of the derivatives of <code class="language-math math-inline">q</code>.</strong> Put <code class="language-math math-inline">\beta_V = [P, q]</code>, the derivative of <code class="language-math math-inline">q</code> along the interior product, and <code class="language-math math-inline">\beta_H = [M, q]</code>, its remaining part. Then</li>
+</ol>
+<pre><code class="language-math math-display">  \mathcal{D}^2 = P^2 + q^{-1}(PM + MP) + q^{-2}M^2 - q^{-1}\bigl(\beta_V + q^{-1}\beta_H\bigr)\,q^{-1} M .</code></pre>
+<ol start="5">
+<li><strong>Constant parameter.</strong> If <code class="language-math math-inline">q^{-1}</code> commutes with <code class="language-math math-inline">N</code> and <code class="language-math math-inline">P</code>, the last term vanishes and <code class="language-math math-inline">\mathcal{D}^2 = P^2 + q^{-1}(PM + MP) + q^{-2}M^2</code>, which is the square of <code class="language-math math-inline">q^{-1}N + (1 - q^{-1})P</code> for a scalar <code class="language-math math-inline">q</code>, term by term.</li>
+<li><strong>Where the parameter does not enter.</strong> Let <code class="language-math math-inline">\pi_V</code> be an endomorphism of the forms with <code class="language-math math-inline">\pi_H = \mathrm{id} - \pi_V</code>, and let <code class="language-math math-inline">T_q = q^{-1}\pi_H + \pi_V</code> be the twist of the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>. Here <code class="language-math math-inline">T_q = q^{-1}\pi_H + \pi_V</code> uses multiplication by <code class="language-math math-inline">\hat q^{-1}</code> on forms. Suppose the contraction kills horizontal forms, <code class="language-math math-inline">\iota \circ \pi_H = 0</code>, and is <code class="language-math math-inline">A</code>-linear: <code class="language-math math-inline">\iota(\hat q^{-1}\omega) = \hat q^{-1}\iota(\omega)</code>. Then <code class="language-math math-inline">\iota \circ T_q = \iota</code>. For a scalar <code class="language-math math-inline">q</code> the second hypothesis is automatic. Inserting the twist between the connection and the contraction therefore does not change the Reeb term: the parameter enters <code class="language-math math-inline">\mathcal{D}</code> only through the weights <code class="language-math math-inline">q^{-1}</code> and <code class="language-math math-inline">1 - q^{-1}</code> of <code class="language-math math-inline">N</code> and <code class="language-math math-inline">P</code>, and its derivatives enter <code class="language-math math-inline">\mathcal{D}^2</code> only through item 4.</li>
+</ol>
+<p>Only centrality of <code class="language-math math-inline">\hat q</code> in <code class="language-math math-inline">A</code> is used, so that multiplication by <code class="language-math math-inline">\hat q</code> is a well-defined element of <code class="language-math math-inline">E</code>; no commutation with forms is assumed, and the operator <code class="language-math math-inline">d_q</code> and its square play no role, since <code class="language-math math-inline">\mathcal{D}</code> has degree zero. The first term <code class="language-math math-inline">P^2</code> is the square of the Reeb term, a second-order operator along the interior product; the next two are the cross term and the square of the remaining part of the connection. As in noncommutative geometry, where the commutator <code class="language-math math-inline">[D, a]</code> with an element of the algebra represents its differential (Connes <span class="cite" data-keys="connes1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/connes1994/">Connes 1994</a>]</span>), <code class="language-math math-inline">\beta_V</code> and <code class="language-math math-inline">\beta_H</code> are the derivatives of the parameter, and the whole effect of letting <code class="language-math math-inline">q</code> vary is the single term of item 4.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:dirac-square-varying-parameter</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The square of the Dirac operator with a varying parameter</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-dirac-square-varying-parameter</dd>
+<dt>cites</dt><dd>references/connes1994</dd>
+<dt>tags</dt><dd><ul><li>dirac</li><li>laplacian</li><li>varying-parameter</li><li>ring-level</li><li>pre-transcription</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter</dd>
+<dt>text</dt><dd>dirac-square-varying-parameter.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

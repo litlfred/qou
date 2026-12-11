@@ -277,6 +277,7 @@
 .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
 .fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
 .fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-author-mail { text-decoration: none; display: inline-block; vertical-align: -.1em; margin-inline-start: .15em; }
 .fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
 .fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
 .fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
@@ -393,8 +394,8 @@ addEventListener("DOMContentLoaded", () => {
     
 <p class="fa-downloads">Download the current version: <a href="export/speculative-open-problems-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="export/speculative-open-problems-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="export/">all formats</a></p>
 <div class="fa-front">
-<p class="fa-authors">Frederick Carl Leitner</p>
-<p class="fa-date">2026-12-11 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5"><code>8cd4a2e06d1</code></a>)</span></p>
+<p class="fa-authors">Frederick Carl Leitner <a class="fa-author-mail" href="mailto:frederick.leitner@gmail.com" title="frederick.leitner@gmail.com" aria-label="Email Frederick Carl Leitner"><svg class="fa-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg></a></p>
+<p class="fa-date">2026-12-11 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/08df7223c555e2c555c011fef19d9a1da6a22462"><code>08df7223c55</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -1292,7 +1293,7 @@ The classical Birch and Swinnerton-Dyer conjecture <span class="cite" data-keys=
 <p><a id="sec:q-local-systems-intro"></a><span class="block-actions" data-block="sec:q-local-systems-intro"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-local-systems-intro.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-local-systems-intro.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Local+systems+as+%24q%24-difference+equations+%E2%80%94+sec%3Aq-local-systems-intro&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60sec%3Aq-local-systems-intro%60%0A**Section%3A**+%24q%24-Local+systems+as+%24q%24-difference+equations%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-local-systems-intro.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 This section fixes the objects on which the rest of the chapter is stated. The aether parameter <code class="language-math math-inline">q</code> acts on the base by dilation, <code class="language-math math-inline">z \mapsto qz</code>: it is a multiplicative difference parameter, in the sense of Aganagic, Frenkel and Okounkov <span class="cite" data-keys="aganagic2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/aganagic2018/">Aganagic et al. 2018</a>]</span>. A <code class="language-math math-inline">q</code>-local system is a <code class="language-math math-inline">q</code>-difference equation on the punctured line <code class="language-math math-inline">\mathbb{C}^\times</code>, considered up to gauge. When <code class="language-math math-inline">|q| \neq 1</code> such equations are the same thing as vector bundles on the elliptic curve <code class="language-math math-inline">E_q = \mathbb{C}^\times / q^{\mathbb{Z}}</code>. A <code class="language-math math-inline">q</code>-flat connection is the same object written as a difference operator, and as <code class="language-math math-inline">q \to 1</code> it tends to an ordinary connection.</p>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-local-system"></a><span class="block-actions" data-block="def:q-local-system" data-lean="QOU.QLanglands.gaugeAction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-local-system.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-local-system.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-local-system.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Local+systems+as+%24q%24-difference+equations+%E2%80%94+def%3Aq-local-system&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-local-system%60%0A**Section%3A**+%24q%24-Local+systems+as+%24q%24-difference+equations%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-local-system.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-local-system"></a><span class="block-actions" data-block="def:q-local-system" data-lean="QOU.QLanglands.gaugeAction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-local-system.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-local-system.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-local-system.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Local+systems+as+%24q%24-difference+equations+%E2%80%94+def%3Aq-local-system&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-local-system%60%0A**Section%3A**+%24q%24-Local+systems+as+%24q%24-difference+equations%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-local-system.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.1 in this document">Definition 7.1</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-local-system/" title="This block on its own page"><code class="language-math math-inline">q</code>-Local system.</a></strong> Let <code class="language-math math-inline">q \in \mathbb{C}^\times</code> with <code class="language-math math-inline">|q| \neq 1</code> (<a href="quantum-observable-universe:def:aether-parameter">aether parameter</a>). Let <code class="language-math math-inline">\mathcal{O}</code> be the ring of holomorphic functions on <code class="language-math math-inline">\mathbb{C}^\times</code>, and let <code class="language-math math-inline">\sigma_q</code> be the ring automorphism <code class="language-math math-inline">(\sigma_q f)(z) = f(qz)</code>, applied entrywise to vectors and matrices.</p>
 <p>A <strong><dfn class="defterm" id="term-q-local-system"><code class="language-math math-inline">q</code>-local system</dfn></strong> of rank <code class="language-math math-inline">n</code> on <code class="language-math math-inline">\mathbb{C}^\times</code> is a matrix <code class="language-math math-inline">A \in \mathrm{GL}_n(\mathcal{O})</code>. It is read as the <code class="language-math math-inline">q</code>-difference equation</p>
 <pre><code class="language-math math-display">  s(qz) = A(z)\, s(z), \qquad s \colon \mathbb{C}^\times \to \mathbb{C}^n .</code></pre>
@@ -1307,7 +1308,7 @@ This section fixes the objects on which the rest of the chapter is stated. The a
 <p><strong>What replaces monodromy.</strong> The fundamental group of <code class="language-math math-inline">\mathbb{C}^\times</code> does not see the difference structure, so a <code class="language-math math-inline">q</code>-local system has no monodromy representation in the classical sense. Its analytic invariant is Birkhoff's connection matrix. Take fundamental solutions near <code class="language-math math-inline">0</code> and near <code class="language-math math-inline">\infty</code>; the matrix comparing them is invariant under <code class="language-math math-inline">z \mapsto qz</code>, so it is a matrix of elliptic functions on <code class="language-math math-inline">E_q</code> <span class="cite" data-keys="birkhoff1913 sauloy2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birkhoff1913/">Birkhoff</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sauloy2000/">Sauloy 2000</a>]</span>. For equations with regular singularities, Sauloy classifies the equations up to equivalence by this connection matrix together with local data at <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\infty</code> <span class="cite" data-keys="sauloy2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sauloy2000/">Sauloy 2000</a>]</span>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-flat-connection"></a><span class="block-actions" data-block="def:q-flat-connection" data-lean="QOU.QLanglands.flat_gauge" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Local+systems+as+%24q%24-difference+equations+%E2%80%94+def%3Aq-flat-connection&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-flat-connection%60%0A**Section%3A**+%24q%24-Local+systems+as+%24q%24-difference+equations%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-flat-connection.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-flat-connection"></a><span class="block-actions" data-block="def:q-flat-connection" data-lean="QOU.QLanglands.flat_gauge" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-flat-connection.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Local+systems+as+%24q%24-difference+equations+%E2%80%94+def%3Aq-flat-connection&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-flat-connection%60%0A**Section%3A**+%24q%24-Local+systems+as+%24q%24-difference+equations%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-flat-connection.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.3 in this document">Definition 7.3</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-flat-connection/" title="This block on its own page"><code class="language-math math-inline">q</code>-Flat connection.</a></strong> Let <code class="language-math math-inline">A</code> be a <code class="language-math math-inline">q</code>-local system of rank <code class="language-math math-inline">n</code> (<a href="#def:q-local-system"><code class="language-math math-inline">q</code>-local system</a>). The <strong><dfn class="defterm" id="term-q-flat-connection"><code class="language-math math-inline">q</code>-flat connection</dfn></strong> of <code class="language-math math-inline">A</code> is the <code class="language-math math-inline">q</code>-difference operator</p>
 <pre><code class="language-math math-display">  \nabla_A = \sigma_q - A \colon \mathcal{O}^n \longrightarrow \mathcal{O}^n, \qquad (\nabla_A s)(z) = s(qz) - A(z)\,s(z).</code></pre>
 <p>Its kernel is the space of solutions of the equation <code class="language-math math-inline">s(qz) = A(z)s(z)</code>, its flat sections. A gauge transformation <code class="language-math math-inline">g</code> intertwines the operators: <code class="language-math math-inline">\nabla_{g \cdot A} \circ g = \sigma_q(g) \circ \nabla_A</code>, where <code class="language-math math-inline">g</code> and <code class="language-math math-inline">\sigma_q(g)</code> act by multiplication. In particular <code class="language-math math-inline">g</code> carries flat sections of <code class="language-math math-inline">A</code> to flat sections of <code class="language-math math-inline">g \cdot A</code>.</p>
@@ -1350,7 +1351,7 @@ This section fixes the objects on which the rest of the chapter is stated. The a
 <p><a id="sec:q-hecke-correspondences-intro"></a><span class="block-actions" data-block="sec:q-hecke-correspondences-intro"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-correspondences-intro.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-hecke-correspondences-intro.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Hecke+correspondences+%E2%80%94+sec%3Aq-hecke-correspondences-intro&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60sec%3Aq-hecke-correspondences-intro%60%0A**Section%3A**+%24q%24-Hecke+correspondences%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-hecke-correspondences-intro.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 Building on the moduli of <code class="language-math math-inline">q</code>-local systems, the <code class="language-math math-inline">q</code>-Hecke operator is constructed: a Hecke modification twisted by the Iwahori–Hecke generators <code class="language-math math-inline">\sigma_i</code>. This operator acts on the moduli of <code class="language-math math-inline">G_q</code>-bundles. A <code class="language-math math-inline">q</code>-Hecke eigensheaf diagonalises this action, with eigenvalues landing in the representation ring of the dual group. The rigid fibre functor <code class="language-math math-inline">\tau</code> extracts these eigenvalues as characters, matching the automorphic side to the spectral side in the <code class="language-math math-inline">q</code>-Geometric Langlands correspondence.</p>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-hecke-operator"></a><span class="block-actions" data-block="def:q-hecke-operator" data-lean="QOU.QHeckeOperator" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Hecke+correspondences+%E2%80%94+def%3Aq-hecke-operator&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-hecke-operator%60%0A**Section%3A**+%24q%24-Hecke+correspondences%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-hecke-operator.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-hecke-operator"></a><span class="block-actions" data-block="def:q-hecke-operator" data-lean="QOU.QHeckeOperator" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-hecke-operator.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Hecke+correspondences+%E2%80%94+def%3Aq-hecke-operator&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-hecke-operator%60%0A**Section%3A**+%24q%24-Hecke+correspondences%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-hecke-operator.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.6 in this document">Definition 7.6</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-hecke-operator/" title="This block on its own page"><code class="language-math math-inline">q</code>-Hecke operator.</a></strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="quantum-observable-universe:def:quantum-observable-universe">quantum observable universe</a> with <a href="quantum-observable-universe:rem:glossary-brane">brane</a> curve <code class="language-math math-inline">X</code> and quantum gauge group <code class="language-math math-inline">G_q</code> (<a href="quantum-observable-universe:def:quantum-gauge-group">quantum gauge group</a>). Let <code class="language-math math-inline">x \in X</code> be a closed point and <code class="language-math math-inline">\lambda</code> a dominant coweight of <code class="language-math math-inline">G_q</code>. The <strong><dfn class="defterm" id="term-q-hecke-operator"><code class="language-math math-inline">q</code>-Hecke operator</dfn></strong> <code class="language-math math-inline">\mathbf{T}_{x,\lambda}^{(q)}</code> is the integral transform</p>
 <pre><code class="language-math math-display">  \mathbf{T}_{x,\lambda}^{(q)} \colon
   \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q})
@@ -1372,7 +1373,7 @@ Building on the moduli of <code class="language-math math-inline">q</code>-local
 <p>This quadratic relation is the one satisfied by the finite Iwahori--Hecke generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(q)</code>. It is not a property of the spherical geometric Hecke functors on <code class="language-math math-inline">\mathrm{Bun}_G</code>: by geometric Satake those generate a commutative monoidal category equivalent to <code class="language-math math-inline">\mathrm{Rep}(\check{G})</code>, with no quadratic relation. The identification of <code class="language-math math-inline">\mathbf{T}_{x,\lambda}^{(q)}</code> with an Iwahori--Hecke generator is therefore part of the speculative dictionary of this chapter, not a theorem.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-hecke-eigensheaf"></a><span class="block-actions" data-block="def:q-hecke-eigensheaf" data-lean="QOU.QHeckeEigensheaf" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Hecke+correspondences+%E2%80%94+def%3Aq-hecke-eigensheaf&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-hecke-eigensheaf%60%0A**Section%3A**+%24q%24-Hecke+correspondences%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-hecke-eigensheaf.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-hecke-eigensheaf"></a><span class="block-actions" data-block="def:q-hecke-eigensheaf" data-lean="QOU.QHeckeEigensheaf" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24q%24-Hecke+correspondences+%E2%80%94+def%3Aq-hecke-eigensheaf&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-hecke-eigensheaf%60%0A**Section%3A**+%24q%24-Hecke+correspondences%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-hecke-eigensheaf.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.8 in this document">Definition 7.8</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-hecke-eigensheaf/" title="This block on its own page"><code class="language-math math-inline">q</code>-Hecke eigensheaf.</a></strong> A <code class="language-math math-inline">q</code>-<code class="language-math math-inline">\mathcal{D}</code>-module <code class="language-math math-inline">\mathcal{M}</code> on <code class="language-math math-inline">\mathrm{Bun}_{G_q}(X)</code> is a <strong><dfn class="defterm" id="term-q-hecke-eigensheaf"><code class="language-math math-inline">q</code>-Hecke eigensheaf</dfn></strong> with eigenvalue <code class="language-math math-inline">\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)</code> if it admits functorial isomorphisms</p>
 <pre><code class="language-math math-display">  \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})
   \simeq
@@ -1437,7 +1438,7 @@ equivalence by Tannaka–Krein reconstruction, with the Remark: Proof
 sketch for fibre-functor mediation outlining the argument the next
 section instantiates concretely for <code class="language-math math-inline">q</code>-opers.</p>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-langlands-dual"></a><span class="block-actions" data-block="def:q-langlands-dual" data-lean="QOU.QLanglandsDual" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+The+%24q%24-Geometric+Langlands+conjecture+%E2%80%94+def%3Aq-langlands-dual&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-langlands-dual%60%0A**Section%3A**+The+%24q%24-Geometric+Langlands+conjecture%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-langlands-dual.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-langlands-dual"></a><span class="block-actions" data-block="def:q-langlands-dual" data-lean="QOU.QLanglandsDual" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-langlands-dual.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+The+%24q%24-Geometric+Langlands+conjecture+%E2%80%94+def%3Aq-langlands-dual&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-langlands-dual%60%0A**Section%3A**+The+%24q%24-Geometric+Langlands+conjecture%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-langlands-dual.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.10 in this document">Definition 7.10</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-langlands-dual/" title="This block on its own page"><code class="language-math math-inline">q</code>-Langlands dual group.</a></strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="quantum-observable-universe:def:quantum-observable-universe">quantum observable universe</a> with <a href="quantum-observable-universe:def:quantum-gauge-group">quantum gauge group</a> <code class="language-math math-inline">G_q</code>. The <strong><dfn class="defterm" id="term-q-langlands-dual"><code class="language-math math-inline">q</code>-Langlands dual group</dfn></strong> of <code class="language-math math-inline">G_q</code> is</p>
 <pre><code class="language-math math-display">  \check{G}_q = G_{q^{-1}}^{\vee},</code></pre>
 <p>where <code class="language-math math-inline">(-)^\vee</code> denotes the classical Langlands dual.</p>
@@ -1450,7 +1451,7 @@ section instantiates concretely for <code class="language-math math-inline">q</c
 <p>The duality relates <code class="language-math math-inline">\check{G}_q</code> to <code class="language-math math-inline">G_q</code> by root system duality together with the inversion <code class="language-math math-inline">q \mapsto q^{-1}</code>. The root system of <code class="language-math math-inline">\mathrm{SU}(2)</code> is self-dual. The inversion <code class="language-math math-inline">q \mapsto q^{-1}</code> interchanges the two eigenvalues of the braiding: <code class="language-math math-inline">q \leftrightarrow -q^{-1}</code>. This exchanges the symmetric and antisymmetric channels of the Iwahori--Hecke algebra. It represents the categorical manifestation of exchanging roots and coroots. In the <code class="language-math math-inline">\mathbb{G}_m</code>-family picture, the Langlands involution is the inversion automorphism <code class="language-math math-inline">\iota(q) = q^{-1}</code>. This preserves the torsion subgroups <code class="language-math math-inline">\mu_n</code> and acts as the identity on <code class="language-math math-inline">\mu_2</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-oper"></a><span class="block-actions" data-block="def:q-oper" data-lean="QOU.QOper" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-oper.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-oper.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-oper.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+The+%24q%24-Geometric+Langlands+conjecture+%E2%80%94+def%3Aq-oper&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-oper%60%0A**Section%3A**+The+%24q%24-Geometric+Langlands+conjecture%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-oper.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-oper"></a><span class="block-actions" data-block="def:q-oper" data-lean="QOU.QOper" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-oper.lean#L19"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-oper.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-oper.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+The+%24q%24-Geometric+Langlands+conjecture+%E2%80%94+def%3Aq-oper&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-oper%60%0A**Section%3A**+The+%24q%24-Geometric+Langlands+conjecture%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-oper.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.12 in this document">Definition 7.12</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-oper/" title="This block on its own page"><code class="language-math math-inline">q</code>-Oper.</a></strong> Let <code class="language-math math-inline">\check{G}_q</code> be the <code class="language-math math-inline">q</code>-Langlands dual group (<a href="#def:q-langlands-dual">q-Langlands dual</a>) and let <code class="language-math math-inline">\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q</code> be a Borel subalgebra. A <strong><dfn class="defterm" id="term-q-oper"><code class="language-math math-inline">q</code>-oper</dfn></strong> on <code class="language-math math-inline">X</code> is a <code class="language-math math-inline">q</code>-flat connection (<a href="#def:q-flat-connection">q-flat connection</a>)</p>
 <pre><code class="language-math math-display">  (\mathcal{P}_{\check{G}_q}, \nabla_q)</code></pre>
 <p>on a <code class="language-math math-inline">\check{G}_q</code>-bundle <code class="language-math math-inline">\mathcal{P}_{\check{G}_q} \to X</code>, equipped with a <code class="language-math math-inline">\check{B}_q</code>-reduction <code class="language-math math-inline">\mathcal{P}_{\check{B}_q} \subset \mathcal{P}_{\check{G}_q}</code>. This data must satisfy the <strong><code class="language-math math-inline">q</code>-oper condition</strong>: the <code class="language-math math-inline">q</code>-connection <code class="language-math math-inline">\nabla_q</code> is strictly transverse to the Borel reduction. Specifically, for each simple root <code class="language-math math-inline">\alpha_i</code> of <code class="language-math math-inline">\check{G}_q</code>, the component of <code class="language-math math-inline">\nabla_q</code> along <code class="language-math math-inline">\check{\mathfrak{g}}_{-\alpha_i}</code> must not vanish:</p>
@@ -1762,7 +1763,7 @@ between gauge and matter.</p>
 Having identified the unit particle as a cohomological defect, these defects are counted across the spectral fiber. The maximal ideals of <code class="language-math math-inline">\mathcal{O}_q(\mathcal{B})</code> act as the primes of the quantum geometry. Counting them with appropriate weights yields <code class="language-math math-inline">q</code>-analogs of classical arithmetic functions. Defect-counting on the geometric side is dual to spectral decomposition on the algebraic side.</p>
 <p>Tannaka--Krein duality bridges these two perspectives. The category of localized representations at defects is equivalent to the category of comodules over the Hopf algebra reconstructed from the Reeb spectrum. This equivalence converts the geometric sum over defects into a spectral trace over Reeb eigenvalues, providing the non-commutative analog of the classical explicit formula from prime number theory.</p>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-von-mangoldt-function"></a><span class="block-actions" data-block="def:q-von-mangoldt-function" data-lean="QOU.BringsSurface.QVonMangoldtFunction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+def%3Aq-von-mangoldt-function&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-von-mangoldt-function%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-von-mangoldt-function.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-von-mangoldt-function"></a><span class="block-actions" data-block="def:q-von-mangoldt-function" data-lean="QOU.BringsSurface.QVonMangoldtFunction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+def%3Aq-von-mangoldt-function&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-von-mangoldt-function%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-von-mangoldt-function.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.26 in this document">Definition 7.26</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-von-mangoldt-function/" title="This block on its own page">The <code class="language-math math-inline">q</code>-von Mangoldt function.</a></strong> To measure the arithmetic weight of fundamental defects in a <a href="quantum-observable-universe:def:quantum-observable-universe">quantum observable universe</a>, the classical von Mangoldt function is deformed.</p>
 <p>Define the <dfn class="defterm" id="term-q-von-mangoldt-function"><code class="language-math math-inline">q</code>-von Mangoldt function</dfn> over the maximal ideals <code class="language-math math-inline">\mathfrak{m}</code> of the coordinate ring <code class="language-math math-inline">\mathcal{O}_q(\mathcal{B})</code>. Let <code class="language-math math-inline">N(\mathfrak{m})</code> denote the norm of <code class="language-math math-inline">\mathfrak{m}</code>, given by the cardinality of its residue field. Set:</p>
 <pre><code class="language-math math-display">\Lambda_q(\mathfrak{m}) = \begin{cases}
@@ -1772,7 +1773,7 @@ Having identified the unit particle as a cohomological defect, these defects are
 <p>A <a href="quantum-observable-universe:def:maximal-ideal-defect">maximal ideal</a> constitutes a fundamental defect if it lies over a prime ideal of the center of <code class="language-math math-inline">A</code>. The fraction <code class="language-math math-inline">\frac{N(\mathfrak{m})^{\hbar_q} - 1}{\hbar_q}</code> deforms the classical logarithm. As <code class="language-math math-inline">q \to 1</code>, <code class="language-math math-inline">\hbar_q \to 0</code>. L'Hôpital's rule recovers <code class="language-math math-inline">\Lambda_q(\mathfrak{m}) \to \log N(\mathfrak{m}) = \Lambda(\mathfrak{m})</code>, restoring the classical von Mangoldt function.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:q-chebyshev-function"></a><span class="block-actions" data-block="def:q-chebyshev-function" data-lean="QOU.BringsSurface.QChebyshevFunction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+def%3Aq-chebyshev-function&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-chebyshev-function%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-chebyshev-function.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="def:q-chebyshev-function"></a><span class="block-actions" data-block="def:q-chebyshev-function" data-lean="QOU.BringsSurface.QChebyshevFunction" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+def%3Aq-chebyshev-function&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60def%3Aq-chebyshev-function%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fq-chebyshev-function.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#definition" title="Every definition 7.27 in this document">Definition 7.27</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/def-q-chebyshev-function/" title="This block on its own page">The <code class="language-math math-inline">q</code>-Chebyshev function.</a></strong> The <dfn class="defterm" id="term-q-chebyshev-function"><code class="language-math math-inline">q</code>-Chebyshev function</dfn> is the partial sum of the <a href="#def:q-von-mangoldt-function"><code class="language-math math-inline">q</code>-von Mangoldt
 function</a> over the geometry:</p>
 <pre><code class="language-math math-display">\psi_q(X) = \sum_{\substack{\mathfrak{m} \in \mathrm{MaxSpec}(\mathcal{O}_q(\mathcal{B})) \\ N(\mathfrak{m}) \le X}} \Lambda_q(\mathfrak{m}).</code></pre>
@@ -1783,7 +1784,7 @@ function</a> over the geometry:</p>
 one deforms the classical prime-counting apparatus. The <a href="#def:q-chebyshev-function"><code class="language-math math-inline">q</code>-Chebyshev function</a> is this <code class="language-math math-inline">q</code>-deformed prime counting function: it accumulates the weights of fundamental defects ordered by norm. The function <code class="language-math math-inline">\psi_q(X)</code> encodes the distribution of matter across the spectral fiber, weighted by the <a href="quantum-observable-universe:def:quantum-planck-constant">quantum Planck constant</a>. In the <a href="quantum-observable-universe:def:classical-limit-functor">classical limit</a> <code class="language-math math-inline">q \to 1</code>, this recovers the classical Chebyshev function <code class="language-math math-inline">\psi(X)</code>.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
-<p><a id="conj:tannaka-krein-isomorphism"></a><span class="block-actions" data-block="conj:tannaka-krein-isomorphism" data-lean="QOU.AlgebraicSubstrate.IsTannakaKreinDual" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean#L87"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+conj%3Atannaka-krein-isomorphism&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Atannaka-krein-isomorphism%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Ftannaka-krein-isomorphism.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="conj:tannaka-krein-isomorphism"></a><span class="block-actions" data-block="conj:tannaka-krein-isomorphism" data-lean="QOU.AlgebraicSubstrate.IsTannakaKreinDual" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean#L87"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+conj%3Atannaka-krein-isomorphism&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Atannaka-krein-isomorphism%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Ftannaka-krein-isomorphism.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#conjecture" title="Every conjecture 7.29 in this document">Conjecture 7.29</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/conj-tannaka-krein-isomorphism/" title="This block on its own page">Tannaka--Krein duality for the aether.</a></strong> Tannaka--Krein duality establishes a self-duality between two perspectives on the <a href="quantum-observable-universe:rem:glossary-aether">aether</a>:</p>
 <pre><code class="language-math math-display">\mathbf{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),</code></pre>
 <p>an equivalence of categories lying over the fibre functor <code class="language-math math-inline">\tau</code>.</p>
@@ -1818,7 +1819,7 @@ one deforms the classical prime-counting apparatus. The <a href="#def:q-chebyshe
 <p>On Bring's <a href="quantum-observable-universe:def:quantum-observable-universe">quantum observable universe</a>, <code class="language-math math-inline">q</code> assumes the value dictated by the <a href="quantum-observable-universe:def:archimedean-condition">Descartes condition</a>. The reconstruction then yields <code class="language-math math-inline">\mathcal{O}_{q_{\mathrm{Bring}}}(\mathrm{SU}(2))</code> equipped with its <code class="language-math math-inline">S_5</code>-equivariant structure. The weight spaces of <code class="language-math math-inline">H</code> automatically encode the Reeb spectrum.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
-<p><a id="conj:explicit-formula"></a><span class="block-actions" data-block="conj:explicit-formula" data-lean="QOU.AlgebraicSubstrate.explicit_formula" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean#L270"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/explicit-formula.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+conj%3Aexplicit-formula&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Aexplicit-formula%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fexplicit-formula.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="conj:explicit-formula"></a><span class="block-actions" data-block="conj:explicit-formula" data-lean="QOU.AlgebraicSubstrate.explicit_formula" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean#L270"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/explicit-formula.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Spectral+trace+and+Tannaka--Krein+duality+%E2%80%94+conj%3Aexplicit-formula&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Aexplicit-formula%60%0A**Section%3A**+Spectral+trace+and+Tannaka--Krein+duality%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fexplicit-formula.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#conjecture" title="Every conjecture 7.31 in this document">Conjecture 7.31</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/conj-explicit-formula/" title="This block on its own page">Explicit formula as a spectral--geometric trace identity.</a></strong> <strong>Conjecturally</strong>, the explicit formula expands the geometric defect sum
 <code class="language-math math-inline">\psi_q(X)</code> over the Reeb spectrum:</p>
 <pre><code class="language-math math-display">\psi_q(X) = X - \sum_{\rho \in \mathrm{Spec}(\xi_q)} \frac{X^\rho}{[\rho]_q} - \ln_q(2\pi\Omega_q)</code></pre>
@@ -1929,7 +1930,7 @@ Frobenius eigenvalues of Bring's curve; the <a href="#def:local-q-zeta-function"
 packages those eigenvalues as a single generating function. Because <code class="language-math math-inline">g = 4</code> for Bring's curve, the polynomial <code class="language-math math-inline">P(t)</code> has degree <code class="language-math math-inline">2g = 8</code>. The roots <code class="language-math math-inline">\alpha_1, \ldots, \alpha_8</code> are the fundamental eigenvalues of the Frobenius action on the first étale cohomology. The denominator factors <code class="language-math math-inline">(1-t)</code> and <code class="language-math math-inline">(1-qt)</code> correspond to <code class="language-math math-inline">H^0</code> and <code class="language-math math-inline">H^2</code> respectively.</p>
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">
-<p><a id="thm:hasse-weil-bound"></a><span class="block-actions" data-block="thm:hasse-weil-bound" data-lean="QOU.AlgebraicSubstrate.hasse_weil_bound" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Geometric+stability+via+the+Weil+bound+%E2%80%94+thm%3Ahasse-weil-bound&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60thm%3Ahasse-weil-bound%60%0A**Section%3A**+Geometric+stability+via+the+Weil+bound%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fhasse-weil-bound.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="thm:hasse-weil-bound"></a><span class="block-actions" data-block="thm:hasse-weil-bound" data-lean="QOU.AlgebraicSubstrate.hasse_weil_bound" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.lean"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Geometric+stability+via+the+Weil+bound+%E2%80%94+thm%3Ahasse-weil-bound&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60thm%3Ahasse-weil-bound%60%0A**Section%3A**+Geometric+stability+via+the+Weil+bound%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fhasse-weil-bound.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#theorem" title="Every theorem 7.35 in this document">Theorem 7.35</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/thm-hasse-weil-bound/" title="This block on its own page">Hasse--Weil bound for the fundamental eigenvalues.</a></strong> <strong>Conditional on the Weil datum.</strong> Let <code class="language-math math-inline">Z</code> be the
 local <code class="language-math math-inline">q</code>-zeta function of a smooth projective geometrically irreducible curve
 over <code class="language-math math-inline">\mathbb{F}_q</code> --- concretely, assume the functional equation pairs each
@@ -1994,7 +1995,7 @@ D \cdot v = r + s ,</code></pre>
 <p>Since <code class="language-math math-inline">g = 4</code> for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-corollary" markdown="1">
-<p><a id="cor:spectral-half-line"></a><span class="block-actions" data-block="cor:spectral-half-line" data-lean="QOU.AlgebraicSubstrate.spectral_half_line" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.lean#L67"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Geometric+stability+via+the+Weil+bound+%E2%80%94+cor%3Aspectral-half-line&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60cor%3Aspectral-half-line%60%0A**Section%3A**+Geometric+stability+via+the+Weil+bound%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fspectral-half-line.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="cor:spectral-half-line"></a><span class="block-actions" data-block="cor:spectral-half-line" data-lean="QOU.AlgebraicSubstrate.spectral_half_line" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.lean#L67"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+Geometric+stability+via+the+Weil+bound+%E2%80%94+cor%3Aspectral-half-line&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60cor%3Aspectral-half-line%60%0A**Section%3A**+Geometric+stability+via+the+Weil+bound%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fspectral-half-line.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#corollary" title="Every corollary 7.36 in this document">Corollary 7.36</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/cor-spectral-half-line/" title="This block on its own page">All fundamental Reeb modes lie on the critical line.</a></strong> The spectral coordinate mapping <code class="language-math math-inline">\alpha_i = q^{\rho_i}</code> translates the Hasse--Weil bound into a restriction on the Reeb spectrum. Here <code class="language-math math-inline">|\alpha_i| = q^{1/2}</code> and <code class="language-math math-inline">|q^{\rho_i}| = q^{\mathrm{Re}(\rho_i)}</code>. Equating exponents yields:</p>
 <pre><code class="language-math math-display">\mathrm{Re}(\rho_i) = \frac{1}{2} \qquad \text{for all } \rho_i \in \mathrm{Spec}(\xi_q), \quad i = 1, \ldots, 8.</code></pre>
 <p>All eight spectral exponents lie on the line <code class="language-math math-inline">\mathrm{Re}(\rho_i) = 1/2</code>. This expresses the finite-field Weil bound in logarithmic spectral coordinates; reading those exponents as eigenvalues <code class="language-math math-inline">\mathrm{Spec}(\xi_q)</code> of a Reeb derivation is an interpretive identification rather than an established theorem (see the closing paragraph). In an explicit-formula expansion, each mode has amplitude <code class="language-math math-inline">|X^{\rho_i}/[\rho_i]_q| = X^{1/2}/|[\rho_i]_q|</code>, giving square-root scaling.</p>
@@ -2201,7 +2202,7 @@ dim 1 = <code class="language-math math-inline">\mathrm{Cl}_2(2\pi/3)</code> (Gi
 </ul>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
-<p><a id="conj:mirror-3d-3d-correspondence"></a><span class="block-actions" data-block="conj:mirror-3d-3d-correspondence" data-lean="QOU.BraidsAndKnots.Mirror3d3dCorrespondence" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.lean#L16"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual+%E2%80%94+conj%3Amirror-3d-3d-correspondence&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Amirror-3d-3d-correspondence%60%0A**Section%3A**+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fmirror-3d-3d-correspondence.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="conj:mirror-3d-3d-correspondence"></a><span class="block-actions" data-block="conj:mirror-3d-3d-correspondence" data-lean="QOU.BraidsAndKnots.Mirror3d3dCorrespondence" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.lean#L16"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual+%E2%80%94+conj%3Amirror-3d-3d-correspondence&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Amirror-3d-3d-correspondence%60%0A**Section%3A**+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fmirror-3d-3d-correspondence.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#conjecture" title="Every conjecture 7.41 in this document">Conjecture 7.41</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence/" title="This block on its own page">3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> gauge theories.</a></strong> The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold <code class="language-math math-inline">M^3</code> to a 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> gauge theory <code class="language-math math-inline">T[M^3]</code>. The partition function <code class="language-math math-inline">Z_{T[M^3]}(q)</code> on a squashed 3-sphere <code class="language-math math-inline">S^3_b</code> equals the state-integral invariant of <code class="language-math math-inline">M^3</code> constructed from the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code>. Applied to the Borromean rings complement <code class="language-math math-inline">\mathbf{S}^3 \setminus \mathcal{B}_3</code>, the 3d–3d theory <code class="language-math math-inline">T[\mathbf{S}^3 \setminus \mathcal{B}_3]</code> yields a partition function whose <code class="language-math math-inline">h^4</code> coefficient matches the framework's Markov-trace coefficient <code class="language-math math-inline">h^4 = -3/4</code>.</p>
 <h2>
   
@@ -2322,7 +2323,7 @@ formalisation it would require has not been developed.</li>
 </ul>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
-<p><a id="conj:modular-s-transform-q-q-tilde"></a><span class="block-actions" data-block="conj:modular-s-transform-q-q-tilde" data-lean="QOU.BraidsAndKnots.ModularSTransformQQTilde" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.lean#L113"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual+%E2%80%94+conj%3Amodular-s-transform-q-q-tilde&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Amodular-s-transform-q-q-tilde%60%0A**Section%3A**+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fmodular-s-transform-q-q-tilde.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
+<p><a id="conj:modular-s-transform-q-q-tilde"></a><span class="block-actions" data-block="conj:modular-s-transform-q-q-tilde" data-lean="QOU.BraidsAndKnots.ModularSTransformQQTilde" data-lean-status="compiled" data-lean-src="https://github.com/litlfred/qou/blob/08df7223c555e2c555c011fef19d9a1da6a22462/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.lean#L113"><a class="ba-edit" href="https://github.com/litlfred/qou/edit/main/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md" title="Edit this block's source on GitHub (folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md)">✎ edit</a><a class="ba-feedback" href="https://github.com/litlfred/qou/issues/new?title=Feedback+%5Bspeculative-open-problems%5D%3A+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual+%E2%80%94+conj%3Amodular-s-transform-q-q-tilde&amp;body=**Content%3A**+%60speculative-open-problems%60%0A**Block%3A**+%60conj%3Amodular-s-transform-q-q-tilde%60%0A**Section%3A**+%24L%24-values%2C+mirror+symmetry%2C+and+the+quantum+Langlands+dual%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fqou%2Fblob%2Fmain%2Ffolio%2Fspeculative-open-problems%2Fq-geometric-langlands%2Fmodular-s-transform-q-q-tilde.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span>
 <a class="fa-block-kind" href="assets/#conjecture" title="Every conjecture in this document">Conjecture</a> <strong><a class="fa-block-title" href="../../v0/papers/speculative-open-problems/blocks/conj-modular-s-transform-q-q-tilde/" title="This block on its own page">Modular <code class="language-math math-inline">S</code>-transform <code class="language-math math-inline">q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)</code> for Hecke parameter analytic continuation.</a></strong> The framework's <code class="language-math math-inline">H_n(q)</code> Hecke algebra carries a small-<code class="language-math math-inline">q</code>
 <code class="language-math math-inline">\leftrightarrow</code> root-of-unity duality, and the conjecture below
 supplies its modular mechanism.</p>
@@ -4831,7 +4832,634 @@ function markRealisedRows(doc, rowId){
       if (a && a.dataset.faLink === "suggest") editorBundle().catch(() => {});
     }, { passive: true });
 })();
-</script>
+</script><script id="fa-bib-review">window.__faBibReviewCfg={"repo":"litlfred/qou","content":"speculative-open-problems","bibliography":"../folio-assistant-core/bibliography/references/"};
+(function(){
+var BIB_REVIEW_VERDICTS = [{"code":"supports","means":"The source says what the block cites it for."},{"code":"partially-supports","means":"The source supports part of the block's claim; the feedback says which part does not hold."},{"code":"does-not-support","means":"The source does not say what the block cites it for."},{"code":"wrong-reference","means":"The citation points at the wrong work or edition; the feedback names the right one."},{"code":"cannot-verify","means":"The reviewer could not read the source well enough to judge."}];
+var BIB_REVIEW_TITLE_PREFIX = "[bib review]";
+var BIB_REVIEW_LABEL = "bib-review";
+function bibReviewTitle(r) {
+  const t = r.reference?.dc?.title?.[0] ?? r.reference?.citation, what = r.key ?? (t ? `new: ${t.replace(/\s+/g, " ").slice(0, 60)}` : "new reference"), how = r.action === "adjudicate" ? `${r.verdict}` : r.action;
+  return `${BIB_REVIEW_TITLE_PREFIX} ${how} [${r.content}]: ${what} \u2014 ${r.block}`;
+}
+function bibReviewSummary(r, ctx) {
+  const who = r.actor.map((a) => a.kind === "agent" ? `agent${a.name ? ` (${a.name})` : ""}` : "person").join(" + "), dc = r.reference?.dc, dcLine = dc ? Object.entries(dc).filter(([, v]) => v && v.length).map(([k, v]) => `dc:${k} = ${v.join("; ")}`).join(" \xB7 ") : "", verdict = r.verdict ? BIB_REVIEW_VERDICTS.find((v) => v.code === r.verdict) : void 0;
+  return [
+    `**Content:** \`${r.content}\``,
+    `**Block:** \`${r.block}\`${ctx && ctx.url ? ` \u2014 ${ctx.url}` : ""}`,
+    r.source ? `**Source:** \`${r.source}\`` : "",
+    r.key ? `**Reference:** \`${r.key}\`` : "",
+    verdict ? `**Verdict:** ${verdict.code} \u2014 ${verdict.means}` : "",
+    `**Reviewed by:** ${who}`,
+    r.provenance ? `**Provenance (located in the source):** p. ${r.provenance.page}${r.provenance.toPage && r.provenance.toPage !== r.provenance.page ? `\u2013${r.provenance.toPage}` : ""}${r.provenance.regions && r.provenance.regions.length ? `, ${r.provenance.regions.length} highlighted region(s)` : ""}${r.provenance.length ? `, ${r.provenance.length} characters` : ""} \xB7 ${r.provenance.access === "open" ? "open source" : "not open: located, not quoted"}${r.provenance.store === "private" ? " \xB7 held in the private document store" : ""}` : "",
+    r.provenance ? `**Retrieved:** ${r.provenance.retrieved}${r.provenance.fixity && r.provenance.fixity.sha256 ? ` \xB7 sha256 \`${r.provenance.fixity.sha256}\`` : ""}${r.provenance.fixity && r.provenance.fixity.version ? ` \xB7 version ${r.provenance.fixity.version}` : ""}` : "",
+    r.provenance && r.provenance.quote ? `> ${r.provenance.quote.replace(/\s+/g, " ")}` : "",
+    r.provenance && !r.provenance.quote && (r.provenance.head || r.provenance.tail) ? `> \u201C${(r.provenance.head || "").replace(/\s+/g, " ")} \u2026 ${(r.provenance.tail || "").replace(/\s+/g, " ")}\u201D` : "",
+    r.reference?.citation ? `**New reference (as written):** ${r.reference.citation.replace(/\s+/g, " ").slice(0, 600)}` : "",
+    dcLine ? `**New reference (Dublin Core):** ${dcLine}` : "",
+    r.reference?.pdf ? `**PDF:** ${r.reference.pdf}` : "",
+    r.ingest && r.ingest !== "none" ? `**Ingest:** ${r.ingest === "deep" ? "ingest the source deeply into the knowledge graph" : "keep the provenance snapshot"}` : ""
+  ].filter((l) => l !== "").map((l) => `${l}  `).concat(r.feedback && r.feedback.trim() ? ["", r.feedback.trim()] : []);
+}
+function renderSubmission(name, summary, record) {
+  return summary.filter((l, i, a) => l !== "" || i > 0 && a[i - 1] !== "").concat([
+    "",
+    "<!-- What the " + name + " process records is the block below; the text above is for people. -->",
+    "```json " + name,
+    JSON.stringify(record, null, 1),
+    "```"
+  ]).join(`
+`);
+}
+function tokens(text) {
+  const words = String(text).normalize("NFKD").replace(/[\u0300-\u036F]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [], out = [];
+  for (const w of words)
+    if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(w))
+      for (let i = 0;i + 1 < w.length; i++)
+        out.push(w.slice(i, i + 2));
+    else if (w.length >= 2)
+      out.push(w);
+  return out;
+}
+function termShard(word, shards) {
+  const p = word.slice(0, 2);
+  let h = 2166136261;
+  for (let i = 0;i < p.length; i++) {
+    h ^= p.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h % shards;
+}
+async function searchIndex(query, load, opts = {}) {
+  const m = await load("manifest.json"), f = await load("facets.json"), qs = [...new Set(tokens(query))];
+  let hit;
+  if (!String(query).trim())
+    hit = f.s.map((_s, i) => i);
+  else if (qs.length === 0)
+    hit = [];
+  for (const q of qs) {
+    const shard = await load(`terms-${termShard(q, m.termShards)}.json`), any = new Set;
+    for (const w in shard)
+      if (w.indexOf(q) === 0)
+        for (const i of shard[w])
+          any.add(i);
+    hit = hit === void 0 ? [...any] : hit.filter((i) => any.has(i));
+    if (!hit.length)
+      break;
+  }
+  const decadeOf = (i) => f.y[i] ? Math.floor(f.y[i] / 10) * 10 : 0, all = (hit ?? []).sort((a, b) => a - b), bySubgraph = {}, byDecade = {}, inScope = all.filter((i) => opts.scope === void 0 || f.s[i] === opts.scope);
+  for (const i of all)
+    bySubgraph[f.s[i]] = (bySubgraph[f.s[i]] || 0) + 1;
+  for (const i of inScope)
+    byDecade[decadeOf(i)] = (byDecade[decadeOf(i)] || 0) + 1;
+  const kept = inScope.filter((i) => opts.decade === void 0 || decadeOf(i) === opts.decade);
+  if (opts.sort === "year-desc" || opts.sort === "year-asc") {
+    const dir = opts.sort === "year-desc" ? -1 : 1;
+    kept.sort((a, b) => (!f.y[a] !== !f.y[b] ? f.y[a] ? -1 : 1 : dir * ((f.y[a] || 0) - (f.y[b] || 0))) || a - b);
+  }
+  const from = Math.max(0, opts.offset ?? 0), top = kept.slice(from, from + (opts.limit ?? 50)), hits = [];
+  for (const i of top) {
+    const refs = await load(`refs-${Math.floor(i / m.refsPer)}.json`);
+    hits.push(refs[i % m.refsPer]);
+  }
+  return { total: kept.length, hits, bySubgraph, byDecade };
+}
+/*
+ * bib-review.client.js: reference review on every block of a document page.
+ * Source of the runtime `bib-review-runtime.ts` inlines after the block
+ * panel's own (cat-harness-tools edit-links.js); the shared helpers
+ * (bibReviewTitle, bibReviewBody, the verdicts, the bibliography search) are
+ * put before it from their TypeScript, so the page and the workflow cannot
+ * drift apart. Skill: library/cataloguing/bib-review.
+ *
+ * What it adds, all of it loaded only when used:
+ *   - a 📚 badge on a block's ⋮ when the block cites sources, coloured by how
+ *     far those references have been adjudicated;
+ *   - in the 📚 References pane, under each reference: its review status, its
+ *     provenance snapshot, the PDF opened at the passage (pdf.js's own search
+ *     highlights it), "use the highlighted passage" to capture a snapshot, and
+ *     a short review form that files a GitHub issue;
+ *   - "Add a missing reference": search this folio's bibliography and the
+ *     layers it depends on, or describe a new work.
+ * No token is in the browser: every action is a prefilled GitHub issue.
+ */
+(function (C) {
+  "use strict";
+  if (typeof window === "undefined" || window.faBibReview) return;
+  var URL_LIMIT = 7500;
+
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) for (var k in props) { if (k === "dataset") { for (var d in props[k]) n.dataset[d] = props[k][d]; } else if (k in n) n[k] = props[k]; else n.setAttribute(k, props[k]); }
+    if (kids) for (var i = 0; i < kids.length; i++) if (kids[i] != null) n.append(kids[i]);
+    return n;
+  }
+  // The block a box belongs to. When the panel is open the harness MOVES the
+  // block's box into it (leaving an unmarked hidden span behind), so a box in
+  // the panel is resolved through the block's own anchor, which never moves.
+  function blkOf(box) {
+    if (!box) return null;
+    if (box.closest(".fa-block-panel")) {
+      var a = box.dataset.block && document.getElementById(box.dataset.block);
+      return a ? a.closest(".fa-block") || a.closest("[data-src]") || a.parentElement : null;
+    }
+    return box.closest(".fa-block") || box.closest("[data-src]") || box.parentElement || null;
+  }
+  function keyOfHref(h) { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch (e) { return ""; } }
+  // The references a block cites, in the order the 📚 pane lists them (the harness's refsOf).
+  function refsOf(box) {
+    var b = blkOf(box), out = [], seen = {};
+    if (!b) return out;
+    var sps = b.querySelectorAll("span.cite[data-keys]");
+    for (var i = 0; i < sps.length; i++) {
+      var sp = sps[i];
+      if (sp.closest(".fa-block-panel")) continue;
+      var links = {}, as = sp.querySelectorAll("a[href]");
+      for (var j = 0; j < as.length; j++) { var k0 = keyOfHref(as[j].getAttribute("href")); if (k0) links[k0] = as[j]; }
+      var ks = sp.dataset.keys.split(/\s+/).filter(Boolean);
+      for (var m = 0; m < ks.length; m++) {
+        var k = ks[m];
+        if (seen[k]) continue;
+        seen[k] = 1;
+        var a = links[k];
+        out.push({ key: k, href: a ? a.href : "", text: a ? a.textContent.trim() : k });
+      }
+    }
+    return out;
+  }
+  function boxOf(label) {
+    var all = document.querySelectorAll('.block-actions[data-block="' + CSS.escape(label) + '"]');
+    for (var i = 0; i < all.length; i++) if (!all[i].closest(".fa-block-panel")) return all[i];
+    return all[0] || null;
+  }
+
+  // ── The recorded reviews: one small file per document, read once, on demand ──
+  var summaryP = null;
+  function summary() {
+    if (!summaryP) summaryP = (C.data ? fetch(new URL(C.data, location.href).href).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null))
+      .then(function (s) { return s && s.blocks ? s : { blocks: {} }; });
+    return summaryP;
+  }
+  function stateOf(s, label, key) { var b = s.blocks[label]; return (b && b.refs && b.refs[key]) || null; }
+  var STATUS = {
+    person: ["✓", "adjudicated by a person"],
+    agent: ["🤖", "adjudicated by an agent"],
+    "person+agent": ["✓🤖", "adjudicated by an agent and a person"],
+    proposed: ["…", "reviewed, not yet adjudicated"],
+    feedback: ["💬", "has feedback, no verdict"],
+  };
+  function verdictMeans(code) { for (var i = 0; i < BIB_REVIEW_VERDICTS.length; i++) if (BIB_REVIEW_VERDICTS[i].code === code) return BIB_REVIEW_VERDICTS[i].means; return ""; }
+  // ok: every reference adjudicated as supporting; warn: one disputed or not supporting; todo: otherwise.
+  function blockTone(s, label, refs) {
+    var tone = "ok";
+    for (var i = 0; i < refs.length; i++) {
+      var st = stateOf(s, label, refs[i].key);
+      if (st && (st.disputed || (st.verdict && st.verdict !== "supports" && st.status !== "proposed"))) return "warn";
+      if (!st || st.status === "proposed" || st.status === "feedback" || st.verdict !== "supports") tone = "todo";
+    }
+    return tone;
+  }
+
+  // ── 📚 on the ⋮: the block cites sources ──
+  function badge(box, s) {
+    var t = box.querySelector(":scope > .ba-trigger"), refs = refsOf(box);
+    var old = box.querySelectorAll(".fa-bib-badge");
+    for (var i = 0; i < old.length; i++) if (old[i].parentElement !== t || !refs.length) old[i].remove();
+    if (!t || !refs.length) return;
+    var b = t.querySelector(":scope > .fa-bib-badge");
+    if (!b) { b = el("span", { className: "fa-bib-badge", "aria-hidden": "true" }); t.append(b); }
+    var n = String(refs.length), tone = s ? blockTone(s, box.dataset.block || "", refs) : "todo";
+    if (b.dataset.n !== n || b.dataset.tone !== tone) {
+      b.dataset.n = n;
+      b.dataset.tone = tone;
+      b.textContent = refs.length > 1 ? n : "";
+      var what = "Cites " + refs.length + " source" + (refs.length === 1 ? "" : "s") + (tone === "ok" ? ", all adjudicated" : tone === "warn" ? ", one needs attention" : "");
+      b.title = what;
+      var base = (t.getAttribute("aria-label") || t.title || "Actions on this block").replace(/ — Cites .*$/, "");
+      t.setAttribute("aria-label", base + " — " + what);
+    }
+  }
+  var cached = null, queued = 0;
+  function scan() {
+    queued = 0;
+    var boxes = document.querySelectorAll(".block-actions[data-block]");
+    for (var i = 0; i < boxes.length; i++) badge(boxes[i], cached);
+    var p = document.querySelector(".fa-block-panel.open");
+    if (p) augmentPanel(p);
+  }
+  function later() { if (!queued) queued = setTimeout(scan, 120); }
+
+  // ── The PDF: the copy the bibliography entry offers, opened at the passage ──
+  var pages = {};
+  function page(href) { return pages[href] || (pages[href] = fetch(href).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })); }
+  // The site root, read off the route the bibliography page declares (var route="/…/").
+  function siteRoot(href) {
+    return page(href).then(function (html) {
+      var i = html.indexOf("var route=");
+      if (i < 0) return "";
+      try { var route = JSON.parse(html.slice(i + 10, html.indexOf(";", i))), u = new URL(href), at = u.pathname.indexOf(route); return at < 0 ? "" : u.origin + u.pathname.slice(0, at + 1); } catch (e) { return ""; }
+    }).catch(function () { return ""; });
+  }
+  function waitFor(node, sel, ms) {
+    return new Promise(function (res) {
+      var hit = node.querySelector(sel);
+      if (hit) return res(hit);
+      var done = false, ob = new MutationObserver(function () { var h = node.querySelector(sel); if (h) { done = true; ob.disconnect(); res(h); } });
+      ob.observe(node, { childList: true, subtree: true });
+      setTimeout(function () { if (!done) { ob.disconnect(); res(node.querySelector(sel)); } }, ms);
+    });
+  }
+  function hashFor(prov) {
+    if (!prov) return "";
+    var q = String(prov.quote || prov.head || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 12).join(" ");
+    return "#page=" + prov.page + (q ? "&search=" + encodeURIComponent(q) + "&phrase=true" : "");
+  }
+  function probe(src) {
+    return fetch(src, { headers: { Range: "bytes=0-4" }, cache: "no-cache" }).then(function (r) {
+      if (!r.ok && r.status !== 206) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).then(function (b) { if (String.fromCharCode.apply(null, new Uint8Array(b).slice(0, 5)) !== "%PDF-") throw new Error("not a PDF"); });
+  }
+  // Opens the reference's PDF in the pane, at `prov` when given. Resolves to the frame, or null with the reason said.
+  function openPdf(ui, prov) {
+    var det = ui.det, holder = det.querySelector(".bp-ref-body");
+    det.open = true;
+    ui.say("Looking for a copy of the work…");
+    return waitFor(holder, ".fa-bib-detail", 10000).then(function (detail) {
+      var fig = ui.pdf.querySelector("[data-fa-pdf-viewer]") || (detail && detail.querySelector("[data-fa-pdf-viewer]"));
+      if (!fig) {
+        ui.say(!detail ? "The entry could not be loaded." : C.privateStore
+          ? "No open copy of this work can be shown here. If it is held in the private document store (" + C.privateStore + "), open it there with your own access, and record the page and the passage's first and last words in the review — never its text."
+          : "No open-access or held copy of this work is recorded, so it cannot be shown here. Its sources are listed above; record the page and the passage's first and last words in the review.");
+        return null;
+      }
+      var f = fig.querySelector("iframe"), ms = [];
+      try { ms = f.dataset.mirrors ? JSON.parse(f.dataset.mirrors) : [{ src: f.dataset.src, label: "the recorded copy" }]; } catch (e) {}
+      var pd = fig.closest("details");
+      if (pd) pd.open = true;
+      // The entry's own lazy loader did not come with it; this pane drives the frame.
+      ui.pdf.replaceChildren(fig);
+      f.style.height = "70vh";
+      return siteRoot(ui.ref.href).then(function (root) {
+        if (!root) { ui.say("The PDF viewer's place on this site could not be found. Open the copy on its own from the links under the frame."); return null; }
+        var viewer = root + (C.viewer || "assets/vendor/pdfjs/web/viewer.html");
+        var tried = [];
+        function at(i) {
+          if (i >= ms.length) { ui.say("None of the copies could be opened here: " + tried.join("; ") + ". Use the links under the frame."); return null; }
+          ui.say("Opening the copy from " + ms[i].label + " (" + (i + 1) + " of " + ms.length + ")…");
+          return probe(ms[i].src).then(function () {
+            f.src = viewer + "?src=" + encodeURIComponent(ms[i].src) + hashFor(prov);
+            ui.copy = ms[i].src;
+            // Which copy, and when: what lets a later reviewer trust the coordinates.
+            ui.retrieved = new Date().toISOString();
+            ui.open = ms[i].open === true || ms[i].access === "open" || /open[- ]access/i.test(ms[i].label || "");
+            ui.say(prov ? "Showing page " + prov.page + " with the passage highlighted. Select a different passage and press “Use the highlighted passage” to correct it." : "Select the passage this block relies on, then press “Use the highlighted passage”.");
+            ui.capture.hidden = false;
+            return f;
+          }, function (e) { tried.push(ms[i].label + " (" + ((e && e.message) || e) + ")"); return at(i + 1); });
+        }
+        return at(0);
+      });
+    });
+  }
+  // Fair use: a snapshot LOCATES the passage. It keeps the page, the highlighted
+  // regions, the first and last words, the length, when and which copy was read —
+  // and the words themselves only for a short passage of an open source.
+  var FAIR_USE_QUOTE_MAX = 300, ANCHOR_MAX = 60;
+  function anchor(text, fromEnd) {
+    var ws = text.split(" "), out = [];
+    for (var i = 0; i < ws.length; i++) {
+      var w = fromEnd ? ws[ws.length - 1 - i] : ws[i];
+      if ((out.join(" ") + " " + w).trim().length > ANCHOR_MAX) break;
+      fromEnd ? out.unshift(w) : out.push(w);
+    }
+    return out.join(" ") || text.slice(fromEnd ? -ANCHOR_MAX : 0, fromEnd ? undefined : ANCHOR_MAX);
+  }
+  function locate(text, access) {
+    var p = { head: anchor(text, false), tail: anchor(text, true), length: text.length };
+    if (access === "open" && text.length <= FAIR_USE_QUOTE_MAX) p.quote = text;
+    return p;
+  }
+  function sha256Of(app) {
+    var doc = app && app.pdfDocument;
+    if (!doc || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return doc.getData().then(function (bytes) { return crypto.subtle.digest("SHA-256", bytes); }).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }, function () { return null; });
+  }
+  // The selection in the viewer: its pages and coordinates, its anchors, and the copy's digest.
+  function captured(f) {
+    var w = f.contentWindow, sel = w.getSelection(), text = sel ? sel.toString().replace(/\s+/g, " ").trim() : "";
+    if (!text) return Promise.resolve({ error: "Select the passage in the PDF first (drag across it), then press this again." });
+    var app = w.PDFViewerApplication, pg = app && app.page, last = null, regions = [];
+    if (sel.rangeCount) {
+      var r = sel.getRangeAt(0), node = function (n) { return n.nodeType === 1 ? n : n.parentElement; };
+      var pe = node(r.startContainer) && node(r.startContainer).closest(".page[data-page-number]");
+      var pz = node(r.endContainer) && node(r.endContainer).closest(".page[data-page-number]");
+      if (pz) last = Number(pz.dataset.pageNumber) || null;
+      if (pe) {
+        pg = Number(pe.dataset.pageNumber) || pg;
+        var pr = pe.getBoundingClientRect(), rs = r.getClientRects();
+        var c = function (v) { return Math.max(0, Math.min(1, Math.round(v * 10000) / 10000)); };
+        for (var i = 0; i < rs.length && regions.length < 40; i++) {
+          var q = rs[i];
+          if (q.width < 1 || q.height < 1 || q.top > pr.bottom) continue; // regions on the first page only
+          regions.push({ x: c((q.left - pr.left) / pr.width), y: c((q.top - pr.top) / pr.height), w: c(q.width / pr.width), h: c(q.height / pr.height) });
+        }
+      }
+    }
+    if (!pg) return Promise.resolve({ error: "The page could not be read from the viewer; type it in the review." });
+    return sha256Of(app).then(function (sha) {
+      var p = { page: pg, text: text, regions: regions };
+      if (last && last > pg) p.toPage = last;
+      if (sha) p.fixity = { sha256: sha };
+      return p;
+    });
+  }
+
+  // ── The review form: one per reference, filed as an issue in the reviewer's name ──
+  function field(label, input, hint) { return el("label", { className: "fa-rv-f" }, [el("span", { textContent: label }), input, hint ? el("small", { textContent: hint }) : null]); }
+  function actorFields() {
+    var me = el("input", { type: "checkbox", checked: true }), ag = el("input", { type: "checkbox" }), name = el("input", { type: "text", placeholder: "which agent (model, skill or tool)", maxLength: 200 });
+    var box = el("fieldset", { className: "fa-rv-who" }, [el("legend", { textContent: "Reviewed by" }), el("label", {}, [me, document.createTextNode(" a person (me)")]), el("label", {}, [ag, document.createTextNode(" an agent ")]), name]);
+    return { node: box, get: function () { var a = []; if (ag.checked || name.value.trim()) a.push(name.value.trim() ? { kind: "agent", name: name.value.trim() } : { kind: "agent" }); if (me.checked) a.push({ kind: "person" }); return a; } };
+  }
+  function provFields() {
+    var pg = el("input", { type: "number", min: 1, step: 1, className: "fa-rv-page" });
+    var acc = el("select", {}, [el("option", { value: "restricted", textContent: "not open: locate it, never quote it" }), el("option", { value: "open", textContent: "open access, or reusable under its licence" })]);
+    var hd = el("input", { type: "text", maxLength: ANCHOR_MAX, placeholder: "its first few words" }), tl = el("input", { type: "text", maxLength: ANCHOR_MAX, placeholder: "its last few words" });
+    var where = el("small", { className: "fa-rv-where" });
+    var node = el("div", { className: "fa-rv-prov" }, [field("Page", pg), field("The source is", acc, "A source that is not open keeps only where the passage is; its copy belongs in the folio's private document store."), field("Passage starts", hd), field("Passage ends", tl), where]);
+    var cap = null, src = null, retrieved = null;
+    function describe() {
+      if (!cap) { where.textContent = ""; return; }
+      var l = locate(cap.text, acc.value);
+      where.textContent = (cap.regions && cap.regions.length ? cap.regions.length + " highlighted region(s) on p. " + cap.page + "; " : "") + cap.text.length + " characters selected; " +
+        (l.quote ? "short and open, so kept word for word." : "kept by its place and first and last words only (fair use).") + (cap.fixity ? " Copy sha256 " + cap.fixity.sha256.slice(0, 12) + "…" : "");
+    }
+    acc.onchange = describe;
+    return {
+      node: node,
+      set: function (p, copy, when, open) {
+        cap = p; src = copy || null; retrieved = when || new Date().toISOString();
+        if (open) acc.value = "open";
+        var l = locate(p.text, acc.value);
+        pg.value = p.page; hd.value = l.head; tl.value = l.tail;
+        describe();
+      },
+      get: function () {
+        var n = parseInt(pg.value, 10), h = hd.value.trim(), t = tl.value.trim();
+        if (!n && !h && !t) return null;
+        if (!n || !h) return { error: "Give the page and the passage's first words, or neither." };
+        var p = { page: n, head: h, access: acc.value, retrieved: retrieved || new Date().toISOString() };
+        if (t) p.tail = t;
+        if (cap && cap.page === n) {
+          var l = locate(cap.text, acc.value);
+          p.length = l.length;
+          if (l.quote) p.quote = l.quote;
+          if (cap.toPage) p.toPage = cap.toPage;
+          if (cap.regions && cap.regions.length) p.regions = cap.regions;
+          if (cap.fixity) p.fixity = cap.fixity;
+        }
+        if (src && /^https?:/.test(src)) p.source = src;
+        return p;
+      },
+    };
+  }
+  function ingestField() {
+    var s = el("select", {}, [el("option", { value: "none", textContent: "No" }), el("option", { value: "snapshot", textContent: "Keep the provenance snapshot" }), el("option", { value: "deep", textContent: "Ingest the source deeply into the knowledge graph" })]);
+    return { node: field("Take into the knowledge graph", s), get: function () { return s.value; } };
+  }
+  function blockUrl(label) { return location.href.split("#")[0] + "#" + encodeURIComponent(label); }
+  function file(review, out) {
+    if (!C.repo) { out.textContent = "This page names no GitHub repository, so a review cannot be filed from it."; return; }
+    var title = bibReviewTitle(review), body = renderSubmission("bib-review", bibReviewSummary(review, { url: blockUrl(review.block) }), review);
+    var base = "https://github.com/" + C.repo + "/issues/new?";
+    var url = base + new URLSearchParams({ title: title, body: body, labels: BIB_REVIEW_LABEL }).toString();
+    if (url.length <= URL_LIMIT) { window.open(url, "_blank", "noopener"); out.textContent = "The issue opened in a new tab: check it and press Submit."; return; }
+    // Past GitHub's URL limit: copy the body, open the issue with the title.
+    var go = function () { window.open(base + new URLSearchParams({ title: title, body: "(Paste the review from your clipboard here.)", labels: BIB_REVIEW_LABEL }).toString(), "_blank", "noopener"); };
+    (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(function () { out.textContent = "The review is long, so it was copied: paste it into the issue that opened, then Submit."; go(); }, function () { out.textContent = "The review is too long for a link and could not be copied. Shorten the feedback or the passage."; });
+  }
+  function reviewForm(ui) {
+    var form = el("form", { className: "fa-rv-form", hidden: true });
+    var verdicts = el("fieldset", { className: "fa-rv-verdict" }, [el("legend", { textContent: "Verdict" })]);
+    var none = el("input", { type: "radio", name: "v-" + ui.id, value: "", checked: true });
+    verdicts.append(el("label", { title: "File feedback or a provenance snapshot without a verdict" }, [none, document.createTextNode(" No verdict")]));
+    BIB_REVIEW_VERDICTS.forEach(function (v) { verdicts.append(el("label", { title: v.means }, [el("input", { type: "radio", name: "v-" + ui.id, value: v.code }), document.createTextNode(" " + v.code.replace(/-/g, " "))])); });
+    var fb = el("textarea", { rows: 3, maxLength: 6000, placeholder: "What is right or wrong about this reference for this block" });
+    var who = actorFields(), prov = provFields(), ing = ingestField(), out = el("p", { className: "bp-sub", role: "status" });
+    ui.prov = prov;
+    form.append(verdicts, field("Feedback", fb), prov.node, who.node, ing.node,
+      el("p", { className: "bp-sub", textContent: "Filed as a GitHub issue in your name. An owner, member or collaborator's review is recorded as adjudicated; anyone else's as a proposal." }),
+      el("button", { type: "submit", className: "bp-copy", textContent: "Open the review as a GitHub issue" }), out);
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var v = (form.querySelector('input[type=radio]:checked') || {}).value || "", p = prov.get(), f = fb.value.trim(), actor = who.get();
+      if (p && p.error) { out.textContent = p.error; return; }
+      if (!actor.length) { out.textContent = "Say who made the judgement: you, an agent, or both."; return; }
+      if (v && v !== "supports" && v !== "cannot-verify" && !f) { out.textContent = "Say why, in the feedback."; return; }
+      var action = v ? "adjudicate" : p ? "provenance" : "feedback";
+      if (action === "feedback" && !f) { out.textContent = "Choose a verdict, give the passage, or write feedback."; return; }
+      var r = { $schema: "folio-bib-review/v1", action: action, content: C.content, block: ui.label, key: ui.ref.key, actor: actor };
+      if (ui.source) r.source = ui.source;
+      if (v) r.verdict = v;
+      if (f) r.feedback = f;
+      if (p) r.provenance = p;
+      var ig = ing.get();
+      if (ig !== "none") r.ingest = ig;
+      file(r, out);
+    };
+    return form;
+  }
+
+  // ── Under each reference in the 📚 pane ──
+  var uid = 0;
+  function augmentRef(det, ref, label, box) {
+    var ui = { det: det, ref: ref, label: label, id: ++uid, source: box && box.dataset.src };
+    var status = el("p", { className: "fa-rv-status" }), provP = el("p", { className: "fa-rv-provline" });
+    var msg = el("p", { className: "bp-sub fa-rv-msg", role: "status" });
+    ui.say = function (t) { msg.textContent = t; };
+    ui.pdf = el("div", { className: "fa-rv-pdf" });
+    var view = el("button", { type: "button", className: "bp-copy", textContent: "📄 View the PDF" });
+    var rev = el("button", { type: "button", className: "bp-copy", textContent: "⚖ Review this reference" });
+    ui.capture = el("button", { type: "button", className: "bp-copy", textContent: "📍 Use the highlighted passage", hidden: true, title: "Keep the passage selected in the PDF as this reference's provenance snapshot" });
+    var form = reviewForm(ui);
+    var bar = el("div", { className: "fa-rv" }, [status, provP, el("div", { className: "fa-rv-btns" }, [view, ui.capture, rev]), msg, ui.pdf, form]);
+    det.append(bar);
+    var prov = null;
+    view.onclick = function () { view.disabled = true; openPdf(ui, prov).then(function (f) { ui.frame = f; view.disabled = false; }); };
+    rev.onclick = function () { form.hidden = !form.hidden; if (!form.hidden) det.open = true; };
+    ui.capture.onclick = function () {
+      if (!ui.frame) return;
+      var go = function (c) {
+        if (c.error) { ui.say(c.error); return; }
+        ui.prov.set(c, ui.copy, ui.retrieved, ui.open);
+        form.hidden = false;
+        ui.say("Located on page " + c.page + (c.toPage ? "–" + c.toPage : "") + ": “" + anchor(c.text, false) + " … ”. Add a verdict or feedback if you have one, then open the issue.");
+      };
+      try { captured(ui.frame).then(go, function () { go({ error: "The selection could not be read; type the page and first words in the review." }); }); } catch (e) { go({ error: "This page may not read the viewer's selection (it is on another site): type the page and first words in the review." }); }
+    };
+    summary().then(function (s) {
+      var st = stateOf(s, label, ref.key);
+      var chip = det.querySelector(":scope > summary .fa-rv-chip");
+      if (!chip) { chip = el("span", { className: "fa-rv-chip" }); var own = det.querySelector(":scope > summary .bp-ref-own"); det.querySelector(":scope > summary").insertBefore(chip, own || null); }
+      if (!st) {
+        status.textContent = "Not yet reviewed for this block.";
+        chip.textContent = "";
+      } else {
+        var S = STATUS[st.status] || ["", st.status];
+        chip.textContent = S[0];
+        chip.title = S[1] + (st.verdict ? ": " + st.verdict : "") + (st.disputed ? " (disputed)" : "");
+        chip.dataset.tone = st.disputed || (st.verdict && st.verdict !== "supports") ? "warn" : st.status === "person" || st.status === "person+agent" || st.status === "agent" ? "ok" : "todo";
+        status.replaceChildren(document.createTextNode(S[0] + " " + S[1].charAt(0).toUpperCase() + S[1].slice(1) + (st.verdict ? ": " + st.verdict.replace(/-/g, " ") + " — " + verdictMeans(st.verdict) : ".") + (st.disputed ? " A person and an agent disagree." : "")));
+        if (st.history && st.history.length) {
+          var hist = el("details", { className: "fa-rv-hist" }, [el("summary", { textContent: st.history.length + " review" + (st.history.length === 1 ? "" : "s") })]);
+          var ul = el("ul");
+          st.history.forEach(function (h) {
+            var a = el("a", { href: "https://github.com/" + C.repo + "/issues/" + h.issue, textContent: "#" + h.issue, target: "_blank", rel: "noopener" });
+            ul.append(el("li", {}, [a, document.createTextNode(" " + h.at.slice(0, 10) + " · @" + h.by + " · " + h.actor + " · " + (h.verdict || h.action) + (h.standing === "proposed" ? " (proposed)" : "") + (h.feedback ? " — " + h.feedback : ""))]));
+          });
+          hist.append(ul);
+          status.append(hist);
+        }
+      }
+      prov = st && st.provenance;
+      if (prov) {
+        var show = el("a", { href: "#", textContent: "show it in the PDF" });
+        show.onclick = function (e) { e.preventDefault(); view.disabled = true; openPdf(ui, prov).then(function (f) { ui.frame = f; view.disabled = false; }); };
+        var said = prov.quote ? "“" + prov.quote + "”" : "“" + (prov.head || "") + " … " + (prov.tail || "") + "”";
+        provP.replaceChildren(document.createTextNode("📍 Provenance: page " + prov.page + (prov.toPage ? "–" + prov.toPage : "") + " — " + said + (prov.retrieved ? " · read " + prov.retrieved.slice(0, 10) : "") + (prov.fixity && prov.fixity.sha256 ? " · sha256 " + prov.fixity.sha256.slice(0, 12) + "…" : "") + (prov.standing === "proposed" ? " (proposed)" : "") + " "), show);
+        view.textContent = "📄 View the PDF at the passage";
+      } else provP.textContent = "📍 No provenance snapshot yet: view the PDF, select the passage this block relies on, and use it.";
+    });
+  }
+
+  // ── Add a missing reference: one the knowledge graph holds, or a new one ──
+  var searchFiles = {};
+  function searchBase() { return C.bibliography ? new URL(C.bibliography.replace(/\/?$/, "/") + "search/", location.href).href : ""; }
+  function load(name) { return searchFiles[name] || (searchFiles[name] = fetch(searchBase() + name).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })); }
+  function addMissing(label, box) {
+    var det = el("details", { className: "fa-rv-add" }, [el("summary", { textContent: "➕ Add a missing reference" })]);
+    var wrap = el("div", { className: "fa-rv" });
+    det.append(wrap);
+    var built = false;
+    det.addEventListener("toggle", function () { if (det.open && !built) { built = true; fillAdd(wrap, label, box); } });
+    return det;
+  }
+  function fillAdd(wrap, label, box) {
+    var chosen = null, ui = { label: label, id: ++uid };
+    var q = el("input", { type: "search", placeholder: "Search this folio's bibliography and the layers it uses", maxLength: 200 });
+    var hits = el("ul", { className: "fa-rv-hits" }), picked = el("p", { className: "bp-sub", role: "status" });
+    // A new work: free text, structured Dublin Core, or both (owner, 2026-12-10).
+    var cite = el("textarea", { rows: 3, maxLength: 8000, placeholder: "The citation as you would write it, or pasted BibTeX / CSL-JSON" });
+    var DC = [["title", "dc:title", "input", ""], ["creator", "dc:creator", "textarea", "one per line: Family, Given"], ["date", "dc:date", "input", "YYYY or YYYY-MM-DD"], ["identifier", "dc:identifier", "textarea", "one per line: DOI, ISBN, URL, handle"], ["publisher", "dc:publisher", "input", ""], ["type", "dc:type", "input", "Text, report, article \u2026"], ["language", "dc:language", "input", "en"]];
+    var dcIn = {};
+    var dcBox = el("fieldset", { className: "fa-rv-dc" }, [el("legend", { textContent: "Dublin Core (structured)" })]);
+    DC.forEach(function (d) { var i = d[2] === "textarea" ? el("textarea", { rows: 2, maxLength: 2000, placeholder: d[3] }) : el("input", { type: "text", maxLength: 500, placeholder: d[3] }); dcIn[d[0]] = i; dcBox.append(field(d[1], i)); });
+    var pdf = el("input", { type: "url", placeholder: "an open-access PDF of the work" });
+    var newRef = el("details", { className: "fa-rv-new" }, [el("summary", { textContent: "It is not there: describe a new reference" }), field("Citation (free text)", cite), dcBox, field("Open-access PDF", pdf)]);
+    var fb = el("textarea", { rows: 2, maxLength: 6000, placeholder: "What this block uses the work for" });
+    var who = actorFields(), prov = provFields(), ing = ingestField(), out = el("p", { className: "bp-sub", role: "status" });
+    var submit = el("button", { type: "submit", className: "bp-copy", textContent: "Open as a GitHub issue" });
+    var form = el("form", {}, [field("Search", q, searchBase() ? "" : "No searchable bibliography is published with this page: describe the work below."), hits, picked, newRef, field("Why it belongs here", fb), prov.node, who.node, ing.node, submit, out]);
+    wrap.append(form);
+    summary().then(function (s) {
+      var m = (s.blocks[label] && s.blocks[label].missing) || [];
+      if (!m.length) return;
+      var ul = el("ul");
+      m.forEach(function (x) { ul.append(el("li", {}, [el("a", { href: "https://github.com/" + C.repo + "/issues/" + x.issue, textContent: "#" + x.issue, target: "_blank", rel: "noopener" }), document.createTextNode(" " + (x.key || x.title || "a new reference") + " · @" + x.by + (x.standing === "proposed" ? " (proposed)" : " (accepted)"))])); });
+      wrap.prepend(el("div", { className: "bp-sub" }, [document.createTextNode("Already asked for this block:"), ul]));
+    });
+    var timer = 0;
+    q.oninput = function () {
+      clearTimeout(timer);
+      if (!searchBase()) return;
+      timer = setTimeout(function () {
+        var text = q.value.trim();
+        if (text.length < 2) { hits.replaceChildren(); return; }
+        searchIndex(text, load, { limit: 8 }).then(function (r) {
+          hits.replaceChildren();
+          if (!r.hits.length) { hits.append(el("li", { className: "bp-sub", textContent: "Nothing found: describe it as a new reference." })); return; }
+          r.hits.forEach(function (h) {
+            var b = el("button", { type: "button", className: "fa-rv-hit", textContent: h.c + (h.y ? " (" + h.y + ")" : "") });
+            b.onclick = function () { chosen = h.k; newRef.open = false; picked.textContent = "Selected: " + h.k + " — " + h.c; };
+            hits.append(el("li", {}, [b]));
+          });
+        }, function () { hits.replaceChildren(el("li", { className: "bp-sub", textContent: "The bibliography's search index could not be read." })); });
+      }, 250);
+    };
+    newRef.addEventListener("toggle", function () { if (newRef.open) { chosen = null; picked.textContent = ""; } });
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var p = prov.get(), actor = who.get(), f = fb.value.trim();
+      if (p && p.error) { out.textContent = p.error; return; }
+      if (!actor.length) { out.textContent = "Say who is asking: you, an agent, or both."; return; }
+      var r = { $schema: "folio-bib-review/v1", action: "add-reference", content: C.content, block: label, actor: actor };
+      if (box && box.dataset.src) r.source = box.dataset.src;
+      if (chosen) r.key = chosen;
+      else {
+        var n = {}, dc = {}, any = false;
+        if (cite.value.trim()) n.citation = cite.value.trim();
+        DC.forEach(function (d) { var vs = dcIn[d[0]].value.split(d[2] === "textarea" ? /\n/ : /\n|;/).map(function (x) { return x.trim(); }).filter(Boolean); if (vs.length) { dc[d[0]] = vs; any = true; } });
+        if (any) n.dc = dc;
+        if (pdf.value.trim()) n.pdf = pdf.value.trim();
+        if (!n.citation && !(dc.title || dc.identifier)) { out.textContent = "Pick a reference from the search, or give the new one a citation, or a dc:title or dc:identifier."; return; }
+        r.reference = n;
+      }
+      if (f) r.feedback = f;
+      if (p) r.provenance = p;
+      var ig = ing.get();
+      if (ig !== "none") r.ingest = ig;
+      file(r, out);
+    };
+  }
+
+  // ── Into the panel the harness draws ──
+  function augmentPanel(panel) {
+    var body = panel.querySelector(".bp-body"), sub = panel.querySelector(".bp-head .bp-sub");
+    if (!body || !sub) return;
+    var label = sub.textContent || "", tab = panel.querySelector(".bp-tab[aria-selected=true]");
+    var pane = tab && tab.dataset.pane, box = boxOf(label);
+    if (pane === "refs") {
+      var refs = refsOf(box), dets = body.querySelectorAll(":scope > details.bp-ref");
+      for (var i = 0; i < dets.length; i++) if (!dets[i].dataset.faRv && refs[i]) { dets[i].dataset.faRv = "1"; augmentRef(dets[i], refs[i], label, box); }
+      if (!body.querySelector(":scope > .fa-rv-add")) body.append(addMissing(label, box));
+    } else if (pane === "edit" && !panel.querySelector('.bp-tab[data-pane="refs"]') && !body.querySelector(":scope > .fa-rv-add")) {
+      // A block with no 📚 pane (it cites nothing, and the page links no bibliography) can still be given a reference.
+      body.append(addMissing(label, box));
+    }
+  }
+
+  var css = document.createElement("style");
+  css.id = "fa-bib-review-css";
+  css.textContent =
+    ".ba-trigger{position:relative}.ba-trigger .fa-bib-badge{position:absolute;left:-5px;bottom:-4px;min-width:9px;height:9px;padding:0 2px;border-radius:6px;font:700 8px/9px system-ui,sans-serif;color:#fff;background:#6a5acd;box-shadow:0 0 0 2px var(--body-background-color,#fff);pointer-events:none}" +
+    ".ba-trigger .fa-bib-badge[data-tone=ok]{background:#2e7d32}.ba-trigger .fa-bib-badge[data-tone=warn]{background:#c62828}" +
+    ".fa-rv [hidden],.fa-rv-add [hidden]{display:none!important}" +
+    ".fa-rv{border-top:1px dashed #8886;margin:.4rem 10px .6rem;padding-top:.4rem;font-size:.88rem}.fa-rv-btns{display:flex;flex-wrap:wrap;gap:4px}" +
+    ".fa-rv-chip{font-size:.8rem}.fa-rv-chip[data-tone=ok]{color:#2e7d32}.fa-rv-chip[data-tone=warn]{color:#c62828}" +
+    ".fa-rv-form,.fa-rv-add form{display:flex;flex-direction:column;gap:.4rem;margin-top:.4rem}.fa-rv-f{display:flex;flex-direction:column;gap:.15rem}.fa-rv-f>span{font-weight:600;font-size:.8rem}" +
+    ".fa-rv input[type=text],.fa-rv input[type=url],.fa-rv input[type=search],.fa-rv input[type=number],.fa-rv textarea,.fa-rv select{font:inherit;padding:.25rem .4rem;border:1px solid #8888;border-radius:5px;background:transparent;color:inherit;box-sizing:border-box;width:100%}" +
+    ".fa-rv .fa-rv-page{width:7rem}.fa-rv fieldset{border:1px solid #8885;border-radius:6px;padding:.3rem .5rem;margin:0}.fa-rv fieldset label{display:inline-block;margin-right:.6rem}" +
+    ".fa-rv-hits{list-style:none;padding:0;margin:0}.fa-rv-hit{all:unset;cursor:pointer;display:block;padding:.2rem .3rem;border-radius:4px}.fa-rv-hit:hover,.fa-rv-hit:focus{background:#8882}" +
+    ".fa-rv-add{border:1px dashed #8886;border-radius:8px;margin:10px 0;padding:6px 10px}.fa-rv-add>summary{cursor:pointer;font-weight:600}.fa-rv-pdf iframe{width:100%}";
+  (document.head || document.documentElement).append(css);
+
+  window.faBibReview = { refsOf: refsOf, summary: summary, open: openPdf, scan: scan };
+  summary().then(function (s) { cached = s; later(); });
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) {
+      var t = ms[i].target;
+      if (t.nodeType === 1 && t.closest && t.closest(".fa-rv")) continue;
+      later();
+      return;
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later);
+  else later();
+})(window.__faBibReviewCfg || {});
+
+})();</script>
 <meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
 <!-- fa-doc:end -->
 

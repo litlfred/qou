@@ -285,9 +285,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>501</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>104</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>472</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>503</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>106</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>474</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>27</b><span>reachable over MCP</span></a>
 </div>
 
@@ -324,7 +324,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/">folio-assistant-core</a></td>
-      <td>30</td>
+      <td>32</td>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/">folio-assistant-sci</a></td>
@@ -353,7 +353,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>472</td>
+      <td>474</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
@@ -384,7 +384,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>487</td>
+      <td>489</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
@@ -409,7 +409,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>104</strong> skills named across <strong>501</strong> tools resolve to a
+<p>Yes — all <strong>106</strong> skills named across <strong>503</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -421,7 +421,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (472)</button><span><span id="tg-shown">501</span> of 501 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (33)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (474)</button><span><span id="tg-shown">503</span> of 503 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -529,6 +529,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">site-presentation-assets</code></td>
       <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="bib-review"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/bib-review/"><code class="language-plaintext highlighter-rouge">bib-review</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/bib-review.jsonld">JSON-LD</a><br />Record a reference review</td>
+      <td>Records a <code class="language-plaintext highlighter-rouge">bib-review</code> submission (a verdict, feedback, a provenance snapshot, or a missing reference on one block’s reference) in the document’s <code class="language-plaintext highlighter-rouge">bib-review.json</code>, adjudicated or proposed by the filer’s <code class="language-plaintext highlighter-rouge">author_association</code>, and, for an adjudicated new work, writes its <code class="language-plaintext highlighter-rouge">folio-reference/v1</code> node from its Dublin Core and free text. <code class="language-plaintext highlighter-rouge">summary</code> prints a document’s review state per block as the page shows it; <code class="language-plaintext highlighter-rouge">check</code> validates every log. The <code class="language-plaintext highlighter-rouge">layer-bib-review</code> workflow calls <code class="language-plaintext highlighter-rouge">apply</code>. Governed by the <code class="language-plaintext highlighter-rouge">bib-review</code> skill; process <code class="language-plaintext highlighter-rouge">reference-adjudication.bpmn</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bib-review</code></td>
+      <td>5 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -3053,7 +3061,7 @@ tool advertising a capability the graph cannot locate.</p>
     </tr>
     <tr>
       <td><a id="produce-probes-knot-factor-amphicheiral-bd-probe"></a><a href="qou/produce-probes-knot-factor-amphicheiral-bd-probe/"><code class="language-plaintext highlighter-rouge">produce-probes-knot-factor-amphicheiral-bd-probe</code></a> · <a href="https://litlfred.github.io/qou/tools/produce-probes-knot-factor-amphicheiral-bd-probe.jsonld">JSON-LD</a><br />Produce knot-factor-amphicheiral-BD-probe.witness.json</td>
-      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/knot_factor_amphicheiral_BD_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/probes/knot-factor-amphicheiral-BD-probe.witness.json</code>. Wired from 1 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-theory/knot-factor-amphicheiral.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
+      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/knot_factor_amphicheiral_BD_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/probes/knot-factor-amphicheiral-BD-probe.witness.json</code>. Wired from 1 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-endomorphism/knot-factor-amphicheiral.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">compute-integration-watcher</code></td>
       <td>0 in / 1 out</td>
@@ -3061,7 +3069,7 @@ tool advertising a capability the graph cannot locate.</p>
     </tr>
     <tr>
       <td><a id="produce-probes-knot-factor-borromean-composite-probe"></a><a href="qou/produce-probes-knot-factor-borromean-composite-probe/"><code class="language-plaintext highlighter-rouge">produce-probes-knot-factor-borromean-composite-probe</code></a> · <a href="https://litlfred.github.io/qou/tools/produce-probes-knot-factor-borromean-composite-probe.jsonld">JSON-LD</a><br />Produce knot-factor-borromean-composite-probe.witness.json</td>
-      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/knot_factor_borromean_composite_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/probes/knot-factor-borromean-composite-probe.witness.json</code>. Wired from 1 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
+      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/knot_factor_borromean_composite_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/probes/knot-factor-borromean-composite-probe.witness.json</code>. Wired from 1 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">compute-integration-watcher</code></td>
       <td>0 in / 1 out</td>
@@ -4105,6 +4113,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">graph-rendering</code></td>
       <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="structured-submission"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/structured-submission/"><code class="language-plaintext highlighter-rouge">structured-submission</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/structured-submission.jsonld">JSON-LD</a><br />Structured submission over GitHub issues</td>
+      <td>The transport of a structured submission (<code class="language-plaintext highlighter-rouge">schemas/structured-submission.ts</code>): carries one record of a registered kind (<code class="language-plaintext highlighter-rouge">bib-review</code>, <code class="language-plaintext highlighter-rouge">block-feedback</code>, <code class="language-plaintext highlighter-rouge">translation-adjudication</code>; <code class="language-plaintext highlighter-rouge">schemas/submission-kinds.ts</code>) to a repository’s issues, or reads one back. With <code class="language-plaintext highlighter-rouge">--kind</code> and <code class="language-plaintext highlighter-rouge">--record</code> it prints the plan a page follows (a prefilled new-issue URL, or copy-then-open past GitHub’s URL limit), or with <code class="language-plaintext highlighter-rouge">--create</code> files it with <code class="language-plaintext highlighter-rouge">gh issue create</code>, the body written to a file. With <code class="language-plaintext highlighter-rouge">--event</code> it reads a workflow’s <code class="language-plaintext highlighter-rouge">issues</code> event into <code class="language-plaintext highlighter-rouge">{ kind, from, record, issue }</code>, the filer taken from <code class="language-plaintext highlighter-rouge">author_association</code>. GitHub is only the transport: the record and its kind are the contract. Governed by the <code class="language-plaintext highlighter-rouge">structured-submission</code> skill.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">structured-submission</code></td>
+      <td>6 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>

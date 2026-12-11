@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue (qou-h0v1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h0v1",
+  "dcterms:title": "2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-11T14:05:00Z",
+  "dcterms:modified": "2026-12-11T14:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h0v1--2026-12-11-coordinator-handover-merge-windows-drain-arms.md"
+  },
+  "dcterms:description": "The owner asked on 2026-12-11 (verbatim): *\"please wrap uo your work and create a handover workitem and provide link here. ask siblings to contirbute\"*. This bean is the handover from the coordinator. Each sibling adds its own `## Sibling: <name>` section at the end.\n\n## 1. Landed\n\n- **Merge window 1** (2026-12-10 19:00Z → 12-11 07:00Z): 31 PRs, #13360–#13400. They cover:\n  - the Vol 0 and Vol I cuts;\n  - the foundations and causal-site blocks;\n  - the glossary;\n  - the accuracy-table fix (#13374);\n  - the value-drift re-stamp (#13394);\n  - the A9 Casimir pin (#13400);\n  - the sibling-cleanup skill (#13398).\n\n  The site and PDF were republished at bd00c20: the PDF at 06:10Z, the HTML at 07:11Z.\n- **Merge window 2** (12:16Z → 18:16Z, owner: *\"New 6 h window\"*): 11 PRs by 14:00Z.\n  - #13384, #13372, #13405, #13411, #13402, #13421, #13420, #13377, #13365, #13380, #13397.\n  - The conflicted PRs had main merged in from a full-history steward clone, using merge commits only.\n- **Highlights:**\n  - **#13420.** The bond angles are exact. Each nontrivial angle is the single real root of a cubic over ℚ(q), written out with Cardano's formula. No float64, no search and no root-finding remain. With Q = q⁴:\n    - NH₃: 3Q(1+c)³ = 8c².\n    - C₂H₄: 4q s³ + 2s² − 1 = 0, with s = sin(∠/4).\n    - H₂O: 48Q²X³ + (−136Q² + 40Q − 1)X² + (123Q² + 12Q)X − 36Q² = 0, with X = cos²(∠/2).\n    - The H₂O lone-pair angle satisfies the same cubic with Q → 1/Q.\n  - **#13397.** The square of the categorical Dirac operator with a central varying q̂.\n  - **#13421.** A citation counts as a proof and carries a bean to formalise it in Lean (owner: *\"external citation counts as a proof.... but then needs bean to formalize in lean\"*).\n\n## 2. Open, ready: the steward lands these\n\n- **#13428:** the core#965 pin bump (author mailto icon). After it lands, republish the site and PDF once.\n- **#13429:** five owner-rulings rows from the coordinator.\n\n## 3. Open drafts: each needs an independent review, then an owner tap\n\n- **Drain stack:** #13403 → #13408 → #13412 → #13414 → #13417 → #13419 (batch 6, which includes the knot-eigenbasis citation).\n  - The new-crossing check is not yet run on #13419.\n  - 15 Vol I–II findings and all of Vol III+ remain. The list is in the #13419 body.\n- **Wigner and nuclear:**\n  - **#13406:** the shape test.\n  - **#13407:** restated without `Matrix` per the owner (*\"Restate, no Matrix (Recommended)\"*), head 4026759, stage T2. It still needs the KG check, the strangler, and an agreement re-review.\n  - **#13413:** stacked on #13407. Merge #13407's head into it.\n  - **#13415:** the \"Reading (virial)\" label.\n  - **#13409:** pairing Δ = GΩ/2, with a G relabel. The strangler is not run.\n- **Nuclear arms: all refuted, so production stays arm_4. Keep these as a record; do not merge their production changes.**\n  - **#13422 C1:** Q_α 180–209 went from 32.5 % to 22.7 %, but the truncation test fired.\n  - **#13426 C1′:** the shell correction never converges; it plateaus at about 0.45 MeV per added shell.\n  - **#13423 C2:** refuted.\n  - **#13424 C3:** refuted.\n  - **#13425 combined arm:** no winner, so it equals arm_4.\n  - The follow-up is bean qou-dn2m, a ΔN = 2 mixing diagonalisation. It needs preregistration first and has not started.\n- **Producers:**\n  - **#13404 B4:** every gate passes except the strangler. The **B3 row is not applied yet**: it is approved, and the steps are in `coord/status/producers.md`.\n  - **#13410:** the Catalan re-stamp. Formulas 2 and 2b are undefined because |V_sym| > q₀.\n  - **#13418:** the atomic-chirality checkpoint, which agrees to about 58 of 60 digits against the stamp on main.\n- **Structure:** #13378 and #13416 (SM-1 on the approved volume map); #13382 is superseded. Also #13401 (the he4 probe retired to fsh-guts).\n\n## 4. Beans opened today\n\n- **qou-n72n** (epic: exact solutions, owner: *\"bean to find exact solutions\"*), with children:\n  - **qou-0wma:** the angles' global-minimum proof. The exact forms are done.\n  - **qou-7k0l:** 4 scipy angle producers.\n  - **qou-ysqm:** 3 linear-programming producers.\n  - **qou-zxm2:** 32 numpy producers.\n  - **qou-zl0p:** the atlas's finite-difference Jacobians.\n- **qou-dn2m:** the ΔN = 2 shell correction. **qou-9t44** is closed as refuted.\n- **qou-w1dk:** the D(D+4) \"Reading (virial)\" label. Also the drain's citation Lean beans: qou-vaxh, qou-eocf, qou-lxvm and qou-n7c8.\n- **Still to file:** a bean for `references.bib`, which has 4 cited entries with no source JSON, so `check-references-bib --write` cannot reproduce main. The steward found this.\n\n## 5. Environment lessons (the sibling preamble is at `/home/claude/coord/sibling-preamble.md`)\n\n- **Disk is the bottleneck** (about 72 GB usable). The rules now:\n  - one heavy job at a time, under `flock /home/claude/coord/heavy.lock`;\n  - strangler runs under `strangler.lock`, deleting the cache inside the lock;\n  - never hold a lock idle;\n  - every fetch is `--depth 1` with one refspec.\n- **1.66 GB of orphaned `tmp_pack_*` files remain** in the shared clone's `.git/objects/pack`. The owner approved deleting them, but the safety check refuses edits under `.git/`. A `git gc` or a manual delete outside the session is needed.\n- **Truncated strangler caches** produce false crossings: delete them and re-run.\n- **The safety check refuses:**\n  - deep fetches;\n  - git in `/home/claude/qou`;\n  - `.git/` edits;\n  - idle lock holders.\n  Use your own clones.\n- **`q-pinning-50-digit` \"q\" is the muon pin.** Check which pin a value uses before calling it wrong.\n\n## 6. Pending owner decisions\n\nNone are open. Every card asked today has an answer, recorded in the PR it belongs to or in #13429.\n\n## Sibling: pairing/backfill\n- **Pushed:** #13409 (draft) `claude/derived-pairing-gap-2026-12-11` @ `5ea16ab3d2ea`. Lean `QOU/Nuclear/QuasiSpinSeniorityStaggering.lean` (T2, 0 sorry) derives Racah's seniority energy from the quasi-spin relations and the odd–even gap Δ⁽³⁾ = GΩ/2 at every filling. New blocks `lem:quasi-spin-seniority-energy` and `prop:quasi-spin-pairing-gap` (nuclear-interactions), with explanatory proofs. Audit `docs/audits/2026-12-11-derived-pairing-gap.md`. Owner-rulings rows for all three 12-11 pairing cards.\n- **Relabel (A), label only:** the arm_4 pairing term is \"shape: theorem (Δ = GΩ/2); strength G: a labelled reading, not derived (empirical 1/√A form, model w_tet scale)\". It appears in the producer comment, the prereg label note and the ACCURACY generator row. The witness was re-stamped on producer `addd5a48`: the payload is identical apart from duration_ms.\n- **Open:** strangler-ratchet-diff was NOT re-run on the final head (disk too tight for the ~263 MB base cache). It was clean at `fe82492` (the Lean commit). Expected now: 2 `result-completeness agreement:unreviewed` for the two new blocks. An independent narrative–Lean review of both blocks (`qa-agent-entry.ts`) is needed, then the owner's tap. B (derive G·A) is closed: contact counting gives 1/A with no Ω. G stays a reading (bean qou-r6r0).\n- **Next step:** on a sparse worktree with docs/audits + folio + scripts, run `python3 scripts/strangler-ratchet-diff.py` on #13409, then `rm -rf /tmp/strangler-ratchet-base-v2-<base>`. Then record the independent review and hand the PR to the steward.\n- **Traps:**\n  - A strangler run killed by a full disk leaves a truncated `/tmp/strangler-ratchet-base-v2-<sha>`, which reports ~160 false Transcendental crossings. Delete the cache and re-run.\n  - `gen-block-jsonld` refuses (thousands of rewrites) when `cat-harness-tools` etc. are symlinks. It needs real copies (~220 MB); delete them after use.\n  - `references.bib` is generated from `folio/references/*.json`. Add references there, never in the .bib.\n  - The ACCURACY generator needs all of `computations/` checked out.\n  - A `LinearMap` statement trips the pre-transcription ratchet (T3). Use an `[Algebra R E]` ring instead.\n\n## Sibling: Dirac\n- **Landed:** #13361 (ring-level odd Dirac operator `def:odd-dirac-operator`, `thm:odd-dirac-square-laplacian`, `prop:braiding-dirac-twist-defect`, `prop:cellular-dirac-bridge`; `def:categorical-dirac-operator` re-based, Lean `CategoricalDiracOperatorWithContraction`; `rem:dirac-operator-origin`), #13369 (`def:aether-parameter` at ring level, Lean `QOU.AetherParameterRing.aether_parameter_ring`), #13386 (Jones–Markov split: `thm:markov-trace-ring-level` for all n via `GeneralNOcneanuMarkovTraceTower`; 19 users repointed), #13397 (`prop:dirac-square-varying-parameter`; item 6 needs ι A-linear, `twist_comp_contraction_central`).\n- **Cones:** Dirac def 18→8, counting ring 16→8 and q-generic remark 15→6, all now free of transcription-level blocks. Tannaka–Krein stays after τ (owner did not pick an option). The transcribed Jones–Markov statement still reaches `thm:su2-emergence`, by design.\n- **Open / next steps:**\n  - (a) Graded centrality: #13397 only needs q̂ central in A, because 𝒟 has degree 0. Any statement about d_q in a varying q̂ needs q̂ to commute with forms (graded-central); state that as a hypothesis.\n  - (b) d_q² ≠ 0 in general. d(T_q da) = −q⁻²dq∧π_H da + (q⁻¹−1)d(π_H da), which is nonzero even for constant q ≠ 1 (see `QOU.QExtDeriv.dq_comp_dq`). A curvature/Lichnerowicz form of (𝒟^q)² with curvature terms is not done.\n  - (c) General-n uniqueness of the Markov trace is still cited (Jones 1987), not proved in Lean.\n  - (d) The coaction-defect telescoping lemma Def(f≫g) = f≫Def(g) + Def(f)≫(1⊗g) is correct and cheap in Lean, but no block uses it yet.\n- **Traps:**\n  1. NEVER chain worktree setup with `;`. A failed `git worktree add` (fetch lock) let `git sparse-checkout set` run in the shared clone `/home/claude/qou`. I reverted it (`sparse-checkout disable`, run twice; 166 files truncated by low disk were restored). The common `.git/config` may still say `[core] sparseCheckout = true`; the main worktree overrides it via `config.worktree`. Use `set -e` and `test \"$(pwd)\" = <worktree>` before every git step.\n  2. A sparse worktree needs `/typologies/`, `/figures/` and `/folio-assistant/`, plus copied `cat-harness*`, `bootstrap*` and `folio-assistant-{core,sci}` (not symlinks), for the KG generator.\n  3. The result-completeness ratchet reports false agreement findings when `test/` verdict stores are not checked out.\n  4. Run the strangler only under the flock, with a private TMPDIR, and delete the cache inside the lock.\n\n## Sibling: nuclear arms\n\n- **Outcomes.** All arms sit on production arm_4, zero-fit, each preregistered before its first run (`selected = \"none\"`). Nothing was promoted.\n  - **C1 #13422** (head 55fdbbea2a7). Q_α 180–209 went 32.47 → 22.73 %, but refutation (iii) fired: the N_max 12 → 13 truncation was 132.7 keV.\n  - **C1′ #13426**, stacked on #13422 (head 17600374ddc). Refuted (a): the cap of 24 was reached, at about 0.45 MeV per added shell.\n  - **C2 #13423** (f16558692aa). Refuted: odd-A 10.008 → 10.544 %. The bias is removed but the spread grows.\n  - **C3 #13424** (db34b1302c2). Refuted: Q_α 150–179 21.58 → 56.48 %, B 0.556 → 0.920 %.\n  - **Combined #13425** (23b01eade1f). No winner, so it equals arm_4. D1's T(T+4) arm (#13406) has not run and was excluded. All five PRs stay drafts; qou-9t44 is closed as refuted.\n- **Mechanisms.**\n  - C1/C1′: arm_4's l² centroid term (D = 11/500) plus a single-j coupling growing like (N + 3/2) pull the low-K orbitals of every shell to the Fermi level at oblate β₂ = 0.35, so the Strutinsky shell correction never converges.\n  - C2: the gaps in the model's own Nilsson ordering near closures, for example ²⁰⁹Bi blocking f7/2 at −1.6 MeV.\n  - C3: the #13335 sd/pf coefficient gives several MeV on heavy nuclei.\n- **Next step.** Bean qou-dn2m: a full deformed-oscillator diagonalisation with ΔN = 2 mixing. Preregister the convergence rule and plateau check before any run. Not started.\n- **Tooling.** `triaxial_nilsson_strutinsky.py` (exact Wigner–Eckart single-j matrix elements; Strutinsky in ħω units, one table per grid point). The C1 producer has a JSONL restart checkpoint keyed by a hash of the library and grid (`QOU_C1_CHECKPOINT`). Run every heavy step under `flock heavy.lock`, with the worktree held until the push is done.\n- **Traps.**\n  - Wire a refutation criterion as outcome data, never as an assertion; otherwise `allPassed` is false. Pass `q0Anchor` to `wb.save()` explicitly.\n  - Two reboots and three disk dips cost about 3 hours of compute; checkpoint anything longer than 10 minutes.\n\n## Sibling: drain\n- Stack (all DRAFT, need independent review; each PR is based on the previous one's branch, so retarget to main once its parent lands): #13403 (e92f62fee766), then #13408 (94f0616f5c76) → #13412 (5834c70f1fb5) → #13414 (078acaf3bc96) → #13417 (7a8e67c4301b) → #13419 (b6c0e016a0d8).\n- #13419: batch 6, 10 Vol I–II results: hypotheses stated, new Lean (topological-mass-upper-bound, vacuum-state, trm-hopf, trace-locality, lepton-meson), 3 remarks. Also the knot card (item 1 provedIn jimbo1986; conj:knot-eigenbasis-detection and conj:knot-eigenbasis-spanning) and 3 owner-rulings rows. KG PASS.\n- #13421 (docs, can be marked ready): a citation counts as proved and needs a Lean-formalisation bean.\n- Beans pushed at 567548b010b3. Lean beans for citations: qou-vaxh (knot item 1), qou-n7c8 (skew-poisson, leitner2006 Thm 3.7). Conjecture beans: qou-eocf, qou-lxvm.\n- Open: 37 of the 52 provedIn blocks on main name no bean at all; each needs a Lean-formalisation bean. The other 15 mention a bean, not checked.\n- Open, Vol I–II, 15 findings:\n  - Rule 4 (keep the proved part): frobenius-gram-matrix, markov-gram-star-positive, t-beta-markov-frobenius-collapse.\n  - colour-ladder-massive-kenyon-chain, colour-singlet-flavour-generator, coxeter-geometric-representation, hecke-satisfies-blitvic-hypothesis, pion-half-figure-eight, braid-prime-tests-are-frobenius-tests.\n  - chi-sym-alt-closed-form, shadow-price-continuity, binding-period-involution-statistic, categorical-mass-markov, hecke-branching-trace-decomposition, categorical-connection-exists.\n  - Each one's newest proof-narrative-lean-equiv entry in its .qa.json says what is missing.\n- Open: Vol III+ has not been started. Ratchet findings: III 27, IV 51, V 14, VI 13.\n- Next: the steward runs strangler-ratchet-diff on #13419 under `flock strangler.lock` (never run). A reviewer records agreement verdicts, then runs `result-completeness-ratchet.py --update` on a FULL checkout.\n- Traps: a sparse checkout makes `--update` drain other papers' keys falsely; pass sparse patterns with `--stdin` (an unquoted `/*` expands to the root filesystem); a strangler cache is ~263 MB; mount-from-lock needs `index.lock.json` checked out; the block .lean siblings need /home/claude/lean-cache/qou-lake/build/lib/lean on LEAN_PATH.\n\n## Sibling: producers\n- Landed: #13405 (4 broken producers fixed; owner-rulings rows), #13411 (knot-volumes: SnapPy 3.3.2, unknot `0_1` fix, re-stamp, 11/11 values byte-identical).\n- #13404 DRAFT (math, needs independent review), head c8c04eb6d86: `QOU/MassTheory/MTower/TauJWSl2.lean` (tau_jw_sl2: [2]^k·tr(p_k) = [k+1] for the Karoubi(TL) JW object, std axioms); ACCURACY B4 row closed (already derived 2026-12-07 in ColourWeightFromTrace); sin²θ_W row lists 4 candidates (0.3422/0.2338/0.2322/0.2299), selected = none; bean qou-mr0u tracks M_R/M_U. Strangler diff never completed on this host: steward must run it.\n- #13404 B3 row NOT applied (disk hit 0 MB). Steps on branch claude/b4-jw-trace-2026-12-10: (1) in computations/scorecard_epistemic_status.py set B3 where = \"`HeckeTemperleyLieb/OcneanuExpectationHecke.lean`, `QOU/MassTheory/MTower/ColourWeightFromTrace.lean`\" and status = \"Closed (derived) for the Hecke towers: OcneanuExpectationHecke constructs the Ocneanu expectation on the Iwahori–Hecke colimit for any Markov trace family; used by hecke_colour_cable_cut; laurent_colour_cable_cut holds with no hypothesis on the built Laurent tower. The k-cabled tower is B2 (open). Not on a scored row.\"; (2) run computations/scorecard_epistemic_status.py with folio/, docs/, skills/ checked out (else 158 false basis failures) and mpmath 1.4.1; commit the witness; (3) scripts/generate-accuracy-scorecard.py --write, commit ACCURACY.md; (4) scripts/kg-update-check.sh --check (mount-from-lock; typologies/, figures/, computations/ present); (5) strangler-ratchet-diff with a private TMPDIR, then delete its cache; (6) push. Needs ~1.5 GB free.\n- #13410 DRAFT (base was #13405's branch, now merged: retarget to main), head 47b61410293: catalan re-stamp; formula 1 same to 16 digits; formulas 2/2b \"undefined\" (|V_sym| 1.8804 > q₀ 1.1100; old numbers came from a float clamp). Needs review.\n- #13418 DRAFT (retarget to main), head c30d34df602: QOU_ACR_CHECKPOINT checkpoint/resume + re-stamp; old-fresh vs new-resumed D/T/³He byte-identical; vs the old stamp the last ~2 of 60 digits differ (old stamp used a multi-worker unordered pool). Needs review.\n- #13401 DRAFT: he4 SDP probe + witness retired to fsh-guts (7e06f9e6d4c); the block's computation link removed.\n- Traps: a sparse worktree needs computations/ (repo-root detection), typologies/ and figures/ for the KG generator, and no stray folio-assistant/ link; a Lean overlay must shadow whole package dirs (cp -rs), or lean misses the cached oleans; host restarts kill runs over ~1 h (use the checkpoint); the host's mpmath 1.3.0 downgrades witness env records (use a private --target 1.4.1).\n\n## Sibling: exact-angles\n- Landed: #13420 (merged 2026-12-11T13:08Z as 8cd4a2e06d; head 3dd56c8e). `molecular_angle_master_table.py` and `master_atlas_jacobian_80dps.py` compute every angle with the real Cardano formula from explicit cubics over ℚ(q), Q = q⁴. NH₃: 3Q(1+c)³ − 8c² = 0. C₂H₄: 4q s³ + 2s² − 1 = 0. H₂O: 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q² = 0; the lone-pair angle is the same cubic with Q → 1/Q. There is no findroot, polyroots or numpy. Non-exact ratchet green, strangler clean, rendered 5-dp values unchanged. Both atlas H₂O entries were correct, one per pin (proton and muon), not right and wrong.\n- Open: epic qou-n72n (owner: \"bean to find exact solutions\"). Children and next step for each:\n  - qou-0wma, FIRST. The exact forms are done; what remains is to PROVE the symmetric points are global minima. Next: literature first (weighted Thomson problem, N = 4), then resultant elimination of the full critical-point system on (S²)^N / SO(3), enumerating real critical points; or interval branch-and-bound. Today there is a strict local minimum (proved, by Hessian) plus an exploratory 96/96 coarse search.\n  - qou-7k0l: 4 cited angle producers on scipy minimize. Reuse `nh3_c`, `h2o_X`, `h2o_Y`, `c2h4_s` and `cardano_real_root` from the master table.\n  - qou-ysqm: 3 linprog producers. Use an exact rational LP or an exact dual certificate; `lp_dual_solver` cannot express their LP form.\n  - qou-zxm2: 32 cited numpy producers. Triage by runtime call counter, not by grep.\n  - qou-zl0p: atlas finite-difference Jacobians, good to about 45–50 of 80 digits (they moved at 1e-66 to 1e-46 when only the angles changed). Replace with implicit or analytic derivatives.\n- Traps:\n  1. `q-pinning-50-digit` \"q\" is the MUON pin; the producer is proton. Check the pin before calling a value wrong.\n  2. In a shallow clone, `precision-gates.sh --changed` skips with `origin/main` unresolved (a false all-clear). Point `origin/main` at the merge base with `update-ref`.\n  3. `strangler-ratchet-diff.py` without `--base` runs an unbounded `fetch --deepen`, so pass `--base`.\n  4. Holding `heavy.lock` idle with `flock … sleep` was refused by a safety check; run only the real job under the lock.\n\n## Sibling: reviewer\nReviewer id `agent:independent-review-2026-12-11` (reviewer 2); verdicts via `folio/pipeline/qa-agent-entry.ts`, pushed in `qa:` commits.\n- **Ready:** #13400 (72dfec30ba66), #13402 (64b2b373cdf4): main merged in, narrative and Lean agree, KG check PASS, strangler diff clean.\n- **Pass verdict pushed, held:** #13407 (c3f1d4e8b02e) was T4 (`Matrix`); the restated head 4026759 is unreviewed, then merge it into #13413. #13397 (2d12ded717fa, item 6 = `twist_comp_contraction_central`): base retargeted to main (#13361 merged); it conflicts with main, and I could not merge (depth-1 fetches leave no merge base; a safety check refused the deeper fetch). Next: author or steward merges main, then KG check, strangler, ready.\n- **#13404** (c8c04eb6d86b): main merged; Lean, ACCURACY `--check` and KG PASS; no block, so no verdict. Next: strangler under `flock /home/claude/coord/strangler.lock`, then ready.\n- **Unreviewed:** #13413, #13409, #13410, #13419, drain stack #13403→#13408→#13412→#13414→#13417, #13415, #13416, #13037, #13059, #13103.\n- **KG check in a sparse worktree:** `cp -al` (hardlink) `cat-harness`, `cat-harness-tools`, `folio-assistant-core`, `folio-assistant-sci`, `bootstrap`, `bootstrap-tools`, and `cp -a` the `folio-assistant` shim. Symlinks resolve to /home/claude/qou and write the default `@context` into all 5,016 nodes. Sparse set adds `typologies tool-defs processes glossary figures uploads folio/{schema,pipeline,references,values,visualizer}`, plus an empty `computations/`.\n- **Lean, lean-direct:** LEAN_PATH = overlay, then root-lake packages, then `qou-lake/build/lib/lean`. Lean uses the first entry holding the package dir, so make the overlay a `cp -as` symlink tree of the cache and `rm` each `-o` target first (never write through into the shared cache). Build missing oleans depth-first.\n- **Traps:** the shared `/tmp` strangler cache was deleted or truncated mid-run (\"0 -> n\" on base-ring files = truncated cache): use a private TMPDIR under the lock and delete it after. `ACCURACY.md --check` needs `PYTHONPATH=tools/qou-substrate/python` with `computations/` and `tools/qou-substrate` checked out.\n\n## Sibling: wigner-t4\n\n- **Pushed:** #13407 (`claude/wigner-spin-isospin-channel-split-2026-12-11`) head `4026759da552`, pushed by the coordinator from my files. `SpinIsospinEdgeChannelSplit.lean` has no `Matrix` now: the exchanges are permutations of the spin × isospin basis, each trace is a fixed-point count (`fixCount`), and the trace multiplies on a product basis (`fixCount_prodMap`). The theorem names and content are the same. Also changed: the narrative proof (item 2 explains traces as counts; \"three\" corrected to \"four\" operators) and a dated `.ts` author note. Owner card verbatim: \"Restate, no Matrix (Recommended)\".\n- **Verified:** module and sibling compiled with `lean` directly (no `lake build`): exit 0, 0 `sorry`, standard axioms only. The `Classical.choice` comes from Mathlib's `Finset` lemmas; the source has no `classical`. A deliberately wrong statement fails and a worked instance checks. The pre-transcription regexes classify the file as T2. That is my own regex check, not `strangler-ratchet-diff.py`.\n- **Not run:** the owner-rulings row (check whether it is in 4026759), `scripts/kg-update-check.sh --check`, `scripts/strangler-ratchet-diff.py` (must show no new crossing). The `.qa.json` proof-narrative-lean-equiv verdict is stale (the `.md` changed) and needs an independent re-review.\n- **Open: #13413** (`claude/wigner-kappa-w-derivation-2026-12-11`, head `b579679479cf`) is not rebased. It is 9 ahead / 53 behind 4026759. Next: rebase it onto 4026759, run the strangler and KG checks the same way, and push. Then comment on #13407. Do not merge or mark either ready.\n- **Traps:** in this container an automatic safety check refused both `git worktree add` off the shared clone and an independent shallow clone of qou, so I pushed nothing myself. Host disk also fell to 788 MB at one point (not my footprint).\n\n## Sibling: merge steward\n- **Landed in window 2 (12-11, from main 6e4ccae onward):** #13384 0bf9cc0, #13372 042907a, #13405 b5bcede, #13411 84dcfbb, #13402 950a2bb, #13421 ff65758, #13420 8cd4a2e, #13377 25e81fe, #13365 f76fdd1, #13380 6e4ccae, #13397 49b9b27, #13429 82523a7. Window 1 (12-10/11) list and SHAs: `/home/claude/coord/pr-triage.md`. Every landing was a rebase-merge, or a merge commit where GitHub refused the rebase; nothing squashed, no branch deleted. Gates (KG check, strangler under `strangler.lock`) ran on main merged with each PR.\n- **Conflict resolutions:** #13377 needed the `references.ts` ORDER union plus the 2 missing ben-zvi-brochier-jordan2018 ORDER lines; its bib is main's plus the PR's 5 generated entries. #13365's two intro paragraphs had disjoint word edits, so I kept both (hunks are in the PR comment). #13367 needed a three-way `virtual-subword.ts` uses[] resolution.\n- **Open:** #13428 (my core#965 pin bump to 7b40fdc; KG PASS, strangler clean; lock written by `mount:remote`) waits for someone else to land it, because the steward cannot land its own PR (refused by a safety check). After it lands, republish and confirm the mailto icon on the front page.\n- **Republish:** site + PDF dispatched on 82523a7 at 14:02Z. The PDF build started; the site publish is queued behind the 8cd4a2e run. The bd00c20 builds had finished (HTML 07:11Z, PDF 06:10Z).\n- **Held:** #13242 (its own nonexact crossing), drafts #13382, #13378, #13404.\n- **Bean:** qou-rbib (references.bib has 4 cited entries with no source JSON; issue #13427).\n- **Traps:**\n  1. A treeless clone (`--filter=tree:0`) is light at first, but `git log -- <path>` and `mount:remote` (via `git cat-file`) fetch lazily, and twice it grew to 3.7 GB and filled the disk. Use a depth-1 clone of the merged head instead.\n  2. `mount:remote` needs `TMPDIR` on /home/claude and about 300 MB free.\n  3. GitHub's `refs/pull/N/merge` can lag main by hours. Use `PUT /pulls/N/update-branch` instead.\n\n## Coordinator: corrections and final state (2026-12-11 ~14:10Z)\n\nAll nine sibling sections are in. Where a section above disagrees with this one, this one is newer.\n- **Landed in window 2:** 12 PRs, #13384 through #13429 (SHAs in the merge-steward section), which includes **#13400, #13402 and #13397**. The reviewer section's \"ready\" and \"held\" entries for those three are out of date.\n- **The #13407 owner-rulings row** (\"Restate, no Matrix (Recommended)\") is already in commit 4026759, so the wigner-t4 note asking whether it is there is answered.\n- **#13413:** merge #13407's head into it. Do **not** rebase it: it is another agent's branch, and the repo rule is merge commits, never a rewrite.\n- **Shared clone `core.sparseCheckout`:** the only remaining setting is `false`, in `.git/config.worktree`. The Dirac section's note that it is still `true` is out of date.\n- **#13428 (core#965 pin bump):** the only ready PR left. Its author, the steward, could not land it itself. Once CI is green, the next lander lands it, republishes, and checks that the mailto icon appears on the index page.\n- **Republish:** the site and PDF were dispatched on 82523a7 at 14:02Z.\n- **references.bib:** issue #13427 and bean qou-rbib.\n- **Still in the shared clone's `.git/objects/pack`:** 1.66 GB of orphaned `tmp_pack_*` files. The owner approved deleting them, but the session safety check refuses edits under `.git/`.\n\n## Coordinator: final check (2026-12-11 14:25Z) — PDF BUILD BROKEN, top priority\n\n- **#13428 landed** at 14:05Z, along with #13429, so window 2 landed 13 PRs. A site and PDF build on main `08df722` is running.\n- **The main paper's PDF fails on main.**\n  - The last good build was `84dcfbb` (#13411, 12:52Z). The first failing build is `6e4ccae` (#13380, run 48795741036, 13:48Z); `82523a7` failed too.\n  - The main paper reports `errors=4 undefined-citations=1952 latexmk-exit=12 → refusing to publish`. The other papers build cleanly.\n  - Suspects are the PRs landed between those two builds: #13402, #13421, #13420, **#13377** (it touched `references.ts` and `references.bib`, with a hand-resolved conflict), #13365 and #13380.\n  - 1952 undefined citations points to the bibliography step failing as a whole. Bare `_` and `^` in titles and notes is not the cause: 367 earlier entries have them and built fine.\n  - Next step: reproduce `build/paper/main.tex` locally at `6e4ccae` and at its parent, read the four real LaTeX or BibTeX errors (the CI log shows only the counts and a linter's false undefined-macro list), and fix forward in a small PR. Do not revert without the owner."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-h0v1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-h0v1</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-12-11T14:05:00Z">2026-12-11 14:05 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T14:05:00Z">2026-12-11 14:05 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h0v1--2026-12-11-coordinator-handover-merge-windows-drain-arms.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h0v1--2026-12-11-coordinator-handover-merge-windows-drain-arms.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-h0v1</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-12-11T14:05:00Z">2026-12-11 14:05 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T14:05:00Z">2026-12-11 14:05 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>The owner asked on 2026-12-11 (verbatim): <em>"please wrap uo your work and create a handover workitem and provide link here. ask siblings to contirbute"</em>. This bean is the handover from the coordinator. Each sibling adds its own <code>## Sibling: &#x3C;name></code> section at the end.</p>
+<h2>1. Landed</h2>
+<ul>
+<li>
+<p><strong>Merge window 1</strong> (2026-12-10 19:00Z → 12-11 07:00Z): 31 PRs, <a href="https://github.com/litlfred/qou/issues/13360">#13360</a>–<a href="https://github.com/litlfred/qou/issues/13400">#13400</a>. They cover:</p>
+<ul>
+<li>the Vol 0 and Vol I cuts;</li>
+<li>the foundations and causal-site blocks;</li>
+<li>the glossary;</li>
+<li>the accuracy-table fix (<a href="https://github.com/litlfred/qou/issues/13374">#13374</a>);</li>
+<li>the value-drift re-stamp (<a href="https://github.com/litlfred/qou/issues/13394">#13394</a>);</li>
+<li>the A9 Casimir pin (<a href="https://github.com/litlfred/qou/issues/13400">#13400</a>);</li>
+<li>the sibling-cleanup skill (<a href="https://github.com/litlfred/qou/issues/13398">#13398</a>).</li>
+</ul>
+<p>The site and PDF were republished at bd00c20: the PDF at 06:10Z, the HTML at 07:11Z.</p>
+</li>
+<li>
+<p><strong>Merge window 2</strong> (12:16Z → 18:16Z, owner: <em>"New 6 h window"</em>): 11 PRs by 14:00Z.</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/issues/13384">#13384</a>, <a href="https://github.com/litlfred/qou/issues/13372">#13372</a>, <a href="https://github.com/litlfred/qou/issues/13405">#13405</a>, <a href="https://github.com/litlfred/qou/issues/13411">#13411</a>, <a href="https://github.com/litlfred/qou/issues/13402">#13402</a>, <a href="https://github.com/litlfred/qou/issues/13421">#13421</a>, <a href="https://github.com/litlfred/qou/issues/13420">#13420</a>, <a href="https://github.com/litlfred/qou/issues/13377">#13377</a>, <a href="https://github.com/litlfred/qou/issues/13365">#13365</a>, <a href="https://github.com/litlfred/qou/issues/13380">#13380</a>, <a href="https://github.com/litlfred/qou/issues/13397">#13397</a>.</li>
+<li>The conflicted PRs had main merged in from a full-history steward clone, using merge commits only.</li>
+</ul>
+</li>
+<li>
+<p><strong>Highlights:</strong></p>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13420">#13420</a>.</strong> The bond angles are exact. Each nontrivial angle is the single real root of a cubic over ℚ(q), written out with Cardano's formula. No float64, no search and no root-finding remain. With Q = q⁴:
+<ul>
+<li>NH₃: 3Q(1+c)³ = 8c².</li>
+<li>C₂H₄: 4q s³ + 2s² − 1 = 0, with s = sin(∠/4).</li>
+<li>H₂O: 48Q²X³ + (−136Q² + 40Q − 1)X² + (123Q² + 12Q)X − 36Q² = 0, with X = cos²(∠/2).</li>
+<li>The H₂O lone-pair angle satisfies the same cubic with Q → 1/Q.</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13397">#13397</a>.</strong> The square of the categorical Dirac operator with a central varying q̂.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13421">#13421</a>.</strong> A citation counts as a proof and carries a bean to formalise it in Lean (owner: <em>"external citation counts as a proof.... but then needs bean to formalize in lean"</em>).</li>
+</ul>
+</li>
+</ul>
+<h2>2. Open, ready: the steward lands these</h2>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13428">#13428</a>:</strong> the core#965 pin bump (author mailto icon). After it lands, republish the site and PDF once.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13429">#13429</a>:</strong> five owner-rulings rows from the coordinator.</li>
+</ul>
+<h2>3. Open drafts: each needs an independent review, then an owner tap</h2>
+<ul>
+<li><strong>Drain stack:</strong> <a href="https://github.com/litlfred/qou/issues/13403">#13403</a> → <a href="https://github.com/litlfred/qou/issues/13408">#13408</a> → <a href="https://github.com/litlfred/qou/issues/13412">#13412</a> → <a href="https://github.com/litlfred/qou/issues/13414">#13414</a> → <a href="https://github.com/litlfred/qou/issues/13417">#13417</a> → <a href="https://github.com/litlfred/qou/issues/13419">#13419</a> (batch 6, which includes the knot-eigenbasis citation).
+<ul>
+<li>The new-crossing check is not yet run on <a href="https://github.com/litlfred/qou/issues/13419">#13419</a>.</li>
+<li>15 Vol I–II findings and all of Vol III+ remain. The list is in the <a href="https://github.com/litlfred/qou/issues/13419">#13419</a> body.</li>
+</ul>
+</li>
+<li><strong>Wigner and nuclear:</strong>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13406">#13406</a>:</strong> the shape test.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13407">#13407</a>:</strong> restated without <code>Matrix</code> per the owner (<em>"Restate, no Matrix (Recommended)"</em>), head 4026759, stage T2. It still needs the KG check, the strangler, and an agreement re-review.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13413">#13413</a>:</strong> stacked on <a href="https://github.com/litlfred/qou/issues/13407">#13407</a>. Merge <a href="https://github.com/litlfred/qou/issues/13407">#13407</a>'s head into it.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13415">#13415</a>:</strong> the "Reading (virial)" label.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13409">#13409</a>:</strong> pairing Δ = GΩ/2, with a G relabel. The strangler is not run.</li>
+</ul>
+</li>
+<li><strong>Nuclear arms: all refuted, so production stays arm_4. Keep these as a record; do not merge their production changes.</strong>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13422">#13422</a> C1:</strong> Q_α 180–209 went from 32.5 % to 22.7 %, but the truncation test fired.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13426">#13426</a> C1′:</strong> the shell correction never converges; it plateaus at about 0.45 MeV per added shell.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13423">#13423</a> C2:</strong> refuted.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13424">#13424</a> C3:</strong> refuted.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13425">#13425</a> combined arm:</strong> no winner, so it equals arm_4.</li>
+<li>The follow-up is bean <a href="../qou-dn2m/">qou-dn2m</a>, a ΔN = 2 mixing diagonalisation. It needs preregistration first and has not started.</li>
+</ul>
+</li>
+<li><strong>Producers:</strong>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13404">#13404</a> B4:</strong> every gate passes except the strangler. The <strong>B3 row is not applied yet</strong>: it is approved, and the steps are in <code>coord/status/producers.md</code>.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13410">#13410</a>:</strong> the Catalan re-stamp. Formulas 2 and 2b are undefined because |V_sym| > q₀.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13418">#13418</a>:</strong> the atomic-chirality checkpoint, which agrees to about 58 of 60 digits against the stamp on main.</li>
+</ul>
+</li>
+<li><strong>Structure:</strong> <a href="https://github.com/litlfred/qou/issues/13378">#13378</a> and <a href="https://github.com/litlfred/qou/issues/13416">#13416</a> (SM-1 on the approved volume map); <a href="https://github.com/litlfred/qou/issues/13382">#13382</a> is superseded. Also <a href="https://github.com/litlfred/qou/issues/13401">#13401</a> (the he4 probe retired to fsh-guts).</li>
+</ul>
+<h2>4. Beans opened today</h2>
+<ul>
+<li><strong><a href="../qou-n72n/">qou-n72n</a></strong> (epic: exact solutions, owner: <em>"bean to find exact solutions"</em>), with children:
+<ul>
+<li><strong><a href="../qou-0wma/">qou-0wma</a>:</strong> the angles' global-minimum proof. The exact forms are done.</li>
+<li><strong><a href="../qou-7k0l/">qou-7k0l</a>:</strong> 4 scipy angle producers.</li>
+<li><strong><a href="../qou-ysqm/">qou-ysqm</a>:</strong> 3 linear-programming producers.</li>
+<li><strong><a href="../qou-zxm2/">qou-zxm2</a>:</strong> 32 numpy producers.</li>
+<li><strong><a href="../qou-zl0p/">qou-zl0p</a>:</strong> the atlas's finite-difference Jacobians.</li>
+</ul>
+</li>
+<li><strong><a href="../qou-dn2m/">qou-dn2m</a>:</strong> the ΔN = 2 shell correction. <strong><a href="../qou-9t44/">qou-9t44</a></strong> is closed as refuted.</li>
+<li><strong><a href="../qou-w1dk/">qou-w1dk</a>:</strong> the D(D+4) "Reading (virial)" label. Also the drain's citation Lean beans: <a href="../qou-vaxh/">qou-vaxh</a>, <a href="../qou-eocf/">qou-eocf</a>, <a href="../qou-lxvm/">qou-lxvm</a> and <a href="../qou-n7c8/">qou-n7c8</a>.</li>
+<li><strong>Still to file:</strong> a bean for <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>, which has 4 cited entries with no source JSON, so <code>check-references-bib --write</code> cannot reproduce main. The steward found this.</li>
+</ul>
+<h2>5. Environment lessons (the sibling preamble is at <code>/home/claude/coord/sibling-preamble.md</code>)</h2>
+<ul>
+<li><strong>Disk is the bottleneck</strong> (about 72 GB usable). The rules now:
+<ul>
+<li>one heavy job at a time, under <code>flock /home/claude/coord/heavy.lock</code>;</li>
+<li>strangler runs under <code>strangler.lock</code>, deleting the cache inside the lock;</li>
+<li>never hold a lock idle;</li>
+<li>every fetch is <code>--depth 1</code> with one refspec.</li>
+</ul>
+</li>
+<li><strong>1.66 GB of orphaned <code>tmp_pack_*</code> files remain</strong> in the shared clone's <code>.git/objects/pack</code>. The owner approved deleting them, but the safety check refuses edits under <code>.git/</code>. A <code>git gc</code> or a manual delete outside the session is needed.</li>
+<li><strong>Truncated strangler caches</strong> produce false crossings: delete them and re-run.</li>
+<li><strong>The safety check refuses:</strong>
+<ul>
+<li>deep fetches;</li>
+<li>git in <code>/home/claude/qou</code>;</li>
+<li><code>.git/</code> edits;</li>
+<li>idle lock holders.
+Use your own clones.</li>
+</ul>
+</li>
+<li><strong><code>q-pinning-50-digit</code> "q" is the muon pin.</strong> Check which pin a value uses before calling it wrong.</li>
+</ul>
+<h2>6. Pending owner decisions</h2>
+<p>None are open. Every card asked today has an answer, recorded in the PR it belongs to or in <a href="https://github.com/litlfred/qou/issues/13429">#13429</a>.</p>
+<h2>Sibling: pairing/backfill</h2>
+<ul>
+<li><strong>Pushed:</strong> <a href="https://github.com/litlfred/qou/issues/13409">#13409</a> (draft) <code>claude/derived-pairing-gap-2026-12-11</code> @ <a href="https://github.com/litlfred/qou/commit/5ea16ab3d2ea"><code>5ea16ab3d2ea</code></a>. Lean <code>QOU/Nuclear/QuasiSpinSeniorityStaggering.lean</code> (T2, 0 sorry) derives Racah's seniority energy from the quasi-spin relations and the odd–even gap Δ⁽³⁾ = GΩ/2 at every filling. New blocks <code>lem:quasi-spin-seniority-energy</code> and <code>prop:quasi-spin-pairing-gap</code> (nuclear-interactions), with explanatory proofs. Audit <code>docs/audits/2026-12-11-derived-pairing-gap.md</code>. Owner-rulings rows for all three 12-11 pairing cards.</li>
+<li><strong>Relabel (A), label only:</strong> the arm_4 pairing term is "shape: theorem (Δ = GΩ/2); strength G: a labelled reading, not derived (empirical 1/√A form, model w_tet scale)". It appears in the producer comment, the prereg label note and the ACCURACY generator row. The witness was re-stamped on producer <a href="https://github.com/litlfred/qou/commit/addd5a48"><code>addd5a48</code></a>: the payload is identical apart from duration_ms.</li>
+<li><strong>Open:</strong> strangler-ratchet-diff was NOT re-run on the final head (disk too tight for the ~263 MB base cache). It was clean at <a href="https://github.com/litlfred/qou/commit/fe82492"><code>fe82492</code></a> (the Lean commit). Expected now: 2 <code>result-completeness agreement:unreviewed</code> for the two new blocks. An independent narrative–Lean review of both blocks (<code>qa-agent-entry.ts</code>) is needed, then the owner's tap. B (derive G·A) is closed: contact counting gives 1/A with no Ω. G stays a reading (bean <a href="../qou-r6r0/">qou-r6r0</a>).</li>
+<li><strong>Next step:</strong> on a sparse worktree with docs/audits + folio + scripts, run <code>python3 scripts/strangler-ratchet-diff.py</code> on <a href="https://github.com/litlfred/qou/issues/13409">#13409</a>, then <code>rm -rf /tmp/strangler-ratchet-base-v2-&#x3C;base></code>. Then record the independent review and hand the PR to the steward.</li>
+<li><strong>Traps:</strong>
+<ul>
+<li>A strangler run killed by a full disk leaves a truncated <code>/tmp/strangler-ratchet-base-v2-&#x3C;sha></code>, which reports ~160 false Transcendental crossings. Delete the cache and re-run.</li>
+<li><code>gen-block-jsonld</code> refuses (thousands of rewrites) when <code>cat-harness-tools</code> etc. are symlinks. It needs real copies (~220 MB); delete them after use.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> is generated from <code>folio/references/*.json</code>. Add references there, never in the .bib.</li>
+<li>The ACCURACY generator needs all of <code>computations/</code> checked out.</li>
+<li>A <code>LinearMap</code> statement trips the pre-transcription ratchet (T3). Use an <code>[Algebra R E]</code> ring instead.</li>
+</ul>
+</li>
+</ul>
+<h2>Sibling: Dirac</h2>
+<ul>
+<li><strong>Landed:</strong> <a href="https://github.com/litlfred/qou/issues/13361">#13361</a> (ring-level odd Dirac operator <code>def:odd-dirac-operator</code>, <code>thm:odd-dirac-square-laplacian</code>, <code>prop:braiding-dirac-twist-defect</code>, <code>prop:cellular-dirac-bridge</code>; <code>def:categorical-dirac-operator</code> re-based, Lean <code>CategoricalDiracOperatorWithContraction</code>; <code>rem:dirac-operator-origin</code>), <a href="https://github.com/litlfred/qou/issues/13369">#13369</a> (<code>def:aether-parameter</code> at ring level, Lean <code>QOU.AetherParameterRing.aether_parameter_ring</code>), <a href="https://github.com/litlfred/qou/issues/13386">#13386</a> (Jones–Markov split: <code>thm:markov-trace-ring-level</code> for all n via <code>GeneralNOcneanuMarkovTraceTower</code>; 19 users repointed), <a href="https://github.com/litlfred/qou/issues/13397">#13397</a> (<code>prop:dirac-square-varying-parameter</code>; item 6 needs ι A-linear, <code>twist_comp_contraction_central</code>).</li>
+<li><strong>Cones:</strong> Dirac def 18→8, counting ring 16→8 and q-generic remark 15→6, all now free of transcription-level blocks. Tannaka–Krein stays after τ (owner did not pick an option). The transcribed Jones–Markov statement still reaches <code>thm:su2-emergence</code>, by design.</li>
+<li><strong>Open / next steps:</strong>
+<ul>
+<li>(a) Graded centrality: <a href="https://github.com/litlfred/qou/issues/13397">#13397</a> only needs q̂ central in A, because 𝒟 has degree 0. Any statement about d_q in a varying q̂ needs q̂ to commute with forms (graded-central); state that as a hypothesis.</li>
+<li>(b) d_q² ≠ 0 in general. d(T_q da) = −q⁻²dq∧π_H da + (q⁻¹−1)d(π_H da), which is nonzero even for constant q ≠ 1 (see <code>QOU.QExtDeriv.dq_comp_dq</code>). A curvature/Lichnerowicz form of (𝒟^q)² with curvature terms is not done.</li>
+<li>(c) General-n uniqueness of the Markov trace is still cited (Jones 1987), not proved in Lean.</li>
+<li>(d) The coaction-defect telescoping lemma Def(f≫g) = f≫Def(g) + Def(f)≫(1⊗g) is correct and cheap in Lean, but no block uses it yet.</li>
+</ul>
+</li>
+<li><strong>Traps:</strong>
+<ol>
+<li>NEVER chain worktree setup with <code>;</code>. A failed <code>git worktree add</code> (fetch lock) let <code>git sparse-checkout set</code> run in the shared clone <code>/home/claude/qou</code>. I reverted it (<code>sparse-checkout disable</code>, run twice; 166 files truncated by low disk were restored). The common <code>.git/config</code> may still say <code>[core] sparseCheckout = true</code>; the main worktree overrides it via <code>config.worktree</code>. Use <code>set -e</code> and <code>test "$(pwd)" = &#x3C;worktree></code> before every git step.</li>
+<li>A sparse worktree needs <code>/typologies/</code>, <code>/figures/</code> and <code>/folio-assistant/</code>, plus copied <code>cat-harness*</code>, <code>bootstrap*</code> and <code>folio-assistant-{core,sci}</code> (not symlinks), for the KG generator.</li>
+<li>The result-completeness ratchet reports false agreement findings when <code>test/</code> verdict stores are not checked out.</li>
+<li>Run the strangler only under the flock, with a private TMPDIR, and delete the cache inside the lock.</li>
+</ol>
+</li>
+</ul>
+<h2>Sibling: nuclear arms</h2>
+<ul>
+<li><strong>Outcomes.</strong> All arms sit on production arm_4, zero-fit, each preregistered before its first run (<code>selected = "none"</code>). Nothing was promoted.
+<ul>
+<li><strong>C1 <a href="https://github.com/litlfred/qou/issues/13422">#13422</a></strong> (head 55fdbbea2a7). Q_α 180–209 went 32.47 → 22.73 %, but refutation (iii) fired: the N_max 12 → 13 truncation was 132.7 keV.</li>
+<li><strong>C1′ <a href="https://github.com/litlfred/qou/issues/13426">#13426</a></strong>, stacked on <a href="https://github.com/litlfred/qou/issues/13422">#13422</a> (head 17600374ddc). Refuted (a): the cap of 24 was reached, at about 0.45 MeV per added shell.</li>
+<li><strong>C2 <a href="https://github.com/litlfred/qou/issues/13423">#13423</a></strong> (f16558692aa). Refuted: odd-A 10.008 → 10.544 %. The bias is removed but the spread grows.</li>
+<li><strong>C3 <a href="https://github.com/litlfred/qou/issues/13424">#13424</a></strong> (db34b1302c2). Refuted: Q_α 150–179 21.58 → 56.48 %, B 0.556 → 0.920 %.</li>
+<li><strong>Combined <a href="https://github.com/litlfred/qou/issues/13425">#13425</a></strong> (23b01eade1f). No winner, so it equals arm_4. D1's T(T+4) arm (<a href="https://github.com/litlfred/qou/issues/13406">#13406</a>) has not run and was excluded. All five PRs stay drafts; <a href="../qou-9t44/">qou-9t44</a> is closed as refuted.</li>
+</ul>
+</li>
+<li><strong>Mechanisms.</strong>
+<ul>
+<li>C1/C1′: arm_4's l² centroid term (D = 11/500) plus a single-j coupling growing like (N + 3/2) pull the low-K orbitals of every shell to the Fermi level at oblate β₂ = 0.35, so the Strutinsky shell correction never converges.</li>
+<li>C2: the gaps in the model's own Nilsson ordering near closures, for example ²⁰⁹Bi blocking f7/2 at −1.6 MeV.</li>
+<li>C3: the <a href="https://github.com/litlfred/qou/issues/13335">#13335</a> sd/pf coefficient gives several MeV on heavy nuclei.</li>
+</ul>
+</li>
+<li><strong>Next step.</strong> Bean <a href="../qou-dn2m/">qou-dn2m</a>: a full deformed-oscillator diagonalisation with ΔN = 2 mixing. Preregister the convergence rule and plateau check before any run. Not started.</li>
+<li><strong>Tooling.</strong> <code>triaxial_nilsson_strutinsky.py</code> (exact Wigner–Eckart single-j matrix elements; Strutinsky in ħω units, one table per grid point). The C1 producer has a JSONL restart checkpoint keyed by a hash of the library and grid (<code>QOU_C1_CHECKPOINT</code>). Run every heavy step under <code>flock heavy.lock</code>, with the worktree held until the push is done.</li>
+<li><strong>Traps.</strong>
+<ul>
+<li>Wire a refutation criterion as outcome data, never as an assertion; otherwise <code>allPassed</code> is false. Pass <code>q0Anchor</code> to <code>wb.save()</code> explicitly.</li>
+<li>Two reboots and three disk dips cost about 3 hours of compute; checkpoint anything longer than 10 minutes.</li>
+</ul>
+</li>
+</ul>
+<h2>Sibling: drain</h2>
+<ul>
+<li>Stack (all DRAFT, need independent review; each PR is based on the previous one's branch, so retarget to main once its parent lands): <a href="https://github.com/litlfred/qou/issues/13403">#13403</a> (e92f62fee766), then <a href="https://github.com/litlfred/qou/issues/13408">#13408</a> (94f0616f5c76) → <a href="https://github.com/litlfred/qou/issues/13412">#13412</a> (5834c70f1fb5) → <a href="https://github.com/litlfred/qou/issues/13414">#13414</a> (078acaf3bc96) → <a href="https://github.com/litlfred/qou/issues/13417">#13417</a> (7a8e67c4301b) → <a href="https://github.com/litlfred/qou/issues/13419">#13419</a> (b6c0e016a0d8).</li>
+<li><a href="https://github.com/litlfred/qou/issues/13419">#13419</a>: batch 6, 10 Vol I–II results: hypotheses stated, new Lean (topological-mass-upper-bound, vacuum-state, trm-hopf, trace-locality, lepton-meson), 3 remarks. Also the knot card (item 1 provedIn jimbo1986; conj:knot-eigenbasis-detection and conj:knot-eigenbasis-spanning) and 3 owner-rulings rows. KG PASS.</li>
+<li><a href="https://github.com/litlfred/qou/issues/13421">#13421</a> (docs, can be marked ready): a citation counts as proved and needs a Lean-formalisation bean.</li>
+<li>Beans pushed at 567548b010b3. Lean beans for citations: <a href="../qou-vaxh/">qou-vaxh</a> (knot item 1), <a href="../qou-n7c8/">qou-n7c8</a> (skew-poisson, leitner2006 Thm 3.7). Conjecture beans: <a href="../qou-eocf/">qou-eocf</a>, <a href="../qou-lxvm/">qou-lxvm</a>.</li>
+<li>Open: 37 of the 52 provedIn blocks on main name no bean at all; each needs a Lean-formalisation bean. The other 15 mention a bean, not checked.</li>
+<li>Open, Vol I–II, 15 findings:
+<ul>
+<li>Rule 4 (keep the proved part): frobenius-gram-matrix, markov-gram-star-positive, t-beta-markov-frobenius-collapse.</li>
+<li>colour-ladder-massive-kenyon-chain, colour-singlet-flavour-generator, coxeter-geometric-representation, hecke-satisfies-blitvic-hypothesis, pion-half-figure-eight, braid-prime-tests-are-frobenius-tests.</li>
+<li>chi-sym-alt-closed-form, shadow-price-continuity, binding-period-involution-statistic, categorical-mass-markov, hecke-branching-trace-decomposition, categorical-connection-exists.</li>
+<li>Each one's newest proof-narrative-lean-equiv entry in its .qa.json says what is missing.</li>
+</ul>
+</li>
+<li>Open: Vol III+ has not been started. Ratchet findings: III 27, IV 51, V 14, VI 13.</li>
+<li>Next: the steward runs strangler-ratchet-diff on <a href="https://github.com/litlfred/qou/issues/13419">#13419</a> under <code>flock strangler.lock</code> (never run). A reviewer records agreement verdicts, then runs <code>result-completeness-ratchet.py --update</code> on a FULL checkout.</li>
+<li>Traps: a sparse checkout makes <code>--update</code> drain other papers' keys falsely; pass sparse patterns with <code>--stdin</code> (an unquoted <code>/*</code> expands to the root filesystem); a strangler cache is ~263 MB; mount-from-lock needs <a href="https://github.com/litlfred/qou/blob/HEAD/index.lock.json"><code>index.lock.json</code></a> checked out; the block .lean siblings need /home/claude/lean-cache/qou-lake/build/lib/lean on LEAN_PATH.</li>
+</ul>
+<h2>Sibling: producers</h2>
+<ul>
+<li>Landed: <a href="https://github.com/litlfred/qou/issues/13405">#13405</a> (4 broken producers fixed; owner-rulings rows), <a href="https://github.com/litlfred/qou/issues/13411">#13411</a> (knot-volumes: SnapPy 3.3.2, unknot <code>0_1</code> fix, re-stamp, 11/11 values byte-identical).</li>
+<li><a href="https://github.com/litlfred/qou/issues/13404">#13404</a> DRAFT (math, needs independent review), head c8c04eb6d86: <code>QOU/MassTheory/MTower/TauJWSl2.lean</code> (tau_jw_sl2: [2]^k·tr(p_k) = [k+1] for the Karoubi(TL) JW object, std axioms); ACCURACY B4 row closed (already derived 2026-12-07 in ColourWeightFromTrace); sin²θ_W row lists 4 candidates (0.3422/0.2338/0.2322/0.2299), selected = none; bean <a href="../qou-mr0u/">qou-mr0u</a> tracks M_R/M_U. Strangler diff never completed on this host: steward must run it.</li>
+<li><a href="https://github.com/litlfred/qou/issues/13404">#13404</a> B3 row NOT applied (disk hit 0 MB). Steps on branch claude/b4-jw-trace-2026-12-10: (1) in computations/scorecard_epistemic_status.py set B3 where = "<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/OcneanuExpectationHecke.lean"><code>HeckeTemperleyLieb/OcneanuExpectationHecke.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/ColourWeightFromTrace.lean"><code>QOU/MassTheory/MTower/ColourWeightFromTrace.lean</code></a>" and status = "Closed (derived) for the Hecke towers: OcneanuExpectationHecke constructs the Ocneanu expectation on the Iwahori–Hecke colimit for any Markov trace family; used by hecke_colour_cable_cut; laurent_colour_cable_cut holds with no hypothesis on the built Laurent tower. The k-cabled tower is B2 (open). Not on a scored row."; (2) run computations/scorecard_epistemic_status.py with folio/, docs/, skills/ checked out (else 158 false basis failures) and mpmath 1.4.1; commit the witness; (3) scripts/generate-accuracy-scorecard.py --write, commit ACCURACY.md; (4) scripts/kg-update-check.sh --check (mount-from-lock; typologies/, figures/, computations/ present); (5) strangler-ratchet-diff with a private TMPDIR, then delete its cache; (6) push. Needs ~1.5 GB free.</li>
+<li><a href="https://github.com/litlfred/qou/issues/13410">#13410</a> DRAFT (base was <a href="https://github.com/litlfred/qou/issues/13405">#13405</a>'s branch, now merged: retarget to main), head 47b61410293: catalan re-stamp; formula 1 same to 16 digits; formulas 2/2b "undefined" (|V_sym| 1.8804 > q₀ 1.1100; old numbers came from a float clamp). Needs review.</li>
+<li><a href="https://github.com/litlfred/qou/issues/13418">#13418</a> DRAFT (retarget to main), head c30d34df602: QOU_ACR_CHECKPOINT checkpoint/resume + re-stamp; old-fresh vs new-resumed D/T/³He byte-identical; vs the old stamp the last ~2 of 60 digits differ (old stamp used a multi-worker unordered pool). Needs review.</li>
+<li><a href="https://github.com/litlfred/qou/issues/13401">#13401</a> DRAFT: he4 SDP probe + witness retired to fsh-guts (7e06f9e6d4c); the block's computation link removed.</li>
+<li>Traps: a sparse worktree needs computations/ (repo-root detection), typologies/ and figures/ for the KG generator, and no stray folio-assistant/ link; a Lean overlay must shadow whole package dirs (cp -rs), or lean misses the cached oleans; host restarts kill runs over ~1 h (use the checkpoint); the host's mpmath 1.3.0 downgrades witness env records (use a private --target 1.4.1).</li>
+</ul>
+<h2>Sibling: exact-angles</h2>
+<ul>
+<li>Landed: <a href="https://github.com/litlfred/qou/issues/13420">#13420</a> (merged 2026-12-11T13:08Z as 8cd4a2e06d; head 3dd56c8e). <code>molecular_angle_master_table.py</code> and <code>master_atlas_jacobian_80dps.py</code> compute every angle with the real Cardano formula from explicit cubics over ℚ(q), Q = q⁴. NH₃: 3Q(1+c)³ − 8c² = 0. C₂H₄: 4q s³ + 2s² − 1 = 0. H₂O: 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q² = 0; the lone-pair angle is the same cubic with Q → 1/Q. There is no findroot, polyroots or numpy. Non-exact ratchet green, strangler clean, rendered 5-dp values unchanged. Both atlas H₂O entries were correct, one per pin (proton and muon), not right and wrong.</li>
+<li>Open: epic <a href="../qou-n72n/">qou-n72n</a> (owner: "bean to find exact solutions"). Children and next step for each:
+<ul>
+<li><a href="../qou-0wma/">qou-0wma</a>, FIRST. The exact forms are done; what remains is to PROVE the symmetric points are global minima. Next: literature first (weighted Thomson problem, N = 4), then resultant elimination of the full critical-point system on (S²)^N / SO(3), enumerating real critical points; or interval branch-and-bound. Today there is a strict local minimum (proved, by Hessian) plus an exploratory 96/96 coarse search.</li>
+<li><a href="../qou-7k0l/">qou-7k0l</a>: 4 cited angle producers on scipy minimize. Reuse <code>nh3_c</code>, <code>h2o_X</code>, <code>h2o_Y</code>, <code>c2h4_s</code> and <code>cardano_real_root</code> from the master table.</li>
+<li><a href="../qou-ysqm/">qou-ysqm</a>: 3 linprog producers. Use an exact rational LP or an exact dual certificate; <code>lp_dual_solver</code> cannot express their LP form.</li>
+<li><a href="../qou-zxm2/">qou-zxm2</a>: 32 cited numpy producers. Triage by runtime call counter, not by grep.</li>
+<li><a href="../qou-zl0p/">qou-zl0p</a>: atlas finite-difference Jacobians, good to about 45–50 of 80 digits (they moved at 1e-66 to 1e-46 when only the angles changed). Replace with implicit or analytic derivatives.</li>
+</ul>
+</li>
+<li>Traps:
+<ol>
+<li><code>q-pinning-50-digit</code> "q" is the MUON pin; the producer is proton. Check the pin before calling a value wrong.</li>
+<li>In a shallow clone, <code>precision-gates.sh --changed</code> skips with <code>origin/main</code> unresolved (a false all-clear). Point <code>origin/main</code> at the merge base with <code>update-ref</code>.</li>
+<li><code>strangler-ratchet-diff.py</code> without <code>--base</code> runs an unbounded <code>fetch --deepen</code>, so pass <code>--base</code>.</li>
+<li>Holding <code>heavy.lock</code> idle with <code>flock … sleep</code> was refused by a safety check; run only the real job under the lock.</li>
+</ol>
+</li>
+</ul>
+<h2>Sibling: reviewer</h2>
+<p>Reviewer id <code>agent:independent-review-2026-12-11</code> (reviewer 2); verdicts via <a href="https://github.com/litlfred/qou/blob/HEAD/folio/pipeline/qa-agent-entry.ts"><code>folio/pipeline/qa-agent-entry.ts</code></a>, pushed in <code>qa:</code> commits.</p>
+<ul>
+<li><strong>Ready:</strong> <a href="https://github.com/litlfred/qou/issues/13400">#13400</a> (72dfec30ba66), <a href="https://github.com/litlfred/qou/issues/13402">#13402</a> (64b2b373cdf4): main merged in, narrative and Lean agree, KG check PASS, strangler diff clean.</li>
+<li><strong>Pass verdict pushed, held:</strong> <a href="https://github.com/litlfred/qou/issues/13407">#13407</a> (c3f1d4e8b02e) was T4 (<code>Matrix</code>); the restated head 4026759 is unreviewed, then merge it into <a href="https://github.com/litlfred/qou/issues/13413">#13413</a>. <a href="https://github.com/litlfred/qou/issues/13397">#13397</a> (2d12ded717fa, item 6 = <code>twist_comp_contraction_central</code>): base retargeted to main (<a href="https://github.com/litlfred/qou/issues/13361">#13361</a> merged); it conflicts with main, and I could not merge (depth-1 fetches leave no merge base; a safety check refused the deeper fetch). Next: author or steward merges main, then KG check, strangler, ready.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13404">#13404</a></strong> (c8c04eb6d86b): main merged; Lean, ACCURACY <code>--check</code> and KG PASS; no block, so no verdict. Next: strangler under <code>flock /home/claude/coord/strangler.lock</code>, then ready.</li>
+<li><strong>Unreviewed:</strong> <a href="https://github.com/litlfred/qou/issues/13413">#13413</a>, <a href="https://github.com/litlfred/qou/issues/13409">#13409</a>, <a href="https://github.com/litlfred/qou/issues/13410">#13410</a>, <a href="https://github.com/litlfred/qou/issues/13419">#13419</a>, drain stack <a href="https://github.com/litlfred/qou/issues/13403">#13403</a>→<a href="https://github.com/litlfred/qou/issues/13408">#13408</a>→<a href="https://github.com/litlfred/qou/issues/13412">#13412</a>→<a href="https://github.com/litlfred/qou/issues/13414">#13414</a>→<a href="https://github.com/litlfred/qou/issues/13417">#13417</a>, <a href="https://github.com/litlfred/qou/issues/13415">#13415</a>, <a href="https://github.com/litlfred/qou/issues/13416">#13416</a>, <a href="https://github.com/litlfred/qou/issues/13037">#13037</a>, <a href="https://github.com/litlfred/qou/issues/13059">#13059</a>, <a href="https://github.com/litlfred/qou/issues/13103">#13103</a>.</li>
+<li><strong>KG check in a sparse worktree:</strong> <code>cp -al</code> (hardlink) <code>cat-harness</code>, <code>cat-harness-tools</code>, <code>folio-assistant-core</code>, <code>folio-assistant-sci</code>, <code>bootstrap</code>, <code>bootstrap-tools</code>, and <code>cp -a</code> the <code>folio-assistant</code> shim. Symlinks resolve to /home/claude/qou and write the default <code>@context</code> into all 5,016 nodes. Sparse set adds <code>typologies tool-defs processes glossary figures uploads folio/{schema,pipeline,references,values,visualizer}</code>, plus an empty <code>computations/</code>.</li>
+<li><strong>Lean, lean-direct:</strong> LEAN_PATH = overlay, then root-lake packages, then <code>qou-lake/build/lib/lean</code>. Lean uses the first entry holding the package dir, so make the overlay a <code>cp -as</code> symlink tree of the cache and <code>rm</code> each <code>-o</code> target first (never write through into the shared cache). Build missing oleans depth-first.</li>
+<li><strong>Traps:</strong> the shared <code>/tmp</code> strangler cache was deleted or truncated mid-run ("0 -> n" on base-ring files = truncated cache): use a private TMPDIR under the lock and delete it after. <code>ACCURACY.md --check</code> needs <code>PYTHONPATH=tools/qou-substrate/python</code> with <code>computations/</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate</code></a> checked out.</li>
+</ul>
+<h2>Sibling: wigner-t4</h2>
+<ul>
+<li><strong>Pushed:</strong> <a href="https://github.com/litlfred/qou/issues/13407">#13407</a> (<code>claude/wigner-spin-isospin-channel-split-2026-12-11</code>) head <a href="https://github.com/litlfred/qou/commit/4026759da552"><code>4026759da552</code></a>, pushed by the coordinator from my files. <code>SpinIsospinEdgeChannelSplit.lean</code> has no <code>Matrix</code> now: the exchanges are permutations of the spin × isospin basis, each trace is a fixed-point count (<code>fixCount</code>), and the trace multiplies on a product basis (<code>fixCount_prodMap</code>). The theorem names and content are the same. Also changed: the narrative proof (item 2 explains traces as counts; "three" corrected to "four" operators) and a dated <code>.ts</code> author note. Owner card verbatim: "Restate, no Matrix (Recommended)".</li>
+<li><strong>Verified:</strong> module and sibling compiled with <code>lean</code> directly (no <code>lake build</code>): exit 0, 0 <code>sorry</code>, standard axioms only. The <code>Classical.choice</code> comes from Mathlib's <code>Finset</code> lemmas; the source has no <code>classical</code>. A deliberately wrong statement fails and a worked instance checks. The pre-transcription regexes classify the file as T2. That is my own regex check, not <code>strangler-ratchet-diff.py</code>.</li>
+<li><strong>Not run:</strong> the owner-rulings row (check whether it is in 4026759), <code>scripts/kg-update-check.sh --check</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/strangler-ratchet-diff.py"><code>scripts/strangler-ratchet-diff.py</code></a> (must show no new crossing). The <code>.qa.json</code> proof-narrative-lean-equiv verdict is stale (the <code>.md</code> changed) and needs an independent re-review.</li>
+<li><strong>Open: <a href="https://github.com/litlfred/qou/issues/13413">#13413</a></strong> (<code>claude/wigner-kappa-w-derivation-2026-12-11</code>, head <a href="https://github.com/litlfred/qou/commit/b579679479cf"><code>b579679479cf</code></a>) is not rebased. It is 9 ahead / 53 behind 4026759. Next: rebase it onto 4026759, run the strangler and KG checks the same way, and push. Then comment on <a href="https://github.com/litlfred/qou/issues/13407">#13407</a>. Do not merge or mark either ready.</li>
+<li><strong>Traps:</strong> in this container an automatic safety check refused both <code>git worktree add</code> off the shared clone and an independent shallow clone of qou, so I pushed nothing myself. Host disk also fell to 788 MB at one point (not my footprint).</li>
+</ul>
+<h2>Sibling: merge steward</h2>
+<ul>
+<li><strong>Landed in window 2 (12-11, from main 6e4ccae onward):</strong> <a href="https://github.com/litlfred/qou/issues/13384">#13384</a> 0bf9cc0, <a href="https://github.com/litlfred/qou/issues/13372">#13372</a> 042907a, <a href="https://github.com/litlfred/qou/issues/13405">#13405</a> b5bcede, <a href="https://github.com/litlfred/qou/issues/13411">#13411</a> 84dcfbb, <a href="https://github.com/litlfred/qou/issues/13402">#13402</a> 950a2bb, <a href="https://github.com/litlfred/qou/issues/13421">#13421</a> ff65758, <a href="https://github.com/litlfred/qou/issues/13420">#13420</a> 8cd4a2e, <a href="https://github.com/litlfred/qou/issues/13377">#13377</a> 25e81fe, <a href="https://github.com/litlfred/qou/issues/13365">#13365</a> f76fdd1, <a href="https://github.com/litlfred/qou/issues/13380">#13380</a> 6e4ccae, <a href="https://github.com/litlfred/qou/issues/13397">#13397</a> 49b9b27, <a href="https://github.com/litlfred/qou/issues/13429">#13429</a> 82523a7. Window 1 (12-10/11) list and SHAs: <code>/home/claude/coord/pr-triage.md</code>. Every landing was a rebase-merge, or a merge commit where GitHub refused the rebase; nothing squashed, no branch deleted. Gates (KG check, strangler under <code>strangler.lock</code>) ran on main merged with each PR.</li>
+<li><strong>Conflict resolutions:</strong> <a href="https://github.com/litlfred/qou/issues/13377">#13377</a> needed the <code>references.ts</code> ORDER union plus the 2 missing ben-zvi-brochier-jordan2018 ORDER lines; its bib is main's plus the PR's 5 generated entries. <a href="https://github.com/litlfred/qou/issues/13365">#13365</a>'s two intro paragraphs had disjoint word edits, so I kept both (hunks are in the PR comment). <a href="https://github.com/litlfred/qou/issues/13367">#13367</a> needed a three-way <code>virtual-subword.ts</code> uses[] resolution.</li>
+<li><strong>Open:</strong> <a href="https://github.com/litlfred/qou/issues/13428">#13428</a> (my core#965 pin bump to 7b40fdc; KG PASS, strangler clean; lock written by <code>mount:remote</code>) waits for someone else to land it, because the steward cannot land its own PR (refused by a safety check). After it lands, republish and confirm the mailto icon on the front page.</li>
+<li><strong>Republish:</strong> site + PDF dispatched on 82523a7 at 14:02Z. The PDF build started; the site publish is queued behind the 8cd4a2e run. The bd00c20 builds had finished (HTML 07:11Z, PDF 06:10Z).</li>
+<li><strong>Held:</strong> <a href="https://github.com/litlfred/qou/issues/13242">#13242</a> (its own nonexact crossing), drafts <a href="https://github.com/litlfred/qou/issues/13382">#13382</a>, <a href="https://github.com/litlfred/qou/issues/13378">#13378</a>, <a href="https://github.com/litlfred/qou/issues/13404">#13404</a>.</li>
+<li><strong>Bean:</strong> <a href="../qou-rbib/">qou-rbib</a> (references.bib has 4 cited entries with no source JSON; <a href="https://github.com/litlfred/qou/issues/13427">issue #13427</a>).</li>
+<li><strong>Traps:</strong>
+<ol>
+<li>A treeless clone (<code>--filter=tree:0</code>) is light at first, but <code>git log -- &#x3C;path></code> and <code>mount:remote</code> (via <code>git cat-file</code>) fetch lazily, and twice it grew to 3.7 GB and filled the disk. Use a depth-1 clone of the merged head instead.</li>
+<li><code>mount:remote</code> needs <code>TMPDIR</code> on /home/claude and about 300 MB free.</li>
+<li>GitHub's <code>refs/pull/N/merge</code> can lag main by hours. Use <code>PUT /pulls/N/update-branch</code> instead.</li>
+</ol>
+</li>
+</ul>
+<h2>Coordinator: corrections and final state (2026-12-11 ~14:10Z)</h2>
+<p>All nine sibling sections are in. Where a section above disagrees with this one, this one is newer.</p>
+<ul>
+<li><strong>Landed in window 2:</strong> 12 PRs, <a href="https://github.com/litlfred/qou/issues/13384">#13384</a> through <a href="https://github.com/litlfred/qou/issues/13429">#13429</a> (SHAs in the merge-steward section), which includes <strong><a href="https://github.com/litlfred/qou/issues/13400">#13400</a>, <a href="https://github.com/litlfred/qou/issues/13402">#13402</a> and <a href="https://github.com/litlfred/qou/issues/13397">#13397</a></strong>. The reviewer section's "ready" and "held" entries for those three are out of date.</li>
+<li><strong>The <a href="https://github.com/litlfred/qou/issues/13407">#13407</a> owner-rulings row</strong> ("Restate, no Matrix (Recommended)") is already in commit 4026759, so the wigner-t4 note asking whether it is there is answered.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13413">#13413</a>:</strong> merge <a href="https://github.com/litlfred/qou/issues/13407">#13407</a>'s head into it. Do <strong>not</strong> rebase it: it is another agent's branch, and the repo rule is merge commits, never a rewrite.</li>
+<li><strong>Shared clone <code>core.sparseCheckout</code>:</strong> the only remaining setting is <code>false</code>, in <code>.git/config.worktree</code>. The Dirac section's note that it is still <code>true</code> is out of date.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13428">#13428</a> (core#965 pin bump):</strong> the only ready PR left. Its author, the steward, could not land it itself. Once CI is green, the next lander lands it, republishes, and checks that the mailto icon appears on the index page.</li>
+<li><strong>Republish:</strong> the site and PDF were dispatched on 82523a7 at 14:02Z.</li>
+<li><strong>references.bib:</strong> <a href="https://github.com/litlfred/qou/issues/13427">issue #13427</a> and bean <a href="../qou-rbib/">qou-rbib</a>.</li>
+<li><strong>Still in the shared clone's <code>.git/objects/pack</code>:</strong> 1.66 GB of orphaned <code>tmp_pack_*</code> files. The owner approved deleting them, but the session safety check refuses edits under <code>.git/</code>.</li>
+</ul>
+<h2>Coordinator: final check (2026-12-11 14:25Z) — PDF BUILD BROKEN, top priority</h2>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13428">#13428</a> landed</strong> at 14:05Z, along with <a href="https://github.com/litlfred/qou/issues/13429">#13429</a>, so window 2 landed 13 PRs. A site and PDF build on main <a href="https://github.com/litlfred/qou/commit/08df722"><code>08df722</code></a> is running.</li>
+<li><strong>The main paper's PDF fails on main.</strong>
+<ul>
+<li>The last good build was <a href="https://github.com/litlfred/qou/commit/84dcfbb"><code>84dcfbb</code></a> (<a href="https://github.com/litlfred/qou/issues/13411">#13411</a>, 12:52Z). The first failing build is <a href="https://github.com/litlfred/qou/commit/6e4ccae"><code>6e4ccae</code></a> (<a href="https://github.com/litlfred/qou/issues/13380">#13380</a>, run 48795741036, 13:48Z); <a href="https://github.com/litlfred/qou/commit/82523a7"><code>82523a7</code></a> failed too.</li>
+<li>The main paper reports <code>errors=4 undefined-citations=1952 latexmk-exit=12 → refusing to publish</code>. The other papers build cleanly.</li>
+<li>Suspects are the PRs landed between those two builds: <a href="https://github.com/litlfred/qou/issues/13402">#13402</a>, <a href="https://github.com/litlfred/qou/issues/13421">#13421</a>, <a href="https://github.com/litlfred/qou/issues/13420">#13420</a>, <strong><a href="https://github.com/litlfred/qou/issues/13377">#13377</a></strong> (it touched <code>references.ts</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>, with a hand-resolved conflict), <a href="https://github.com/litlfred/qou/issues/13365">#13365</a> and <a href="https://github.com/litlfred/qou/issues/13380">#13380</a>.</li>
+<li>1952 undefined citations points to the bibliography step failing as a whole. Bare <code>_</code> and <code>^</code> in titles and notes is not the cause: 367 earlier entries have them and built fine.</li>
+<li>Next step: reproduce <code>build/paper/main.tex</code> locally at <a href="https://github.com/litlfred/qou/commit/6e4ccae"><code>6e4ccae</code></a> and at its parent, read the four real LaTeX or BibTeX errors (the CI log shows only the counts and a linter's false undefined-macro list), and fix forward in a small PR. Do not revert without the owner.</li>
+</ul>
+</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

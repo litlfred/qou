@@ -24,13 +24,15 @@
   "kind": "definition",
   "title": "Quantum Bloch group and the pentagon identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-habiro-ring",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "cites": [
     "references/baseilhac-benedetti2007",
     "references/arxiv-2304.12545v1",
     "references/neumann2004",
-    "references/kirillov1995"
+    "references/kirillov1995",
+    "references/kashaev1996-heisenberg-double"
   ],
   "defines": [
     "quantum-bloch-group"
@@ -77,12 +79,12 @@ defined by the five-term relation of the dilogarithm
 <code class="language-math math-inline">\mathrm{Li}_2</code>.  The <strong><dfn class="defterm" id="term-quantum-bloch-group">quantum Bloch group</dfn></strong>
 <code class="language-math math-inline">\mathfrak{B}(q)(R)</code> replaces this with the <strong>pentagon
 identity</strong> of the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code>:</p>
-<pre><code class="language-math math-display">  \Phi_q(u)\,\Phi_q(v)
+<pre><code class="language-math math-display">  \Phi_q(v)\,\Phi_q(u)
   \;=\;
-  \Phi_q(v)\,\Phi_q(uv)\,\Phi_q(u)
-  \qquad \text{where } uv = qvu</code></pre>
-<p>In the form <code class="language-math math-inline">e_q(a)\,e_q(b) = e_q(b)\,e_q(-ba)\,e_q(a)</code> with <code class="language-math math-inline">ab = qba</code>, this is the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation <span class="cite" data-keys="kirillov1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kirillov1995/">Kirillov 1995</a>, §2.5, Thm. I, eq. (2.60)]</span>. This identity is the <strong>Yang–Baxter equation in
-exponential form</strong>.</p>
+  \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)
+  \qquad \text{where } uv = qvu ,</code></pre>
+<p>for the <a href="../../../../../en/quantum-observable-universe/#def:quantum-dilogarithm-disambiguation">quantum dilogarithm product</a> <code class="language-math math-inline">\Phi_q(z) = \prod_{k \geq 1}(1 - q^{-k}z)^{-1}</code>, read as a formal series in <code class="language-math math-inline">q^{-1}</code>. The middle argument <code class="language-math math-inline">-vu = -q^{-1}uv</code> carries the non-commutative factor <code class="language-math math-inline">-q^{-1}</code>; the identity is proved in <a href="../../../../../en/quantum-observable-universe/#prop:faddeev-kashaev-pentagon-quantum-plane">the Faddeev–Kashaev pentagon in the quantum plane</a>. In Kirillov's normalisation <code class="language-math math-inline">e_q(x) = \sum_j x^j/(q;q)_j</code> it reads <code class="language-math math-inline">e_q(a)\,e_q(b) = e_q(b)\,e_q(-ba)\,e_q(a)</code> with <code class="language-math math-inline">ab = qba</code>: the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation <span class="cite" data-keys="kirillov1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kirillov1995/">Kirillov 1995</a>, §2.5, Thm. I, eq. (2.60)]</span>.</p>
+<p>The pentagon is not itself the Yang–Baxter equation; the two are related through the Heisenberg double. A Hopf algebra's Heisenberg double carries a canonical element <code class="language-math math-inline">S</code> satisfying the pentagon relation, the Drinfeld double embeds in the tensor square of the Heisenberg double, and its universal <code class="language-math math-inline">R</code>-matrix is a product of four factors built from <code class="language-math math-inline">S</code> (copies, transposes and partial inverses), <code class="language-math math-inline">R_{12,34} = S''_{14}\,S_{13}\,\tilde S_{24}\,S'_{23}</code>. The Yang–Baxter equation for <code class="language-math math-inline">R</code> then follows from eight pentagon relations <span class="cite" data-keys="kashaev1996-heisenberg-double">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashaev1996-heisenberg-double/">Kashaev 1996</a>, §3, eqs. (3.5), (3.7), (3.8)]</span>.</p>
 <p>The connection to the QOU framework — why <code class="language-math math-inline">\Phi_1</code> is a quantum
 dilogarithm, the Kashaev invariant, and the pre-archimedean
 refinement of <code class="language-math math-inline">\mathfrak{B}(q)</code> over the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-habiro-ring">Habiro ring</a> — is developed
@@ -98,8 +100,8 @@ in <a href="../../../../../en/quantum-observable-universe/#rem:quantum-bloch-gro
 <dt>label</dt><dd>def:quantum-bloch-group</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum Bloch group and the pentagon identity</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-habiro-ring</dd>
-<dt>cites</dt><dd><ul><li>references/baseilhac-benedetti2007</li><li>references/arxiv-2304.12545v1</li><li>references/neumann2004</li><li>references/kirillov1995</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li><li>papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/baseilhac-benedetti2007</li><li>references/arxiv-2304.12545v1</li><li>references/neumann2004</li><li>references/kirillov1995</li><li>references/kashaev1996-heisenberg-double</li></ul></dd>
 <dt>defines</dt><dd>quantum-bloch-group</dd>
 <dt>leanRef</dt><dd>qou:QOU.QuantumBlochGroup</dd>
 <dt>text</dt><dd>quantum-bloch-group.md</dd>

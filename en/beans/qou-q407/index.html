@@ -1512,7 +1512,7 @@ forced the definition open, which is how it survived. Fixed by importing
 <code>HeckeExpansion</code> genericisation dropping <code>Mathlib.Data.Real.Basic</code> from the
 transitive import set. Same 12 errors before and after this change:</p>
 <ul>
-<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean"><code>mass-theory/knot-factor-borromean-composite.lean</code></a> — <code>HPow ℝ ℕ</code> /
+<li><code>mass-theory/knot-factor-borromean-composite.lean</code> — <code>HPow ℝ ℕ</code> /
 <code>HSub ℕ ℝ</code> unsynthesizable; one missing import.</li>
 <li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-shell-closed.lean"><code>mass-theory/knot-factor-shell-closed.lean</code></a> — still writes
 <code>HeckeExpansion n</code>, which now passes <code>n : ℕ</code> as the base ring. Needs an

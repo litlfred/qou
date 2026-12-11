@@ -25,7 +25,7 @@
     "additionalProperty": {
       "@type": "PropertyValue",
       "name": "pinnedCommit",
-      "value": "3d63a6e1d34dc6814803eed684f7594871c804ea"
+      "value": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da"
     },
     "keywords": [
       "document"
@@ -44,8 +44,8 @@
   "significantLink": [
     "https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.jsonld",
     "https://litlfred.github.io/folio-assistant/folio-assistant-core/",
-    "https://github.com/litlfred/folio-assistant-core/tree/3d63a6e1d34dc6814803eed684f7594871c804ea",
-    "https://github.com/litlfred/folio-assistant-core/blob/3d63a6e1d34dc6814803eed684f7594871c804ea/README.md",
-    "https://github.com/litlfred/folio-assistant-core/blob/3d63a6e1d34dc6814803eed684f7594871c804ea/AGENTS.md"
+    "https://github.com/litlfred/folio-assistant-core/tree/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
+    "https://github.com/litlfred/folio-assistant-core/blob/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da/README.md",
+    "https://github.com/litlfred/folio-assistant-core/blob/7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da/AGENTS.md"
   ]
 }
