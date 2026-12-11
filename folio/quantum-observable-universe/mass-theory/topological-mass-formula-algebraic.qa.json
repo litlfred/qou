@@ -1318,6 +1318,23 @@
         "reviewed_at": "2026-12-11T15:36:28.747Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "topological-mass-formula-algebraic.lean:115 topological_mass_formula_algebraic: item 1 = adjoin Z {q^3 u^-1, q - q^-1} <= Z[q,q^-1,u^-1] (preTau_mem:91, u arbitrary unit so the u=q^2+1 case is a specialisation), item 2 = m*w = Phi1 <-> m = Phi1*w^-1 (algebraicMass_unique:107). The step tr_M(beta) in Z[z,h] is named in the statement as resting on prop:full-pole-structure-mass-trace; the archimedean input Phi1 = ln|Vol_q0| is a definition, not a Lean claim. Proof .md explains both items and cites the Lean names. No hidden hypotheses, not vacuous. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "049ced9769eb",
+          "ts": "f504df9485f1",
+          "lean": "83f205f61c46",
+          "lean_statement": "e944b8e0d8fb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:07:15.919Z",
+        "reviewed_sha": "e59cb8179b039918fcb362684e2265da39384ab3",
+        "evidence": "Item 1 rests on the cleared mass trace, which is now conj:full-pole-structure-mass-trace (demoted in the Vol IV-a drain, bean qou-3dh8); the statement (.md para 2, 'Item 1 rests on the [cleared mass trace](#prop:full-pole-structure-mass-trace)') and .ts uses[] name the non-existent label prop:full-pole-structure-mass-trace, while the proof links conj:. Item 1 is therefore stated unconditionally on a conjecture. Lean (topological-mass-formula-algebraic.lean:85-120): preTau_mem only shows Z[z,h] subset Z[q,q^-1,u^-1] for an arbitrary unit u (no hypothesis u = q^2+1) and never mentions tr_M(beta), so the step 'tr_M(beta) is a polynomial in z over Z[h]' is neither proved nor a hypothesis. Item 2 (unique solution of m*hbar^2 = Phi1) is fine. Fix: state item 1 as conditional on conj:full-pole-structure-mass-trace item 1 (or demote item 1), fix link + uses[] to conj:, add hypothesis u = q^2+1 or note it. Compiles exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2837,6 +2854,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:28.747Z",
+  "updated_at": "2026-12-11T20:07:15.919Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
