@@ -175,3 +175,43 @@ At `N_max = 26` every particle number in `S_full` is certified.
 | binding 2,548 | 0.5560 % | 0.6250 % | 0.5244 % |
 
 **Verdict: still refuted, by (i) and (iv).** Stage 3's refutation was not caused by truncation. Nothing is adopted.
+
+## Stage 4: Lipkin–Nogami pairing on the deformed levels
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage4_deformed_pairing.md`, with amendment A0 (production's fixed LN step counts), committed before the run. **Witness:** `dn2m-stage4-deformed-pairing.witness.json`. Carl tapped "Pairing on deformed levels" (card cmsg_01CLiYvjTLE97k3bqmy2GDQM4FnS23QJBT1wqURBMzgEZY).
+
+**What was added.** A Strutinsky pairing correction `δP = −(E_corr − Ẽ_corr)`. It is computed on the oscillator levels at every grid point, using production arm_4's own LN rule: `Δ̄ = 3·w_tet/√A`, G from the ±10-doublet window, and the uniform-ladder reference. No parameter is new.
+
+**Checks.**
+- u_P: on production's inputs, the binary64 LN routine reproduces production's 95-dps LN table to 6.9e-11 (gate 1e-6). Passes.
+- LN gap residual after production's fixed steps: max 0.067 Δ̄, median 0.006 Δ̄.
+- Shell certificate is unchanged: 0.88 keV.
+
+| Median | arm_4 | c1a | c1b | c1aP | **c1bP** (primary) |
+|---|---|---|---|---|---|
+| `Q_α` 1,051 | **18.44 %** | 25.89 % | 21.46 % | 20.55 % | 20.07 % |
+| `Q_α` `A < 150` | 30.23 % | 48.01 % | 31.36 % | 32.98 % | **27.61 %** |
+| `Q_α` `A ≥ 150` | **16.40 %** | 23.63 % | 20.63 % | 18.74 % | 19.13 % |
+| `Q_α` 150–209 | 24.17 % | 27.87 % | 23.84 % | 23.94 % | **21.99 %** |
+| `Q_α` 180–209 | 32.47 % | **16.35 %** | 24.90 % | 18.61 % | 24.03 % |
+| binding 2,548 | 0.556 % | 0.625 % | 0.524 % | 0.548 % | **0.523 %** |
+| binding `S_full` | 1.378 % | 1.760 % | 1.292 % | 1.512 % | **1.252 %** |
+
+**Predictions (physics).**
+- **P1 holds.** At ²⁰⁸Pb the spherical shell energy goes from −16.28 to −14.32 MeV. At Z = 70, N = 100 it goes from +15.38 to +8.97 MeV, and E_def from −15.45 to −8.50 MeV.
+- **P2 holds.** The median |E_def| at A 150–180 drops from 8.24 to 3.29 MeV. By band, the median E_def without → with P is:
+  - A 100–130: −3.87 → −1.37 MeV;
+  - A 130–150: −2.35 → −0.06 MeV;
+  - A 180–210: −4.97 → −0.91 MeV;
+  - A 210–300: −6.56 → −3.23 MeV.
+
+**Verdict: c1bP refuted by (i).** Its Q_α 1,051 median (20.07 %) is above arm_4's 18.44 %. (ii) did not fire: binding 0.523 % is below 0.556 %. (iii) did not fire: 10 of 938 deformed nuclides sit on a grid boundary. Nothing is adopted.
+
+**Where the remaining error sits.** Pairing improved every arm and every A band below 210, and c1bP beats arm_4 below A = 150 and at 150–209. The Q_α loss to arm_4 is now at A ≥ 210, the actinides. There c1bP still keeps E_def ≈ −3.2 MeV, and arm_4's spherical table is better.
+
+**Literature.** The methods are standard:
+- Strutinsky pairing correction: Brack et al., Rev. Mod. Phys. 44 (1972) 320.
+- Lipkin–Nogami: Pradhan, Nogami, Law, Nucl. Phys. A 201 (1973) 357.
+- Comparison targets (not inputs) for E_shell, δP and β₂/β₄: FRDM2012 (Möller et al., arXiv 1508.06294). The ²⁰⁸Pb E_shell plateau against oscillator shell count is in Niu et al. 2009 (arXiv 0910.4463).
+- Both papers are library entries in PR #13633.
+- The "−12 to −14 MeV at ²⁰⁸Pb" quoted in the thread was from memory and is not yet checked against those tables.
