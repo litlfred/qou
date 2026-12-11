@@ -77,8 +77,27 @@ f = (−A³)^(−w)⟨L⟩, ⟨O⟩ = d = −A² − A⁻², multiplicative unde
 
 In every case the product of the cell factors reproduces f(L) exactly. For leptons, generation lives entirely in the pair cell. For the proton, no pairwise model can see the binding at all.
 
+## 6. Owner "go" (16:10Z): the exact cup–cap trace, cell by cell
+
+For A ≤ 4 every FCC cluster is a clique (K2, K3, K4: one shape each), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives:
+
+| Cell (MeV) | cup–cap trace, over | cup–cap trace, under | production model | AME2020 |
+|---|---|---|---|---|
+| pair | 2.9532 | 2.9532 | 2.2783 | 2.2246 |
+| triangle, ³H | +0.0312 | +0.0805 | 2.2976 | 1.8081 |
+| triangle, ³He | +0.0558 | +0.0958 | 2.1424 | 1.0443 |
+| tetrahedron, ⁴He | −0.4603 | −0.4187 | 4.5138 | 9.2434 |
+
+The pair cell is E0·ln[2]_q exactly. A tree of bonds adds exactly, so by `cellTerm_cellSum` its rank ≥ 3 cell terms are 0.
+
+Reading, by the theorems:
+- The exact trace is a pair model to within 0.1 MeV per triangle and 0.5 MeV per tetrahedron. Its rank-3 and rank-4 cell terms are tiny, and the tetrahedron's is negative.
+- Production's triangle and tetrahedron cells, about 2.2 and 4.5 MeV, are therefore not cell terms of the trace it stands for. They are extra cells, weighted by fiat (the face and tetrahedron weights ρ, ρ²), and they need their own derivation.
+- Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV", now located exactly: one rank-4 cell on the tetrahedron, together with the pair-scale excess.
+- Past four sites, a P1 route has to drop bonds wherever a nucleon has more than three neighbours. That makes the port cap a choice of routing, and the corpus has no permutation-invariant rule for it (the open item of PR 13472). Until there is one, the trace cell terms of the 131 five-site and 1,211 six-site shapes are not defined, so no shape-by-shape comparison past A = 4 can be made.
+
 ## 5. What this does not do
 
 - Nothing is wired and no route is selected by residual.
-- The trace-level cell terms that production stands for (the exact ruled cup–cap trace on each labelled FCC shape) are not computed here. That is the next step: compute them for all 1,368 shapes of size ≤ 6, then compare with §4.2 shape by shape.
+- The trace cell terms are computed only for A ≤ 4 (§6). Shapes of 5 and 6 sites need a P1 route rule first.
 - The sublink cell factors use the Kauffman bracket as the trace observable. Wiring them to the scored mass identity needs the mass map on sublinks, which is a separate derivation.
