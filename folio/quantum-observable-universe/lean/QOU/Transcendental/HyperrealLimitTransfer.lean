@@ -113,6 +113,44 @@ theorem tendsto_atTop_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoRea
   obtain ⟨N, hN⟩ := h ε hε
   exact ⟨N, fun n hn => by rw [Real.dist_eq]; exact hN n hn⟩
 
+/-! ### Mathlib's former `Hyperreal.IsSt`
+
+Mathlib v4.35 removed `Hyperreal.IsSt` and `Hyperreal.st` in favour of
+`Filter.Germ.Tendsto` and `ArchimedeanClass.stdPart`. The definition below is the
+removed one, verbatim, with the three lemmas this file uses re-proved from the new
+API, so every statement keeps its old meaning. -/
+
+/-- `x` is infinitely close to the real `r` (Mathlib's former `Hyperreal.IsSt`). -/
+def IsSt (x : ℝ*) (r : ℝ) : Prop :=
+  ∀ δ : ℝ, 0 < δ → (r - δ : ℝ*) < x ∧ x < r + δ
+
+theorem isSt_iff_abs_sub_lt_delta {x : ℝ*} {r : ℝ} :
+    IsSt x r ↔ ∀ δ : ℝ, 0 < δ → |x - ↑r| < ↑δ := by
+  simp only [abs_sub_lt_iff, sub_lt_iff_lt_add, IsSt, and_comm, add_comm]
+
+theorem isSt_of_tendsto {f : ℕ → ℝ} {r : ℝ} (hf : Filter.Tendsto f Filter.atTop (nhds r)) :
+    IsSt (Hyperreal.ofSeq f) r := by
+  have h := hf.mono_left Nat.hyperfilter_le_atTop
+  intro δ hδ
+  constructor
+  · rw [← Hyperreal.coe_sub]
+    exact Hyperreal.ofSeq_lt_ofSeq.2 (h.eventually (lt_mem_nhds (by linarith : r - δ < r)))
+  · rw [← Hyperreal.coe_add]
+    exact Hyperreal.ofSeq_lt_ofSeq.2 (h.eventually (gt_mem_nhds (by linarith : r < r + δ)))
+
+theorem IsSt.le {x y : ℝ*} {r s : ℝ} (hx : IsSt x r) (hy : IsSt y s) (hxy : x ≤ y) :
+    r ≤ s := by
+  by_contra hlt
+  push_neg at hlt
+  have hδ : 0 < (r - s) / 2 := by linarith
+  have h1 := (hx _ hδ).1
+  have h2 := (hy _ hδ).2
+  have h3 : ((s + (r - s) / 2 : ℝ) : ℝ*) = ((r - (r - s) / 2 : ℝ) : ℝ*) := by
+    congr 1; ring
+  rw [← Hyperreal.coe_sub] at h1
+  rw [← Hyperreal.coe_add, h3] at h2
+  exact absurd (lt_trans (lt_of_le_of_lt hxy h2) h1) (lt_irrefl _)
+
 /-! ## §1 — the limit-transfer content at `ℝ*`, unconditionally
 
 No `SurrealField`, no `birthday`, no instance, no conjecture class.  This section is
@@ -121,14 +159,15 @@ the mathematics bean `hypr` was after. -/
 /-- The ω-evaluation of a convergent sequence has the limit as its standard part —
 in Mathlib's `IsSt` form. -/
 theorem isSt_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) :
-    Hyperreal.IsSt (Hyperreal.ofSeq a) L :=
-  Hyperreal.isSt_of_tendsto (tendsto_atTop_of_tendstoReal h)
+    IsSt (Hyperreal.ofSeq a) L :=
+  isSt_of_tendsto (tendsto_atTop_of_tendstoReal h)
 
 /-- **Limits are computed by `st ∘ ofSeq`.**  The unconditional `ℝ*` form of
 `standardPart_evalOmega_of_tendstoReal`. -/
 theorem st_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) :
-    Hyperreal.st (Hyperreal.ofSeq a) = L :=
-  (isSt_ofSeq_of_tendstoReal h).st_eq
+    ArchimedeanClass.stdPart (Hyperreal.ofSeq a) = L :=
+  Hyperreal.stdPart_of_tendsto (Hyperreal.tendsto_ofSeq.2
+    ((tendsto_atTop_of_tendstoReal h).mono_left Nat.hyperfilter_le_atTop))
 
 /-- **Eventual domination transfers to the hyperreal order.**  This is the one step
 that uses `Nat.hyperfilter_le_atTop`, and it uses it in the *only* direction that is
@@ -180,7 +219,7 @@ theorem flatBirthday_omega_lt_omega0 :
   exact Ordinal.one_lt_omega0
 
 theorem omega_gt_natCast (n : ℕ) : (n : ℝ*) < Hyperreal.omega := by
-  have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.infinitePos_omega (n : ℝ)
+  have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.coe_lt_omega (n : ℝ)
   exact_mod_cast h
 
 /-- **`ℝ*` is a `SurrealBase`.**  An ordered field extending `ℝ` with `ω` above every
@@ -224,8 +263,8 @@ section LocalWitness
 is the reason §3 is cheap: `IsInfinitesimal (x - ofReal r)` unfolds to
 `∀ ε > 0, |x - r| < ε`, which is `Hyperreal.isSt_iff_abs_sub_lt_delta`. -/
 theorem isClose_iff_isSt (x : ℝ*) (r : ℝ) :
-    IsClose x (SurrealField.ofReal r) ↔ Hyperreal.IsSt x r := by
-  rw [Hyperreal.isSt_iff_abs_sub_lt_delta]
+    IsClose x (SurrealField.ofReal (K := ℝ*) r) ↔ IsSt x r := by
+  rw [isSt_iff_abs_sub_lt_delta]
   rfl
 
 /-- **`SurrealLimitTransfer ℝ*`.**  Since 2026-11-27 the class sits on the birthday-free
