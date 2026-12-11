@@ -71,9 +71,9 @@ def BlockCentreScalar (B : Type*) [Ring B] [Algebra k B] (e : B) : Prop :=
   ∀ z : B, (∀ x : B, x * z = z * x) → ∃ w : k, e * z = w • e
 
 /-- Sandwiching by diagonal matrix units reads off one coefficient. -/
-theorem matrixUnit_sandwich {d : ℕ} (u : Fin d → Fin d → B)
+theorem matrixUnit_sandwich {n : Type*} [Fintype n] [DecidableEq n] (u : n → n → B)
     (hmul : ∀ i j l m, u i j * u l m = if j = l then u i m else 0)
-    (c : Fin d → Fin d → k) (a b : Fin d) :
+    (c : n → n → k) (a b : n) :
     u a a * (∑ i, ∑ j, c i j • u i j) * u b b = c a b • u a b := by
   simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, hmul]
   simp [Finset.sum_ite_eq, eq_comm, hmul]
@@ -82,10 +82,10 @@ theorem matrixUnit_sandwich {d : ℕ} (u : Fin d → Fin d → B)
 whose corner `e B e` is spanned by matrix units `u i j` (`u i j · u l n = δ_{jl} u i n`,
 `e = Σ u i i`), then every central element cut down by `e` is a scalar multiple of `e`. This is
 the Wedderburn form of a split simple block; no field and no linear independence are used. -/
-theorem blockCentreScalar_of_matrixUnits {m : ℕ} (u : Fin (m+1) → Fin (m+1) → B)
-    (hmul : ∀ i j l n, u i j * u l n = if j = l then u i n else 0)
+theorem blockCentreScalar_of_matrixUnits {n : Type*} [Fintype n] [DecidableEq n] (i0 : n) (u : n → n → B)
+    (hmul : ∀ i j l r, u i j * u l r = if j = l then u i r else 0)
     (e : B) (he : e = ∑ i, u i i) (heid : e * e = e) (hecent : ∀ x : B, x * e = e * x)
-    (hspan : ∀ y : B, ∃ c : Fin (m+1) → Fin (m+1) → k, e * y * e = ∑ i, ∑ j, c i j • u i j) :
+    (hspan : ∀ y : B, ∃ c : n → n → k, e * y * e = ∑ i, ∑ j, c i j • u i j) :
     BlockCentreScalar (k := k) B e := by
   intro z hz
   obtain ⟨c, hc⟩ := hspan z
@@ -99,51 +99,51 @@ theorem blockCentreScalar_of_matrixUnits {m : ℕ} (u : Fin (m+1) → Fin (m+1) 
     calc (e * z) * u b b = (e * z) * (u b b * u b b) := by rw [h1]
       _ = u b b * (e * z) * u b b := by rw [← mul_assoc, hcomm]
       _ = c b b • u b b := by rw [hX, matrixUnit_sandwich u hmul]
-  have hconst : ∀ b, c b b • u b b = c 0 0 • u b b := by
+  have hconst : ∀ b, c b b • u b b = c i0 i0 • u b b := by
     intro b
-    have h2 : c b b • u b 0 = c 0 0 • u b 0 := by
-      calc c b b • u b 0 = u b b * (e * z) * u b 0 := by
+    have h2 : c b b • u b i0 = c i0 i0 • u b i0 := by
+      calc c b b • u b i0 = u b b * (e * z) * u b i0 := by
             rw [hX]; simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc,
               hmul]; simp [Finset.sum_ite_eq, eq_comm, hmul]
-        _ = u b 0 * (e * z) * u 0 0 := by
-            have hbb : u b b * u b 0 = u b 0 := by rw [hmul]; simp
-            have hb0 : u b 0 * u 0 0 = u b 0 := by rw [hmul]; simp
-            rw [hcomm (u b b), hcomm (u b 0)]; simp only [mul_assoc, hbb, hb0]
-        _ = c 0 0 • u b 0 := by
+        _ = u b i0 * (e * z) * u i0 i0 := by
+            have hbb : u b b * u b i0 = u b i0 := by rw [hmul]; simp
+            have hb0 : u b i0 * u i0 i0 = u b i0 := by rw [hmul]; simp
+            rw [hcomm (u b b), hcomm (u b i0)]; simp only [mul_assoc, hbb, hb0]
+        _ = c i0 i0 • u b i0 := by
             rw [hX]; simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc,
               hmul]; simp [eq_comm, hmul]
-    have h3 := congrArg (· * u 0 b) h2
+    have h3 := congrArg (· * u i0 b) h2
     simp only [smul_mul_assoc, hmul] at h3
     exact h3
-  refine ⟨c 0 0, ?_⟩
+  refine ⟨c i0 i0, ?_⟩
   calc e * z = (e * z) * e := by rw [← hcomm e, ← mul_assoc, heid]
     _ = ∑ b, (e * z) * u b b := by rw [he, Finset.mul_sum]
-    _ = ∑ b, c 0 0 • u b b := by
+    _ = ∑ b, c i0 i0 • u b b := by
         refine Finset.sum_congr rfl fun b _ => ?_; rw [hdiag, hconst]
-    _ = c 0 0 • e := by rw [he, Finset.smul_sum]
+    _ = c i0 i0 • e := by rw [he, Finset.smul_sum]
 
 /-- **The block is `End(V_μ)`: matrix units come for free.** Suppose the `μ`-block is the image
-of the endomorphism algebra of the path module `V_μ = k^(m+1)`, written as matrices (`Matrix.toLin'`
+of the endomorphism algebra of the path module `V_μ = k^n`, written as matrices (`Matrix.toLin'`
 identifies `Matrix (Fin d) (Fin d) k` with `End_k(k^d)`): a `k`-linear, multiplicative map `φ`
 with `φ 1 = e` whose image is the corner `e B e`. Then `BlockCentreScalar` holds: the matrix units
 are the images of the elementary endomorphisms `E_ij`. -/
-theorem blockCentreScalar_of_endBlock {m : ℕ}
-    (φ : Matrix (Fin (m+1)) (Fin (m+1)) k →ₗ[k] B) (hφmul : ∀ M N, φ (M * N) = φ M * φ N)
+theorem blockCentreScalar_of_endBlock {n : Type*} [Fintype n] [DecidableEq n] (i0 : n)
+    (φ : Matrix (n) (n) k →ₗ[k] B) (hφmul : ∀ M N, φ (M * N) = φ M * φ N)
     (e : B) (he1 : φ 1 = e) (heid : e * e = e) (hecent : ∀ x : B, x * e = e * x)
     (hsurj : ∀ y : B, ∃ M, e * y * e = φ M) : BlockCentreScalar (k := k) B e := by
-  have hsingle : ∀ (i j : Fin (m+1)) (c : k), φ (Matrix.single i j c) =
+  have hsingle : ∀ (i j : n) (c : k), φ (Matrix.single i j c) =
       c • φ (Matrix.single i j 1) := by
     intro i j c
     rw [← map_smul, Matrix.smul_single, smul_eq_mul, mul_one]
-  have hexp : ∀ M : Matrix (Fin (m+1)) (Fin (m+1)) k,
+  have hexp : ∀ M : Matrix (n) (n) k,
       φ M = ∑ i, ∑ j, M i j • φ (Matrix.single i j 1) := by
     intro M
     conv_lhs => rw [Matrix.matrix_eq_sum_single M]
     simp only [map_sum]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hsingle i j _
-  refine blockCentreScalar_of_matrixUnits (fun i j => φ (Matrix.single i j 1)) ?_ e ?_ heid
+  refine blockCentreScalar_of_matrixUnits i0 (fun i j => φ (Matrix.single i j 1)) ?_ e ?_ heid
     hecent ?_
-  · intro i j l n
+  · intro i j l r
     rw [← hφmul]
     by_cases hjl : j = l
     · subst hjl; rw [Matrix.single_mul_single_same, mul_one, if_pos rfl]
@@ -158,15 +158,16 @@ theorem blockCentreScalar_of_endBlock {m : ℕ}
     obtain ⟨M, hM⟩ := hsurj y
     exact ⟨M, by rw [hM, hexp]⟩
 
-/-- **Every block of a split semisimple algebra has a scalar centre.** If `B ≅ ∏_λ End_k(k^(m λ + 1))`
+/-- **Every block of a split semisimple algebra has a scalar centre.** If `B ≅ ∏_λ End_k(k^(N λ))`
 as `k`-algebras (the Wedderburn split, given as an algebra isomorphism `ψ` onto a product of matrix
 algebras), then the central idempotent `e_λ = ψ⁻¹(single λ 1)` of each block satisfies
 `BlockCentreScalar`. -/
-theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (m : Λ → ℕ)
-    (ψ : B ≃ₐ[k] ((l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k)) (l : Λ) :
+theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (N : Λ → Type*) [∀ l, Fintype (N l)] [∀ l, DecidableEq (N l)]
+    (i0 : ∀ l, N l)
+    (ψ : B ≃ₐ[k] ((l : Λ) → Matrix (N l) (N l) k)) (l : Λ) :
     BlockCentreScalar (k := k) B (ψ.symm (Pi.single l 1)) := by
-  set P : (l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k := Pi.single l 1 with hP
-  have hPc : ∀ x : (l : Λ) → Matrix (Fin (m l + 1)) (Fin (m l + 1)) k, x * P = P * x := by
+  set P : (l : Λ) → Matrix (N l) (N l) k := Pi.single l 1 with hP
+  have hPc : ∀ x : (l : Λ) → Matrix (N l) (N l) k, x * P = P * x := by
     intro x; funext j
     by_cases hj : j = l
     · subst hj; simp [hP]
@@ -176,8 +177,8 @@ theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (m : Λ �
     by_cases hj : j = l
     · subst hj; simp [hP]
     · simp [hP, Pi.single_eq_of_ne hj]
-  refine blockCentreScalar_of_endBlock
-    (ψ.symm.toLinearMap ∘ₗ LinearMap.single k (fun l => Matrix (Fin (m l + 1)) (Fin (m l + 1)) k) l)
+  refine blockCentreScalar_of_endBlock (i0 l)
+    (ψ.symm.toLinearMap ∘ₗ LinearMap.single k (fun l => Matrix (N l) (N l) k) l)
     ?_ _ ?_ ?_ ?_ ?_
   · intro M N
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_single,
