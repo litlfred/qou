@@ -1,0 +1,5 @@
+implementation check: R_e = 1.99719 a0, E(R_e) = -0.6026346 E_h, D_e = 0.1026346 E_h (ref ~2.00, ~-0.6026, ~0.1026)
+TEST Delta G_1/2(H2+) = 2192.021 cm^-1 vs measured 2191.126614 (arXiv:2401.09194): miss +0.0408 % PASS
+info: levels G(v)-G(0), v=0..5 [cm^-1]: 0.00 2192.02 4256.71 6198.30 8020.35 9725.82
+info: second differences: -127.332 -123.102 -119.528 -116.594 ; S = D2(1)/D2(0) = 0.9668
+info: Morse read-off Delta = k R_e^2/(2 D_e) = 1.9993 (omega_e x_e/B_e via Morse); omega_harm = 2323.44 cm^-1; x = omega/(4 D_e) = 0.02579

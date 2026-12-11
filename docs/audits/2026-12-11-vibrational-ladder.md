@@ -160,3 +160,10 @@ Production H2 Phi_1 with the covalent crossing's ratio q0^(2t), t continuous (t 
 - (L) FAIL: E(t) does not approach two separated atoms as t -> infinity; it swings (t = 5: −2.33, t = 8: −5.12, t = 20: +1.58), because ln|V| grows with q0^t.
 - (T0) FAIL: around the production point t = 1 the curve has a local maximum, not a well.
 - Reading: the corpus remark's map (ratio 1 = zero length, ratio -> infinity = separated) is not realised by the production Phi_1; making the ratio continuous inside it gives no bond curve.
+
+## Addendum S: R27, operator balance with two centres: H2+ (preregistered; Conditional on PressureGreenCoulomb)
+The vertex-dispersion thread's balance in operator form (quantum pressure = graph Laplacian, Coulomb = its Green function, h -> 0) is the BO Schrodinger equation on QOU's a0, E_h. H2+ 1s sigma_g solved by prolate-spheroidal separation (own code; two discretisation bugs caught by the preregistered implementation check and fixed before the test was read).
+- Implementation check: R_e 1.99719 a0, E(R_e) −0.6026346 E_h, D_e 0.1026346 E_h (literature BO −0.60263).
+- TEST: Delta G_1/2(H2+) 2192.02 cm^-1 vs measured 2191.126614(17) (arXiv:2401.09194): +0.041 % PASS (BO leaves about 1 cm^-1 of adiabatic/nonadiabatic correction).
+- Info: Morse read-off Delta = k R_e^2/(2 D_e) = 1.999 for H2+; S = D2(1)/D2(0) = 0.967.
+- Status: the bond curve and r_e come out of QOU once the named hypothesis PressureGreenCoulomb is granted; for one electron that is exactly standard QM, so this is a consistency check. H2 itself needs the two-electron operator problem (correlation), not run.
