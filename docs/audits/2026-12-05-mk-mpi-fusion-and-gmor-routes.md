@@ -144,3 +144,15 @@ Carl chose to derive the range. `StrangeFusionPairSelectionAndDashenShift` on ma
 The corpus words satisfy this, so S3 implies S1 and S2. The range [2] to [6] is therefore derived from the strand definitions (`kaon_pion_range`).
 
 The step from fusion to mass is not derived. Read m_X²/m_π² as the fused dimension [h_π][h_X]. Applied to the pion itself, this gives [3]² rather than 1, which is 9 at q = 1. The predecessor reading has the same defect and gives [2][3], which is 6 at q = 1. Normalising the first reading by its pion value gives [4]/[3], and that is not [3][4]: cleared at q = 1 it reads 4 = 36. So the value [3][4] needs a fusion-to-mass rule that is not normalised at the pion, and that rule is now the whole of the selection. The row stays **Selected**.
+
+## 11. Search for a pion offset (2026-12-11)
+
+§10 showed that reading m_X²/m_π² as the fused product [h_π][h_X] gives [3]² for the pion itself. Any rule m_X²/m_π² = F(h_π, h_X) has to satisfy F(h, h) = 1. Five canonical U_q(sl₂) fusion rules satisfy that condition by construction, because each is a Clebsch–Gordan quantity divided by its own value at b = a. They were preregistered before evaluation (`computations/eightfold_way/PREREGISTRATION_pion_offset_fusion_rules.md`, commit a68c8ce2ede):
+
+1. the total dimension, normalised, [b]/[a];
+2. the lowest channel, [b − a + 1];
+3. the highest channel, normalised, [a + b − 1]/[2a − 1];
+4. lowest times highest, normalised;
+5. the channel count, normalised.
+
+`PionOffsetFusionRules.lean` evaluates each rule at (3,4). At q = 1 the five rules give 4/3, 2, 6/5, 12/5 and 1, and none of these is 12. So no derived pion offset makes the fusion reading return [3][4]. Choosing a weight per channel to reach [3][4] would be a fit, and that is excluded. Scope (a): the row stays **Selected**. The value [3][4] comes only from the unnormalised product [h_π][h_K], and that product fails at the pion.
