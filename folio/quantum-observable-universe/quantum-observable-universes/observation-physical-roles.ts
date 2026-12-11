@@ -5,5 +5,5 @@ export default remark({
   label: "rem:observation-physical-roles",
   title: "Physical roles of the observation components",
   tags: ["observation", "interpretation", "jet", "adjoint"],
-  uses: ["def:observation"],
+  uses: ["def:observation", "rem:observation-photon-probe"],
 });

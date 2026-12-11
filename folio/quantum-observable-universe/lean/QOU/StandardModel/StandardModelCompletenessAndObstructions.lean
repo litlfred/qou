@@ -1224,8 +1224,8 @@ def unfoldedBackbone {R : Type*} (M : StepMat2 R) : R := M.2.2.2
 conductance `m12 + m21` (`= 2c` on `T(c, d)`). -/
 def kirchhoffSymHop2 {R : Type*} [CommRing R] (M : StepMat2 R) : R := M.2.1 + M.2.2.1
 
-/-- Coordinate 3 of the rank-4 `2 × 2` step basis: Hecke skein-twist impedance / fold-resistance
-excess `m11 - m22` (`= c h_q` on `T(c, d)`). -/
+/-- Coordinate 3 of the rank-4 `2 × 2` step basis: Hecke skein-fold excess `m11 - m22`
+(`= c h_q` on `T(c, d)`, carrying the quantum-pressure-gradient factor `h_q = q - q⁻¹` of `Row 34`). -/
 def skeinTwistImpedance {R : Type*} [CommRing R] (M : StepMat2 R) : R := M.1 - M.2.2.2
 
 /-- Coordinate 4 of the rank-4 `2 × 2` step basis: `2×`-cleared non-reciprocal Tellegen gyrator
@@ -1365,13 +1365,14 @@ def hbarQBar {R : Type*} [CommRing R] (q : R) : R := 1 - q
 (`prop:discrete-quantum-pressure` (f)). -/
 def qPressureBulk {R : Type*} [CommRing R] (q qInv : R) : R := 2 - (q + qInv)
 
-/-- Hecke skein-twist impedance amplitude `h_q = q - q⁻¹` (`Row 34`, `D[1,+; h_q]`). -/
+/-- Quantum-pressure-gradient factor `h_q = q - q⁻¹` (`Row 34`, `D[1,+; h_q]`):
+`-∇Q_bulk = h_q ∇ln q`. -/
 def hSkein {R : Type*} [CommRing R] (q qInv : R) : R := q - qInv
 
 /-- Simplicial cell braid-entropy density `S_cell(q) = (q - 1)^2 q⁻³` (`Row 33`, `D[2,+; A_3]`). -/
 def sCell {R : Type*} [CommRing R] (q qInv : R) : R := (q - 1) ^ 2 * qInv ^ 3
 
-/-- **Exact Reeb ↔ Quantum-Pressure ↔ Skein-Impedance ↔ Cell-Entropy Unification (`w8a7`).**
+/-- **Exact Reeb ↔ Quantum-Pressure ↔ Quantum-Pressure-Gradient ↔ Cell-Entropy Unification (`w8a7`).**
 Over any `[CommRing R]` with `q * qInv = 1`:
 1. `ħ_q * ħ̄_q = Q_bulk(q)` (Madelung bulk quantum pressure is forward × backward Reeb defect);
 2. `Q_bulk(q) = -q * ħ_q^2` (`prop:discrete-quantum-pressure` categorical Madelung square);
@@ -1439,10 +1440,10 @@ theorem reeb_quantum_pressure_strict_signs
 (`σ_1 σ_2⁻¹ σ_1 σ_2⁻¹`). -/
 def figureEightSignedCrossings : List ℤ := [1, -1, 1, -1]
 
-/-- **Compensated-Writhe Zero-Charge / Positive-Crossing Lemma (`Row 36` / Term E, `Z[ker G_SM]`).**
+/-- **Balanced-Writhe Zero-Charge / Positive-Crossing Lemma (`Row 36` / Term E, `Z[ker G_SM]`).**
 On `figureEightSignedCrossings = [1, -1, 1, -1]`, net writhe `eps.sum = 0` (`2 Q_EM = 0`) vanishes
 identically while total unsigned crossing count `(eps.map Int.natAbs).sum = 4 > 0` is strictly
-positive, witnessing compensated-writhe internal knot energy at zero net gauge writhe. -/
+positive, witnessing balanced-writhe knot energy at zero net gauge writhe. -/
 theorem compensated_writhe_figure_eight_zero_charge_pos_crossings :
     figureEightSignedCrossings.sum = 0 ∧
     (figureEightSignedCrossings.map Int.natAbs).sum = 4 ∧
@@ -1456,10 +1457,10 @@ Bundles:
    `operatorMultiIndex` across all `35` active classes disjoint from `kerGsmIndex`);
 2. Rank-4 `2 × 2` transfer-matrix completeness, canonical `T(c, d)` coordinates, symmetric-product
    Tellegen gyrator generation `(a_1 - d_1) c_2 - c_1 (a_2 - d_2)`, cleared 1-vertex Schur/Kron
-   elimination (`-b_L b_R` contact vs `0` shift on 0-port `Z[ker G_SM]` loops), and compensated-writhe
+   elimination (`-b_L b_R` contact vs `0` shift on 0-port `Z[ker G_SM]` loops), and balanced-writhe
    figure-eight zero-writhe / positive-crossing separation (`w = 0`, `c = 4 > 0`);
 3. Exact unification of Madelung quantum pressure `Q_bulk(q) = 2 - (q + q⁻¹)`, chiral Reeb defect
-   `ħ_q = 1 - q⁻¹` (`ħ_q ħ̄_q = Q_bulk = -q ħ_q^2`), Hecke skein-twist impedance `h_q = q - q⁻¹`
+   `ħ_q = 1 - q⁻¹` (`ħ_q ħ̄_q = Q_bulk = -q ħ_q^2`), quantum-pressure-gradient factor `h_q = q - q⁻¹`
    (Euler log-derivative of `-Q_bulk`), gravitational cell braid entropy `S_cell(q) = -Q_bulk q⁻²`,
    cleared `T_d` linear Reeb-drift cancellation `2 * (-2) + 4 = 0`, and strict sign hierarchy at `1 < q`. -/
 theorem gqou_multiindex_transfer_and_quantum_pressure_package
