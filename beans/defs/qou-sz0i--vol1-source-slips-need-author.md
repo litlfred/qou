@@ -1,0 +1,34 @@
+---
+# qou-sz0i
+$schema: bean/1.0.0
+title: 'Vol I source slips that need the author (found by the translators)'
+status: todo
+type: task
+priority: normal
+tags:
+    - source-slip
+created_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-11T19:55:00Z
+related: [qou-4jgs]
+---
+
+The Vol I translation refresh (qou PR #13579) found these slips. The translators could not tell what was meant, so each needs the author. Segment ids follow translations/qa/vol1-refresh-2026-12-11.md. The list is also in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group C.
+
+Math:
+1. descent-involution-su2.md:3 says End_C(A_1) "has 6 dimensions (3 base + 3 fibre)". A_1 is a free module over the infinite-dimensional O(SU(2)), so it is unclear what 6 counts.
+2. jet-stratified-reduction.md:1 writes A_{n+1} = A_n ⊗ Ω¹(A_n), but prolongation-categorical.md and jet-prolongation-su2.md use a direct sum, J¹(A) = A ⊕ Ω¹.
+3. frobenius-hopf-substrate.md:22 has a "Frobenius relation" that names λ, but its formula has no λ and its two sides have different types.
+4. q-jacobiator neighbourhood (quantum-observable-universes#1259): the "inside-unit-circle convention" sets q := λ_+, which lies outside the unit circle.
+5. quantum-observable-universes#1109 vs #1084: the categorical Lagrangian is written two ways.
+6. τ is overloaded as proper time (tau-notation.md) and as the forgetful functor (emergence-to-quantum-flat-proof, su2-emergence-example), while the project term is transcription functor. Decide whether to rename.
+
+Not math:
+7. quantum-universe-su2-table1-data.ts uses the raw label "Table 1 from ex:quantum-universe-su2" as its title.
+8. su2-emergence.md:5 writes \mathbb{1} where the rest of the text writes \mathbf{1}.
+9. q-dilogarithm-pentagon-associator.md:21 attributes the semiclassical anchor to "Teschner and Vartanov" but cites terashima-yamazaki2013.
+10. categorical-archimedean-bridge.md:1 states its setup twice. categorical-archimedean-bridge-proof.md:9 fuses a Lean remark with the next proof.
+11. lichnerowicz-wkb-corollary.md:1: the second sentence has no main clause.
+
+## Done when
+
+Each item is fixed or ruled as intended, with the catalogues updated to match.
