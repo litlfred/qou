@@ -85,6 +85,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md conjectures that τ_arch is unique up to a real scalar by lim τ_arch(Φ_q(z)) = D(z) for z ∈ ℂ ∖ {0,1}, via Bloch-Suslin (C2). Sibling archimedean-functor-uniqueness.lean:113 theorem archimedean_functor_uniqueness (D τ_arch : ℝ → ℝ) [BlochSuslinUniqueness D] ... concludes '∃ c, ∀ x ≠ 0, 1, τ_arch x = c * D x' by projecting hD.uniqueness. In the same file pentagonCoherent_antisymm_eq_zero (line 224) proves every antisymmetric PentagonCoherent real function vanishes off {0,1}, archimedean_functor_hyps_force_zero (262) gives τ_arch = 0, and blochSuslinUniqueness_iff (269) gives 'BlochSuslinUniqueness D ↔ D = 0', with instBlochSuslinUniquenessZero (291). So the encoded statement is vacuous. The .ts status note says the Lean does not take the ArchimedeanLimit class; the -proof.md's B(ℂ) argument is sound but is not what the Lean checks."
+      },
+      {
+        "field_hash": {
+          "md": "fc560c8d8ce3",
+          "ts": "33ad5888ffd5",
+          "lean": "79c1ea8a2304"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b): lean.ref repointed from the degenerate real-slice archimedean_functor_uniqueness to the new archimedean_functor_uniqueness_blochD, which states the block's claim on C minus {0,1}: any tau_arch continuous off {0,1}, with the Bloch-Wigner symmetries (z -> 1/z, z -> conj z) and Suslin's five-term relation (hypothesis C1 at the level of f(z) = tau_arch([z])) equals c * D for one real c, D the full-plane Bloch-Wigner function. (C2) is not assumed: it is the proved instance blochSuslinRigidity_blochD. archimedean_functor_eq_blochD adds the normalisation step c = 1 from agreement at z = i (D(i) > 0), which is what the archimedean-limit requirement supplies. Same statement, scope C minus {0,1}, no sorry. The archimedean-limit conjecture stays an open input, matching the block's conditional banner; the B(C)-homomorphism layer of (C1) is reduced to its function-level consequence, as the sketch explains.",
+        "reviewed_at": "2026-12-11T19:06:40.000Z",
+        "reviewed_sha": "c50a86b459e390332e0f7ad726979dcd27349e98",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.lean:311 theorem archimedean_functor_uniqueness_blochD; :321 archimedean_functor_eq_blochD; QOU/Transcendental/MassTheory/BlochRigidity/Instance.lean:30 instance blochSuslinRigidity_blochD; .md: 'tau_arch is uniquely determined, up to a single multiplicative real scalar ... on every shape parameter z in C minus {0,1}'"
       }
     ],
     "milnor-amalgamated-flow": [

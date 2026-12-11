@@ -42,10 +42,11 @@ export default conjecture({
     "thurston1978",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.archimedean_functor_uniqueness",
+    ref: "qou:QOU.Archimedean.archimedean_functor_uniqueness_blochD",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "lean.ref repointed from the real-slice `archimedean_functor_uniqueness` (degenerate: `blochSuslinUniqueness_iff` shows its hypothesis forces $D = 0$) to `archimedean_functor_uniqueness_blochD`, the statement on $\\mathbb{C} \\setminus \\{0,1\\}$ with Suslin's five-term relation and the Bloch-Wigner symmetries. (C2) is discharged there by the proved instance `blochSuslinRigidity_blochD`; `archimedean_functor_eq_blochD` adds the normalisation step $c = 1$. The archimedean-limit conjecture remains the open input, so the block stays a conjecture. The 2026-11-29 caveat below describes the old ref." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:dilogarithm-archimedean-limit` (owner: propagation runs both ways). The statement is conditional on it, and the Lean declaration takes `BlochSuslinUniqueness` but not the `ArchimedeanLimit` class, so it is not a §3b-cond conditional. Flip back when `conj:dilogarithm-archimedean-limit` is proved." },
     {
       kind: "caveat",

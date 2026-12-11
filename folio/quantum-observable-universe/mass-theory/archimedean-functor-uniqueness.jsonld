@@ -45,7 +45,7 @@
     "pre-archimedean",
     "conditional-class"
   ],
-  "leanRef": "qou:QOU.Archimedean.archimedean_functor_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.archimedean_functor_uniqueness_blochD",
   "text": "archimedean-functor-uniqueness.md",
   "leanSource": "archimedean-functor-uniqueness.lean",
   "provenance": "authored"
