@@ -1309,6 +1309,23 @@
         "reviewed_at": "2026-12-11T15:36:57.861Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "qbeta_counit_closed_form_statement (qbeta_energy_scale.lean, new): Delta coordinates, zero sigma0sigma1sigma0 coordinate, coordinate sum h^2/2-h = epsNPq, closed form times E0, tr_M(Delta)=h^2/2-hz and agreement at z=1. Matches; measured-Q percentages moved to rem. Axioms standard. Note: NF(p), NF(n) coordinates are entered as defs (expansion by distributivity not machine-checked); the 'does not descend to TL' scope paragraph is unproved commentary."
+      },
+      {
+        "field_hash": {
+          "md": "eb8c70f5d110",
+          "ts": "e789b7d34a25",
+          "lean": "409d14f6559c",
+          "lean_statement": "a7643031d495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:48:37.398Z",
+        "reviewed_sha": "f3b983cde8d165403b4642ff6603cfffb2f86ea1",
+        "evidence": "Merge f3b983cde8 review. lean.ref qbeta_counit_closed_form (qbeta-counit-closed-form.lean) compiles, axioms standard: delta_eq derives Delta = (h^2/2)1 - (h/2)s0 - (h/2)s1 from nfN - nfP in any R-algebra (proof 'difference element'), eps_delta gives h^2/2 - h, eps_in_q converts to (q^2-1)(q^2-2q-1)/(2q^2), Qbeta_closed multiplies by E0 with q, d=q-1 units and 2 invertible = stated hypotheses. Proof 'Relation to the Markov trace' (tr 1 = 1, tr s_i = z gives h^2/2 - hz, equal to eps at z=1) = trace_delta exactly (axioms standard). Notes, non-blocking: trace_delta is a sibling, not in the ref; weights (1,1,1,1,1,h+1) and the 'does not descend to TL' scope paragraph are not in Lean (as noted by rv-vol56)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3028,6 +3045,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:57.861Z",
+  "updated_at": "2026-12-11T20:48:37.398Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
