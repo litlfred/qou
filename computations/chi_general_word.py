@@ -218,6 +218,13 @@ def chi_all_lambda_any(word, n: int, *, dps: int = 50, q=None, fast: bool = True
     except ValueError as exc:
         if "MAX_LIVE" not in str(exc):
             raise
+        from chi_monotone_transfer import _is_exact
+        if _is_exact(q):
+            # the general-word kernel runs in Rust at a decimal q; it has no exact
+            # or ball path, so an exact/ball q must not fall back to it silently
+            raise ValueError(
+                f"chi_all_lambda_any: window transfer declined (n={n}) and the "
+                "general-word kernel has no exact/ball path") from exc
         print(
             f"chi_general_word: window transfer declined (n={n}: {exc}); "
             "falling back to the general-word kernel, which is correct for any "

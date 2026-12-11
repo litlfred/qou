@@ -39,6 +39,67 @@ namespace QOU.SchurWeyl.GenericParameter
 
 variable {K : Type*}
 
+/-! ### Over a commutative ring: `q` a unit, the `1 - q^m` units
+
+The seminormal form inverts `1 - q^{-2d}` at every nonzero axial distance `d`.  Over a
+commutative ring that is a **unit hypothesis**, not a field axiom: for a unit `q`,
+`1 - q^{2m} = -q^m (q - q⁻¹) [m]_q`, so `GenericUnits q` says exactly that the quantum
+integers `[m]_q` (times `q - q⁻¹`) that the seminormal denominators divide by are invertible.
+Over a field it is `NotRootOfUnity q` (`notRootOfUnity_iff_genericUnits` below), so nothing
+is weakened; over `ℤ[q, q⁻¹]` localised at the `[m]_q` it is what the construction needs. -/
+
+section Ring
+
+variable [CommRing K]
+
+/-- **Integer powers through `Ring.inverse`**: `q ^ m` for `m ≥ 0` and
+`(Ring.inverse q) ^ (-m)` for `m < 0`.  Over a field this is `zpow` for every `q`
+(`rzpow_eq_zpow`), including `q = 0`. -/
+noncomputable def rzpow (q : K) (m : ℤ) : K := q ^ m.toNat * Ring.inverse q ^ (-m).toNat
+
+/-- `Ring.inverse a = b` as soon as `a * b = 1` (commutative ring). -/
+theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit ⟨a, b, h, (mul_comm b a).trans h⟩
+
+@[simp] theorem rzpow_natCast (q : K) (k : ℕ) : rzpow q k = q ^ k := by
+  simp [rzpow]
+
+theorem rzpow_neg_natCast (q : K) (k : ℕ) : rzpow q (-(k : ℤ)) = Ring.inverse q ^ k := by
+  simp [rzpow]
+
+@[simp] theorem rzpow_zero (q : K) : rzpow q 0 = 1 := by
+  simp [rzpow]
+
+/-- For a unit `q`, `rzpow` is the `zpow` of the unit. -/
+theorem rzpow_eq_units {q : K} (hq : IsUnit q) (m : ℤ) :
+    rzpow q m = ((hq.unit ^ m : Kˣ) : K) := by
+  have hinv : Ring.inverse q = ((hq.unit⁻¹ : Kˣ) : K) := by
+    rw [← Ring.inverse_unit, IsUnit.unit_spec]
+  rcases le_or_gt 0 m with h | h
+  · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le h
+    simp [rzpow]
+  · obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = -(k : ℤ) := ⟨(-m).toNat, by omega⟩
+    rw [rzpow_neg_natCast, hinv, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+
+theorem rzpow_add {q : K} (hq : IsUnit q) (a b : ℤ) :
+    rzpow q (a + b) = rzpow q a * rzpow q b := by
+  simp only [rzpow_eq_units hq, zpow_add, Units.val_mul]
+
+theorem rzpow_isUnit {q : K} (hq : IsUnit q) (m : ℤ) : IsUnit (rzpow q m) := by
+  rw [rzpow_eq_units hq]; exact Units.isUnit _
+
+theorem rzpow_mul_neg {q : K} (hq : IsUnit q) (m : ℤ) : rzpow q m * rzpow q (-m) = 1 := by
+  rw [← rzpow_add hq, add_neg_cancel, rzpow_zero]
+
+/-- **Generic `q` over a commutative ring**: `1 - q^m` is a unit for every `m ≠ 0`.  The
+ring form of `NotRootOfUnity` (equivalent to it over a field). -/
+def GenericUnits (q : K) : Prop := ∀ m : ℤ, m ≠ 0 → IsUnit (1 - rzpow q m)
+
+theorem GenericUnits.isUnit {q : K} (h : GenericUnits q) {m : ℤ} (hm : m ≠ 0) :
+    IsUnit (1 - rzpow q m) := h m hm
+
+end Ring
+
 section Field
 
 variable [Field K] {q : K}
@@ -138,6 +199,25 @@ theorem poly_eq_zero_of_eval_pow (hq0 : q ≠ 0) (hq : NotRootOfUnity q)
     rintro _ ⟨m, rfl⟩
     exact h m
   exact Set.Infinite.mono hsub (Set.infinite_range_of_injective (pow_left_injective hq0 hq))
+
+/-- Over a field `rzpow` is `zpow`, for every `q` (both sides vanish at `q = 0`, `m ≠ 0`). -/
+theorem rzpow_eq_zpow (q : K) (m : ℤ) : rzpow q m = q ^ m := by
+  rcases le_or_gt 0 m with h | h
+  · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le h
+    simp
+  · obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = -(k : ℤ) := ⟨(-m).toNat, by omega⟩
+    rw [rzpow_neg_natCast, Ring.inverse_eq_inv, zpow_neg, zpow_natCast, inv_pow]
+
+/-- **Over a field the unit hypothesis is exactly "not a root of unity".** -/
+theorem notRootOfUnity_iff_genericUnits : NotRootOfUnity q ↔ GenericUnits q := by
+  constructor
+  · intro hq m hm
+    rw [rzpow_eq_zpow, isUnit_iff_ne_zero, sub_ne_zero]
+    exact (zpow_ne_one hq hm).symm
+  · intro hq m hm h
+    have := (hq m (by exact_mod_cast hm.ne')).ne_zero
+    rw [rzpow_eq_zpow, zpow_natCast, h, sub_self] at this
+    exact this rfl
 
 end Field
 

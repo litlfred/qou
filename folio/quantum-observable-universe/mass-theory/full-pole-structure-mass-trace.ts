@@ -1,7 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-3dh8. The lean.ref is the class HabiroCompletion, which assumes the cyclotomic expansion; items 1-3 are not formalised (item 3 is elementary, item 1 may be citable to jones1987). The prf: block is kept as a sketch. Dependent cor:habiro-expansion-atomic takes the integrality of the cleared trace as its premise.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",
@@ -11,8 +16,9 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     { kind: "note", date: "2026-11-24", body: "Bean qou-f13w: re-pointed the Habiro-ring definition citation to `habiro2004cyclotomic` (Publ. RIMS 40(4), 1127-1146, 2004) alongside `habiro2008` (Invent. Math. 171, 1-81, 2008) and anchored `jones1987` in prose; `habiro2004` remains registered as a legacy alias for Lean `-- Ref:` sites." },
   ],
-  label: "prop:full-pole-structure-mass-trace",
-  uses: ["prop:gb-residue-spectral-sum"],
+  label: "conj:full-pole-structure-mass-trace",
+  tracking: ["qou-3dh8"],
+  uses: ["conj:gb-residue-spectral-sum"],
   title:
     "Cyclotomic expansion of the cleared mass trace",
   lean: {

@@ -6,7 +6,7 @@ import Mathlib.Data.Real.Basic
 Conjecture (`conj:qdifference-kernel-prolongation-symbol`): the
 q-difference kernel `R` of the binding generating function
 (`prop:binding-genfun-qdifference`) is the **symbol of the jet-prolongation
-operator** of the Seiberg–Witten connection (`prop:mi-sw-abelianisation`).
+operator** of the Seiberg–Witten connection (`conj:mi-sw-abelianisation`).
 
 Per AGENTS.md §3b the conjecture is axiomatised as a `class`: an instance
 asserts the kernel coincides with the prolongation symbol. This is the

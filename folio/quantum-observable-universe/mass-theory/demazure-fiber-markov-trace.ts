@@ -3,6 +3,26 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Fix round 3 after independent review (the round 2 lean.ref still worked under the class DemazureModel, which has no instance). New lean.ref demazure_trace_at_w0_eq_y_of_ssyt_sum takes the Demazure character D, the longest word w0 and y_lambda as explicit arguments, with no class, so the tableau expansion hD is its only hypothesis on D; the bridge demazureFiberMarkovTrace_eq_traceOf (rfl) relates it to the class-based functional. The proof says that mu is the shape of lambda and that the Lean allows any exponents e. Locators: macdonald1995 I (5.12) kept; fulton-harris1991 Thm. 6.3 kept for the character of S_lambda C^n only; the highest-weight identification of S_lambda C^n is cited to fulton-harris1991 without a theorem number, because no locator could be checked (the book is not in library/ and its reference record lists no contents).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Fix round 2 after independent review. New Lean demazure_at_w0_equals_y_lambda_of_ssyt_sum (new lean.ref) indexes the tableau sum by Mathlib SemistandardYoungTableau and proves the non-emptiness from l(lambda) <= n (highestWeight, row i filled by i), so the cited tableau expansion hD is the only hypothesis; the proof says so. Locators: the character of the irreducible GL_n-module is s_lambda, fulton-harris1991 Thm. 6.3 (replaces the bare kashiwara1991, which is not a source for it); s_lambda as the SSYT sum, macdonald1995 I (5.12). The identification of the Demazure module at w_0 with V(lambda) is argued in Step 1. Lean bean qou-iicg.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Fix round after independent review (the non-vanishing of D_{w_0} was the class field schur_nonzero, with no instance). The lean.ref is now demazure_at_w0_equals_y_lambda_of_tableau_sum, which derives D_{w_0} != 0 for q > 0 from its tableau expansion (hypothesis hD over a non-empty finite set) and does not use schur_nonzero. The hidden hypothesis l(lambda) <= n is stated, and the range is q > 0. The tableau expansion D_{w_0} = s_lambda = sum over SSYT is cited (kashiwara1991, macdonald1995); its Lean formalisation is bean qou-iicg.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4): the statement is narrowed to what the Lean demazure_at_w0_equals_y_lambda proves, saturation at w_0 for q > 1. The Lean takes the non-vanishing of D_{w_0} at q > 1 as the DemazureModel field schur_nonzero; the narrative proof derives it (Step 1). The share for w < w_0, its q = 1 limit and the LP/SDP sentence moved to rem:demazure-fiber-share.",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` records the single-partition witness for the retired `QOU.BraidsAndKnots.demazure_fiber_markov_trace` context wrapper.",
@@ -35,7 +55,7 @@ export default proposition({
   title:
     "Demazure-fiber Markov-trace functional $T^{\\mathrm{Dem}}(\\lambda; w) = y_\\lambda \\cdot D_w(\\lambda) / D_{w_0}(\\lambda)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda",
+    ref: "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
     validation: "not_checked",
   },
   computation: {
@@ -47,7 +67,7 @@ export default proposition({
   },
   uses: ["prop:macdonald-hook-telescope"],
   proofs: ["prf:demazure-fiber-markov-trace"],
-  cites: ["kashiwara1991", "lecouvey2007"],
+  cites: ["fulton-harris1991", "lecouvey2007", "macdonald1995"],
   tags: [
     "demazure",
     "markov-trace",
