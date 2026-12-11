@@ -1169,6 +1169,7 @@ import QOU.Core.QGammaAtlas
 import QOU.Core.QGammaStep
 import QOU.Core.QGammaTower
 import QOU.Core.QHankelEulerCut
+import QOU.Core.QHankelPhiCut
 import QOU.Core.QHankelPochhammer
 import QOU.Core.QHankelSeriesCut
 import QOU.Core.QIntegerConventionBridge
@@ -1725,6 +1726,11 @@ import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.CableOctetCut
 import QOU.MassTheory.MTower.CableH4Cut
+import QOU.MassTheory.MTower.CableH4Certs
+import QOU.MassTheory.MTower.CableH4Cert22
+import QOU.MassTheory.MTower.CableH4Cert31
+import QOU.MassTheory.MTower.CableH4Shape22
+import QOU.MassTheory.MTower.CableH4Shape31
 import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.CentreTraceChart
 import QOU.MassTheory.MTower.ChainChartFactorisation
@@ -2970,6 +2976,7 @@ import QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures
 import QOU.Transcendental.MassTheory.GroundStateOrderingRefutationReal
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
+import QOU.MassTheory.SkeinPndQuartic
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
@@ -3485,6 +3492,7 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare

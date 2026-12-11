@@ -33,70 +33,84 @@ The full-bar family is `z_D + (any bar-even function)` and contains `z = q` as
 well, so bar-parity NARROWS the fibre to full-bar — it does not pin a unique
 `z`. `barSum_full_bar_of_full_bar` records exactly that.
 
-Base ring: generic `[Field R]` per AGENTS.md §7c. The bar involution is modelled
+Base ring: a commutative ring `R` per AGENTS.md §7c (`x⁻¹` read as `Ring.inverse x`; `q`,
+`q² + 1` and `2` units where used, which over a field is `q ≠ 0`, `q² + 1 ≠ 0`, char ≠ 2). The bar involution is modelled
 by evaluating at `q⁻¹`, so no ordering and nothing archimedean is needed.
 
 -- Ref: [leitner2026] bean `qou-cds1`; probe
 --      computations/qbeta/qbeta_decay_fibre_bar_parity_derivation_probe.py
 -/
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.QStep
 
 namespace QOU.QBeta.DecayFibreBarParity
 
--- `CharZero` because `chi3S` divides by 2 and the iff below divides by `2q`.
-variable {R : Type*} [Field R] [CharZero R]
+-- `2` is a unit where `chi3S` divides by 2 and the iff below divides by `2q`.
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : R) : R := QStep.stepTwo q q⁻¹
+noncomputable def hq (q : R) : R := QStep.stepTwo q (ri q)
 /-- The decay carrier scalar `g(z) = y_(3)(z) − y_(1³)(z)`, from
 `DecayBlockCarrier`. -/
-def g (q z : R) : R := (2 * q * z - q ^ 2 + 1) / (q ^ 2 + 1)
+noncomputable def g (q z : R) : R := (2 * q * z - q ^ 2 + 1) * ri (q ^ 2 + 1)
 
 /-- `χ^(3)(Δ_S) = h²/2 − h·q`, from `DecayBlockCarrier.chi3_deltaS`. -/
-def chi3S (q : R) : R := hq q ^ 2 / 2 - hq q * q
+noncomputable def chi3S (q : R) : R := hq q ^ 2 * ri 2 - hq q * q
 
 /-- The full-bar condition on the Markov parameter: `bar(z) = z − h`. -/
 def FullBar (q z zbar : R) : Prop := zbar = z - hq q
 
 section
-variable {q : R} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+variable {q : R} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
 
 include hq0
 
+omit hq0 in
+private theorem inverse_eq_of_mul_eq_one' {a b : R} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+
 /-- **The fixed character is bar-ODD.** `χ^(3)(Δ_S)` at `q⁻¹` is its negative. -/
-theorem chi3S_bar_odd : chi3S q⁻¹ = -chi3S q := by
-  unfold chi3S hq
-  field_simp
-  ring
+theorem chi3S_bar_odd (h2u : IsUnit (2 : R)) : chi3S (ri q) = -chi3S q := by
+  have e2 := Ring.mul_inverse_cancel _ h2u
+  have hii : ri (ri q) = q :=
+    inverse_eq_of_mul_eq_one' (by rw [mul_comm]; exact Ring.mul_inverse_cancel q hq0)
+  unfold chi3S hq QStep.stepTwo
+  rw [hii]
+  linear_combination (q - ri q) ^ 2 * e2
 
 include hq2 in
 /-- **`g` at the bar point, over the SAME denominator.** `g(q⁻¹, w)` has
 denominator `q⁻²+1`; clearing it to `q²+1` first is what lets every identity
-below close by `ring`. Without this, `field_simp` strands a `(1+q²)⁻¹` inside a
-sum where `ring` cannot reach it. -/
-theorem g_at_inv (w : R) : g q⁻¹ w = (2 * q * w - 1 + q ^ 2) / (q ^ 2 + 1) := by
+below close by `linear_combination`. -/
+theorem g_at_inv (w : R) : g (ri q) w = (2 * q * w - 1 + q ^ 2) * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have hden : ri (ri q ^ 2 + 1) = q ^ 2 * ri (q ^ 2 + 1) :=
+    inverse_eq_of_mul_eq_one'
+      (by linear_combination (norm := ring1) (q * ri q + 1) * ri (q ^ 2 + 1) * e + e2)
   unfold g
-  have hden : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    intro hc
-    have hq2ne : q ^ 2 ≠ 0 := pow_ne_zero 2 hq0
-    field_simp at hc
-    exact hq2 (by linear_combination hc)
-  rw [div_eq_div_iff hden hq2]
-  field_simp
-  ring
+  rw [hden]
+  · linear_combination (Ring.inverse (q ^ 2 + 1)*(2*q*w - q*Ring.inverse q - 1)) * e
 
 include hq2 in
 /-- **The bar-defect of the carrier scalar, cleared of denominators.** -/
 theorem g_bar_defect_mul (z zbar : R) :
-    (g q⁻¹ zbar - g q z) * (q ^ 2 + 1) = 2 * q * (zbar - (z - hq q)) := by
+    (g (ri q) zbar - g q z) * (q ^ 2 + 1) = 2 * q * (zbar - (z - hq q)) := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have e2 := Ring.mul_inverse_cancel _ hq2
   rw [g_at_inv hq0 hq2]
-  unfold g hq
-  field_simp
-  ring
+  unfold g hq QStep.stepTwo
+  · linear_combination (-2*(q^4*Ring.inverse (q ^ 2 + 1) + q^3*zbar*Ring.inverse (q ^ 2
+      + 1) - q^3*z*Ring.inverse (q ^ 2 + 1) - q^3*Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q^2
+      + q*zbar*Ring.inverse (q ^ 2 + 1) - q*zbar - q*z*Ring.inverse (q ^ 2 + 1)
+      + q*z - q*Ring.inverse q*Ring.inverse (q ^ 2 + 1) + q*Ring.inverse q - Ring.inverse (q ^ 2
+      + 1))) * e + (2*q^2*Ring.inverse q*(q + zbar - z - Ring.inverse q)) * e2
 
 include hq2 in
 /-- **The carrier scalar is bar-EVEN exactly on the full-bar condition.**
@@ -107,29 +121,25 @@ vanishes exactly when `zbar = z − h`, given `q ≠ 0` and `2 ≠ 0`. No orderi
 used anywhere — an earlier attempt reached for `nlinarith` and then `linarith`,
 both of which need an ORDERED field and are simply unavailable over a generic
 one. -/
-theorem g_bar_even_iff_fullBar (z zbar : R) :
-    g q⁻¹ zbar = g q z ↔ FullBar q z zbar := by
-  have h2 : (2 : R) ≠ 0 := by norm_num
+theorem g_bar_even_iff_fullBar (h2u : IsUnit (2 : R)) (z zbar : R) :
+    g (ri q) zbar = g q z ↔ FullBar q z zbar := by
   constructor
   · intro hEq
     have hdef := g_bar_defect_mul hq0 hq2 z zbar
     rw [hEq, sub_self, zero_mul] at hdef
-    rcases mul_eq_zero.mp hdef.symm with hc | hd
-    · exact absurd hc (mul_ne_zero h2 hq0)
-    · unfold FullBar; linear_combination hd
+    have hd := ((h2u.mul hq0).mul_right_eq_zero).mp hdef.symm
+    unfold FullBar; linear_combination hd
   · intro hEq
     unfold FullBar at hEq
     subst hEq
     have hdef := g_bar_defect_mul hq0 hq2 z (z - hq q)
-    rw [sub_self, mul_zero] at hdef
-    rcases mul_eq_zero.mp hdef with hz | hden
-    · exact sub_eq_zero.mp hz
-    · exact absurd hden hq2
+    rw [sub_self, mul_zero, hq2.mul_left_eq_zero] at hdef
+    exact sub_eq_zero.mp hdef
 
 end
 
 section
-variable {q : R} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+variable {q : R} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
 
 include hq0 hq2
 
@@ -139,15 +149,16 @@ decay trace `g(z)·χ^(3)(Δ_S)` is bar-ODD.
 This is the half that does the work: it holds with no appeal to `y_(1³) = 0`,
 so it is independent of the two-row cap and hence of the owner ruling that
 imported the cap into this channel. -/
-theorem decayTrace_bar_odd_of_fullBar (z zbar : R) (hfb : FullBar q z zbar) :
-    g q⁻¹ zbar * chi3S q⁻¹ = -(g q z * chi3S q) := by
-  rw [(g_bar_even_iff_fullBar hq0 hq2 z zbar).mpr hfb, chi3S_bar_odd hq0]
+theorem decayTrace_bar_odd_of_fullBar (h2u : IsUnit (2 : R)) (z zbar : R)
+    (hfb : FullBar q z zbar) :
+    g (ri q) zbar * chi3S (ri q) = -(g q z * chi3S q) := by
+  rw [(g_bar_even_iff_fullBar hq0 hq2 h2u z zbar).mpr hfb, chi3S_bar_odd hq0 h2u]
   ring
 
 end
 
 section
-variable {q : R} (hq0 : q ≠ 0)
+variable {q : R} (hq0 : IsUnit q)
 
 include hq0
 
@@ -204,8 +215,8 @@ Consequently the narrowing to `{q, z_D}` — and hence the exclusion of what the
 data wants — still rests on the cap, which for this channel is the ruling. -/
 
 /-- The `(2,1)` Ocneanu weight, as a function of `q` and the Markov parameter. -/
-def y21 (q z : R) : R :=
-  q * (q - z) * (q * z + 1) / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1))
+noncomputable def y21 (q z : R) : R :=
+  q * (q - z) * (q * z + 1) * ri ((q ^ 2 - q + 1) * (q ^ 2 + q + 1))
 
 /-- **The augmentation is NOT faithful:** `y_(2,1)(q) = 0` exactly. This is what
 picks `z_D` out of the admissible pair `{q, z_D}` — and it is structural, being
@@ -241,21 +252,17 @@ come from: another channel, or a structural argument — never from Q_β itself.
 prescribed value `t` of `y_(1³)`, there is a normalised weight triple whose
 decay pairing is the given `g`. The cap picks one member of this family; the
 data cannot. -/
-theorem threeRow_undetermined_by_decay (g t : R) :
+theorem threeRow_undetermined_by_decay (h2u : IsUnit (2 : R)) (g t : R) :
     ∃ y3 y21 y111 : R,
       y3 - y111 = g ∧ y3 + 2 * y21 + y111 = 1 ∧ y111 = t := by
-  refine ⟨g + t, (1 - g - 2 * t) / 2, t, by ring, ?_, rfl⟩
-  have h2 : (2 : R) ≠ 0 := by norm_num
-  field_simp
-  ring
+  refine ⟨g + t, (1 - g - 2 * t) * ri 2, t, by ring, ?_, rfl⟩
+  linear_combination (1 - g - 2 * t) * Ring.mul_inverse_cancel _ h2u
 
 /-- **The `y_(1³) = 0` member of that family**, exhibited: the cap is a choice
 of representative, not a consequence. -/
-theorem cap_member_of_family (g : R) :
-    (g : R) - 0 = g ∧ g + 2 * ((1 - g) / 2) + 0 = 1 := by
+theorem cap_member_of_family (h2u : IsUnit (2 : R)) (g : R) :
+    (g : R) - 0 = g ∧ g + 2 * ((1 - g) * ri 2) + 0 = 1 := by
   refine ⟨by ring, ?_⟩
-  have h2 : (2 : R) ≠ 0 := by norm_num
-  field_simp
-  ring
+  linear_combination (1 - g) * Ring.mul_inverse_cancel _ h2u
 
 end QOU.QBeta.DecayFibreBarParity
