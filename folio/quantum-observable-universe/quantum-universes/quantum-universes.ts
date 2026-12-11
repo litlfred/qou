@@ -46,6 +46,10 @@ export default chapter({
         "pivotal-structures-torsor-proof",
         "closed-diagram-observer-independence",
         "closed-diagram-observer-independence-proof",
+        "braid-closure",
+        "markov-moves-trace-identities",
+        "markov-moves-trace-identities-proof",
+        "markov-curl-twist",
       ],
     }),
 
