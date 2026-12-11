@@ -122,6 +122,24 @@
         "reviewed_at": "2026-12-07T19:13:49.391Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref q_hecke_seminormal_character_closure (new sibling): the canonical reducer towerTr (trWord on positive words), read on H_{n+1}(q) via σ_i ↦ σ_i, is a MarkovTraceFamily (reducerFamily) and equals Σ_λ s_λ(1,q²)/(q²+1)^{n+1} · tr ρ_λ(x) exactly, for every x and generic q; every Markov trace family at z_D does; three-row weights vanish. The Lean is stronger than the statement's 'to numerical precision at q = q₀' (exact identity, q₀ generic). Sorry-free, axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "9d06a055a70a",
+          "ts": "12a34d820e0d",
+          "lean": "01707f3bcda9",
+          "lean_statement": "00b06e21f101"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:04:12.257Z",
+        "reviewed_sha": "2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5",
+        "evidence": "The PR replaces 'to numerical precision' by 'exactly, for every element of H_n(q) and every generic q (q ≠ 0, not a root of unity, q²+1 ≠ 0)'. Lean q_hecke_seminormal_character_closure proves exactly that: for every n and every x, towerTr at z_D equals Σ_λ y_λ tr ρ_λ(x), under q ≠ 0, NotRootOfUnity q, q²+1 ≠ 0 and q² of infinite order (implied by not a root of unity). The q₀ table is now framed as a check, as in the Lean docstring.",
+        "notes": "Re-review after the PR #13151 wording fix (2026-12-11)."
       }
     ],
     "proof-statement-integrity": [
@@ -3085,6 +3103,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:13:49.391Z",
+  "updated_at": "2026-12-11T19:04:12.257Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
