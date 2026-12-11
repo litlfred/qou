@@ -21,9 +21,11 @@
   ],
   "tags": [
     "existence",
-    "connection"
+    "connection",
+    "kaehler-differentials",
+    "universal-derivation"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.exists_kaehler",
+  "leanRef": "qou:QOU.CategoricalConnection.exists_kaehler_universal",
   "text": "categorical-connection-exists.md",
   "leanSource": "categorical-connection-exists.lean",
   "provenance": "authored"

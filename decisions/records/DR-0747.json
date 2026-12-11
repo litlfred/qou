@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0747",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The unknot is the vacuum and is not a particle: N in P_qV_q = NT_q counts only nontrivial knots, so the vacuum carries no pressure (the N = 0 case, P V = 0)",
+  "decides": "Should unknots (the vacuum) count as particles in PV = NT?",
+  "statement": "The unknot is the vacuum and is not a particle: N in P_qV_q = NT_q counts only nontrivial knots, so the vacuum carries no pressure (the N = 0 case, P V = 0).",
+  "topics": [
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "No: N counts only nontrivial knots",
+      "chosen": true
+    },
+    {
+      "label": "Yes: the vacuum has pressure NT",
+      "chosen": false
+    },
+    {
+      "label": "Leave it open",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L55",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L55",
+      "quote": "No: N counts only nontrivial knots"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7FZYgrCzDmvD5rNYLDoNC2"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12845",
+      "url": "https://github.com/litlfred/qou/pull/12845"
+    },
+    {
+      "kind": "file",
+      "ref": "`prop:quantum-ideal-gas-law`; `QOU/Transcendental/Information/VacuumZeroPointPressure.lean`; `docs/audits/2026-12-07-vacuum-quantum-pressure-language.md`; PR #12845"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 55"
+    }
+  ],
+  "summary": "The unknot is the vacuum and is not a particle: N in P_qV_q = NT_q counts only nontrivial knots, so the vacuum carries no pressure (the N = 0 case, P V = 0)",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L55",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12845",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

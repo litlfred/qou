@@ -130,10 +130,11 @@ theorem crossingEnergyNeg_lt_pos {q : ℝ} (hq : 1 < q) :
   rw [div_lt_iff₀ (by linarith : (0 : ℝ) < q)]
   nlinarith
 
-/-- **Q-Deformed Energy**: a rest-mass-nonnegative configuration exists. -/
+/-- **Q-Deformed Energy**: a rest-mass-nonnegative configuration exists at every
+    substrate parameter `q` (the witness has `S_q = 0`; no decimal `q`, owner card 2026-12-11, "Restate symbolic, retire windows"). -/
 -- Ref: [leitner2026] def:q-energy
-theorem exists_nonneg_action : ∃ E : QEnergy ℝ, E.S_q ≥ 0 :=
-  ⟨QEnergy.mk qNumberReal 1.1097 0 0 1 0, le_refl 0⟩
+theorem exists_nonneg_action (q : ℝ) : ∃ E : QEnergy ℝ, E.q = q ∧ E.S_q ≥ 0 :=
+  ⟨QEnergy.mk qNumberReal q 0 0 1 0, rfl, le_refl 0⟩
 
 end QEnergy
 

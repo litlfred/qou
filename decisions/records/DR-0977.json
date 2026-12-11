@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0977",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Interacting quantum partition function: pair energy JᵀGJ and the exact one-site link to the field-sum pressure",
+  "decides": "Should PR #12997 land: Interacting quantum partition function: pair energy JᵀGJ and the exact one-site link to the field-sum pressure?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#12997",
+      "url": "https://github.com/litlfred/qou/pull/12997"
+    }
+  ],
+  "raisedAt": "2026-12-07T17:15:59Z",
+  "history": [
+    {
+      "at": "2026-12-07T17:15:59Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Interacting quantum partition function: pair energy JᵀGJ and the exact one-site link to the field-sum pressure",
+  "createdAt": "2026-12-07T17:15:59Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#12997",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12997",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

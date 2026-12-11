@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-antiparticle-mirror-volume",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:antiparticle-mirror-volume",
+  "kind": "remark",
+  "title": "The mirror complement, the topological mass and the antilepton charge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+  "tags": [
+    "antiparticle",
+    "mirror",
+    "hyperbolic-volume",
+    "chirality"
+  ],
+  "text": "antiparticle-mirror-volume.md",
+  "provenance": "authored"
+}

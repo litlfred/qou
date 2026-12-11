@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e11f89156fc2",
+          "ts": "47121ce6bc93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:11:41.907Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref binding_period_involution_statistic (binding-period-involution-statistic.lean:314-332) bundles balanced_hook_dims_three/four/five (:212,:235,:267; each d_lambda * prod[h] = [1]..[n] over CommRing R, q : R^x, plus the sum S = sum d_lambda), the n=3,4,5 identities (:137,:155,:179) and card 4/10/26 (:203,:305). Every d_lambda in the .md table, the three S^bal sums and the exponent multisets match the Lean literals; statistic side is kernel-decided from words/isInvolution/majW/Schensted shape/shapeContent (:91-116), not assumed. Narrative proof explains decide pipeline, linear_combination against q^{-1}q-1, and the final q^{n(n-1)/2} clearing, matching the tactic structure. Minor: 'so d_lambda = dim_q^bal(lambda)' is a consequence only via R = Z[q,q^-1] (a domain); say so."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T15:11:41.907Z"
+}

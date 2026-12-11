@@ -57,3 +57,18 @@ Across the unified `2,548`-nuclide (`A = 2..270`) topological atlas (`w8a5`), QO
 | `arm_3_pauli_4n_core_blocking_seniority_y1` | Constant-density `pair_four_parity` + multiplicative `fp*fn` | `w8a5` step + TFSD `ΔB_e` | **Upgrade 3:** Seniority-zero two-pair addition + Pauli exterior pair-core blocking | Single-Yukawa `Y1` |
 | `arm_4_combined_ln_shared_hf_pauli_y1` | **Upgrade 1** (microscopic LN + LN pair-variance polarization) | **Upgrade 2** (shared-core HF + shape-relaxation + `ΔB_oct` + species LN + TFSD `ΔB_e`) | **Upgrade 3** (LN correlation peel + Pauli particle-core blocking + TFSD `ΔB_e`) | Single-Yukawa `Y1` |
 | `arm_5_combined_ln_shared_hf_pauli_dn` | **Upgrade 1** (microscopic LN + LN pair-variance polarization) | **Upgrade 2** (shared-core HF + shape-relaxation + `ΔB_oct` + species LN + TFSD `ΔB_e`) | **Upgrade 3** (LN correlation peel + Pauli particle-core blocking + TFSD `ΔB_e`) | Double-Yukawa `DN` |
+
+## Label (owner card 2026-12-11: "Label \"Reading (virial)\" now + bean for a route (Recommended)")
+
+The symmetry term every arm uses is `2 a_kin^FCC / (1 + κ_ss A^{−1/3}) · D(D+2)/A = a_kin^FCC / (1 + κ_ss A^{−1/3}) · [D² + D(D+4)]/A`, with `D = |N − Z|`. Its status:
+
+- the **`D²` half is derived**. It is the Fermi-gas kinetic symmetry energy `a_kin D²/A` with `a_kin = ε_F/3 = 11.6732 MeV` at `r₀^FCC` (`docs/audits/2026-12-10-second-cumulant-double-row.md`, #13387). Pauli filling gives exactly this shape, with no `|D|`-linear term (`QOU/Nuclear/PauliKineticSymmetryShape.lean`, #13413);
+- the **`D(D+4)` (= `4T(T+2)`) half is a Reading (virial): its shape and coefficient are not derived.**
+
+This is a label only. Nothing in the arms, their arithmetic or their results changes.
+
+---
+
+## Label note, 2026-12-11 (added after the run; changes no arm, value or prediction)
+
+Owner card 2026-12-11, verbatim: *"A: relabel arm_4 row honestly (Recommended)"*. The pairing scale of Upgrade 1, $\bar\Delta(A; q_0) = \tfrac{3}{2} w_{\mathrm{tet}}(q_0)/\sqrt{A}$, is labelled: **shape: theorem** on one shell (quasi-spin seniority, $\Delta = G\Omega/2$ at every filling; `prop:quasi-spin-pairing-gap`, Lean `QOU.Nuclear.QuasiSpinSeniorityStaggering`); **strength $G$: a labelled reading, not derived** (the empirical $1/\sqrt{A}$ form with the model $w_{\mathrm{tet}}$ scale). The word "derived" used for this gap above means the $w_{\mathrm{tet}}$ scale only. Analysis: `docs/audits/2026-12-11-derived-pairing-gap.md`. Owner card 2026-12-11, verbatim: *"Option A: shape theorem, G a labelled reading (Recommended)"*: contact counting gives a gap $\propto 1/A$ with no $\Omega$, so $G \cdot A$ is not derivable that way, and $G$ stays a labelled reading.

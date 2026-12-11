@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -106,5 +107,144 @@ theorem hahnExtonCoeff_closed {R : Type*} [CommRing R] (Q a : R) (j : ℕ) :
       simp only [Nat.add_sub_cancel, tri_succ_eq, Ring.mul_inverse_rev]
       rw [show Q * Q ^ k = Q ^ (k + 1) by ring]
       ring
+
+/-! ### Base reciprocity and lattice shifts, over an ordered commutative ring
+
+`1/x` is read as `Ring.inverse x`; the unit hypothesis is explicit. -/
+
+section Reciprocity
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+open QOU.Core.RingInverse
+
+/-- Explicit base reciprocity between the radial `E_q(2)` Jackson step `p = q₀⁻¹` (`Q = p²`)
+and the `O_q(SU(2))` sphere Haar base `q₀²`: `Q = (q₀²)⁻¹`, `Q * q₀² = 1`, and `0 < Q < 1`
+whenever `1 < q₀`. -/
+theorem radial_base_inv_sphere_base {q0 : R} (hq0 : 1 < q0) (hu : IsUnit q0) :
+    let p := Ring.inverse q0
+    let Q := p ^ 2
+    0 < p ∧ p < 1 ∧ 0 < Q ∧ Q < 1 ∧ Q = Ring.inverse (q0 ^ 2) ∧ Q * q0 ^ 2 = 1 := by
+  dsimp only
+  have hq0_pos : 0 < q0 := lt_trans zero_lt_one hq0
+  have e := Ring.mul_inverse_cancel q0 hu
+  have hp_pos : 0 < Ring.inverse q0 := inverse_pos_of_pos hq0_pos hu
+  have hp_lt : Ring.inverse q0 < 1 := by nlinarith
+  have hQ_pos : 0 < (Ring.inverse q0) ^ 2 := by positivity
+  have hQ_lt : (Ring.inverse q0) ^ 2 < 1 := by nlinarith
+  refine ⟨hp_pos, hp_lt, hQ_pos, hQ_lt, ?_, ?_⟩
+  · rw [sq, sq, inverse_mul_of_isUnit hu hu]
+  · linear_combination (Ring.inverse q0 * q0 + 1) * e
+
+/-- Shifting a lattice index by `m` costs at most `p^{-|m|}`: for `0 < p < 1`,
+`p^{|k+m|} ≤ p^{|k|} · (p⁻¹)^{|m|}`. -/
+theorem pow_shift_natAbs_le {p : R} (hp0 : 0 < p) (hp1 : p < 1) (hu : IsUnit p) (k m : ℤ) :
+    p ^ (k + m).natAbs ≤ p ^ k.natAbs * (Ring.inverse p) ^ m.natAbs := by
+  have htri : k.natAbs ≤ (k + m).natAbs + m.natAbs := by omega
+  have hle := pow_le_pow_of_le_one (le_of_lt hp0) (le_of_lt hp1) htri
+  rw [pow_add] at hle
+  have hi : 0 < Ring.inverse p := inverse_pos_of_pos hp0 hu
+  have hmul := mul_le_mul_of_nonneg_right hle (by positivity : 0 ≤ (Ring.inverse p) ^ m.natAbs)
+  rwa [mul_assoc, ← mul_pow, Ring.mul_inverse_cancel p hu, one_pow, mul_one] at hmul
+
+end Reciprocity
+
+/-! ### Euler `q`-exponential terms and their Gaussian majorant, over a commutative ring
+
+The term `(-1)^i Q^{i(i-1)/2} w^i / (Q; Q)_i`, its majorant `Q^{i(i-1)/2} (B/(1-Q))^i` and the
+two-variable kernel behind `hahnExtonPhi`, with `1/x` read as `Ring.inverse x`. The bounds hold
+over any ordered commutative ring once `1 - Q` is a unit; the series they control live in
+`QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal`. -/
+
+section EulerTerm
+
+variable {R : Type*} [CommRing R]
+
+/-- `i`-th term `(-1)^i Q^{i(i-1)/2} w^i / (Q; Q)_i` of Euler's `q`-exponential series. -/
+noncomputable def qExpEulerTerm (Q w : R) (i : ℕ) : R :=
+  (-1 : R) ^ i * Q ^ (i * (i - 1) / 2) * w ^ i * Ring.inverse (qPoch Q Q i)
+
+@[simp] theorem qExpEulerTerm_zero (Q w : R) : qExpEulerTerm Q w 0 = 1 := by
+  simp [qExpEulerTerm]
+
+/-- Non-negative Gaussian majorant `Q^{i(i-1)/2} (B / (1 - Q))^i` for `qExpEulerTerm`. -/
+noncomputable def eulerMajorant (Q B : R) (i : ℕ) : R :=
+  Q ^ (i * (i - 1) / 2) * (B * Ring.inverse (1 - Q)) ^ i
+
+/-- Symmetric two-variable double-sum kernel behind `hahnExtonPhi`. -/
+noncomputable def phiKernel (Q b z : R) (ij : ℕ × ℕ) : R :=
+  (-1 : R) ^ (ij.1 + ij.2) *
+    Q ^ (ij.1 * (ij.1 - 1) / 2 + ij.2 * (ij.2 - 1) / 2 + ij.1 * ij.2) *
+    b ^ ij.1 * z ^ ij.2 * Ring.inverse (qPoch Q Q ij.1 * qPoch Q Q ij.2)
+
+/-- The kernel factors through two Euler terms: `φ_{ij} = Q^{ij}·e_i(b)·e_j(z)`. -/
+theorem phiKernel_eq (Q b z : R) (ij : ℕ × ℕ) :
+    phiKernel Q b z ij = Q ^ (ij.1 * ij.2) * (qExpEulerTerm Q b ij.1 * qExpEulerTerm Q z ij.2) := by
+  unfold phiKernel qExpEulerTerm
+  rw [Ring.mul_inverse_rev, pow_add (-1 : R), pow_add Q, pow_add Q]
+  ring
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
+
+open QOU.Core.RingInverse
+
+private theorem inverse_nonneg_of_pos' {x : R} (hx : 0 < x) : 0 ≤ Ring.inverse x := by
+  by_cases hu : IsUnit x
+  · exact (inverse_pos_of_pos hx hu).le
+  · rw [Ring.inverse_non_unit _ hu]
+
+/-- Inverses reverse order between positive elements: `0 < a ≤ b`, `a` a unit, gives
+`b⁻¹ ≤ a⁻¹` (a non-unit `b` has `Ring.inverse b = 0`). -/
+private theorem inverse_le_inverse_of_le {a b : R} (ha : 0 < a) (hu : IsUnit a) (hab : a ≤ b) :
+    Ring.inverse b ≤ Ring.inverse a := by
+  have hia := inverse_pos_of_pos ha hu
+  have ea := Ring.mul_inverse_cancel a hu
+  by_cases hb : IsUnit b
+  · have hib := inverse_pos_of_pos (lt_of_lt_of_le ha hab) hb
+    have eb := Ring.mul_inverse_cancel b hb
+    have h := mul_le_mul_of_nonneg_left hab (mul_nonneg hib.le hia.le)
+    nlinarith
+  · rw [Ring.inverse_non_unit _ hb]; exact hia.le
+
+theorem eulerMajorant_nonneg {Q B : R} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hB : 0 ≤ B) (i : ℕ) :
+    0 ≤ eulerMajorant Q B i := by
+  have h1Q := inverse_nonneg_of_pos' (sub_pos.mpr hQ1)
+  unfold eulerMajorant
+  positivity
+
+/-- The Euler term is dominated by the Gaussian majorant: `|e_i(w)| ≤ Q^{i(i-1)/2} (B/(1-Q))^i`
+whenever `|w| ≤ B`. -/
+theorem norm_qExpEulerTerm_le {Q B w : R} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hu : IsUnit (1 - Q))
+    (hB : 0 ≤ B) (hw : |w| ≤ B) (i : ℕ) :
+    |qExpEulerTerm Q w i| ≤ eulerMajorant Q B i := by
+  rcases qPoch_self_bounds hQ0 hQ1 i with ⟨hp_ge, hp_pos, _⟩
+  have h1Q : 0 < 1 - Q := sub_pos.mpr hQ1
+  have hinvP := inverse_nonneg_of_pos' hp_pos
+  have hle : Ring.inverse (qPoch Q Q i) ≤ Ring.inverse (1 - Q) ^ i := by
+    rw [Ring.inverse_pow]
+    exact inverse_le_inverse_of_le (pow_pos h1Q i) (hu.pow i) hp_ge
+  unfold qExpEulerTerm eulerMajorant
+  rw [abs_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+    abs_of_pos (pow_pos hQ0 _), abs_pow, abs_of_nonneg hinvP, mul_pow, mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have hwi : |w| ^ i ≤ B ^ i := pow_le_pow_left₀ (abs_nonneg w) hw i
+  exact mul_le_mul hwi hle hinvP (by positivity)
+
+/-- The two-variable kernel is dominated by the product of the two majorants. -/
+theorem norm_phiKernel_le {Q B₁ B₂ b z : R} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hu : IsUnit (1 - Q))
+    (hB₁ : 0 ≤ B₁) (hB₂ : 0 ≤ B₂) (hb : |b| ≤ B₁) (hz : |z| ≤ B₂) (ij : ℕ × ℕ) :
+    |phiKernel Q b z ij| ≤ eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2 := by
+  rw [phiKernel_eq, abs_mul, abs_mul, abs_of_nonneg (by positivity)]
+  have hQij : Q ^ (ij.1 * ij.2) ≤ 1 := pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
+  have h1 := norm_qExpEulerTerm_le hQ0 hQ1 hu hB₁ hb ij.1
+  have h2 := norm_qExpEulerTerm_le hQ0 hQ1 hu hB₂ hz ij.2
+  calc Q ^ (ij.1 * ij.2) * (|qExpEulerTerm Q b ij.1| * |qExpEulerTerm Q z ij.2|)
+      ≤ 1 * (eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2) := by
+        apply mul_le_mul hQij
+          (mul_le_mul h1 h2 (abs_nonneg _) (eulerMajorant_nonneg hQ0 hQ1 hB₁ ij.1))
+          (by positivity) zero_le_one
+    _ = eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2 := one_mul _
+
+end EulerTerm
 
 end QOU.Transcendental.Nuclear.QHankelReal
