@@ -145,3 +145,19 @@ the protons soften the neutron shell closure (proton–neutron mixing across the
 gap). This agrees with the qualitative account of Qi et al. (arXiv 1004.4523): closed
 shells lack pairing collectivity. A derivation needs a mixing amplitude across the
 gap, which the model does not yet supply; it is not fitted here.
+
+## 8. Structural note: the trend is a non-separability witness
+
+Any preformation law of product form S(Z, N) = f_p(Z) · f_n(N) (quasi-spin W_p·W_n,
+like-particle BCS 4P_p·4P_n, Mayer–Jensen) gives an N = 128 / N = 126 ratio
+f_n(128)/f_n(126) that does not depend on Z. The measured ratio falls by 0.235 dex
+from Po to Th, and the barrier radius cannot be the whole story (the trend survives
+every corpus radius, §6). So, at the barrier model used here, no product-form law can
+fit all four elements: the Z trend measures a proton–neutron term that does not
+factorise.
+
+The corpus BCS probe (`computations/nuclear/bcs_alpha_preformation_probe.py`) gives
+every N = 126 emitter the same S = 1/20, with no proton factor. §7 shows the N = 126 row
+needs at least the proton pair count W_p plus a growing extra term, so that branch is
+where a pn mixing amplitude would enter. It is recorded as a gap for that probe's
+owner, not changed here.
