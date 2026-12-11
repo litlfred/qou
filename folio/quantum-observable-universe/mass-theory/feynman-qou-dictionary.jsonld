@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
     "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
     "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
-    "papers/quantum-observable-universe/blocks/prop-photon-threading-mass"
+    "papers/quantum-observable-universe/blocks/conj-photon-threading-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",
   "cites": [

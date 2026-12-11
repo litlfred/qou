@@ -18,8 +18,24 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "Class C (item 4 = lean.ref). .md:25 conditions on conj:kirchhoff-tellegen-port-reduction-hypothesis, whose statement is 'B_A = E_port L(det L_A)' with L_A = I_A + L(dchi) + G_Tellegen and g_np(q) = q - q^{-1}. The Lean class it conditions on encodes a different reduction: KirchhoffTellegenLightBinding.lean:448 'hb2n : b2n = ePort * logMap (chiNn q)' (not det L_2n = 1 + 2 dchi_nn), :449 'hb2H : b2H = ePort * logMap ((1 + deuteronGyrator gNp).det)' (drops dchi_np), :450-458 b3P3/b3K3 use I + G only and '1 + 2*(2*gNp^2) + deltaCycK3' instead of det L_K3 of item 3; gNp is a free parameter with gNp^2 < 2, not q - q^{-1}. -proof.md:7 follows the Lean, so narrative proof and Lean agree with each other but not with the conjecture the statement invokes. Items 1-3 match their Lean theorems (gershgorin_fcc_deg12_pos_def_of_twoQ_lt :702, det_*LaplacianGyrator* :628-670, det_one_add_tetrahedralK4Gyrator :380)."
+      },
+      {
+        "field_hash": {
+          "md": "b33a71e75970",
+          "ts": "873eaef0b0a7",
+          "lean": "928a88008c3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:55.307Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "kirchhoff_tellegen_light_binding_items (KirchhoffTellegenLightBinding.lean, new Statement section): item 1 chi_nn bounds, delta chi = -(q-1)^2/(q^2+1), det, Gershgorin d<=12; item 2 gyrator identities and det>1; item 3 P3/K3/K4 determinants and quadrature excess. Matches; conditional signs and q0 evaluation in rem. Axioms standard."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:17:32.871Z"
+  "updated_at": "2026-12-11T15:36:55.307Z"
 }
