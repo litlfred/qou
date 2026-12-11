@@ -1,0 +1,5 @@
+routings done: 1296 of 1296
+B min = [13.966505 +/- 3.19e-7] (idx 179),  B max = [16.381530 +/- 4.21e-7] (idx 1116)
+identity routing (PR 13472 route) B = [15.77159107 +/- 4.29e-10]
+uniform average B = [15.291802 +/- 1.23e-7];  q^(2 inv)-weighted B = [15.237147 +/- 3.72e-7]  (over the routings done)
+histogram (MeV floor: count): {13: 1, 14: 293, 15: 961, 16: 41}
