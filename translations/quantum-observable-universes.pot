@@ -1001,7 +1001,7 @@ msgid "Because $\\xi_q$ is the Reeb derivation of a contact form $\\varTheta$ on
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant-proof.md:13
-msgid "Because $g$ is a natural transformation, it commutes with all morphisms in $\\mathbf{C}$, including the volume constraint $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$ <a0>volume constraint</a0>. Applying $\\tau$ yields the commutative diagram of $R$-modules"
+msgid "Because $g$ is a natural transformation, it commutes with all morphisms in $\\mathbf{C}$, including the <a0>volume constraint</a0> $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$. Applying $\\tau$ yields the commutative diagram of $R$-modules"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md:1
@@ -5036,7 +5036,7 @@ msgid "The Hecke normalisation leaves two candidates. By <a0>braiding eigenvalue
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.md:1
-msgid "The Heisenberg commutator $[\\hat{p}, \\hat{q}] = -i\\hbar$ emerges from the fibre structure of $\\mathcal{S}$ rather than as a postulated relation. This section proves the :refterm[aether]{#aether} Heisenberg commutator as a structural identity and exhibit the non-commutative drag that the categorical commutator imparts on the geometry."
+msgid "The Heisenberg commutator $[\\hat{p}, \\hat{q}] = -i\\hbar$ emerges from the fibre structure of $\\mathcal{S}$ rather than as a postulated relation. This section proves the :refterm[aether]{#aether} Heisenberg commutator as a structural identity and exhibits the non-commutative drag that the categorical commutator imparts on the geometry."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vector-calculus-bridge.md:7
@@ -5641,7 +5641,7 @@ msgid "The transition. Regroup $zw$ around the middle pair and apply the inverte
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/particles-intro.md:1
-msgid "The transport equation $\\mathcal{D}_\\nabla \\psi = 0$ selects on-shell solutions, but requires a formal definition of a particle. This section defines a particle as a $q$-harmonic form, read off the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} from the weight splitting, and treat observation as a structural operation acting on these solutions."
+msgid "The transport equation $\\mathcal{D}_\\nabla \\psi = 0$ selects on-shell solutions, but requires a formal definition of a particle. This section defines a particle as a $q$-harmonic form, read off the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} from the weight splitting, and treats observation as a structural operation acting on these solutions."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-exp-p-adic.md:1
@@ -5939,7 +5939,7 @@ msgid "This section derives structural consequences from the four axioms of the 
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/differential-structures-intro.md:1
-msgid "This section develops the first-order differential structure on the Frobenius--Hopf object $A$. This machinery includes the :refterm[categorical Reeb derivation]{#categorical-reeb-derivation}, the projective-line object, the affine chart it carries, and the fibre-adjoint involution. Each of these structures is forced by the QOU axioms. It constructs the categorical Reeb derivation $(\\xi, \\varTheta_A)$ from the :refterm[weight decomposition]{#weight-decomposition} and realize it physically within the left-covariant calculus. The function-algebra quotient then forms the :refterm[projective line object]{#projective-line-object}, which carries an intrinsic :refterm[contact affine chart]{#contact-affine-chart}. Finally, the fibre-adjoint involution embeds the projective line as a coadjoint orbit, establishing the observability axiom directly from the :refterm[Frobenius pairing]{#frobenius-pairing}."
+msgid "This section develops the first-order differential structure on the Frobenius--Hopf object $A$. This machinery includes the :refterm[categorical Reeb derivation]{#categorical-reeb-derivation}, the projective-line object, the affine chart it carries, and the fibre-adjoint involution. Each of these structures is forced by the QOU axioms. It constructs the categorical Reeb derivation $(\\xi, \\varTheta_A)$ from the :refterm[weight decomposition]{#weight-decomposition} and realizes it physically within the left-covariant calculus. The function-algebra quotient then forms the :refterm[projective line object]{#projective-line-object}, which carries an intrinsic :refterm[contact affine chart]{#contact-affine-chart}. Finally, the fibre-adjoint involution embeds the projective line as a coadjoint orbit, establishing the observability axiom directly from the :refterm[Frobenius pairing]{#frobenius-pairing}."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-preamble.md:1
@@ -5955,7 +5955,7 @@ msgid "This section introduces the $q$-dilogarithm as the framework's central tr
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/differential-structures-fiber-adjoint-intro.md:1
-msgid "This section introduces the fibre-adjoint involution, closing the differential-structure machinery. This involution provides the projector onto coadjoint orbits and governs the :refterm[aether]{#aether}'s radial coordinate. It first establishes the fibre-functor atlas and define the involution. It then extracts the radial coordinate, confirm its well-definedness under the Reeb flow, and specialize the involution to $\\mathrm{SU}(2)$ in preparation for constructing the connection."
+msgid "This section introduces the fibre-adjoint involution, closing the differential-structure machinery. This involution provides the projector onto coadjoint orbits and governs the :refterm[aether]{#aether}'s radial coordinate. It first establishes the fibre-functor atlas and defines the involution. It then extracts the radial coordinate, confirms its well-definedness under the Reeb flow, and specializes the involution to $\\mathrm{SU}(2)$ in preparation for constructing the connection."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-intro.md:1
@@ -7914,7 +7914,7 @@ msgstr ""
 #. Title of note block "prop:q-laplacian-spectral-tower"
 #: folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.ts:5
 msgctxt "title"
-msgid "The $q$-Laplacian spectral tower $[k]_q^2$ and its"
+msgid "The $q$-Laplacian spectral tower $[k]_q^2$ and its root-of-unity (Verlinde/ADE) truncation"
 msgstr ""
 
 #. Title of remark block "rem:q-logarithm-remark"
@@ -8010,7 +8010,7 @@ msgstr ""
 #. Title of caveat block "prop:categorical-coordinate-ring"
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring.ts:12
 msgctxt "title"
-msgid "The categorical-coordinate ring $R[i, q^{\\pm 1}]$ of"
+msgid "The categorical-coordinate ring $R[i, q^{\\pm 1}]$ of chart-transition data on $\\mathbb{P}_q(V)$"
 msgstr ""
 
 #. Title of conjecture block "conj:categorical-chart-transition-semidirect"
@@ -8755,7 +8755,7 @@ msgid "What the hypothesis costs. The sum in Step 1 only makes sense because eve
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.md:3
-msgid "What the literature covers. The sources treat the undeformed case $q = 1$. There the finite truncation is the finite polylogarithm $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$, and Besser proves that for $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ one has $\\mathrm{Li}^{(p)}_n(X) \\subset W$ and $\\mathrm{Li}^{(p)}_n$ reduces modulo $p$ to $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$, where $W$ is the ring of Witt vectors of $\\bar{\\mathbb{F}}_p$ and $X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}; at a root of unity $\\alpha \\in X$, $p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}. Coleman's $p$-adic polylogarithms on $\\mathbb{C}_p$ are given by the defining power series on the residue disc of $0$, and $\\mathrm{Li}^{(p)}_n$ is a convergent power series in $1/(1-z)$ outside $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ \\cite[§2, Thm. 2.7]{besser-dejeu2008}; that paper gives an algorithm computing them to a prescribed precision \\cite[\\S§3--4]{besser-dejeu2008}. The $q$-deformed truncation and the threshold $v_p(x) > 1/(p-1)$ stated above are not taken from these sources, which do not treat $[n]_q$."
+msgid "What the literature covers. The sources treat the undeformed case $q = 1$. There the finite truncation is the finite polylogarithm $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$, and Besser proves that for $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ one has $\\mathrm{Li}^{(p)}_n(X) \\subset W$ and $\\mathrm{Li}^{(p)}_n$ reduces modulo $p$ to $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$, where $W$ is the ring of Witt vectors of $\\bar{\\mathbb{F}}_p$ and $X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}; at a root of unity $\\alpha \\in X$, $p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}. Coleman's $p$-adic polylogarithms on $\\mathbb{C}_p$ are given by the defining power series on the residue disc of $0$, and $\\mathrm{Li}^{(p)}_n$ is a convergent power series in $1/(1-z)$ outside $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ \\cite[§2, Thm. 2.7]{besser-dejeu2008}; that paper gives an algorithm computing them to a prescribed precision \\cite[§3--4]{besser-dejeu2008}. The $q$-deformed truncation and the threshold $v_p(x) > 1/(p-1)$ stated above are not taken from these sources, which do not treat $[n]_q$."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace-proof.md:27

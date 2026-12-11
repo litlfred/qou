@@ -126,7 +126,7 @@ msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hod
 msgstr "عندما $q \\to 1$، تؤول نجمة هودج من النوع $q$ $\\star_q$ إلى نجمة هودج الكلاسيكية $\\star_1$. وتنهار :refterm[زمرة المعايرة الكمومية]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ إلى زمرة لي الكلاسيكية $\\mathrm{SU}(2)$. وينعدم التشويه، ولا يحمل :refterm[وسيط الأثير]{#aether-parameter} أي معلومات."
 
 #: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
-msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of aKleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
 msgstr "الفضاءات الإقليدية محليًا على نحو مقارب (ALE): يعطي حلُّ حاصل قسمة كلايني $\\mathbb{C}^2/\\Gamma$ متعددَ شعب مداري (orbifold) من نمط ADE تحقق حزمُه الحشوية (tautological) تناظر ماكاي."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
@@ -222,7 +222,7 @@ msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\inf
 msgstr "النقاط الطرفية الكونية: النظامان النهائيان $q \\to 1$ و$q \\to \\infty$ يعزلان النهاية التناظرية الكلاسيكية وحدّ التشبع الكمومي العميق."
 
 #: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
-msgid "Crystal cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
 msgstr "يؤدي علم التماثل المشترك البلّوري (مركب دي رام–ويت) دور علم التماثل المشترك لدي رام."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20

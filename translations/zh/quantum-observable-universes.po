@@ -997,8 +997,8 @@ msgid "Because $\\xi_q$ is the Reeb derivation of a contact form $\\varTheta$ on
 msgstr "由于 $\\xi_q$ 是态丛上切触形式 $\\varTheta$ 的 Reeb 导子，每个纤维 $\\mathcal{S}_p$ 都继承了嵌入图灵完备 Reeb 流的结构能力。普适计算是:refterm[量子可观测宇宙]{#quantum-observable-universe}从 Frobenius–Hopf :refterm[以太]{#aether}强加于 $\\mathcal{S}$ 的切触几何中继承而来的一种性质。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant-proof.md:13
-msgid "Because $g$ is a natural transformation, it commutes with all morphisms in $\\mathbf{C}$, including the volume constraint $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$ <a0>volume constraint</a0>. Applying $\\tau$ yields the commutative diagram of $R$-modules"
-msgstr "由于 $g$ 是一个自然变换，它与 $\\mathbf{C}$ 中的所有态射交换，包括体积约束 $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$ <a0>体积约束</a0>。应用 $\\tau$ 得到 $R$-模的交换图"
+msgid "Because $g$ is a natural transformation, it commutes with all morphisms in $\\mathbf{C}$, including the <a0>volume constraint</a0> $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$. Applying $\\tau$ yields the commutative diagram of $R$-modules"
+msgstr "由于 $g$ 是一个自然变换，它与 $\\mathbf{C}$ 中的所有态射交换，包括<a0>体积约束</a0> $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$。应用 $\\tau$ 得到 $R$-模的交换图"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md:1
 msgid "Because each $V_j$ is $\\Delta_q$-stable, $\\pi_j \\Delta_q = \\Delta_q \\pi_j$, so the equation splits into one linear ODE on each finite-dimensional space $V_j$."
@@ -5032,7 +5032,7 @@ msgid "The Hecke normalisation leaves two candidates. By <a0>braiding eigenvalue
 msgstr "Hecke 归一化留下两个候选。由<a0>辫结本征值提取</a0>，$c_{V,V}$ 满足 $(T - \\lambda_+)(T - \\lambda_-) = 0$，且 $\\lambda_+ \\lambda_- = -1$。因此，使本征值对具有 $\\{q, -q^{-1}\\}$ 形式的标量 $q$ 必为两个本征值之一：要么 $q = \\lambda_+$，要么 $q = \\lambda_-$，此时 $-q^{-1} = \\lambda_+$。所以至多有两个候选，即 $\\lambda_+$ 与 $\\lambda_- = -\\lambda_+^{-1}$。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.md:1
-msgid "The Heisenberg commutator $[\\hat{p}, \\hat{q}] = -i\\hbar$ emerges from the fibre structure of $\\mathcal{S}$ rather than as a postulated relation. This section proves the :refterm[aether]{#aether} Heisenberg commutator as a structural identity and exhibit the non-commutative drag that the categorical commutator imparts on the geometry."
+msgid "The Heisenberg commutator $[\\hat{p}, \\hat{q}] = -i\\hbar$ emerges from the fibre structure of $\\mathcal{S}$ rather than as a postulated relation. This section proves the :refterm[aether]{#aether} Heisenberg commutator as a structural identity and exhibits the non-commutative drag that the categorical commutator imparts on the geometry."
 msgstr "Heisenberg 交换子 $[\\hat{p}, \\hat{q}] = -i\\hbar$ 源自 $\\mathcal{S}$ 的纤维结构，而非一个假设的关系。本节将:refterm[以太]{#aether} Heisenberg 交换子作为一个结构恒等式加以证明，并展示范畴交换子施加于几何之上的非交换拖曳。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vector-calculus-bridge.md:7
@@ -5637,7 +5637,7 @@ msgid "The transition. Regroup $zw$ around the middle pair and apply the inverte
 msgstr "过渡。围绕中间一对重新组合 $zw$，并应用反转后的关系："
 
 #: folio/quantum-observable-universe/quantum-observable-universes/particles-intro.md:1
-msgid "The transport equation $\\mathcal{D}_\\nabla \\psi = 0$ selects on-shell solutions, but requires a formal definition of a particle. This section defines a particle as a $q$-harmonic form, read off the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} from the weight splitting, and treat observation as a structural operation acting on these solutions."
+msgid "The transport equation $\\mathcal{D}_\\nabla \\psi = 0$ selects on-shell solutions, but requires a formal definition of a particle. This section defines a particle as a $q$-harmonic form, read off the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} from the weight splitting, and treats observation as a structural operation acting on these solutions."
 msgstr "输运方程 $\\mathcal{D}_\\nabla \\psi = 0$ 选出在壳解，但需要粒子的形式定义。本节将粒子定义为 $q$-调和形式，并依据权分裂从:refterm[费米子--玻色子分解]{#fermion-boson-decomposition}读出，并将观测视为作用于这些解的结构性运算。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-exp-p-adic.md:1
@@ -5935,7 +5935,7 @@ msgid "This section derives structural consequences from the four axioms of the 
 msgstr "本节从:refterm[量子可观测宇宙]{#quantum-observable-universe}的四条公理导出结构性推论。规范群 $G = \\mathrm{Aut}^{\\otimes}(\\tau)$ 直接从约束中涌现，而不是作为自由参数。体积约束与 dagger 结构确定 $G \\cong \\mathrm{SU}(2)$。将张量自同构等同于矩阵群，在对称点 $q = 1$ 处是字面意义上的。对于 $q^2 \\neq 1$，$\\mathrm{Aut}^{\\otimes}(\\tau)$ 的点只构成:refterm[极大环面]{#maximal-torus}，而形变的规范群是由 $\\tau$ 重构的 Hopf 代数 $\\mathcal{O}_q(\\mathrm{SU}(2))$（<a0>量子规范群</a0>）。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/differential-structures-intro.md:1
-msgid "This section develops the first-order differential structure on the Frobenius--Hopf object $A$. This machinery includes the :refterm[categorical Reeb derivation]{#categorical-reeb-derivation}, the projective-line object, the affine chart it carries, and the fibre-adjoint involution. Each of these structures is forced by the QOU axioms. It constructs the categorical Reeb derivation $(\\xi, \\varTheta_A)$ from the :refterm[weight decomposition]{#weight-decomposition} and realize it physically within the left-covariant calculus. The function-algebra quotient then forms the :refterm[projective line object]{#projective-line-object}, which carries an intrinsic :refterm[contact affine chart]{#contact-affine-chart}. Finally, the fibre-adjoint involution embeds the projective line as a coadjoint orbit, establishing the observability axiom directly from the :refterm[Frobenius pairing]{#frobenius-pairing}."
+msgid "This section develops the first-order differential structure on the Frobenius--Hopf object $A$. This machinery includes the :refterm[categorical Reeb derivation]{#categorical-reeb-derivation}, the projective-line object, the affine chart it carries, and the fibre-adjoint involution. Each of these structures is forced by the QOU axioms. It constructs the categorical Reeb derivation $(\\xi, \\varTheta_A)$ from the :refterm[weight decomposition]{#weight-decomposition} and realizes it physically within the left-covariant calculus. The function-algebra quotient then forms the :refterm[projective line object]{#projective-line-object}, which carries an intrinsic :refterm[contact affine chart]{#contact-affine-chart}. Finally, the fibre-adjoint involution embeds the projective line as a coadjoint orbit, establishing the observability axiom directly from the :refterm[Frobenius pairing]{#frobenius-pairing}."
 msgstr "本节在 Frobenius--Hopf 对象 $A$ 上发展一阶微分结构。这一机制包括:refterm[范畴 Reeb 导子]{#categorical-reeb-derivation}、射影直线对象、它所带有的仿射坐标卡以及纤维伴随对合。这些结构中的每一个都由 QOU 公理所迫使。本节由:refterm[权分解]{#weight-decomposition}构造范畴 Reeb 导子 $(\\xi, \\varTheta_A)$，并在左协变演算中对其作物理实现。随后函数代数的商构成:refterm[射影直线对象]{#projective-line-object}，它带有一个内蕴的:refterm[切触仿射坐标卡]{#contact-affine-chart}。最后，纤维伴随对合将射影直线嵌入为一个余伴随轨道，从而直接由:refterm[Frobenius 配对]{#frobenius-pairing}确立可观测性公理。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-preamble.md:1
@@ -5951,7 +5951,7 @@ msgid "This section introduces the $q$-dilogarithm as the framework's central tr
 msgstr "本节引入 $q$-双对数作为该框架的核心超越对象，并以其 $\\mathrm{SU}(2)$ 特化以及 Reeb 流偏微分方程刻画为依托。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/differential-structures-fiber-adjoint-intro.md:1
-msgid "This section introduces the fibre-adjoint involution, closing the differential-structure machinery. This involution provides the projector onto coadjoint orbits and governs the :refterm[aether]{#aether}'s radial coordinate. It first establishes the fibre-functor atlas and define the involution. It then extracts the radial coordinate, confirm its well-definedness under the Reeb flow, and specialize the involution to $\\mathrm{SU}(2)$ in preparation for constructing the connection."
+msgid "This section introduces the fibre-adjoint involution, closing the differential-structure machinery. This involution provides the projector onto coadjoint orbits and governs the :refterm[aether]{#aether}'s radial coordinate. It first establishes the fibre-functor atlas and defines the involution. It then extracts the radial coordinate, confirms its well-definedness under the Reeb flow, and specializes the involution to $\\mathrm{SU}(2)$ in preparation for constructing the connection."
 msgstr "本节引入纤维伴随对合，从而完成微分结构的机制。该对合提供到余伴随轨道上的投影算子，并支配:refterm[以太]{#aether}的径向坐标。本节首先建立纤维函子图册并定义该对合。随后提取径向坐标，确认其在 Reeb 流下良定义，并将对合特化到 $\\mathrm{SU}(2)$，为构造联络作准备。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-intro.md:1
@@ -7910,8 +7910,8 @@ msgstr "作为量子平均的 $q$-Laplace 算子"
 #. Title of note block "prop:q-laplacian-spectral-tower"
 #: folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.ts:5
 msgctxt "title"
-msgid "The $q$-Laplacian spectral tower $[k]_q^2$ and its"
-msgstr "$q$-Laplace 算子谱塔 $[k]_q^2$ 及其"
+msgid "The $q$-Laplacian spectral tower $[k]_q^2$ and its root-of-unity (Verlinde/ADE) truncation"
+msgstr "$q$-Laplace 算子谱塔 $[k]_q^2$ 及其单位根（Verlinde/ADE）截断"
 
 #. Title of remark block "rem:q-logarithm-remark"
 #: folio/quantum-observable-universe/quantum-observable-universes/q-logarithm-remark.ts:5
@@ -8006,8 +8006,8 @@ msgstr "范畴 Laplace 变换与 $q$-热预解式"
 #. Title of caveat block "prop:categorical-coordinate-ring"
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring.ts:12
 msgctxt "title"
-msgid "The categorical-coordinate ring $R[i, q^{\\pm 1}]$ of"
-msgstr "……的范畴坐标环 $R[i, q^{\\pm 1}]$"
+msgid "The categorical-coordinate ring $R[i, q^{\\pm 1}]$ of chart-transition data on $\\mathbb{P}_q(V)$"
+msgstr "$\\mathbb{P}_q(V)$ 上坐标卡转换数据的范畴坐标环 $R[i, q^{\\pm 1}]$"
 
 #. Title of conjecture block "conj:categorical-chart-transition-semidirect"
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-chart-transition-semidirect.ts:5
@@ -8751,8 +8751,8 @@ msgid "What the hypothesis costs. The sum in Step 1 only makes sense because eve
 msgstr "该假设的代价。第 1 步中的和之所以有意义，仅仅因为每个 $\\ordw_v$（包括阿基米德位）都在同一个群 $\\Gamma$ 中取值。这是一个实质性的假设：它要求各局部超实阶是可通约的，即在所有位上构成一个协调一致的滤过。没有它，便无所谓整体阶。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.md:3
-msgid "What the literature covers. The sources treat the undeformed case $q = 1$. There the finite truncation is the finite polylogarithm $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$, and Besser proves that for $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ one has $\\mathrm{Li}^{(p)}_n(X) \\subset W$ and $\\mathrm{Li}^{(p)}_n$ reduces modulo $p$ to $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$, where $W$ is the ring of Witt vectors of $\\bar{\\mathbb{F}}_p$ and $X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}; at a root of unity $\\alpha \\in X$, $p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}. Coleman's $p$-adic polylogarithms on $\\mathbb{C}_p$ are given by the defining power series on the residue disc of $0$, and $\\mathrm{Li}^{(p)}_n$ is a convergent power series in $1/(1-z)$ outside $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ \\cite[§2, Thm. 2.7]{besser-dejeu2008}; that paper gives an algorithm computing them to a prescribed precision \\cite[\\S§3--4]{besser-dejeu2008}. The $q$-deformed truncation and the threshold $v_p(x) > 1/(p-1)$ stated above are not taken from these sources, which do not treat $[n]_q$."
-msgstr "文献涵盖了什么。这些文献处理的是未形变情形 $q = 1$。在该情形下，有限截断是有限多重对数 $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$，Besser 证明了：对 $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ 有 $\\mathrm{Li}^{(p)}_n(X) \\subset W$，且 $\\mathrm{Li}^{(p)}_n$ 模 $p$ 约化为 $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$，其中 $W$ 是 $\\bar{\\mathbb{F}}_p$ 的 Witt 向量环，$X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}；在单位根 $\\alpha \\in X$ 处，$p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}。$\\mathbb{C}_p$ 上 Coleman 的 $p$-进多重对数在 $0$ 的剩余圆盘上由定义幂级数给出，而 $\\mathrm{Li}^{(p)}_n$ 在 $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ 之外是 $1/(1-z)$ 的收敛幂级数 \\cite[§2, Thm. 2.7]{besser-dejeu2008}；该文给出了将其计算到指定精度的算法 \\cite[\\S§3--4]{besser-dejeu2008}。上文所述的 $q$-形变截断与阈值 $v_p(x) > 1/(p-1)$ 并非取自这些文献，它们并不处理 $[n]_q$。"
+msgid "What the literature covers. The sources treat the undeformed case $q = 1$. There the finite truncation is the finite polylogarithm $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$, and Besser proves that for $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ one has $\\mathrm{Li}^{(p)}_n(X) \\subset W$ and $\\mathrm{Li}^{(p)}_n$ reduces modulo $p$ to $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$, where $W$ is the ring of Witt vectors of $\\bar{\\mathbb{F}}_p$ and $X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}; at a root of unity $\\alpha \\in X$, $p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}. Coleman's $p$-adic polylogarithms on $\\mathbb{C}_p$ are given by the defining power series on the residue disc of $0$, and $\\mathrm{Li}^{(p)}_n$ is a convergent power series in $1/(1-z)$ outside $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ \\cite[§2, Thm. 2.7]{besser-dejeu2008}; that paper gives an algorithm computing them to a prescribed precision \\cite[§3--4]{besser-dejeu2008}. The $q$-deformed truncation and the threshold $v_p(x) > 1/(p-1)$ stated above are not taken from these sources, which do not treat $[n]_q$."
+msgstr "文献涵盖了什么。这些文献处理的是未形变情形 $q = 1$。在该情形下，有限截断是有限多重对数 $\\mathrm{li}_n(z) = \\sum_{k=1}^{p-1} z^k/k^n$，Besser 证明了：对 $\\mathrm{Li}^{(p)}_n(z) := \\mathrm{Li}_n(z) - \\mathrm{Li}_n(z^p)/p^n$ 有 $\\mathrm{Li}^{(p)}_n(X) \\subset W$，且 $\\mathrm{Li}^{(p)}_n$ 模 $p$ 约化为 $(1 - z^p)^{-1}\\,\\mathrm{li}_n(z)$，其中 $W$ 是 $\\bar{\\mathbb{F}}_p$ 的 Witt 向量环，$X = \\{z \\in W : |z| = |z-1| = 1\\}$ \\cite[§2, Prop. 2.1]{besser2000}；在单位根 $\\alpha \\in X$ 处，$p^{-n}\\mathrm{Li}_n(\\alpha) \\equiv -\\mathrm{li}_n(\\sigma(\\alpha))/(1-\\alpha) \\pmod p$ \\cite[Cor. 2.2]{besser2000}。$\\mathbb{C}_p$ 上 Coleman 的 $p$-进多重对数在 $0$ 的剩余圆盘上由定义幂级数给出，而 $\\mathrm{Li}^{(p)}_n$ 在 $\\{|z - 1| \\le p^{-1/(p-1)}\\}$ 之外是 $1/(1-z)$ 的收敛幂级数 \\cite[§2, Thm. 2.7]{besser-dejeu2008}；该文给出了将其计算到指定精度的算法 \\cite[§3--4]{besser-dejeu2008}。上文所述的 $q$-形变截断与阈值 $v_p(x) > 1/(p-1)$ 并非取自这些文献，它们并不处理 $[n]_q$。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace-proof.md:27
 msgid "when $\\ell(\\lambda) \\le 2$, and $\\mathrm{tr}_M\\big|_{S_\\lambda} = 0$ when $\\ell(\\lambda) \\ge 3$. The coefficient $[\\lambda_1 - \\lambda_2 + 1]_q$ is non-zero because $q$ is not a root of unity. On a block $\\mathrm{End}(S_\\lambda)$ the trace form $(a, b) \\mapsto \\mathrm{tr}_M(ab)$ is $y_\\lambda$ times the non-degenerate matrix trace form. So the radical is exactly the sum of the blocks with $\\ell(\\lambda) \\ge 3$. The quotient $\\bigoplus_{\\ell(\\lambda) \\le 2} \\mathrm{End}(S_\\lambda)$ is the image of $H_n$ in $\\mathrm{End}(V^{\\otimes n})$, which is the Temperley–Lieb algebra $\\mathrm{TL}_n(q)$ \\cite{jones1987, temperley-lieb1971}. Its dimension $\\sum_{\\ell(\\lambda) \\le 2} (\\dim S_\\lambda)^2$ is the Catalan number $C_n$, giving $2, 5, 14, 42, 132, 429$ for $n = 2, \\dots, 7$."

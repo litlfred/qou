@@ -133,7 +133,7 @@ msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hod
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
-msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of aKleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
@@ -229,7 +229,7 @@ msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\inf
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
-msgid "Crystal cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20

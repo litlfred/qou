@@ -126,7 +126,7 @@ msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hod
 msgstr "При $q \\to 1$ $q$-деформированная звезда Ходжа $\\star_q$ сводится к классической звезде Ходжа $\\star_1$. :refterm[Квантовая калибровочная группа]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ схлопывается в классическую группу Ли $\\mathrm{SU}(2)$. Деформация исчезает, и :refterm[параметр эфира]{#aether-parameter} не несёт никакой информации."
 
 #: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
-msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of aKleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
 msgstr "Асимптотически локально евклидовы (ALE) пространства: разрешение клейнова фактора $\\mathbb{C}^2/\\Gamma$ даёт ADE-орбифолд, тавтологические расслоения которого реализуют соответствие Маккея."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
@@ -222,7 +222,7 @@ msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\inf
 msgstr "Космологические конечные точки: предельные режимы $q \\to 1$ и $q \\to \\infty$ выделяют классический симметричный предел и границу глубоко квантового насыщения."
 
 #: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
-msgid "Crystal cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
 msgstr "Кристальные когомологии (комплекс де Рама–Витта) играют роль когомологий де Рама."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20

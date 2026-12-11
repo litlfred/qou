@@ -126,7 +126,7 @@ msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hod
 msgstr "Cuando $q \\to 1$, la estrella de Hodge $q$-deformada $\\star_q$ se reduce a la estrella de Hodge clásica $\\star_1$. El :refterm[grupo de gauge cuántico]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ colapsa en el grupo de Lie clásico $\\mathrm{SU}(2)$. La deformación se anula, y el :refterm[parámetro del éter]{#aether-parameter} no porta información."
 
 #: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
-msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of aKleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
 msgstr "Espacios asintóticamente localmente euclídeos (ALE): la resolución de un cociente kleiniano $\\mathbb{C}^2/\\Gamma$ da un orbifold ADE cuyos fibrados tautológicos realizan la correspondencia de McKay."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
@@ -222,7 +222,7 @@ msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\inf
 msgstr "Extremos cosmológicos: los regímenes límite $q \\to 1$ y $q \\to \\infty$ aíslan el límite simétrico clásico y la frontera de saturación cuántica profunda."
 
 #: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
-msgid "Crystal cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
 msgstr "La cohomología cristalina (complejo de de Rham–Witt) desempeña el papel de la cohomología de de Rham."
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20

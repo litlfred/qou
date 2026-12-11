@@ -129,7 +129,7 @@ msgid "As $q \\to 1$, the $q$-Hodge star $\\star_q$ reduces to the classical Hod
 msgstr "当 $q \\to 1$ 时，$q$-Hodge 星算子 $\\star_q$ 化为经典 Hodge 星算子 $\\star_1$。:refterm[量子规范群]{#quantum-gauge-group} $\\mathrm{SU}_q(2)$ 坍缩为经典 Lie 群 $\\mathrm{SU}(2)$。形变消失，:refterm[以太参数]{#aether-parameter}不携带任何信息。"
 
 #: folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md:5
-msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of aKleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
+msgid "Asymptotically locally Euclidean (ALE) spaces: resolution of a Kleinian quotient $\\mathbb{C}^2/\\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence."
 msgstr "渐近局部 Euclid（ALE）空间：对 Klein 商 $\\mathbb{C}^2/\\Gamma$ 作消解，得到一个 ADE 轨形，其重言丛实现 McKay 对应。"
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md:9
@@ -225,7 +225,7 @@ msgid "Cosmological endpoints: the limiting regimes $q \\to 1$ and $q \\to \\inf
 msgstr "宇宙学端点：极限区域 $q \\to 1$ 与 $q \\to \\infty$ 分别分离出经典对称极限与深量子饱和边界。"
 
 #: folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md:6
-msgid "Crystal cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
+msgid "Crystalline cohomology (de Rham–Witt complex) plays the role of de Rham cohomology."
 msgstr "晶体上同调（de Rham–Witt 复形）扮演 de Rham 上同调的角色。"
 
 #: folio/quantum-observable-universe/models-of-qous/symmetric-point-resolution-loss.md:20

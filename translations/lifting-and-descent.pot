@@ -3521,7 +3521,7 @@ msgid "where $\\iota_n \\colon \\Gamma(J^1 \\mathcal{S}_n, \\mathrm{SU}_{q_n}(2)
 msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces.md:9
-msgid "where $\\mathcal{A}_{n+1}^{\\mathrm{desc}} = \\mathrm{im}\\hat{\\tau}_n$ is the descended subalgebra (endomorphisms that factor through level $n$) and $\\mathcal{A}_{n+1}^{\\mathrm{trans}} = \\ker\\hat{\\tau}_n$ is the transient complement (genuinely new endomorphisms at level $n{+}1$). The algebraic filter (<a0>algebraic filter</a0>) refines this decomposition:"
+msgid "where $\\mathcal{A}_{n+1}^{\\mathrm{desc}} = \\mathrm{im}\\hat{\\tau}_n$ is the descended subalgebra (endomorphisms that factor through level $n$) and $\\mathcal{A}_{n+1}^{\\mathrm{trans}} = \\ker\\hat{\\tau}_n$ is the transient complement (genuinely new endomorphisms at level $n{+}1$). The <a0>algebraic filter</a0> refines this decomposition:"
 msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md:9

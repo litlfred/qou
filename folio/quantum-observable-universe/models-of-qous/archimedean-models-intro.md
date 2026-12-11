@@ -2,7 +2,7 @@ Over $\mathbb{R}$ and $\mathbb{C}$, the :refterm[aether parameter]{#aether-param
 
 Four explicit geometric constructions illustrate the scope of the Archimedean axioms:
 - *Calabi–Yau hypersurfaces*: a real hypersurface in a K3 surface inherits a strictly pseudoconvex CR structure whose contact data recovers classical :refterm[instanton]{#categorical-instanton} moduli.
-- *Asymptotically locally Euclidean (ALE) spaces*: resolution of aKleinian quotient $\mathbb{C}^2/\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence.
+- *Asymptotically locally Euclidean (ALE) spaces*: resolution of a Kleinian quotient $\mathbb{C}^2/\Gamma$ yields an ADE orbifold whose tautological bundles realize the McKay correspondence.
 - *The unit circle bundle over :refterm[Bring's surface]{#brings-surface}*: the Seifert fibration over the genus-four curve $\Sigma_4$ ($\chi(\Sigma_4) = -6$) produces the canonical five-fold symmetric fibre geometry.
 - *Cosmological endpoints*: the limiting regimes $q \to 1$ and $q \to \infty$ isolate the classical symmetric limit and the deep-quantum saturation boundary.
 
