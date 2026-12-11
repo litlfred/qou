@@ -61,3 +61,28 @@ a term linear in n has no rank-4 Möbius part. Confirmed by direct multiplicity 
 difference 3e-50, cell **−32.41 MeV** at q₀. Without bonds the quark level adds nothing to T5; with cup–cap bonds it is
 the K4 web (C3, −0.44 MeV). The E₀·ln τ reading is unchanged here. Changing it would be a core-definition question for
 the owner.
+
+## Exhaustive: every central four-nucleon cell word at once (preregistered in `PREREGISTRATION_CENTRE_SUP.md`)
+Carl asked (17:18Z) for enumeration instead of one-at-a-time objects. On the ⁴He P1 route of PR 13472 (12 strands,
+P_(2,1) cells, six cup–cap bonds, network B = 15.77 MeV reproduced), the trace is split over the Wedderburn blocks J of
+H₁₂ (`probe_centre_sup.out.txt`; over and under agree):
+
+| block J | bonded share π_J | free share ν_J | π_J/ν_J |
+|---|---|---|---|
+| 0 | 1.02943 | 0.12231 | 8.4164 |
+| 1 | −0.02943 | 0.55842 | −0.0527 |
+| 2 | 0 (< 1e-56) | 0.31926 | 0 |
+| 3–6 | 0 | 0 (absent under P_(2,1)) | — |
+
+The bonds put essentially all the weight in the singlet. A central cell word w shifts the four-nucleon cell by
+−E₀ ln(⟨w⟩_π/⟨w⟩_ν). The preregistered interval formula assumed every π_J/ν_J > 0, and that assumption fails here.
+Result over the whole positive cone of the centre:
+- the singlet idempotent z₀ gives **−9.01 MeV** (anti-binding);
+- z₁ has π₁ < 0, so the log is undefined;
+- any w with weight on J = 2 drives ⟨w⟩_π/⟨w⟩_ν toward 0, so the shift is **unbounded above**.
+
+So the centre is not a no-go. Every shift from −9.0 MeV upward, and beyond, is reachable by some positive central word.
+Enumeration therefore cannot pick the cell: the constraint is not existence but **selection**. Every value is attainable,
+so finding the cell needs a principle that fixes w (a derived cell word), never a choice by the miss. The only
+parameter-free central words are the identity (0), z₀ (−9.0 MeV), z₁ (undefined) and z₂ (+∞), and none of them is
+a finite positive cell.
