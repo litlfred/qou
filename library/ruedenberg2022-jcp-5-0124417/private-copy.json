@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/ruedenberg2022-jcp-5-0124417/ruedenberg2022-jcp-5-0124417.pdf",
+  "sha256": "850f75f648e18ea99beb6a961e25ce6c7f9d4b737e1a40165c7690b2620403b6",
+  "bytes": 1630481,
+  "from": "https://doi.org/10.1063/5.0124417",
+  "retrieved": "2026-12-11T20:05:10Z",
+  "licence": {
+    "status": "stated",
+    "id": "Copyright AIP Publishing (all rights reserved)"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

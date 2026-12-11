@@ -4205,6 +4205,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "landau1975" },
   // 2026-12-11: Lucas-type probable-prime tests, cited by rem:braid-prime-tests-interpretation.
   { id: "bailliewagstaff1980" },
+  // born1978 is cited by introduction/intro.ts and its file is on main, but ORDER missed it (found 2026-12-11).
+  { id: "born1978" },
+  // 2026-12-11: H2 binding papers (owner upload), library intake docs/external/2026-12-11-h2-binding-intake.md.
+  { id: "chen2005" },
+  { id: "pachucki2010" },
+  { id: "olivarespilon2017" },
+  { id: "ruedenberg2022" },
+  { id: "ferrante1981tm" },
+  { id: "ferrante1984tm" },
+  { id: "silkowski2021" },
+  { id: "silkowski2022" },
+  { id: "jelassi2025" },
+  { id: "levine2020" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

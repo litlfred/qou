@@ -1,0 +1,57 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "pachucki2010",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 556,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1007.0322v2/arxiv-1007.0322v2.pdf"
+        },
+        "id": "pachucki2010",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1007.0322v2. Source: https://arxiv.org/abs/1007.0322. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/arxiv-1007.0322v2/.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "The X 1Sigma_g+ Born-Oppenheimer curve of H2 to about 1e-15 over 0.1-20 a0, from analytic two-centre integrals. It is the benchmark for every ground-state H2 observable the ladder thread scores (r_e, D_e, omega_e, omega_e x_e), and it confirms numerically the Herring-Flicker exchange asymptote E_u - E_g ~ gamma R^(5/2) e^(-2R), gamma = 1.6365714602..., an exact large-R law with no fitted parameter.",
+          "keyResults": [
+            {
+              "locator": "Abstract; Table I, p. 9",
+              "statement": "BO energy at r = 1.4011 a0 is -1.1744759314002167(3) hartree."
+            },
+            {
+              "locator": "Sec. IV, p. 9 (citing Herring-Flicker 1964)",
+              "statement": "The singlet-triplet exchange splitting behaves as e^(-2r) r^(5/2) (gamma + O(r^(-1/2))) with gamma = 1.6365714602...; the fit to the 6-20 a0 data gives gamma = 1.6(1)."
+            },
+            {
+              "locator": "Secs. II-III, pp. 3-7",
+              "statement": "James-Coolidge basis at short range and Heitler-London-times-polynomial basis at long range, with recursions for two-centre two-electron exponential integrals."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "Benchmark the ladder thread's routes (R12 Wang curve, R15 braid Morse) against this BO curve: r_e, D_e, omega_e, omega_e x_e, comparison only."
+            },
+            {
+              "action": "aid-proof",
+              "rationale": "Herring-Flicker exchange law Delta E ~ gamma R^(5/2) e^(-2R) (cited here): a candidate structural source for the Morse range a = 1/a0 (repulsive e^(-2a R) against exchange e^(-2R)); preregister before use."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

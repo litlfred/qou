@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "searched": [
+    {
+      "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+      "result": "no licence shown to the agent; most arXiv pages were refused (robots_disallowed) on 2026-12-11",
+      "on": "2026-12-11"
+    }
+  ],
+  "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only.",
+  "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+}

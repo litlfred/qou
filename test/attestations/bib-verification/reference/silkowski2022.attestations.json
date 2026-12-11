@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "silkowski2022",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 562,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-2203.12080v1/arxiv-2203.12080v1.pdf"
+        },
+        "id": "silkowski2022",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-2203.12080v1. Source: https://arxiv.org/abs/2203.12080. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/arxiv-2203.12080v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "BO potentials of H2 states of Pi, Delta and Phi symmetry to relative 1e-9 over 0.01-20 a0, most for the first time. With 2104.03174 these give the upper curves of the Werner band (C 1Pi_u - X) and the D, I, J states, the colours epic's H2 lines. Data tables are in the supplementary material.",
+          "keyResults": [
+            {
+              "locator": "Abstract; Sec. 4",
+              "statement": "BO energies of n Pi, Delta, Phi states of H2 at relative 1e-9 over 0.01-20 a0."
+            },
+            {
+              "locator": "Sec. 3",
+              "statement": "Angular factors for Kolos-Wolniewicz basis functions with Lambda = 1, 2, 3."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "Colours epic qou-zfe1: C 1Pi_u (Werner band) and D, I, J state curves; needs the supplementary data."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

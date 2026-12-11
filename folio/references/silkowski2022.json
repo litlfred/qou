@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "silkowski2022",
+  "library": {
+    "docId": "arxiv-2203.12080v1",
+    "dir": "library/arxiv-2203.12080v1",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Born-Oppenheimer potentials for $\\Pi$, $\\Delta$, and $\\Phi$ states of the hydrogen molecule",
+  "author": [
+    {
+      "family": "Siłkowski",
+      "given": "Michał"
+    },
+    {
+      "family": "Pachucki",
+      "given": "Krzysztof"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "container-title": "Molecular Physics",
+  "DOI": "10.1080/00268976.2022.2062471",
+  "URL": "https://arxiv.org/abs/2203.12080",
+  "note": "Ingested at library/arxiv-2203.12080v1/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-2203.12080v1/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

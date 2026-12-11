@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/nasa-tm-86889/nasa-tm-86889.pdf",
+  "sha256": "8529e1cfd63fdf01370265a67eb295e5be92218f14bb3c74476ba8f793bb969a",
+  "bytes": 572728,
+  "from": "https://ntrs.nasa.gov/citations/19850003824",
+  "retrieved": "2026-12-11T20:05:10Z",
+  "licence": {
+    "status": "stated",
+    "id": "US Government work; NTRS: Public Use Permitted"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

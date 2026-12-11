@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "ferrante1984tm",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 560,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/nasa-tm-86889/nasa-tm-86889.pdf"
+        },
+        "id": "ferrante1984tm",
+        "status": "unreviewed",
+        "note": "Examined: library/nasa-tm-86889. Source: https://ntrs.nasa.gov/citations/19850003824. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/nasa-tm-86889/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "The 1984 follow-up: the same UBER covers adhesion, chemisorption, cohesion and the H2+ molecular ion (Fig. 4, four systems on one scaled curve), and gives relations between surface and cohesive energy and predicted melting temperatures. Supports using one scaled curve for H2; no parameter is derived.",
+          "keyResults": [
+            {
+              "locator": "Fig. 4 and text",
+              "statement": "Scaled binding curves of H2+, Al-Zn adhesion, O chemisorption and Mo cohesion fall on one universal curve."
+            },
+            {
+              "locator": "Eq. (5), Fig. 5",
+              "statement": "Surface energy is proportional to cohesive energy, compared with experiment."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "UBER covering H2+ and cohesion on one scaled curve (Fig. 4): support for using one scaled curve in R14."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

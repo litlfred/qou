@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "levine-headgordon2020-natcommun",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "d578d5624c7c2cbd3454708414af42889937128b2cb16f6816794f995e9459be",
+  "file": "levine-headgordon2020-natcommun.pdf"
+ },
+ "provenance": {
+  "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "authors": "Daniel S. Levine1 & Martin Head-Gordon",
+  "arxiv": null,
+  "doi": "10.1038/s41467-020-18670-8"
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf",
+  "sha256": "ed8bf19ce23e32c788cfa0fb4720df69146d50ac945287a0a018fc25d051d799",
+  "bytes": 1333474,
+  "from": "https://arxiv.org/abs/physics/0508177",
+  "retrieved": "2026-12-11T20:05:10Z",
+  "licence": {
+    "status": "unknown"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

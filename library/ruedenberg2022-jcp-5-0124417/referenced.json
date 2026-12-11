@@ -1,0 +1,60 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei",
+    "version": "Accepted Manuscript",
+    "document_number": "doi:10.1063/5.0124417",
+    "date": "2022-11-09",
+    "publisher": "AIP Publishing (The Journal of Chemical Physics)"
+  },
+  "source": {
+    "file": "ruedenberg2022-jcp-5-0124417.pdf",
+    "sha256": "850f75f648e18ea99beb6a961e25ce6c7f9d4b737e1a40165c7690b2620403b6",
+    "bytes": 1630481,
+    "mtime": "2026-12-11T20:14:18Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Slide Number 1",
+      "page": 20
+    },
+    {
+      "level": 1,
+      "title": "Manuscript File",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "1",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "2",
+      "page": 19
+    },
+    {
+      "level": 1,
+      "title": "3",
+      "page": 20
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://doi.org/10.1063/5.0124417"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Copyright AIP Publishing; accepted manuscript. Fair use only (owner, 2026-12-04; coordinator brief 2026-12-11). Copy held in litlfred/qou-private."
+  }
+}
