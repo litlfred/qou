@@ -51,3 +51,9 @@ Targets are all still on open PRs (none of #11465/#11498/#11505/#11515/#11566 me
 - Fixed a main break from #12507 in HasseFractionalDividedPower (beta_reduce).
 - Branch `claude/project-thread-8ugy22`, pushed; ratchet-diff clean 9/9; KG PASS. PR waits on the owner's go-ahead (issue #12458 comment).
 - Next: ContinuationBoundary H1 could take Sondow's bound instead of the Γ strip bound (then mellin_kernel/norm_delta_le/gammaRatio/continuousOn_gammaRatio leave the convergence family); move delta_succ_sub_one/delta_zero/delta_neg_nat to Core.
+
+## Update 2026-12-11
+
+All 20 RH-thread PRs landed on main via merge train #11812 (2026-12-05). The two RH-thread debt branches (claude/rhs1-hasse-newton-core-1796429523, claude/rhs1-gamma-lattice-core-1796429523) are SUPERSEDED: main already carries the same moves and more (Core/NewtonDifference 947912edb0c; Core/GammaMonomial{Algebra,Reduction} 3618c7e6ca5, 3a8bc86c363, f946e312744; strangler hand-split 483a1670fc6). No PRs opened from them; branches kept, not to be merged.
+
+Current per-theorem debt on origin/main 82523a7fc5a: HasseConvergence 13 (was 26), CarlsonTheorem 16 (was 24), CarlsonReduction 0 (split, was 10), ZetaGrowth 7, ContinuationBoundary 6, PadicZetaKummer 6 (was 9), GammaMultiplication 11, SpectralLinearIndependence 5 (was 11), WeilPositivity 5 (was 9). Remaining work: the modules above.
