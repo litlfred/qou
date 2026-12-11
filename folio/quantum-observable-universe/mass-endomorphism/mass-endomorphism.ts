@@ -271,6 +271,7 @@ export default chapter({
         "binding-period-involution-statistic-proof",
         "binding-period-involution-statistic-degree",
         "binding-period-involution-statistic-small-n",
+        "binding-period-involution-statistic-hook-minimum",
         "content-genfun-palindromic",
         "content-genfun-palindromic-proof",
         "piece-a-hook-content-identity",

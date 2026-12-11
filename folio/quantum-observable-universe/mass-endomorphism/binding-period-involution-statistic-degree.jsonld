@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Degree of the involution statistic polynomial and the minimal total hook length",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic"
+    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic",
+    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic-hook-minimum"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic",
   "cites": [

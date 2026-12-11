@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic-hook-minimum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binding-period-involution-statistic-hook-minimum",
+  "kind": "proposition",
+  "title": "The minimal total hook length of a partition of $n$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic-small-n"
+  ],
+  "tags": [
+    "involution-statistic",
+    "hook-length",
+    "staircase-partition",
+    "young-diagram"
+  ],
+  "leanRef": "qou:QOU.MassTheory.InvolutionStatisticHookMinimum.involution_statistic_hook_minimum",
+  "text": "binding-period-involution-statistic-hook-minimum.md",
+  "provenance": "authored"
+}
