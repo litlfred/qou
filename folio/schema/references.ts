@@ -522,6 +522,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "webster-williamson2008-hh-soergel" },
   { id: "elias-williamson2016-soergel-calculus" },
   { id: "ginot-tradler-zeinalian2014-higher-hochschild" },
+  { id: "ben-zvi-brochier-jordan2018-integrating" },
+  { id: "ben-zvi-brochier-jordan2018-character-varieties" },
   { id: "ben-zvi-nadler2009-character-theory" },
   { id: "baez-hoffnung-walker2010-groupoidification" },
   { id: "ayala-francis-tanaka2017-stratified" },
@@ -3969,6 +3971,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
+  { id: "beggs-majid2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
@@ -4182,6 +4190,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ohtsuki-yokota2018" },
   { id: "ohtsuki2017-seven-crossings" },
   { id: "chen-zhu-twist-knots-ii-2023" },
+  // 2026-12-10: trace monoids, prefix lattices and the causal site (prop:trace-prefix-causal-site, rem:trace-monoid-braid-words).
+  { id: "cartier-foata1969" },
+  { id: "mazurkiewicz1977" },
+  { id: "diekert-rozenberg1995" },
+  { id: "elrifai-morton1994" },
+  { id: "diekert1990" },
+  { id: "birkhoff1937" },
+  { id: "nielsen-plotkin-winskel1981" },
+  { id: "johnstone2002" },
   // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
   { id: "landau1975" },
 ];

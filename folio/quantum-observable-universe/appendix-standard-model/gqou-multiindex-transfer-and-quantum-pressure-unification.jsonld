@@ -22,7 +22,9 @@
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
     "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
-    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification"

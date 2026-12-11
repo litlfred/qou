@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 85-dps proton-pinned evaluation of pre-Archimedean shared-A isobaric perturbation operator, unit-exact Cottingham+Foldy-Darwin Q_n(q_0), Wigner SU(4) |N-Z|(|N-Z|+4) vs (N-Z)^2 Casimir step, Lipkin-Nogami deformed gap smoothing, and zero-fit Hartree-Thomas-Fermi-Scott atomic electron rearrangement Delta B_e(Z) across 1,009 composite Q_beta^-, 2,542 bindings, and 1,051 Q_alpha emitters.
+# polynomial_q_not_applicable: 85-dps proton-pinned evaluation of pre-Archimedean shared-A isobaric perturbation operator, unit-exact Cottingham+Foldy-Darwin Q_n(q_0), |N-Z|(|N-Z|+4) = 4T(T+2) linear-kink term (not the SU(4) Casimir T(T+4)) vs (N-Z)^2 step, Lipkin-Nogami deformed gap smoothing, and zero-fit Hartree-Thomas-Fermi-Scott atomic electron rearrangement Delta B_e(Z) across 1,009 composite Q_beta^-, 2,542 bindings, and 1,051 Q_alpha emitters.
 """
 isobaric_qbeta_wigner_tfs_probe.py — Certified 85-dps (95-dps working precision), zero-float64
 evaluator for Wave-7 Accuracy & Derivation-Gap Assignment (`qou-w7a5`) backing Stage-`T2` Lean
@@ -718,7 +718,8 @@ def main() -> int:
             abs((cf - ci) + (c_cf - c_ci)),
         )
 
-        # Wigner SU(4) decomposition & step check:
+        # |N-Z|(|N-Z|+4) = 4T(T+2) decomposition & step check (labelled 'Wigner SU(4)' before
+        # 2026-12-11; the SU(4) Casimir of (T,0,0) is T(T+4) = |N-Z|(|N-Z|+8)/4):
         iso_i = na - za
         iso_f = (na - 1) - (za + 1)
         di = abs(iso_i)
@@ -1063,7 +1064,7 @@ def main() -> int:
         "selected = 'none'): pre-Archimedean shared-A isobaric perturbation operator, "
         "unit-exact Cottingham+Foldy-Darwin Q_n(q_0) = 0.782369 MeV, Hellmann-Feynman "
         "midpoint-deformation Nilsson difference, Lipkin-Nogami deformed gap smoothing, "
-        "Wigner SU(4) |N-Z|(|N-Z|+4) vs (N-Z)^2 Casimir ablation, and zero-fit "
+        "|N-Z|(|N-Z|+4) = 4T(T+2) linear-kink term (not the SU(4) Casimir T(T+4)) vs (N-Z)^2 ablation, and zero-fit "
         "Hartree-Thomas-Fermi-Scott atomic electron rearrangement Delta B_e(Z) across "
         "1,009 composite AME2020 beta^- transitions, 2,542 nuclear bindings, and 1,051 "
         "alpha emitters."
@@ -1168,13 +1169,13 @@ def main() -> int:
         else 0,
         1,
         0,
-        source="Pre-Archimedean shared-A Hellmann-Feynman Nilsson + OneDensity single-Yukawa + Cottingham Q_n(q_0) + Wigner SU(4) + Lipkin-Nogami + TFS Delta B_e(Z) across 1,009 AME2020 transitions",
+        source="Pre-Archimedean shared-A Hellmann-Feynman Nilsson + OneDensity single-Yukawa + Cottingham Q_n(q_0) + 4T(T+2) linear kink + Lipkin-Nogami + TFS Delta B_e(Z) across 1,009 AME2020 transitions",
     )
 
     out_path = wb.save()
 
     md_lines = [
-        "# Shared-`A` Isobaric Perturbation, Unit-Exact Cottingham `Q_n(q₀)`, Wigner `SU(4)` Symmetry Kink, Lipkin–Nogami Gap Smoothing, & Hartree–Thomas–Fermi–Scott Atomic Rearrangement (`qou-w7a5`)",
+        "# Shared-`A` Isobaric Perturbation, Unit-Exact Cottingham `Q_n(q₀)`, `4T(T+2)` Linear Symmetry Kink, Lipkin–Nogami Gap Smoothing, & Hartree–Thomas–Fermi–Scott Atomic Rearrangement (`qou-w7a5`)",
         "",
         "- **Backing Stage-`T2` Lean module:** `QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement` (`0 sorry`, `0` custom axioms, `0 [Field]`, `0` division `/`, `0 ℝ/ℂ`, `0 Matrix`, `0 Float`, `0` decimal literals).",
         "- **Precision & anti-fit protocol:** `95`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = \"none\"`, pre-registered in `PREREGISTRATION_isobaric_qbeta_wigner_tfs.md`).",
