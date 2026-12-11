@@ -63,11 +63,11 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.QBeta.WenzlWeight
 
-section RingForm
+/-! ## The level bracket (over any commutative ring) -/
+
+section LevelBracket
 
 variable {R : Type*} [CommRing R]
-
-/-! ## The level bracket -/
 
 /-- `[r]_Q = 1 + Q + ⋯ + Q^{r−1}`.
 
@@ -95,7 +95,7 @@ theorem one_sub_pow_eq_mul_levelBracket (r : ℕ) (Q : R) :
 noncomputable def wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
   schurPrincipal r Q mu * Ring.inverse (levelBracket r Q ^ mu.cells.card)
 
-end RingForm
+end LevelBracket
 
 variable {R : Type*} [Field R] {r : ℕ}
 

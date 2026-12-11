@@ -164,6 +164,39 @@ def h2o_Y(q):
     return cardano_real_root(*_h2o_cubic(1 / q ** 4))
 
 
+def hydride_angle_deg(q, n_bond, n_lone):
+    """Bond–bond angle (degrees) of AX_nE_m at lone/bond weight ratio q².
+
+    The closed forms above, for callers that weight bond 1 and lone q² (an
+    overall factor q times the table's bond q, lone q³: same stationary
+    point). AX₄E₀: arccos(−1/3); AX₃E₁: the NH₃ cubic; AX₂E₂: the H₂O
+    cubic. Other domain counts are not covered and raise.
+    """
+    if (n_bond, n_lone) == (4, 0):
+        return _deg(mp.acos(mpf(-1) / 3))
+    if (n_bond, n_lone) == (3, 1):
+        c, _ = nh3_c(q)
+        if not -1 < c < 0:
+            raise ValueError("closed-form NH3 root left (-1, 0)")
+        return _deg(mp.acos((3 * c ** 2 - 1) / 2))
+    if (n_bond, n_lone) == (2, 2):
+        X, _ = h2o_X(q)
+        if not 0 < X < 1:
+            raise ValueError("closed-form H2O root left (0, 1)")
+        return _deg(mp.acos(2 * X - 1))
+    raise ValueError(f"no closed form for AX{n_bond}E{n_lone}")
+
+
+def trigonal_angle_deg(rho):
+    """Planar AX₃ with weights (w₀, w, w), rho = w₀/w > 0: the angle between
+    the two equal domains (degrees). s = sin(angle/4) is the real root of
+    4ρ s³ + 2s² − 1 (the C₂H₄ cubic with q → ρ); ρ = 1 gives s = 1/2, 120°."""
+    s, _ = c2h4_s(rho)
+    if not 0 < s < 1:
+        raise ValueError("closed-form trigonal root left (0, 1)")
+    return _deg(4 * mp.asin(s))
+
+
 # analytic gradient conditions (used only to ASSERT the closed forms)
 def nh3_grad(q, theta):
     c, s = mp.cos(theta), mp.sin(theta)
