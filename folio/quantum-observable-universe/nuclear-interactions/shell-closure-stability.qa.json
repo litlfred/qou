@@ -957,6 +957,21 @@
         "severity": "major",
         "evidence": "shell_closure_stability_statement (ShellClosureStability.lean, new) proves an abstract dual lift with an arbitrary constraint predicate ok and the increment arithmetic of claim 2 (axioms standard). The step 'the cost splits as T^(Z) = iota_* T^(Z-1) + T_new, so the old block constraints are unchanged at step Z' (shell-closure-stability-proof.md, part 1) is asserted as a fact in the narrative, not stated in the statement, and is assumed in Lean by reusing the same ok on old blocks; nothing ties ok to the confinement SDP. Hidden hypothesis (rule 2).",
         "notes": "State in claim 1 that it is conditional on the cost splitting (old Wedderburn block constraints carry over unchanged under cabling) as well as on block domination, or cite where that splitting is proved; the Lean docstring should say the SDP is modelled by the abstract predicate."
+      },
+      {
+        "field_hash": {
+          "md": "c69cebd8f6ec",
+          "ts": "6387362b221b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:32:17.231Z",
+        "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
+        "evidence": "ShellClosureStability.lean:278-331 compiled, axioms standard. Claim 1 now states cost splitting (one constraint per block in u0,u_lambda; old block constraints reappear unchanged) = Lean's shared predicate ok with hypothesis hold, and block domination = hdom (ok b u0 0); u_lambda>=0 = hu; conclusion n*u0 <= sigma_next. Proof paragraph 1 names cost splitting as an assumption, not derived; closing sentence lists it. Claim 2 = second conjunct (nonneg increments hypothesised, strict peak -> rises with negative second difference). No hidden hypothesis left."
       }
     ],
     "proof-statement-integrity": [
@@ -1333,6 +1348,21 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "ShellClosureStability.lean:150 ShellClosureMonotone.dual_lift_shadow_le (u0Prev ≤ u0Next) and ElectronShell.lean:77 NobleGasMultiOperator.multi (μ ≥ 2) are class fields that encode the conclusions of shell_closure_terminality :248; sigma (:58) is free data, so the theorem is mul_le_mul_of_nonneg_left on assumed inputs."
+      },
+      {
+        "field_hash": {
+          "md": "c69cebd8f6ec",
+          "ts": "6387362b221b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:32:17.812Z",
+        "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
+        "evidence": "Dec-08 fail (class fields ShellClosureMonotone.dual_lift_shadow_le / NobleGasMultiOperator encoding the conclusion) no longer applies: lean.ref is shell_closure_stability_statement (ShellClosureStability.lean:308), which proves the dual lift from explicit hypotheses hold/hdom/hopt with no class carrying the conclusion."
       }
     ],
     "proof-no-trivial-skeleton": [
@@ -2743,6 +2773,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:37:13.008Z",
+  "updated_at": "2026-12-11T16:32:17.812Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
