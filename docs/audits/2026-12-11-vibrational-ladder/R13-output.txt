@@ -1,0 +1,5 @@
+N= 2 Hopf: x=0.209 pred 0.044 vs 1.994 miss +4478.9 % FAIL
+N= 3 electron word: x=0.313 pred 0.098 vs 1.994 miss +1935.0 % FAIL
+N= 5 dressed pe: x=0.522 pred 0.272 vs 1.994 miss +632.6 % FAIL
+N=10 two dressed atoms: x=1.043 pred 1.089 vs 1.994 miss +83.2 % FAIL
+N=12 pin offset c (fitted label): x=1.252 pred 1.568 vs 1.994 miss +27.2 % FAIL
