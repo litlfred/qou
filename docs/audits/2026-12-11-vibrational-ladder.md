@@ -118,3 +118,11 @@ delta(v) = v_D - v - sqrt(D0_obs(v)/(omega x)) for the R15 Morse ladder (Wang om
 - H2: delta from −0.453 to −0.186, spread 0.268 (rule < 0.10) FAIL; slope +0.044 per quantum, rising faster at high v.
 - D2: spread 0.199 FAIL; slope +0.033.
 - So R15 passes the one-number tests (x within 5 %) but its level spacing does not track the measured ladder level by level: the drift is the ~4.5 % omega error from the Wang curvature compounding plus a non-Morse shape at higher v. Information with Wang D_e in R19-output.txt.
+
+## Addendum L: R20, Morse range a = 1/a0 from the Herring-Flicker exchange law, QOU depth (preregistered, Carl tap 20:50Z)
+No Wang curve: range from the exact exchange decay e^(-2R), depth 4.50243 eV (Conditional), Morse family from the braid.
+- (i) omega x = 1/(2 mu) E_h (depth-free): H2 119.53 vs 117.67 from Komasa levels (+1.6 %), D2 59.79 vs 59.56 (+0.4 %) PASS (contaminated: 1/(2 mu) known in advance).
+- (ii) nu1: H2 3927.8 vs 4161.2 (−5.6 %), D2 2827.6 vs 2993.6 (−5.6 %) PASS.
+- (iii) VQD spread H2 0.326, D2 0.257 FAIL (same drift as R15).
+- Info: depth n = 1/x − 2 = 32.9 (H2), the same as R15's 32.5 reached through Wang. omega_e x_e/B_e not available (no r_e).
+- Status: candidate, Selected inputs (Herring-Flicker is standard QM, matched by exponent only); not adopted.
