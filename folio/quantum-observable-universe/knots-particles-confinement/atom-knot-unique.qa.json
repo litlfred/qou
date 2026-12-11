@@ -2403,6 +2403,43 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). The finding is unchanged at this head.",
         "notes": "Carried forward from the earlier agent review: Lean = structure extensionality (records with equal fields are equal). No braids and no isotopy. Proof: \"the Hecke relation σ² = hσ + 1 is a Reidemeister II move\" is false (RII is σσ⁻¹ = 1; the quadratic relation is a skein relation and changes link type). \"Same Hecke image ⇒ braid-equivalent\" needs B_n → H_n(q) faithful, which is unproved (open for n ≥ 4). RII/RIII/far commutation are braid relat"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "7d0815defd12",
+          "lean": "b592cec9c331",
+          "lean_statement": "617909b0248f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-A",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:37.187Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref markov_trace_eq_of_hecke_image_eq (atom-knot-unique.lean:86) takes '(τ : Hecke K q qi n →ₗ[K] K)' arbitrary and hypothesis 'heckeRep β₁ = heckeRep β₂'; proof is 'unfold braidTrace; rw [h]' (l.90) — congruence of function application. Only heckeRep (l.71) is real content. The narrative concludes 'tr_M(β̂1) = tr_M(β̂2)' for the Markov trace of the closures; the Lean has no Ocneanu/Markov trace, no Markov property, and (docstring l.43-44) omits the writhe normalisation, which depends on the exponent sum, not on the Hecke image alone in the Lean.",
+        "notes": "Smallest fix: either narrow the statement to 'every linear functional on H_n(q) (e.g. the unnormalised Ocneanu trace) composed with B_n→H_n(q) agrees on braids with equal Hecke image', or in Lean instantiate τ with the repo's Ocneanu trace (jones-markov-trace.lean) and add a lemma that equal Hecke images give equal exponent sum (via the one-dimensional rep σ_i ↦ q, q not a root of unity) so the writhe-normalised trace agrees."
+      },
+      {
+        "field_hash": {
+          "md": "cc3d410e22ab",
+          "ts": "2bd5af8ee979",
+          "lean": "ceb54b8037ce",
+          "lean_statement": "7a3a927db680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:41.435Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "lean.ref atom_knot_unique_markov (atom-knot-unique.lean:161) proves, for q*qi=1 and q not a root of unity (hq: qUnit^k=1 -> k=0), and any MarkovTraceFamily T, that heckeRep b1 = heckeRep b2 implies 'exponentSum n b1 = exponentSum n b2', equal T.tr, and equal normalisedMarkovTrace d*c^e*tr for all d,c. Exponent-sum equality is real content: algebra character heckeChar (sigma_i -> q) with heckeChar_heckeRep = q^e(beta) (l.118) and injectivity of k -> q^k. heckeRep descends from verified Artin relators (l.56). Matches .md statement (generic q, equal Hecke image => equal e and equal writhe-normalised tr_M; isotopy disclaimed). prf narrative argues the same three steps. Compiled with scripts/lean-verify-siblings.sh: pass, no sorry/axiom.",
+        "notes": "Minor: atom-knot-unique.ts has no proofs:[\"prf:atom-knot-unique\"] although the proof block exists; the dead structure-ext theorem AtomKnot.unique_up_to_markov (l.21) still sits in the file."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -4771,6 +4808,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T16:07:04.000Z",
+  "updated_at": "2026-12-08T00:38:41.435Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

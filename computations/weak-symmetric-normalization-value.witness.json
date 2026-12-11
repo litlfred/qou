@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-21T04:37:52.219470+00:00",
-  "commitSha": "2f9ef58d2792aa97b41d03bd00bd30c583911694",
+  "computedAt": "2026-12-10T19:47:06.488183+00:00",
+  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
   "assertions": [
     {
       "name": "symbolic_factorisation_exact",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "weak-symmetric-normalization-value",
   "scriptFile": "weak_symmetric_normalization_value.py",
-  "scriptHash": "fea4da57e416",
-  "scriptCommitSha": "4f516bc30eb22e00538a8a03ec123551063177f1",
+  "scriptHash": "9cbab8fe31a2",
+  "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -38,8 +38,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

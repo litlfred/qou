@@ -1,8 +1,8 @@
-**Scope.** The displayed product is how the model mass ratio is defined. The construction is the one used for the [kaon-to-pion ratio](#prop:meson-kaon-pion-hecke-seifert), with the torus knot $T(2,5)$ replaced by $T(2,7)$. A definition has nothing to prove. What is proved here is the evaluation of its two factors in closed form,
+**Scope.** The displayed product is a definition, so what is proved is the evaluation of its two factors in closed form,
 $$
-  \frac{\mathfrak m_X}{\mathfrak m_\pi} = \frac{225}{49}\,\bigl(q^7 - q^{-7}\bigr) = \frac{225}{49}\,h\,[7]_q, \qquad h = q - q^{-1},
+  \frac{\mathfrak m_X}{\mathfrak m_\pi} = \frac{225}{49}\,\bigl(q^7 - q^{-7}\bigr) = \frac{225}{49}\,h\,[7]_q, \qquad h = q - q^{-1}.
 $$
-over any field in which $2$, $3$ and $7$ are invertible. As in the kaon case, $V_S(T(2,n))$ is taken to be proportional to the Seifert Euler number $e(n) = 1 - \tfrac12 - \tfrac1n$ of the torus-knot complement. Only the ratio of two volumes enters, so the constant of proportionality drops out. Which measured meson the ratio describes is not part of this proof.
+The construction is the one used for the [kaon-to-pion ratio](#prop:meson-kaon-pion-hecke-seifert), with the torus knot $T(2,5)$ replaced by $T(2,7)$. Which measured meson the ratio describes is not part of this proof.
 
 The idea is that both factors are rigid. The Hecke factor is a character value, and it is fixed by the two eigenvalues that the quadratic relation allows. The Seifert factor is a ratio of two rational numbers, each read off from the two exceptional fibres of $T(2,n)$, of orders $2$ and $n$.
 
@@ -10,7 +10,7 @@ The idea is that both factors are rigid. The Hecke factor is a character value, 
 $$
   \chi^{(2,1)}(\sigma_1^n) = q^n + (-q^{-1})^n .
 $$
-For odd $n$ we have $(-q^{-1})^n = -q^{-n}$. At $n = 7$ this gives $\chi^{(2,1)}(\sigma_1^7) = q^7 - q^{-7}$. Factoring out $q - q^{-1}$ leaves the balanced sum $q^6 + q^4 + \cdots + q^{-6} = [7]_q$, so the character is $h\,[7]_q$.
+For odd $n$, $(-q^{-1})^n = -q^{-n}$. At $n = 7$ this gives $\chi^{(2,1)}(\sigma_1^7) = q^7 - q^{-7}$. Factoring out $q - q^{-1}$ leaves the balanced sum $q^6 + q^4 + \cdots + q^{-6} = [7]_q$, so the character is $h\,[7]_q$.
 
 **The Seifert factor.** The complement of $T(2,n)$ is Seifert fibred with two exceptional fibres, of orders $2$ and $n$. Its Euler number is $e(n) = 1 - \tfrac12 - \tfrac1n = \tfrac{n-2}{2n}$. So $e(3) = \tfrac16$ and $e(7) = \tfrac{5}{14}$, and
 $$

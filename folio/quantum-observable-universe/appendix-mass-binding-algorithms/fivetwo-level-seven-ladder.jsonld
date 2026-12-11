@@ -24,7 +24,7 @@
     "quadratic-residues",
     "dilogarithm"
   ],
-  "leanRef": "qou:FiveTwoLevelSevenLadder.sum_of_numerators",
+  "leanRef": "qou:FiveTwoLevelSevenLadder.level_seven_ladder",
   "text": "fivetwo-level-seven-ladder.md",
   "provenance": "authored"
 }

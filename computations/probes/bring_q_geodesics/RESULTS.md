@@ -56,3 +56,36 @@ arithmetic only (sympy over ℚ(√5) and ℤ[q^{±1/2}]); no measured value ent
 - Open: a quantum trace for the closed surface (e.g. through the Kauffman bracket skein algebra of the
   closed surface) and whether the braid action of `bring_surface_braids` acts on these
   quantum traces by quantum cluster mutations (expected from Chekhov–Fock, not checked here).
+
+## Follow-up: the Podleś sphere (owner, 2026-12-07 16:23Z: *"There is a quantum sphere like Poldes or something"*)
+
+Exploratory, not preregistered. `fairlie_casimir.py`, output `fairlie_casimir_out.txt`. Exact.
+
+Corpus first: `docs/audits/2026-12-07-podles-bring-galois-connection.md` (O_q(SU(2)) is strongly
+graded over S²_q at every unit q, Lean `PodlesStrongGrading`; the icosahedral A₅ survives only at
+q = ±1) and `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` (Podleś spinors
+F 1 ⊕ F(−1), Lean `PodlesSpinorModule`, `PodlesSpinorDirac`).
+
+Literature: Bullock–Przytycki, *Multiplicative structure of Kauffman bracket skein module
+quantizations*, Proc. AMS 128 (2000) ([math/9902117](https://arxiv.org/abs/math/9902117)): the skein
+algebra of the punctured torus is the cyclically symmetric algebra U′_q(so₃) (Fairlie, Gavrilik–Klimyk).
+Koornwinder, *Askey–Wilson polynomials as zonal spherical functions on the SU(2) quantum group*,
+SIAM J. Math. Anal. 24 (1993) (and Noumi–Mimachi): Askey–Wilson polynomials are the spherical
+functions for Podleś spheres, realised through coideal subalgebras of U_q(sl₂).
+
+Findings (exact):
+
+4. **U′_q(so₃) relations.** The three Farey quantum traces of Bring's systole torus satisfy
+   q^{−1/2} T_ab T_bc − q^{1/2} T_bc T_ab = (q^{−1} − q) T_ca, and cyclically (residual 0).
+5. **Casimir = quantum boundary.** The element
+   Ω = −q^{−1/2} T_ab T_bc T_ca + q^{−1} T_ab² + q T_bc² + q^{−1} T_ca²
+   is central and equals [2]_q − (M̂ + M̂⁻¹), with M̂ the Weyl monomial [2,2,2] (the quantum boundary
+   multiplier). At q = 1 this is the classical Fricke identity, and for Bring M̂ ↦ m with
+   m² − (648 + 1050φ) m + 1 = 0. So Bring's systole torus gives a representation of U′_q(so₃) whose
+   Casimir is fixed by Bring's boundary trace, 648 + 1050φ.
+
+What is and is not shown: (4)–(5) are proved here by exact computation. The step from U′_q(so₃) to
+the Podleś sphere is **cited, not checked**: U′_q(so₃) is a coideal subalgebra of U_q(sl₂), and the
+coideal route is how Podleś spheres and their Askey–Wilson spherical functions arise (Koornwinder,
+Noumi–Mimachi). Which Podleś sphere (which parameter) corresponds to this coideal is not settled
+here. No identification with the Podleś Dirac operator of the corpus is claimed.

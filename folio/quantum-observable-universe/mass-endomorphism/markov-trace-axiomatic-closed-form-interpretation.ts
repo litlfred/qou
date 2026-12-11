@@ -16,9 +16,8 @@ export default remark({
     "prop:categorical-mass-markov",
     "def:atomic-mass-gb-nf",
     "prop:markov-trace-antipode-polynomial-symmetry",
-    "prop:mass-coefficient-shadow-price",
+    "conj:mass-coefficient-shadow-price",
     "def:markov-axiom-recursive-ascent",
   ],
   cites: ["jones1987", "kassel1995", "wenzl1988", "codata2022"],
-  authorNotes: [],
 });

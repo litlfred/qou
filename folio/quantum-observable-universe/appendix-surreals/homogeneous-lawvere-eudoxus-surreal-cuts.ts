@@ -13,7 +13,7 @@ export default theorem({
     "conway-normal-form",
   ],
   lean: {
-    ref: "qou:QOU.Core.HomogeneousLawvereEudoxusSurreal.ConwayLaurent.surreal_cut_separates_while_o1_quotient_collapses",
+    ref: "qou:QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts",
     validation: "leanok",
   },
   uses: [

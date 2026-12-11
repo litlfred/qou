@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:assembly-projector-exists",
   title: "Existence of the symmetric-block assembly projector",
   lean: {
-    ref: "qou:QOU.Molecular.symmetric_assembly_projector_exists",
+    ref: "qou:QOU.Molecular.symmetric_assembly_projector_idempotent",
     validation: "not_checked",
   },
   uses: ["def:molecular-assembly-projector"],

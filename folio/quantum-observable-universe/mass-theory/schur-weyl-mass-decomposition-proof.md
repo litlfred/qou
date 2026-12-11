@@ -1,13 +1,3 @@
-**Scope.** This proof establishes the decomposition with the weights
-
-$$
-w_\lambda(q) \;=\; \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,3A}}
-\;=\; \frac{\prod_{x \in \lambda} [2 + c(x)]_q}{[2]_q^{\,3A}\; H_q(\lambda)},
-\qquad H_q(\lambda) = \prod_{x \in \lambda} [h(x)]_q ,
-$$
-
-where $s_\lambda(q, q^{-1})$ is the Schur polynomial in the two variables $q, q^{-1}$, $c(x)$ and $h(x)$ are the content and the hook length of the cell $x$, and $[m]_q = (q^m - q^{-m})/(q - q^{-1})$. The $q$-hook product appears in the denominator only after the hook-content formula has been applied, and it comes together with the content product and the normalisation $[2]_q^{-3A}$. The claims about the additive approximation, the size of the binding drift, and the physical reading of individual partitions are not proved here.
-
 The idea is to realise the Markov trace as a normalised quantum trace on $V^{\otimes n}$, with $V$ two-dimensional. Quantum Schur–Weyl duality then splits $V^{\otimes n}$ into pieces $V(\lambda) \otimes S^\lambda$. On each piece the quantum trace factors as the $q$-dimension of $V(\lambda)$ times the Specht character, and the $q$-dimension is a Schur polynomial.
 
 **Step 1: a quantum-trace model of $\mathrm{tr}_M$.** Let $V = K e_1 \oplus K e_2$ with $K = \mathbb{Q}(q)$, and let $\check R$ act on $V \otimes V$ by
@@ -50,6 +40,6 @@ $$
 
 where partitions with three or more rows contribute nothing, because a Schur polynomial in two variables vanishes on them.
 
-**Step 3: the hook form.** The hook-content formula \cite{macdonald1995}, written with balanced $q$-integers, gives $s_\lambda(q, q^{-1}) = \prod_{x\in\lambda}[2 + c(x)]_q / [h(x)]_q$. This produces the $q$-hook product $H_q(\lambda)$ in the denominator. Setting $n = 3A$ and $x = \mathcal{A}$, the [atomic braid](#def:atomic-braid), gives the decomposition displayed in the scope.
+**Step 3: the hook form.** The hook-content formula \cite{macdonald1995}, written with balanced $q$-integers, gives $s_\lambda(q, q^{-1}) = \prod_{x\in\lambda}[2 + c(x)]_q / [h(x)]_q$. This produces the $q$-hook product $H_q(\lambda)$ in the denominator. Setting $n = 3A$ and $x = \mathcal{A}$, the [atomic braid](#def:atomic-braid), gives the decomposition of the statement, with both forms of the weight $w_\lambda$. The $q$-hook product enters the denominator only through this formula, together with the content product and the normalisation $[2]_q^{-3A}$.
 
-**Check at $A = 1$.** The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ we get $\mathrm{tr}_M(1) = ([4]_q + 2[2]_q)/[2]_q^3 = 1$. Also $\mathrm{tr}_M(\sigma_1) = (q[4]_q + [2]_q(q - q^{-1}))/[2]_q^3 = (q^2+1)^2/[2]_q^3 = z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$. ∎
+**Check at $A = 1$.** The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ it follows that $\mathrm{tr}_M(1) = ([4]_q + 2[2]_q)/[2]_q^3 = 1$. Also $\mathrm{tr}_M(\sigma_1) = (q[4]_q + [2]_q(q - q^{-1}))/[2]_q^3 = (q^2+1)^2/[2]_q^3 = z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$. ∎

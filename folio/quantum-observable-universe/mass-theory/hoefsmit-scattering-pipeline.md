@@ -13,7 +13,7 @@ $$
   \mathfrak{m}
 $$
 
-*Stage 1 (Hoefsmit). Each crossing $\sigma_i$ acts on the Wedderburn--Artin block $\rho_\lambda$ via the Hoefsmit seminormal matrix. The scattering amplitude from tableau state $T$ to state $T'$ under crossing $\sigma_i$ is:*
+*Stage 1 (Hoefsmit). On the Specht module carrier $S_\lambda$ with Young seminormal basis vectors $v_T$ — written in the scattering-amplitude reading via :refterm[categorical bra–ket notation]{#categorical-bra-ket} as $\lvert T\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, S_\lambda)$ paired with the Frobenius-curried dual functional $\langle T'\rvert$ so that $\langle T' \mid \sigma_i \mid T \rangle = \langle v_{T'}, \rho_\lambda(\sigma_i) v_T \rangle_F$ — each crossing $\sigma_i$ acts on the Wedderburn--Artin block $\rho_\lambda$ via the Hoefsmit seminormal matrix. The scattering amplitude from tableau state $T$ to state $T'$ under crossing $\sigma_i$ is:*
 
 $$
   W_{T \to T'} = \langle T' \mid \sigma_i \mid T \rangle

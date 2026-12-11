@@ -1,15 +1,15 @@
+**Scope.** The identification of the principal parts below with the stratum residues
+of [the Gröbner–Shirshov residue spectral sum](#prop:gb-residue-spectral-sum) in its
+formal reading, where they carry the quantum dilogarithm $\Phi_q$ and a formal Cauchy
+kernel, is not proved here; its [proton instance](#conj:gs-archimedean-agreement-residue)
+is a conjecture.
+
 The two constructions agree because they are two ways of writing out one rational
 function. The Markov trace of a fixed braid word is an element of $\mathbb{Q}(u)$,
 $u = q^{1/2}$. The Habiro side expands its numerator in the cyclotomic basis
 $(u;u)_m$. The residue side splits the same function into its polynomial part and its
 principal parts at its poles. Both are exact identities in $\mathbb{Q}(u)$, so they
-remain equal after evaluation at any $u_0$ that is not a pole. This proof covers the
-residue spectral sum in this Mittag-Leffler form, which is how it is evaluated in the
-numerical comparison. It does not cover the formal reading of
-[the Gröbner–Shirshov residue spectral sum](#prop:gb-residue-spectral-sum), where the
-stratum residues carry the quantum dilogarithm $\Phi_q$ and a formal Cauchy kernel.
-Identifying those residues with the principal parts below is not proved here, and
-neither is the [proton instance](#conj:gs-archimedean-agreement-residue).
+remain equal after evaluation at any $u_0$ that is not a pole.
 
 **Step 1: the trace is a rational function with known poles.** Fix $T_w \in H_n(q)$.
 By [the pole structure of the mass trace](#prop:full-pole-structure-mass-trace), which

@@ -29,7 +29,7 @@
     "gamma-gamma-bond",
     "binding"
   ],
-  "leanRef": "qou:QOU.LightNucleiBond.bond_into_proton",
+  "leanRef": "qou:QOU.LightNucleiBond.light_nuclei_a2_bond_tail",
   "text": "light-nuclei-a2-bond-tail.md",
   "leanSource": "light-nuclei-a2-bond-tail.lean",
   "provenance": "authored"

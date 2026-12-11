@@ -39,9 +39,6 @@ export default chapter({
       blocks: [
         "particle-conjectures-intro",
         "higgs-t28",
-        "s5-equivariant-torus-knots",
-        "s5-equivariant-torus-knots-table-data",
-        "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
@@ -122,13 +119,14 @@ export default chapter({
     // accuracy dashboard... conditonallity should be clear". One conjecture per hypothesis
     // behind a Conditional row of the accuracy scorecard; each row links here.
     section({
-      title: "Hypotheses behind the conditional predictions",
+      title: "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry",
       label: "sec:conditional-prediction-hypotheses",
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
         "layer-spacing-law",
         "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
         "fold-level-ladder-how-it-fits",
         "edge-share-markov-power-uncapped",
         "one-cell-edge-share-rule",
@@ -140,8 +138,17 @@ export default chapter({
         "one-nuclear-density",
         "watson-fcc-thomson-blob-coulomb",
         "fcc-discrete-poisson-coulomb",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles",
+      label: "sec:conditional-hypotheses-electroweak-nine-strand",
+      blocks: [
+        "conditional-hypotheses-ew-nine-strand-intro",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
+        "electroweak-vev-tree-factor-pointer",
+        "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
@@ -150,12 +157,15 @@ export default chapter({
         "tritium-mirror-coulomb-closure",
         "nine-strand-electron-anchor",
         "three-strand-port-cap",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      label: "sec:conditional-hypotheses-ports-beta-leptons",
+      blocks: [
+        "conditional-hypotheses-ports-beta-leptons-intro",
         "linear-spectral-measure",
         "per-nucleon-port-budget",
-        "uniform-sphere-fcc-charge",
-        "alpha-preformation-unity",
-        "ruled-trace-deuteron-bond",
-        "colour-fidelity-bond-premise",
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "strong-charge-symmetric",
@@ -168,6 +178,17 @@ export default chapter({
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
         "muon-lepton-relation",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts",
+      label: "sec:conditional-hypotheses-isospin-deuteron-radiative",
+      blocks: [
+        "conditional-hypotheses-isospin-deuteron-radiative-intro",
+        "type-b-higgs-pole-split-conjecture",
+        "borromean-diquark-quadrupole-split-conjecture",
+        "cabibbo-flavor-breaking-and-exchange-moment-conjecture",
+        "cottingham-np-split-conjecture",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",
@@ -176,6 +197,9 @@ export default chapter({
         "uniform-sphere-fcc-charge",
         "alpha-preformation-unity",
         "neutron-outer-radiative-dressing",
+        "beta-transfer-matrix-per-quark-scale",
+        "fcc-gamow-teller-halflife-selection",
+        "inner-gamma-w-radiative-box-beta-shift-conjecture",
       ],
     }),
     section({
@@ -187,7 +211,6 @@ export default chapter({
         "feynman-qou-comparison-table2-data",
         "feynman-qou-comparison-table1-data",
         "neutron-proton-mass-splitting",
-        "neutron-proton-mass-splitting-proof",
         "neutron-proton-mass-splitting-comparison",
         "photon-channel-wedderburn-chain",
         "mass-formula-validation",
@@ -211,6 +234,13 @@ export default chapter({
         "dressed-quark-numerology-at-q0",
         // Phase 7 orphan reconnection (2026-05-25):
         "m-tau-knot-prediction",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-proof",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
+        "coupled-qou-beyond-sm-predictive-system",
+        "coupled-qou-beyond-sm-predictive-system-proof",
+        "coupled-qou-beyond-sm-predictive-system-comparison",
       ],
     }),
     section({
@@ -263,7 +293,6 @@ export default chapter({
         "half-life-as-q-probe",
         "finiteness-bound-interpretation",
         "tritium-decay-knot-equation",
-        "tritium-qvalue-audit",
       ],
     }),
     section({
@@ -350,40 +379,47 @@ export default chapter({
         "sdp-regime-switch-table-data",
         "sdp-regime-switch-interpretation",
         "alpha-decay-gamow-tunneling",
+        "row2-coulson-bent-and-bcs-alpha-preformation",
+        "row2-coulson-bent-and-bcs-alpha-preformation-proof",
+        "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
+        "surface-symmetry-skin-and-alpha-quartet",
+        "surface-symmetry-skin-and-alpha-quartet-proof",
+        "surface-symmetry-skin-and-alpha-quartet-hypothesis",
+        "surface-symmetry-skin-and-alpha-quartet-comparison",
       ],
     }),
 
     // ── Strangelet stability ─────────────────────────────────────────────
-    // Three subsections: (1) why strange matter binds harder,
-    // (2) what happens at extreme density, (3) how to observe it.
     section({
-      title: "Strangelet Stability and Deconfinement",
+      title: "Strangelet crossing energy and Hopf-diquark deconfinement",
       label: "sec:strangelet-stability",
       blocks: [
         "strangelet-intro",
-
-        // — Why strange matter binds harder (and why it's not the ground state)
         "crossing-energy-decomposition",
+        "crossing-energy-decomposition-proof",
         "strangelet-crossing-energy",
         "strangelet-crossing-energy-proof",
+        "strangelet-quark-charges",
         "strangelet-witten-stability",
-
-        // — Phase diagram: deconfinement, CFL, equation of state
         "deconfinement-golden-threshold",
         "hopf-diquark",
         "hopf-diquark-remark",
         "hopf-diquark-physical",
         "hopf-diquark-crossing-energy",
+      ],
+    }),
+    section({
+      title: "Colour-flavour-locked equation of state and neutron-star signatures",
+      label: "sec:strangelet-cfl-eos-signatures",
+      blocks: [
+        "strangelet-cfl-eos-signatures-intro",
         "borromean-hopf-energy-crossover",
-        "borromean-hopf-energy-crossover-proof",
         "borromean-hopf-energy-crossover-factor-250",
         "color-superconductivity-borromean",
         "eos-borromean-cfl",
         "eos-borromean-cfl-proof",
         "eos-borromean-cfl-comparison",
         "eos-borromean-cfl-table-data",
-
-        // — Observable signatures
         "cfl-neutron-star-observables",
         "strangelet-merger-signature",
         "strangelet-double-beta",
@@ -449,6 +485,7 @@ export default chapter({
         "substrate-telescope",
         "lattice-layout",
         "crystal-photon-collision-invariant",
+        "crystal-photon-collision-invariant-proof",
         "magnetic-friction",
         "crystal-resonance-data",
         "crystal-resonance-planned",
@@ -483,7 +520,6 @@ export default chapter({
         "einstein-nonsymmetric-metric-comparison",
         "time-reversal-energy-barrier",
         "virtual-particles-exceptional-divisor",
-        "virtual-subword",
         "virtual-subword-remark",
         "vacuum-polarization-virtual-pairs",
         // Detangler R3 (2026-05-23): 6-row QFT-to-QOU dictionary
@@ -498,15 +534,13 @@ export default chapter({
 
     // ── Non-comm probability framework (broadly useful, resolves #649) ─
     section({
-      title:
-        "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit",
+      title: "Markov-trace GNS subfactor and centred Hecke variance",
       label: "sec:non-comm-probability-q-clt",
       blocks: [
         "non-comm-probability-intro",
         "algebraic-gns-embedding",
         "algebraic-gns-embedding-proof",
         "algebraic-gns-embedding-interpretation",
-        "algebraic-gns-embedding-cfs-consequence",
         "non-commutative-probability-dictionary",
         "non-commutative-probability-dictionary-table-data",
         "q-plancherel-asymptotic-skeleton",
@@ -515,20 +549,20 @@ export default chapter({
         "centered-hecke-variance-positive-table-data",
         "centered-hecke-variance-positive-proof",
         "centered-hecke-variance-positive-comparison",
+      ],
+    }),
+    section({
+      title: "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures",
+      label: "sec:macroscopic-washout-transcendence-signatures",
+      renamedFrom: ["sec:transcendence-signatures"],
+      blocks: [
+        "macroscopic-washout-transcendence-intro",
         "archimedean-macroscopic-washout",
         "brane-tower-q-laplacian-decay",
         "brane-tower-q-laplacian-decay-interpretation",
         "brane-tower-q-laplacian-decay-proof",
         "brane-tower-q-laplacian-decay-comparison",
         "cfs-comparison-summary",
-      ],
-    }),
-
-    // ── Transcendence falsifiability signatures ──────────────────────
-    section({
-      title: "Transcendence Falsifiability Signatures",
-      label: "sec:transcendence-signatures",
-      blocks: [
         "transcendence-signatures-intro",
         "observables-algebraic-independence",
       ],

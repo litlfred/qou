@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kutzelnigg1984",
+  "type": "article-journal",
+  "title": "Chemical Bonding in Higher Main Group Elements",
+  "author": [
+    {
+      "family": "Kutzelnigg",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "Angewandte Chemie International Edition in English",
+  "volume": "23",
+  "issue": "4",
+  "page": "272-295",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "DOI": "10.1002/anie.198402721",
+  "URL": "https://doi.org/10.1002/anie.198402721",
+  "note": "CrossRef-verified DOI 10.1002/anie.198402721. Establishes the inner p-core Pauli orthogonalization mechanism separating row-2 isovalent sp^3 hybridization (nodeless 2p) from row-3+ pure-p orthogonal valence bonding with perturbative residual s-mixing."
+}

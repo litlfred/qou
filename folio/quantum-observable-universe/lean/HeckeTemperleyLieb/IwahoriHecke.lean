@@ -53,18 +53,18 @@ namespace IwahoriHecke
 
 variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
-noncomputable instance : Ring (IwahoriHecke K q n) :=
+instance : Ring (IwahoriHecke K q n) :=
   inferInstanceAs (Ring (RingQuot (HeckeRel K q n)))
 
-noncomputable instance : Algebra K (IwahoriHecke K q n) :=
+instance : Algebra K (IwahoriHecke K q n) :=
   inferInstanceAs (Algebra K (RingQuot (HeckeRel K q n)))
 
 /-- The canonical algebra map from the free algebra onto `H`. -/
-noncomputable def mk : FreeAlgebra K (Fin n) →ₐ[K] IwahoriHecke K q n :=
+def mk : FreeAlgebra K (Fin n) →ₐ[K] IwahoriHecke K q n :=
   RingQuot.mkAlgHom K (HeckeRel K q n)
 
 /-- The generator `σ_i ∈ H`. -/
-noncomputable def σ (i : Fin n) : IwahoriHecke K q n := mk K q n (ι K i)
+def σ (i : Fin n) : IwahoriHecke K q n := mk K q n (ι K i)
 
 /-- **The quadratic relation holds in `H` (sorry-free):**
     `σ_i² = (q - 1)·σ_i + q`. -/
@@ -104,7 +104,7 @@ variable [Invertible q]
 
 /-- The explicit inverse of a generator: `σ_i⁻¹ = q⁻¹·(σ_i - (q-1))`,
     read off the quadratic relation `σ_i(σ_i - (q-1)) = q`. -/
-noncomputable def σInv (i : Fin n) : IwahoriHecke K q n :=
+def σInv (i : Fin n) : IwahoriHecke K q n :=
   ⅟q • (σ K q n i - (q - 1) • 1)
 
 /-- `σ_i · σ_i⁻¹ = 1` when `q` is invertible (sorry-free). -/
@@ -124,7 +124,7 @@ theorem σInv_mul_σ (i : Fin n) :
 /-- **The generators are units (sorry-free).**  When `q` is invertible
     each `σ_i` is a unit of `H_n(q)` with inverse `σInv`; hence the braid
     group maps into `H_n(q)ˣ` (the Hecke representation of braids). -/
-noncomputable def σUnit (i : Fin n) : (IwahoriHecke K q n)ˣ where
+def σUnit (i : Fin n) : (IwahoriHecke K q n)ˣ where
   val := σ K q n i
   inv := σInv K q n i
   val_inv := σ_mul_σInv K q n i

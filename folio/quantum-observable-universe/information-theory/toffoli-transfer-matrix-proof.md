@@ -1,58 +1,64 @@
-The idea is that a target flip changes only the crossings that involve the target strand. The control–control crossing is the same before and after the flip, so it drops out of the difference and survives only as a prefactor; that prefactor still depends on the control types, which is why the three control pairs give three different amplitudes. The values of the crossing coefficients $(c, d)$ for the mixed and all-neutron control pairs in item 1, the even-sector product behind $P_{6,6}$ in item 6, and the decimals of item 2 are taken from the crossing-coefficient assignment and are not recomputed here.
+The amplitudes are read off the traced volumes of the two generators. Every crossing coefficient has $c = 1$, and the strand types enter only through $d \in \{0, -\hbar_\times/2, -\hbar_\times\}$, with $\hbar_\times = q - q^{-1}$. A target flip changes the type of each crossing that involves the target strand, and each such change moves $d$ by $\pm\hbar_\times/2$. Every difference in the $1$-jet formula is therefore a multiple of $\hbar_\times$, which gives the factor $(q-1)$ and the classical limit. The traced volumes that multiply these differences still depend on the control types, which is why the three control pairs give three different amplitudes.
 
-On $3$ strands, the chain reduction ([transfer matrix product](#prop:skein-polynomial-transfer-matrix)) produces two generators $\sigma_0, \sigma_1$ with traced volumes $\hat{V}_0(q), \hat{V}_1(q)$.
-
-**Single-crossing type-blindness (key lemma).**
-Generator $\sigma_1$ contains one crossing (strand $1$ with strand $2$). The traced volume is $\hat{V}_1 = z \cdot c + d$, where $(c, d)$ depends on the crossing type. Direct computation yields:
+**Traced volumes (item 1).** On $3$ strands the chain reduction ([transfer matrix product](#prop:skein-polynomial-transfer-matrix)) produces two generators. Generator $\sigma_1$ carries the single crossing of strands $2$ and $3$, with [crossing coefficients](#def:chebyshev-torus-coefficients) $(c_{23}, d_{23})$, so $\hat V_1 = zc_{23} + d_{23}$, and $c_{23} = 1$ with $d_{23}$ given by the crossing type of strands $2$ and $3$ as in the table of item 1. Generator $\sigma_0$ carries the crossings of strand $1$ with strands $2$ and $3$. Its chain element is $(\sigma_0 + d_{12})(\sigma_0 + d_{13})$, and the quadratic relation $\sigma_0^2 = \hbar_\times\sigma_0 + 1$ reduces it to $a_0\sigma_0 + b_0$ with
 
 $$
-  \hat{V}_1^{(\mathrm{pp})} = z \cdot 1 + 0 = z
+  a_0 = \hbar_\times + d_{12} + d_{13}, \qquad b_0 = 1 + d_{12}\,d_{13},
 $$
 
-$$
-  \hat{V}_1^{(\mathrm{mix})}
-  = z \cdot 1 - \tfrac{q - q^{-1}}{2}
-  = z - \tfrac{q - q^{-1}}{2}
-$$
+so $\hat V_0 = z a_0 + b_0$. With two generators the $1$-jet formula of the statement reads
 
 $$
-  \hat{V}_1^{(\mathrm{nn})}
-  = z \cdot 1 - (q - q^{-1})
-  = z - (q - q^{-1})
+  P_{\mathrm{flip}} = \hat V_1^{\mathrm{par}}\,\Delta_0 + \hat V_0^{\mathrm{par}}\,\Delta_1,
+  \qquad
+  \Delta_i = \hat V_i^{\mathrm{par}} - \hat V_i^{\mathrm{dau}} .
 $$
 
-These three values are **not** equal. They differ in the $d$ coefficient. A single crossing therefore carries type information: $\hat{V}_1^{(\mathrm{mix})} - \hat{V}_1^{(\mathrm{pp})} = -\tfrac{q - q^{-1}}{2}$ and $\hat{V}_1^{(\mathrm{nn})} - \hat{V}_1^{(\mathrm{pp})} = -(q - q^{-1})$. 
+The target strand $3$ enters both $\sigma_0$ (through $d_{13}$) and $\sigma_1$ (through $d_{23}$), so both terms contribute.
 
-What vanishes is the target-flip difference, not the type dependence. Generator $\sigma_1$ operates on strands $1$ and $2$. This is the **control–control crossing**. A target-flip acts on strand $3$, leaving strands $1$ and $2$ unchanged. Parent and daughter therefore carry the **same** $\sigma_1$ crossing type, hence the same $\hat{V}_1$. This forces:
-
-$$
-  \Delta_1 = \hat{V}_1^{(\mathrm{par})} - \hat{V}_1^{(\mathrm{dau})} = 0
-$$
-
-for every target-flip transition. This occurs because the control crossing is fixed, not because $\hat{V}_1$ is type-independent.
-
-**Target-flip amplitude.**
-Since $\Delta_1 = 0$, the $1$-jet formula reduces to:
+**The q-AND (item 3).** For $P_{7,6}$ the parent is input $6$: both controls are protons and the target is a neutron, so $d_{12} = 0$ and $d_{13} = d_{23} = -\hbar_\times/2$. In the daughter $7$ every $d$ is $0$. Hence
 
 $$
-  P_{\mathrm{flip}} = \hat{V}_1^{(\mathrm{par})} \cdot \Delta_0
-  = \hat{V}_1^{(\mathrm{par})} \cdot \bigl(\hat{V}_0^{(\mathrm{par})} -
-    \hat{V}_0^{(\mathrm{dau})}\bigr)
+  \hat V_1^{\mathrm{par}} = z - \tfrac{\hbar_\times}{2},\quad \Delta_1 = -\tfrac{\hbar_\times}{2},\qquad
+  \hat V_0^{\mathrm{par}} = \tfrac{\hbar_\times z}{2} + 1,\quad \Delta_0 = -\tfrac{\hbar_\times z}{2},
 $$
 
-The chain at $\sigma_0$ contains two crossings: $(0,1)$ and $(0,2)$. The target flip changes the $(0,2)$ crossing type but leaves the $(0,1)$ crossing unchanged. Chain reduction gives $\hat{V}_0 = z \cdot a_0 + b_0$, where $a_0, b_0$ depend on both crossings. The difference $\Delta_0$ factors. The unchanged $(0,1)$ crossing contributes its coefficient $c_{01}$ as a **prefactor**. The changing $(0,2)$ crossing contributes the same core difference regardless of the $(0,1)$ type.
+and
 
-Therefore $\Delta_0 = c_{01} \cdot \Delta_{02}(q)$, where $c_{01} = 1$ is the crossing coefficient of the control–control pair and $\Delta_{02}$ is the core difference at the changing crossing. However, in $P_{\mathrm{flip}} = \hat{V}_1^{(\mathrm{par})}\,\Delta_0$, the prefactor $\hat{V}_1^{(\mathrm{par})} = z + d_{01}$ varies across the three control pairs $\mathfrak{p}\mathfrak{p}$, mixed, and $\mathfrak{n}\mathfrak{n}$ through $d_{01} \in \{0, -\tfrac{q-q^{-1}}{2}, -(q-q^{-1})\}$, yielding the three distinct values of item 2 rather than a single control-independent amplitude.
-
-**All-proton q-AND and reverse flip.**
-For the all-proton control pair $(c_{01}, d_{01}) = (1, 0)$, substituting $z = q^3/(q^2+1)$ gives
 $$
-  P_{7,6}(q) = -\,\frac{(q-1)(q+1)\bigl(q^{6} + q^{4} + 2q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}},
+  P_{7,6} = -\tfrac{\hbar_\times}{2}\Bigl[\bigl(z - \tfrac{\hbar_\times}{2}\bigr)z + \tfrac{\hbar_\times z}{2} + 1\Bigr] = -\tfrac{\hbar_\times}{2}\,(z^2 + 1).
 $$
-establishing item 3. Evaluating the reverse transition from its own parent input column replaces the sextic factor by $2q^6 + q^4 + q^2 + 1$, giving $P_{6,7}(q) \neq -P_{7,6}(q)$ (item 4).
 
-**:refterm[Classical limit]{#classical-limit-functor}.**
-At $q = 1$, $q - q^{-1} = 0$, so all crossing types coincide and $\Delta_0 = 0$; every target-flip amplitude carries the factor $(q - 1)$ (item 5).
+Substituting $z = q^3/(q^2+1)$ gives $z^2 + 1 = (q^6 + q^4 + 2q^2 + 1)/(q^2+1)^2$, and $\hbar_\times = (q-1)(q+1)/q$ gives the stated rational function.
 
-**Toffoli diagonals.**
-For the all-proton ordering every crossing has $(c, d) = (1, 0)$, so $\hat{V}_1 = z$ and $\hat{V}_0 = 1 + (q - q^{-1})z$, giving $P_{7,7}(q) = \hat{V}_0\hat{V}_1 = z + (q - q^{-1})z^2$. Substituting $z = q^3/(q^2+1)$ yields $P_{7,7}(q) = q^3(q^4+1)/(q^2+1)^2$, and the analogous product on the even parity sector yields $P_{6,6}(q) = (q^4+1)(q^4+q^2+2)/\bigl(4q(q^2+1)^2\bigr)$, both strictly positive on $(0,\infty)$ (item 6). $\square$
+**Reverse flip (item 4).** For $P_{6,7}$ the parent is input $7$, so $\hat V_1^{\mathrm{par}} = z$, $\hat V_0^{\mathrm{par}} = \hbar_\times z + 1$, and the differences change sign: $\Delta_1 = \hbar_\times/2$, $\Delta_0 = \hbar_\times z/2$. Then
+
+$$
+  P_{6,7} = \tfrac{\hbar_\times}{2}\,\bigl(z^2 + \hbar_\times z + 1\bigr),
+  \qquad
+  P_{6,7} + P_{7,6} = \tfrac{1}{2}\hbar_\times^2 z .
+$$
+
+At $z = q^3/(q^2+1)$ the bracket is $(2q^6 + q^4 + q^2 + 1)/(q^2+1)^2$, which gives the stated $P_{6,7}$, and the sum is $q(q-1)^2(q+1)^2/\bigl(2(q^2+1)\bigr)$. It is non-zero for $q \neq 1$, so $P_{6,7} \neq -P_{7,6}$. The defect comes from the parent factors: the two directions weight the same differences by different traced volumes.
+
+**No universal core (item 2).** The same computation with the controls of the other types (target flipped from neutron to proton, as in $P_{7,6}$) gives
+
+$$
+  P_{\mathrm{flip}}(\mathfrak{p}\mathfrak{p}) = -\tfrac{\hbar_\times}{2}(z^2 + 1),\quad
+  P_{\mathrm{flip}}(\text{mixed}) = -\tfrac{\hbar_\times}{8}\bigl(3\hbar_\times^2 - 6\hbar_\times z + 4z^2 + 4\bigr),\quad
+  P_{\mathrm{flip}}(\mathfrak{n}\mathfrak{n}) = -\tfrac{\hbar_\times}{2}\bigl(2\hbar_\times^2 - 3\hbar_\times z + z^2 + 1\bigr),
+$$
+
+with the same value for both mixed orders. Their pairwise differences are
+
+$$
+  -\tfrac{3}{8}\hbar_\times^2(\hbar_\times - 2z),\qquad
+  -\tfrac{1}{2}\hbar_\times^2(2\hbar_\times - 3z),\qquad
+  -\tfrac{1}{8}\hbar_\times^2(5\hbar_\times - 6z).
+$$
+
+At $z = q^3/(q^2+1)$, $\hbar_\times - \gamma z = \bigl((1-\gamma)q^4 - 1\bigr)/\bigl(q(q^2+1)\bigr)$, which is negative for every $\gamma \geq 1$ and $q > 0$. With $\gamma = 2, \tfrac{3}{2}, \tfrac{6}{5}$, each difference is non-zero for $q > 0$, $q \neq 1$, so the three amplitudes are distinct. Since $c = 1$ for every crossing type, a factorisation $P_{\mathrm{flip}} = c\,\Phi$ would make them equal, so there is none.
+
+**Classical limit (item 5).** Every $\Delta_i$ is a multiple of $\hbar_\times = (q-1)(q+1)/q$, so every target-flip amplitude carries the factor $(q-1)$ and vanishes as $q \to 1$, where all crossing types coincide.
+
+**Toffoli diagonals (item 6).** A diagonal entry is the product $\hat V_0\hat V_1$ at one input. For input $7$, $\hat V_0 = \hbar_\times z + 1$ and $\hat V_1 = z$, so $P_{7,7} = z + \hbar_\times z^2$, which at $z = q^3/(q^2+1)$ is $q^3(q^4+1)/(q^2+1)^2$. For input $6$, $\hat V_0 = \hbar_\times z/2 + 1 = (q^4+q^2+2)/\bigl(2(q^2+1)\bigr)$ and $\hat V_1 = z - \hbar_\times/2 = (q^4+1)/\bigl(2q(q^2+1)\bigr)$, whose product is the stated $P_{6,6}$. All coefficients in both numerators and denominators are positive, so both entries are strictly positive for every $q > 0$. $\square$

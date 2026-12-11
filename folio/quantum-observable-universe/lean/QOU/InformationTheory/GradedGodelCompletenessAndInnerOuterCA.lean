@@ -813,6 +813,64 @@ theorem boolJetTower_graded_completeness_capstone (N : ℕ) (b₀ : Bool) :
       (boolJetTower_restrict_univ_surjective N),
     hcons.1, hcons.2.1, hhor.1, hhor.2⟩
 
+/-- **Graded observational completeness** (`prop:graded-observational-completeness`), the four
+clauses in their general form (any cellular universe, any accuracy tower, any admissible stages),
+not only on `boolJetTower`.
+
+1. An outer observer intertwining the step predicts every `N`-tick observation exactly; a
+   fixed-point-free counter-action makes every internal predictor non-surjective; and the
+   counter-intent gate is a bijective single-gate `qGameOfLife` schedule that refutes every
+   candidate self-predictor on `(c, false)`.
+2. Indistinguishability along a coherent transcription is antitone in the counting order, and every
+   guarded feedback operator has a unique fixed point, which is coherent.
+3. On `boolJetTower` under negated diagonal feedback the frontier bit is `not^[N] b₀`, the fixed
+   point is coherent, and no degree-0 limit stabilises.
+4. On every finite admissible stage, derivability `ProvableOn` coincides with validity; pullback
+   along a surjective coarse-graining is conservative; and an admissible lift certifies consistency
+   of stage `N` and proves the reflection sentence at stage `N + 1`. -/
+theorem graded_observational_completeness :
+    (∀ {S : Type u} {Obs : Type v} {U : CellularUniverse S} (O : OuterObserver U Obs) (N : ℕ)
+        (s : S), (O.outerStep^[N]) (O.observe s) = O.observe ((U.step^[N]) s)) ∧
+    (∀ {S_in : Type u} {Ω : Type v} (neg : Ω → Ω), (∀ ω : Ω, neg ω ≠ ω) →
+        ∀ predict : S_in → (S_in → Ω), ¬ Function.Surjective predict) ∧
+    (∀ {Code : Type u} (evalPred : Code → Code → Bool),
+        Function.Bijective (qGameOfLife [counterIntentGate evalPred]) ∧
+        ∀ c : Code, evalPred c c ≠ (qGameOfLife [counterIntentGate evalPred] (c, false)).2) ∧
+    (∀ {Aether : Type v} {C : CountingRingTower.{u}} (τ : AetherTranscription Aether C)
+        {M N : ℕ}, M ≤ N → ∀ {a₁ a₂ : Aether},
+        τ.IndistinguishableAt N a₁ a₂ → τ.IndistinguishableAt M a₁ a₂) ∧
+    (∀ {T : AccuracyTower.{u}} (G : GuardedFeedbackOp T),
+        G.apply G.fixedPoint = G.fixedPoint ∧ T.IsCoherentSection G.fixedPoint ∧
+        ∀ y : (∀ N : ℕ, T.Stage N), G.apply y = y ↔ y = G.fixedPoint) ∧
+    (∀ b₀ : Bool,
+        (∀ N : ℕ, (negatedDiagonalFeedback b₀).fixedPoint N (Fin.last N) = (Bool.not^[N]) b₀) ∧
+        boolJetTower.IsCoherentSection (negatedDiagonalFeedback b₀).fixedPoint ∧
+        ¬ ∃ (L : Bool) (N₀ : ℕ), ∀ N : ℕ, N₀ ≤ N →
+          (negatedDiagonalFeedback b₀).fixedPoint N (Fin.last N) = L) ∧
+    (∀ {S : Type u} (adm : Finset S) (φ : ObsFormula S),
+        ProvableOn adm φ ↔ SemanticallyValidOn adm φ) ∧
+    (∀ (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N))
+        [∀ N : ℕ, DecidableEq (T.Stage N)] (N : ℕ),
+        (adm (N + 1)).image (T.restrict N) = adm N →
+        ∀ φ : ObsFormula (T.Stage N),
+          ProvableOn (adm (N + 1)) (φ.comap (T.restrict N)) ↔ ProvableOn (adm N) φ) ∧
+    (∀ (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N)) (N : ℕ)
+        {s₁ : T.Stage (N + 1)}, s₁ ∈ adm (N + 1) → T.restrict N s₁ ∈ adm N →
+        ¬ ProvableOn (adm N) .bot ∧
+        ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N))) :=
+  ⟨fun O N s => outer_observer_exact_trajectory O N s,
+   fun neg hno predict => (lawvere_diagonal_obstruction neg hno predict).2,
+   fun evalPred => inner_intent_cannot_self_decide evalPred,
+   fun {_ _} τ {_ _} hMN {_ _} h => τ.indistinguishableAt_antitone hMN h,
+   fun G => G.guarded_feedback_unique_consistent_jet,
+   fun b₀ => ⟨negatedDiagonalFeedback_frontier_closed_form b₀,
+     (horizon_degree_zero_obstruction b₀).1, (horizon_degree_zero_obstruction b₀).2⟩,
+   fun adm φ => (graded_soundness_and_completeness adm φ).1,
+   fun T adm _ N hsurj φ => graded_conservative_extension T adm N hsurj φ,
+   fun T adm N _ hs₁ hproj =>
+     ⟨(outer_order_proves_inner_consistency T adm N hs₁ hproj).1,
+      (outer_order_proves_inner_consistency T adm N hs₁ hproj).2.1⟩⟩
+
 end GradedGodelCompleteness
 
 end QOU.Information

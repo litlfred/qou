@@ -12,7 +12,7 @@
   ],
   "label": "prop:hyperbolic-knot-shape-fields",
   "kind": "proposition",
-  "title": "Shape fields of hyperbolic knot triangulations, with the gluing equations verified exactly",
+  "title": "Shape fields of hyperbolic knot triangulations, with the edge equations verified exactly",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
   ],

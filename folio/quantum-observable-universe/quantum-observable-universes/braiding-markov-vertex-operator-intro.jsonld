@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-braiding-markov-vertex-operator-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:braiding-markov-vertex-operator-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/def-exceptional-divisor"
+  ],
+  "text": "braiding-markov-vertex-operator-intro.md",
+  "provenance": "authored"
+}

@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Per-new-nucleon additive linearity of the atomic Markov-trace
@@ -10,11 +10,8 @@ import { proposition } from "../../schema/builders";
  * markov_peel symbolic pipeline. Witness:
  *   computations/per-nucleon-shift-derivation.witness.json
  *
- * Closes the residual research question on
- * `claude/w3-w4-followups` (the per-nucleon coefficient origin),
- * by replacing the conjectured "factor-of-3 from triple-cover of
- * seminormal hook denominators" with a clean per-new-nucleon
- * inductive derivation.
+ * Conjecture: the increments are established only for the computed
+ * transitions (A <= 6); the general step is not derived.
  *
  * Generator decomposition: each new nucleon adds 12 generators
  * (11 nucleon + 1 interface), DP-max increment 12, with
@@ -23,11 +20,14 @@ import { proposition } from "../../schema/builders";
  * Use cases: closed-form D(u) prediction for ⁷Li, ⁸Be, ¹²C, etc.
  * without Hecke NF computation.
  */
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-ihlj." },
+    { kind: "status", date: "2026-12-07", body: "Conjecture: the increments 18 and 21 are checked only for A <= 6 and the inductive step is not derived; the checked cases are the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration per_nucleon_shift_additive_linearity returns the two step increments, which are fields of its context; the increments $18$ and $21$ and the closed form $18Z + 21N + 1$ for the canonical atomic braid are not derived." },
   ],
-  label: "prop:per-nucleon-shift-additive-linearity",
+  label: "conj:per-nucleon-shift-additive-linearity",
+  renamedFrom: ["prop:per-nucleon-shift-additive-linearity"],
   lean: { ref: "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity", validation: "not_checked" },
   title:
     "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",

@@ -16,7 +16,14 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
   ],
-  "leanRef": "qou:QOU.StandardModel.PathIntegrals.KnotEigenbasisComplete",
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/jimbo1986",
+    "references/chari1994guide",
+    "references/alexander1923",
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.Braiding.knot_eigenbasis_complete",
   "text": "knot-eigenbasis-complete-proof.md",
   "leanSource": "knot-eigenbasis-complete-proof.lean",
   "provenance": "authored"

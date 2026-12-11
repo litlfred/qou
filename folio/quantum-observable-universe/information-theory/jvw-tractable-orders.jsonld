@@ -21,7 +21,7 @@
     "roots-of-unity",
     "cyclotomic"
   ],
-  "leanRef": "qou:QOU.Information.JonesTractable.jvw_orders",
+  "leanRef": "qou:QOU.Information.JonesTractable.jvw_tractable_orders",
   "text": "jvw-tractable-orders.md",
   "provenance": "authored"
 }

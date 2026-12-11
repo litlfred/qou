@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
     "papers/quantum-observable-universe/blocks/conj-archimedean-remainder-exponential-decay",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
   "cites": [
     "references/habiro2002",
     "references/jones1985",

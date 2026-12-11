@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:categorical-chain-convergence-mechanisms",
-  interprets: "prop:q-beta-categorical-precision-ladder",
+  interprets: "rem:q-beta-categorical-precision-ladder",
   lean: {
     ref: "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
     validation: "not_checked",
@@ -10,7 +10,7 @@ export default remark({
   title:
     "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)",
   uses: [
-    "prop:q-beta-categorical-precision-ladder",
+    "rem:q-beta-categorical-precision-ladder",
     "conj:archimedean-remainder-exponential-decay",
     "prop:markov-trace-recursive-reducer",
   ],

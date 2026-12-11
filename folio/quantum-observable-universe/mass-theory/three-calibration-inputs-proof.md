@@ -10,8 +10,9 @@ constrained by:
 1. **Dimensional analysis.** The modulus $q_0$ is pinned canonical by
    the dimensionless ratio $m_\mu/m_e$ (the most precise proxy for CAL-2,
    $P_{\mathrm{skew}}^{\beta}$); two dimensional proxies ($m_e$, $m_\pi$) pin the
-   leptonic mass scale and the meson scale. The hadronic energy scale
-   $\mathfrak{E}_0$ is **derived** from $m_e$ and $q_0$; $\mathfrak{Q}_\beta$
+   leptonic mass scale and the meson scale. The candidate hadronic energy scale
+   $\mathfrak{E}_0$ (backup to the Convention U-1 class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
+   is formed from $m_e$ and $q_0$ with no fourth empirical input; $\mathfrak{Q}_\beta$
    is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
 
 2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $2.9 \times 10^{-10}$;

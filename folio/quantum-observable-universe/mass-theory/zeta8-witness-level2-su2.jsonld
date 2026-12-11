@@ -12,13 +12,13 @@
   ],
   "label": "prop:zeta8-witness-level2-su2",
   "kind": "proposition",
-  "title": "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: $(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, $[4]_q = 0$, and the Wenzl annihilator",
+  "title": "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: $(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, and $[4]_q = 0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-strand-doubling",
     "papers/quantum-observable-universe/blocks/prop-habiro-pochhammer-bridge"
   ],
   "cites": [
-    "references/wenzl1987",
+    "references/wenzl1988",
     "references/jones1987",
     "references/witten1989"
   ],

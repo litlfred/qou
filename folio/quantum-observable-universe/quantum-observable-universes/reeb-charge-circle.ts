@@ -15,5 +15,6 @@ export default definition({
         "The identification of this circle with the electromagnetic U(1), and its length (where a " +
         "coupling would come from), are not derived. They are labelled readings.",
     },
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): Lean declarations: `QOU.Core.ReebStepReadings.zpow_eq_one_of_step_periodic` (periodicity on a charged element forces finite order) and `QOU.Core.ReebStepReadings.step_comm` (charge steps and the thermal step commute)." },
   ],
 });

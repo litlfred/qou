@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ad2410b02dc",
+          "ts": "d8162bec644f",
+          "lean": "e967856dba32",
+          "lean_statement": "3bee78bab816"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:17.788Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Sibling theorem QOU.MassTheory.proton_muon_stokes_ahat_and_factor_two bundles every clause of items 1-4: h_q=(q+1)hbar_q, q hbar_q^2 = q+q^-1-2, the muon residual identity, the all-orders Ahat^2 identity in Q[[X]] with coefficients 1,-1/12,1/240,-1/6048, the divided-power degree-8 identity, handshaking and constant-load form, the H3 Plancherel partition, bar duality and the four q=1 values 1/6; sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:39:17.788Z"
+}

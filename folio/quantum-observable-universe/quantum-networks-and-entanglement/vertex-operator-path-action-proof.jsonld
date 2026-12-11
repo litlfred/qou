@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-vertex-operator-path-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vertex-operator-path-action",
+  "kind": "proof",
+  "title": "Proof of the path-action proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.bratteli_edge_weights",
+  "text": "vertex-operator-path-action-proof.md",
+  "provenance": "authored"
+}

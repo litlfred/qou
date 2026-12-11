@@ -1,7 +1,11 @@
 *The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
 ($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
 Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
-$V^{\otimes 3}$.*
+$V^{\otimes 3}$, conditional on $\dim V = 3$, on quantum Schur--Weyl
+duality \cite{jimbo1986} and on the hook-content dimension formula
+\cite{fulton1997}, both cited.  What is proved is the row-cap arithmetic:
+the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
+only if $N < 3$, and the channel sums close at $N = 2$ and $N = 3$.*
 
 By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
 \cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
@@ -72,7 +76,7 @@ The following are proved:
   $27 = 10 + 16 + 1$ at $N = 3$), so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
-**What is not established here.**
+**Pending.**
 The same caveat applies here as to the
 [$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and it is load-bearing in this one
 place because $N = 3$ is the chapter's central open problem.  What is
@@ -81,8 +85,8 @@ dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
 an elementary binomial identity, a finite check, or linear integer
 arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited, not
-proved, and in particular Worpitzky's identity is not proved here; the
+formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited;
+its Lean statement is pending, and Worpitzky's identity with it; the
 Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
 [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
 proved arithmetic instance* --- not *proved* in the sense the other
@@ -128,7 +132,7 @@ $A_5 \subset \mathrm{SO}(3)$, hence real --- fails
 , while the octonionic $\mathbf{3}$ of the decomposition
 $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3$
 \cite{gunaydin-gursey1973} **passes**.  That the Günaydin--Gürsey triple is
-complex type is now proved rather than cited: on the colour triplet
+complex type is proved ([Proposition](#prop:color-su3-from-g2)): on the colour triplet
 $(\mathbb{Q}^6, J_6)$ with the stabilizer $\mathfrak{su}(3) \subset
 \mathrm{Der}(\mathbb{O})$ acting, every $J_6$-compatible invariant bilinear
 form vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-row2-coulson-bent-and-bcs-alpha-preformation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:row2-coulson-bent-and-bcs-alpha-preformation",
+  "kind": "proof",
+  "title": "Proof of the row-$2$ Coulson--Bent valence-simplex rehybridization and cleared BCS Kramers pair-condensation laws",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "leanRef": "qou:QOU.Chemistry.CoulsonBentRow2Hybridization.coulson_bent_and_bcs_kramers_package",
+  "text": "row2-coulson-bent-and-bcs-alpha-preformation-proof.md",
+  "provenance": "authored"
+}

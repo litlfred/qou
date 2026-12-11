@@ -2,11 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-21", body: "Statement restated 2026-11-21 from \"closures are isotopic\" to \"closures have the same Markov trace\". Equal Hecke images do not give isotopic closures; the old proof treated the Hecke quadratic relation as Reidemeister II (round-trip audit pass 2, C03). The Lean `AtomKnot.unique_up_to_markov` proves only that two `AtomKnot` records with equal fields are equal (structure extensionality); it carries no topological content." },
+    { kind: "status", date: "2026-12-08", body: "Lean: atom_knot_unique_markov in atom-knot-unique.lean. Over a commutative ring with q a unit that is not a root of unity, two braids with the same image in H_n(q) (quotient map heckeRep, relators checked) have the same exponent sum (via the character sigma_i -> q, heckeChar_heckeRep), the same value under every Markov trace family on the Hecke tower (MarkovTraceFamily), and the same writhe-normalised Markov trace d * c^e(beta) * tr(T_beta) for all normalisation constants d, c. Isotopy of closures is not claimed. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
   ],
   label: "prop:atom-knot-unique",
   title: "Uniqueness of the atom-knot up to Markov equivalence",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot.unique_up_to_markov",
+  lean: { ref: "qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov",
     validation: "not_checked",
   },
   uses: ["prop:atom-knot-exists", "thm:jones-markov-trace"],

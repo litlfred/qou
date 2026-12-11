@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:categorical-neutron-unique",
   title: "Uniqueness of the categorical neutron up to braid isotopy",
-  lean: { ref: "qou:QOU.CategoricalNeutron.unique_up_to_isotopy",
+  lean: { ref: "qou:QOU.CategoricalNeutron.unique_normal_form",
     validation: "not_checked",
   },
   uses: [
@@ -14,6 +14,7 @@ export default proposition({
   proofs: ["prf:categorical-neutron-unique"],
   tags: ["uniqueness", "neutron"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean now backs the normal-form claims: `QOU.CategoricalNeutron.unique_normal_form` proves that the Borromean word has exactly one normal form in $H_3(q)$ (via a faithful $6 \\times 6$ left regular representation), and that conjugate generators $\\sigma_1, \\sigma_2$ have distinct normal forms. The isotopy of the three labelled Borromean closures is not formalised; it is the standard symmetry of the Borromean rings. The 2026-11-29 caveat refers to the previous target `unique_up_to_isotopy`, which is kept." },
     {
       kind: "caveat",
       date: "2026-11-29",

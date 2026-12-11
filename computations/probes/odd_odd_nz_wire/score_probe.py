@@ -1,6 +1,10 @@
 """Full-table score of F1 (charge-symmetric strong labelling) and F2 (SU(4) P-label in the ladder): W1-W5 of
 PREREGISTRATION.md. Before = the committed mass-table witness; after = recomputed with the production evaluator.
-Scope: comparison; AME2020 is the comparison side only."""
+Scope: comparison; AME2020 is the comparison side only.
+Decision record for #12717 (8c523c6ef2), which wired F1. It reproduces byte-identically only on the pre-wiring tree,
+commit 2a7eb6415f (`git archive 2a7eb6415f computations tools/qou-substrate tools/pyhecke`, add this file, run it there).
+On a tree with F1 wired, "before" is already the wired mass table and the evaluator labels proton-rich rows by
+min(Z, N) either way, so before == after and W2 (strict) reads false. The guard below refuses to overwrite score.json then."""
 import os, sys, json
 from fractions import Fraction
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -44,6 +48,9 @@ sample = sorted(Bame)[::150]
 repro = max(abs(b_prod(*k, False) - before[k]) for k in sample)
 after = dict(before)
 pr = [k for k in Bame if k[0] > k[1]]
+if all(b_prod(*k, False) == b_prod(*k, True) for k in pr[::40]):
+    sys.exit("score_probe: F1 is already wired on this tree (unsymmetrised == symmetrised on proton-rich rows); "
+             "score.json is the pre-wiring decision record and is left unchanged. Reproduce at 2a7eb6415f.")
 for k in pr: after[k] = b_prod(*k, True)
 
 flint_ctx.prec = 256
