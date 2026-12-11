@@ -179,6 +179,8 @@ export default chapter({
         "spin-isospin-edge-channel-split-proof",
         "wigner-coefficient-from-channel-split",
         "wigner-coefficient-from-channel-split-proof",
+        "uqsu4-casimir-from-full-twist",
+        "uqsu4-casimir-from-full-twist-proof",
         "otsuka-monopole-tensor-iron-peak",
         "otsuka-monopole-tensor-iron-peak-proof",
         "otsuka-monopole-tensor-iron-peak-comparison",
