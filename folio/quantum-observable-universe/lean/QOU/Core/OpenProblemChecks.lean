@@ -28,7 +28,7 @@ here is analytic: rationals, naturals, lists and Mathlib's Turing machines.
   when some assignment `σ : ℕ → Bool` makes every clause contain a true literal
   (`CNF.Satisfiable`). For a finite encoding `e` of CNF formulas, `PEqNP e`
   says SAT is decided by a polynomial-time Mathlib `TM2` machine
-  (`TM2ComputableInPolyTime e finEncodingBoolBool satFun`); by Cook–Levin this is
+  (`TM2ComputableInPolyTime e.encode finEncodingBoolBool.encode satFun`); by Cook–Levin this is
   P = NP whenever `e` is a standard (polynomially equivalent) encoding.
 * **Clocked Σ₂ form.** `ClockedSATForm e` packages a check
   `R : ℕ → ℕ → Bool` ("the `j`-th machine, clocked at `n^j + j` steps, decides
@@ -103,12 +103,12 @@ open Turing Computability
 
 /-- **P = NP, for the encoding `e` of CNF formulas**: SAT is computed by a
 polynomial-time TM2 machine. -/
-def PEqNP (e : FinEncoding CNF) : Prop :=
-  Nonempty (TM2ComputableInPolyTime e finEncodingBoolBool satFun)
+def PEqNP {Γ : Type} [Fintype Γ] (e : Encoding CNF Γ) : Prop :=
+  Nonempty (TM2ComputableInPolyTime e.encode finEncodingBoolBool.encode satFun)
 
 /-- A clocked Σ₂ form of P = NP for the encoding `e` (see the module caveat:
 its content is the explicit definition of `R`). -/
-structure ClockedSATForm (e : FinEncoding CNF) where
+structure ClockedSATForm {Γ : Type} [Fintype Γ] (e : Encoding CNF Γ) where
   /-- `R j n`: machine `j`, clocked at `n^j + j`, is correct on all formulas of
   encoded length `≤ n`. -/
   R : ℕ → ℕ → Bool

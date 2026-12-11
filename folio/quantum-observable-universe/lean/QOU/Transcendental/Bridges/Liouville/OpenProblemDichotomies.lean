@@ -83,7 +83,7 @@ theorem rhNumber_isAlgebraic_iff_rational :
 
 /-! ## P vs NP -/
 
-variable {e : Computability.FinEncoding CNF}
+variable {Γ : Type} [Fintype Γ] {e : Computability.Encoding CNF Γ}
 
 /-- The P vs NP number of a clocked Σ₂ form. -/
 noncomputable def pnpNumber (F : ClockedSATForm e) : ℝ := liouvilleValue (sigmaTwoDigit F.R)

@@ -52,7 +52,7 @@ theorem aeval_eq_sum (hann : aeval s (Lagrange.nodal Λ id) = 0) (f : K[X]) :
   set p := Lagrange.nodal Λ id with hp
   have hmon : p.Monic := Lagrange.nodal_monic
   have h1 : aeval s f = aeval s (f %ₘ p) := by
-    conv_lhs => rw [← modByMonic_add_div f hmon]
+    conv_lhs => rw [← modByMonic_add_div f p]
     rw [map_add, map_mul, hann, zero_mul, add_zero]
   have hdeg : (f %ₘ p).degree < (Λ.card : WithBot ℕ) := by
     rw [← Lagrange.degree_nodal (s := Λ) (v := id)]
@@ -61,7 +61,7 @@ theorem aeval_eq_sum (hann : aeval s (Lagrange.nodal Λ id) = 0) (f : K[X]) :
   have hev : ∀ l ∈ Λ, (f %ₘ p).eval l = f.eval l := by
     intro l hl
     have h0 : p.eval l = 0 := Lagrange.eval_nodal_at_node (v := id) hl
-    conv_rhs => rw [← modByMonic_add_div f hmon]
+    conv_rhs => rw [← modByMonic_add_div f p]
     rw [eval_add, eval_mul, h0, zero_mul, add_zero]
   rw [h1, h2, Lagrange.interpolate_apply, map_sum]
   refine sum_congr rfl fun l hl => ?_

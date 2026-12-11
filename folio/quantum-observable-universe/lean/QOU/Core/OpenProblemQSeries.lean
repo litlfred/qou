@@ -98,7 +98,7 @@ theorem dmr_iff_not_isRational [Nontrivial R] :
   rw [← forall_dmrCheck_iff, piOne_iff_not_eventuallyZero, rhSeries,
     isRational_iff_eventuallyZero]
 
-variable {e : Computability.FinEncoding CNF}
+variable {Γ : Type} [Fintype Γ] {e : Computability.Encoding CNF Γ}
 
 /-- The P vs NP q-series of a clocked Σ₂ form. -/
 noncomputable def pnpSeries (F : ClockedSATForm e) : PowerSeries R :=
