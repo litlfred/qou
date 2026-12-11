@@ -484,8 +484,10 @@ instance instHeckeAlgebraH4A : HeckeAlgebra K 4 q (H4A K (q - q⁻¹)) where
     refine le_antisymm le_top ?_
     rintro x -
     obtain ⟨v⟩ := x
-    rw [show (⟨v⟩ : H4A K (q - q⁻¹)) = ∑ j, v j • b K q j from H4A.ext (by
-      simpa [b] using basis_decomp₄ (R := K) v)]
+    rw [show (⟨v⟩ : H4A K (q - q⁻¹)) = ∑ j, v j • b K q j from H4A.ext
+      ((basis_decomp₄ (R := K) v).trans
+        (map_sum (⟨⟨H4A.v, rfl⟩, fun _ _ => rfl⟩ : H4A K (q - q⁻¹) →+ (Fin 24 → K))
+          (fun j => v j • b K q j) Finset.univ).symm)]
     exact Subalgebra.sum_mem _ fun j _ => Subalgebra.smul_mem _ (b_mem K q j) _
 
 end QOU.Hecke.InstanceOnH4A

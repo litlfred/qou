@@ -113,7 +113,7 @@ theorem dualLift_positive_multiplier_tightens {M : Type*} [AddCommGroup M]
     aBlock ≤ 0 := by
   calc
     aBlock = aBlock + 0 := (add_zero aBlock).symm
-    _ ≤ aBlock + pNew := add_le_add_left hp aBlock
+    _ ≤ aBlock + pNew := add_le_add le_rfl hp
     _ ≤ 0 := hfeas
 
 /-- **Shell-closure dual-lift monotonicity witness (`Pattern 4`).**

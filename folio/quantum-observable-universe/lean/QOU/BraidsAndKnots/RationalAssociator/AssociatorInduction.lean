@@ -294,7 +294,7 @@ theorem assocU4_iff {E Φ : FreeAlgebra ℚ (Fin 2)} :
   · intro h
     refine ⟨h.const, Prod.ext (funext fun p => ?_) (Prod.ext ?_ ?_)⟩
     · simpa [assocDefect, sub_eq_zero] using h.inv _ _ p.2.1 p.2.2
-    · simpa [assocDefect, sub_eq_zero] using h.hex
+    · simpa [assocDefect, sub_eq_zero, Hexagon] using h.hex
     · simpa [assocDefect, sub_eq_zero] using h.pent.symm
   · rintro ⟨hc, hd⟩
     have h1 := congrArg Prod.fst hd
@@ -303,7 +303,7 @@ theorem assocU4_iff {E Φ : FreeAlgebra ℚ (Fin 2)} :
     simp only [assocDefect, Prod.fst_zero, Prod.snd_zero] at h1 h2 h3
     refine ⟨hc, fun a b ha hb => ?_, ?_, ?_⟩
     · have := congrFun h1 ⟨(a, b), ha, hb⟩
-      simpa [sub_eq_zero] using this
+      exact sub_eq_zero.1 this
     · exact sub_eq_zero.1 h2
     · exact (sub_eq_zero.1 h3).symm
 
