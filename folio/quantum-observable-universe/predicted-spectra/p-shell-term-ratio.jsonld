@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-p-shell-term-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:p-shell-term-ratio",
+  "kind": "proposition",
+  "title": "The p-shell term ratio: one-configuration value, the carbon shift, and Fock's pole kernel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance"
+  ],
+  "cites": [
+    "references/condon-shortley1935",
+    "references/fock1935",
+    "references/layzer1959"
+  ],
+  "tags": [
+    "atomic-spectra",
+    "term-energies",
+    "carbon",
+    "oxygen",
+    "slater-integrals",
+    "fock",
+    "particle-hole",
+    "zero-fit"
+  ],
+  "leanRef": "qou:QOU.Observations.PShellTermRatio.p_shell_term_ratio_statement",
+  "text": "p-shell-term-ratio.md",
+  "provenance": "authored"
+}
