@@ -1727,6 +1727,7 @@ import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.ColourFidelity
 import QOU.MassTheory.MTower.ColourTailBound
 import QOU.MassTheory.MTower.ColourWalkSortedWords
+import QOU.MassTheory.MTower.ColourCableChart
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.ContactSpectralFunctional
