@@ -81,3 +81,40 @@ Noted for the next preregistration:
 - Convergence depends on the named choice `D`. At the upper end of the chamber interval it fails at N* by a factor of about 3.
 
 **Stage 2** (scoring against arm_4 on 1,051 `Q_α`, 2,548 B and 1,009 `Q_β⁻`) can now be preregistered on this spectrum: `κ = 1`, `P₂(ρ²Y₄₀)`, order 6 at width 1.2, `N_max = 24`. That is `N* + 1`, where both steps are below 1 keV. This choice is written down here, before any scoring.
+
+---
+
+# Stage 2: C1's `Q_α` arm on the converged shell correction
+
+- **Preregistration:** `PREREGISTRATION_dn2m_stage2_qalpha_converged_shell.md` (8f5e43768), committed before the run.
+- **Witness:** `dn2m-stage2-qalpha-converged-shell.witness.json`. The arm_4 reference reproduces production to 4.5 × 10⁻⁸⁴. The `g = 0` spectrum matches arm_4's centroids to 1.8 × 10⁻¹⁵. The convergence certificate is 0.65 keV. The eigenvalue bound is 7 × 10⁻¹¹ ħω₀.
+
+| Median | arm_4 | **c1a** (primary) | c1b (diagnostic) | C1 c1a (κ = 4, unconverged), for reference |
+|---|---:|---:|---:|---:|
+| `Q_α` 1,051 | 18.436 % | **16.495 %** | 19.204 % | 17.578 % |
+| `Q_α` 150–209 | 24.169 % | 19.414 % | 22.614 % | 22.368 % |
+| `Q_α` **180–209** (target) | 32.469 % | **16.352 %** | 24.902 % | 22.727 % |
+| signed `Q_pred − Q_AME`, 180–209 | −1.259 MeV | **−0.084 MeV** | −1.266 MeV | +0.483 MeV |
+| 180–209 by parent: ee / odd-A / oo | 31.9 / 32.4 / 34.4 % | 18.3 / 15.4 / 13.9 % | 24.0 / 24.8 / 26.0 % | 24.7 / 20.3 / 19.7 % |
+| binding 2,548 | 0.5560 % | 0.5560 % | 0.5560 % | 0.5561 % |
+
+`Q_β⁻` is unchanged by construction.
+
+**Preregistered outcome.**
+- (i) c1a's target band falls from 32.47 % to 16.35 %. **Passes.**
+- (ii) Runaway check: 32 of 325 deformed nuclides sit on a grid boundary, fewer than half. **Not fired.**
+- No refutation fired. Nothing is promoted; the owner is asked.
+
+**Shapes.**
+- ²⁰⁸Pb and ²⁰⁶Pb stay spherical.
+- ²⁰⁴Pb: β₂* = 0.05.
+- ¹⁹⁶Pt: β₂* = 0.15.
+- ¹⁸⁶Os: 0.25 (β₄* = −0.08).
+- ¹⁸²W: 0.25 (β₄* = −0.04).
+- 8 of 333 nuclides are spherical. β₂* ∈ {0.05, …, 0.30}, mostly 0.15–0.25. γ* = 0° for 213 nuclides, 20° for 91, 40° for 11 and 60° for 18.
+- The negative β₄ in W–Os is what qou-9t44 asked for. The triaxial γ* = 20° minima are many; the grid is coarse, and the γ-dependence of the drop is omitted (C1 §1, stated truncation).
+
+**Caveats.**
+- `D = 11/500` is a named choice. At the upper end of the chamber interval the shell correction does not converge at N = 23 (stage 1′).
+- The scope is C1's (180 ≤ A ≤ 209 and daughters). A full-range arm is a separate preregistration.
+- c1b, which uses the full Nilsson–Strutinsky shell in place of arm_4's table, does worse than c1a. c1a was the preregistered primary, and the comparison is reported, not used to select.
