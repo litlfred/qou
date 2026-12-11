@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd1a98b062bc",
+          "ts": "31667e4ab92b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T01:14:30.625Z",
+        "reviewed_sha": "45140a0534586df4fc3ea9311101e92fa9ea1630",
+        "severity": "minor",
+        "evidence": "Items 1-5 agree with dirac_square_varying_parameter (noncomm_ring identities in a Ring E with q*qi = qi*q = 1; item 4's [P,q], [M,q] terms and item 5's constant-q reduction to P^2 + q^-1(PM+MP) + q^-2 M^2 hand-checked). Item 6 does not: dirac-square-varying-parameter.md item 6 states 'T_q = q^-1 pi_H + pi_V ... iota o T_q = iota' in the varying setting, where q^-1 is multiplication by the central unit q-hat; the Lean twist_comp_contraction has qinv : R (a scalar, via Linear.smul_comp), and the proof's step 'composing with iota gives q^-1(iota o pi_H) + iota o pi_V' moves q^-1 past iota, which for varying q-hat needs iota to commute with multiplication by q-hat^-1 (A-linearity of the contraction), a hypothesis not stated.",
+        "notes": "Fix options: restrict item 6 to scalar q (matches the Lean), or add the hypothesis iota o q^-1 = q^-1 o iota and generalise twist_comp_contraction. Statement change needs an owner card."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T01:14:30.625Z"
+}
