@@ -32,28 +32,30 @@ variable {R : Type*} [CommRing R]
 
 /-- The monomial `x T^k` is the single-support element at `k` with coefficient `x`. -/
 theorem monomial_eq_single (x : R) (k : ℤ) :
-    (T k * C x : R[T;T⁻¹]) = Finsupp.single k x := by
-  rw [T, C]; simp
+    (T k * C x : R[T;T⁻¹]) = AddMonoidAlgebra.single k x := by
+  rw [mul_comm, ← single_eq_C_mul_T]
 
 theorem monomial_apply (x : R) (k j : ℤ) :
-    (T k * C x : R[T;T⁻¹]) j = if j = k then x else 0 := by
-  rw [monomial_eq_single, Finsupp.single_apply]; simp [eq_comm]
+    (T k * C x : R[T;T⁻¹]).coeff j = if j = k then x else 0 := by
+  classical
+  rw [monomial_eq_single, AddMonoidAlgebra.coeff_single_apply]; simp [eq_comm]
 
 theorem algebraMap_apply' (r : R) (j : ℤ) :
-    (algebraMap R R[T;T⁻¹] r) j = if j = 0 then r else 0 := by
+    (algebraMap R R[T;T⁻¹] r).coeff j = if j = 0 then r else 0 := by
   have : algebraMap R R[T;T⁻¹] r = T 0 * C r := by rw [T_zero, one_mul]; rfl
   rw [this, monomial_apply]
 
 /-- The Rees algebra, as a subalgebra of `R[T;T⁻¹]`. -/
 def rees (𝓕 : IdealFiltration R) : Subalgebra R R[T;T⁻¹] where
-  carrier := {f | ∀ k : ℤ, f k ∈ 𝓕.F (-k)}
+  carrier := {f | ∀ k : ℤ, f.coeff k ∈ 𝓕.F (-k)}
   mul_mem' := by
     intro f g hf hg k
-    rw [AddMonoidAlgebra.mul_apply]
+    classical
+    rw [AddMonoidAlgebra.coeff_mul]
     refine Submodule.sum_mem _ fun a _ => Submodule.sum_mem _ fun b _ => ?_
     beta_reduce
     split_ifs with h
-    · have : f a * g b ∈ 𝓕.F (-a) * 𝓕.F (-b) := Ideal.mul_mem_mul (hf a) (hg b)
+    · have : f.coeff a * g.coeff b ∈ 𝓕.F (-a) * 𝓕.F (-b) := Ideal.mul_mem_mul (hf a) (hg b)
       have h2 : 𝓕.F (-a) * 𝓕.F (-b) ≤ 𝓕.F (-k) := by
         refine (𝓕.mul_le _ _).trans (le_of_eq ?_)
         congr 1; omega
@@ -72,10 +74,10 @@ theorem monomial_mem_rees (𝓕 : IdealFiltration R) (x : R) (k : ℤ) :
     (T k * C x : R[T;T⁻¹]) ∈ rees 𝓕 ↔ x ∈ 𝓕.F (-k) := by
   constructor
   · intro h
-    have h' : (T k * C x : R[T;T⁻¹]) k ∈ 𝓕.F (-k) := h k
+    have h' : (T k * C x : R[T;T⁻¹]).coeff k ∈ 𝓕.F (-k) := h k
     rwa [monomial_apply, if_pos rfl] at h'
   · intro hx j
-    show (T k * C x : R[T;T⁻¹]) j ∈ 𝓕.F (-j)
+    show (T k * C x : R[T;T⁻¹]).coeff j ∈ 𝓕.F (-j)
     rw [monomial_apply]
     split_ifs with hj
     · subst hj; exact hx
