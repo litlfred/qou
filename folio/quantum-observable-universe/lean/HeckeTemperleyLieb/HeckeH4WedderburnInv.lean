@@ -86,17 +86,17 @@ theorem blockOf22_wedderburnInvV₄ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0
   ext r c
   fin_cases r <;> fin_cases c
   · have hc := congrFun h 2
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 3
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 4
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 5
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
 
 /-- **Right inverse, $(3,1)$ block (sorry-free).** -/
 theorem blockOf31_wedderburnInvV₄ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
@@ -107,32 +107,32 @@ theorem blockOf31_wedderburnInvV₄ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0
   ext r c
   fin_cases r <;> fin_cases c
   · have hc := congrFun h 6
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 7
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 8
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 9
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 10
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 11
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 12
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 13
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 14
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
 
 /-- **Right inverse, $(2,1,1)$ block (sorry-free).** -/
 theorem blockOf211_wedderburnInvV₄ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
@@ -143,31 +143,31 @@ theorem blockOf211_wedderburnInvV₄ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 
   ext r c
   fin_cases r <;> fin_cases c
   · have hc := congrFun h 15
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 16
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 17
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 18
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 19
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 20
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 21
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 22
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
   · have hc := congrFun h 23
-    simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
-    Matrix.cons_val, Fin.isValue, Matrix.head_cons] using hc
+    simp only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val',
+    Matrix.cons_val, Fin.isValue, Matrix.head_cons] at hc; exact hc
 
 end QOU.Machinery.H4

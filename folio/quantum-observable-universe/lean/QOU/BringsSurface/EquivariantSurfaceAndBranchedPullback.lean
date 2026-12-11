@@ -625,8 +625,10 @@ theorem bary_orbit_same_dart (σ α : Perm D) (d : D) (b : Bool) (i : Fin 3) :
   · refine EqvGen.trans _ _ _ hflip ?_
     fin_cases i
     · exact EqvGen.refl _
-    · simpa [bary_phi] using hphi true 1
-    · simpa [bary_phi, pow_two, Perm.mul_apply] using hphi true 2
+    · show orbitSetoid (bary_sigma σ α) (bary_alpha σ α) _ _
+      simpa [bary_phi] using hphi true 1
+    · show orbitSetoid (bary_sigma σ α) (bary_alpha σ α) _ _
+      simpa [bary_phi, pow_two, Perm.mul_apply] using hphi true 2
 
 /-- Two barycentric darts lie in the same `<bary_sigma, bary_alpha>`-orbit iff their underlying
 darts in `D` lie in the same `<σ, α>`-orbit. -/
@@ -1317,6 +1319,12 @@ def hurwitz_pullback_equiv : Lift (Perm (Fin 5)) (BaryDart Unit) ≃ BaryDart Da
   left_inv := fun ⟨_, ⟨⟩, _, _⟩ => rfl
   right_inv := fun ⟨_, _, _⟩ => rfl
 
+theorem hurwitz_pullback_equiv_apply (p : Lift (Perm (Fin 5)) (BaryDart Unit)) :
+    hurwitz_pullback_equiv p = (p.1, p.2.2) := rfl
+
+theorem hurwitz_pullback_equiv_symm_apply (x : BaryDart Dart) :
+    hurwitz_pullback_equiv.symm x = (x.1, ((), x.2)) := rfl
+
 /-- **Branched-Cover Pullback Identification (`S² → Bring`).** `hurwitz_pullback_equiv`
 intertwines the `S₅` actions, sends `liftPerm hurwitz_pillowcase_surface.sigma hurwitz_nu_sigma`
 to `bring_bary_surface.sigma`, and sends `liftPerm hurwitz_pillowcase_surface.alpha hurwitz_nu_alpha`
@@ -1333,16 +1341,20 @@ theorem hurwitz_pullback_isomorphic_to_bring_bary :
   refine ⟨fun _ _ => rfl, ?_, ?_⟩
   · ext1 ⟨g, b, i⟩
     cases b <;> fin_cases i <;>
-      simp [Equiv.permCongr_apply, hurwitz_pullback_equiv, liftPerm,
+      simp [Equiv.permCongr_apply, hurwitz_pullback_equiv_apply, hurwitz_pullback_equiv_symm_apply,
         hurwitz_pillowcase_surface, hurwitz_nu_sigma, hurwitz_nu_alpha,
         bring_bary_surface, barycentric_surface, bring_surface,
-        bary_sigma, bary_phi, bary_alpha, σ, α, Perm.mul_apply]
+        bary_sigma, bary_phi, bary_alpha, σ, α, Perm.mul_apply] <;>
+      (erw [liftPerm_fst, liftPerm_snd]) <;>
+      simp [hurwitz_nu_sigma, hurwitz_nu_alpha, bary_sigma, bary_phi, bary_alpha, σ, α, Perm.mul_apply]
   · ext1 ⟨g, b, i⟩
     cases b <;> fin_cases i <;>
-      simp [Equiv.permCongr_apply, hurwitz_pullback_equiv, liftPerm,
+      simp [Equiv.permCongr_apply, hurwitz_pullback_equiv_apply, hurwitz_pullback_equiv_symm_apply,
         hurwitz_pillowcase_surface, hurwitz_nu_alpha,
         bring_bary_surface, barycentric_surface, bring_surface,
-        bary_alpha, σ, α]
+        bary_alpha, σ, α] <;>
+      (erw [liftPerm_fst, liftPerm_snd]) <;>
+      simp [hurwitz_nu_alpha, bary_alpha, σ, α]
 
 /-- The `(2, 4, 5)` pillowcase monodromy subgroup at `((), false, 0)` is all of `S₅`. -/
 theorem hurwitz_monodromy_eq_top :

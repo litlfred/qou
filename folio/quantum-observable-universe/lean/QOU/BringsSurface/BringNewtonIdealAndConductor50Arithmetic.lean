@@ -151,7 +151,7 @@ theorem symplectic_inv_mul_self {R : Type*} [CommRing R] {g : ℕ}
 theorem mul_symplectic_inv_self {R : Type*} [CommRing R] {g : ℕ}
     {M : Matrix (SympIdx g) (SympIdx g) R} (hM : IsSymplectic g M) :
     M * symplecticInv g M = 1 :=
-  Matrix.mul_eq_one_comm.mp (symplectic_inv_mul_self hM)
+  mul_eq_one_comm.mp (symplectic_inv_mul_self hM)
 
 /-- Symplectic matrices over `[CommRing R]` are closed under transpose (`M * J_g * Mᵀ = J_g`). -/
 theorem is_symplectic_transpose {R : Type*} [CommRing R] {g : ℕ}
@@ -160,7 +160,7 @@ theorem is_symplectic_transpose {R : Type*} [CommRing R] {g : ℕ}
   unfold IsSymplectic
   rw [Matrix.transpose_transpose]
   have hR := congrArg (· * symplecticJ R g) (mul_symplectic_inv_self hM)
-  dsimp only at hR
+  (try dsimp only at hR)
   unfold symplecticInv at hR
   have hL :
       M * (-symplecticJ R g * M.transpose * symplecticJ R g) * symplecticJ R g =
@@ -519,7 +519,7 @@ noncomputable def mvNewtonPow (R : Type*) [CommRing R] (k : ℕ) : MvPolynomial 
   ∑ i : Fin 5, (MvPolynomial.X i) ^ k
 
 /-- Homogeneous Bring ideal `⟨p₁, p₂, p₃⟩ ◁ R[x₀, x₁, x₂, x₃, x₄]`. -/
-def bringHomogeneousIdeal (R : Type*) [CommRing R] :
+noncomputable def bringHomogeneousIdeal (R : Type*) [CommRing R] :
     Ideal (MvPolynomial (Fin 5) R) :=
   Ideal.span ({mvNewtonPow R 1, mvNewtonPow R 2, mvNewtonPow R 3} : Set (MvPolynomial (Fin 5) R))
 

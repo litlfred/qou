@@ -150,7 +150,7 @@ theorem log_kashaevProd {N k : ℕ} (hkN : k < N) :
     ring
   unfold kashaevProd
   rw [Finset.prod_congr rfl hfac,
-    Real.log_prod _ _ (fun j hj => pow_ne_zero 2 (by have := hsin j hj; positivity)),
+    Real.log_prod (fun j hj => pow_ne_zero 2 (by have := hsin j hj; positivity)),
     Finset.mul_sum]
   refine Finset.sum_congr rfl (fun j hj => ?_)
   rw [Real.log_pow]
