@@ -42,3 +42,13 @@ weight of `S3HaarUniformThreePortPlacement.lean`), then the nucleon relabelling 
 q^{2ℓ}/[3]_{q²}! weight as before (uniform arm reported). Over/under reported separately (χ bit).
 Q1. Bare cells: every strand choice reads exactly 3 ln[2]_q (strand graph is a matching).
 Q2. ³H within 10 % of AME (primary weight, either transport). Q3. |B(³He) − B(³H)| < 0.3 MeV.
+
+# Amendment 2 (2026-12-11, owner card "Check 4He, then close bean", before any number): ⁴He under P1
+Route: the corpus quark-disjoint (Tait) route of `bond_word_cupcap/k4_quark_disjoint.py` (TAIT pairs, every
+strand carries exactly one bond; six bonds, a perfect matching of the 12 strands). It is the only P1 route in
+the corpus; other P1 matchings are not averaged (stated as a limit). Relabelling average over the 4! orders of
+p p n n, primary q^{2ℓ}/[4]_{q²}! weight, uniform arm. Over/under separately.
+R1. Bare cells: exactly 6 ln[2]_q (already observed Dec 7; restated as a check).
+R2. Cell term |L − 6| ≤ 0.15 ln[2]_q (same size as at A = 3).
+R3. B(⁴He) within 10 % of AME 28.296 MeV. Expected to FAIL: six bonds give about 17.7 MeV, so A = 4 would need
+    a many-body term the bonds do not supply.
