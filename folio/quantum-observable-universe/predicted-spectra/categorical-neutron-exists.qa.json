@@ -113,6 +113,23 @@
         "reviewed_at": "2026-12-11T15:36:56.210Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "categorical-neutron-exists.lean:52 exists_in_hecke, same Lean content as the proton (the word is label-independent), matches the 'Precisely' sentence; LP-stability explicitly open. Proof .md explains it. Axioms propext, Quot.sound (scratch olean for BorromeanNormalForm). Nit: '(\\mathfrak{u}, \\mathfrak{d}, \\mathfrak{d})' in the proof .md is outside math mode."
+      },
+      {
+        "field_hash": {
+          "md": "28be4a6019c9",
+          "ts": "0a2d38715ef6",
+          "lean": "18944dee8aae",
+          "lean_statement": "67bc2a8a6aae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.282Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: only change is math-mode fix in -proof.md:3. Lean exists_in_hecke recompiled: same statement as proton (word is label-free); axioms propext, Quot.sound. Matches statement."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2359,6 +2376,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:56.210Z",
+  "updated_at": "2026-12-11T16:26:52.282Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
