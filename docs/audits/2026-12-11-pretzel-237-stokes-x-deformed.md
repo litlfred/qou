@@ -91,7 +91,27 @@ The entries that were also pinned ray by ray agree: c ← −1.80 = Qσ, c ← 0
 
 **Open**
 - Region IV (arg τ < 0, where |q̃| > 1) is not identified on its own block branch. The order-70 segment scans (−10°→15° at r = 0.25 and 0.28, 12°→28°, 152°→168°) show no jump above the fit residual (relative size ~1e-9). So at leading order S⁺ = S_{I→II} up to the 0° and 180° rays themselves, where the scans find no constant. A full check of S⁺ still needs the |q̃| > 1 blocks.
-- The leading entry c ← −0.445 is 2Qσ, which is 4 at x = 1, while GZ's full matrix has 2. GZ's matrix collects both half-planes in their q-normalisation; this is not yet reconciled.
+- c ← −0.445: resolved below. GZ's entry is the principal-lift large-order constant.
+
+## GZ's matrix M at x ≠ 1 (large-order check)
+
+GZ's M_K is defined by the large-order growth of the series: it records one Borel singularity per pair, the principal lift. Fitting a_n^{(σ)} for n = 40..70 to the resurgent formula Σ_j (S_j/2πi) Σ_k a_k^{(j)} Γ(n−k)/A_j^{n−k}, with the lifted A_j fixed exactly, gives these constants (agreement to 1e-10 or better unless stated):
+
+| σ ← σ′ | lifts (b, c) | constants | sum |
+|---|---|---|---|
+| c± ← −1.80 | (±1, +1) | 1, 1 | X + X⁻¹ → 2 |
+| c± ← −0.445 | (±1, −1) | −1, −1 | −(X + X⁻¹) → −2 |
+| c± ← 0.755 | (0, 0) | −1 (to 3e-5) | −1 |
+| −1.80 ← c± | (∓1, −1) | −1, −1 | −(X + X⁻¹) → −2 |
+| −0.445 ← c± | (∓1, +1) | 1, 1 | X + X⁻¹ → 2 |
+
+Here X = x̃^{1/2} as before; in the Borel plane each lift b contributes a single constant, and the factor X^{±1} comes from the shift 2πibv.
+
+The matrix is antisymmetric, as GZ's remark 4 predicts. GZ allow a sign ε_σ per saddle (their remark 7). With ε(−0.445) = ε(0.755) = −1, the x = 1 values become exactly GZ's M_{(−2,3,7)} entries: 2, 2, 1 and −2, −2.
+
+This resolves the 2σ question. GZ's entry is the principal-lift constant σ. The 2Qσ entry of S_{I→II} sits at a different lift, with weight Q¹ rather than Q⁻¹.
+
+The 1.247 singularities lie at |A| ≳ 5.7, which is beyond what order 70 resolves, so they are not checked here.
 
 ## Relation to the 2026-09-13 ring verdict
 
