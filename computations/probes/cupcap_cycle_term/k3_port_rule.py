@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """K3 under port rule P1 (PREREGISTRATION.md Amendment 1). arb at 200 bits via the Dec 7 two-row engine."""
+from fractions import Fraction
 import itertools, json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -18,7 +19,7 @@ def word(order, a, b, var, bonded=True):
         if bonded and k == 2: w += [("E", 5)] + tbond(a, b, var)
     return w
 rep = B.TwoRow(9)
-AME = {"3H": 8.481796284, "3He": 7.718041308}
+AME = {"3H": Fraction("8.481796284"), "3He": Fraction("7.718041308")}  # AME2020, comparison only
 def ratio(order, a, b, var):
     return rep.trace(word(order, a, b, var)) / rep.trace(word(order, a, b, var, False))
 def inv(p): return sum(1 for i in range(3) for j in range(i+1, 3) if p[i] > p[j])
@@ -38,7 +39,7 @@ for nuc, ref in (("3H", "pnn"), ("3He", "ppn")):
                 num += w * rs; den += w
             Bv = float((-E0 * (num / den).log()).mid())
             out[f"{nuc}_{var}_{arm}"] = Bv
-            print(f"{nuc:4s} {var:5s} {arm:8s} B = {Bv:.6f} MeV (AME {AME[nuc]}, {100*(Bv-AME[nuc])/AME[nuc]:+.2f} %)", flush=True)
+            print(f"{nuc:4s} {var:5s} {arm:8s} B = {Bv:.6f} MeV (AME {float(AME[nuc])}, {float(100*(Fraction(Bv)-AME[nuc])/AME[nuc]):+.2f} %)", flush=True)
 for var in ("over", "under"):
     print(f"Q3 {var}: B(3He)-B(3H) = {out[f'3He_{var}_primary']-out[f'3H_{var}_primary']:+.4f} MeV")
 print("per-order detail (over, strand-averaged L/ln[2]):")

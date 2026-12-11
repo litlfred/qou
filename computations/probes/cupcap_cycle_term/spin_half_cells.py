@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Spin-1/2 nucleon cells P_(2,1) = 1 - p3 on P1 routes (PREREGISTRATION.md Amendment 3)."""
+from fractions import Fraction
 import itertools, json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -8,7 +9,7 @@ import flint, bond_word_cupcap_probe as B
 from flint import arb, arb_mat
 flint.ctx.prec = 200
 q = B.q; d = q + 1/q; h = q - 1/q; E0 = B.E0T
-AME = {2: 2.224566229, 3: 8.481796284, 4: 28.295662378}
+AME = {2: Fraction("2.224566229"), 3: Fraction("8.481796284"), 4: Fraction("28.295662378")}  # AME2020, comparison only
 def tbond(a, b, var):
     over = var == "over"; gs = list(range(a, b - 1))
     return [("S" if over else "I", g) for g in gs] + [("E", b - 1)] + [("I" if over else "S", g) for g in reversed(gs)]
@@ -39,5 +40,5 @@ for A in (2, 3, 4):
             r = trace_with_cells(rep, A, var, cell, True) / trace_with_cells(rep, A, var, cell, False)
             Lb = float((-r.log()/d.log()).mid()); Bv = float((-E0*r.log()).mid())
             out[f"A{A}_{cell}_{var}"] = {"L_over_ln2": Lb, "B": Bv}
-            print(f"A={A} cell P_({cell}) {var:5s} L/ln[2] = {Lb:.6f}  B = {Bv:.4f} MeV  AME {AME[A]}  ({100*(Bv-AME[A])/AME[A]:+.1f} %)", flush=True)
+            print(f"A={A} cell P_({cell}) {var:5s} L/ln[2] = {Lb:.6f}  B = {Bv:.4f} MeV  AME {float(AME[A])}  ({float(100*(Fraction(Bv)-AME[A])/AME[A]):+.1f} %)", flush=True)
 (HERE / "spin_half_cells.out.json").write_text(json.dumps(out, indent=1) + "\n")

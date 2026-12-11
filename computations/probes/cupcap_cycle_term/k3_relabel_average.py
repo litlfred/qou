@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Relabelling-averaged K3 cup-cap term (PREREGISTRATION.md in this folder). Exact R(c) from cycle_term.out.json."""
+from fractions import Fraction
 import itertools, json
 from pathlib import Path
 import sympy as sp
@@ -9,7 +10,7 @@ O = json.loads((HERE / "cycle_term.out.json").read_text())
 R = {(m, v): sp.sympify(O[f"R_{m}_{v}"], locals={"q": q}) for m in "vpn" for v in ("over", "under")}
 W = json.loads((REPO / "computations" / "gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
 q0 = sp.Float(W["q0"], 50); E0 = sp.Float(W["e0_tower_mev"], 50)
-AME = {"3H": 8.481796284, "3He": 7.718041308}
+AME = {"3H": Fraction("8.481796284"), "3He": Fraction("7.718041308")}  # AME2020, comparison only
 REF = {"3H": "pnn", "3He": "ppn"}
 def inv(p): return sum(1 for i in range(3) for j in range(i+1, 3) if p[i] > p[j])
 out = {}
@@ -24,7 +25,7 @@ for nuc, ref in REF.items():
             ratio = (Rbar / d**3).subs(q, q0)
             B = sp.N(-E0 * sp.log(ratio), 12)
             out[f"{nuc}_{var}_{arm}"] = float(B)
-            print(f"{nuc:4s} {var:5s} {arm:8s} B = {B} MeV  (AME {AME[nuc]}, miss {float((B-AME[nuc])/AME[nuc]*100):+.2f} %)")
+            print(f"{nuc:4s} {var:5s} {arm:8s} B = {B} MeV  (AME {float(AME[nuc])}, miss {float((B-sp.Rational(AME[nuc].numerator, AME[nuc].denominator))/sp.Rational(AME[nuc].numerator, AME[nuc].denominator)*100):+.2f} %)")
 bare = sp.N(-E0*sp.log((1/d**3).subs(q, q0)), 12); print("P0 bare:", bare, "MeV = 3 E0 ln[2]")
 for var in ("over","under"):
     print(f"P2 {var}: B(3He) - B(3H) = {out[f'3He_{var}_primary']-out[f'3H_{var}_primary']:+.4f} MeV (primary)")
