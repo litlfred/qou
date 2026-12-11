@@ -15,7 +15,9 @@ mn = (F(mt["m_p_pred_MeV"]) + F(mt["m_n_pred_MeV"])) / 2
 r0 = (mp.mpf(3) / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3) * (mp.mpf(3) / 2) * R0_FM
 epsF = (9 * mp.pi / 8) ** (mp.mpf(2) / 3) * HBAR_C_MEV_FM ** 2 / (2 * mn * r0 ** 2)
 d = json.load(open(os.path.join(COMP, "probes", "binding_error_budget", "rows_cache.json"))); zD = F(d["zD"]); rows = d["rows"]
-CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60}
+CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60,
+      # owner card 2026-12-07 01:36Z ("Do all of these"): the row's domain is A >= 4; the ladder's 1/A odd-odd step is untested at A <= 3 (PRs 12659, 12670)
+      "all A>=4": lambda A: A >= 4, "light 4<=A<=20": lambda A: 4 <= A <= 20}
 def B(r, arm):
     s = mp.mpf(1) / 2 if arm in ("P", "L") else (zD ** min(mp.mpf(1), F(r["n_t"]) / F(r["n_e"])) if arm.endswith("1") else zD ** (F(r["n_t"]) / F(r["n_e"])))
     b = s * F(r["edge_unc"]) + F(r["face"]) + F(r["tet"]) + F(r["hinge"]) - F(r["Cc"]) + F(r["shell"])

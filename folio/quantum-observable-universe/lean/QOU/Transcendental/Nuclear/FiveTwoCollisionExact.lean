@@ -49,7 +49,9 @@ theorem collision_eq_arccos {φ : ℝ} (hφ : φ ∈ Set.Ioo 0 π) (hz : pairDis
   have hT : 2 * collT = 1 + collRadical := by unfold collT; ring
   have hC : 4 * collCos = 3 - (5 + 4 * Real.sqrt 2) * collRadical := by unfold collCos; ring
   have hq : collQuartic (realRootPath φ) = 0 := by
-    have := pairDisc_mul_eq_collQuartic φ
+    have : pairDisc φ * realRootPath φ ^ 2 * (realRootPath φ - 1) ^ 2
+        = collQuartic (realRootPath φ) :=
+      pairDisc_mul_eq_collQuartic (unitCubic_realRootPath φ)
     rw [hz] at this
     linarith [this]
   have hW := W_nonneg_of_disc_nonneg (Real.cos_le_one φ) (realRootPath_pos φ)

@@ -2239,6 +2239,24 @@
         "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
         "severity": "major",
         "evidence": "Re-stamp after PR #8828 (prose paragraph added; no Lean, statement or proof change). The 2026-11-15 finding stands: the Lean proves unique terminating Habiro expansions for integer polynomials, but Vol_alg(H) is not identified with such a polynomial (atomic_braid_polynomial_integral is witnessed by p = 0), and 'N correlates with valence nucleons' is an empirical remark inside the statement."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:45.336Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: the cleared polynomial p ∈ ℤ[u] has a unique terminating expansion Σ_{m≤M} a_m(u)(u;u)_m with a_m ∈ ℤ[u], deg a_m ≤ m, and M(M+1)/2 ≤ deg p. Lean habiro_expansion_atomic (p : ℤ[X]): ∃ E : HabiroExpansion p (fields: deg_bound deg a_m ≤ m, finite support, reconstruction), with a vanishing index M such that M(M−1) ≤ 2 deg p (M is one past the top index, so this is the statement's bound), and every other expansion has the same coefficients. No live sorry (the word appears in a comment only).",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2669,6 +2687,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "23046a38ab2a",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:11.000Z",
+        "reviewed_sha": "d0318490805659477826a01c602c29dd40009c41",
+        "evidence": "Statement now claims only the unique terminating expansion of the cleared polynomial and its depth bound, and says explicitly that the trace itself is not in the Habiro ring; no claim about Vol_alg or valence nucleons remains."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement now claims only the unique terminating expansion of the cleared polynomial and its depth bound, and says explicitly that the trace itself is not in the Habiro ring; no claim about Vol_alg or valence nucleons remains."
       }
     ],
     "da-hidden-dof": [
@@ -4010,6 +4064,42 @@
         "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
         "severity": "major",
         "evidence": "Unchanged by PR #8828: 'This structure bridges the categorical operator traces to the empirical magic-shell mass phenomenology.' still closes the commentary paragraph; it is a significance line that neither statement nor proof establishes (agent:w00 finding). The new paragraph after it is attribution and does not fix or worsen it. Pre-existing, not introduced."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "23046a38ab2a",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:11.000Z",
+        "reviewed_sha": "d0318490805659477826a01c602c29dd40009c41",
+        "evidence": "The closing 'bridges the categorical operator traces to the empirical magic-shell mass phenomenology' paragraph was removed in the restatement; the block now ends on the sourced Garoufalidis-Kashaev paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The closing 'bridges the categorical operator traces to the empirical magic-shell mass phenomenology' paragraph was removed in the restatement; the block now ends on the sourced Garoufalidis-Kashaev paragraph."
       }
     ],
     "trap-meta-commentary": [
@@ -4597,6 +4687,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T12:59:16.000Z",
+  "updated_at": "2026-12-07T23:38:45.336Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

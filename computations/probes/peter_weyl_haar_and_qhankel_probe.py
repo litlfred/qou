@@ -40,6 +40,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.series_cuts import euler_qexp_value  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 95
@@ -109,19 +110,10 @@ def dual_haar_pairing(q: mpf, a: int, m: int, p_left: list[mpf], q_right: list[m
 
 
 def q_exp_euler(Q: mpf, w: mpf) -> mpf:
-    s = mpf(0)
-    qpoch = mpf(1)
-    i = 0
-    tol = mpf(10) ** (-(mp.dps - 5))
-    while True:
-        if i > 0:
-            qpoch *= 1 - Q**i
-        term = ((-1) ** i) * (Q ** (i * (i - 1) // 2)) * (w**i) / qpoch
-        s += term
-        if i > 10 and abs(term) < tol:
-            break
-        i += 1
-    return s
+    """Euler's q-exponential ``(w; Q)_∞`` with ``mp.dps`` certified digits: the partial sum is
+    an Arb ball and the tail is bounded by ``QOU.Core.QExpEulerStep.eulerStepAll`` (bean
+    qou-sdx9), so the series stops on a proved remainder, not on a small last term."""
+    return euler_qexp_value(Q, w, mp.dps)
 
 
 def hahn_exton_phi(Q: mpf, b: mpf, z: mpf) -> mpf:

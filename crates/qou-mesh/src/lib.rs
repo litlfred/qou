@@ -21,11 +21,14 @@
 //! - [`network`]: Kirchhoff currents, grounded Green function, effective resistance,
 //!   Foster's theorem, Kron reduction.
 //! - [`step`]: the discrete step rules (Readings).
+//! - [`aether`]: the aether network (fusion graph with its forced shunt), the field-sum
+//!   quantum pressure of a particle configuration, and Kron reduction with sources.
 //! - [`facet`]: the facet q-barycentre weights.
 //! - [`ribbon`]: the tetrahedral fold ribbon as a mesh.
 //! - [`builders`]: mesh generators used by the simulators (grid, two-slit wall, complete graph, Bring map graph).
 //! - [`spiral`]: the q-orbit of a unit (Reading for the q-spiral Huygens idea).
 
+pub mod aether;
 pub mod braid;
 pub mod builders;
 pub mod facet;

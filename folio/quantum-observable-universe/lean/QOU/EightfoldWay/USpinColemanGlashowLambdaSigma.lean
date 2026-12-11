@@ -3,628 +3,850 @@ import QOU.EightfoldWay.ColemanGlashowIdentity
 import QOU.EightfoldWay.OctetWeightDegeneracy
 
 /-!
-# Eightfold Way U-Spin Charge Invariance, Microscopic Coleman–Glashow Borromean `V³` QED Identity, and `Λ–Σ⁰` `e_{(2,1)}` Sub-Projector Resolution
+# Eightfold Way U-Spin Charge Invariance, Microscopic Coleman–Glashow Borromean `V³` QED Identity, and `Λ–Σ⁰` `e_{(2,1)}` Sub-Projector Resolution (Stage `T2` `[CommRing R]`)
 
-This module bridges the abstract Eightfold Way files (`ColemanGlashowIdentity.lean` and
-`OctetWeightDegeneracy.lean`) to the microscopic three-strand weight-space and Hecke-idempotent
-calculus of `NucleonWeightSpaceTwoTerm.lean`:
+Stage-`T2` pre-fibre `[CommRing R]` formalization (`0 Matrix`, `0 [Field]`, `0 field_simp`,
+`0 Module`, `0 ℝ`, `0 sorry`) bridging `ColemanGlashowIdentity.lean` and
+`OctetWeightDegeneracy.lean` to three-strand weight-space and Hecke-idempotent algebra:
 
-1. **Three-Flavor (`u, d, s`) Quark Charges & Exact U-Spin Charge Invariance**:
-   Defines the rational quark charges `qUp = +2/3`, `qDown = -1/3`, `qStrange = -1/3` over any
-   `[Field K]`, proves exact U-spin charge invariance `qDown = qStrange`, and constructs the
-   three-strand adjacent pairwise charge operators `Q₁₂`, `Q₂₃`, and `Q_Adj = Q₁₂ + Q₂₃` for all
-   six outer baryon-octet states (`p = uud`, `Σ⁺ = uus`, `n = udd`, `Ξ⁰ = uss`, `Σ⁻ = dds`,
-   `Ξ⁻ = dss`). Proves exact U-spin operator equality on the `3×3` weight spaces:
-   `QAdjSigmaPlus = QAdjp`, `QAdjXiZero = QAdjn`, and
-   `QAdjSigmaMinus = QAdjXiMinus = (2/9) • I₃`.
+1. **Three-Flavor (`u, d, s`) Cleared Third-Unit Charges & Exact U-Spin Charge Invariance:**
+   Defines whole-number third-unit quark charges `tUp = 2`, `tDown = -1`, `tStrange = -1` (`3 Q_q`)
+   over **every** `[CommRing R]`, proves exact U-spin charge invariance `tDown = tStrange` and
+   charge neutrality `tUp + tDown + tStrange = 0`, and constructs the adjacent pairwise ninth-unit
+   charge endomorphisms `opQ12*`, `opQ23*`, `opQAdj*` in `Op3 R` across all six outer baryon-octet
+   states (`p = uud`, `Σ⁺ = uus`, `n = udd`, `Ξ⁰ = uss`, `Σ⁻ = dds`, `Ξ⁻ = dss`), proving
+   `QAdjSigmaPlus = opQAdjp`, `QAdjXiZero = opQAdjn`, and
+   `QAdjSigmaMinus = QAdjXiMinus = Op3.smul 2 1`.
 
-2. **Microscopic Connected Borromean `V³` Realization of the Coleman–Glashow QED Relation**:
+2. **Microscopic Connected Borromean `V³` Realization of the Coleman–Glashow QED Relation (`[CommRing R]`):**
    Evaluates the connected fourth-order `(q - 1)⁴` Borromean braid `V³ = (σ₁ σ₂⁻¹)³`
-   electromagnetic trace on all six outer octet baryons, proves the closed-form polynomial
-   expressions for all three individual electromagnetic doublet splittings (`p - n`,
-   `Σ⁺ - Σ⁻`, `Ξ⁰ - Ξ⁻`), proves that all three individual splittings are non-zero (witnessed
-   at `q = 2` over `ℚ`), and proves that their alternating Coleman–Glashow combination vanishes
-   identically for all `q` (`coleman_glashow_borromeanV3_connected`), realizing premises (P1) and
-   (P2) of `QOU.Eightfold.ColemanGlashowIdentity.cgCombination` from microscopic braid traces.
+   electromagnetic trace (cleared of `3`, `threeTrConnBor_*`) on all six outer octet baryons over
+   `[CommRing R]` for any Laurent pair `(q, qi)` (`q * qi = 1`), proves the exact cleared closed-form
+   polynomials `q⁶ · threeTrConnBor_*` for `p`, `Σ⁺`, `n`, `Ξ⁰`, `Σ⁻`, `Ξ⁻` and all three individual
+   doublet splittings (`p - n`, `Σ⁺ - Σ⁻`, `Ξ⁰ - Ξ⁻`), witnesses non-vanishing of all three
+   individual splittings over `ℚ` at `(q, qi) = (2, 1/2)`, and proves that their alternating
+   Coleman–Glashow combination vanishes identically (`coleman_glashow_borromeanV3_connected`),
+   bridging directly to `QOU.Eightfold.ColemanGlashowIdentity.cgCombination`.
 
-3. **Operator Resolution of the `Λ–Σ⁰` `(0, 0)` Weight Degeneracy Inside `e_{(2,1)}`**:
-   In `QOU.Eightfold.OctetWeightDegeneracy`, `Λ` (`I = 0`) and `Σ⁰` (`I = 1`) share the weight
-   `(2I₃, Y) = (0, 0)` (`lambda_sigma0_same_weight`), so no function of the weight alone can
-   separate them (`weight_function_cannot_separate_lambda_sigma0`). Inside the three-dimensional
-   weight space, the rank-2 mixed-symmetry octet idempotent `e_{(2,1)}(q) = I₃ - e_{(3)}(q)` splits
-   into two mutually orthogonal rank-1 Hecke sub-idempotents `e_Λ(q)` (`A₁`-eigenvalue `-q⁻¹`,
-   antisymmetric `I = 0` singlet on the `(1,2)` `u–d` pair) and `e_{Σ⁰}(q) = e_{(2,1)}(q) - e_Λ(q)`
-   (`A₁`-eigenvalue `+q`, symmetric `I = 1` triplet on the `(1,2)` `u–d` pair, orthogonal to the
-   decuplet `e_{(3)}(q)`). Proves idempotency, mutual orthogonality, rank-1 traces, opposite
-   `A₁`-eigenvalues (`tr(e_{Σ⁰} A₁) - tr(e_Λ A₁) = q + q⁻¹ ≠ 0`), and the identity
-   `tr(e_Λ(q) A₂(q)) = q³ / (q² + 1) = z_D` connecting the `I = 0` `Λ` sub-projector on the second
-   crossing `A₂(q)` to the Convention-D Markov trace parameter `z_D`.
-
-Conventions: generic `[Field K]` per `AGENTS.md` §7c — pure field and matrix algebra with no
-ordering, no `ℝ`, and no archimedean content. Scope note per `owner-rulings.md` row 59
-(`2026-11-22`): individual doublet magnitudes in Sections 1–2 use the adopted SM charges
-`(+2/3, -1/3, -1/3)` and are conditional on deriving `qᵢ`; the charge-value-free Coleman–Glashow
-identity holding for arbitrary `(q_u, q_d, q_s)` with `q_d = q_s` is proved in
-`QOU.StandardModel.HopfFramingAndHirzebruchDefect.coleman_glashow_borromeanV3_any_charges`.
+3. **Cleared `[CommRing R]` Operator Resolution of the `Λ–Σ⁰` `(0, 0)` Weight Degeneracy Inside `e_{(2,1)}`:**
+   Constructs the cleared `I = 0` (`eLambdaCleared`, scaled by `[2]_q = q + qi`) and `I = 1`
+   (`eSigma0Cleared`, scaled by `[2]_q [3]_q`) Hecke sub-operators inside the mixed-symmetry octet
+   operator `e21pCleared = [3]_q · 1 - opFEp`, proving exact `[2]_q`-orthogonal decomposition
+   `[3]_q · eLambdaCleared + eSigma0Cleared = [2]_q · e21pCleared`, quasi-idempotency, mutual
+   orthogonality `eLambdaCleared * eSigma0Cleared = 0 = eSigma0Cleared * eLambdaCleared`, rank-1
+   cleared traces, opposite `A₁`-eigenvalues (`q` vs `-qi`), and cleared Convention-D `A₂` traces
+   `(eLambdaCleared * opA2).trace = q²` (`(q² + 1) · tr = [2]_q · q³`, clearing `z_D = q³ / (q² + 1)`)
+   and `q (q² + 1) · (eSigma0Cleared * opA2).trace = -[2]_q [3]_q`.
 
 -- Ref: [colemanglashow1961] Coleman & Glashow, Phys. Rev. Lett. 6 (1961) 423.
 -- Ref: [gellmann1962] Gell-Mann, Phys. Rev. 125 (1962) 1067.
 -/
 
-noncomputable section
-
 namespace QOU.Eightfold.USpinColemanGlashowLambdaSigma
 
-open Matrix
-open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
-open QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
-open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
+open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm (Q12p Q23p Q12n Q23n)
 open QOU.Eightfold.ColemanGlashowIdentity
 open QOU.Eightfold.OctetWeightDegeneracy
 
-variable {K : Type*} [Field K]
+/-! ## Section 0: Stage-`T2` Endomorphism Carriers `Op2 R` and `Op3 R` -/
 
-/-! ## Section 1: 3-Flavor (`u, d, s`) Quark Charges & Exact U-Spin Charge Invariance -/
+/-- Explicit `2 × 2` endomorphism carrier over `[CommRing R]` (`Stage T2`). -/
+@[ext]
+structure Op2 (R : Type*) where
+  a00 : R
+  a01 : R
+  a10 : R
+  a11 : R
+  deriving DecidableEq
 
-/-- Electric charge of the up quark `u`: `+2/3`. -/
-def qUp (K : Type*) [Field K] : K := (2 : K) / 3
+namespace Op2
 
-/-- Electric charge of the down quark `d`: `-1/3`. -/
-def qDown (K : Type*) [Field K] : K := -(1 : K) / 3
+section RingOps
 
-/-- Electric charge of the strange quark `s`: `-1/3`. -/
-def qStrange (K : Type*) [Field K] : K := -(1 : K) / 3
+variable {R : Type*} [CommRing R]
 
-/-- **Exact U-spin electric charge invariance (`d ↔ s`)**: the down and strange quarks carry
-identical electric charge `-1/3`. -/
-theorem uSpin_charge_invariance : qDown K = qStrange K := rfl
+instance : Zero (Op2 R) := ⟨⟨0, 0, 0, 0⟩⟩
+instance : One (Op2 R) := ⟨⟨1, 0, 0, 1⟩⟩
+instance : Add (Op2 R) := ⟨fun X Y => ⟨X.a00 + Y.a00, X.a01 + Y.a01, X.a10 + Y.a10, X.a11 + Y.a11⟩⟩
+instance : Neg (Op2 R) := ⟨fun X => ⟨-X.a00, -X.a01, -X.a10, -X.a11⟩⟩
+instance : Sub (Op2 R) := ⟨fun X Y => ⟨X.a00 - Y.a00, X.a01 - Y.a01, X.a10 - Y.a10, X.a11 - Y.a11⟩⟩
+instance : Mul (Op2 R) := ⟨fun X Y =>
+  ⟨X.a00 * Y.a00 + X.a01 * Y.a10, X.a00 * Y.a01 + X.a01 * Y.a11,
+   X.a10 * Y.a00 + X.a11 * Y.a10, X.a10 * Y.a01 + X.a11 * Y.a11⟩⟩
 
-/-- Sum of the three fundamental quark charges vanishes (`Q_u + Q_d + Q_s = 0`). -/
-theorem sum_three_flavor_charges_eq_zero :
-    qUp K + qDown K + qStrange K = 0 := by
-  unfold qUp qDown qStrange
+/-- Scalar action `c · X` on `Op2 R`. -/
+def smul (c : R) (X : Op2 R) : Op2 R :=
+  ⟨c * X.a00, c * X.a01, c * X.a10, c * X.a11⟩
+
+/-- Diagonal `2 × 2` endomorphism `diag(d₀, d₁)`. -/
+def diag (d0 d1 : R) : Op2 R := ⟨d0, 0, 0, d1⟩
+
+/-- Trace `a₀₀ + a₁₁` on `Op2 R`. -/
+def trace (X : Op2 R) : R := X.a00 + X.a11
+
+/-- Determinant `a₀₀ a₁₁ - a₀₁ a₁₀` on `Op2 R`. -/
+def det (X : Op2 R) : R := X.a00 * X.a11 - X.a01 * X.a10
+
+/-- Natural power `X ^ n` on `Op2 R`. -/
+def npowRec : ℕ → Op2 R → Op2 R
+  | 0, _ => 1
+  | n + 1, X => npowRec n X * X
+
+instance : Pow (Op2 R) ℕ := ⟨fun X n => npowRec n X⟩
+
+@[simp] theorem zero_a00 : (0 : Op2 R).a00 = 0 := rfl
+@[simp] theorem zero_a01 : (0 : Op2 R).a01 = 0 := rfl
+@[simp] theorem zero_a10 : (0 : Op2 R).a10 = 0 := rfl
+@[simp] theorem zero_a11 : (0 : Op2 R).a11 = 0 := rfl
+
+@[simp] theorem one_a00 : (1 : Op2 R).a00 = 1 := rfl
+@[simp] theorem one_a01 : (1 : Op2 R).a01 = 0 := rfl
+@[simp] theorem one_a10 : (1 : Op2 R).a10 = 0 := rfl
+@[simp] theorem one_a11 : (1 : Op2 R).a11 = 1 := rfl
+
+@[simp] theorem add_a00 (X Y : Op2 R) : (X + Y).a00 = X.a00 + Y.a00 := rfl
+@[simp] theorem add_a01 (X Y : Op2 R) : (X + Y).a01 = X.a01 + Y.a01 := rfl
+@[simp] theorem add_a10 (X Y : Op2 R) : (X + Y).a10 = X.a10 + Y.a10 := rfl
+@[simp] theorem add_a11 (X Y : Op2 R) : (X + Y).a11 = X.a11 + Y.a11 := rfl
+
+@[simp] theorem neg_a00 (X : Op2 R) : (-X).a00 = -X.a00 := rfl
+@[simp] theorem neg_a01 (X : Op2 R) : (-X).a01 = -X.a01 := rfl
+@[simp] theorem neg_a10 (X : Op2 R) : (-X).a10 = -X.a10 := rfl
+@[simp] theorem neg_a11 (X : Op2 R) : (-X).a11 = -X.a11 := rfl
+
+@[simp] theorem sub_a00 (X Y : Op2 R) : (X - Y).a00 = X.a00 - Y.a00 := rfl
+@[simp] theorem sub_a01 (X Y : Op2 R) : (X - Y).a01 = X.a01 - Y.a01 := rfl
+@[simp] theorem sub_a10 (X Y : Op2 R) : (X - Y).a10 = X.a10 - Y.a10 := rfl
+@[simp] theorem sub_a11 (X Y : Op2 R) : (X - Y).a11 = X.a11 - Y.a11 := rfl
+
+@[simp] theorem mul_a00 (X Y : Op2 R) : (X * Y).a00 = X.a00 * Y.a00 + X.a01 * Y.a10 := rfl
+@[simp] theorem mul_a01 (X Y : Op2 R) : (X * Y).a01 = X.a00 * Y.a01 + X.a01 * Y.a11 := rfl
+@[simp] theorem mul_a10 (X Y : Op2 R) : (X * Y).a10 = X.a10 * Y.a00 + X.a11 * Y.a10 := rfl
+@[simp] theorem mul_a11 (X Y : Op2 R) : (X * Y).a11 = X.a10 * Y.a01 + X.a11 * Y.a11 := rfl
+
+@[simp] theorem smul_a00 (c : R) (X : Op2 R) : (smul c X).a00 = c * X.a00 := rfl
+@[simp] theorem smul_a01 (c : R) (X : Op2 R) : (smul c X).a01 = c * X.a01 := rfl
+@[simp] theorem smul_a10 (c : R) (X : Op2 R) : (smul c X).a10 = c * X.a10 := rfl
+@[simp] theorem smul_a11 (c : R) (X : Op2 R) : (smul c X).a11 = c * X.a11 := rfl
+
+@[simp] theorem pow_zero_eq (X : Op2 R) : X ^ (0 : ℕ) = 1 := rfl
+@[simp] theorem pow_succ_eq (X : Op2 R) (n : ℕ) : X ^ (n + 1) = (X ^ n) * X := rfl
+
+theorem mul_assoc_op2 (X Y Z : Op2 R) : X * Y * Z = X * (Y * Z) := by
+  ext <;> simp <;> ring
+
+theorem smul_mul_smul (a b : R) (X Y : Op2 R) :
+    smul a X * smul b Y = smul (a * b) (X * Y) := by
+  ext <;> simp <;> ring
+
+theorem smul_pow (c : R) (X : Op2 R) (n : ℕ) :
+    (smul c X) ^ n = smul (c ^ n) (X ^ n) := by
+  induction n with
+  | zero => ext <;> simp
+  | succ k ih =>
+    change (smul c X) ^ k * smul c X = smul (c ^ (k + 1)) ((X ^ k) * X)
+    rw [ih, smul_mul_smul, pow_succ]
+
+theorem trace_smul (c : R) (X : Op2 R) : (smul c X).trace = c * X.trace := by
+  unfold trace; simp; ring
+
+theorem det_mul_op2 (X Y : Op2 R) : (X * Y).det = X.det * Y.det := by
+  unfold det; simp; ring
+
+end RingOps
+
+end Op2
+
+/-- Explicit `3 × 3` endomorphism carrier over `[CommRing R]` (`Stage T2`). -/
+@[ext]
+structure Op3 (R : Type*) where
+  a00 : R
+  a01 : R
+  a02 : R
+  a10 : R
+  a11 : R
+  a12 : R
+  a20 : R
+  a21 : R
+  a22 : R
+  deriving DecidableEq
+
+namespace Op3
+
+section RingOps
+
+variable {R : Type*} [CommRing R]
+
+instance : Zero (Op3 R) := ⟨⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+instance : One (Op3 R) := ⟨⟨1, 0, 0, 0, 1, 0, 0, 0, 1⟩⟩
+instance : Add (Op3 R) := ⟨fun X Y =>
+  ⟨X.a00 + Y.a00, X.a01 + Y.a01, X.a02 + Y.a02,
+   X.a10 + Y.a10, X.a11 + Y.a11, X.a12 + Y.a12,
+   X.a20 + Y.a20, X.a21 + Y.a21, X.a22 + Y.a22⟩⟩
+instance : Neg (Op3 R) := ⟨fun X =>
+  ⟨-X.a00, -X.a01, -X.a02, -X.a10, -X.a11, -X.a12, -X.a20, -X.a21, -X.a22⟩⟩
+instance : Sub (Op3 R) := ⟨fun X Y =>
+  ⟨X.a00 - Y.a00, X.a01 - Y.a01, X.a02 - Y.a02,
+   X.a10 - Y.a10, X.a11 - Y.a11, X.a12 - Y.a12,
+   X.a20 - Y.a20, X.a21 - Y.a21, X.a22 - Y.a22⟩⟩
+instance : Mul (Op3 R) := ⟨fun X Y =>
+  ⟨X.a00 * Y.a00 + X.a01 * Y.a10 + X.a02 * Y.a20,
+   X.a00 * Y.a01 + X.a01 * Y.a11 + X.a02 * Y.a21,
+   X.a00 * Y.a02 + X.a01 * Y.a12 + X.a02 * Y.a22,
+   X.a10 * Y.a00 + X.a11 * Y.a10 + X.a12 * Y.a20,
+   X.a10 * Y.a01 + X.a11 * Y.a11 + X.a12 * Y.a21,
+   X.a10 * Y.a02 + X.a11 * Y.a12 + X.a12 * Y.a22,
+   X.a20 * Y.a00 + X.a21 * Y.a10 + X.a22 * Y.a20,
+   X.a20 * Y.a01 + X.a21 * Y.a11 + X.a22 * Y.a21,
+   X.a20 * Y.a02 + X.a21 * Y.a12 + X.a22 * Y.a22⟩⟩
+
+/-- Scalar action `c · X` on `Op3 R`. -/
+def smul (c : R) (X : Op3 R) : Op3 R :=
+  ⟨c * X.a00, c * X.a01, c * X.a02,
+   c * X.a10, c * X.a11, c * X.a12,
+   c * X.a20, c * X.a21, c * X.a22⟩
+
+/-- Diagonal `3 × 3` endomorphism `diag(d₀, d₁, d₂)`. -/
+def diag (d0 d1 d2 : R) : Op3 R :=
+  ⟨d0, 0, 0, 0, d1, 0, 0, 0, d2⟩
+
+/-- Trace `a₀₀ + a₁₁ + a₂₂` on `Op3 R`. -/
+def trace (X : Op3 R) : R := X.a00 + X.a11 + X.a22
+
+@[simp] theorem zero_a00 : (0 : Op3 R).a00 = 0 := rfl
+@[simp] theorem zero_a01 : (0 : Op3 R).a01 = 0 := rfl
+@[simp] theorem zero_a02 : (0 : Op3 R).a02 = 0 := rfl
+@[simp] theorem zero_a10 : (0 : Op3 R).a10 = 0 := rfl
+@[simp] theorem zero_a11 : (0 : Op3 R).a11 = 0 := rfl
+@[simp] theorem zero_a12 : (0 : Op3 R).a12 = 0 := rfl
+@[simp] theorem zero_a20 : (0 : Op3 R).a20 = 0 := rfl
+@[simp] theorem zero_a21 : (0 : Op3 R).a21 = 0 := rfl
+@[simp] theorem zero_a22 : (0 : Op3 R).a22 = 0 := rfl
+
+@[simp] theorem one_a00 : (1 : Op3 R).a00 = 1 := rfl
+@[simp] theorem one_a01 : (1 : Op3 R).a01 = 0 := rfl
+@[simp] theorem one_a02 : (1 : Op3 R).a02 = 0 := rfl
+@[simp] theorem one_a10 : (1 : Op3 R).a10 = 0 := rfl
+@[simp] theorem one_a11 : (1 : Op3 R).a11 = 1 := rfl
+@[simp] theorem one_a12 : (1 : Op3 R).a12 = 0 := rfl
+@[simp] theorem one_a20 : (1 : Op3 R).a20 = 0 := rfl
+@[simp] theorem one_a21 : (1 : Op3 R).a21 = 0 := rfl
+@[simp] theorem one_a22 : (1 : Op3 R).a22 = 1 := rfl
+
+@[simp] theorem add_a00 (X Y : Op3 R) : (X + Y).a00 = X.a00 + Y.a00 := rfl
+@[simp] theorem add_a01 (X Y : Op3 R) : (X + Y).a01 = X.a01 + Y.a01 := rfl
+@[simp] theorem add_a02 (X Y : Op3 R) : (X + Y).a02 = X.a02 + Y.a02 := rfl
+@[simp] theorem add_a10 (X Y : Op3 R) : (X + Y).a10 = X.a10 + Y.a10 := rfl
+@[simp] theorem add_a11 (X Y : Op3 R) : (X + Y).a11 = X.a11 + Y.a11 := rfl
+@[simp] theorem add_a12 (X Y : Op3 R) : (X + Y).a12 = X.a12 + Y.a12 := rfl
+@[simp] theorem add_a20 (X Y : Op3 R) : (X + Y).a20 = X.a20 + Y.a20 := rfl
+@[simp] theorem add_a21 (X Y : Op3 R) : (X + Y).a21 = X.a21 + Y.a21 := rfl
+@[simp] theorem add_a22 (X Y : Op3 R) : (X + Y).a22 = X.a22 + Y.a22 := rfl
+
+@[simp] theorem sub_a00 (X Y : Op3 R) : (X - Y).a00 = X.a00 - Y.a00 := rfl
+@[simp] theorem sub_a01 (X Y : Op3 R) : (X - Y).a01 = X.a01 - Y.a01 := rfl
+@[simp] theorem sub_a02 (X Y : Op3 R) : (X - Y).a02 = X.a02 - Y.a02 := rfl
+@[simp] theorem sub_a10 (X Y : Op3 R) : (X - Y).a10 = X.a10 - Y.a10 := rfl
+@[simp] theorem sub_a11 (X Y : Op3 R) : (X - Y).a11 = X.a11 - Y.a11 := rfl
+@[simp] theorem sub_a12 (X Y : Op3 R) : (X - Y).a12 = X.a12 - Y.a12 := rfl
+@[simp] theorem sub_a20 (X Y : Op3 R) : (X - Y).a20 = X.a20 - Y.a20 := rfl
+@[simp] theorem sub_a21 (X Y : Op3 R) : (X - Y).a21 = X.a21 - Y.a21 := rfl
+@[simp] theorem sub_a22 (X Y : Op3 R) : (X - Y).a22 = X.a22 - Y.a22 := rfl
+
+@[simp] theorem mul_a00 (X Y : Op3 R) : (X * Y).a00 = X.a00 * Y.a00 + X.a01 * Y.a10 + X.a02 * Y.a20 := rfl
+@[simp] theorem mul_a01 (X Y : Op3 R) : (X * Y).a01 = X.a00 * Y.a01 + X.a01 * Y.a11 + X.a02 * Y.a21 := rfl
+@[simp] theorem mul_a02 (X Y : Op3 R) : (X * Y).a02 = X.a00 * Y.a02 + X.a01 * Y.a12 + X.a02 * Y.a22 := rfl
+@[simp] theorem mul_a10 (X Y : Op3 R) : (X * Y).a10 = X.a10 * Y.a00 + X.a11 * Y.a10 + X.a12 * Y.a20 := rfl
+@[simp] theorem mul_a11 (X Y : Op3 R) : (X * Y).a11 = X.a10 * Y.a01 + X.a11 * Y.a11 + X.a12 * Y.a21 := rfl
+@[simp] theorem mul_a12 (X Y : Op3 R) : (X * Y).a12 = X.a10 * Y.a02 + X.a11 * Y.a12 + X.a12 * Y.a22 := rfl
+@[simp] theorem mul_a20 (X Y : Op3 R) : (X * Y).a20 = X.a20 * Y.a00 + X.a21 * Y.a10 + X.a22 * Y.a20 := rfl
+@[simp] theorem mul_a21 (X Y : Op3 R) : (X * Y).a21 = X.a20 * Y.a01 + X.a21 * Y.a11 + X.a22 * Y.a21 := rfl
+@[simp] theorem mul_a22 (X Y : Op3 R) : (X * Y).a22 = X.a20 * Y.a02 + X.a21 * Y.a12 + X.a22 * Y.a22 := rfl
+
+@[simp] theorem smul_a00 (c : R) (X : Op3 R) : (smul c X).a00 = c * X.a00 := rfl
+@[simp] theorem smul_a01 (c : R) (X : Op3 R) : (smul c X).a01 = c * X.a01 := rfl
+@[simp] theorem smul_a02 (c : R) (X : Op3 R) : (smul c X).a02 = c * X.a02 := rfl
+@[simp] theorem smul_a10 (c : R) (X : Op3 R) : (smul c X).a10 = c * X.a10 := rfl
+@[simp] theorem smul_a11 (c : R) (X : Op3 R) : (smul c X).a11 = c * X.a11 := rfl
+@[simp] theorem smul_a12 (c : R) (X : Op3 R) : (smul c X).a12 = c * X.a12 := rfl
+@[simp] theorem smul_a20 (c : R) (X : Op3 R) : (smul c X).a20 = c * X.a20 := rfl
+@[simp] theorem smul_a21 (c : R) (X : Op3 R) : (smul c X).a21 = c * X.a21 := rfl
+@[simp] theorem smul_a22 (c : R) (X : Op3 R) : (smul c X).a22 = c * X.a22 := rfl
+
+@[simp] theorem diag_a00 (d0 d1 d2 : R) : (diag d0 d1 d2).a00 = d0 := rfl
+@[simp] theorem diag_a01 (d0 d1 d2 : R) : (diag d0 d1 d2).a01 = 0 := rfl
+@[simp] theorem diag_a02 (d0 d1 d2 : R) : (diag d0 d1 d2).a02 = 0 := rfl
+@[simp] theorem diag_a10 (d0 d1 d2 : R) : (diag d0 d1 d2).a10 = 0 := rfl
+@[simp] theorem diag_a11 (d0 d1 d2 : R) : (diag d0 d1 d2).a11 = d1 := rfl
+@[simp] theorem diag_a12 (d0 d1 d2 : R) : (diag d0 d1 d2).a12 = 0 := rfl
+@[simp] theorem diag_a20 (d0 d1 d2 : R) : (diag d0 d1 d2).a20 = 0 := rfl
+@[simp] theorem diag_a21 (d0 d1 d2 : R) : (diag d0 d1 d2).a21 = 0 := rfl
+@[simp] theorem diag_a22 (d0 d1 d2 : R) : (diag d0 d1 d2).a22 = d2 := rfl
+
+theorem smul_mul_smul (a b : R) (X Y : Op3 R) :
+    smul a X * smul b Y = smul (a * b) (X * Y) := by
+  ext <;> simp <;> ring
+
+theorem mul_smul_right (c : R) (X Y : Op3 R) :
+    X * smul c Y = smul c (X * Y) := by
+  ext <;> simp <;> ring
+
+theorem smul_mul_left (c : R) (X Y : Op3 R) :
+    smul c X * Y = smul c (X * Y) := by
+  ext <;> simp <;> ring
+
+theorem trace_smul (c : R) (X : Op3 R) : (smul c X).trace = c * X.trace := by
+  unfold trace; simp; ring
+
+theorem trace_add (X Y : Op3 R) : (X + Y).trace = X.trace + Y.trace := by
+  unfold trace; simp; ring
+
+theorem trace_sub (X Y : Op3 R) : (X - Y).trace = X.trace - Y.trace := by
+  unfold trace; simp; ring
+
+end RingOps
+
+end Op3
+
+/-! ## Section 1: 3-Flavor (`u, d, s`) Cleared Third-Unit Charges & Exact U-Spin Charge Invariance -/
+
+/-- Up-quark charge in third-units `3 · Q_u = +2` over any `[CommRing R]`. -/
+def tUp (R : Type*) [CommRing R] : R := 2
+
+/-- Down-quark charge in third-units `3 · Q_d = -1` over any `[CommRing R]`. -/
+def tDown (R : Type*) [CommRing R] : R := -1
+
+/-- Strange-quark charge in third-units `3 · Q_s = -1` over any `[CommRing R]`. -/
+def tStrange (R : Type*) [CommRing R] : R := -1
+
+/-- Rational up-quark charge `+2/3` over `ℚ` (for exact rational specializations). -/
+def qUpRat : ℚ := 2 / 3
+
+/-- Rational down-quark charge `-1/3` over `ℚ`. -/
+def qDownRat : ℚ := -(1 / 3)
+
+/-- Rational strange-quark charge `-1/3` over `ℚ`. -/
+def qStrangeRat : ℚ := -(1 / 3)
+
+/-- **Exact U-spin electric charge invariance (`d ↔ s`)** in third-units over `[CommRing R]`. -/
+theorem uSpin_charge_invariance (R : Type*) [CommRing R] : tDown R = tStrange R := rfl
+
+/-- Alias retaining legacy theorem name `uSpin_charge_invariance_t`. -/
+theorem uSpin_charge_invariance_t {R : Type*} [CommRing R] : tDown R = tStrange R := rfl
+
+/-- Sum of the three fundamental quark charges vanishes (`3 Q_u + 3 Q_d + 3 Q_s = 0`). -/
+theorem sum_three_flavor_charges_eq_zero (R : Type*) [CommRing R] :
+    tUp R + tDown R + tStrange R = 0 := by
+  unfold tUp tDown tStrange
   ring
 
-/-- Helper rewriting `(a / 3) * (b / 3) = (a * b) / 9` over any `[Field K]` via `_root_.mul_inv_rev`. -/
-theorem div_three_mul_div_three (a b : K) :
-    (a / 3) * (b / 3) = (a * b) / 9 := by
-  have h9 : (9 : K) = 3 * 3 := by norm_num
-  rw [h9, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, _root_.mul_inv_rev]
-  ring
+/-- Compatibility proton ninth-unit charge sum `Q12p + Q23p` for external callers (`HopfFramingAndHirzebruchDefect`). -/
+noncomputable def QAdjp {R : Type*} [CommRing R] :=
+  Q12p (R := R) + Q23p (R := R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(p)} = Q₁₂^{(p)} + Q₂₃^{(p)}` on the proton `p = (u,u,d)`
-weight space (basis `|uud⟩, |udu⟩, |duu⟩`). -/
-def QAdjp : Matrix (Fin 3) (Fin 3) K := Q12p + Q23p
+/-- Compatibility neutron ninth-unit charge sum `Q12n + Q23n` for external callers (`HopfFramingAndHirzebruchDefect`). -/
+noncomputable def QAdjn {R : Type*} [CommRing R] :=
+  Q12n (R := R) + Q23n (R := R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(n)} = Q₁₂^{(n)} + Q₂₃^{(n)}` on the neutron `n = (u,d,d)`
-weight space (basis `|udd⟩, |dud⟩, |ddu⟩`). -/
-def QAdjn : Matrix (Fin 3) (Fin 3) K := Q12n + Q23n
+section OuterOctetAndLambdaSigma
 
-/-- Pairwise charge operator `Q₁₂^{(Σ⁺)}` on the `Σ⁺ = (u,u,s)` weight space
-(basis `|uus⟩, |usu⟩, |suu⟩`), built directly from `qUp` and `qStrange`. -/
-def Q12SigmaPlus : Matrix (Fin 3) (Fin 3) K :=
-  !![qUp K * qUp K, 0, 0;
-     0, qUp K * qStrange K, 0;
-     0, 0, qStrange K * qUp K]
+variable {R : Type*} [CommRing R]
 
-/-- Pairwise charge operator `Q₂₃^{(Σ⁺)}` on the `Σ⁺ = (u,u,s)` weight space
-(basis `|uus⟩, |usu⟩, |suu⟩`), built directly from `qUp` and `qStrange`. -/
-def Q23SigmaPlus : Matrix (Fin 3) (Fin 3) K :=
-  !![qUp K * qStrange K, 0, 0;
-     0, qStrange K * qUp K, 0;
-     0, 0, qUp K * qUp K]
+/-- Proton `p = (u, u, d)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def opQ12p : Op3 R := Op3.diag (tUp R * tUp R) (tUp R * tDown R) (tDown R * tUp R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(Σ⁺)} = Q₁₂^{(Σ⁺)} + Q₂₃^{(Σ⁺)}` on `Σ⁺ = (u,u,s)`. -/
-def QAdjSigmaPlus : Matrix (Fin 3) (Fin 3) K := Q12SigmaPlus + Q23SigmaPlus
+/-- Proton `p = (u, u, d)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def opQ23p : Op3 R := Op3.diag (tUp R * tDown R) (tDown R * tUp R) (tUp R * tUp R)
 
-/-- Pairwise charge operator `Q₁₂^{(Ξ⁰)}` on the `Ξ⁰ = (u,s,s)` weight space
-(basis `|uss⟩, |sus⟩, |ssu⟩`), built directly from `qUp` and `qStrange`. -/
-def Q12XiZero : Matrix (Fin 3) (Fin 3) K :=
-  !![qUp K * qStrange K, 0, 0;
-     0, qStrange K * qUp K, 0;
-     0, 0, qStrange K * qStrange K]
+/-- Proton `p = (u, u, d)` adjacent pairwise charge sum `opQ12p + opQ23p` in `Op3 R`. -/
+def opQAdjp : Op3 R := opQ12p + opQ23p
 
-/-- Pairwise charge operator `Q₂₃^{(Ξ⁰)}` on the `Ξ⁰ = (u,s,s)` weight space
-(basis `|uss⟩, |sus⟩, |ssu⟩`), built directly from `qUp` and `qStrange`. -/
-def Q23XiZero : Matrix (Fin 3) (Fin 3) K :=
-  !![qStrange K * qStrange K, 0, 0;
-     0, qUp K * qStrange K, 0;
-     0, 0, qStrange K * qUp K]
+/-- Neutron `n = (u, d, d)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def opQ12n : Op3 R := Op3.diag (tUp R * tDown R) (tDown R * tUp R) (tDown R * tDown R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(Ξ⁰)} = Q₁₂^{(Ξ⁰)} + Q₂₃^{(Ξ⁰)}` on `Ξ⁰ = (u,s,s)`. -/
-def QAdjXiZero : Matrix (Fin 3) (Fin 3) K := Q12XiZero + Q23XiZero
+/-- Neutron `n = (u, d, d)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def opQ23n : Op3 R := Op3.diag (tDown R * tDown R) (tUp R * tDown R) (tDown R * tUp R)
 
-/-- Pairwise charge operator `Q₁₂^{(Σ⁻)}` on the `Σ⁻ = (d,d,s)` weight space
-(basis `|dds⟩, |dsd⟩, |sdd⟩`), built directly from `qDown` and `qStrange`. -/
-def Q12SigmaMinus : Matrix (Fin 3) (Fin 3) K :=
-  !![qDown K * qDown K, 0, 0;
-     0, qDown K * qStrange K, 0;
-     0, 0, qStrange K * qDown K]
+/-- Neutron `n = (u, d, d)` adjacent pairwise charge sum `opQ12n + opQ23n` in `Op3 R`. -/
+def opQAdjn : Op3 R := opQ12n + opQ23n
 
-/-- Pairwise charge operator `Q₂₃^{(Σ⁻)}` on the `Σ⁻ = (d,d,s)` weight space
-(basis `|dds⟩, |dsd⟩, |sdd⟩`), built directly from `qDown` and `qStrange`. -/
-def Q23SigmaMinus : Matrix (Fin 3) (Fin 3) K :=
-  !![qDown K * qStrange K, 0, 0;
-     0, qStrange K * qDown K, 0;
-     0, 0, qDown K * qDown K]
+/-- `Σ⁺ = (u, u, s)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q12SigmaPlus : Op3 R := Op3.diag (tUp R * tUp R) (tUp R * tStrange R) (tStrange R * tUp R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(Σ⁻)} = Q₁₂^{(Σ⁻)} + Q₂₃^{(Σ⁻)}` on `Σ⁻ = (d,d,s)`. -/
-def QAdjSigmaMinus : Matrix (Fin 3) (Fin 3) K := Q12SigmaMinus + Q23SigmaMinus
+/-- `Σ⁺ = (u, u, s)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q23SigmaPlus : Op3 R := Op3.diag (tUp R * tStrange R) (tStrange R * tUp R) (tUp R * tUp R)
 
-/-- Pairwise charge operator `Q₁₂^{(Ξ⁻)}` on the `Ξ⁻ = (d,s,s)` weight space
-(basis `|dss⟩, |sds⟩, |ssd⟩`), built directly from `qDown` and `qStrange`. -/
-def Q12XiMinus : Matrix (Fin 3) (Fin 3) K :=
-  !![qDown K * qStrange K, 0, 0;
-     0, qStrange K * qDown K, 0;
-     0, 0, qStrange K * qStrange K]
+/-- `Σ⁺ = (u, u, s)` adjacent pairwise charge sum in `Op3 R`. -/
+def QAdjSigmaPlus : Op3 R := Q12SigmaPlus + Q23SigmaPlus
 
-/-- Pairwise charge operator `Q₂₃^{(Ξ⁻)}` on the `Ξ⁻ = (d,s,s)` weight space
-(basis `|dss⟩, |sds⟩, |ssd⟩`), built directly from `qDown` and `qStrange`. -/
-def Q23XiMinus : Matrix (Fin 3) (Fin 3) K :=
-  !![qStrange K * qStrange K, 0, 0;
-     0, qDown K * qStrange K, 0;
-     0, 0, qStrange K * qDown K]
+/-- `Ξ⁰ = (u, s, s)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q12XiZero : Op3 R := Op3.diag (tUp R * tStrange R) (tStrange R * tUp R) (tStrange R * tStrange R)
 
-/-- Adjacent pairwise charge sum `Q_Adj^{(Ξ⁻)} = Q₁₂^{(Ξ⁻)} + Q₂₃^{(Ξ⁻)}` on `Ξ⁻ = (d,s,s)`. -/
-def QAdjXiMinus : Matrix (Fin 3) (Fin 3) K := Q12XiMinus + Q23XiMinus
+/-- `Ξ⁰ = (u, s, s)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q23XiZero : Op3 R := Op3.diag (tStrange R * tStrange R) (tUp R * tStrange R) (tStrange R * tUp R)
 
-/-- U-spin equality of the `(1,2)` pairwise charge matrices for `Σ⁺ = (u,u,s)` and `p = (u,u,d)`. -/
-theorem Q12SigmaPlus_eq_Q12p :
-    (Q12SigmaPlus : Matrix (Fin 3) (Fin 3) K) = Q12p := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Q12SigmaPlus, Q12p, qUp, qStrange, div_three_mul_div_three]; try ring)
+/-- `Ξ⁰ = (u, s, s)` adjacent pairwise charge sum in `Op3 R`. -/
+def QAdjXiZero : Op3 R := Q12XiZero + Q23XiZero
 
-/-- U-spin equality of the `(2,3)` pairwise charge matrices for `Σ⁺ = (u,u,s)` and `p = (u,u,d)`. -/
-theorem Q23SigmaPlus_eq_Q23p :
-    (Q23SigmaPlus : Matrix (Fin 3) (Fin 3) K) = Q23p := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Q23SigmaPlus, Q23p, qUp, qStrange, div_three_mul_div_three]; try ring)
+/-- `Σ⁻ = (d, d, s)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q12SigmaMinus : Op3 R := Op3.diag (tDown R * tDown R) (tDown R * tStrange R) (tStrange R * tDown R)
 
-/-- **U-spin doublet `p ↔ Σ⁺` (`Q = +1`) operator equality**: `Q_Adj^{(Σ⁺)} = Q_Adj^{(p)}`. -/
-theorem QAdjSigmaPlus_eq_QAdjp :
-    (QAdjSigmaPlus : Matrix (Fin 3) (Fin 3) K) = QAdjp := by
-  rw [QAdjSigmaPlus, QAdjp, Q12SigmaPlus_eq_Q12p, Q23SigmaPlus_eq_Q23p]
+/-- `Σ⁻ = (d, d, s)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q23SigmaMinus : Op3 R := Op3.diag (tDown R * tStrange R) (tStrange R * tDown R) (tDown R * tDown R)
 
-/-- U-spin equality of the `(1,2)` pairwise charge matrices for `Ξ⁰ = (u,s,s)` and `n = (u,d,d)`. -/
-theorem Q12XiZero_eq_Q12n :
-    (Q12XiZero : Matrix (Fin 3) (Fin 3) K) = Q12n := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Q12XiZero, Q12n, qUp, qStrange, div_three_mul_div_three]; try ring)
+/-- `Σ⁻ = (d, d, s)` adjacent pairwise charge sum in `Op3 R`. -/
+def QAdjSigmaMinus : Op3 R := Q12SigmaMinus + Q23SigmaMinus
 
-/-- U-spin equality of the `(2,3)` pairwise charge matrices for `Ξ⁰ = (u,s,s)` and `n = (u,d,d)`. -/
-theorem Q23XiZero_eq_Q23n :
-    (Q23XiZero : Matrix (Fin 3) (Fin 3) K) = Q23n := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Q23XiZero, Q23n, qUp, qStrange, div_three_mul_div_three]; try ring)
+/-- `Ξ⁻ = (d, s, s)` `(1, 2)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q12XiMinus : Op3 R := Op3.diag (tDown R * tStrange R) (tStrange R * tDown R) (tStrange R * tStrange R)
 
-/-- **U-spin doublet `n ↔ Ξ⁰` (`Q = 0`) operator equality**: `Q_Adj^{(Ξ⁰)} = Q_Adj^{(n)}`. -/
-theorem QAdjXiZero_eq_QAdjn :
-    (QAdjXiZero : Matrix (Fin 3) (Fin 3) K) = QAdjn := by
-  rw [QAdjXiZero, QAdjn, Q12XiZero_eq_Q12n, Q23XiZero_eq_Q23n]
+/-- `Ξ⁻ = (d, s, s)` `(2, 3)` ninth-unit pairwise charge operator in `Op3 R`. -/
+def Q23XiMinus : Op3 R := Op3.diag (tStrange R * tStrange R) (tDown R * tStrange R) (tStrange R * tDown R)
 
-/-- **U-spin doublet `Σ⁻ ↔ Ξ⁻` (`Q = -1`) operator equality**: `Q_Adj^{(Σ⁻)} = Q_Adj^{(Ξ⁻)}`. -/
-theorem QAdjSigmaMinus_eq_QAdjXiMinus :
-    (QAdjSigmaMinus : Matrix (Fin 3) (Fin 3) K) = QAdjXiMinus := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [QAdjSigmaMinus, QAdjXiMinus, Q12SigmaMinus, Q23SigmaMinus, Q12XiMinus, Q23XiMinus,
-       ← uSpin_charge_invariance]
+/-- `Ξ⁻ = (d, s, s)` adjacent pairwise charge sum in `Op3 R`. -/
+def QAdjXiMinus : Op3 R := Q12XiMinus + Q23XiMinus
 
-/-- On `Σ⁻ = (d,d,s)`, all three quark charges equal `-1/3`, so `Q_Adj^{(Σ⁻)}` is the pure scalar
-matrix `(2/9) • I₃` with zero traceless connected part. -/
-theorem QAdjSigmaMinus_eq_two_ninths_one :
-    (QAdjSigmaMinus : Matrix (Fin 3) (Fin 3) K) =
-      ((2 : K) / 9) • (1 : Matrix (Fin 3) (Fin 3) K) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [QAdjSigmaMinus, Q12SigmaMinus, Q23SigmaMinus, qDown, qStrange,
-      div_three_mul_div_three]; try ring)
+theorem Q12SigmaPlus_eq_Q12p : (Q12SigmaPlus : Op3 R) = opQ12p := rfl
+theorem Q23SigmaPlus_eq_Q23p : (Q23SigmaPlus : Op3 R) = opQ23p := rfl
 
-/-- On `Ξ⁻ = (d,s,s)`, all three quark charges equal `-1/3`, so `Q_Adj^{(Ξ⁻)}` is likewise the
-pure scalar matrix `(2/9) • I₃`. -/
-theorem QAdjXiMinus_eq_two_ninths_one :
-    (QAdjXiMinus : Matrix (Fin 3) (Fin 3) K) =
-      ((2 : K) / 9) • (1 : Matrix (Fin 3) (Fin 3) K) := by
-  rw [← QAdjSigmaMinus_eq_QAdjXiMinus, QAdjSigmaMinus_eq_two_ninths_one]
+/-- **U-spin doublet `p ↔ Σ⁺` (`Q = +1`) operator equality**: `QAdjSigmaPlus = opQAdjp`. -/
+theorem QAdjSigmaPlus_eq_QAdjp : (QAdjSigmaPlus : Op3 R) = opQAdjp := rfl
 
-/-! ## Section 2: Microscopic Connected Borromean `V³` Realization of the Coleman–Glashow QED Relation -/
+theorem Q12XiZero_eq_Q12n : (Q12XiZero : Op3 R) = opQ12n := rfl
+theorem Q23XiZero_eq_Q23n : (Q23XiZero : Op3 R) = opQ23n := rfl
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for the proton `p = (u,u,d)`
-(where `tr(Q_Adj^{(p)}) = 0`, so the static background vanishes). -/
-def trConnBor_p (q : K) : K :=
-  (1 / 3 : K) * trace (QAdjp * borromeanV3A q)
+/-- **U-spin doublet `n ↔ Ξ⁰` (`Q = 0`) operator equality**: `QAdjXiZero = opQAdjn`. -/
+theorem QAdjXiZero_eq_QAdjn : (QAdjXiZero : Op3 R) = opQAdjn := rfl
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for `Σ⁺ = (u,u,s)`. -/
-def trConnBor_SigmaPlus (q : K) : K :=
-  (1 / 3 : K) * trace (QAdjSigmaPlus * borromeanV3A q)
+/-- **U-spin doublet `Σ⁻ ↔ Ξ⁻` (`Q = -1`) operator equality**: `QAdjSigmaMinus = QAdjXiMinus`. -/
+theorem QAdjSigmaMinus_eq_QAdjXiMinus : (QAdjSigmaMinus : Op3 R) = QAdjXiMinus := by
+  ext <;> simp [QAdjSigmaMinus, QAdjXiMinus, Q12SigmaMinus, Q23SigmaMinus, Q12XiMinus, Q23XiMinus,
+    tDown, tStrange]
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for the neutron `n = (u,d,d)`
-(with static background `(-2/9) I₃` subtracted). -/
-def trConnBor_n (q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjn * borromeanV3B q) + (2 / 9 : K) * trace (borromeanV3B q))
+/-- On `Σ⁻ = (d, d, s)`, `QAdjSigmaMinus` is the scalar operator `2 · 1` in ninth-units. -/
+theorem QAdjSigmaMinus_eq_two_smul_one : (QAdjSigmaMinus : Op3 R) = Op3.smul 2 1 := by
+  ext <;> simp [QAdjSigmaMinus, Q12SigmaMinus, Q23SigmaMinus, tDown, tStrange] <;> ring
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for `Ξ⁰ = (u,s,s)`
-(with static background `(-2/9) I₃` subtracted). -/
-def trConnBor_XiZero (q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjXiZero * borromeanV3B q) + (2 / 9 : K) * trace (borromeanV3B q))
+/-- On `Ξ⁻ = (d, s, s)`, `QAdjXiMinus` is likewise the scalar operator `2 · 1` in ninth-units. -/
+theorem QAdjXiMinus_eq_two_smul_one : (QAdjXiMinus : Op3 R) = Op3.smul 2 1 := by
+  rw [← QAdjSigmaMinus_eq_QAdjXiMinus, QAdjSigmaMinus_eq_two_smul_one]
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for `Σ⁻ = (d,d,s)`
-(with static background `(+2/9) I₃` subtracted). -/
-def trConnBor_SigmaMinus (q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjSigmaMinus * borromeanV3A q) - (2 / 9 : K) * trace (borromeanV3A q))
+/-! ## Section 2: Microscopic Connected Borromean `V³` Realization of Coleman–Glashow (`[CommRing R]`) -/
 
-/-- Connected per-strand Borromean `V³` electromagnetic trace for `Ξ⁻ = (d,s,s)`
-(with static background `(+2/9) I₃` subtracted). -/
-def trConnBor_XiMinus (q : K) : K :=
-  (1 / 3 : K) * (trace (QAdjXiMinus * borromeanV3A q) - (2 / 9 : K) * trace (borromeanV3A q))
+/-- `σ₁` on the `(2, 1)` weight space (`p`, `Σ⁺`, `Σ⁻`) over `[CommRing R]`. -/
+def opA1 (q qi : R) : Op3 R :=
+  ⟨q, 0, 0, 0, 0, 1, 0, 1, q - qi⟩
 
-/-- U-spin invariance of the connected Borromean `V³` trace on the `Q = +1` doublet `p ↔ Σ⁺`. -/
-theorem trConnBor_SigmaPlus_eq_p (q : K) :
-    trConnBor_SigmaPlus q = trConnBor_p q := by
-  rw [trConnBor_SigmaPlus, trConnBor_p, QAdjSigmaPlus_eq_QAdjp]
+/-- `σ₂` on the `(2, 1)` weight space (`p`, `Σ⁺`, `Σ⁻`) over `[CommRing R]`. -/
+def opA2 (q qi : R) : Op3 R :=
+  ⟨0, 1, 0, 1, q - qi, 0, 0, 0, q⟩
 
-/-- U-spin invariance of the connected Borromean `V³` trace on the `Q = 0` doublet `n ↔ Ξ⁰`. -/
-theorem trConnBor_XiZero_eq_n (q : K) :
-    trConnBor_XiZero q = trConnBor_n q := by
-  rw [trConnBor_XiZero, trConnBor_n, QAdjXiZero_eq_QAdjn]
+/-- `σ₂⁻¹` on the `(2, 1)` weight space over `[CommRing R]`. -/
+def opA2Inv (q qi : R) : Op3 R :=
+  ⟨-(q - qi), 1, 0, 1, 0, 0, 0, 0, qi⟩
 
-/-- U-spin invariance of the connected Borromean `V³` trace on the `Q = -1` doublet `Σ⁻ ↔ Ξ⁻`. -/
-theorem trConnBor_SigmaMinus_eq_XiMinus (q : K) :
-    trConnBor_SigmaMinus q = trConnBor_XiMinus q := by
-  rw [trConnBor_SigmaMinus, trConnBor_XiMinus, QAdjSigmaMinus_eq_QAdjXiMinus]
+/-- `σ₁` on the `(1, 2)` weight space (`n`, `Ξ⁰`, `Ξ⁻`) over `[CommRing R]`. -/
+def opB1 (q qi : R) : Op3 R :=
+  ⟨0, 1, 0, 1, q - qi, 0, 0, 0, q⟩
 
-/-- Because `Σ⁻ = (d,d,s)` has three equal-charge `-1/3` quarks, its connected fourth-order
-Borromean `V³` trace vanishes identically. -/
-theorem trConnBor_SigmaMinus_eq_zero (q : K) :
-    trConnBor_SigmaMinus q = 0 := by
-  unfold trConnBor_SigmaMinus
-  rw [QAdjSigmaMinus_eq_two_ninths_one, Matrix.smul_mul, Matrix.one_mul,
-      Matrix.trace_smul, smul_eq_mul, sub_self, mul_zero]
+/-- `σ₂⁻¹` on the `(1, 2)` weight space over `[CommRing R]`. -/
+def opB2Inv (q qi : R) : Op3 R :=
+  ⟨qi, 0, 0, 0, -(q - qi), 1, 0, 1, 0⟩
 
-/-- Because `Ξ⁻ = (d,s,s)` has three equal-charge `-1/3` quarks, its connected fourth-order
-Borromean `V³` trace vanishes identically. -/
-theorem trConnBor_XiMinus_eq_zero (q : K) :
-    trConnBor_XiMinus q = 0 := by
+/-- Single Borromean step `V = σ₁ σ₂⁻¹` on `(2, 1)`. -/
+def opBorromeanVA (q qi : R) : Op3 R := opA1 q qi * opA2Inv q qi
+
+/-- Single Borromean step `V = σ₁ σ₂⁻¹` on `(1, 2)`. -/
+def opBorromeanVB (q qi : R) : Op3 R := opB1 q qi * opB2Inv q qi
+
+/-- Full Borromean 3-braid `V³ = (σ₁ σ₂⁻¹)³` on `(2, 1)`. -/
+def opBorromeanV3A (q qi : R) : Op3 R := opBorromeanVA q qi * opBorromeanVA q qi * opBorromeanVA q qi
+
+/-- Full Borromean 3-braid `V³ = (σ₁ σ₂⁻¹)³` on `(1, 2)`. -/
+def opBorromeanV3B (q qi : R) : Op3 R := opBorromeanVB q qi * opBorromeanVB q qi * opBorromeanVB q qi
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `p = (u, u, d)`. -/
+def threeTrConnBor_p (q qi : R) : R :=
+  (opQAdjp * opBorromeanV3A q qi).trace
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `Σ⁺ = (u, u, s)`. -/
+def threeTrConnBor_SigmaPlus (q qi : R) : R :=
+  (QAdjSigmaPlus * opBorromeanV3A q qi).trace
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `n = (u, d, d)`
+(with static background `-2 I₃` subtracted). -/
+def threeTrConnBor_n (q qi : R) : R :=
+  (opQAdjn * opBorromeanV3B q qi).trace + 2 * (opBorromeanV3B q qi).trace
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `Ξ⁰ = (u, s, s)`. -/
+def threeTrConnBor_XiZero (q qi : R) : R :=
+  (QAdjXiZero * opBorromeanV3B q qi).trace + 2 * (opBorromeanV3B q qi).trace
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `Σ⁻ = (d, d, s)`
+(with static background `+2 I₃` subtracted). -/
+def threeTrConnBor_SigmaMinus (q qi : R) : R :=
+  (QAdjSigmaMinus * opBorromeanV3A q qi).trace - 2 * (opBorromeanV3A q qi).trace
+
+/-- Cleared (`3 ×`) connected Borromean `V³` electromagnetic trace for `Ξ⁻ = (d, s, s)`. -/
+def threeTrConnBor_XiMinus (q qi : R) : R :=
+  (QAdjXiMinus * opBorromeanV3A q qi).trace - 2 * (opBorromeanV3A q qi).trace
+
+theorem trConnBor_SigmaPlus_eq_p (q qi : R) :
+    threeTrConnBor_SigmaPlus q qi = threeTrConnBor_p q qi := rfl
+
+theorem trConnBor_XiZero_eq_n (q qi : R) :
+    threeTrConnBor_XiZero q qi = threeTrConnBor_n q qi := rfl
+
+theorem trConnBor_SigmaMinus_eq_XiMinus (q qi : R) :
+    threeTrConnBor_SigmaMinus q qi = threeTrConnBor_XiMinus q qi := by
+  unfold threeTrConnBor_SigmaMinus threeTrConnBor_XiMinus
+  rw [QAdjSigmaMinus_eq_QAdjXiMinus]
+
+theorem trConnBor_SigmaMinus_eq_zero (q qi : R) :
+    threeTrConnBor_SigmaMinus q qi = 0 := by
+  unfold threeTrConnBor_SigmaMinus
+  rw [QAdjSigmaMinus_eq_two_smul_one]
+  unfold Op3.trace; simp; ring
+
+theorem trConnBor_XiMinus_eq_zero (q qi : R) :
+    threeTrConnBor_XiMinus q qi = 0 := by
   rw [← trConnBor_SigmaMinus_eq_XiMinus, trConnBor_SigmaMinus_eq_zero]
 
-/-- Closed-form connected Borromean `V³` electromagnetic trace for the proton `p = (u,u,d)`. -/
-theorem trConnBor_p_closed (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_p q =
-      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (27 * q ^ 6) := by
-  have h27 : (27 : K) = 3 * 3 * 3 := by ring
-  have h9 : (9 : K) = 3 * 3 := by ring
-  unfold trConnBor_p QAdjp
-  rw [trace_QAdjp_borromeanV3 q hq h3, h27, h9]
-  field_simp
+lemma q2_smul_opBorromeanVA {q qi : R} (hqi : q * qi = 1) :
+    Op3.smul (q ^ 2) (opBorromeanVA q qi) =
+      ⟨-(q ^ 2) * (q ^ 2 - 1), q ^ 3, 0,
+       0, 0, q,
+       q ^ 2, 0, q ^ 2 - 1⟩ := by
+  have h1 : Op3.smul q (opA1 q qi) = ⟨q ^ 2, 0, 0, 0, 0, q, 0, q, q ^ 2 - 1⟩ := by
+    ext <;> simp [opA1] <;> first | ring1 | (linear_combination -hqi; done) | grind
+  have h2 : Op3.smul q (opA2Inv q qi) = ⟨-(q ^ 2 - 1), q, 0, q, 0, 0, 0, 0, 1⟩ := by
+    ext <;> simp [opA2Inv] <;> first | ring1 | (linear_combination hqi; done) | grind
+  have hmul : Op3.smul (q ^ 2) (opBorromeanVA q qi) =
+      Op3.smul q (opA1 q qi) * Op3.smul q (opA2Inv q qi) := by
+    unfold opBorromeanVA
+    rw [Op3.smul_mul_smul, ← sq]
+  rw [hmul, h1, h2]
+  ext <;> simp <;> ring
 
-/-- Closed-form connected Borromean `V³` electromagnetic trace for `Σ⁺ = (u,u,s)`. -/
-theorem trConnBor_SigmaPlus_closed (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_SigmaPlus q =
-      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (27 * q ^ 6) := by
-  rw [trConnBor_SigmaPlus_eq_p, trConnBor_p_closed q hq h3]
+lemma q2_smul_opBorromeanVB {q qi : R} (hqi : q * qi = 1) :
+    Op3.smul (q ^ 2) (opBorromeanVB q qi) =
+      ⟨0, -(q * (q ^ 2 - 1)), q ^ 2,
+       q, -(q ^ 2 - 1) ^ 2, q * (q ^ 2 - 1),
+       0, q ^ 3, 0⟩ := by
+  have h1 : Op3.smul q (opB1 q qi) = ⟨0, q, 0, q, q ^ 2 - 1, 0, 0, 0, q ^ 2⟩ := by
+    ext <;> simp [opB1] <;> first | ring1 | (linear_combination -hqi; done) | grind
+  have h2 : Op3.smul q (opB2Inv q qi) = ⟨1, 0, 0, 0, -(q ^ 2 - 1), q, 0, q, 0⟩ := by
+    ext <;> simp [opB2Inv] <;> first | ring1 | (linear_combination hqi; done) | grind
+  have hmul : Op3.smul (q ^ 2) (opBorromeanVB q qi) =
+      Op3.smul q (opB1 q qi) * Op3.smul q (opB2Inv q qi) := by
+    unfold opBorromeanVB
+    rw [Op3.smul_mul_smul, ← sq]
+  rw [hmul, h1, h2]
+  ext <;> simp <;> ring
 
-/-- Closed-form connected Borromean `V³` electromagnetic trace for the neutron `n = (u,d,d)`. -/
-theorem trConnBor_n_closed (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_n q =
-      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) / (27 * q ^ 6) := by
-  have h27 : (27 : K) = 3 * 3 * 3 := by ring
-  have h9 : (9 : K) = 3 * 3 := by ring
-  unfold trConnBor_n QAdjn
-  rw [trace_QAdjn_borromeanV3_connected q hq h3, h27, h9]
-  field_simp
+/-- Cleared closed-form connected Borromean `V³` trace for `p = (u, u, d)` over `[CommRing R]`. -/
+theorem trConnBor_p_closed {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * threeTrConnBor_p q qi =
+      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) := by
+  unfold threeTrConnBor_p
+  rw [← Op3.trace_smul, ← Op3.mul_smul_right]
+  have hV3 : Op3.smul (q ^ 6) (opBorromeanV3A q qi) =
+      (Op3.smul (q ^ 2) (opBorromeanVA q qi)) *
+        (Op3.smul (q ^ 2) (opBorromeanVA q qi)) *
+        (Op3.smul (q ^ 2) (opBorromeanVA q qi)) := by
+    unfold opBorromeanV3A
+    rw [Op3.smul_mul_smul, Op3.smul_mul_smul]
+    congr 1; ring
+  rw [hV3, q2_smul_opBorromeanVA hqi]
+  unfold opQAdjp opQ12p opQ23p tUp tDown Op3.trace
+  simp; try ring
 
-/-- Closed-form connected Borromean `V³` electromagnetic trace for `Ξ⁰ = (u,s,s)`. -/
-theorem trConnBor_XiZero_closed (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_XiZero q =
-      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) / (27 * q ^ 6) := by
-  rw [trConnBor_XiZero_eq_n, trConnBor_n_closed q hq h3]
+/-- Cleared closed-form connected Borromean `V³` trace for `Σ⁺ = (u, u, s)` over `[CommRing R]`. -/
+theorem trConnBor_SigmaPlus_closed {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * threeTrConnBor_SigmaPlus q qi =
+      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) := by
+  rw [trConnBor_SigmaPlus_eq_p, trConnBor_p_closed hqi]
 
-/-- **Nucleon doublet (`p - n`) connected Borromean `V³` electromagnetic splitting**:
-`\overline{tr}_{conn}(p) - \overline{tr}_{conn}(n) = -(q-1)⁴(q+1)⁴(4q⁴ + q² + 4) / (27 q⁶)`. -/
-theorem trConnBor_p_sub_n (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_p q - trConnBor_n q =
-      -(q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / (27 * q ^ 6) := by
-  have h27 : (27 : K) = 3 * 3 * 3 := by ring
-  rw [trConnBor_p_closed q hq h3, trConnBor_n_closed q hq h3, h27]
-  field_simp; ring
+/-- Cleared closed-form connected Borromean `V³` trace for `n = (u, d, d)` over `[CommRing R]`. -/
+theorem trConnBor_n_closed {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * threeTrConnBor_n q qi =
+      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) := by
+  unfold threeTrConnBor_n
+  have hlin :
+      q ^ 6 * ((opQAdjn * opBorromeanV3B q qi).trace + 2 * (opBorromeanV3B q qi).trace) =
+        (opQAdjn * Op3.smul (q ^ 6) (opBorromeanV3B q qi)).trace +
+          2 * (Op3.smul (q ^ 6) (opBorromeanV3B q qi)).trace := by
+    rw [Op3.mul_smul_right, Op3.trace_smul, Op3.trace_smul]; ring
+  rw [hlin]
+  have hV3 : Op3.smul (q ^ 6) (opBorromeanV3B q qi) =
+      (Op3.smul (q ^ 2) (opBorromeanVB q qi)) *
+        (Op3.smul (q ^ 2) (opBorromeanVB q qi)) *
+        (Op3.smul (q ^ 2) (opBorromeanVB q qi)) := by
+    unfold opBorromeanV3B
+    rw [Op3.smul_mul_smul, Op3.smul_mul_smul]
+    congr 1; ring
+  rw [hV3, q2_smul_opBorromeanVB hqi]
+  unfold opQAdjn opQ12n opQ23n tUp tDown Op3.trace
+  simp; try ring
 
-/-- **Sigma doublet (`Σ⁺ - Σ⁻`) connected Borromean `V³` electromagnetic splitting**:
-`\overline{tr}_{conn}(Σ⁺) - \overline{tr}_{conn}(Σ⁻) = -2(q-1)⁴(q+1)⁴(q⁴ + q² + 1) / (27 q⁶)`. -/
-theorem trConnBor_SigmaPlus_sub_SigmaMinus (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_SigmaPlus q - trConnBor_SigmaMinus q =
-      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (27 * q ^ 6) := by
-  rw [trConnBor_SigmaPlus_closed q hq h3, trConnBor_SigmaMinus_eq_zero, sub_zero]
+/-- Cleared closed-form connected Borromean `V³` trace for `Ξ⁰ = (u, s, s)` over `[CommRing R]`. -/
+theorem trConnBor_XiZero_closed {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * threeTrConnBor_XiZero q qi =
+      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) := by
+  rw [trConnBor_XiZero_eq_n, trConnBor_n_closed hqi]
 
-/-- **Cascade doublet (`Ξ⁰ - Ξ⁻`) connected Borromean `V³` electromagnetic splitting**:
-`\overline{tr}_{conn}(Ξ⁰) - \overline{tr}_{conn}(Ξ⁻) = +(q-1)⁴(q+1)⁴(2q⁴ - q² + 2) / (27 q⁶)`. -/
-theorem trConnBor_XiZero_sub_XiMinus (q : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    trConnBor_XiZero q - trConnBor_XiMinus q =
-      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) / (27 * q ^ 6) := by
-  rw [trConnBor_XiZero_closed q hq h3, trConnBor_XiMinus_eq_zero, sub_zero]
+/-- **Nucleon doublet (`p - n`) cleared connected Borromean `V³` electromagnetic splitting:** -/
+theorem trConnBor_p_sub_n {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * (threeTrConnBor_p q qi - threeTrConnBor_n q qi) =
+      -(q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) := by
+  rw [mul_sub, trConnBor_p_closed hqi, trConnBor_n_closed hqi]; ring
 
-/-- **Microscopic Connected Borromean `V³` Coleman–Glashow QED Identity**:
-Although each of the three doublet splittings `p - n`, `Σ⁺ - Σ⁻`, and `Ξ⁰ - Ξ⁻` is a non-zero
-rational function of `q` with distinct numerator polynomials `-(4q⁴ + q² + 4)`, `-2(q⁴ + q² + 1)`,
-and `+(2q⁴ - q² + 2)`, their alternating Coleman–Glashow combination vanishes identically. -/
-theorem coleman_glashow_borromeanV3_connected (q : K) :
-    (trConnBor_p q - trConnBor_n q) -
-      (trConnBor_SigmaPlus q - trConnBor_SigmaMinus q) +
-      (trConnBor_XiZero q - trConnBor_XiMinus q) = 0 := by
+/-- **Sigma doublet (`Σ⁺ - Σ⁻`) cleared connected Borromean `V³` electromagnetic splitting:** -/
+theorem trConnBor_SigmaPlus_sub_SigmaMinus {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * (threeTrConnBor_SigmaPlus q qi - threeTrConnBor_SigmaMinus q qi) =
+      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) := by
+  rw [trConnBor_SigmaMinus_eq_zero, sub_zero, trConnBor_SigmaPlus_closed hqi]
+
+/-- **Cascade doublet (`Ξ⁰ - Ξ⁻`) cleared connected Borromean `V³` electromagnetic splitting:** -/
+theorem trConnBor_XiZero_sub_XiMinus {q qi : R} (hqi : q * qi = 1) :
+    q ^ 6 * (threeTrConnBor_XiZero q qi - threeTrConnBor_XiMinus q qi) =
+      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) := by
+  rw [trConnBor_XiMinus_eq_zero, sub_zero, trConnBor_XiZero_closed hqi]
+
+/-- **Microscopic Connected Borromean `V³` Coleman–Glashow QED Identity (`[CommRing R]`):**
+Although each individual doublet splitting (`p - n`, `Σ⁺ - Σ⁻`, `Ξ⁰ - Ξ⁻`) is non-zero with
+distinct polynomial numerator, their alternating Coleman–Glashow combination vanishes identically. -/
+theorem coleman_glashow_borromeanV3_connected (q qi : R) :
+    (threeTrConnBor_p q qi - threeTrConnBor_n q qi) -
+      (threeTrConnBor_SigmaPlus q qi - threeTrConnBor_SigmaMinus q qi) +
+      (threeTrConnBor_XiZero q qi - threeTrConnBor_XiMinus q qi) = 0 := by
   rw [trConnBor_SigmaPlus_eq_p, trConnBor_XiZero_eq_n, trConnBor_SigmaMinus_eq_XiMinus]
   ring
 
-/-- Bridge from the microscopic connected Borromean `V³` traces to
-`QOU.Eightfold.ColemanGlashowIdentity.cgCombination`: for any strong isospin-multiplet masses
-`N, S, X`, evaluating `cgCombination` on the U-spin Borromean electromagnetic shifts reproduces the
-microscopic Borromean Coleman–Glashow combination and vanishes identically. -/
-theorem coleman_glashow_borromeanV3_via_cgCombination (N S X q : K) :
-    cgCombination N S X (trConnBor_p q) (trConnBor_n q) (trConnBor_SigmaMinus q) =
-      (trConnBor_p q - trConnBor_n q) -
-        (trConnBor_SigmaPlus q - trConnBor_SigmaMinus q) +
-        (trConnBor_XiZero q - trConnBor_XiMinus q) := by
+/-- Bridge from microscopic connected Borromean `V³` traces to `ColemanGlashowIdentity.cgCombination`. -/
+theorem coleman_glashow_borromeanV3_via_cgCombination (N S X q qi : R) :
+    cgCombination N S X (threeTrConnBor_p q qi) (threeTrConnBor_n q qi)
+        (threeTrConnBor_SigmaMinus q qi) =
+      (threeTrConnBor_p q qi - threeTrConnBor_n q qi) -
+        (threeTrConnBor_SigmaPlus q qi - threeTrConnBor_SigmaMinus q qi) +
+        (threeTrConnBor_XiZero q qi - threeTrConnBor_XiMinus q qi) := by
   rw [coleman_glashow_identity, coleman_glashow_borromeanV3_connected]
 
-/-- Non-degeneracy witness over `ℚ` at `q = 2`: all three individual connected Borromean `V³`
-doublet splittings (`p - n`, `Σ⁺ - Σ⁻`, `Ξ⁰ - Ξ⁻`) are strictly non-zero while their alternating
-Coleman–Glashow sum is zero. -/
+/-! ## Section 3: Cleared `[CommRing R]` Operator Resolution of `Λ–Σ⁰` `(0, 0)` Weight Degeneracy -/
+
+/-- Balanced quantum integer `[2]_q = q + q⁻¹` over `[CommRing R]`. -/
+def qInt2 (q qi : R) : R := q + qi
+
+/-- Balanced quantum integer `[3]_q = q² + 1 + q⁻²` over `[CommRing R]`. -/
+def qInt3 (q qi : R) : R := q ^ 2 + 1 + qi ^ 2
+
+/-- Decuplet symmetric operator `FE` on `(2, 1)` in `Op3 R` (`opFEp² = [3]_q · opFEp`). -/
+def opFEp (q qi : R) : Op3 R :=
+  ⟨qi ^ 2, qi, 1,
+   qi, 1, q,
+   1, q, q ^ 2⟩
+
+/-- Cleared (`[2]_q ×`) `I = 0` (`Λ`-like) sub-idempotent `q · 1 - opA1` on `(2, 1)`. -/
+def eLambdaCleared (q qi : R) : Op3 R :=
+  Op3.smul q 1 - opA1 q qi
+
+/-- Cleared (`[3]_q ×`) mixed-symmetry octet operator `[3]_q · 1 - opFEp` on `(2, 1)`. -/
+def e21pCleared (q qi : R) : Op3 R :=
+  Op3.smul (qInt3 q qi) 1 - opFEp q qi
+
+/-- Cleared (`[2]_q [3]_q ×`) `I = 1` (`Σ⁰`-like) sub-idempotent inside `e21pCleared`:
+`[2]_q · e21pCleared - [3]_q · eLambdaCleared`. -/
+def eSigma0Cleared (q qi : R) : Op3 R :=
+  Op3.smul (qInt2 q qi) (e21pCleared q qi) - Op3.smul (qInt3 q qi) (eLambdaCleared q qi)
+
+/-- Exact cleared decomposition `[3]_q · eLambdaCleared + eSigma0Cleared = [2]_q · e21pCleared`. -/
+theorem eLambda_add_eSigma0_cleared (q qi : R) :
+    Op3.smul (qInt3 q qi) (eLambdaCleared q qi) + eSigma0Cleared q qi =
+      Op3.smul (qInt2 q qi) (e21pCleared q qi) := by
+  ext <;> simp [eSigma0Cleared] <;> ring
+
+/-- Quasi-idempotency of `eLambdaCleared`: `eLambdaCleared² = [2]_q · eLambdaCleared`. -/
+theorem eLambdaCleared_mul_self {q qi : R} (hqi : q * qi = 1) :
+    eLambdaCleared q qi * eLambdaCleared q qi = Op3.smul (qInt2 q qi) (eLambdaCleared q qi) := by
+  ext <;> simp [eLambdaCleared, opA1, qInt2] <;> first | ring1 | (linear_combination -hqi; done) | grind
+
+/-- Cleared rank-1 trace `(eLambdaCleared).trace = [2]_q`. -/
+theorem trace_eLambdaCleared (q qi : R) :
+    (eLambdaCleared q qi).trace = qInt2 q qi := by
+  unfold eLambdaCleared opA1 qInt2 Op3.trace
+  simp; try ring
+
+/-- Orthogonality of `opFEp` and `eLambdaCleared` in both orders over `[CommRing R]`. -/
+theorem opFEp_orthogonal_eLambdaCleared {q qi : R} (hqi : q * qi = 1) :
+    opFEp q qi * eLambdaCleared q qi = 0 ∧
+      eLambdaCleared q qi * opFEp q qi = 0 := by
+  constructor
+  · ext <;> simp [opFEp, eLambdaCleared, opA1] <;>
+      first | ring1 | (linear_combination qi * hqi; done) | (linear_combination hqi; done) |
+        (linear_combination q * hqi; done) | grind
+  · ext <;> simp [opFEp, eLambdaCleared, opA1] <;>
+      first | ring1 | (linear_combination qi * hqi; done) | (linear_combination hqi; done) |
+        (linear_combination q * hqi; done) | grind
+
+/-- Quasi-idempotency of `opFEp`: `opFEp² = [3]_q · opFEp`. -/
+theorem opFEp_mul_self {q qi : R} (hqi : q * qi = 1) :
+    opFEp q qi * opFEp q qi = Op3.smul (qInt3 q qi) (opFEp q qi) := by
+  have hqi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hqi
+  ext <;> simp [opFEp, qInt3] <;>
+    first | ring1 | (linear_combination (qi ^ 2 - 1) * hqi2 - qi ^ 2 * hqi; done) |
+      (linear_combination -qi * hqi2 - qi * hqi; done) |
+      (linear_combination -hqi2 - hqi; done) |
+      (linear_combination -q * hqi2 - q * hqi; done) |
+      (linear_combination (q ^ 2 - 1) * hqi2 - q ^ 2 * hqi; done) | grind
+
+/-- **Complete Cleared `[CommRing R]` `Λ–Σ⁰` Sub-Projector Resolution (`eLambda_eSigma0_commRing_resolution`):**
+Over every `[CommRing R]` with `q * qi = 1`:
+1. Mutual orthogonality: `eLambdaCleared * eSigma0Cleared = 0` and `eSigma0Cleared * eLambdaCleared = 0`;
+2. Quasi-idempotency: `eSigma0Cleared² = ([2]_q [3]_q) · eSigma0Cleared`;
+3. Cleared rank-1 trace: `(eSigma0Cleared).trace = [2]_q [3]_q`;
+4. Opposite `(1, 2)` crossing eigenvalues on `opA1`:
+   `eLambdaCleared * opA1 = (-qi) · eLambdaCleared` and `eSigma0Cleared * opA1 = q · eSigma0Cleared`;
+5. Cleared Convention-D `A₂` traces (`z_D = q³ / (q² + 1)` and `-1 / (q (q² + 1))`):
+   `(eLambdaCleared * opA2).trace = q²` (so `(q² + 1) · (eLambdaCleared * opA2).trace = [2]_q · q³`)
+   and `q² * (eSigma0Cleared * opA2).trace = -qInt3 q qi`! -/
+theorem eLambda_eSigma0_commRing_resolution {q qi : R} (hqi : q * qi = 1) :
+    eLambdaCleared q qi * eSigma0Cleared q qi = 0 ∧
+      eSigma0Cleared q qi * eLambdaCleared q qi = 0 ∧
+      eSigma0Cleared q qi * eSigma0Cleared q qi =
+        Op3.smul (qInt2 q qi * qInt3 q qi) (eSigma0Cleared q qi) ∧
+      (eSigma0Cleared q qi).trace = qInt2 q qi * qInt3 q qi ∧
+      eLambdaCleared q qi * opA1 q qi = Op3.smul (-qi) (eLambdaCleared q qi) ∧
+      eSigma0Cleared q qi * opA1 q qi = Op3.smul q (eSigma0Cleared q qi) ∧
+      (eLambdaCleared q qi * opA2 q qi).trace = q ^ 2 ∧
+      (q ^ 2 + 1) * (eLambdaCleared q qi * opA2 q qi).trace = qInt2 q qi * q ^ 3 ∧
+      q ^ 2 * (eSigma0Cleared q qi * opA2 q qi).trace = -qInt3 q qi := by
+  have hqi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hqi
+  have ⟨hfeL1, hfeL2⟩ := opFEp_orthogonal_eLambdaCleared hqi
+  have hLsq := eLambdaCleared_mul_self hqi
+  have hFEsq := opFEp_mul_self hqi
+  have he21_L1 : e21pCleared q qi * eLambdaCleared q qi =
+      Op3.smul (qInt3 q qi) (eLambdaCleared q qi) := by
+    ext <;> simp [e21pCleared, eLambdaCleared, opFEp, opA1, qInt3] <;>
+      first | ring1 | (linear_combination qi * hqi; done) | (linear_combination hqi; done) |
+        (linear_combination q * hqi; done) | grind
+  have he21_L2 : eLambdaCleared q qi * e21pCleared q qi =
+      Op3.smul (qInt3 q qi) (eLambdaCleared q qi) := by
+    ext <;> simp [e21pCleared, eLambdaCleared, opFEp, opA1, qInt3] <;>
+      first | ring1 | (linear_combination qi * hqi; done) | (linear_combination hqi; done) |
+        (linear_combination q * hqi; done) | grind
+  have horth1 : eLambdaCleared q qi * eSigma0Cleared q qi = 0 := by
+    unfold eSigma0Cleared
+    have hsub :
+        eLambdaCleared q qi *
+            (Op3.smul (qInt2 q qi) (e21pCleared q qi) - Op3.smul (qInt3 q qi) (eLambdaCleared q qi)) =
+          Op3.smul (qInt2 q qi) (eLambdaCleared q qi * e21pCleared q qi) -
+            Op3.smul (qInt3 q qi) (eLambdaCleared q qi * eLambdaCleared q qi) := by
+      ext <;> simp <;> ring
+    rw [hsub, he21_L2, hLsq]
+    ext <;> simp <;> ring
+  have horth2 : eSigma0Cleared q qi * eLambdaCleared q qi = 0 := by
+    unfold eSigma0Cleared
+    have hsub :
+        (Op3.smul (qInt2 q qi) (e21pCleared q qi) - Op3.smul (qInt3 q qi) (eLambdaCleared q qi)) *
+            eLambdaCleared q qi =
+          Op3.smul (qInt2 q qi) (e21pCleared q qi * eLambdaCleared q qi) -
+            Op3.smul (qInt3 q qi) (eLambdaCleared q qi * eLambdaCleared q qi) := by
+      ext <;> simp <;> ring
+    rw [hsub, he21_L1, hLsq]
+    ext <;> simp <;> ring
+  have he21_sq : e21pCleared q qi * e21pCleared q qi =
+      Op3.smul (qInt3 q qi) (e21pCleared q qi) := by
+    have hexp :
+        e21pCleared q qi * e21pCleared q qi =
+          Op3.smul (qInt3 q qi * qInt3 q qi) 1 -
+            Op3.smul (2 * qInt3 q qi) (opFEp q qi) +
+            opFEp q qi * opFEp q qi := by
+      unfold e21pCleared; ext <;> simp <;> ring
+    rw [hexp, hFEsq]
+    unfold e21pCleared; ext <;> simp <;> ring
+  have hSsq :
+      eSigma0Cleared q qi * eSigma0Cleared q qi =
+        Op3.smul (qInt2 q qi * qInt3 q qi) (eSigma0Cleared q qi) := by
+    have hexp :
+        eSigma0Cleared q qi * eSigma0Cleared q qi =
+          Op3.smul (qInt2 q qi) (eSigma0Cleared q qi * e21pCleared q qi) -
+            Op3.smul (qInt3 q qi) (eSigma0Cleared q qi * eLambdaCleared q qi) := by
+      conv_lhs => rhs; unfold eSigma0Cleared
+      ext <;> simp <;> ring
+    rw [hexp, horth2]
+    have hexp2 :
+        eSigma0Cleared q qi * e21pCleared q qi =
+          Op3.smul (qInt2 q qi) (e21pCleared q qi * e21pCleared q qi) -
+            Op3.smul (qInt3 q qi) (eLambdaCleared q qi * e21pCleared q qi) := by
+      unfold eSigma0Cleared; ext <;> simp <;> ring
+    rw [hexp2, he21_sq, he21_L2]
+    unfold eSigma0Cleared; ext <;> simp <;> ring
+  have htrS : (eSigma0Cleared q qi).trace = qInt2 q qi * qInt3 q qi := by
+    unfold eSigma0Cleared e21pCleared eLambdaCleared opFEp opA1 qInt2 qInt3 Op3.trace
+    simp; try ring
+  have hLA1 : eLambdaCleared q qi * opA1 q qi = Op3.smul (-qi) (eLambdaCleared q qi) := by
+    ext <;> simp [eLambdaCleared, opA1] <;> first | ring1 | (linear_combination hqi; done) | grind
+  have hFEA1 : opFEp q qi * opA1 q qi = Op3.smul q (opFEp q qi) := by
+    ext <;> simp [opFEp, opA1] <;>
+      first | ring1 | (linear_combination -qi * hqi; done) | (linear_combination -hqi; done) |
+        (linear_combination -q * hqi; done) | grind
+  have hSA1 : eSigma0Cleared q qi * opA1 q qi = Op3.smul q (eSigma0Cleared q qi) := by
+    have hdiff :
+        eSigma0Cleared q qi * opA1 q qi - Op3.smul q (eSigma0Cleared q qi) =
+          Op3.smul (qInt3 q qi)
+            (Op3.smul (qInt2 q qi) (opA1 q qi) - Op3.smul (q * qInt2 q qi) 1 -
+              eLambdaCleared q qi * opA1 q qi + Op3.smul q (eLambdaCleared q qi)) -
+            Op3.smul (qInt2 q qi) (opFEp q qi * opA1 q qi - Op3.smul q (opFEp q qi)) := by
+      unfold eSigma0Cleared e21pCleared; ext <;> simp <;> ring
+    have hzero_fe : opFEp q qi * opA1 q qi - Op3.smul q (opFEp q qi) = 0 := by
+      rw [hFEA1]; ext <;> simp
+    have hzero_L :
+        Op3.smul (qInt2 q qi) (opA1 q qi) - Op3.smul (q * qInt2 q qi) 1 -
+            eLambdaCleared q qi * opA1 q qi + Op3.smul q (eLambdaCleared q qi) = 0 := by
+      rw [hLA1]
+      unfold eLambdaCleared qInt2
+      ext <;> simp <;> ring
+    rw [hzero_fe, hzero_L] at hdiff
+    have hd0 : eSigma0Cleared q qi * opA1 q qi - Op3.smul q (eSigma0Cleared q qi) = 0 := by
+      rw [hdiff]; ext <;> simp
+    ext <;> [exact sub_eq_zero.mp (congrArg Op3.a00 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a01 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a02 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a10 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a11 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a12 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a20 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a21 hd0);
+      exact sub_eq_zero.mp (congrArg Op3.a22 hd0)]
+  have hLA2 : (eLambdaCleared q qi * opA2 q qi).trace = q ^ 2 := by
+    unfold eLambdaCleared opA1 opA2 Op3.trace
+    simp; try ring
+  have hLA2_zD : (q ^ 2 + 1) * (eLambdaCleared q qi * opA2 q qi).trace = qInt2 q qi * q ^ 3 := by
+    rw [hLA2]
+    unfold qInt2
+    linear_combination -(q ^ 2) * hqi
+  have hSA2 : q ^ 2 * (eSigma0Cleared q qi * opA2 q qi).trace = -qInt3 q qi := by
+    unfold eSigma0Cleared e21pCleared eLambdaCleared opFEp opA1 opA2 qInt2 qInt3 Op3.trace
+    simp
+    linear_combination (q ^ 2 * qi ^ 2 - q ^ 2 - q * qi ^ 3 - q * qi - qi ^ 2 - 1) * hqi
+  exact ⟨horth1, horth2, hSsq, htrS, hLA1, hSA1, hLA2, hLA2_zD, hSA2⟩
+
+end OuterOctetAndLambdaSigma
+
+/-- Non-degeneracy witness over `ℚ` at `(q, qi) = (2, 1/2)`: all three individual connected
+Borromean `V³` doublet splittings (`p - n`, `Σ⁺ - Σ⁻`, `Ξ⁰ - Ξ⁻`) are strictly non-zero while
+their alternating Coleman–Glashow sum vanishes identically. -/
 theorem borromeanV3_all_three_doublet_splittings_nonzero_at_two :
-    trConnBor_p (2 : ℚ) - trConnBor_n (2 : ℚ) ≠ 0 ∧
-      trConnBor_SigmaPlus (2 : ℚ) - trConnBor_SigmaMinus (2 : ℚ) ≠ 0 ∧
-      trConnBor_XiZero (2 : ℚ) - trConnBor_XiMinus (2 : ℚ) ≠ 0 := by
-  have h2 : (2 : ℚ) ≠ 0 := by norm_num
-  have h3 : (3 : ℚ) ≠ 0 := by norm_num
-  rw [trConnBor_p_sub_n (2 : ℚ) h2 h3,
-      trConnBor_SigmaPlus_sub_SigmaMinus (2 : ℚ) h2 h3,
-      trConnBor_XiZero_sub_XiMinus (2 : ℚ) h2 h3]
-  norm_num
-
-/-! ## Section 3: Operator Resolution of the `Λ–Σ⁰` `(0, 0)` Weight Degeneracy Inside `e_{(2,1)}` -/
-
-/-- Balanced quantum integer `[2]_q = q + q⁻¹`. -/
-def qInt2 (q : K) : K := q + q⁻¹
-
-theorem qInt2_eq_div (q : K) (hq : q ≠ 0) :
-    qInt2 q = (q ^ 2 + 1) / q := by
-  unfold qInt2; field_simp
-
-theorem q2_add_one_ne_zero (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    q ^ 2 + 1 ≠ 0 := by
-  intro h
-  apply hq2
-  rw [qInt2_eq_div q hq, h, zero_div]
-
-/-- The `I = 0` (`Λ`-like) rank-1 sub-idempotent inside `e_{(2,1)}^p(q)`, projecting onto the
-`-q⁻¹` antisymmetric singlet eigenspace of the `(1,2)` pair crossing `A₁(q)`. -/
-def eLambda (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  (qInt2 q)⁻¹ • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q)
-
-/-- The `I = 1` (`Σ⁰`-like) rank-1 sub-idempotent inside `e_{(2,1)}^p(q)`, defined as the
-orthogonal complement `e_{(2,1)}^p(q) - e_Λ(q)` inside the mixed-symmetry octet space. -/
-def eSigma0 (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  e21p q - eLambda q
-
-/-- Orthogonal decomposition of the rank-2 mixed-symmetry octet projector `e_{(2,1)}^p(q)` into
-its `I = 0` (`e_Λ`) and `I = 1` (`e_{Σ⁰}`) sub-idempotents. -/
-theorem eLambda_add_eSigma0 (q : K) :
-    eLambda q + eSigma0 q = e21p q := by
-  unfold eSigma0; abel
-
-/-- Unnormalized quadratic identity `(q I₃ - A₁(q))² = (q + q⁻¹) • (q I₃ - A₁(q))`. -/
-theorem q_sub_A1_mul_self (q : K) (hq : q ≠ 0) :
-    (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) *
-      (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) =
-      qInt2 q • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [A₁, qInt2, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Idempotency of the `I = 0` `Λ` sub-projector: `e_Λ(q)² = e_Λ(q)`. -/
-theorem eLambda_mul_self (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    eLambda q * eLambda q = eLambda q := by
-  unfold eLambda
-  rw [Matrix.smul_mul, Matrix.mul_smul, q_sub_A1_mul_self q hq, smul_smul, smul_smul]
-  have hinv : (qInt2 q)⁻¹ * (qInt2 q)⁻¹ * qInt2 q = (qInt2 q)⁻¹ := by
-    rw [mul_assoc, inv_mul_cancel₀ hq2, mul_one]
-  rw [hinv]
-
-/-- Rank trace of `e_Λ(q)`: `tr(e_Λ(q)) = 1`. -/
-theorem trace_eLambda (q : K) (hq2 : qInt2 q ≠ 0) :
-    trace (eLambda q) = 1 := by
-  have htr : trace (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) = qInt2 q := by
-    simp [A₁, qInt2, Matrix.trace_fin_three]; ring
-  unfold eLambda
-  rw [Matrix.trace_smul, htr, smul_eq_mul, inv_mul_cancel₀ hq2]
-
-/-- The decuplet operator `FE_p(q)` lies in the `+q` symmetric eigenspace of `A₁(q)`, so
-`FE_p(q) * (q I₃ - A₁(q)) = 0`. -/
-theorem FEp_mul_q_sub_A1 (q : K) (hq : q ≠ 0) :
-    FEp q * (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [FEp, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- And `(q I₃ - A₁(q)) * FE_p(q) = 0`. -/
-theorem q_sub_A1_mul_FEp (q : K) (hq : q ≠ 0) :
-    (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) * FEp q = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [FEp, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Orthogonality of the decuplet projector `e_{(3)}^p(q)` and `e_Λ(q)`: `e_{(3)}^p * e_Λ = 0`. -/
-theorem e3p_mul_eLambda (q : K) (hq : q ≠ 0) :
-    e3p q * eLambda q = 0 := by
-  unfold e3p eLambda
-  rw [Matrix.smul_mul, Matrix.mul_smul, FEp_mul_q_sub_A1 q hq, smul_zero, smul_zero]
-
-/-- Orthogonality of `e_Λ(q)` and the decuplet projector `e_{(3)}^p(q)`: `e_Λ * e_{(3)}^p = 0`. -/
-theorem eLambda_mul_e3p (q : K) (hq : q ≠ 0) :
-    eLambda q * e3p q = 0 := by
-  unfold eLambda e3p
-  rw [Matrix.smul_mul, Matrix.mul_smul, q_sub_A1_mul_FEp q hq, smul_zero, smul_zero]
-
-/-- Because `e_Λ(q)` is orthogonal to `e_{(3)}^p(q)`, `e_Λ(q)` is absorbed by `e_{(2,1)}^p(q)`:
-`e_{(2,1)}^p(q) * e_Λ(q) = e_Λ(q)`. -/
-theorem e21p_mul_eLambda (q : K) (hq : q ≠ 0) :
-    e21p q * eLambda q = eLambda q := by
-  unfold e21p
-  rw [Matrix.sub_mul, Matrix.one_mul, e3p_mul_eLambda q hq, sub_zero]
-
-/-- And `e_Λ(q) * e_{(2,1)}^p(q) = e_Λ(q)`. -/
-theorem eLambda_mul_e21p (q : K) (hq : q ≠ 0) :
-    eLambda q * e21p q = eLambda q := by
-  unfold e21p
-  rw [Matrix.mul_sub, Matrix.mul_one, eLambda_mul_e3p q hq, sub_zero]
-
-/-- Mutual orthogonality of the `Λ` (`I = 0`) and `Σ⁰` (`I = 1`) sub-projectors inside `e_{(2,1)}`:
-`e_Λ(q) * e_{Σ⁰}(q) = 0`. -/
-theorem eLambda_mul_eSigma0 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    eLambda q * eSigma0 q = 0 := by
-  unfold eSigma0
-  rw [Matrix.mul_sub, eLambda_mul_e21p q hq, eLambda_mul_self q hq hq2, sub_self]
-
-/-- Mutual orthogonality in reverse order: `e_{Σ⁰}(q) * e_Λ(q) = 0`. -/
-theorem eSigma0_mul_eLambda (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    eSigma0 q * eLambda q = 0 := by
-  unfold eSigma0
-  rw [Matrix.sub_mul, e21p_mul_eLambda q hq, eLambda_mul_self q hq hq2, sub_self]
-
-/-- Idempotency of `e_{(2,1)}^p(q)`: `e_{(2,1)}^p(q)² = e_{(2,1)}^p(q)`. -/
-theorem e21p_mul_self (q : K) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    e21p q * e21p q = e21p q := by
-  have hFE : FEp q * FEp q = qInt3 q • FEp q := by
-    have hsec := FEp_sector q hq
-    rw [mul_sub, Matrix.mul_smul, mul_one, sub_eq_zero] at hsec
-    simpa [qInt3] using hsec
-  have he3 : e3p q * e3p q = e3p q := by
-    unfold e3p
-    rw [Matrix.smul_mul, Matrix.mul_smul, hFE, smul_smul, smul_smul,
-        mul_assoc, inv_mul_cancel₀ hq3, mul_one]
-  unfold e21p
-  rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub,
-      Matrix.one_mul, Matrix.one_mul, Matrix.mul_one, he3]
-  abel
-
-/-- Idempotency of the `I = 1` `Σ⁰` sub-projector: `e_{Σ⁰}(q)² = e_{Σ⁰}(q)`. -/
-theorem eSigma0_mul_self (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    eSigma0 q * eSigma0 q = eSigma0 q := by
-  conv_lhs => rhs; unfold eSigma0
-  rw [Matrix.mul_sub, eSigma0_mul_eLambda q hq hq2, sub_zero]
-  unfold eSigma0
-  rw [Matrix.sub_mul, e21p_mul_self q hq hq3, eLambda_mul_e21p q hq]
-
-/-- Rank trace of `e_{Σ⁰}(q)`: `tr(e_{Σ⁰}(q)) = 1`. -/
-theorem trace_eSigma0 (q : K) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (eSigma0 q) = 1 := by
-  have hFE : trace (FEp q) = qInt3 q := by
-    simp [FEp, qInt3, Matrix.trace_fin_three]; ring
-  have he3 : trace (e3p q) = 1 := by
-    unfold e3p
-    rw [Matrix.trace_smul, hFE, smul_eq_mul, inv_mul_cancel₀ hq3]
-  have h1 : trace (1 : Matrix (Fin 3) (Fin 3) K) = 3 := by
-    rw [Matrix.trace_one, Fintype.card_fin]; norm_num
-  unfold eSigma0 e21p
-  rw [Matrix.trace_sub, Matrix.trace_sub, h1, he3, trace_eLambda q hq2]
-  ring
-
-/-- Eigenvalue action of the `(1,2)` crossing `A₁(q)` on `e_Λ(q)`: `e_Λ(q) * A₁(q) = -q⁻¹ • e_Λ(q)`. -/
-theorem eLambda_mul_A1 (q : K) (hq : q ≠ 0) :
-    eLambda q * A₁ q = (-q⁻¹) • eLambda q := by
-  have hA1 :
-      (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) * A₁ q =
-        (-q⁻¹) • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [A₁, Matrix.mul_apply, Fin.sum_univ_three]; try field_simp; try ring)
-  unfold eLambda
-  rw [Matrix.smul_mul, hA1, smul_comm]
-
-/-- Eigenvalue action of the `(1,2)` crossing `A₁(q)` on `e_{Σ⁰}(q)`:
-`e_{Σ⁰}(q) * A₁(q) = q • e_{Σ⁰}(q)`. -/
-theorem eSigma0_mul_A1 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    eSigma0 q * A₁ q = q • eSigma0 q := by
-  have hFE : FEp q * A₁ q = q • FEp q := by
-    have h0 := FEp_mul_q_sub_A1 q hq
-    rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one, sub_eq_zero] at h0
-    exact h0.symm
-  have he3 : e3p q * A₁ q = q • e3p q := by
-    unfold e3p
-    rw [Matrix.smul_mul, hFE, smul_comm]
-  have h1_sub_eLambda :
-      (1 : Matrix (Fin 3) (Fin 3) K) - eLambda q =
-        (qInt2 q)⁻¹ • (A₁ q + q⁻¹ • (1 : Matrix (Fin 3) (Fin 3) K)) := by
-    unfold eLambda
-    have hid :
-        (1 : Matrix (Fin 3) (Fin 3) K) =
-          (qInt2 q)⁻¹ • (qInt2 q • (1 : Matrix (Fin 3) (Fin 3) K)) := by
-      rw [smul_smul, inv_mul_cancel₀ hq2, one_smul]
-    conv_lhs => lhs; rw [hid]
-    rw [← smul_sub]
-    congr 1
-    ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [A₁, qInt2]; try ring)
-  have hsym :
-      (A₁ q + q⁻¹ • (1 : Matrix (Fin 3) (Fin 3) K)) * A₁ q =
-        q • (A₁ q + q⁻¹ • (1 : Matrix (Fin 3) (Fin 3) K)) := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [A₁, Matrix.mul_apply, Fin.sum_univ_three]; try field_simp; try ring)
-  have hrew : eSigma0 q = ((1 : Matrix (Fin 3) (Fin 3) K) - eLambda q) - e3p q := by
-    unfold eSigma0 e21p; abel
-  rw [hrew, Matrix.sub_mul, smul_sub, he3, h1_sub_eLambda, Matrix.smul_mul, hsym, smul_comm]
-
-/-- Trace of the `(1,2)` crossing `A₁(q)` on the `I = 0` `Λ` sub-idempotent:
-`tr(e_Λ(q) A₁(q)) = -q⁻¹`. -/
-theorem trace_eLambda_A1 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
-    trace (eLambda q * A₁ q) = -q⁻¹ := by
-  rw [eLambda_mul_A1 q hq, Matrix.trace_smul, trace_eLambda q hq2, smul_eq_mul, mul_one]
-
-/-- Trace of the `(1,2)` crossing `A₁(q)` on the `I = 1` `Σ⁰` sub-idempotent:
-`tr(e_{Σ⁰}(q) A₁(q)) = q`. -/
-theorem trace_eSigma0_A1 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (eSigma0 q * A₁ q) = q := by
-  rw [eSigma0_mul_A1 q hq hq2, Matrix.trace_smul, trace_eSigma0 q hq2 hq3, smul_eq_mul, mul_one]
-
-/-- **Operator separation of `Σ⁰` (`I = 1`) and `Λ` (`I = 0`) at weight `(0, 0)`**:
-Although `weight_function_cannot_separate_lambda_sigma0` proves that no function of `(2I₃, Y)` can
-separate `Σ⁰` and `Λ`, their Hecke sub-idempotents `e_{Σ⁰}(q)` and `e_Λ(q)` inside `e_{(2,1)}(q)`
-separate them on the `(1,2)` pair crossing `A₁(q)` by `q - (-q⁻¹) = q + q⁻¹ = [2]_q ≠ 0`. -/
-theorem trace_eSigma0_A1_sub_trace_eLambda_A1
-    (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (eSigma0 q * A₁ q) - trace (eLambda q * A₁ q) = qInt2 q := by
-  rw [trace_eSigma0_A1 q hq hq2 hq3, trace_eLambda_A1 q hq hq2]
-  unfold qInt2; ring
-
-theorem trace_eLambda_A1_ne_trace_eSigma0_A1
-    (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (eLambda q * A₁ q) ≠ trace (eSigma0 q * A₁ q) := by
-  intro h
-  apply hq2
-  rw [← trace_eSigma0_A1_sub_trace_eLambda_A1 q hq hq2 hq3, h, sub_self]
-
-/-- **Convention-D bridge**: the trace of the `(2,3)` crossing `A₂(q)` on the `I = 0` `Λ`
-sub-idempotent `e_Λ(q)` equals the Convention-D Markov trace specialization parameter
-`z_D = q³ / (q² + 1)`. -/
-theorem trace_eLambda_A2_eq_zD (q : K) (hq : q ≠ 0) :
-    trace (eLambda q * A₂ q) = q ^ 3 / (q ^ 2 + 1) := by
-  have htr : trace ((q • (1 : Matrix (Fin 3) (Fin 3) K) - A₁ q) * A₂ q) = q ^ 2 := by
-    simp [A₁, A₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-    field_simp; ring
-  unfold eLambda
-  rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, htr, qInt2_eq_div q hq]
-  field_simp
-
-/-- And on the `I = 1` `Σ⁰` sub-idempotent `e_{Σ⁰}(q)`, the trace of `A₂(q)` is
-`-1 / (q (q² + 1))`. -/
-theorem trace_eSigma0_A2 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (eSigma0 q * A₂ q) = -1 / (q * (q ^ 2 + 1)) := by
-  have hq2_ne : q ^ 2 + 1 ≠ 0 := q2_add_one_ne_zero q hq hq2
-  have hFE : trace (FEp q * A₂ q) = q * qInt3 q := by
-    simp [FEp, A₂, qInt3, Matrix.trace_fin_three]; field_simp; ring
-  have he3 : trace (e3p q * A₂ q) = q := by
-    unfold e3p
-    rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, hFE,
-        ← mul_assoc, mul_comm (qInt3 q)⁻¹ q, mul_assoc, inv_mul_cancel₀ hq3, mul_one]
-  have hA2 : trace (A₂ q) = 2 * q - q⁻¹ := by
-    simp [A₂, Matrix.trace_fin_three]; ring
-  unfold eSigma0 e21p
-  rw [Matrix.sub_mul, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Matrix.trace_sub,
-      hA2, he3, trace_eLambda_A2_eq_zD q hq]
-  field_simp; ring
+    threeTrConnBor_p (2 : ℚ) (1 / 2) - threeTrConnBor_n (2 : ℚ) (1 / 2) ≠ 0 ∧
+      threeTrConnBor_SigmaPlus (2 : ℚ) (1 / 2) - threeTrConnBor_SigmaMinus (2 : ℚ) (1 / 2) ≠ 0 ∧
+      threeTrConnBor_XiZero (2 : ℚ) (1 / 2) - threeTrConnBor_XiMinus (2 : ℚ) (1 / 2) ≠ 0 := by
+  have hqi : (2 : ℚ) * (1 / 2) = 1 := by norm_num
+  have hp := trConnBor_p_sub_n hqi
+  have hs := trConnBor_SigmaPlus_sub_SigmaMinus hqi
+  have hx := trConnBor_XiZero_sub_XiMinus hqi
+  refine ⟨?_, ?_, ?_⟩
+  · intro h0; rw [h0, mul_zero] at hp; norm_num at hp
+  · intro h0; rw [h0, mul_zero] at hs; norm_num at hs
+  · intro h0; rw [h0, mul_zero] at hx; norm_num at hx
 
 end QOU.Eightfold.USpinColemanGlashowLambdaSigma

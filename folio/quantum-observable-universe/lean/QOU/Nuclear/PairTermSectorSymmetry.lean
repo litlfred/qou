@@ -2,7 +2,6 @@ import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Equiv
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Algebra.Algebra.Hom
@@ -168,7 +167,7 @@ end Readout
 
 section PairTerm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The affine-bilinear pair term `c + κ (Q_A − β)(Q_B − α)`. -/
 def pairTerm (c κ α β : K) (x y : K) : K := c + κ * (x - β) * (y - α)
@@ -268,7 +267,7 @@ end Bar
 
 section BarPairTerm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The bar flip of a pair term: applying `σ` to its values at `(1 − σx, 1 − σy)` gives the pair
 term with `σ` applied to `c, κ` and parameters `(1 − σα, 1 − σβ)`. -/
@@ -332,7 +331,7 @@ end BarPairTerm
 
 section PartialTrace
 
-variable {K A B ι : Type*} [Field K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
+variable {K A B ι : Type*} [CommRing K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
 
 /-- **The readout on more strands factors through a conditional expectation.** `B` is the
 algebra of the six block strands, `A` that of all `N` strands, `j : B → A` the embedding
@@ -347,20 +346,21 @@ theorem readout_partialTrace (trA : A →ₗ[K] K) (trB : B →ₗ[K] K) (j : B 
   rw [hC, ← map_mul, hE]
 
 /-- The pair shifts `ΔE_X(s) = T_X(s) / T_1(s)` on `N` strands. -/
-def shiftA (trA : A →ₗ[K] K) (P : ι → B) (j : B →ₐ[K] A) (C₀ : B) (X : A)
+noncomputable def shiftA (trA : A →ₗ[K] K) (P : ι → B) (j : B →ₐ[K] A) (C₀ : B) (X : A)
     (s : ι) : K :=
-  readout trA (fun s => j (P s)) (j C₀) X s / readout trA (fun s => j (P s)) (j C₀) 1 s
+  readout trA (fun s => j (P s)) (j C₀) X s *
+    Ring.inverse (readout trA (fun s => j (P s)) (j C₀) 1 s)
 
 /-- The pair shifts on the six block strands. -/
-def shiftB (trB : B →ₗ[K] K) (P : ι → B) (C₀ : B) (Y : B) (s : ι) : K :=
-  readout trB P C₀ Y s / readout trB P C₀ 1 s
+noncomputable def shiftB (trB : B →ₗ[K] K) (P : ι → B) (C₀ : B) (Y : B) (s : ι) : K :=
+  readout trB P C₀ Y s * Ring.inverse (readout trB P C₀ 1 s)
 
 /-- **The reachable pair shifts are the same with or without outside spectators.** If the
 partial trace sends `HA` into `HB`, the embedding sends `HB` into `HA`, and
-`E (j y) = d • y` with `d ≠ 0` (for one spectator strand of `U_q(sl₂)`, `d = q + q⁻¹`), then the
+`E (j y) = d • y` with `d` a unit (for one spectator strand of `U_q(sl₂)`, `d = q + q⁻¹`), then the
 `K`-span of the pair shifts reachable on `N` strands equals the span of those reachable on six. -/
 theorem span_shift_eq (trA : A →ₗ[K] K) (trB : B →ₗ[K] K) (j : B →ₐ[K] A) (E : A →ₗ[K] B)
-    (hE : ∀ y X, trA (j y * X) = trB (y * E X)) (d : K) (hd : d ≠ 0)
+    (hE : ∀ y X, trA (j y * X) = trB (y * E X)) (d : K) (hd : IsUnit d)
     (hEj : ∀ y, E (j y) = d • y) (P : ι → B) (C₀ : B)
     (HA : Submodule K A) (HB : Submodule K B) (hEH : ∀ X ∈ HA, E X ∈ HB)
     (hjH : ∀ y ∈ HB, j y ∈ HA) :
@@ -374,15 +374,15 @@ theorem span_shift_eq (trA : A →ₗ[K] K) (trB : B →ₗ[K] K) (j : B →ₐ[
     unfold readout
     rw [mul_smul_comm, map_smul, smul_eq_mul]
   -- each shift on N strands is d⁻¹ times a shift on six, and conversely
-  have hA : ∀ X, shiftA trA P j C₀ X = d⁻¹ • shiftB trB P C₀ (E X) := by
+  have hdd : d * Ring.inverse d = 1 := Ring.mul_inverse_cancel d hd
+  have hA : ∀ X, shiftA trA P j C₀ X = Ring.inverse d • shiftB trB P C₀ (E X) := by
     intro X; funext s
     simp only [shiftA, shiftB, hT, h1, Pi.smul_apply, smul_eq_mul]
-    by_cases h0 : readout trB P C₀ 1 s = 0
-    · simp [h0]
-    · field_simp
-  have hB : ∀ Y, shiftB trB P C₀ Y = d • shiftA trA P j C₀ (j (d⁻¹ • Y)) := by
+    rw [Ring.mul_inverse_rev]
+    ring
+  have hB : ∀ Y, shiftB trB P C₀ Y = d • shiftA trA P j C₀ (j (Ring.inverse d • Y)) := by
     intro Y
-    rw [hA, hEj, smul_smul, mul_inv_cancel₀ hd, one_smul, smul_smul, mul_inv_cancel₀ hd,
+    rw [hA, hEj, smul_smul, hdd, one_smul, smul_smul, hdd,
       one_smul]
   apply le_antisymm
   · rw [Submodule.span_le]
@@ -393,7 +393,7 @@ theorem span_shift_eq (trA : A →ₗ[K] K) (trB : B →ₗ[K] K) (j : B →ₐ[
     rintro f ⟨Y, hY, rfl⟩
     rw [hB]
     exact Submodule.smul_mem _ _
-      (Submodule.subset_span ⟨j (d⁻¹ • Y), hjH _ (HB.smul_mem _ hY), rfl⟩)
+      (Submodule.subset_span ⟨j (Ring.inverse d • Y), hjH _ (HB.smul_mem _ hY), rfl⟩)
 
 end PartialTrace
 

@@ -15,7 +15,12 @@
   "title": "Local constancy of confinement level off $\\mathcal{B}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-local-shadow-ordering",
-    "papers/quantum-observable-universe/blocks/prop-phase-boundary-variety"
+    "papers/quantum-observable-universe/blocks/prop-phase-boundary-variety",
+    "papers/quantum-observable-universe/blocks/def-confinement-level",
+    "papers/quantum-observable-universe/blocks/prop-shadow-price-continuity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-confinement-local-constancy"
   ],
   "tags": [
     "confinement-level",

@@ -18,6 +18,7 @@ labelled as one.
 |---|---|---|
 | 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
 | 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
+| 2026-12-07 02:04Z | (register 26 → 24) | owner cards "Retire N25" and "Apply both": N25 derived from N20 (totality, PR 12676); N17 merged into N18 (extensivity, PR 12620); lepton restart filed under C-FW1 (PR 12635) |
 
 ## A. Named choices of the mass tower
 
@@ -29,14 +30,14 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 |---|---|---|---|---|
 | N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
 | N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
-| N17 | Slot-level additivity (source of the log in f) | choice, reworded 2026-12-04 | keep (§2) | — |
-| N18 | Piece-locality | choice | keep; it is mass extensivity on # (§2) | — |
+| N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
+| N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice, reworded 2026-12-07 | keep | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
-| N20 | Positivity of the slot product (exclusion) | choice | keep | — |
+| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | choice, reworded 2026-12-07 | keep | — |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
 | N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
 | N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
-| N25 | Orientation x_k = 1/R̂_k | choice | keep; group with N24 (§4) | — |
+| N25 | Orientation x_k = 1/R̂_k | **closed: derived** from N20 (owner card 2026-12-07, PR 12676) | — | N20 |
 
 ## B. Other open inputs the mass tower depends on
 
@@ -567,6 +568,23 @@ E_Z on connected sums (E_Z of a #-sum word is the tensor of the pieces' averages
 channel decomposition, which would make the chart multiplicative and f additive only up to
 the slot nonlinearity).
 
+### N17: the logarithm in the slot functional is forced (Dec 5, M5)
+
+`QOU/MassTheory/SlotLogUniqueness.lean` (any commutative ring, division-free, sorry-free). Write
+each slot site's factor as 1 + t (t = x q^{−(2m+1)}). Combining two independent sites multiplies the
+factors: (1 + s)(1 + t) = 1 + (s + t + st), the multiplicative formal group law Ĝ_m (corpus
+prop. aether-parameter-formal-group). Suppose a slot functional F ∈ R⟦t⟧ is additive over independent
+sites, F(s + t + st) = F(s) + F(t). Then F(0) = 0 (`primitive_coeff_zero`),
+(b+1)F_{b+1} + bF_b = 0 (`primitive_coeff_rec`), and (n+1)F_{n+1} = (−1)ⁿF_1
+(`primitive_coeff_cleared`). So F = F_1·log(1 + t): every morphism Ĝ_m → Ĝ_a is a multiple of the
+logarithm (Hazewinkel 1978 §1.6). Existence is already on main (`logOnePlus_subst_mulLaw`). The one
+free datum F_1 is the slot scale h.
+
+So N17's logarithm is derived. What N17 still chooses is that the slot sites are independent (their
+factors multiply) and that a slot's cost depends on the slot only through its factor. The same
+argument covers the bosonic slot product, so N20 is untouched. Count unchanged; a rewording of N17
+needs the owner's tap.
+
 ### Markov stabilisation on the centre chart (bean qou-jkyz): not fixed, and no longer universal
 
 Probe `computations/probes/mtower/m5_centre_stab_probe.py` (output `m5_centre_stab_probe.K3.out.txt`,
@@ -816,3 +834,63 @@ proved in Lean. Probe: `computations/probes/mtower/m5_coupler_cs_share_probe.py`
 
 Nothing is wired and nothing is adopted. Whether u₃ should use s_k as its mixture weight is M1's
 call, and it needs Carl's tap if it changes a scored row. It must not be chosen by its miss.
+
+## N17 with tied fugacities: two slot levels suffice (2026-12-07)
+
+Thread "Strangle the mass-tower named choices N16 to N25" (epic qou-nt06). Builds on PR 11733
+(`SlotLogUniqueness.lean`, the logarithm is forced for independent sites).
+
+**Literature first.** Cauchy's logarithmic equation f(xy) = f(x) + f(y) has only the logarithm
+among measurable solutions (Aczél, *Lectures on Functional Equations*, 1966, §2.1). Over a
+ℚ-algebra a morphism of formal groups Ĝ_m → Ĝ_a is fixed by its linear term (Hazewinkel 1978
+§1.6, used by PR 11733). Neither treats the case where the two arguments are tied to one variable,
+which is the slot's case: every slot level m sees the same fugacity x, with weight a_m = q^{−(2m+1)}.
+
+**Result** (`QOU/MassTheory/SlotLogTiedFugacity.lean`, any commutative ring for the uniqueness,
+ℚ-algebra for the logarithm; sorry-free, axioms propext, Classical.choice, Quot.sound only).
+Let a functional F of the slot factor be additive over two levels at one fugacity:
+F(x(a + b + abx)) = F(ax) + F(bx) in R⟦x⟧ (`TiedAdditive`). If (a + b)ⁿ − aⁿ − bⁿ is a
+non-zero-divisor for n ≥ 2, F is fixed by its linear term and F(0) = 0 (`tied_unique`), so over a
+ℚ-algebra F = F₁·log(1 + t) (`tied_eq_smul_log`). On positive weights over an ordered ring the
+condition holds (`tied_reg_of_pos`); the levels m = 0, 1 give a = q⁻¹, b = q⁻³ > 0.
+
+**What changes for N17.** The hypothesis of PR 11733 (additivity for independent formal
+fugacities, a two-variable identity) is replaced by additivity for two actual slot levels of the
+same slot. N17 still chooses that the cost of a set of slot levels is one function of their joint
+factor, additive over disjoint sets of levels. That is extensivity over independent parts, the
+same kind of principle as N18 (mass additive over split components and prime pieces). The
+difference is the clause "one function of the joint factor", which N18 does not have: on links
+the mass is not a function of the multiplicative chart (`no_additive_slot_law`, 2026-12-05 attack
+doc). So N17 and N18 are one principle on two decompositions only if that clause is stated with it.
+Count unchanged; a merge of N17 into N18 needs the owner's tap.
+
+## N20 and N25 as one totality principle (2026-12-07)
+
+Thread "Strangle the mass-tower named choices N16 to N25" (epic qou-nt06). Carries out the
+recommendation of `2026-12-05-mass-tower-choices-n18-n20-n25-attack.md` (merge N25 with the N20
+totality statement).
+
+**Literature first.** The corpus sources are the 2026-12-05 attack doc (totality in q for N25, the
+real zero of the Borromean Markov numerator, `exists_omegaNum_zero`), the M5 count above (3
+admissible cells of 4 after finiteness), and `CentreAveragingRing.boson_slot_factor_pos` (boson
+factors are positive on x ≤ 1). Outside: the Euler/Rothe q-exponentials (exclusion E(x) is entire,
+boson e_q(x) has poles at x = q^{2m+1}); real zeros of Jones-type polynomials (left trefoil). No
+source states totality as a selection rule for a mass formula.
+
+**Result** (`QOU/MassTheory/MTower/SlotTotality.lean`, ordered commutative ring, division-free,
+sorry-free; axioms propext, Classical.choice, Quot.sound). One class `MassTotality ω e s o`: the mass
+formula is defined at every admissible parameter value, in two directions: (i) no slot factor
+1 ± x·p vanishes on fugacities x ≥ 0 for any level weight 0 < p ≤ 1; (ii) on a reference word the
+denominator of the chart argument (e for the fidelity ω²/e, ω² for R̂) is nonzero at every q > 1.
+`totality_iff`: if e > 0 on q > 1 and ω has a zero at some q > 1, then MassTotality s o ↔
+s = exclusion ∧ o = fidelity. Boson fails (i) at x = 1/p; the inverse orientation fails (ii) at the
+zero of ω. Each direction is needed (`directions_independent`). For the production Borromean core the
+two hypotheses are `energyNum_pos` and `exists_omegaNum_zero` (the one archimedean input, IVT on the
+palindromic sextic, in `NamedChoiceAttackN18N25Real.lean`). The sign bit (N24 × orientation sign, the
+stretch ruling) is not part of it.
+
+**What changes.** N20 and N25 become one named choice, the totality principle, with the production
+cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "totality"). Owner's tap;
+until then the register is unchanged. Caveat: direction (i) asks for the whole half-line x ≥ 0,
+while the chart only realises x ∈ (0, 1]; that is the content of the principle, not a derivation
+(M5 flag above stands: positivity on the realised range alone does not select exclusion).

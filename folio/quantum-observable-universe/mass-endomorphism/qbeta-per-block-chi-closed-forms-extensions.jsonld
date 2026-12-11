@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Extensions of the per-block character closed forms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-qbeta-per-block-chi-closed-forms"
+    "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-qbeta-per-block-chi-closed-forms",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms",
   "text": "qbeta-per-block-chi-closed-forms-extensions.md",
   "provenance": "authored"
 }

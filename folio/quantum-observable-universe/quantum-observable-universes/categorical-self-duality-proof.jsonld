@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Categorical self-duality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-self-duality"
+    "papers/quantum-observable-universe/blocks/prop-categorical-self-duality",
+    "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "leanRef": "qou:QOU.categorical_self_duality",
   "text": "categorical-self-duality-proof.md",

@@ -1,0 +1,5 @@
+Downstream of [the three-strand port cap](#conj:three-strand-port-cap), multi-nucleon binding and weak mass splittings depend on how pair weights distribute across network contacts and how weight-space traces project onto $\beta$-decay functionals. The port-budget hypotheses specify linear spectral pair measure, per-nucleon port capacity, contact-count bond sharing, strong charge symmetry, and the $\hbar_q$-derivative reading of stripped logarithmic mass.
+
+A second cluster fixes the algebraic carrier of weak transitions: the $\beta$-decay functional is defined as the difference of $T^3$ weight-space trace components evaluated on the two-photon nucleon base $V^3$, accompanied by named hypotheses for the nucleon mass-split energy scale, all-pairs electromagnetic insertion into $Q_\beta$, and one-sided right-handed vertex normalization.
+
+Closing this group, three foundational mass-assembly premises state the one-loop Form-B truncation of the fine-structure fixed point, Borromean proton mass assembly, and the figure-eight volume relation anchoring the muon-to-electron mass ratio.

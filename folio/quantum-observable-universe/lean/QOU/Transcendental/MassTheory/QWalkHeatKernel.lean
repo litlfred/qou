@@ -1,8 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import QOU.Transcendental.MassTheory.QWalkBesselAlgebra
+import QOU.Transcendental.MassTheory.QWalkHeatKernel.FlatKernelHasSumGenFun
 
 /-!
 # The exact q-walk heat kernel and its Doob factorisation
@@ -28,9 +24,9 @@ function in the `2t` normalisation, defined here by its power series, `besselI`)
   through the bijection `ℕ × ℕ ≃ ℤ × ℕ`, `(j, k) ↦ (j − k, min j k)` (`diagEquiv`).
 * `qWalkKernel_hasSum_one` — at `z = 1`: `Σ_n P_t(n) = 1` (the kernel is a probability
   kernel, mass conservation of the semigroup).
-* `qWalkKernel_doob` — the **Doob factorisation**
+* `QOU.Core.QWalkKernelFactor.kernG_doob` — the **Doob factorisation**
   `P_t(n) = qⁿ · (e^{−([2]_q − 2) t} · P_t^{flat}(n))`, with `P^{flat} = P` at `q = 1`.
-* `qWalkKernel_diag`, `qWalkKernel_diag_doob` — the **diagonal** `P_t(0) = e^{−[2]_q t} I_0(2t)`
+* `kernG_diag`, `kernG_diag_doob` (same file; the real kernel is `qWalkKernel_eq_kernG`) — the **diagonal** `P_t(0) = e^{−[2]_q t} I_0(2t)`
   and `P_t(0) = e^{−([2]_q − 2) t} · P_t^{flat}(0)`: the return probability sees `q` only
   through the mass factor.
 
@@ -41,138 +37,31 @@ function in the `2t` normalisation, defined here by its power series, `besselI`)
 --   §2.1 (the generating function `exp(½x(z − z⁻¹)) = Σ zⁿ Jₙ(x)`) and §3.7 (`Iₙ`).
 -- Ref: J. L. Doob, *Classical Potential Theory and Its Probabilistic Counterpart*
 --   (Springer, 1984), Part 2 §II.IX (h-transforms).
+
+The earlier steps of this file are a chain of modules under `QWalkHeatKernel/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 qWalkKernel_eq_kernG
 -/
 
 set_option autoImplicit false
-
 open scoped Nat
-
 namespace QOU.Transcendental.MassTheory.QWalkHeatKernel
 
-/-! ## The Bessel series -/
+/-! ## Doob factorisation and the diagonal
 
-/-- The modified Bessel function in the `2t` normalisation:
-`I_n(2t) = Σ_k t^{2k+n} / (k! (k+n)!)`. -/
-noncomputable def besselI (n : ℕ) (t : ℝ) : ℝ := ∑' k, besselTerm n t k
+The Doob factorisation `P_t(n) = qⁿ · (e^{−([2]_q−2)t} · P_t^{flat}(n))`, the diagonal
+`P_t(0) = e^{−[2]_q t} I_0(2t)` and its mass dependence
+`P_t(0) = e^{−([2]_q−2)t} · P_t^{flat}(0)` are formal and live in
+`QOU.Core.QWalkKernelFactor` (`kernG_doob`, `kernG_diag`, `kernG_diag_doob`), over any
+commutative ring with `q` a unit and any exponential-like `E`. The real kernel is the instance
+`E = exp` (`Real.exp_add`), `I = besselI`: -/
 
-/-- The exact q-walk kernel `P_t(n) = e^{−[2]_q t} qⁿ I_{|n|}(2t)`. -/
-noncomputable def qWalkKernel (q t : ℝ) (n : ℤ) : ℝ :=
-  Real.exp (-(qTwo q * t)) * q ^ n * besselI n.natAbs t
-
-/-- The flat kernel (`q = 1`): `P_t^{flat}(n) = e^{−2t} I_{|n|}(2t)`. -/
-noncomputable def flatKernel (t : ℝ) (n : ℤ) : ℝ := qWalkKernel 1 t n
-
-/-! ## Regrouping `ℕ × ℕ` along diagonals -/
-
-/-- `(j, k) ↦ (j − k, min j k)`, with inverse `(n, m) ↦ (m + n⁺, m + n⁻)`. -/
-def diagEquiv : ℕ × ℕ ≃ ℤ × ℕ where
-  toFun p := ((p.1 : ℤ) - p.2, min p.1 p.2)
-  invFun p := (p.2 + p.1.toNat, p.2 + (-p.1).toNat)
-  left_inv p := by
-    obtain ⟨j, k⟩ := p
-    simp only [Prod.mk.injEq]
-    constructor <;> omega
-  right_inv p := by
-    obtain ⟨n, m⟩ := p
-    simp only [Prod.mk.injEq]
-    constructor <;> omega
-
-/-- The product of two exponential series. -/
-theorem hasSum_exp_mul_exp (a b : ℝ) :
-    HasSum (fun p : ℕ × ℕ => a ^ p.1 / (p.1 ! : ℝ) * (b ^ p.2 / (p.2 ! : ℝ)))
-      (Real.exp a * Real.exp b) := by
-  have hn : ∀ x : ℝ, Summable (fun n : ℕ => ‖x ^ n / (n ! : ℝ)‖) := fun x => by
-    have := Real.summable_pow_div_factorial |x|
-    refine this.congr fun n => ?_
-    rw [Real.norm_eq_abs, abs_div, abs_pow, Nat.abs_cast]
-  have hs := summable_mul_of_summable_norm (hn a) (hn b)
-  have he : ∀ x : ℝ, Real.exp x = ∑' n : ℕ, x ^ n / (n ! : ℝ) := fun x => by
-    rw [Real.exp_eq_exp_ℝ]
-    exact (NormedSpace.expSeries_div_hasSum_exp ℝ x).tsum_eq.symm
-  rw [he a, he b, tsum_mul_tsum_of_summable_norm (hn a) (hn b)]
-  exact hs.hasSum
-
-/-- The diagonal regrouping of the double exponential series: for each `n : ℤ`,
-the fibre sum along `j − k = n` is summable, and the fibre sums add up to `eᵃ eᵇ`. -/
-theorem hasSum_diag (a b : ℝ) :
-    HasSum (fun n : ℤ => ∑' m : ℕ,
-        a ^ (m + n.toNat) / ((m + n.toNat) ! : ℝ) * (b ^ (m + (-n).toNat) / ((m + (-n).toNat) ! : ℝ)))
-      (Real.exp a * Real.exp b) ∧
-    ∀ n : ℤ, Summable (fun m : ℕ =>
-        a ^ (m + n.toNat) / ((m + n.toNat) ! : ℝ) * (b ^ (m + (-n).toNat) / ((m + (-n).toNat) ! : ℝ))) := by
-  have h := (diagEquiv.symm.hasSum_iff).2 (hasSum_exp_mul_exp a b)
-  refine ⟨h.prod_fiberwise fun n => (h.summable.prod_factor n).hasSum, fun n => ?_⟩
-  exact h.summable.prod_factor n
-
-/-! ## Summability of the Bessel series -/
-
-/-- **The Bessel series converges** for every real `t`. -/
-theorem summable_besselTerm (n : ℕ) (t : ℝ) : Summable (besselTerm n t) := by
-  have h := (hasSum_diag t t).2 (n : ℤ)
-  refine h.congr fun k => ?_
-  simp only [Int.toNat_natCast, Int.toNat_neg_natCast, add_zero, besselTerm]
-  rw [div_mul_div_comm, ← pow_add, mul_comm ((k + n)! : ℝ)]
-  ring_nf
-
-/-! ## The generating function -/
-
-/-- **Generating function, Bessel form.** For `q, z ≠ 0`:
-`Σ_{n ∈ ℤ} qⁿ zⁿ I_{|n|}(2t) = exp(t (q z + q⁻¹ z⁻¹))`. -/
-theorem hasSum_bessel_genFun (q t z : ℝ) (hq : q ≠ 0) (hz : z ≠ 0) :
-    HasSum (fun n : ℤ => q ^ n * z ^ n * besselI n.natAbs t)
-      (Real.exp (t * (q * z + q⁻¹ * z⁻¹))) := by
-  have h := (hasSum_diag (t * q * z) (t * q⁻¹ * z⁻¹)).1
-  rw [← Real.exp_add, show t * q * z + t * q⁻¹ * z⁻¹ = t * (q * z + q⁻¹ * z⁻¹) by ring] at h
-  refine h.congr_fun fun n => ?_
-  simp only [fibre_term q t z hq hz, besselI, tsum_mul_left]
-
-/-- **Generating function of the q-walk kernel.** For `q, z ≠ 0`:
-`Σ_{n ∈ ℤ} P_t(n) zⁿ = exp(t (q z + q⁻¹ z⁻¹ − [2]_q))`. -/
-theorem qWalkKernel_hasSum_genFun (q t z : ℝ) (hq : q ≠ 0) (hz : z ≠ 0) :
-    HasSum (fun n : ℤ => qWalkKernel q t n * z ^ n)
-      (Real.exp (t * (q * z + q⁻¹ * z⁻¹ - qTwo q))) := by
-  have h := (hasSum_bessel_genFun q t z hq hz).mul_left (Real.exp (-(qTwo q * t)))
-  rw [← Real.exp_add, show -(qTwo q * t) + t * (q * z + q⁻¹ * z⁻¹)
-      = t * (q * z + q⁻¹ * z⁻¹ - qTwo q) by ring] at h
-  refine h.congr_fun fun n => ?_
-  unfold qWalkKernel; ring
-
-/-- **The kernel is a probability kernel** (`z = 1`): `Σ_n P_t(n) = 1`. -/
-theorem qWalkKernel_hasSum_one (q t : ℝ) (hq : q ≠ 0) :
-    HasSum (fun n : ℤ => qWalkKernel q t n) 1 := by
-  have h := qWalkKernel_hasSum_genFun q t 1 hq one_ne_zero
-  simp only [one_zpow, mul_one, inv_one, qTwo, sub_self, mul_zero, Real.exp_zero] at h
-  exact h
-
-/-- The flat generating function: `Σ_n P_t^{flat}(n) zⁿ = exp(t (z + z⁻¹ − 2))`. -/
-theorem flatKernel_hasSum_genFun (t z : ℝ) (hz : z ≠ 0) :
-    HasSum (fun n : ℤ => flatKernel t n * z ^ n) (Real.exp (t * (z + z⁻¹ - 2))) := by
-  have h := qWalkKernel_hasSum_genFun 1 t z one_ne_zero hz
-  simp only [one_mul, inv_one, qTwo] at h
-  rw [show (1 : ℝ) + 1 = 2 by norm_num] at h
-  exact h
-
-/-! ## Doob factorisation and the diagonal -/
-
-/-- **Doob factorisation of the kernel.**
-`P_t(n) = qⁿ · (e^{−([2]_q − 2) t} · P_t^{flat}(n))`. -/
-theorem qWalkKernel_doob (q t : ℝ) (n : ℤ) :
-    qWalkKernel q t n = q ^ n * (Real.exp (-((qTwo q - 2) * t)) * flatKernel t n) := by
-  unfold flatKernel qWalkKernel
-  rw [one_zpow, show qTwo (1 : ℝ) = 2 by unfold qTwo; norm_num]
-  have : Real.exp (-(qTwo q * t)) = Real.exp (-((qTwo q - 2) * t)) * Real.exp (-(2 * t)) := by
-    rw [← Real.exp_add]; ring_nf
-  rw [this]; ring
-
-/-- **The diagonal.** `P_t(0) = e^{−[2]_q t} I_0(2t)`. -/
-theorem qWalkKernel_diag (q t : ℝ) :
-    qWalkKernel q t 0 = Real.exp (-(qTwo q * t)) * besselI 0 t := by
-  unfold qWalkKernel; simp
-
-/-- **The diagonal sees `q` only through the mass.**
-`P_t(0) = e^{−([2]_q − 2) t} · P_t^{flat}(0)`. -/
-theorem qWalkKernel_diag_doob (q t : ℝ) :
-    qWalkKernel q t 0 = Real.exp (-((qTwo q - 2) * t)) * flatKernel t 0 := by
-  rw [qWalkKernel_doob]; simp
+/-- **The real kernel is the abstract kernel at `E = exp`.** -/
+theorem qWalkKernel_eq_kernG (q t : ℝ) (hq : q ≠ 0) (n : ℤ) :
+    qWalkKernel q t n
+      = QOU.Core.QWalkKernelFactor.kernG Real.exp (Units.mk0 q hq) t (fun m => besselI m t) n := by
+  unfold qWalkKernel QOU.Core.QWalkKernelFactor.kernG QOU.Core.QWalkDoobTransform.qTwo qTwo
+  simp [Units.val_zpow_eq_zpow_val]
 
 end QOU.Transcendental.MassTheory.QWalkHeatKernel

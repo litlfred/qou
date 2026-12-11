@@ -12,7 +12,7 @@ from qou_substrate.constants import q_at, q_muon_at
 
 M_E_MEV = "0.51099895069"
 M_P_MEV = "938.27208816"
-Q_NEUTRON_MEV = "0.78233341"
+Q_NEUTRON_MEV = str(__import__("codata_constants").Q_BETA_MEV)
 
 def main():
     mp.mp.dps = 60

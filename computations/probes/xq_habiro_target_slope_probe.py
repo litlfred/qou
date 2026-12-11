@@ -26,7 +26,7 @@ def main():
     q_m = q_muon_at(60)
     
     Q_N2 = mp.mpf("0.782334410277840137760143636388")
-    Q_N3_CAL = mp.mpf("0.78233341")
+    Q_N3_CAL = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
     C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
     
     c3_rung_factor_cal = Q_N3_CAL / Q_N2 - 1

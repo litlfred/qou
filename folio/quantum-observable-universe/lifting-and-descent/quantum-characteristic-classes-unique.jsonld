@@ -24,7 +24,7 @@
     "characteristic-classes",
     "cohomology"
   ],
-  "leanRef": "qou:QOU.QuantumCharClasses.unique",
+  "leanRef": "qou:QOU.QuantumCharClasses.defect_cohomologous",
   "text": "quantum-characteristic-classes-unique.md",
   "leanSource": "quantum-characteristic-classes-unique.lean",
   "provenance": "authored"

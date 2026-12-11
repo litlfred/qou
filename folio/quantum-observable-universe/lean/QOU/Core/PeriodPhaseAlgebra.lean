@@ -63,6 +63,15 @@ theorem ne_of_phase (P G ε : ℂ) (hε : ε ^ 2 = -1) (hG : G ≠ 0) (h : P = �
   have : ε = 1 := by simpa using congrArg (·⁻¹) h1
   rw [this] at hε; norm_num at hε
 
+/-- The norm of a real multiple of `i` is its absolute value. -/
+theorem norm_real_mul_I (c : ℝ) : ‖(c : ℂ) * I‖ = |c| := by
+  rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
+
+/-- The norm of the total over `g` cycles, each a real multiple `c·i`, is `g·|c|`. -/
+theorem norm_sum_const_real_mul_I (c : ℝ) (g : ℕ) :
+    ‖∑ _j : Fin g, (c : ℂ) * I‖ = g * |c| := by
+  rw [norm_sum_const, norm_real_mul_I]
+
 /-- The coupling `1/c` normalises a period equal to `c` to `1`. -/
 theorem inv_mul_self_period (c : ℂ) (hc : c ≠ 0) : (1 / c) * c = 1 := by
   rw [one_div, inv_mul_cancel₀ hc]

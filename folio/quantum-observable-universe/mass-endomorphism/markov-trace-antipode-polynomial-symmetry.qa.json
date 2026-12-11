@@ -128,6 +128,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two label refs became their titles. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling) proves exactly q²⁰p(1/q) = −p(q) for the stated p (also checked in sympy). The statement additionally says p/(12q¹⁰) *is* tr_M(B_p) and \"equivalently\" tr_M(B_p)(1/q) = −tr_M(B_p)(q); neither is encoded, and it is false for the canonical trace: under convention D, tr_M(σ₁⁷σ₂⁴) = (q⁸+q⁴−q²+1)(q¹⁴+…−1)/(q⁷(q²+1)²) = 1.88432 at q₀, while p/(12q¹⁰) = 0.43313 at q₀, and the D trace is not anti-symmetric (tr(1/q)+tr(q) ≠ 0, sympy). prop:markov-trace-axiomatic-closed-form's own ts note says the anti-reciprocity \"does not hold, in convention C or D\". Proof covers only the polynomial identity. \"Categorical interpretation\" is wrong: H_n(q) is not a Hopf algebra with S(σᵢ)=σᵢ⁻¹ (σ group-like is incompatible with σ²=hσ+1: Δ(σ²)=σ²⊗σ² ≠ hσ⊗σ+1⊗1). Contains a \"Generalization conjecture\" inside a proposition"
+      },
+      {
+        "field_hash": {
+          "md": "2460828ded72",
+          "ts": "2aa0721c9502",
+          "lean": "525231f8dbee",
+          "lean_statement": "ebdb9bcf71d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:56.985Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.BraidKnot.markovTraceAntipodePolynomialSymmetry (markov-trace-antipode-polynomial-symmetry.lean:90, sorry-free over Z[X]): shiftedReverse20 protonClosedFormPolynomial = -protonClosedFormPolynomial (c_{20-k} = -c_k for 0 <= k <= 20)."
       }
     ],
     "proof-statement-integrity": [
@@ -2487,6 +2504,42 @@
         "severity": "major",
         "evidence": "The .ts marks computation.status \"verified\" against computations/probes/poly-q-proof.witness.json, and that witness does not support the block's premise - it contradicts it. Its own numerical_verification array compares the claimed closed form p(q)/(12 q^10) against a numerically computed Plancherel-weighted Markov trace at seven q values and reports max_relative_diff_across_q = 7.888. At the substrate pin q0 = 1.1099785827513808 the witness records tr_M_numeric = 1.6331533774490408 against tr_M_pr546_closed_form = 0.43313389325191254, rel_diff = 2.7706 - i.e. the closed form is off by a factor of about 3.8, and the disagreement is worse at every other sampled q (up to 788% at q = 1.05). The ONLY field the witness confirms is anti_self_reciprocal_proved: true, which is the polynomial identity alone. So the proposition's stated identity q^20 p(1/q) = -p(q) is correct (I re-derived it in sympy), but the sentence \"be the numerator of the closed-form Markov trace tr_M(B_p) = p(q)/(12 q^10) derived via the symbolic Hoefsmit-Wenzl seminormal reduction\" is asserted flatly and is refuted by the block's own cited witness. This is the \"marked verified against a witness reporting failure\" class.",
         "notes": "STRUCTURAL / math-adjacent, not edited. Proposed: demote computation.status from \"verified\" to \"disputed\" or \"experimental\" and re-scope the statement to \"let p(q) = ... be the polynomial proposed in PR #546 as the numerator of tr_M(B_p)\", noting that the independent numerical check in the witness disagrees. Three further items found while reading, all flagged not fixed: (1) SHIFT CONFLICT. \"The shift(K) is the GS-filtration shift exponent. It equals 18Z + 21N + 1 for atomic braids per the integer-LP closure.\" At (Z,N) = (1,0) that is 19, but the block's own denominator is 12 q^10 and its own conjecture requires deg_q p_K = 2 shift(K), i.e. 20 = 2 x 10, so shift = 10 here. 18Z+21N+1 = 19 is the ord_{u=0} pole order in the u-coordinate (recomputed-low-isotope-mass-table.md line 77 states exactly that at (1,0)); the two coordinates are being conflated. (2) HOPF CLAIM. \"The Iwahori-Hecke algebra H_n(q) forms a Hopf algebra with antipode S(sigma_i) = sigma_i^{-1}\" - the type-A Iwahori-Hecke algebra does not carry a natural Hopf structure; that lives on U_q(sl_n). The Frobenius/Nakayama argument that follows does not need a Hopf antipode. (3) STRAND COUNT. \"the proton braid in B_3\" versus prop:atomic-mass-gb-nf, which the block cites and which defines the atomic braid in B_n with n = 3A + Z = 4 for the proton; the compute side (mass_at_3A_proper.atom_braid_word_3A) uses 3A = 3. Two conventions, one citation. VERIFIED AND CORRECT, so a later pass need not re-flag: the Hecke inversion sigma^{-1} = sigma - (q - q^{-1}) follows from sigma^2 = (q-q^{-1})sigma + 1; and the crossing count l(B_p) = 11 is corroborated by categorical-neutron-properties.md (6 from B_3 + 3 quark + 2 gluon = 11 for the proton, against 13 for the neutron), so the sign (-1)^11 = -1 is consistent with the stated identity."
+      },
+      {
+        "field_hash": {
+          "md": "3c590fa6abeb",
+          "ts": "10ba1db81329",
+          "lean": "525231f8dbee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "Statement restricted to the polynomial identity q^20 p(1/q) = -p(q) (owner approved); the flat claim that p(q)/(12 q^10) is the proton Markov trace, which the witness contradicts, is gone, and the text says the identification is not asserted. The witness confirms the identity (anti_self_reciprocal_proved)."
+      },
+      {
+        "field_hash": {
+          "md": "2460828ded72",
+          "ts": "2aa0721c9502",
+          "lean": "525231f8dbee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [
@@ -2692,6 +2745,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:04:23.073Z",
+  "updated_at": "2026-12-09T23:26:56.985Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

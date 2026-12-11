@@ -397,6 +397,82 @@ independently selects, k = 2, from the charge surface).
   the deformed-well result (D18) does not touch it, since ²⁰⁸Pb is spherical. Status: Conditional on
   `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
   Nothing is wired.
+## D20 (2026-12-07): the S2n gaps want the full spin-orbit C, not C/2 (P37, P40 hold; P38, P39 fail)
+
+Leads: N43 (the spin-orbit factor 1/2, a convention with no derivation; 5He favoured C = −(q₀−1)/2) and the D19 overshoot at N = 126.
+Preregistered as addendum D20 (commit e8ffc8433, pushed before the run); probe `half_c_gap_probe.py`, witness
+`shell-coulomb-attribution-half-c-gap.witness.json`. Exactly the D19 k = 2 arm with the l·s coefficient as the only change.
+Literature: Mayer 1949, Haxel–Jensen–Suess 1949, Nilsson (C = −2κ in the corpus `nilssonCentroidLevel` convention); the N = 50, 82, 126
+gaps are opened by the intruders g9/2, h11/2, i13/2, so their size follows C.
+
+| arm (MeV) | N = 20 | 28 | **50** | **82** | **126** | Σ\|G − AME\| over 50, 82, 126 |
+|---|---|---|---|---|---|---|
+| AME2020 | 6.38 | 5.11 | 4.49 | 4.47 | 3.63 | 0 |
+| H1 C = −(q₀−1) (= D19 k = 2) | 22.11 | 12.22 | 3.02 | 4.83 | 8.49 | 6.68 |
+| H2 C = −(q₀−1)/2 | 22.85 | 10.85 | 1.31 | 2.46 | 7.31 | 8.89 |
+| H0 C = 0 (control) | 23.77 | 7.90 | −1.89 | −1.01 | 3.74 | 10.53 |
+
+- **The N = 50 and 82 gaps need the full corpus C.** Halving it shrinks them to 1.31 and 2.46 MeV (P38 fails), and the summed deviation
+  grows from 6.68 to 8.89 (P39 fails). With no spin-orbit term the gaps are gone (P40 holds), so these two gaps measure C.
+- **N = 126 is the exception.** Halving C moves it toward AME (8.49 → 7.31, P37 holds) but nowhere near 3.63; with C = 0 it is 3.74.
+  So the 126 overshoot is a spin-orbit effect specific to the i13/2 intruder in this well, and no single C fits 50, 82 and 126 together.
+- **Consequence for N43.** The two comparisons point opposite ways: 5He favours C/2 (2026-12-05), the heavy shell gaps favour C. Together
+  with Pieper–Wiringa (the two-body force carries 0.50, 0.38, 0.34, 1.06 of light-nucleus splittings), this says the "1/2" is not a
+  universal factor on C. It is a scope-(a) negative for a universal 1/2: the factor cannot be a constant multiplying C everywhere, so a
+  derivation of N43 as a convention-free constant is not what the comparisons ask for. What they ask for is an A- or l-dependence of
+  the effective spin-orbit strength (light: about half; N = 50, 82: full; N = 126: less than full), which in the literature comes from the
+  surface derivative of the mean field (Bohr–Mottelson vol. 1, ch. 2; relativistic mean field, Sulaksono et al. nucl-th/0502014).
+- Scope (a). Comparison only, nothing fitted, nothing wired, no measured value in any proof. Conditional on
+  `CrossingStrandBondRangeHypothesis` and the premises of `RadialSpinOrbitReductionHypothesis`, as D19.
+
+## D21 (2026-12-07): the Thomas-form spin-orbit on the corpus well does not give the 1/2 and does not fix N = 126 (P41 holds; P42–P45 fail)
+
+Preregistered as addendum D21 (commit 950a04c14, pushed before the run); probe `thomas_profile_probe.py`, witness
+`shell-coulomb-attribution-thomas-profile.witness.json`. Literature: the Thomas form V_so ∝ (1/r)V'(r) l·s of a central mean field
+(Bohr–Mottelson vol. 1, ch. 2; relativistic mean field, Sulaksono et al. nucl-th/0502014). Normalisation with no new number:
+V_so = C·ħω·(l·s)·(1/r)V'/(mω²), which equals the constant-C arm exactly for the oscillator; first-order shifts on the radial eigenvectors.
+
+| | N = 20 | 28 | 50 | 82 | 126 | Σ\|G − AME\| (50, 82, 126) |
+|---|---|---|---|---|---|---|
+| AME2020 | 6.38 | 5.11 | 4.49 | 4.47 | 3.63 | 0 |
+| constant C (D19 k = 2, H1) | 22.11 | 12.22 | 3.02 | 4.83 | 8.49 | 6.68 |
+| Thomas form, same C | 22.03 | 12.43 | 3.73 | 5.86 | 9.04 | 7.57 |
+
+Profile ratio ρ = ⟨(1/r)V'⟩/(mω²) of the lowest orbit: 0p at A = 16: **0.78**; 0g at A = 90: 1.07; 0h at A = 132: 1.15; 0i at A = 208: 1.17.
+
+- P41 held (the 50 and 82 gaps stay, 3.73 and 5.86). P42 and P43 failed: N = 126 gets worse (9.04), and the summed deviation grows.
+- **P44 failed: the well shape gives 0.78, not about 1/2, for the light p-orbit.** P45 failed: the heavy intruders see a *stronger*
+  effective coupling than the oscillator (ρ > 1), rising with l, which is the opposite of what N = 126 needs.
+- **Verdict.** The surface-derivative profile of the corpus well is a corpus source for an l- and A-dependent spin-orbit strength, but
+  not for the N43 half: it reduces light-nucleus strength only to 0.78 C and strengthens the heavy intruders. With D20 this closes the
+  two cheap routes to the half (a universal factor; the Thomas profile). Scope (a), comparison only, nothing wired, no measured value in a
+  proof. Conditional on `CrossingStrandBondRangeHypothesis` and the C premise, as D19.
+
+## D22 (2026-12-07): the N = 126 overshoot is in the baseline, not in the shell term (P50–P52 hold; P53 fails at the margin)
+
+Owner card 2026-12-07 01:22Z ("Do all of these"). Preregistered as addendum D22 (commit 43ccfb6c1, pushed before the run); probe
+`gap_attribution_probe.py`, witness `shell-coulomb-attribution-gap-attribution.witness.json`. Literature: Strutinsky 1967, Brack et al.
+1972 (shell part = total minus a shell-free smooth part). Shell part S_X(N) = G_X(N) − G of the projection of X onto the D1 smooth basis
+(comparison-side detrend, as D15).
+
+| (MeV) | N = 20 | 28 | 50 | 82 | 126 |
+|---|---|---|---|---|---|
+| S_AME (shell part of the data) | 1.79 | 2.28 | 2.97 | 3.58 | 3.05 |
+| S_PROD (shell part of the F1 baseline, no shell term) | 11.01 | 8.55 | −1.50 | −0.72 | **3.97** |
+| shell term's own contribution G_{PROD+dB} − G_PROD (k = 2, corpus C) | 8.90 | 2.31 | 3.79 | 5.10 | **4.23** |
+| ratio shell term / S_AME | 5.0 | 1.0 | 1.28 | 1.43 | **1.39** |
+
+- **P50 holds: the F1 baseline carries a spurious 4.0 MeV gap at N = 126** (and 11.0, 8.5 at N = 20, 28), the layered-placement double
+  count found in D13/D15. At N = 50 and 82 it has none (P53 fails only because S_PROD(50) = −1.503 sits 0.003 past the 1.5 bound).
+- **P51 and P52 hold: the shell term itself is uniform across 50, 82 and 126**, 1.28–1.43 times the data's shell part. So the D19
+  "126 overshoot" (8.49 against 3.63) is about 4.0 MeV of baseline plus a shell term that is 1.4× too large everywhere, not a 126-specific
+  failure of the spin-orbit or of the surface. This also explains why D20/D21 could not fix 126 through C.
+- **Consequences.** (1) The N = 126 fix belongs to the macroscopic part: the shell term must sit on a shell-free baseline (the open owner
+  question of D13 and the contact-budget thread, bean qou-brng), not on F1. (2) The remaining shell-term excess is a uniform factor of about
+  1.4 at the heavy closures (down from about 2 in D13), which points at the shell-energy depth rule, not at C. (3) At N = 20 the shell term
+  is 5× the data's shell part: the light closures are where the term is wrong.
+- Scope (a), comparison only, nothing fitted into the model, nothing wired, no measured value in any proof. Conditional as D19.
+
 ## Note 2026-12-05: γγ production forces the two-strand bond
 
 D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;

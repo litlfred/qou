@@ -473,8 +473,13 @@ def frobHopfA : QOU.FrobeniusHopfData (Cat R) where
   antipode_anti_comul := by lin_reduce; exact anti_comul_lin R
   antipode_unit := by lin_reduce; exact anti_unit_lin R
   antipode_counit := by lin_reduce; exact anti_counit_lin R
-  antipode_involutive := by lin_reduce; exact swapL_swapL
   antipode_frobeniusForm := by lin_reduce; exact anti_counit_lin R
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem frobHopfA_antipode_involutive :
+    (frobHopfA (R := R)).antipode ≫ (frobHopfA (R := R)).antipode = 𝟙 (frobHopfA (R := R)).obj := by
+  dsimp only [frobHopfA]; lin_reduce; exact swapL_swapL
 
 
 lemma fh_add {X Y : FreeFinModuleCat R} (f g : X.obj →ₗ[R] Y.obj) : fh f + fh g = fh (f + g) := rfl

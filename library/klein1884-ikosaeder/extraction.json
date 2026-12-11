@@ -1,0 +1,58 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "klein1884-ikosaeder",
+  "kinds": {
+    "contents": {
+      "state": "found",
+      "count": 136,
+      "note": "contents from outline",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-07"
+    },
+    "sections": {
+      "state": "found",
+      "count": 133,
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-07"
+    },
+    "figures": {
+      "state": "none",
+      "count": 0,
+      "note": "0 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-07"
+    },
+    "tables": {
+      "state": "none",
+      "count": 0,
+      "note": "backend pdfplumber 0.11.10; 1 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-07"
+    },
+    "references": {
+      "state": "none",
+      "count": 0,
+      "note": "no reference list in the entry's sections",
+      "tool": "references-extract",
+      "version": "5ba2d9d9e337",
+      "at": "2026-12-07"
+    },
+    "glossary": {
+      "state": "none",
+      "count": 0,
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "tool": "glossary-from-source",
+      "version": "2c92a3ea4670",
+      "at": "2026-12-07"
+    },
+    "footnotes": {
+      "state": "none",
+      "count": 0,
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-07"
+    }
+  }
+}

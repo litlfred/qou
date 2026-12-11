@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "flag2021",
+  "type": "article",
+  "title": "FLAG Review 2021",
+  "author": [
+    {
+      "family": "FLAG Collaboration (Aoki, Y. et al.)",
+      "given": ""
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2111.09849",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; excerpt read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Only an excerpt was supplied (30 pp, section 11 scale setting by Sommer, Tantalo, Wenger). flag2024 is held; this is the earlier edition. UNVERIFIED: journal venue (recalled Eur. Phys. J. C 82 (2022)); author list truncated to the collaboration name. Relevant only as a source on which lattice scale is used when a mass or splitting is quoted."
+}

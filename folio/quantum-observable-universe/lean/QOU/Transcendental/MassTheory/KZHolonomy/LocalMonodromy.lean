@@ -4,6 +4,7 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Normed.Ring.Units
+import QOU.Core.KZLocalMonodromyAlgebra
 
 /-!
 # Local monodromy: the `n`-strand KZ holonomy satisfies the Hecke quadratic
@@ -27,8 +28,8 @@ the Iwahori–Hecke algebra `H_{m+2}(q)` (`heckeOfKZ`, `heckeOfKZ_σ`).
    formal solution `H` of `u H' + H M₀ = M H` (`QOU.KZ.FuchsianFormal`) converges on `|u| < 3`
    (`QOU.KZ.FuchsianConvergence`), and `F(t) = H(e^{iπt}) e^{iπ t M₀}` solves the transport
    equation along `γ₀` (`hasDerivWithinAt_Fsol`); so `T₀(1) H(1) = H(−1) e^{iπ M₀}`.
-3. **Exchange symmetry.** `Mₙ = (−1)ⁿ P Mₙ P` (`Mc_sym`), hence by uniqueness of the formal
-   solution `Hₖ = (−1)ᵏ P Hₖ P` (`Hc_sym`) and `H(−u) = P H(u) P` (`cseries_Hc_neg`). This gives
+3. **Exchange symmetry.** `Mₙ = (−1)ⁿ P Mₙ P` (`McGen_sym`, in `QOU.Core.KZLocalMonodromyAlgebra`), hence by uniqueness of the formal
+   solution `Hₖ = (−1)ᵏ P Hₖ P` (`formalSol_sym`) and `H(−u) = P H(u) P` (`cseries_Hc_neg`). This gives
    the **monodromy relation** `θ(σ₀) H(1) = H(1) · P e^{iπ M₀}` (`monodromy_relation`).
 4. **`H(1)` is a unit** (`isUnit_Hc_one`): `H(ε)` is a unit for small `ε`, and `H(u) u^{M₀}`
    solves a linear ODE along `[ε, 1]`, whose fundamental solution is a unit.
@@ -55,9 +56,6 @@ variable {m : ℕ} (ρ : Equiv.Perm (Fin (m + 2)) →* A) (κ c : ℂ)
 
 /-! ## The coefficients near the collision `z₀ = z₁` -/
 
-/-- The spectator strand `k + 2`. -/
-def spec (k : Fin m) : Fin (m + 2) := k.succ.succ
-
 /-- `a_k = 2(k+2) − 1 = 2k + 3`: the spectator `k+2` meets `z₀`, `z₁` at `u = ∓ a_k`. -/
 noncomputable def aSp (k : Fin m) : ℂ := 2 * (k : ℕ) + 3
 
@@ -74,12 +72,9 @@ lemma norm_inv_aSp_le (k : Fin m) : ‖(aSp k)⁻¹‖ ≤ 1 / 3 := by
   rw [norm_inv]
   exact inv_anti₀ (by norm_num) (three_le_norm_aSp k) |>.trans_eq (by norm_num)
 
-/-- The power-series coefficients of `M(u) = 2κ r₀₁ + 2κ Σ_k (u/(u+a_k) r₀ₖ + u/(u−a_k) r₁ₖ)`. -/
-noncomputable def Mc : ℕ → A
-  | 0 => (2 * κ) • resid ρ c 0 1
-  | n + 1 => ∑ k : Fin m, (2 * κ) •
-      (((-1) ^ n * (aSp k)⁻¹ ^ (n + 1)) • resid ρ c 0 (spec k) -
-        ((aSp k)⁻¹ ^ (n + 1)) • resid ρ c 1 (spec k))
+/-- The power-series coefficients of `M(u) = 2κ r₀₁ + 2κ Σ_k (u/(u+a_k) r₀ₖ + u/(u−a_k) r₁ₖ)`,
+`McGen` of `QOU.Core.KZLocalMonodromyAlgebra` at `b k = a_k⁻¹`. -/
+noncomputable def Mc : ℕ → A := McGen ρ c κ (fun k => (aSp k)⁻¹)
 
 /-- The coefficient as a function. -/
 noncomputable def Xf (u : ℂ) : A :=
@@ -94,7 +89,7 @@ lemma Cb_nonneg : 0 ≤ Cb ρ κ c := by unfold Cb; positivity
 
 lemma norm_Mc_le (n : ℕ) (hn : 0 < n) : ‖Mc ρ κ c n‖ ≤ Cb ρ κ c * (1 / 3) ^ n := by
   obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  simp only [Mc, Cb, Finset.sum_mul]
+  simp only [Mc, McGen, Cb, Finset.sum_mul]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
   have hi0 : ‖(aSp k)⁻¹‖ ^ (n + 1) ≤ (1 / 3) ^ (n + 1) :=
     pow_le_pow_left₀ (norm_nonneg _) (norm_inv_aSp_le k) _
@@ -161,7 +156,7 @@ lemma hasSum_geom_minus (a u : ℂ) (ha : a ≠ 0) (hu : ‖u * a⁻¹‖ < 1) :
 lemma hasSum_Mc (u : ℂ) (hu : ‖u‖ < 3) :
     HasSum (fun n => u ^ n • Mc ρ κ c n) (Xf ρ κ c u) := by
   rw [← hasSum_nat_add_iff' 1]
-  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, one_smul, Mc, Xf,
+  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, one_smul, Mc, McGen, Xf,
     add_sub_cancel_left]
   simp only [Finset.smul_sum]
   refine hasSum_sum fun k _ => ?_
@@ -183,78 +178,16 @@ lemma cseries_Mc [CompleteSpace A] (u : ℂ) (hu : ‖u‖ < 3) :
 
 /-! ## The exchange symmetry `u ↦ −u` -/
 
-/-- `P = ρ(s₀₁)`. -/
-noncomputable abbrev Pm : A := ρ (Equiv.swap 0 1)
-
-omit [NormedAlgebra ℂ A] in
-lemma Pm_sq : Pm ρ * Pm ρ = 1 := by
-  rw [Pm, ← map_mul, Equiv.swap_mul_self, map_one]
-
-lemma spec_ne_zero (k : Fin m) : spec k ≠ 0 := Fin.succ_ne_zero _
-
-lemma spec_ne_one (k : Fin m) : spec k ≠ 1 := by
-  intro h
-  have : (k.succ.succ : Fin (m + 2)) = (0 : Fin (m + 1)).succ := by
-    rw [Fin.succ_zero_eq_one]; exact h
-  exact Fin.succ_ne_zero k (Fin.succ_injective _ this)
-
-omit [NormedAlgebra ℂ A] in
-lemma conj_swap (a b : Fin (m + 2)) :
-    Pm ρ * ρ (Equiv.swap a b) * Pm ρ =
-      ρ (Equiv.swap (Equiv.swap 0 1 a) (Equiv.swap 0 1 b)) := by
-  rw [Equiv.swap_apply_apply, Pm, ← map_mul, ← map_mul, Equiv.swap_inv]
-
-lemma conj_resid (a b : Fin (m + 2)) :
-    Pm ρ * resid ρ c a b * Pm ρ = resid ρ c (Equiv.swap 0 1 a) (Equiv.swap 0 1 b) := by
-  unfold resid
-  rw [mul_sub, sub_mul, conj_swap, ← Algebra.commutes, mul_assoc, Pm_sq, mul_one]
-
-lemma conj_resid01 : Pm ρ * resid ρ c 0 1 * Pm ρ = resid ρ c 0 1 := by
-  rw [conj_resid, Equiv.swap_apply_left, Equiv.swap_apply_right]
-  unfold resid; rw [Equiv.swap_comm]
-
-lemma conj_resid0 (k : Fin m) :
-    Pm ρ * resid ρ c 0 (spec k) * Pm ρ = resid ρ c 1 (spec k) := by
-  rw [conj_resid, Equiv.swap_apply_left,
-    Equiv.swap_apply_of_ne_of_ne (spec_ne_zero k) (spec_ne_one k)]
-
-lemma conj_resid1 (k : Fin m) :
-    Pm ρ * resid ρ c 1 (spec k) * Pm ρ = resid ρ c 0 (spec k) := by
-  rw [conj_resid, Equiv.swap_apply_right,
-    Equiv.swap_apply_of_ne_of_ne (spec_ne_zero k) (spec_ne_one k)]
-
-lemma neg_one_pow_mul_self (n : ℕ) : ((-1 : ℂ) ^ n) * (-1) ^ n = 1 := by
-  rw [← mul_pow]; norm_num
-
-/-- **Exchange symmetry of the coefficients**: `Mₙ = (−1)ⁿ P Mₙ P`. -/
-lemma Mc_sym (n : ℕ) : ((-1 : ℂ) ^ n) • (Pm ρ * Mc ρ κ c n * Pm ρ) = Mc ρ κ c n := by
-  rcases n with _ | n
-  · simp only [Mc, pow_zero, one_smul, mul_smul_comm, smul_mul_assoc, conj_resid01]
-  · simp only [Mc, Finset.mul_sum, Finset.sum_mul, Finset.smul_sum, mul_smul_comm,
-      smul_mul_assoc, mul_sub, sub_mul, conj_resid0, conj_resid1]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    have h := neg_one_pow_mul_self n
-    rw [pow_succ]
-    generalize (-1 : ℂ) ^ n = σ at h ⊢
-    simp only [smul_sub, smul_smul]
-    match_scalars <;> first
-      | ring1
-      | linear_combination (-(2 * κ * (aSp k)⁻¹ ^ (n + 1))) * h
-
-
-omit [NormedAlgebra ℂ A] in
-lemma conj_mul (x y : A) : Pm ρ * (x * y) * Pm ρ = (Pm ρ * x * Pm ρ) * (Pm ρ * y * Pm ρ) := by
-  have h := Pm_sq ρ
-  calc Pm ρ * (x * y) * Pm ρ = Pm ρ * x * (Pm ρ * Pm ρ) * y * Pm ρ := by
-        rw [h, mul_one]; noncomm_ring
-    _ = _ := by noncomm_ring
+-- `Pm`, `Pm_sq`, `spec_ne_zero`, `spec_ne_one`, `conj_swap`, `conj_resid`, `conj_resid01`,
+-- `conj_resid0`, `conj_resid1`, `neg_one_pow_mul_self`, `conj_mul` and the exchange symmetry
+-- `McGen_sym` live in `QOU.Core.KZLocalMonodromyAlgebra`.
 
 /-- Non-resonance of the residue `2κ(P − c)`. -/
 lemma nonResonant_Mc0 (hκ : ∀ k : ℕ, 0 < k → (k : ℂ) ^ 2 ≠ 4 * (2 * κ) ^ 2) :
     NonResonant (Mc ρ κ c 0) := by
   have e : ∀ k : ℕ, indicial (Mc ρ κ c 0) k = indicial ((2 * κ) • Pm ρ) k := by
     intro k; funext X
-    simp only [indicial, ad, Mc, resid, Pm, smul_sub, sub_mul, mul_sub,
+    simp only [indicial, ad, Mc, McGen, resid, Pm, smul_sub, sub_mul, mul_sub,
       Algebra.algebraMap_eq_smul_one, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     abel
   intro k hk
@@ -264,35 +197,8 @@ lemma nonResonant_Mc0 (hκ : ∀ k : ℕ, 0 < k → (k : ℂ) ^ 2 ≠ 4 * (2 * �
 /-- The normalised formal solution `H(u) = Σ Hₖ uᵏ`, `H₀ = 1`, of `u H' + H M₀ = M H`. -/
 noncomputable def Hc (hNR : NonResonant (Mc ρ κ c 0)) : ℕ → A := formalSol (Mc ρ κ c) hNR
 
-/-- **Exchange symmetry of the formal solution**: `Hₖ = (−1)ᵏ P Hₖ P`. -/
-lemma Hc_sym (hNR : NonResonant (Mc ρ κ c 0)) (k : ℕ) :
-    ((-1 : ℂ) ^ k) • (Pm ρ * Hc ρ κ c hNR k * Pm ρ) = Hc ρ κ c hNR k := by
-  set H := Hc ρ κ c hNR
-  set M := Mc ρ κ c
-  have hH : IsFormalGauge M H := formalSol_isFormalGauge M hNR
-  have hP := Pm_sq ρ
-  set H' : ℕ → A := fun k => ((-1 : ℂ) ^ k) • (Pm ρ * H k * Pm ρ)
-  have h0' : H' 0 = 1 := by
-    simp only [H', pow_zero, one_smul, H, Hc, formalSol_zero, mul_one, hP]
-  have hM0 : Pm ρ * M 0 * Pm ρ = M 0 := by simpa using Mc_sym ρ κ c 0
-  have hcast : ∀ (k : ℕ) (x : A), Pm ρ * ((k : A) * x) * Pm ρ = (k : A) * (Pm ρ * x * Pm ρ) := by
-    intro k x; rw [← mul_assoc, ← (Nat.cast_commute k (Pm ρ)).eq]; simp only [mul_assoc]
-  have hG : IsFormalGauge M H' := by
-    intro k
-    have e := congrArg (fun x => ((-1 : ℂ) ^ k) • (Pm ρ * x * Pm ρ)) (hH k)
-    simp only at e
-    rw [mul_add, add_mul, hcast, conj_mul, hM0, Finset.mul_sum, Finset.sum_mul,
-      Finset.smul_sum] at e
-    simp only [H']
-    rw [mul_smul_comm, smul_mul_assoc, ← smul_add, e]
-    refine Finset.sum_congr rfl fun j hj => ?_
-    have hjk : j ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
-    rw [conj_mul, mul_smul_comm]
-    conv_rhs => rw [show M (k - j) = _ from (Mc_sym ρ κ c (k - j)).symm]
-    rw [smul_mul_assoc, smul_smul, ← pow_add, Nat.add_sub_cancel' hjk]
-  have := formalGauge_unique M H' H (fun k hk => (hNR k hk).1) h0' (formalSol_zero M hNR) hG hH
-  exact congrFun this k
-
+-- Exchange symmetry of the formal solution, `Hₖ = (−1)ᵏ P Hₖ P`: `formalSol_sym` in
+-- `QOU.Core.KZLocalMonodromyAlgebra`, applied with `McGen_sym`.
 
 /-! ## The KZ coefficient along the half-turn `γ₀` -/
 
@@ -313,8 +219,6 @@ lemma eArc_sub_aSp_ne (k : Fin m) : eArc t - aSp k ≠ 0 := by
   intro h
   have h1 : ‖aSp k‖ = ‖eArc t‖ := by rw [sub_eq_zero.1 h]
   have := three_le_norm_aSp k; rw [h1, norm_eArc] at this; norm_num at this
-
-lemma one_ne_zero' : (1 : Fin (m + 2)) ≠ 0 := by simp
 
 lemma gp_zero : genPath (0 : Fin (m + 1)) t 0 = 1 / 2 - eArc t / 2 := by
   simp [genPath]
@@ -367,9 +271,6 @@ lemma d1k (k : Fin m) :
 lemma dkl (k l : Fin m) : dlogPair Z Z' (spec k) (spec l) = 0 := by
   rw [dlogPair, gp'_spec, gp'_spec, sub_self, zero_div]
 
-lemma resid_comm (a b : Fin (m + 2)) : resid ρ c a b = resid ρ c b a := by
-  unfold resid; rw [Equiv.swap_comm]
-
 /-- **The KZ coefficient along `γ₀`**: `ω(γ₀(t))(γ₀'(t)) = iπ · M(e^{iπt})`. -/
 theorem kzForm_genPath_zero :
     kzForm ρ κ c (genPath (0 : Fin (m + 1)) t) (genPath' (0 : Fin (m + 1)) t) =
@@ -419,7 +320,9 @@ lemma cseries_Hc_neg (hNR : NonResonant (Mc ρ κ c 0)) (u : ℂ) (hu : ‖u‖ 
   unfold cseries
   rw [← hs.tsum_mul_left, ← (hs.mul_left _).tsum_mul_right]
   refine tsum_congr fun k => ?_
-  conv_lhs => rw [← Hc_sym ρ κ c hNR k]
+  have hsym : ((-1 : ℂ) ^ k) • (Pm ρ * Hc ρ κ c hNR k * Pm ρ) = Hc ρ κ c hNR k :=
+    formalSol_sym (Pm ρ) (Pm_sq ρ) (Mc ρ κ c) (fun n => McGen_sym ρ c κ _ n) hNR k
+  conv_lhs => rw [← hsym]
   have e : (-u) ^ k * (-1) ^ k = u ^ k := by
     rw [neg_pow, mul_comm ((-1 : ℂ) ^ k), mul_assoc, neg_one_pow_mul_self, mul_one]
   rw [smul_smul, e, mul_smul_comm, smul_mul_assoc]
@@ -430,9 +333,6 @@ noncomputable abbrev θk : ℂ := 2 * κ * (Real.pi * I)
 /-- The candidate transport `F(t) = H(e^{iπt}) · e^{iπ t M₀}` along `γ₀`. -/
 noncomputable def Fsol (hNR : NonResonant (Mc ρ κ c 0)) (t : ℝ) : A :=
   cseries (Hc ρ κ c hNR) (eArc t) * Usol (Pm ρ) (θk κ) c t
-
-omit [CompleteSpace A] in
-lemma resid01_eq : resid ρ c 0 1 = Pm ρ - algebraMap ℂ A c := rfl
 
 lemma hasDerivWithinAt_Fsol (hNR : NonResonant (Mc ρ κ c 0)) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     HasDerivWithinAt (Fsol ρ κ c hNR)
@@ -454,7 +354,7 @@ lemma hasDerivWithinAt_Fsol (hNR : NonResonant (Mc ρ κ c 0)) (t : ℝ) (ht : t
         cseries (Hc ρ κ c hNR) (eArc t) * Mc ρ κ c 0) := by
     rw [eArc'_eq, mul_smul, eq_sub_of_add_eq hg]
   have hR : θk κ • (Pm ρ - algebraMap ℂ A c) = ((Real.pi : ℂ) * I) • Mc ρ κ c 0 := by
-    simp only [θk, Mc, ← resid01_eq, smul_smul]; congr 1; ring
+    simp only [θk, Mc, McGen, ← resid01_eq, smul_smul]; congr 1; ring
   rw [kzForm_genPath_zero, ← cseries_Mc ρ κ c _ he3, Function.comp_apply, hD, hR]
   simp only [sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc]
   module

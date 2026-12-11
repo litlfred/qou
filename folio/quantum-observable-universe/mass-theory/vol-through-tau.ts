@@ -10,6 +10,7 @@ export default proposition({
     "def:archimedean-realization-functor",
     "conj:kashaev-volume-conjecture",
   ],
+  proofs: ["prf:vol-through-tau"],
   cites: ["kashaev1997", "murakami-murakami2001"],
   lean: {
     ref: "qou:QOU.BraidsKnots.vol_through_tau_of_volumeConjecture",

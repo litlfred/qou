@@ -1,0 +1,38 @@
+{
+ "F1": {
+  "sigma1^2 in B2": {
+   "mass": "(q**2 + 1)*(q**4 + 1)/q**6",
+   "ratio_to_B3": "1"
+  },
+  "s1 s2 s1 in B3": {
+   "mass": "(q**2 + 1)*(q**4 + 1)/q**6",
+   "ratio_to_B3": "1"
+  },
+  "s1 s2 s1 s3 in B4 (pos. stab.)": {
+   "mass": "(q**2 + 1)*(q**4 + 1)/q**6",
+   "ratio_to_B3": "1"
+  },
+  "s1 s2 s1 s3^-1 in B4 (neg. stab.)": {
+   "mass": "(q**2 + 1)*(q**4 + 1)/q**6",
+   "ratio_to_B3": "1"
+  }
+ },
+ "F1_B3_equals_[4]/q^3": "True",
+ "F1_mirror_B3": "(q**2 + 1)*(q**4 + 1)",
+ "F2_bar_swaps_sectors": "True",
+ "F2_split_geometric": "0",
+ "F2_split_arithmetic": "0",
+ "F3F4_current": {
+  "MeV": "0.9483441794",
+  "rel": "-0.26674"
+ },
+ "F3F4_geometric_[4]": {
+  "MeV": "1.296909825",
+  "rel": "0.0027663"
+ },
+ "F3F4_arithmetic": {
+  "MeV": "1.235866931",
+  "rel": "-0.044432"
+ },
+ "F4_geo_over_ari": "1.0493928"
+}

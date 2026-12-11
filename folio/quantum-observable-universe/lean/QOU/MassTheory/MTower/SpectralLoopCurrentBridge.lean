@@ -58,9 +58,9 @@ enhancement factor from holonomy-twisted operator resolvents:
   - `q · ℳ₁(q⁻¹) = (1 + q) / ħ_q³`,
   - `ℳ₁(q⁻²) = (1 + q⁻²) / (1 - q⁻²)³` with exact ratio
     `ℳ₁(q⁻¹) / ℳ₁(q⁻²) = (1 + q⁻¹)⁴ / (1 + q⁻²)` (`→ 8` at `q = 1`),
-  and proves over any ordered field `K` that on the rational substrate bracket
-  `110997 / 100000 ≤ q ≤ 110998 / 100000`,
-  `1954 < ℳ₁(q⁻¹) < 1955`, `2169 < q · ℳ₁(q⁻¹) < 2170`, and `271 < ℳ₁(q⁻²) < 272`.
+  and proves over any strict ordered ring `K`, for every `q > 1`, that comparing a constant with
+  `ℳ₁(q⁻¹)`, `q · ℳ₁(q⁻¹)` or `ℳ₁(q⁻²)` reduces to comparing cleared polynomials in `q`.
+  Numerical values at the input `q₀` are an evaluation, kept in the narrative.
 
 ## §4. Rayleigh Current-Rerouting Scale Bridge (`spectral_current_rerouting_binding`)
 * Proves that substituting `I² = I₀² · ℳ_spec` into Rayleigh current-rerouting energy release
@@ -313,29 +313,6 @@ theorem spectralMultiplierM1_strictMono {K : Type*} [CommRing K] [LinearOrder K]
     nlinarith [mul_le_mul_of_nonneg_left hpow.le (show (0 : K) ≤ 1 + x1 by linarith)]
   nlinarith [mul_pos (mul_pos hJ1 hJ2) hb]
 
-/-- `(100000 q)² ∈ [110997², 110998²]` on the substrate bracket. -/
-private theorem sq_bracket {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : 110997 ≤ 100000 * q) (hhi : 100000 * q ≤ 110998) :
-    12320334009 ≤ 10000000000 * q ^ 2 ∧ 10000000000 * q ^ 2 ≤ 12320556004 := by
-  constructor <;> nlinarith
-
-/-- The six cleared bracket inequalities behind the forward evaluations. -/
-private theorem bracket_polys {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : 110997 ≤ 100000 * q) (hhi : 100000 * q ≤ 110998) :
-    1954 * (q - 1) ^ 3 < (q + 1) * q ^ 2 ∧ (q + 1) * q ^ 2 < 1955 * (q - 1) ^ 3 ∧
-      2169 * (q - 1) ^ 3 < (q + 1) * q ^ 3 ∧ (q + 1) * q ^ 3 < 2170 * (q - 1) ^ 3 ∧
-      271 * (q ^ 2 - 1) ^ 3 < (q ^ 2 + 1) * (q ^ 2) ^ 2 ∧
-      (q ^ 2 + 1) * (q ^ 2) ^ 2 < 272 * (q ^ 2 - 1) ^ 3 := by
-  obtain ⟨h1, h2⟩ := sq_bracket hlo hhi
-  have a := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hhi)
-  have b := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hlo)
-  refine ⟨by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)],
-    by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)], ?_, ?_⟩
-  all_goals
-    generalize q ^ 2 = s at *
-    nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (s - 1),
-      mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h1)]
-
 /-- **Spectral-Pole `ħ_q⁻³` Enhancement & Candidate Scale Evaluations
 (`spectral_pole_enhances_k1_by_inv_hbar_cubed`).**
 1. Over any comm ring `K` (`1 - x` a unit), `(1 - x)³ ℳ₁(x) = 1 + x`, with exact finite-`N`
@@ -343,9 +320,11 @@ private theorem bracket_polys {K : Type*} [CommRing K] [LinearOrder K] [IsStrict
 2. At `x = q⁻¹` (`q`, `1 - q`, `1 + q`, `1 + q²` units), `ℳ₁(q⁻¹) = (1 + q⁻¹) / ħ_q³`,
    `q · ℳ₁(q⁻¹) = (1 + q) / ħ_q³`, and the ratio to the quadratic candidate `ℳ₁(q⁻²)` is
    identically `ℳ₁(q⁻¹) / ℳ₁(q⁻²) = (1 + q⁻¹)⁴ / (1 + q⁻²)` (`= 8` at `q → 1`).
-3. Over any strict ordered comm ring `K`, for every `q` in the rational substrate bracket
-   `110997 ≤ 100000 q ≤ 110998` (`q`, `q - 1`, `q + 1` units),
-   `1954 < ℳ₁(q⁻¹) < 1955`, `2169 < q · ℳ₁(q⁻¹) < 2170`, and `271 < ℳ₁(q⁻²) < 272`.
+3. Over any strict ordered comm ring `K`, for every `q > 1` (`q`, `q - 1`, `q + 1` units) and
+   every constant `c`, comparing `c` with `ℳ₁(q⁻¹)`, `q · ℳ₁(q⁻¹)` or `ℳ₁(q⁻²)` is the same as
+   comparing the cleared polynomials `c (q - 1)³` with `(q + 1) q²`, `c (q - 1)³` with
+   `(q + 1) q³`, and `c (q² - 1)³` with `(q² + 1) q⁴`. The values at the input `q₀` are an
+   evaluation of these polynomials, recorded in the narrative, not a theorem here.
 Over a field every unit hypothesis is the corresponding nonvanishing condition. -/
 theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
     (∀ {K : Type u} [CommRing K] {x : K}, IsUnit (1 - x) → (N : ℕ) →
@@ -362,14 +341,15 @@ theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
           Ring.inverse (spectralMultiplierM1 (Ring.inverse (q ^ 2))) =
         (1 + Ring.inverse q) ^ 4 * Ring.inverse (1 + Ring.inverse (q ^ 2))) ∧
     (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
-      (110997 : K) ≤ 100000 * q → 100000 * q ≤ (110998 : K) →
-      IsUnit q → IsUnit (q - 1) → IsUnit (q + 1) →
-      (1954 : K) < spectralMultiplierM1 (Ring.inverse q) ∧
-      spectralMultiplierM1 (Ring.inverse q) < (1955 : K) ∧
-      (2169 : K) < q * spectralMultiplierM1 (Ring.inverse q) ∧
-      q * spectralMultiplierM1 (Ring.inverse q) < (2170 : K) ∧
-      (271 : K) < spectralMultiplierM1 (Ring.inverse (q ^ 2)) ∧
-      spectralMultiplierM1 (Ring.inverse (q ^ 2)) < (272 : K)) := by
+      1 < q → IsUnit q → IsUnit (q - 1) → IsUnit (q + 1) → ∀ c : K,
+      (c < spectralMultiplierM1 (Ring.inverse q) ↔ c * (q - 1) ^ 3 < (q + 1) * q ^ 2) ∧
+      (spectralMultiplierM1 (Ring.inverse q) < c ↔ (q + 1) * q ^ 2 < c * (q - 1) ^ 3) ∧
+      (c < q * spectralMultiplierM1 (Ring.inverse q) ↔ c * (q - 1) ^ 3 < (q + 1) * q ^ 3) ∧
+      (q * spectralMultiplierM1 (Ring.inverse q) < c ↔ (q + 1) * q ^ 3 < c * (q - 1) ^ 3) ∧
+      (c < spectralMultiplierM1 (Ring.inverse (q ^ 2)) ↔
+        c * (q ^ 2 - 1) ^ 3 < (q ^ 2 + 1) * (q ^ 2) ^ 2) ∧
+      (spectralMultiplierM1 (Ring.inverse (q ^ 2)) < c ↔
+        (q ^ 2 + 1) * (q ^ 2) ^ 2 < c * (q ^ 2 - 1) ^ 3)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro K _ x hx N
     have eJ := Ring.mul_inverse_cancel _ (hx.pow 3)
@@ -411,9 +391,7 @@ theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
       rw [hinvM]
       unfold spectralMultiplierM1
       linear_combination (1 + u) ^ 4 * Ring.inverse (1 + u ^ 2) * eA
-  · intro K _ _ _ q hlo hhi hq h1 hm
-    obtain ⟨pA, pB, pC, pD, pE, pF⟩ := bracket_polys hlo hhi
-    have hq1 : (1 : K) < q := by linarith
+  · intro K _ _ _ q hq1 hq h1 hm c
     have hq0 : (0 : K) < q := by linarith
     have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
     have hu0 : 0 < Ring.inverse q := pos_of_mul_eq_one hq0 hu
@@ -435,35 +413,36 @@ theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
     unfold spectralMultiplierM1
     generalize Ring.inverse ((1 - u) ^ 3) = J at *
     generalize Ring.inverse ((1 - u ^ 2) ^ 3) = J2 at *
-    have kA : (1 + u) * J - 1954 = J * u ^ 3 * ((q + 1) * q ^ 2 - 1954 * (q - 1) ^ 3) := by
-      linear_combination 1954 * eA + J * (1953*q^2*u^2 - 5863*q*u^2 + 1953*q*u + 5862*u^2 -
-        5863*u + 1953) * hu
-    have kB : 1955 - (1 + u) * J = J * u ^ 3 * (1955 * (q - 1) ^ 3 - (q + 1) * q ^ 2) := by
-      linear_combination (-1 : K) * (1955 * eA + J * (1954*q^2*u^2 - 5866*q*u^2 + 1954*q*u + 5865*u^2 -
-        5866*u + 1954) * hu)
-    have kC : q * ((1 + u) * J) - 2169 = J * u ^ 3 * ((q + 1) * q ^ 3 - 2169 * (q - 1) ^ 3) := by
-      linear_combination 2169 * eA + J * (-q^3*u^2 + 2168*q^2*u^2 - q^2*u - 6507*q*u^2 +
-        2168*q*u - q + 6507*u^2 - 6507*u + 2169) * hu
-    have kD : 2170 - q * ((1 + u) * J) = J * u ^ 3 * (2170 * (q - 1) ^ 3 - (q + 1) * q ^ 3) := by
-      linear_combination (-1 : K) * (2170 * eA + J * (-q^3*u^2 + 2169*q^2*u^2 - q^2*u - 6510*q*u^2 +
-        2169*q*u - q + 6510*u^2 - 6510*u + 2170) * hu)
-    have kE : (1 + u ^ 2) * J2 - 271 =
-        J2 * u ^ 6 * ((q ^ 2 + 1) * (q ^ 2) ^ 2 - 271 * (q ^ 2 - 1) ^ 3) := by
-      linear_combination 271 * eA2 + J2 * ((q*u + 1)*(270*q^4*u^4 - 814*q^2*u^4 + 270*q^2*u^2 +
-        813*u^4 - 814*u^2 + 270)) * hu
-    have kF : 272 - (1 + u ^ 2) * J2 =
-        J2 * u ^ 6 * (272 * (q ^ 2 - 1) ^ 3 - (q ^ 2 + 1) * (q ^ 2) ^ 2) := by
-      linear_combination (-1 : K) * (272 * eA2 + J2 * ((q*u + 1)*(271*q^4*u^4 - 817*q^2*u^4 + 271*q^2*u^2 +
-        816*u^4 - 817*u^2 + 271)) * hu)
+    have kA : (1 + u) * J - c = J * u ^ 3 * ((q + 1) * q ^ 2 - c * (q - 1) ^ 3) := by
+      linear_combination c * eA + J * ((c - 1)*q^2*u^2 - (3*c + 1)*q*u^2 + (c - 1)*q*u +
+        3*c*u^2 - (3*c + 1)*u + (c - 1)) * hu
+    have kC : q * ((1 + u) * J) - c = J * u ^ 3 * ((q + 1) * q ^ 3 - c * (q - 1) ^ 3) := by
+      linear_combination c * eA + J * (-q^3*u^2 + (c - 1)*q^2*u^2 - q^2*u - 3*c*q*u^2 +
+        (c - 1)*q*u - q + 3*c*u^2 - 3*c*u + c) * hu
+    have kE : (1 + u ^ 2) * J2 - c =
+        J2 * u ^ 6 * ((q ^ 2 + 1) * (q ^ 2) ^ 2 - c * (q ^ 2 - 1) ^ 3) := by
+      linear_combination c * eA2 + J2 * ((q*u + 1)*((c - 1)*q^4*u^4 - (3*c + 1)*q^2*u^4 +
+        (c - 1)*q^2*u^2 + 3*c*u^4 - (3*c + 1)*u^2 + (c - 1))) * hu
     have w3 : 0 < J * u ^ 3 := mul_pos hJ (pow_pos hu0 3)
     have w6 : 0 < J2 * u ^ 6 := mul_pos hJ2 (pow_pos hu0 6)
+    have sgn : ∀ {w X Y : K}, 0 < w → X = w * Y → ((0 < X ↔ 0 < Y) ∧ (X < 0 ↔ Y < 0)) := by
+      intro w X Y hw h
+      subst h
+      exact ⟨⟨fun h => pos_of_mul_pos_right h hw.le, fun h => mul_pos hw h⟩,
+        ⟨fun h => by
+          by_contra h'
+          exact absurd h (not_lt.2 (mul_nonneg hw.le (not_lt.1 h'))),
+         fun h => mul_neg_of_pos_of_neg hw h⟩⟩
+    obtain ⟨a1, a2⟩ := sgn w3 kA
+    obtain ⟨c1, c2⟩ := sgn w3 kC
+    obtain ⟨e1, e2⟩ := sgn w6 kE
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · linarith [mul_pos w3 (sub_pos.2 pA), kA]
-    · linarith [mul_pos w3 (sub_pos.2 pB), kB]
-    · linarith [mul_pos w3 (sub_pos.2 pC), kC]
-    · linarith [mul_pos w3 (sub_pos.2 pD), kD]
-    · linarith [mul_pos w6 (sub_pos.2 pE), kE]
-    · linarith [mul_pos w6 (sub_pos.2 pF), kF]
+    · rw [← sub_pos, a1, sub_pos]
+    · rw [← sub_neg, a2, sub_neg]
+    · rw [← sub_pos, c1, sub_pos]
+    · rw [← sub_neg, c2, sub_neg]
+    · rw [← sub_pos, e1, sub_pos]
+    · rw [← sub_neg, e2, sub_neg]
 end CubicSpectralPole
 
 /-! ## §4. Coupling to Rayleigh Current-Rerouting & Multi-Nucleon Binding Ratios -/

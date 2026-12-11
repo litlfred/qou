@@ -1,4 +1,4 @@
-Each $S$-eigenvalue is checked in turn.
+The antipode $S$ is the bar involution: it swaps $\sigma$ and $\sigma^{-1}$ and inverts $q$ in the coefficients. On the two one-dimensional characters it acts by an exchange, the symmetric character of $S X$ being, up to a sign, the alternating character of $X$. The classification follows from this one fact. A product of the two characters ($\Phi_2$) is unchanged by the exchange, a ratio ($\Phi_3$) is inverted, and the Markov datum ($\Phi_1$), which is not built from the two characters alone, is merely moved to the evaluation point $q^{-1}$. The exchange holds for chains of the three nucleon crossings, which is the hypothesis of the statement, and the scope paragraph below shows it is not a property of every Hecke element. Checking the coefficients first yields each of the three functionals.
 
 **Coefficients.** The action $q \mapsto q^{-1}$ extends to the
 underlying field of fractions and acts on each coefficient:
@@ -12,14 +12,14 @@ underlying field of fractions and acts on each coefficient:
 - $[3]_q = q^2 + 1 + q^{-2}$: invariant under $q \to q^{-1}$.
 - $h_{\mathrm{A}} = q - q^{-1} \to q^{-1} - q = -h_{\mathrm{A}}$, so $h_{\mathrm{A}}$ has eigenvalue
   $-1$ and $h_{\mathrm{A}}^2$ has eigenvalue $+1$.
-- $z$: at the canonical weight $z = q^3/(q^2+1)$ the action gives
+- $z$: at the Markov weight $z = q^3/(q^2+1)$ the action gives
   $z \mapsto 1/(q(q^2+1)) = z - h_{\mathrm{A}}$, the negative-crossing loop
   value $\mathrm{tr}_M(\sigma^{-1})$. So $z$ is not an $S$-eigenvector: $S$
   exchanges the two loop values. Equivalently, the Markov trace commutes with
   $S$, $\mathrm{tr}_M(S(X)) = S(\mathrm{tr}_M(X))$, and the relation
   $z(q^{-1}) = z(q) - h_{\mathrm{A}}$ is exactly the condition for this.
 - Catalan's constant $G$, Borromean volume $8G$, :refterm[electron]{#electron-knot} mass
-  $m_e$, and binding scale $\alpha$ are real canonical constants
+  $m_e$, and binding scale $\alpha$ are real constants
   unaffected by the algebraic action.
 
 **Functional $\Phi_2$.** The :refterm[transfer matrix]{#transfer-matrix-operator} is
@@ -63,7 +63,7 @@ $q - h_{\mathrm{A}} = q^{-1}$:
    and every monomial of the constant term has bar-sign $\varepsilon\varepsilon'$,
    so the product is homogeneous of sign $-\varepsilon\varepsilon'$.
 
-The three primitives $(1, 0)$, $(1, -h_{\mathrm{A}})$, $(1, -h_{\mathrm{A}}/2)$
+By hypothesis the chains are built from the three primitives $(1, 0)$, $(1, -h_{\mathrm{A}})$, $(1, -h_{\mathrm{A}}/2)$. These
 are homogeneous of sign $+1$ (the coefficient $1$ is bar-invariant and $0$,
 $-h_{\mathrm{A}}$, $-h_{\mathrm{A}}/2$ are bar-anti-invariant), and the unit
 $(0, 1)$ is homogeneous of sign $-1$. By closure every chain product $X_i$
@@ -97,7 +97,7 @@ $2\log\lvert (q_0+1)/(q_0-1) \rvert \neq 0$ from this factor.
 On the seven chains of the :refterm[proton]{#categorical-proton}, which are chains
 of nucleon crossings, the argument above applies and $\Phi_3 + \Phi_3 \circ S = 0$.
 
-**Functional $\Phi_1$.** Because the canonical Markov trace commutes with
+**Functional $\Phi_1$.** Because the Markov trace commutes with
 $S$, $S$ acts on $\Phi_1$ by inverting the evaluation point:
 $\Phi_1(S(\beta); q_0) = \Phi_1(\beta; q_0^{-1})$. The raw $\Phi_1$ is
 therefore not an $S$-eigenvector. It splits as
@@ -114,9 +114,7 @@ $$
 $$
 
 The chirality term is the unique $S$-odd channel only when $\Phi_1^{-}$
-vanishes. It does not vanish in general: on the proton chain $uud$ at the
-proton pin, $\Phi_1^{-} \approx 0.0526$ against
-$h_{\mathrm{A}}^2 \Phi_3 \approx 0.00912$, a ratio $\approx 5.77$.
+vanishes. Nothing in the argument forces $\Phi_1^{-}$ to vanish: it is the part of $\Phi_1$ that is odd under $q \mapsto q^{-1}$, and the Markov weight $z$ is not bar-invariant, so the two channels are independent in general.
 
 Since $S$ maps the proton braid (uud) to a braid with quark content (ddu),
 the $S$-odd part of the mass is the structural carrier of the

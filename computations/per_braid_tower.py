@@ -114,10 +114,18 @@ def deuteron_tower(dps: int = 50) -> dict:
         "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),
         "B_can0_MeV": float(B0),
     }
+    # The float fields above are for this module's terminal printout only. Callers that
+    # carry the values on (deuteron_from_scratch_ledger) read `_mpf`, the same quantities
+    # at the working precision: reading the floats there put binary-float tails into
+    # 20- and 50-digit witness strings (found by bean qou-sdx10).
+    raw = {"B_can0_MeV": E0 * dtr}
     for name, g in (("neg_arg", g_neg), ("pos_arg", g_pos)):
         pair = z2 * (g(tf) - g(ta))
         out[f"pair_corr_MeV_{name}"] = float(E0 * pair)
         out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))
+        raw[f"pair_corr_MeV_{name}"] = E0 * pair
+        raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
+    out["_mpf"] = raw
     return out
 
 

@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.AllPairsAdditiveSecondDiffPos
+
 /-
 # The all-pairs symmetry curvature is positive: the UIC's additive part is an anti-valley
 
@@ -47,48 +49,16 @@ component points away from a valley, for every `q > 1`.
 
 -- Ref: [leitner2026] prop:unified-iterative-correction; the convention-D letters and
 -- `deltaPN_nonneg` are `QOU/Mass/ChainTraceFactor.lean`.
+
+The earlier steps of this file are a chain of modules under `UICPerBlockLogSymmetryCurvature/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 symmetryCurvature_ne_zero
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import QOU.MassTheory.UICPerBlockLogPairTerm
 
 namespace QOU.Mass.UICPerBlockLogSymmetryCurvature
 
 open QOU.Mass.UICPerBlockLogPairTerm
-
-/-- **The `pn` letter's position forces an anti-valley.** With bond factors `b > 0` and the
-additive letters `L = −log b`, if the `pn` factor is at least the midpoint of the `pp` and
-`nn` factors — which convention D guarantees via `ChainTraceFactor.deltaPN_nonneg` — and the
-`pp` and `nn` factors differ, then `L_pp + L_nn − 2·L_pn > 0`. -/
-theorem symmetryCurvature_pos {bpp bpn bnn : ℝ}
-    (hpp : 0 < bpp) (hnn : 0 < bnn) (hne : bpp ≠ bnn)
-    (hmid : (bpp + bnn) / 2 ≤ bpn) :
-    0 < (-Real.log bpp) + (-Real.log bnn) - 2 * (-Real.log bpn) := by
-  have hm : (0:ℝ) < (bpp + bnn) / 2 := by linarith
-  have hbpn : 0 < bpn := lt_of_lt_of_le hm hmid
-  have hsq : (0:ℝ) < (bpp - bnn) ^ 2 :=
-    lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (sub_ne_zero.mpr hne)))
-  have hstep : bpp * bnn < bpn ^ 2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hmid)
-      (by linarith : (0:ℝ) ≤ bpn + (bpp + bnn) / 2)]
-  have hlog : Real.log (bpp * bnn) < Real.log (bpn ^ 2) :=
-    Real.log_lt_log (by positivity) hstep
-  rw [Real.log_mul hpp.ne' hnn.ne', Real.log_pow] at hlog
-  push_cast at hlog
-  linarith
-
-/-- The same statement read through `census_secondDiff`: the all-pairs additive binding is
-**strictly convex** in `Z`, so the symmetric nucleus is a strict minimum — an anti-valley,
-not a valley of stability. -/
-theorem allPairs_additive_secondDiff_pos {bpp bpn bnn A Z : ℝ}
-    (hpp : 0 < bpp) (hnn : 0 < bnn) (hne : bpp ≠ bnn)
-    (hmid : (bpp + bnn) / 2 ≤ bpn) (c : ℝ) :
-    0 < fwd (fwd (census c (-Real.log bpp) (-Real.log bpn) (-Real.log bnn) A)) Z := by
-  rw [census_secondDiff]
-  have := symmetryCurvature_pos hpp hnn hne hmid
-  linarith
-
-#print axioms symmetryCurvature_pos
-#print axioms allPairs_additive_secondDiff_pos
 
 /-- Nonvanishing of the logarithmic curvature combination `(-Real.log bpp) + (-Real.log bnn) - 2 * (-Real.log bpn)`. -/
 theorem symmetryCurvature_ne_zero {bpp bpn bnn : ℝ}

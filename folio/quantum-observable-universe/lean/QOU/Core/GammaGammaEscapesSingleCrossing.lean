@@ -85,4 +85,41 @@ theorem interfaceBond_ne_singleCrossing (m : ℕ) (c : Crossing) :
 theorem interfaceBond_three_length_ne_one : (interfaceBond 3).length ≠ 1 := by
   rw [interfaceBond_length]; norm_num
 
+/-! ## 2. The writhe grading is identically trivial on γγ words (commutative ring, integer exponent)
+
+The `T₃` normalisation multiplies the channel scalar by `c^(writhe w / 2)`. With `s` a unit whose
+square is `c`, that factor is `s ^ writhe w` with an integer exponent, so the grading is stated
+here over any commutative ring with no real power (no fractions, owner ruling 2026-12-07). The
+real-exponent form `c ^ (writhe w / 2) = s ^ writhe w` for `c = s² > 0` is a reading of the same
+factor and is not used. -/
+
+section WritheGrading
+
+variable {R : Type*} [CommRing R]
+
+/-- The writhe grading factor `s ^ writhe w`, `s` a square root of the base `c = s²`. -/
+def writheGrading (s : Rˣ) (w : Word) : Rˣ := s ^ writhe w
+
+/-- **The writhe normalisation factor is exactly `1` on a γγ word**, for any unit `s`. -/
+theorem writhe_normalisation_eq_one_of_gammaGamma {w : Word} (h : GammaGammaWord w) (s : Rˣ) :
+    writheGrading s w = 1 := by
+  rw [writheGrading, writhe_eq_zero h, zpow_zero]
+
+/-- **The `T₃` / writhe grading is VACUOUS on a γγ word**: it multiplies the channel scalar by
+exactly `1`, so it can neither bind harder nor unbind. -/
+theorem t3_grading_vacuous_on_gammaGamma {w : Word} (h : GammaGammaWord w) (μ : R) (s : Rˣ) :
+    μ * (writheGrading s w : R) = μ := by
+  rw [writhe_normalisation_eq_one_of_gammaGamma h s, Units.val_one, mul_one]
+
+/-- **The obstruction's `μ < 1` hypothesis is essential, not decorative.** For a channel scalar
+above one, carried through a writhe-`0` (γγ) grading, the conclusion of
+`nonneg_writhe_cannot_unbind` is FALSE (any ordered commutative ring). -/
+theorem obstruction_conclusion_false_of_ratio_gt_one {S : Type*} [CommRing S] [PartialOrder S]
+    {w : Word} (h : GammaGammaWord w) {μ : S} (hμ : 1 < μ) (s : Sˣ) :
+    ¬ (μ * (writheGrading s w : S) < 1) := by
+  rw [t3_grading_vacuous_on_gammaGamma h μ s]
+  exact fun h' => (lt_asymm hμ h')
+
+end WritheGrading
+
 end QOU.Mass.GammaGammaEscapesSingleCrossing

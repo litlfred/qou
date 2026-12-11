@@ -33,9 +33,9 @@ open Polynomial
 
 namespace FunctionField
 
-open scoped Classical
 
-variable (F : Type*) [Field F] [Fintype F]
+
+variable (F : Type*) [Field F] [Fintype F] [DecidableEq F]
 
 /-- `A_{<d}`: the polynomials of degree `< d`, as a finset. -/
 noncomputable def polysLT (d : ℕ) : Finset F[X] :=
@@ -61,6 +61,7 @@ theorem zero_mem_polysLT (d : ℕ) : (0 : F[X]) ∈ polysLT F d :=
   mem_polysLT.mpr (by rw [degree_zero]; exact WithBot.bot_lt_coe d)
 
 omit [Fintype F] in
+omit [DecidableEq F] in
 theorem degree_mul_add_lt {g a β : F[X]} {d e : ℕ} (hg : g.Monic) (hge : g.natDegree = e)
     (ha : a.degree < d) (hβ : β.degree < e) : (g * a + β).degree < ((d + e : ℕ) : WithBot ℕ) := by
   refine lt_of_le_of_lt (degree_add_le _ _) (max_lt ?_ (lt_of_lt_of_le hβ (by exact_mod_cast Nat.le_add_left e d)))
@@ -72,6 +73,7 @@ theorem degree_mul_add_lt {g a β : F[X]} {d e : ℕ} (hg : g.Monic) (hge : g.na
     exact_mod_cast (by omega : e + a.natDegree < d + e)
 
 omit [Fintype F] in
+omit [DecidableEq F] in
 theorem degree_divByMonic_lt_of {g b : F[X]} {d e : ℕ} (hg : g.Monic) (hge : g.natDegree = e)
     (hb : b.degree < ((d + e : ℕ) : WithBot ℕ)) : (b /ₘ g).degree < d := by
   rcases eq_or_ne (b /ₘ g) 0 with h | h

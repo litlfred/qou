@@ -23,7 +23,8 @@
     "uniqueness",
     "number-theoretic"
   ],
-  "leanRef": "qou:QOU.Archimedean.torus_knot_genus_four_unique",
+  "leanRef": "qou:QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff",
   "text": "torus-knot-genus-four-unique.md",
+  "leanSource": "torus-knot-genus-four-unique.lean",
   "provenance": "authored"
 }

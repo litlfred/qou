@@ -17,10 +17,11 @@ where `Q̄ = (Q_u + Q_d)/2` is the average charge of the quark doublet (`6 Q̄ =
 Standard Model charges). The `γW` box enters through the `6 Q̄` log, `C_Born` and `A_g`
 (Seng–Gorchtein–Patel–Ramsey-Musolf, Phys. Rev. Lett. 121 (2018) 241804, eq. 9).
 
-**Section 1 (generic field, proved; now in `QOU.StandardModel.NeutronInnerCharges`).** By Gell-Mann–Nishijima, `Q = I₃ + Y/2`, the isospin
-cancels in the doublet average: `Q̄ = Y/2` (any field). The coefficient identities need `2 ≠ 0`. So the axial-log coefficient is `6 Q̄ = 3 Y`
+**Section 1 (commutative ring, integer units, proved; now in
+`QOU.StandardModel.NeutronInnerCharges`).** By Gell-Mann–Nishijima, `2Q = 2I₃ + Y`, the isospin
+cancels in the doublet average: `4Q̄ = 2Y`. So the axial-log coefficient is `6 Q̄ = 3 Y`
 and the total leading-log coefficient is `3 (1 + 2 Q̄) = 3 + 3 Y`; it equals `4` exactly when
-`Y = 1/3`. In the model, the quark hypercharge is an open quantity
+`3 Y = 1`. In the model, the quark hypercharge is an open quantity
 (`flavor-charge-assignments`), so the box's log coefficient is fixed by an open input.
 
 **Section 2 (archimedean, conjecture class, no instance).** `InnerRadiativeBoxClass` states
@@ -83,7 +84,7 @@ theorem deltaRV_scale_shift [inst : InnerRadiativeBoxClass] (k : ℝ) (hk : 0 < 
       innerBracket inst.Y inst.MZ inst.mp inst.mA inst.CBorn inst.Ag
         + (3 + 3 * inst.Y) * Real.log k := by
     unfold innerBracket
-    rw [e1, e2, ← axialLogCoeff_eq (two_ne_zero : (2 : ℝ) ≠ 0) inst.Y]
+    rw [e1, e2, ← axialLogCoeff_eq inst.Y]
     exact bracketOf_scale Real.log _ _ _ _ _ k
       (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mp_pos).ne')
       (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mA_pos).ne')

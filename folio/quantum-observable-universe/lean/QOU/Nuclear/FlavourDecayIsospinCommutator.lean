@@ -100,7 +100,7 @@ theorem epsIso_eq_weight_trace (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
   unfold epsIso
   simp only [epsN_eq, epsP_eq]
   rw [commutator_p, commutator_n]
-  simp only [Kp, Kn, Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
+  simp only [Kp, Kn, Ring.inverse_eq_inv', Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
     Matrix.one_mul, trace_neg, trace_smul, smul_eq_mul]
   ring
 
@@ -144,7 +144,7 @@ theorem epsFlavourV3_eq_neg_h_trace (q : R) (hq : q ≠ 0) :
     epsFlavourV3 q = -(q - q⁻¹) * trace (borromeanV3A q) / qd2 q ^ 3 := by
   unfold epsFlavourV3
   simp only [epsN_eq, epsP_eq]
-  rw [trace_borromeanV3B q hq, ← trace_borromeanV3A q hq]
+  rw [trace_borromeanV3B q hq.isUnit, ← trace_borromeanV3A q hq.isUnit]
   ring
 
 /-! ## 3. Scope-(b) negatives -/

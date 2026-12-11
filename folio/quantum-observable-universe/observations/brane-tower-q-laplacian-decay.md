@@ -1,4 +1,4 @@
-*Let $\Delta_q \geq 0$ be the $q$-Laplacian on the Reeb bundle, with orthonormal eigenmodes $e_k$ and the [discrete spectrum](#prop:discrete-vortex-spectrum) $\lambda_k^{(q)} = [k]_q^2\,\hbar_q/L_q^2$. The :refterm[brane]{#brane} tower is the jet prolongation obtained from the [$q$-resolvent](#def:q-resolvent) of the [$q$-heat equation](#def:q-heat-equation) at $s = \hbar_q^{-2}$:*
+*Let $\Delta_q \geq 0$ be the $q$-Laplacian on the Reeb bundle, with orthonormal eigenmodes $e_k$ and the [discrete spectrum](#conj:discrete-vortex-spectrum) $\lambda_k^{(q)} = [k]_q^2\,\hbar_q/L_q^2$. The :refterm[brane]{#brane} tower is the jet prolongation obtained from the [$q$-resolvent](#def:q-resolvent) of the [$q$-heat equation](#def:q-heat-equation) at $s = \hbar_q^{-2}$:*
 $$
   T(\rho)
   \;=\;

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nikolic2017",
+  "type": "article",
+  "title": "Cauchy completeness and causal spaces",
+  "author": [
+    {
+      "family": "Nikolić",
+      "given": "Branko"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.1712.00560",
+  "URL": "https://arxiv.org/abs/1712.00560"
+}

@@ -1,0 +1,56 @@
+in functionentheoretischem Sinne behandelt. 77
+
+(und zwar wieder als rationale Function von Z, wenn p und r rational
+sind) eindeutig bestimmt sein wird.
+
+Offenbar ist (26) vollständig gelöst, wenn das Gleiche von einer
+der zugehörigen Gleichungen (25) gilt. Aber auch umgekehrt lassen
+sich die Lösungen von (25) sehr einfach angeben, wenn man die Lösungen
+der zugehörigen Gleichung (26) als bekannt ansieht. Man schliesst näm-
+lieh aus (27) durch Integration in bekannter Weise:
+
+(32) Ya yyı = her,
+unter % die Integrationsconstante verstanden. Verbinde@ wir dies mit
+(28), so folgt:
+
+Y=Nn'Y
+
+v: — 2 /raz
+— ee
+% ”
+
+Die lineare Differentialgleichung zweiter Ordnung verlangt also, nach-
+dem vorher die zugehörige Differentialgleichung dritter Ordnung gelöst
+ist, zu ihrer Lösung nur noch eine einzige Quadratur.
+
+(83)
+
+$ 8. Wirkliche Aufstellung der Differentialgleichung dritter Ordnung
+
+für 2 (Z).
+Um jetzt die Differentialgleichung dritter Ordnung wirklich auf-
+zustellen:
+Im,=r(Z),
+
+der unser z als Partieularlösung genügt, benutzen wir, was über die
+Reihenentwickelungen von (2 — 2,) nach Potenzen von (Z— Z,) in
+Formel (19) enthalten ist. Wir denken uns diese Reihenentwickelungen
+explieite hingeschrieben und aus ihnen durch directe Differentiation
+eine Reihe für [z], berechnet. Als Anfangsglied dieser Reihe (die
+übrigens nach ganzen Potenzen von (Z— Z,) fortschreiten muss, weil
+[2], eine rationale Function von Z ist) ergibt sich bei Z, = 1, 0, ©
+beziehungsweise:
+
+er re et,
+
+2, °2—1° aut. Zu 29,3. Z°
+Nun sage ich ferner, dass [z], an einer Stelle Z,, die von 1, 0, oo
+verschieden ist, sicher nicht unendlich wird. An einer solchen Stelle
+haben wir nämlich (wie wieder aus der conformen Abbildung folgt):
+
+»-n=a2-Z)+bE-A4
+
+wo a0, und hieraus für [2], eine nach ganzen Potenzen von (Z— Z,)
+
+fortschreitende Reihe, ‚welche nur positive Exponenten besitzt. Wir
+setzen, diesen Resultaten entsprechend:

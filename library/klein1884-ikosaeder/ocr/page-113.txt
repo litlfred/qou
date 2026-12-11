@@ -1,0 +1,49 @@
+104 I, 4. Ueber den algebraischen Charakter
+
+Wir unterwerfen die t, W jetzt den Operationen
+Sieht, 3 =hE8t 2.
+So entstehen resp. diejenigen fünf Werthe, welche bei unseren Gleichungen
+fünften Grades immer gleichzeitig in Betracht kommen, und die wir
+t,, W, nennen wollen. Wir finden:
+
+(24) a, 2) a2, — deratat
+-_ Detrz?2,t _ 2er, ag + er,
+25) We, a)=— "2? + Pa — Teratat — Terada,
++ Tr Tr re
+
+Dabei wollen wir ausdrücklich untersuchen, wie sich die fünf t, oder W,
+bei den 120 homogenen Ikosaedersubstitutionem permutiren. Es geht
+dies allerdings schon aus der Angabe hervor, die wir in $8 des ersten
+Kapitels betreffs der entsprechenden geometrischen Figuren gemacht
+haben. Aber es scheint doch nützlich, die betreffende Regel auch ex-
+plieite an unsere jetzigen Formeln anzuknüpfen. Wir haben die 120
+homogenen Ikosaedersubstitutionen aus folgenden Formeln durch Wie-
+derholung und Combination erzeugt:
+
+8: tete, +,
+Lt: + 4 --(e -Na+@—-9),
++45. 37 =-+@-Na+le —)a.
+Indem wir jetzt diese Werthe von 2,', 2, statt 2,, 2, in die Formen t,
+(oder auch die W,) einführen, entstehen neue Formen t,, deren Zu-
+
+sammenhang mit den ursprünglichen t, sich nach kurzer Zwischen-
+rechnung folgendermassen ergibt:
+
+| S:h =b4n
+Then
+Dabei sind in der Formel für $ die Indices modulo 5 genommen.
+
+(26)
+
+$ 11. Die Resolvente der u.
+Wir berechnen jetzt zunächst die Gleichung fünften Grades, der
+unsere t, genügen. Schreiben wir, der Formel (16) entsprechend:
+P+tat+bP + Hdte=0,
+
+so werden a, b, c,-- in 2,, 2, beziehungsweise vom 6er, 12!en, 18ten, ...
+Grade sein. Nun sollen sie zugleich ganze Functionen der f, H, T
+sein. Daher müssen a und c jedenfalls verschwinden, während b, d, e
+beziehungsweise zu f, f?, 7 proportional sein werden. Unsere Gleichung
+fünften Grades wird also folgende Gestalt haben:
+
+P+rf Hi ituT=0,

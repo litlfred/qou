@@ -1,0 +1,735 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T00:03:54.319456+00:00",
+  "commitSha": "e6947c1675d60b7ce41af92a2613e771eadf321c",
+  "assertions": [
+    {
+      "name": "folded_walk_damping_ratio_85dps",
+      "computed": "0.188346245634241941867785177858247875081467462203493692447336",
+      "expected": "0.188346245634241941867785177858247875081467462203493692447336",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_damping_ratio"
+    },
+    {
+      "name": "folded_walk_term_refactor_85dps",
+      "computed": "0.00440152385197219615121982091980562541913820611837803383916878",
+      "expected": "0.00440152385197219615121982091980562541913820611837803383916878",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_term_refactor"
+    },
+    {
+      "name": "s12_w0_refutes_unit_trace_bound_and_enclosed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "w_(12,) * q_0^66 = 3.88230587872... > 1, tr_M(T_{w_0}) = 4.27737058825... <= q_0^66"
+    },
+    {
+      "name": "s18_w0_refutes_unit_trace_bound_and_enclosed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "w_(18,) * q_0^153 = 1010.42907812... > 1 <= q_0^153"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_trefoil_3_1",
+      "computed": "0.848526607059009556201749746812107080366428963274176888887558",
+      "expected": "0.848526607059009556201749746812107080366428963274176888887558",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "mitm_vs_sequential_dp_trefoil_3_1",
+      "computed": "0.848526607059009556201749746812107080366428963274176888887558",
+      "expected": "0.848526607059009556201749746812107080366428963274176888887558",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Square-root-free Z[z, h_A] meet-in-the-middle vs sequential folded-walk DP"
+    },
+    {
+      "name": "interval_encloses_exact_trefoil_3_1_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for trefoil_3_1"
+    },
+    {
+      "name": "interval_encloses_exact_trefoil_3_1_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for trefoil_3_1"
+    },
+    {
+      "name": "interval_encloses_exact_trefoil_3_1_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for trefoil_3_1"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_figure_eight_4_1",
+      "computed": "0.280195642272694981433122577576207620617335966338982702405810",
+      "expected": "0.280195642272694981433122577576207620617335966338982702405810",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "mitm_vs_sequential_dp_figure_eight_4_1",
+      "computed": "0.280195642272694981433122577576207620617335966338982702405810",
+      "expected": "0.280195642272694981433122577576207620617335966338982702405810",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Square-root-free Z[z, h_A] meet-in-the-middle vs sequential folded-walk DP"
+    },
+    {
+      "name": "interval_encloses_exact_figure_eight_4_1_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for figure_eight_4_1"
+    },
+    {
+      "name": "interval_encloses_exact_figure_eight_4_1_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for figure_eight_4_1"
+    },
+    {
+      "name": "interval_encloses_exact_figure_eight_4_1_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for figure_eight_4_1"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_borromean_V3",
+      "computed": "0.998562163836787265951213135146650202094025880059411079206022",
+      "expected": "0.998562163836787265951213135146650202094025880059411079206022",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "mitm_vs_sequential_dp_borromean_V3",
+      "computed": "0.998562163836787265951213135146650202094025880059411079206022",
+      "expected": "0.998562163836787265951213135146650202094025880059411079206022",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Square-root-free Z[z, h_A] meet-in-the-middle vs sequential folded-walk DP"
+    },
+    {
+      "name": "interval_encloses_exact_borromean_V3_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for borromean_V3"
+    },
+    {
+      "name": "interval_encloses_exact_borromean_V3_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for borromean_V3"
+    },
+    {
+      "name": "interval_encloses_exact_borromean_V3_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for borromean_V3"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_nuclear_pure_A2_pn",
+      "computed": "0.0635414498675112440181439319526804709661117974391156330879117",
+      "expected": "0.0635414498675112440181439319526804709661117974391156330879117",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "mitm_vs_sequential_dp_nuclear_pure_A2_pn",
+      "computed": "0.0635414498675112440181439319526804709661117974391156330879117",
+      "expected": "0.0635414498675112440181439319526804709661117974391156330879117",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Square-root-free Z[z, h_A] meet-in-the-middle vs sequential folded-walk DP"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A2_pn_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for nuclear_pure_A2_pn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A2_pn_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for nuclear_pure_A2_pn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A2_pn_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for nuclear_pure_A2_pn"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_nuclear_pure_A3_pnn",
+      "computed": "0.00546186351038177758367641946380737777172236352690417498776348",
+      "expected": "0.00546186351038177758367641946380737777172236352690417498776348",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_pnn_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for nuclear_pure_A3_pnn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_pnn_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for nuclear_pure_A3_pnn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_pnn_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for nuclear_pure_A3_pnn"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_nuclear_pure_A3_ppn",
+      "computed": "0.0189588295436281498579311105651110062850114789280428434688208",
+      "expected": "0.0189588295436281498579311105651110062850114789280428434688208",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_ppn_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for nuclear_pure_A3_ppn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_ppn_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for nuclear_pure_A3_ppn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A3_ppn_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for nuclear_pure_A3_ppn"
+    },
+    {
+      "name": "exact_dp_vs_hoefsmit_nuclear_pure_A4_ppnn",
+      "computed": "0.00162965339160188115608458490785154346144363601842511855400230",
+      "expected": "0.00162965339160188115608458490785154346144363601842511855400230",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Unpruned folded-walk DP + Z[z, h_A] / 2-row trace vs _exact_trace_engine"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A4_ppnn_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_2, u_2] encloses exact trace for nuclear_pure_A4_ppnn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A4_ppnn_N3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_3, u_3] encloses exact trace for nuclear_pure_A4_ppnn"
+    },
+    {
+      "name": "interval_encloses_exact_nuclear_pure_A4_ppnn_N4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Certified [l_4, u_4] encloses exact trace for nuclear_pure_A4_ppnn"
+    },
+    {
+      "name": "exact_trace_vs_habiro_extract_deuteron",
+      "computed": "0.151968339204231607592665697751066141271240964655247384246698",
+      "expected": "0.151968339204231607592665697751066141271240964655247384246698",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "_exact_trace_engine 2-row Hoefsmit vs habiro-coefficients-deuteron.witness.json"
+    },
+    {
+      "name": "exact_trace_vs_habiro_extract_tritium",
+      "computed": "0.0291440423609720653572542187918698440658388035647367465940865",
+      "expected": "0.0291440423609720653572542187918698440658388035647367465940865",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "_exact_trace_engine 2-row Hoefsmit vs habiro-coefficients-tritium.witness.json"
+    },
+    {
+      "name": "exact_trace_vs_habiro_extract_helium-3",
+      "computed": "0.0585962536544363802189567154521302568308771072841734686810084",
+      "expected": "0.0585962536544363802189567154521302568308771072841734686810084",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "_exact_trace_engine 2-row Hoefsmit vs habiro-coefficients-helium-3.witness.json"
+    },
+    {
+      "name": "exact_trace_vs_habiro_extract_helium-4",
+      "computed": "0.0112374176597674215641995493744106072696626960812597953965263",
+      "expected": "0.0112374176597674215641995493744106072696626960812597953965263",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "_exact_trace_engine 2-row Hoefsmit vs habiro-coefficients-helium-4.witness.json"
+    },
+    {
+      "name": "certified_interval_prunes_3_1_vs_4_1_at_N2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Interval pruner separates 3_1 and 4_1 at N=2 without full fold expansion"
+    },
+    {
+      "name": "weyl_horn_candidate_kite_prunes_over_95pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "QOU.PreTranscription.FoldedWalkJetCutoff.fusion_zero_of_checkAdmissible_false"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 33625,
+  "computation": "folded-walk-jet-engine",
+  "scriptFile": "folded_walk_jet_engine.py",
+  "scriptHash": "992d141f15a8",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke/folded_walk_jet_engine.py"
+    ],
+    "reproduce": "python3 -u computations/hecke/folded_walk_jet_engine.py"
+  },
+  "description": "Compute Accelerator 4 (qou-ca4f): 85-dps validation & benchmark of the exact-int (perm_u64, m) folded-walk jet DP in Z[h_A]/(h_A^{N+1}), square-root-free Z[z, h_A] parabolic / meet-in-the-middle trace pairing, sound all-n Hoefsmit Cauchy interval enclosure [l_N, u_N] (including S_12 ^4He 3.8823 and S_18 ^6Li 1010.43 regressions refuting C_tr = 1), 85-dps cross-checks against _exact_trace_engine.py & _habiro_coefficient_extract.py, and Z-linear Weyl-chamber CandidateKite pre-filtering.",
+  "contentBlock": "thm:folded-walk-jet-cutoff-and-interval-pruner",
+  "parameters": {
+    "working_dps": 85,
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h_A": "0.209060298795639315430846213129674943859757495263024555381696",
+    "markov_z": "0.612688037146465251595829863945899248026308391545064759724287",
+    "damping_factor_1_minus_q_inv_sq": "0.188346245634241941867785177858247875081467462203493692447336"
+  },
+  "data": {
+    "lean_theorem": "qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner",
+    "damping_and_refactor_residuals": {
+      "damping_ratio_residual": "8.04305873354379518459211277104951401345059309567909816747876e-87",
+      "term_refactor_residual": "5.65527567202298098916632929214418954070744827039936589900850e-88"
+    },
+    "unit_trace_bound_refutation": {
+      "S12_w0_length": 66,
+      "S12_trivial_sector_w_12_q0_66": "3.88230587872064473951800280387328249664652805679921504502882",
+      "S12_full_tr_M_w0": "4.27737058825480536131664536160979648395597136302110071370459",
+      "S12_coxeter_cap_q0_66": "978.956825640096871430551377399727630523736170749150549974898",
+      "S18_w0_length": 153,
+      "S18_trivial_sector_w_18_q0_153": "1010.42907811573531415015810879143615465498442222275689003614",
+      "S18_coxeter_cap_q0_153": "8573016.47068282552677026868058568773787667878695538978727243"
+    },
+    "braid_benchmarks": {
+      "trefoil_3_1": {
+        "n_strands": 2,
+        "word_length": 3,
+        "L_fold": 3,
+        "full_surviving_states": 3,
+        "tr_M_hoefsmit_85dps": "0.848526607059009556201749746812107080366428963274176888887558",
+        "tr_M_folded_dp_full_85dps": "0.848526607059009556201749746812107080366428963274176888887558",
+        "abs_diff_full": "1.60861174670875903691842255420990280269011861913581963349575e-86",
+        "hoefsmit_elapsed_us": 112,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.848526607059009556201749746812107080366428963274176888887558",
+            "lo_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "hi_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "half_width_tight": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "half_width_refactored": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "actual_abs_err": "1.60861174670875903691842255420990280269011861913581963349575e-86",
+            "surviving_states": 3,
+            "dp_elapsed_us": 64,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.848526607059009556201749746812107080366428963274176888887558",
+            "lo_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "hi_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "half_width_tight": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "half_width_refactored": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "actual_abs_err": "1.60861174670875903691842255420990280269011861913581963349575e-86",
+            "surviving_states": 3,
+            "dp_elapsed_us": 66,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.848526607059009556201749746812107080366428963274176888887558",
+            "lo_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "hi_tight": "0.848526607059009556201749746812107080366428963274176888887558",
+            "half_width_tight": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "half_width_refactored": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "actual_abs_err": "1.60861174670875903691842255420990280269011861913581963349575e-86",
+            "surviving_states": 3,
+            "dp_elapsed_us": 64,
+            "encloses_exact": true
+          }
+        }
+      },
+      "figure_eight_4_1": {
+        "n_strands": 3,
+        "word_length": 4,
+        "L_fold": 4,
+        "full_surviving_states": 5,
+        "tr_M_hoefsmit_85dps": "0.280195642272694981433122577576207620617335966338982702405810",
+        "tr_M_folded_dp_full_85dps": "0.280195642272694981433122577576207620617335966338982702405810",
+        "abs_diff_full": "1.20645881003156927768881691565742710201758896435186472512181e-86",
+        "hoefsmit_elapsed_us": 241,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.274597368911764186258619014796918178130486731846662551829987",
+            "lo_tight": "0.264455235959468100653137194769305217977283028881013050711895",
+            "hi_tight": "0.284739501864060271864100834824531138283690434812312052948079",
+            "half_width_tight": "0.0101421329522960856054818200276129601532037029656495011180918",
+            "half_width_refactored": "0.0101421329522960856054818200276129601532037029656495011180918",
+            "actual_abs_err": "0.00559827336093079517450356277928944248684923449232015057582298",
+            "surviving_states": 4,
+            "dp_elapsed_us": 89,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.280195642272694981433122577576207620617335966338982702405810",
+            "lo_tight": "0.280195642272694981433122577576207620617335966338982702405810",
+            "hi_tight": "0.280195642272694981433122577576207620617335966338982702405810",
+            "half_width_tight": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "half_width_refactored": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "actual_abs_err": "1.20645881003156927768881691565742710201758896435186472512181e-86",
+            "surviving_states": 5,
+            "dp_elapsed_us": 83,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.280195642272694981433122577576207620617335966338982702405810",
+            "lo_tight": "0.280195642272694981433122577576207620617335966338982702405810",
+            "hi_tight": "0.280195642272694981433122577576207620617335966338982702405810",
+            "half_width_tight": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "half_width_refactored": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+            "actual_abs_err": "1.20645881003156927768881691565742710201758896435186472512181e-86",
+            "surviving_states": 5,
+            "dp_elapsed_us": 83,
+            "encloses_exact": true
+          }
+        }
+      },
+      "borromean_V3": {
+        "n_strands": 3,
+        "word_length": 6,
+        "L_fold": 6,
+        "full_surviving_states": 8,
+        "tr_M_hoefsmit_85dps": "0.998562163836787265951213135146650202094025880059411079206022",
+        "tr_M_folded_dp_full_85dps": "0.998562163836787265951213135146650202094025880059411079206022",
+        "abs_diff_full": "0.0",
+        "hoefsmit_elapsed_us": 211,
+        "jets": {
+          "N=2": {
+            "T_le_N": "1.00000000000000000000000000000000000000000000000000000000000",
+            "lo_tight": "0.862832793668272824904605475951876866747439950761647371794191",
+            "hi_tight": "1.13716720633172717509539452404812313325256004923835262820581",
+            "half_width_tight": "0.137167206331727175095394524048123133252560049238352628205809",
+            "half_width_refactored": "0.137167206331727175095394524048123133252560049238352628205809",
+            "actual_abs_err": "0.00143783616321273404878686485334979790597411994058892079397755",
+            "surviving_states": 3,
+            "dp_elapsed_us": 115,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "1.00000000000000000000000000000000000000000000000000000000000",
+            "lo_tight": "0.987789191611892816578744237714852364599415429316565973999090",
+            "hi_tight": "1.01221080838810718342125576228514763540058457068343402600091",
+            "half_width_tight": "0.0122108083881071834212557622851476354005845706834340260009105",
+            "half_width_refactored": "0.0122108083881071834212557622851476354005845706834340260009105",
+            "actual_abs_err": "0.00143783616321273404878686485334979790597411994058892079397755",
+            "surviving_states": 5,
+            "dp_elapsed_us": 115,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.998806843139722170026094580233402942085030192911271838241312",
+            "lo_tight": "0.998363568961944554414499098691678254844414846677049607752392",
+            "hi_tight": "0.999250117317499785637690061775127629325645539145494068730232",
+            "half_width_tight": "0.000443274177777615611595481541724687240615346234222230488920216",
+            "half_width_refactored": "0.000443274177777615611595481541724687240615346234222230488920216",
+            "actual_abs_err": "0.000244679302934904074881445086752739991004312851860759035289681",
+            "surviving_states": 7,
+            "dp_elapsed_us": 113,
+            "encloses_exact": true
+          }
+        }
+      },
+      "nuclear_pure_A2_pn": {
+        "n_strands": 6,
+        "word_length": 21,
+        "L_fold": 21,
+        "full_surviving_states": 66,
+        "tr_M_hoefsmit_85dps": "0.0635414498675112440181439319526804709661117974391156330879117",
+        "tr_M_folded_dp_full_85dps": "0.0635414498675112440181439319526804709661117974391156330879117",
+        "abs_diff_full": "2.91560879090962575441464087950544882987583999718367308571105e-86",
+        "hoefsmit_elapsed_us": 7240,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.0676657088150937334017103403877236934079058506832183710837299",
+            "lo_tight": "-90.5037468435992972242094229662836703383669510815614582044069",
+            "hi_tight": "90.6390782612294846910128436470591177251827627829278949465743",
+            "half_width_tight": "90.5714125524143909576111333066713940317748569322446765754906",
+            "half_width_refactored": "111.967590286093109802709975584579473289209693320162482290287",
+            "actual_abs_err": "0.00412425894758248938356640843504322244179405324410273799581826",
+            "surviving_states": 11,
+            "dp_elapsed_us": 483,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.0634190696782403519836745091341042655077230538739254122598065",
+            "lo_tight": "-54.8445031112604327467639345923745905010991184877644460296811",
+            "hi_tight": "54.9713412506169134507312836106427990321145645955122968542007",
+            "half_width_tight": "54.9079221809386730987476091015086947666068415416383714419409",
+            "half_width_refactored": "63.1959185164834533247872957507179697097620326845781757376662",
+            "actual_abs_err": "0.000122380189270892034469422818576205458388743565190220828105217",
+            "surviving_states": 23,
+            "dp_elapsed_us": 566,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.0634477014729710735175268264351442658889643687306313964756035",
+            "lo_tight": "-26.8851496551302544988296605942314048882657169023000890885548",
+            "hi_tight": "27.0120450580761966458647142471016934200436456397613518815060",
+            "half_width_tight": "26.9485973566032255723471874206665491541546812710307204850304",
+            "half_width_refactored": "28.7485637498152393573418107070401767733826033086602342841401",
+            "actual_abs_err": "0.0000937483945401705006171055175362050771474287084842366123081588",
+            "surviving_states": 36,
+            "dp_elapsed_us": 659,
+            "encloses_exact": true
+          }
+        }
+      },
+      "nuclear_pure_A3_pnn": {
+        "n_strands": 9,
+        "word_length": 32,
+        "L_fold": 28,
+        "full_surviving_states": 904,
+        "tr_M_hoefsmit_85dps": "0.00546186351038177758367641946380737777172236352690417498776348",
+        "tr_M_folded_dp_full_85dps": "0.00546186351038177758367641946380737777172236352690417498776348",
+        "abs_diff_full": "1.10592057586227183788141550601930817684945655065587599802833e-86",
+        "hoefsmit_elapsed_us": 124747,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.00147464285238686548492414345912624734893090351968986186970582",
+            "lo_tight": "-2980.83601512684419924225276947078108420881360069476074567207",
+            "hi_tight": "2980.83896441254897297322261775769933670351146250180012539581",
+            "half_width_tight": "2980.83748976969658610773769361424021045616253159828043553394",
+            "half_width_refactored": "2980.83748976969658610773769361424021045616253159828043553394",
+            "actual_abs_err": "0.00398722065799491209875227600468113042279146000721431311805766",
+            "surviving_states": 35,
+            "dp_elapsed_us": 945,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.00485430937409682898577502696105986974994397276391914336584690",
+            "lo_tight": "-2363.83717816807782615467495120559593664658397472678171093877",
+            "hi_tight": "2363.84688678682601981264650125951805638608386267230954922550",
+            "half_width_tight": "2363.84203247745192298366072623255699651633391869954563008213",
+            "half_width_refactored": "2363.84203247745192298366072623255699651633391869954563008213",
+            "actual_abs_err": "0.000607554136284948597901392502747508021778390762985031621916576",
+            "surviving_states": 90,
+            "dp_elapsed_us": 1349,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.00560811892723228640780984931259031869427922150539437128843855",
+            "lo_tight": "-1637.53156214367127271384517933252733980344827108241033393736",
+            "hi_tight": "1637.54277838152573728666079903115252044083682952542112267993",
+            "half_width_tight": "1637.53717026259850500025298918183993012214255030391572830865",
+            "half_width_refactored": "1637.53717026259850500025298918183993012214255030391572830865",
+            "actual_abs_err": "0.000146255416850508824133429848782940922556857978490196300675068",
+            "surviving_states": 184,
+            "dp_elapsed_us": 2023,
+            "encloses_exact": true
+          }
+        }
+      },
+      "nuclear_pure_A3_ppn": {
+        "n_strands": 9,
+        "word_length": 32,
+        "L_fold": 27,
+        "full_surviving_states": 472,
+        "tr_M_hoefsmit_85dps": "0.0189588295436281498579311105651110062850114789280428434688208",
+        "tr_M_folded_dp_full_85dps": "0.0189588295436281498579311105651110062850114789280428434688208",
+        "abs_diff_full": "1.93536100775897571629247713553378930948654896364778299654958e-86",
+        "hoefsmit_elapsed_us": 123086,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.0224302948356491200002534613415154764930286307685408009364837",
+            "lo_tight": "-2452.73983856359550318461210420796463532997148913663054978781",
+            "hi_tight": "2452.78469915326680142461261113064766628295754639816763138969",
+            "half_width_tight": "2452.76226885843115230461235766930615080646451776739909058875",
+            "half_width_refactored": "2452.76226885843115230461235766930615080646451776739909058875",
+            "actual_abs_err": "0.00347146529202097014232235077640447020801715184049795746766288",
+            "surviving_states": 18,
+            "dp_elapsed_us": 789,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.0187480385616440093079459006124981307222699970652440970014936",
+            "lo_tight": "-1901.85471966607963050594997660647649737232384339646348448120",
+            "hi_tight": "1901.89221574320291852456586840770149363376838339059397267520",
+            "half_width_tight": "1901.87346770464127451525792250708899550304611339352872857820",
+            "half_width_refactored": "1901.87346770464127451525792250708899550304611339352872857820",
+            "actual_abs_err": "0.000210790981984140549985209952612875562741481862798746467327225",
+            "surviving_states": 47,
+            "dp_elapsed_us": 1054,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.0187566919798710566568256537563075516460339806170653289520110",
+            "lo_tight": "-1279.30768625707275947282303652414663104209319221665746172912",
+            "hi_tight": "1279.34519964103250158613668783165924614538526017789159238702",
+            "half_width_tight": "1279.32644294905263052947986217790293859373922619727452705807",
+            "half_width_refactored": "1279.32644294905263052947986217790293859373922619727452705807",
+            "actual_abs_err": "0.000202137563757093201105456808803454638977498310977514516809771",
+            "surviving_states": 93,
+            "dp_elapsed_us": 1482,
+            "encloses_exact": true
+          }
+        }
+      },
+      "nuclear_pure_A4_ppnn": {
+        "n_strands": 12,
+        "word_length": 43,
+        "L_fold": 37,
+        "full_surviving_states": 6208,
+        "tr_M_hoefsmit_85dps": "0.00162965339160188115608458490785154346144363601842511855400230",
+        "tr_M_folded_dp_full_85dps": "0.00162965339160188115608458490785154346144363601842511855400230",
+        "abs_diff_full": "4.96407531210906109049044460088212193017653792623944340024080e-87",
+        "hoefsmit_elapsed_us": 2752073,
+        "jets": {
+          "N=2": {
+            "T_le_N": "0.000795794830649754543519102469585712739550789523004531130665660",
+            "lo_tight": "-49846.1124276665847483934781161712702898789581822012309663022",
+            "hi_tight": "49846.1140192562460479025651543762094613044372837802769753645",
+            "half_width_tight": "49846.1132234614153981480216352737398755916977329907539708333",
+            "half_width_refactored": "49846.1132234614153981480216352737398755916977329907539708333",
+            "actual_abs_err": "0.000833858560952126612565482438265830721892846495420587423336636",
+            "surviving_states": 46,
+            "dp_elapsed_us": 1421,
+            "encloses_exact": true
+          },
+          "N=3": {
+            "T_le_N": "0.00103861074441126292276226587882700122498600452050040991575581",
+            "lo_tight": "-45234.8514208087660303915266215030108876075016773162579500540",
+            "hi_tight": "45234.8534980302548529173721460347685416099516493252989508739",
+            "half_width_tight": "45234.8524594195104416544493837688897146087266633207784504639",
+            "half_width_refactored": "45234.8524594195104416544493837688897146087266633207784504639",
+            "actual_abs_err": "0.000591042647190618233322319029024542236457631497924708638246489",
+            "surviving_states": 146,
+            "dp_elapsed_us": 2375,
+            "encloses_exact": true
+          },
+          "N=4": {
+            "T_le_N": "0.00165955957634369607277778428809287644488734150809416347945872",
+            "lo_tight": "-37852.4847532038142754578800028635809990286659232901564124313",
+            "hi_tight": "37852.4880723229669628500255584321571847815556979731726007582",
+            "half_width_tight": "37852.4864127633906191539527806478690919051108106316645065947",
+            "half_width_refactored": "37852.4864127633906191539527806478690919051108106316645065947",
+            "actual_abs_err": "0.0000299061847418149166931993802413329834437054896690449254564285",
+            "surviving_states": 366,
+            "dp_elapsed_us": 4219,
+            "encloses_exact": true
+          }
+        }
+      }
+    },
+    "habiro_atomic_crosschecks_85dps": {
+      "deuteron": {
+        "n_strands": "6",
+        "word_length": "23",
+        "tr_M_exact_trace_engine": "0.151968339204231607592665697751066141271240964655247384246698",
+        "tr_M_habiro_closed_form": "0.151968339204231607592665697751066141271240964655247384246698",
+        "abs_diff": "1.40753527837016415730361973493366495235385379174384217930878e-86"
+      },
+      "tritium": {
+        "n_strands": "9",
+        "word_length": "35",
+        "tr_M_exact_trace_engine": "0.0291440423609720653572542187918698440658388035647367465940865",
+        "tr_M_habiro_closed_form": "0.0291440423609720653572542187918698440658388035647367465940865",
+        "abs_diff": "1.83984968529814314847544579637757633057682317063659370581077e-85"
+      },
+      "helium-3": {
+        "n_strands": "9",
+        "word_length": "35",
+        "tr_M_exact_trace_engine": "0.0585962536544363802189567154521302568308771072841734686810084",
+        "tr_M_habiro_closed_form": "0.0585962536544363802189567154521302568308771072841734686810084",
+        "abs_diff": "6.88686904059687462680699656021114637401707033817522780590369e-86"
+      },
+      "helium-4": {
+        "n_strands": "12",
+        "word_length": "47",
+        "tr_M_exact_trace_engine": "0.0112374176597674215641995493744106072696626960812597953965263",
+        "tr_M_habiro_closed_form": "0.0112374176597674215641995493744106072696626960812597953965263",
+        "abs_diff": "2.55618460375438740710318084004917367239976661822051338635184e-84"
+      }
+    },
+    "weyl_horn_candidate_kite_prefilter": {
+      "rank": "A_3 (4-row dominant partitions, box sum <= 8)",
+      "partitions_count": 53,
+      "total_candidate_triples": 148877,
+      "admissible_triples": 1418,
+      "rejected_triples": 147459,
+      "rejection_fraction": "147459/148877",
+      "elapsed_us": 119318
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "reference_blocks": [
+    "thm:folded-walk-jet-cutoff-and-interval-pruner",
+    "rem:complements-folded-alcove-walks-weyl-chambers"
+  ]
+}

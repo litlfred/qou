@@ -1,13 +1,13 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:sdp-regime-switch",
+  interprets: "rem:sdp-regime-switch",
   label: "rem:sdp-regime-switch-interpretation",
   title: "SDP regime switches: observed sign-flips and physical interpretation",
   uses: [
-    "prop:sdp-regime-switch",
+    "rem:sdp-regime-switch",
     "prop:q-heat-kernel-peter-weyl",
-    "prop:mass-coefficient-shadow-price",
+    "conj:mass-coefficient-shadow-price",
     "def:q-heat-equation",
   ],
   tags: [

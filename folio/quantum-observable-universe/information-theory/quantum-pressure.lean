@@ -1,8 +1,12 @@
 /-
-  Quantum pressure: P_q = P_bulk + P_boundary.
+  Proposed boundary term of the quantum pressure (rem:quantum-pressure-remark).
 
-  The boundary pressure P_boundary ∝ ℏ_q² / V_q arises from the
-  q-anomaly (d_q² ≠ 0) at the boundary of the region.
+  `boundaryPressure` is the ansatz P_boundary = ℏ_q² · b / V_q, with the
+  boundary pairing norm `b` a free parameter.  It is NOT derived from a
+  partition function and does NOT define P_q = -∂F_q/∂V_q.  For the free knot
+  gas the anomaly correction is zero: see
+  `QOU.Information.IdealGasSiteCounting.freeGas_anomaly_iff`.  The theorems
+  below are elementary properties of this expression only.
 
 **Ground ring**: archimedean specialisation over `ℝ` (AGENTS.md §7c).
 The proofs below use ordering, division, and positivity, so they live
@@ -26,10 +30,10 @@ noncomputable section
     The numerical substrate value `q₀ ≈ 1.1097` lives in `ℝ`. -/
 abbrev R_q := ℝ
 
-/-- **Boundary pressure correction** from the q-anomaly.
-    P_boundary = ℏ_q² · ⟨d_q K, d_q K⟩ / V_q.
-    This is parameterised by the boundary pairing norm (a non-negative real).
-    Label: def:quantum-pressure -/
+/-- **Proposed boundary pressure term** (ansatz, not derived).
+    P_boundary = ℏ_q² · b / V_q, where `b` stands in for the boundary pairing
+    ⟨d_q K, d_q K⟩ and is a free parameter.
+    Label: rem:quantum-pressure-remark -/
 noncomputable def boundaryPressure {M : Type*} (sp : ArchimedeanAetherField M)
     (p : M) (V_q : R_q) (boundaryNorm : R_q) : R_q :=
   (quantumPlanckConstant sp p) ^ 2 * boundaryNorm / V_q

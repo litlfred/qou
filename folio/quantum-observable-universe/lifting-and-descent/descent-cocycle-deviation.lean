@@ -16,7 +16,7 @@ This sibling extracts the cocycle-deviation statement: for any
 twisted-condition (the Peiffer-like identity that makes the
 deviation a 2-cocycle when twisted by the level-`n` two-morphisms).
 
-LaTeX label: `lem:descent-cocycle-deviation`
+LaTeX label: `rem:descent-cocycle-deviation`
 
 **Ground ring (AGENTS.md §7c).**  `TwistedTwoCocycle` is declared
 under `variable (R : Type*) [GroupWithZero R]`, so its real arity is

@@ -55,26 +55,21 @@ theorem mirror_disp (Z : ℕ) (S : R) :
 
 /-- **Conjecture (no instance).** The nuclear charge sits on the packed FCC sites, nearest-neighbour
 spacing `(3/2)·λ̄_π`, each charge smeared at the two-strand range `λ̄_π/2`, and the mirror
-displacement is the isospin-averaged site sum: `A(A−1)·ΔE_C = 2Z·S(A)`. -/
-class SitePackedCharge (R : Type*) [CommRing R] where
-  /-- the pion length `λ̄_π` (CAL-3) -/
-  lamPi : R
-  /-- nearest-neighbour site spacing -/
-  d : R
-  /-- smearing range of one site charge -/
-  a : R
-  /-- site-pair repulsion sum of the `A`-site packed cluster at spacing `d`, range `a` -/
-  pairSum : ℕ → R
-  /-- mirror displacement of the pair `(Z, Z+1)` at mass number `A` -/
-  mirror : ℕ → ℕ → R
+displacement is the isospin-averaged site sum: `A(A−1)·ΔE_C = 2Z·S(A)`. The lengths, the pair
+sum and the displacement are parameters, so an instance is a claim about them, not a choice of
+them (2026-12-07, issue #12798). The spacing law follows from the range and the mean-separation
+Reading (`QOU.Nuclear.SiteSpacingPairDensityMean.two_spacing_eq`). -/
+class SitePackedCharge (R : Type*) [CommRing R] (lamPi d a : R) (pairSum : ℕ → R)
+    (mirror : ℕ → ℕ → R) : Prop where
   spacing : 2 * d = 3 * lamPi
   range : 2 * a = lamPi
   mirror_eq : ∀ A Z : ℕ, (A * (A - 1 : R)) * mirror A Z = 2 * Z * pairSum A
 
 /-- Under the conjecture, `A(A−1)` times the displacement is the difference of the site energies. -/
-theorem SitePackedCharge.mirror_eq_diff [h : SitePackedCharge R] (A Z : ℕ) :
-    (A * (A - 1 : R)) * h.mirror A Z =
-      siteEnergyNum (Z + 1) (h.pairSum A) - siteEnergyNum Z (h.pairSum A) := by
+theorem SitePackedCharge.mirror_eq_diff {lamPi d a : R} {pairSum : ℕ → R} {mirror : ℕ → ℕ → R}
+    [h : SitePackedCharge R lamPi d a pairSum mirror] (A Z : ℕ) :
+    (A * (A - 1 : R)) * mirror A Z =
+      siteEnergyNum (Z + 1) (pairSum A) - siteEnergyNum Z (pairSum A) := by
   rw [h.mirror_eq, mirror_disp]
 
 end QOU.Nuclear.CoulombSiteSum

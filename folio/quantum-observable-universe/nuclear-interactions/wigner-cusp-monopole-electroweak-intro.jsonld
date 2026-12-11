@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-wigner-cusp-monopole-electroweak-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:wigner-cusp-monopole-electroweak-intro",
+  "kind": "prose",
+  "text": "wigner-cusp-monopole-electroweak-intro.md",
+  "provenance": "authored"
+}

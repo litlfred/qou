@@ -1,6 +1,4 @@
-The conclusion is the hypothesis, quantified over all levels $n$ and all triples $(i, j, k)$ for which it is assumed, so it holds. $\square$
-
-The hypothesis is satisfied in particular when the transition functions are related by $g_{ij}^{(n+1)} = a_{ij}^{(n)} \cdot g_{ij}^{(n)}$ with all factors in the abelian sheaf $\mathcal{O}_M^{\times}$ and $g_{ijk}^{(n)} := g_{ij}^{(n)} g_{jk}^{(n)} (g_{ik}^{(n)})^{-1}$. Then, on $U_i \cap U_j \cap U_k$,
+The recursion of the [cocycle deviation remark](#rem:descent-cocycle-deviation) holds whenever passing from level $n$ to level $n+1$ multiplies each transition function by the $2$-morphism data, $g_{ij}^{(n+1)} = a_{ij}^{(n)} \cdot g_{ij}^{(n)}$, with all factors in the abelian sheaf $\mathcal{O}_M^{\times}$, and the deviation is defined by $g_{ijk}^{(n)} := g_{ij}^{(n)} g_{jk}^{(n)} (g_{ik}^{(n)})^{-1}$. Then, on $U_i \cap U_j \cap U_k$,
 
 ```tex
 \begin{align*}
@@ -13,4 +11,4 @@ The hypothesis is satisfied in particular when the transition functions are rela
 \end{align*}
 ```
 
-where the last step uses only commutativity of $\mathcal{O}_M^{\times}$.
+where the last step only regroups factors, which is allowed because $\mathcal{O}_M^{\times}$ is commutative. The same computation goes through when the $g_{ij}^{(n)}$ take values in a nonabelian group and only the $a_{ij}^{(n)}$ are central. The prefactor $a_{ij}^{(n)} a_{jk}^{(n)} (a_{ik}^{(n)})^{-1}$ is the Čech coboundary of the $1$-cochain $a^{(n)}$, so the recursion changes the deviation by a coboundary and leaves its cohomology class unchanged; this is how the recursion is used in the [descent condition](#prop:descent-condition).

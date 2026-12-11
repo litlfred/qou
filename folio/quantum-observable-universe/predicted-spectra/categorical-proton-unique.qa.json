@@ -1243,6 +1243,43 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Same tautology (sibling `.lean:65`, class `ProtonSameHeckeNF`). Proof false step (prf:2): \"the three position assignments … produce Hecke elements related by S₃-conjugation. They therefore reduce to the same normal form.\" Conjugate elements are different elements and have different normal forms; counterexample: σ₁ = (σ₀σ₁)σ₀(σ₀σ₁)⁻¹ in B₃ ⊂ H₃(q), yet NF(σ₀)=σ₀ ≠ σ₁=NF(σ₁). Conjugation preserves the Markov trace, not the normal form. \"Minimizing | tr_M | uniquely selects L₋\" is asserted, not shown"
+      },
+      {
+        "field_hash": {
+          "md": "0a45755d9278",
+          "ts": "e30b1220bea7",
+          "lean": "d74e499c346d",
+          "lean_statement": "447b4d97d14d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:34.823Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added."
+      },
+      {
+        "field_hash": {
+          "md": "56f1d8731483",
+          "ts": "751546fea15a",
+          "lean": "fa31b8c1f897",
+          "lean_statement": "7e6fd2ff3914"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:55.370Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref CategoricalProton.unique_normal_form (categorical-proton-unique.lean, sorry-free after building QOU.MassTheory.BorromeanNormalForm) proves: any normal-form coordinate vector evaluating to (s1(s2-c))^3 in every Hecke-relation algebra equals borromeanPow c 3, and generators s1 != s2 though conjugate. The md headline (md:1-5) is that the labelled triple (u,u,d) and the Borromean pattern determine the particle up to braid isotopy; the Lean has no quark labels (the proton and neutron decls are identical), no closure, no isotopy (the docstring says so), and the 'normal form depends on the positions' claim is shown only for s1 vs s2, not for the three placed Borromean words. The Lean proves the subsidiary normal-form uniqueness only.",
+        "notes": "Owner decision (statement change): either restate the proposition as the normal-form uniqueness of the fixed Borromean word plus a cited isotopy symmetry of the Borromean rings (provedIn), or formalise the labelled closure and S_3 isotopy. Without a statement change: add a Lean lemma that the three placements give distinct coordinate vectors, and say in the md that the proton and neutron share one underlying word so the uniqueness is about the word, not the labels. Notation drift: md sigma_0, sigma_1 vs Lean s1, s2."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2478,6 +2515,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:59.552Z",
+  "updated_at": "2026-12-07T23:35:55.370Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

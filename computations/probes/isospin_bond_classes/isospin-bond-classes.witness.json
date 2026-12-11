@@ -9,14 +9,14 @@
   "w_tet": "3.393058904220171",
   "w_hinge": "0.36037717121410784"
  },
- "free_np_piece_MeV": "-0.4569",
+ "free_np_piece_MeV": "0.16601",
  "fits": {
   "need": {
-   "mean": "15.895",
-   "slope_vs_(N-Z-1)/A": "56.34",
-   "intercept": "4.704",
-   "r": "0.798",
-   "asymmetry_coefficient_a=slope/4": "14.08"
+   "mean": "13.794",
+   "slope_vs_(N-Z-1)/A": "55.68",
+   "intercept": "2.733",
+   "r": "0.819",
+   "asymmetry_coefficient_a=slope/4": "13.92"
   },
   "production": {
    "mean": "7.646",
@@ -33,18 +33,18 @@
    "asymmetry_coefficient_a=slope/4": "4.14"
   },
   "production+pauli": {
-   "mean": "14.057",
-   "slope_vs_(N-Z-1)/A": "36.78",
-   "intercept": "6.751",
-   "r": "0.557",
-   "asymmetry_coefficient_a=slope/4": "9.2"
+   "mean": "16.956",
+   "slope_vs_(N-Z-1)/A": "51.01",
+   "intercept": "6.822",
+   "r": "0.664",
+   "asymmetry_coefficient_a=slope/4": "12.75"
   },
   "exchangeable+pauli": {
-   "mean": "10.059",
-   "slope_vs_(N-Z-1)/A": "46.97",
-   "intercept": "0.728",
-   "r": "0.974",
-   "asymmetry_coefficient_a=slope/4": "11.74"
+   "mean": "12.958",
+   "slope_vs_(N-Z-1)/A": "61.21",
+   "intercept": "0.8",
+   "r": "0.959",
+   "asymmetry_coefficient_a=slope/4": "15.3"
   },
   "pn_edges_only": {
    "mean": "0.642",
@@ -54,20 +54,20 @@
    "asymmetry_coefficient_a=slope/4": "0.18"
   },
   "pauli_only": {
-   "mean": "6.411",
-   "slope_vs_(N-Z-1)/A": "30.43",
-   "intercept": "0.367",
-   "r": "0.954",
-   "asymmetry_coefficient_a=slope/4": "7.61"
+   "mean": "9.31",
+   "slope_vs_(N-Z-1)/A": "44.66",
+   "intercept": "0.439",
+   "r": "0.933",
+   "asymmetry_coefficient_a=slope/4": "11.16"
   }
  },
  "bands": {
   "A_2_16": {
    "n": 27,
-   "need": "16.003",
+   "need": "15.576",
    "prod": "4.741",
    "mix": "3.852",
-   "pauli": "8.234",
+   "pauli": "11.392",
    "de": "0.609",
    "df": "3.133",
    "dt": "0.923",
@@ -75,10 +75,10 @@
   },
   "A_17_56": {
    "n": 175,
-   "need": "14.161",
+   "need": "13.161",
    "prod": "6.302",
    "mix": "3.136",
-   "pauli": "6.092",
+   "pauli": "8.862",
    "de": "0.579",
    "df": "3.575",
    "dt": "1.829",
@@ -86,10 +86,10 @@
   },
   "A_57_150": {
    "n": 514,
-   "need": "15.478",
+   "need": "13.445",
    "prod": "7.55",
    "mix": "3.543",
-   "pauli": "6.159",
+   "pauli": "8.959",
    "de": "0.626",
    "df": "4.092",
    "dt": "2.327",
@@ -97,10 +97,10 @@
   },
   "A_151_300": {
    "n": 293,
-   "need": "17.652",
+   "need": "14.62",
    "prod": "8.886",
    "mix": "4.119",
-   "pauli": "6.875",
+   "pauli": "10.001",
    "de": "0.71",
    "df": "5.219",
    "dt": "2.382",
@@ -108,10 +108,10 @@
   },
   "A_2_300": {
    "n": 1009,
-   "need": "15.895",
+   "need": "13.794",
    "prod": "7.646",
    "mix": "3.648",
-   "pauli": "6.411",
+   "pauli": "9.31",
    "de": "0.642",
    "df": "4.304",
    "dt": "2.219",
@@ -120,24 +120,24 @@
  },
  "qbeta_scores": {
   "production": {
-   "median_abs_pct": "175.9",
-   "exothermic": 251,
-   "mean_dQ_MeV": "-8.706"
+   "median_abs_pct": "124.7",
+   "exothermic": 401,
+   "mean_dQ_MeV": "-5.982"
   },
   "exchangeable": {
-   "median_abs_pct": "276.8",
-   "exothermic": 58,
-   "mean_dQ_MeV": "-12.703"
+   "median_abs_pct": "212.8",
+   "exothermic": 98,
+   "mean_dQ_MeV": "-9.98"
   },
   "production+pauli": {
-   "median_abs_pct": "68.2",
-   "exothermic": 732,
-   "mean_dQ_MeV": "-2.295"
+   "median_abs_pct": "72.9",
+   "exothermic": 1005,
+   "mean_dQ_MeV": "3.328"
   },
   "exchangeable+pauli": {
-   "median_abs_pct": "138.6",
-   "exothermic": 355,
-   "mean_dQ_MeV": "-6.293"
+   "median_abs_pct": "24.7",
+   "exothermic": 970,
+   "mean_dQ_MeV": "-0.67"
   }
  },
  "local_search": [

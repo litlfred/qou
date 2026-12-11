@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-reidemeister-action-table",
+  "@id": "papers/quantum-observable-universe/blocks/rem-reidemeister-action-table",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:reidemeister-action-table",
-  "kind": "proposition",
-  "title": "Reidemeister moves on the categorical action: complete accounting",
+  "label": "rem:reidemeister-action-table",
+  "kind": "remark",
+  "title": "Reidemeister moves on the categorical action: an accounting table",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],

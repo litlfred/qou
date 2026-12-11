@@ -5,7 +5,7 @@ export default proposition({
   title:
     "A photon collision on a three-site crystal preserves a hidden $q$-tower invariant",
   lean: {
-    ref: "qou:QOU.Observations.CrystalPhotonCollision.hidden_collision_invariant",
+    ref: "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
     validation: "not_checked",
   },
   uses: [

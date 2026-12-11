@@ -15,9 +15,9 @@
   "title": "The algebraic filter",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-weight-space-decomposition",
-    "papers/quantum-observable-universe/blocks/prop-algebraic-filter-classification"
+    "papers/quantum-observable-universe/blocks/def-algebraic-filter-classification"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-algebraic-filter-classification",
+  "interprets": "papers/quantum-observable-universe/blocks/def-algebraic-filter-classification",
   "tags": [
     "fermion",
     "boson",

@@ -74,4 +74,19 @@ theorem not_inner_of_moves_central (φ : A ≃ₐ[R] A) {z : A} (hz : ∀ a : A,
   rintro ⟨u, hu⟩
   exact hmove (by rw [hu]; exact conj_central hz u)
 
+/-- **Block rigidity** (`prop:block-rigidity`), items 1–3 collected, for a central idempotent `z`
+of an `R`-algebra `A`: every derivation kills `z` and so maps `zA` into itself; every automorphism
+sends `z` to a central idempotent; every inner automorphism fixes every central element, so an
+automorphism moving one is not inner. -/
+theorem block_rigidity {z : A} (hz : IsCentralIdempotent z) :
+    (∀ D : A →ₗ[R] A, IsDerivation D → D z = 0 ∧ ∀ a : A, D (z * a) = z * D a) ∧
+    (∀ φ : A ≃ₐ[R] A, IsCentralIdempotent (φ z)) ∧
+    (∀ u : Aˣ, (u : A) * z * ((u⁻¹ : Aˣ) : A) = z) ∧
+    (∀ φ : A ≃ₐ[R] A, φ z ≠ z →
+      ¬ ∃ u : Aˣ, ∀ x : A, φ x = (u : A) * x * ((u⁻¹ : Aˣ) : A)) :=
+  ⟨fun _ hD => ⟨derivation_centralIdempotent_eq_zero hD hz, derivation_mul_centralIdempotent hD hz⟩,
+   fun φ => algEquiv_centralIdempotent φ hz,
+   fun u => conj_central hz.2 u,
+   fun φ hmove => not_inner_of_moves_central φ hz.2 hmove⟩
+
 end QOU.Information

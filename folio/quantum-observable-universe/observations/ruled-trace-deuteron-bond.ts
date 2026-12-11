@@ -11,4 +11,12 @@ export default conjecture({
   title: "The ruled-trace deuteron bond",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond" },
   tags: ["binding", "deuteron", "tower-unit"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `RuledTraceBond` and theorem `binding_eq_ruled` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean). | Lean: class `RuledTraceDeuteronBond` and theorem `tower_unit_over_U1` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean). | A second Lean form of this conjecture (`QOU.Observations.ConditionalRowConjectures`) was moved to the Recycle Bin by the owner's card tap of 2026-12-04 (\"Keep tapped forms, bin the others\")." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-9i35: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

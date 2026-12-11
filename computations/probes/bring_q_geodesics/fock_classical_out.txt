@@ -1,0 +1,2 @@
+Fricke x^2+y^2+z^2-xyz-2 = -(u**4*v**4*w**4 + 1)/(u**2*v**2*w**2)
+equals -(m^2 + m^-2) ? True

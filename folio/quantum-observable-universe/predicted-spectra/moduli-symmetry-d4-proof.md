@@ -1,63 +1,17 @@
-The dihedral relations hold by inspection. The orbit of $\varphi$ under $\langle \sigma \rangle$ is the set $\{\sigma^k \varphi : k = 0, 1, 2, 3\} = \{\varphi, i\varphi, -\varphi, -i\varphi\}$. Acting by $\tau$ yields the reciprocals $\{1/\varphi, -i/\varphi, -1/\varphi, i/\varphi\}$. This generates the full octet $G_8$. Since $|D_4| = 8$ and $|G_8| = 8$, the action is transitive, and the stabilizer of each element is trivial.
+The two maps are a quarter-turn and an inversion of the punctured plane, and a rotation together with a reflection-like map that reverses it is the standard picture of a dihedral group. Checking the defining relations and tracing the orbit of $\varphi$ shows that no relation beyond the dihedral ones holds, which makes the action faithful.
 
-For the polynomial, $P(z/i) = P(-iz) = z^4 + 3z^2 + 1$. The product is a difference of squares:
+**The relations.** The map $\sigma(q) = iq$ satisfies $\sigma^4(q) = i^4 q = q$, and $\sigma^k \neq \mathrm{id}$ for $k = 1, 2, 3$, so $\sigma$ has order $4$. The map $\tau(q) = q^{-1}$ is an involution. Their composite is $\sigma\tau(q) = i/q$, and applying it twice gives $i/(i/q) = q$, so $(\sigma\tau)^2 = \mathrm{id}$. These are the defining relations of $D_4$, so $\sigma$ and $\tau$ define an action of $D_4$ on $\mathbb{C}^\times$. The relation $(\sigma\tau)^2 = 1$ is equivalent to $\tau\sigma\tau = \sigma^{-1}$, as the computation in the statement confirms.
 
-$$
-  (z^4 - 3z^2 + 1)(z^4 + 3z^2 + 1)
-   =  (z^4 + 1)^2 - (3z^2)^2
-   =  z^8 - 7z^4 + 1.
-$$
+**Faithfulness and the golden octet.** The rotations $\sigma^k$ move $\varphi$ to $\varphi, i\varphi, -\varphi, -i\varphi$, and composing with $\tau$ gives the reciprocals $1/\varphi, -i/\varphi, -1/\varphi, i/\varphi$. These eight numbers are distinct because $\varphi \neq \pm 1$ and $\varphi$ is real. So the orbit of $\varphi$ has eight points. The group acting is a quotient of $D_4$, of order at most $8$, and an orbit of size $8$ forces the acting group to have order $8$. Hence the action is faithful, it is free on the orbit of $\varphi$, and that orbit is the golden octet $G_8$. Its real points are the [golden quartet](#prop:golden-quartet-galois) $\{\pm\varphi, \pm 1/\varphi\}$, and its imaginary points are their quarter-turns.
 
-**Real subgroup.**
-The subgroup of $D_4$ preserving the real axis $\mathbb{R}^\times \subset \mathbb{C}^\times$ is
+**The octic.** The golden quartet is the root set of $P(z) = z^4 - 3z^2 + 1$. The quarter-turn sends a root $z$ to $iz$, and $P(z/i) = z^4 + 3z^2 + 1$, so the rotated quartet is the root set of that quartic. The product is a difference of squares,
 
 $$
-  D_4^{\mathbb{R}}
-   =  \langle\,\sigma^2,\,\tau\,\rangle
-   =  \langle\,-1,\;q \mapsto q^{-1}\,\rangle
-   \cong  \mathbb{Z}/2 \times \mathbb{Z}/2.
+  (z^4 - 3z^2 + 1)(z^4 + 3z^2 + 1) = (z^4 + 1)^2 - (3z^2)^2 = z^8 - 7z^4 + 1,
 $$
 
-Its orbit through $\varphi$ is the real golden quartet $Q$. The full $D_4$ extends this orbit via imaginary $\sigma$-rotations.
+whose eight roots are $G_8$.
 
-**Möbius lifts to $\mathrm{GL}_2(\mathbb{Z}[i])$.**
-The baryon integration-limit Möbius matrix
+**The real subgroup.** The elements of $D_4$ that map the real axis to itself are those built from $\sigma^2(q) = -q$ and $\tau$. They form $\langle \sigma^2, \tau \rangle \cong \mathbb{Z}/2 \times \mathbb{Z}/2$, and its orbit through $\varphi$ is the real quartet. The remaining elements of $D_4$ carry it onto the imaginary axis.
 
-$$
-  M  =  \begin{pmatrix} -1 & 4 \\ 4 & 3 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})
-$$
-
-acts on $\mathbb{CP}^1(\mathbb{C})$, fixing the real golden pair $\{1/\varphi, -\varphi\}$. Under conjugation by $S = \mathrm{diag}(i, 1) \in \mathrm{GL}_2(\mathbb{Z}[i])$, which realises $\sigma\colon q \mapsto iq$, the conjugate is
-
-$$
-  M^\sigma  :=  S^{-1} M S
-   =  \begin{pmatrix} -1 & -4i \\ 4i & 3 \end{pmatrix}
-   \in  \mathrm{GL}_2(\mathbb{Z}[i]).
-$$
-
-This matrix fixes the $i$-rotated golden pair $\{i/\varphi, -i\varphi\}$. Its bar conjugate fixes $\{i\varphi, -i/\varphi\}$. The four matrices
-
-$$
-  \{\,M,\;M',\;M^\sigma,\;M'^\sigma\,\}
-$$
-
-fix the full golden octet $G_8$. Each matrix fixes exactly one coset of $G_8$. Thus $\mathbb{Z}[i]$ is the natural ring of definition for the Möbius family. The four transformations form a $D_4$-equivariant family on $\mathrm{GL}_2(\mathbb{Z}[i])$, with $M, M' \in \mathrm{GL}_2(\mathbb{Z})$ as the real-axis elements.
-
-**Unit circle.**
-The group $D_4$ acts on the unit circle $|q| = 1$. From $\zeta_8 = e^{i\pi/4}$, the orbit is
-
-$$
-  D_4 \cdot \zeta_8
-   =  \{\,\zeta_8,\,\zeta_8^3,\,\zeta_8^5,\,\zeta_8^7\,\}.
-$$
-
-These primitive eighth roots of unity lie outside $G_8$, but inhabit the same $D_4$-symmetric structure. Together, $G_8 \cup \{\zeta_8\text{-orbit}\}$ form the full $D_4$-fixed locus on $\mathbb{C}^\times$:
-
-| Orbit type | Representative | Stabilizer | Orbit size |
-|------------|---------------|------------|------------|
-| Real golden | $\varphi$ | trivial | 8 (= $G_8$) |
-| Unit-circle $\zeta_8$ | $\zeta_8$ | $\langle\sigma\tau\rangle$ | 4 |
-| Real $\pm 1$ | $1$ | $\langle\tau\rangle$ | 4 (= 4th roots) |
-| Origin / infinity | $0$, $\infty$ | $D_4$ | 1 each |
-
-The coordinates $q$ and $i$ govern the structure: $q$ generates radial motion, while $i$ generates the $\sigma$-rotation connecting rays. $\square$
+**Which points have smaller orbits.** A rotation $\sigma^k$ with $k \neq 0$ fixes no point of $\mathbb{C}^\times$. The element $\sigma^k\tau$ sends $q$ to $i^k/q$, so it fixes $q$ exactly when $q^2 = i^k$, that is, when $q$ is an eighth root of unity. So the action is free away from the eighth roots of unity, where every orbit has eight points like $G_8$. The eighth roots of unity split into two orbits of size $4$: the fourth roots of unity $\{\pm 1, \pm i\}$, where $1$ is fixed by $\tau$, and the primitive eighth roots $\{\zeta_8, \zeta_8^3, \zeta_8^5, \zeta_8^7\}$ with $\zeta_8 = e^{i\pi/4}$, where $\zeta_8$ is fixed by $\sigma\tau$ because $i/\zeta_8 = \zeta_8$. $\square$

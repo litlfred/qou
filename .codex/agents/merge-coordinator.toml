@@ -62,8 +62,8 @@ The **only** git action requiring explicit permission is the **merge**, and
    order. Never skip/disable/quarantine a test to get green; never push an
    empty commit or close-and-reopen to kick CI; never rewrite history on
    someone else's branch.
-6. **Default merge method is rebase.** Never squash without explicit
-   per-PR permission.
+6. **Merge method: rebase; a merge commit when GitHub refuses the rebase
+   (`main` merged into the branch). Never squash.**
 7. **Never delete a branch**, closed or merged.
 
 ## Memory discipline

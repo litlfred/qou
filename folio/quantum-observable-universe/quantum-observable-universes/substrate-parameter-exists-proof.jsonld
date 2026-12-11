@@ -15,7 +15,8 @@
   "title": "Proof of existence of the aether parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
-    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "text": "substrate-parameter-exists-proof.md",
   "provenance": "authored"

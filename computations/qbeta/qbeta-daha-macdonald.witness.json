@@ -1,12 +1,37 @@
 {
-  "script_hash": "a8b08adc3add",
-  "q0": 1.10997858,
+  "script_hash": "e47835f7cc7c",
+  "q0": "1.1099785827513808075916690956107688798744991218736",
   "results": {
-    "t = q": 1.0,
-    "t = q^2": 3.342031028058816,
-    "t = 1/q": 0.0,
-    "t = -q": 184.5390070252895,
-    "t = -1/q": 148.9701248631646
+    "t = q": {
+      "exact": "1",
+      "minus_one_roots_q_pos": [],
+      "q0_is_root": false,
+      "value_at_q0": "1.0"
+    },
+    "t = q^2": {
+      "exact": "q**2 + q + 1",
+      "minus_one_roots_q_pos": [],
+      "q0_is_root": false,
+      "value_at_q0": "3.3420310369181447388614736091464050647241805447906"
+    },
+    "t = 1/q": {
+      "exact": "0",
+      "minus_one_roots_q_pos": [],
+      "q0_is_root": false,
+      "value_at_q0": "0.0"
+    },
+    "t = -q": {
+      "exact": "(q**2 + 1)/(q - 1)**2",
+      "minus_one_roots_q_pos": [],
+      "q0_is_root": false,
+      "value_at_q0": "184.53899829689393537845211371808631840370581211795"
+    },
+    "t = -1/q": {
+      "exact": "2/(q*(q - 1)**2)",
+      "minus_one_roots_q_pos": [],
+      "q0_is_root": false,
+      "value_at_q0": "148.9701170402044367983578780604189760208747098965"
+    }
   },
-  "conclusion": "Checking if any natural t gives -1"
+  "conclusion": "Exact: for each t = \u00b1q^{\u00b11}, q^2, the real roots q > 0 of P_[2] = -1 are listed as algebraic numbers; q0 is compared to them only at the end"
 }

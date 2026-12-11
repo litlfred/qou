@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kustermans-murphy-tuset2001",
+  "type": "article",
+  "title": "Differential calculi over quantum groups and twisted cyclic cocycles",
+  "author": [
+    {
+      "family": "Kustermans",
+      "given": "Johan"
+    },
+    {
+      "family": "Murphy",
+      "given": "Gerard J."
+    },
+    {
+      "family": "Tuset",
+      "given": "Lars"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "number": "arXiv:math/0110199",
+  "URL": "https://arxiv.org/abs/math/0110199",
+  "note": "arXiv:math/0110199. Authors, title and arXiv id verified from the arXiv listing 2026-12-10. UNVERIFIED: journal venue. Cited in rem:braiding-dirac-transcription."
+}

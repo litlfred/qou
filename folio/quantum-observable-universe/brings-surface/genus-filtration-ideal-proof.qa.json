@@ -1035,6 +1035,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] LIB!=SIB. Library `genus_filtration_ideal` is a `def … : Prop` (never asserted) whose second conjunct is `ctx.EvalMatrixRank = 5`. The md now says the opposite: the rank is at most 2+2 = 4 for every q, so g = 4 is \"taken as given\". The Lean encodes a claim the narrative has retracted, and its docstring table still shows rank 5 at g = 4. prf: (a) \"𝔍₄ = (u⁵) kills T_{2,p} for p ≥ 11\" is not established. With a₀=0, a₁=1 the odd-index Chebyshev/Fibonacci polynomials have constant term 1, so a_p ∉ (u⁵) and π₄(a_p) ≠ 0; the truncation only drops the top terms. (b) \"leading coefficient c=1, nonzero for q ≠ 1\": the coefficient is 1 for every q, so the q-condition is empty. (c) \"Both characterisations therefore agree\" does not follow from the steps."
+      },
+      {
+        "field_hash": {
+          "md": "dfa1c110d308",
+          "ts": "e3f9746f82f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:29.000Z",
+        "reviewed_sha": "0a0500895f2724fbca4560568abe52cc6c56e48b",
+        "notes": "Rewritten: (a) the proof now says the ideal does not annihilate a_p (constant term 1) and makes 'obstructs' precise as a nonzero component of a_p in (u^5), which holds iff (p-1)/2 >= 5 because a_p is monic of u-degree (p-1)/2; (b) the spurious 'q != 1' condition is gone, the coefficient is 1 for every q; (c) the agreement of the two tests is now argued (both reduce to deg_u a_p <= 4, i.e. p <= 9). The false rank-5 conjunct of the named Lean def is flagged and not used."
+      },
+      {
+        "field_hash": {
+          "md": "77c92873cdd2",
+          "ts": "e3f9746f82f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the statement fix: 'kills' is replaced by the precise obstruction (nonzero component of a_p in (u^5) iff (p-1)/2 > 4), which is what the degree argument proves; the Lean conjunct is corrected to EvalMatrixRank <= 4 and the proof describes it accordingly."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -5,16 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl",
+  "@id": "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:eos-borromean-cfl",
-  "kind": "proposition",
+  "label": "rem:eos-borromean-cfl",
+  "kind": "remark",
   "title": "Equation of state: Borromean hadronic matter vs CFL quark matter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover"
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover"
   ],
   "tags": [
     "equation-of-state",
@@ -27,7 +27,7 @@
     "CFL",
     "fermi-gas"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.eos_borromean_cfl",
+  "leanRef": "qou:QOU.Observations.EosBorromeanCfl.fermi_gas_sound_speed",
   "text": "eos-borromean-cfl.md",
   "leanSource": "eos-borromean-cfl.lean",
   "provenance": "authored"

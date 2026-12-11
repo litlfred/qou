@@ -162,7 +162,7 @@ def main() -> int:
     # Use mpmath instead for q₀ eval
     me_num = mpf(M_E_MEV)
     q0_num = mpf(q0_str)
-    Q_codata = mpf("0.78233341")
+    Q_codata = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
     tr_p_num = mpf(str(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30)))
     tr_n_num = mpf(str(sp.N(tr_n_sym.subs(q, sp.Float(str(q0_num), 50)), 30)))

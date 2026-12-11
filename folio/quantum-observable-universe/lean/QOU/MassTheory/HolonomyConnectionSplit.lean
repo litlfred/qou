@@ -43,7 +43,7 @@ def Vn (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂Inv q
 
 theorem intertwine_V (q : R) (hq : q ≠ 0) : P q * Vp q = Vn q * P q := by
   unfold Vp Vn
-  rw [← mul_assoc, intertwine₁ q hq, mul_assoc, intertwine₂Inv q hq, mul_assoc]
+  rw [← mul_assoc, intertwine₁ q hq.isUnit, mul_assoc, intertwine₂Inv q hq.isUnit, mul_assoc]
 
 theorem intertwine_Vpow (q : R) (hq : q ≠ 0) (n : ℕ) : P q * Vp q ^ n = Vn q ^ n * P q := by
   induction n with
@@ -58,8 +58,8 @@ theorem intertwine_V3 (q : R) (hq : q ≠ 0) : P q * Vp q ^ 3 = Vn q ^ 3 * P q :
 theorem Vn3_conj (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     Vn q ^ 3 = P q * Vp q ^ 3 * (P q)⁻¹ := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   rw [intertwine_V3 q hq, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
 
 /-- Eigenvectors transfer from proton to neutron with the same eigenvalue. -/

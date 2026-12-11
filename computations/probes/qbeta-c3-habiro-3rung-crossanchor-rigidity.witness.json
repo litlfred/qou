@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:50.624914+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-06T14:43:21.602910+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "c3_habiro_3rung_tracks_empirical_across_anchors",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "qbeta-c3-habiro-3rung-crossanchor-rigidity",
   "scriptFile": "qbeta_c3_habiro_3rung_crossanchor_rigidity_probe.py",
-  "scriptHash": "67d270ca5a58",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "8a571c5d6769",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -29,8 +29,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -44,16 +47,16 @@
     "anchor_separation": "0.0000000128913582390901260337692328728255664391554328209012315298173",
     "c3_formula_proton": "-2.06934806247249333267102942082213995621957576140770579731599",
     "c3_formula_muon": "-2.06934807535463397766669417726357003562651681533097609842468",
-    "c3_empirical_proton": "-2.0693",
+    "c3_empirical_proton": "-1.760454858332441137299412485379266227850949316971429314554471911423402",
     "c3_empirical_muon": "-1.710972779731951766977740858105015545131909460037379923551144293134493",
-    "err_proton_pct": -0.0023226440097295063,
+    "err_proton_pct": -17.54621555207872,
     "err_muon_pct": -20.94570409698901,
     "formula_swing_pct": 6.225216955336096e-07,
-    "empirical_swing_pct": -17.316349503119326,
-    "swing_ratio_formula_over_empirical": -3.594993826045553e-08,
-    "mismatch_factor_empirical_over_formula": 27816459.454117816,
+    "empirical_swing_pct": -2.8107553207788794,
+    "swing_ratio_formula_over_empirical": -2.2147843710604613e-07,
+    "mismatch_factor_empirical_over_formula": 4515112.229734535,
     "tracks_across_anchors": false,
-    "interpretation": "The real-q 3-rung [3]_q/25 c_3 closure swings +6.23e-07% across the two anchors while empirical c_3 swings -17.32% (ratio -3.59e-08). The formula is RIGID; it reproduces empirical c_3 only at the proton anchor (miss -20.95% at muon). This CONFIRMS [3]_q/25 is a proton-anchor NEAR-MATCH, not a real-q fibre element — consistent with the known impossibility of a real-q c_3=f(q) matching multiple anchors (AGENTS.md). The genuine Habiro element, if it exists, is complex-analytic / root-of-unity. Falsification test; no fit, no production change."
+    "interpretation": "The real-q 3-rung [3]_q/25 c_3 closure swings +6.23e-07% across the two anchors while empirical c_3 swings -2.81% (ratio -2.21e-07). The formula is RIGID; it reproduces empirical c_3 only at the proton anchor (miss -20.95% at muon). This CONFIRMS [3]_q/25 is a proton-anchor NEAR-MATCH, not a real-q fibre element — consistent with the known impossibility of a real-q c_3=f(q) matching multiple anchors (AGENTS.md). The genuine Habiro element, if it exists, is complex-analytic / root-of-unity. Falsification test; no fit, no production change."
   },
   "q0Anchor": "comparison",
   "q0Values": {

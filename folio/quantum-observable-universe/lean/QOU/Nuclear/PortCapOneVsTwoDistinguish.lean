@@ -21,25 +21,25 @@ namespace QOU.Nuclear.PortCapOneVsTwoDistinguish
 
 open QOU.Nuclear.BondFundamentalPortConjecture QOU.Nuclear.CKMWebPortCapAndModeSum
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-theorem portCap_one_eq_cap3Strand_of_le_three {d : K} (h0 : 0 < d) (h3 : d ≤ 3) :
+theorem portCap_one_eq_cap3Strand_of_le_three {d : K} (hu : IsUnit d) (h0 : 0 < d) (h3 : d ≤ 3) :
     portCap 1 d = cap3Strand d := by
   unfold portCap cap3Strand
   rw [if_neg (not_le.mpr h0), if_neg (not_le.mpr h0)]
-  have h1 : 6 / ((1 : ℕ) * d) = 6 / d := by simp
-  have a : 1 ≤ 6 / d := by rw [le_div_iff₀ h0]; linarith
-  have b : 1 ≤ 3 / d := by rw [le_div_iff₀ h0]; linarith
-  rw [h1, min_eq_left a, min_eq_left b]
+  have h1 : 6 * Ring.inverse (((1 : ℕ) : K) * d) = 6 * Ring.inverse d := by simp
+  rw [h1, min_eq_left (one_le_mul_inverse hu h0 (by linarith)),
+    min_eq_left (one_le_mul_inverse hu h0 h3)]
 
-theorem cap3Strand_lt_portCap_one_of_three_lt {d : K} (h3 : 3 < d) :
+theorem cap3Strand_lt_portCap_one_of_three_lt {d : K} (hu : IsUnit d) (h3 : 3 < d) :
     cap3Strand d < portCap 1 d := by
   have h0 : 0 < d := by linarith
   unfold portCap cap3Strand
   rw [if_neg (not_le.mpr h0), if_neg (not_le.mpr h0)]
-  have h1 : 6 / ((1 : ℕ) * d) = 6 / d := by simp
-  have a : 3 / d < 1 := by rw [div_lt_one h0]; exact h3
-  have c : 3 / d < 6 / d := by gcongr <;> linarith
+  have h1 : 6 * Ring.inverse (((1 : ℕ) : K) * d) = 6 * Ring.inverse d := by simp
+  have a : 3 * Ring.inverse d < 1 := mul_inverse_lt_one hu h0 h3
+  have hi := ring_inverse_pos hu h0
+  have c : 3 * Ring.inverse d < 6 * Ring.inverse d := by linarith
   rw [h1, min_eq_right a.le]
   exact lt_min a c
 

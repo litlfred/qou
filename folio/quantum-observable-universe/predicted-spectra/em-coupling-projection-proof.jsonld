@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-em-coupling-projection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:em-coupling-projection",
+  "kind": "proof",
+  "title": "Proof of electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
+  ],
+  "cites": [
+    "references/murasugi1996"
+  ],
+  "leanRef": "qou:QOU.Archimedean.isEmCoupling_iff",
+  "text": "em-coupling-projection-proof.md",
+  "provenance": "authored"
+}

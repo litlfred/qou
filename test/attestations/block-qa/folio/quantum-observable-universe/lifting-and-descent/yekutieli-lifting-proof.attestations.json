@@ -223,6 +223,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.YekutieliLifting` is a `structure` whose fields are the lifting criterion (`lift_of_vanishing`, `no_lift_of_nonzero`) and `persistence`; nothing is proved about the brane tower. `perpetual_obstruction` is an induction on the `persistence` field (honestly re-scoped 2026-11-15). S↔P: Step 2 says lift automorphisms are \"parameterised by the abelian sheaf 𝓑 of quantum characteristic classes\", conflating the band 𝓑 with classes (which are elements of H²(𝓑), not sections of 𝓑); Step 3 says the obstruction cocycle \"classifies the 𝓑-torsor structure on the set of lifts\", but torsors are classified in H¹; together with the gerbe language this is the same H² vs H³ degree question as prop:quantum-characteristic-classes-exists. The md's closing paragraph (H²(M,𝒪^×) ≅ H³(M,ℤ) = 0 on a closed surface, via the exponential sequence with H²(M,𝒪) = H³(M,𝒪) = 0) is correct, and it …"
+      },
+      {
+        "field_hash": {
+          "md": "b9b4b3163082",
+          "ts": "1dce1065ac28"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:43.000Z",
+        "reviewed_sha": "36e67cd7263240b5b53e541c50b5df2d1f0830cc",
+        "notes": "Degree confusion fixed: the band B is a sheaf whose sections are automorphisms of a lift over the identity, the lifts of a fixed object form a B-gerbe classified in H^2(M,B), and torsors (H^1) are named only as the ambiguity of a lift; lean.ref is now the proved group-level lift_iff. Warn because the proposition remains conditional: that jet prolongation yields a B-banded gerbe of Hopf lifts is a hypothesis of the statement, and the proof says so; the gerbe-level Theorem 4.17 is cited, not formalised."
       }
     ],
     "da-lean-narrative-divergence": [

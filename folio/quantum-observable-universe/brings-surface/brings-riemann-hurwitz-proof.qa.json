@@ -944,6 +944,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Two problems. (1) Bring's curve has genus 4 and is not hyperelliptic, so \\ | K\\ | maps it to ℙ³ (canonical embedding), not to \"the projective line\". (2) The arithmetic 2g−2 = 4·(−2) + R ⇒ R = 14 is right for any degree-4 map to ℙ¹. But \"S₅-symmetry forces the 14 units onto exactly 6 branch points\" has no argument: a general degree-4 map has 14 simple branch points, and no S₅-equivariant degree-4 map to ℙ¹ is constructed."
+      },
+      {
+        "field_hash": {
+          "md": "252dba72ae09",
+          "ts": "1588b5e5a0ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:06.000Z",
+        "reviewed_sha": "71d88d1cd2be50eebc4b23e0a5eb96fcebbc661a",
+        "notes": "Both objections are gone from the restated lemma (no canonical map to P^1, no S5-forced branch count); the proof explains Riemann-Hurwitz, computes R_tot = 14, and states that existence of the cover and the 6-point branch locus are hypotheses, as in the Lean."
       }
     ],
     "da-lean-narrative-divergence": [

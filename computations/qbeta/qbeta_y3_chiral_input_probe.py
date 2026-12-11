@@ -45,7 +45,7 @@ checks.append(("C2 keeps y111 = 0", twisted(1)["111"] == 0))
 
 from qou_substrate.constants import q_at  # noqa: E402
 q0 = mp.mpf(str(q_at()))
-me = mp.mpf("0.51099895069"); Qc = mp.mpf("0.78233341")   # comparison only
+me = mp.mpf("0.51099895069"); Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))   # comparison only
 hn = q0 - 1/q0; b2 = q0 + 1/q0
 E0 = me/(q0*(q0 - 1)); E0t = E0/(1 - ((q0 - 1)/q0)**2)
 pref = hn*b2/2

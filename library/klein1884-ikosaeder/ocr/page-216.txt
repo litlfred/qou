@@ -1,0 +1,49 @@
+II, 3. Theorie der Hauptgleichungen. 207
+
+Hier ist / - /,, wie wir wissen, gleich (a — ß° + «ßy). Nun können
+wir in ganz entsprechender Weise (durch Zurückgehen auf die expli-
+eiten Werthe in A,, A, und «,, &,) die beiden Bestandtheile des
+Zählers berechnen. Denken wir uns einen Augenblick statt der A, u
+die y eingeführt, so sind diese Bestandtheile solche ganze Funetionen
+der y, die ungeändert bleiben, wenn man diejenigen vier y, welche von
+unserem festen y, verschieden sind, in beliebiger Weise, resp. in gerader
+Weise, permutirt. Nun sind die Potenzsummen dieser vier y ganze
+Functionen von 9, «, ß, y, ihr Differenzenproduct aber ist gleich
+5V:(y*+ 2ay, + ß), wo (% +2oy-+-ß) den durch 5 dividirten
+Differentialquotienten der linken Seite unserer Hauptgleichung be-
+. zeichnet. Daher wird [1% + b,2 fi] eine ganze Function von
+Y, a, ß,y sein, [1 a — bi2 fa] aber in das Product einer solchen
+
+ganzen Function und der Grösse Ren HR zerfallen. Es ist un-
+
+nöthig, dass ich in die Einzelheiten der Rechnung eingehe; ich will
+also nur das Resultat mittheilen*). Man findet:
+
+(65) 2(@ — B’+ aßy)r,
+= [ey + 2°) w + (@ — Br) u? — Barß- y + (day + 13aß?)y,
+
++ et + 9a] [er + HN ser
+
+Fassen wir zusammen, so haben wir Folgendes: Wir haben in
+(65) die Tschirnhaustransformation, welche die gegebene Hauptgleichung
+in die Normalgleichung (63) verwandelt; haben wir sodann die Wurzeln
+r, der letzteren bestimmt, so gibt uns (64) die explieiten Werthe der ge-
+suchten y».
+
+& 13. Die Bring’sche Transformation.
+
+Ich habe die Formeln des vorigen Paragraphen um so lieber aus-
+führlich mitgetheilt, als sich aus ihnen, wie ich jetzt zeigen werde,
+alle Formeln ableiten lassen, deren man bei Durchführung der Bring-
+schen Transformation  bedarf**). Es seien %, Yı, Ya, Ya, Yı und
+Yo Yır Ya) Y,%, die Coordinaten zweier Punkte der Hauptfläche, welche
+derselben Erzeugenden erster Art angehören. Dann erhalten wir für
+die entsprechenden Hauptgleichungen die nämlichen Z und r,***),
+
+*) Siehe Math. Ann. t. XII, pag. 556. .
+**) Siehe die analogen Formeln bei Gordan in Bd. 13 der Math. Annalen,
+
+ag. 400 ff. .
+” De Oder richtiger Z, und r,, ı, wie wir schon im vorigen Paragraphen hätten
+
+schreiben können.

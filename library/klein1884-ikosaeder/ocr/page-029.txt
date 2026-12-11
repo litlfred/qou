@@ -1,0 +1,53 @@
+20 I, 1. Die regulären Körper
+
+Ebenen wird die Kugel in 4n congruente, gleichschenkelige Dreiecke
+
+zerlegt, welche 2 Winkel = = und einen Winkel -- haben.
+
+Von solchen Dreiecken stossen in jedem Diedereckpunkte, wie in jedem
+Kantenhalbirungspunkte 4, in jedem der beiden Pole 2» unter resp.
+gleichen Winkeln zusammen. ö
+
+Beim regulären Tetraeder existiren 6 Symmetrieebenen, nämlich
+diejenigen Ebenen, welche, durch eine Kante des Tetraeders hindurch-
+laufend, auf der gegenüberstehenden Kante senkrecht sind. Man denke
+sich einen Augenblick das eigentliche Tetraeder, von 4 Ebenen begrenzt,
+im Raume gelegen. Offenbar wird jedes der 4 in diesen Ebenen ge-
+legenen gleichseitigen Dreiecke durch 3 der Symmetrieebenen ver-
+möge seiner 3 Höhen in 6 abwechselnd congruente und symme-
+trische Dreiecke zerlegt. Uebertragen wir jetzt diese Eintheilung durch
+Centralprojection auf die Kugel, so haben wir auf dieser 24 ab-
+wechselnd congruente und symmetrische Dreiecke, deren jedes die
+
+Winkel 5, = y = aufweist, und welche in den Ecken des ursprüng-
+lichen Tetraeders, wie auch in den Ecken des Gegentetraeders zu je 6,
+in den Ecken des zugehörigen Oktaeders zu je 4 unter resp. gleichen
+Winkeln zusammenstossen.
+
+Beim regulären Oktaeder treten den Symmetrieebenen des Tetrae-
+ders, die als solche erhalten bleiben, noch 3 weitere hinzu: diejenigen
+Ebenen, welche von den 3 Oktaederdiagonalen 2 enthalten. Durch
+die so gewonnenen 9 Ebenen wird dann die aus 8 gleichseitigen Drei-
+ecken bestehende Oberfläche des Oktaeders (das wir uns einen Augen-
+blick auch als eigentlichen Körper frei im Raume gelegen denken
+wollen) ganz ähnlich zerlegt, wie soeben die Oberfläche des Tetraeders.
+Indem wir durch Centralprojection zur Kugelfläche übergehen, erhalten
+wir auf dieser 48 abwechselnd eongruente und symmetrische Dreiecke
+
+an nm
+
+mit den Winkeln —, 7;
+
+gehörigen Würfels, zu je 8 in den Ecken des Oktaeders, zu je 4 in
+den Endpunkten der Querlinien (den Kantenhalbirungspunkten des
+Oktaeders) zusammenstossen. Es ist dies diejenige Kugeltheilung, welche
+in der Krystallographie beim sogenannten Achtundvierzigflächner wohl-
+bekannt ist.
+
+Beim Ikosaeder endlich haben wir als Symmetrieebenen diejenigen
+15 Ebenen, welche 2 der 6 Ikosaederdiagonalen enthalten. Dieselben
+zerlegen die 20 gleichseitigen Dreiecke, welche in den Begrenzungs-
+flächen des körperlich gedachten Ikosaeders gelegen sind, genau in der
+nun schon wiederholt betrachteten Weise. Wir erhalten also auf der
+
+z, welche zu je 6 in den Ecken des zu-

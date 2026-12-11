@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov",
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:q-beta-c3-hopf-three-fold-markov",
-  "kind": "proposition",
+  "label": "rem:q-beta-c3-hopf-three-fold-markov",
+  "kind": "remark",
   "title": "Categorical derivation of $c_3 = J_{\\mathrm{Hopf}}(q=1) = -2$ in the $\\mathfrak{Q}_\\beta$ precision ladder via 3-fold Markov closure → 2-strand sub-braid Hopf-link substructure → KL classical-limit decategorification",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-q-beta-gamma-gamma-canonical-derivation"

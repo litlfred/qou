@@ -82,11 +82,16 @@ TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_tabl
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
+FCC_POISSON_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
 T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
+FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
+TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
+TYPE_B_MUON_DISCHARGE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean"
+BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 GENERATED = ("ACCURACY.md",)
@@ -103,6 +108,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
+    "m_mu_type_b": ("Derived", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
+                    "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
+                    "in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence "
+                    "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
+                    "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -119,6 +129,17 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
                    "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), "
                    "per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)"),
+    "delta_m_np_strong_type_b": ("Conditional", TYPE_B_POLE_LEAN, "class TypeBHiggsPoleSplitClass",
+                                 "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting "
+                                 "|chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs "
+                                 "continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)"),
+    "m_n_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                 "conditional on BorromeanDiquarkQuadrupoleSplitClass: neutron mass m_p + q_0^(-1/2) R_Bor^(4)(q_0) m_p "
+                                 "= 939.573486 MeV (+8.58 ppm vs CODATA 2022, zero free parameters; cuts -18.35 ppm scored residual by 2.14x)"),
+    "delta_m_np_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                        "conditional on BorromeanDiquarkQuadrupoleSplitClass: pre-fibre H_3(q) Borromean diquark polarization "
+                                        "(+1.37109 MeV) plus trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), net "
+                                        "Delta m_np = q_0^(-1/2) R_Bor^(4)(q_0) m_p = 1.30140 MeV (+0.6235% vs CODATA 2022, cutting -1.333% by 2.14x)"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
@@ -150,8 +171,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "binding_pauli_ladder_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
                                         "class EdgeShareIsMarkovPowerOfCellsUncapped",
                                         "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); "
-                                        "the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and "
-                                        "medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
+                                        "the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV "
+                                        "(PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, "
+                                        "the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
                                         "ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell"),
     # 2026-12-06 (owner card "Share alone, no ladder"): one-cell edge share, PR 12425, issue 12424.
     "binding_one_cell_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/OneCellEdgeShareRule.lean",
@@ -161,6 +183,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "(it is a pure q-effect, constant at q=1) and the switch point t_e<=1 was chosen after the lone-edge result; "
                                     "light nuclei A<=20 stay at 13.7 % mean error; 4He remains 23.7 % under-bound; shell term fixed per nucleus from the production witness; "
                                     "corpus Coulomb at its default cell; the Pauli ladder is NOT applied (it worsens this share: 5.84 / 4.07 %)"),
+    # 2026-12-06 (owner request): bulk edge share as an unknown-mechanism Markov power, this thread.
+    "binding_edge_share_unknown_mechanism": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
+                                    "class BulkShareIsMarkovPowerSqrtTwo",
+                                    "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); "
+                                    "numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; "
+                                    "the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 "
+                                    "(proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a "
+                                    "nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row"),
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
@@ -171,6 +201,23 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed "
                              "like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln "
                              "mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding"),
+    "rank_two_fermi_hop_qbeta": (
+        "Conditional",
+        "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "theorem rank_two_fermi_hop_sylvester",
+        "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination "
+        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC "
+        "Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum "
+        "Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+    ),
+    "sylvester_blob_qbeta_qalpha": (
+        "Conditional",
+        "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "class SylvesterBoundaryDecayClass",
+        "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap "
+        "f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and "
+        "odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
+    ),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
     # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
@@ -251,6 +298,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
+    # PR #10883 reworked as Conditional (owner card 2026-12-07 "Rework it as Conditional"): never Derived.
+    "coulomb_3h_3he_fcc_poisson": ("Conditional", FCC_POISSON_LEAN, "class FccDiscretePoissonCoulombClass",
+                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, "
+                                   "lattice Green function s (G(0) - 1) with Watson's origin value; "
+                                   "conditional on FccDiscretePoissonCoulombClass"),
     "mirror_coulomb": ("Unclassified", MIRROR, "cell c = q₀²",
                        "not yet classified"),
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
@@ -267,6 +319,33 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                 "class SitePackedCharge",
                                 "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; "
                                 "no instance); pair count Z(Z-1) proved, spacing and placement assumed"),
+    # 2026-12-07 owner card ("Record + one-density column", 02:12Z): Coulomb, shell term and Pauli ladder
+    # all read one density (FCC core folded with the strand-pair Yukawa); comparison column, production
+    # unchanged. Issue #12686; audit docs/audits/2026-12-07-one-density-three-radii.md.
+    "binding_one_density": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityThreeReadings.lean",
+                            "class OneDensity",
+                            "conditional on OneDensity (one density per nucleus: FCC core c_fcc folded with the Yukawa range "
+                            "lambda_pi/2, read by Coulomb, shell term and ladder; no instance) and on the production strong part; "
+                            "units scaling proved, density assumed"),
+    # 2026-12-07 owner card ("Both, as Conditional rows", 06:46:55Z): the octahedral cell term on the
+    # one-density base; production unchanged. Issue #12738; audit docs/audits/2026-12-07-octahedral-cells-extensive-term.md.
+    "binding_one_density_octahedral": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OctahedralCellTerm.lean",
+                                       "class OctahedralCellTerm",
+                                       "conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped "
+                                       "vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho "
+                                       "pattern, not derived"),
+    # 2026-12-07 owner card ("Add TF as a second row", 07:13:23Z): the same row with TF edges.
+    "binding_one_density_octahedral_tf": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkClosureShare.lean",
+                                          "class EdgeShareLogAffineInClosure",
+                                          "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral "
+                                          "fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density "
+                                          "row's classes; endpoints from the corpus, the interpolation is not derived"),
+    # 2026-12-07 owner card ("Do all of these, row first", 15:41:41Z): the TF row minus the derived Pauli
+    # ladder; production unchanged. Issue #12900, PR #12901; audit docs/audits/2026-12-07-strong-light-pauli.md.
+    "binding_one_density_octahedral_tf_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                                                 "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, "
+                                                 "Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, "
+                                                 "spacing assumed"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -281,22 +360,21 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                   "the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits "
                   "is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"),
     # Table 3.4a
-    "beta_tm_rows": ("Unclassified", QVALUE_D, "This producer evaluates the PUBLISHED formula",
-                     "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one "
-                     "scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the "
-                     "q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The "
-                     "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
+    "beta_tm_rows": ("Conditional", FCC_GT_LEAN, "class BetaTransferMatrixPerQuarkScaleClass",
+                     "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
+                     "LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the "
+                     "three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
                             "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
+    "q_beta_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                    "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value "
+                                    "Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, "
+                                    "zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)"),
     "m_n_em_insertion": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
                          "class EMInsertionAddsToQ",
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
                          "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
-    "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-                             "class OneSidedVertexNormalised",
-                             "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
-                             "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -344,6 +422,21 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
                     "2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on "
                     "OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes"),
+    "ft_00_superallowed": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                           "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, "
+                           "|M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, "
+                           "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
+                           "FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)"),
+    "t_half_3h_mirror": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                         "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements "
+                         "|M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at "
+                         "measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on "
+                         "ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass"),
+    "t_half_137cs_1u": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, "
+                        "proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs "
+                        "9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                        "and FccGamowTellerSelectionClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
@@ -400,18 +493,20 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
-    "m_n_one_sided_vertex": ["conj:decay-energy-scale", "conj:one-sided-vertex-normalisation"],
     "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
@@ -420,6 +515,10 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
+    "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
+    "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    "q_beta_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
@@ -431,7 +530,12 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
+    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -446,14 +550,165 @@ CONJECTURES: dict[str, list[str]] = {
                    "conj:neutron-lifetime-weak-bridge"],
     "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                       "conj:neutron-lifetime-weak-bridge"],
+    "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
+    "ft_00_superallowed": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                           "conj:fcc-gamow-teller-halflife-selection"],
+    "t_half_3h_mirror": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                         "conj:fcc-gamow-teller-halflife-selection"],
+    "t_half_137cs_1u": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                        "conj:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+    "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
+    "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
     # open step is the reading below, not yet stated as its own conjecture.
     "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
+}
+
+# Mass and binding conditionals inventory (owner, 2026-12-07 07:51Z: "update accuracy.md w' all
+# conditionals"). Source: docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784),
+# with the same day's results. Each item: (class or reading, where it lives, where it stands on
+# 2026-12-07). Labels only: nothing here moves a number. Paths are under
+# folio/quantum-observable-universe/lean/ unless they say otherwise.
+INVENTORY: dict[str, tuple[str, str, str]] = {
+    "A1": ("`ThreeStrandPortCap`: bond share cap3Strand d = min(1, 3/d)", "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+           "PR #12800 (merged): derived from three placement premises, P1 one strand pair per bond, P2 saturation (min(3, d) pairs), "
+           "P3 permutation invariance (premise class `SymmetricSaturatedStrandPlacement`, no instance). The production "
+           "geometric-mean edge rule is not a joint occupancy when the end caps differ (`geomean_not_joint`)."),
+    "A2": ("`LinearSpectralMeasure`: pair weight m_e·q·M₁(q⁻¹)·b₁", "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+           "PR #12800 (merged): holds exactly when the per-strand weight is q⁻¹ (`linearSpectralMeasure_rayleigh_iff`); "
+           "one first-order 𝒟 step derives it, one 𝒟² step refutes it. The 1/ħ_q³ pole is proved."),
+    "A3": ("`BondShareIsContactCount`: share 1/2 at every contact", "`QOU/Nuclear/ContactDependentBudgetConjecture.lean`",
+           "Open. The lone-edge share 1/2 (the Markov parameter at q = 1) is derived; the bulk share is not."),
+    "A4": ("`ShellTerm` (with `CrossingStrandBondRangeHypothesis`, `RadialSpinOrbitReductionHypothesis`)",
+           "`QOU/Nuclear/FoldedYukawaShellTerm.lean`, `QOU/MassTheory/FramingSpinOrbitDiracScale.lean`",
+           "Open. Wired by owner card 2026-12-04 (\"Switch, as a Conditional row\"). As stated the class has a trivial "
+           "instance; PR #12799 (merged) restates it with its data as parameters (owner card 2026-12-07 07:46Z)."),
+    "A5": ("`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
+           "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
+           "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."),
+    "A6": ("`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap", "`QOU/Nuclear/OctahedralCellTerm.lean`",
+           "Open. PR #12802 (merged): no-go, the face and tetrahedron pattern does not force b·ρ⁴ (per-vertex rule class "
+           "`PerVertexKenyonFactor` gives ρ⁴, per-dimension `PerDimensionKenyonFactor` gives ρ²; no instances); "
+           "under `ShellingProductWeight` (no instance) the octahedron is forced to b·ρ⁴."),
+    "A7": ("`ClosedLinkShareIsFramedAndMirrorInvariant`: closed-link share is framed and mirror invariant",
+           "`QOU/Nuclear/ClosedLinkMirrorShare.lean` (PR #12776)",
+           "Open; the balanced case t·u = 1 is proved. An instance from the turnback trace E = q − g is on a branch, "
+           "resting on the reading that the closed share is tr E (no PR yet)."),
+    "A8": ("G5, isospin energy reads the bond tree: `TwistGroundState` (G5a, G5b), `SpinReadingPShellPair`",
+           "`QOU/Nuclear/IsospinGroundBlock.lean`, `QOU/Nuclear/SpinReadingSWaveIsospin.lean`",
+           "Open. Open PR #12786: the bond reading is exact at first order in every isospin sector and fails at full "
+           "order (`sector_cut_defect`); G5 stays open (owner card 2026-12-07 07:34Z)."),
+    "A9": ("`UqSU4CasimirOfFullTwist`: the U_q(su4) Casimir is pinned to the full-twist eigenvalue",
+           "`QOU/Nuclear/UqSU4CasimirFromFullTwist.lean`",
+           "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the "
+           "full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). "
+           "Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), "
+           "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
+    "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+            "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
+            "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
+            "with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."),
+    "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
+            "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
+            "restated with its data as parameters (it had a trivial instance)."),
+    "A12": ("`PairBonus`: one like-pair bonus from the T = 1 interface", "`QOU/Nuclear/T1InterfacePairing.lean`",
+            "Open. As stated it had a trivial instance; restated in PR #12799 (merged)."),
+    "A13": ("`OneDensity`, `SitePackedCharge`: one density for Coulomb, shell and ladder; site spacing d = (3/2)λ̄_π",
+            "`QOU/Nuclear/OneDensityThreeReadings.lean`, `QOU/Nuclear/CoulombSiteSum.lean`",
+            "Open. PR #12799 (merged): the site sum's pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the "
+            "reading that the spacing is the mean; both classes restated (they had trivial instances)."),
+    "A14": ("Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, "
+            "`BulkShareIsMarkovPowerSqrtTwo`, `PerNucleonPortBudget`",
+            "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, "
+            "`QOU/Core/BulkShareUnknownMechanism.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
+            "Open; settled together with A3 and A5."),
+    "A15": ("Odd-odd N = Z sign (T → P label in the ladder)", "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
+            "Open; derive the label from the isospin channel."),
+    "B1": ("Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
+           "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
+           "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
+    "B2": ("Colour k ≥ 2: the k-cabled trace is a braided Markov tower", "same", "Open. Not on a scored row."),
+    "B3": ("Hecke relation and Ocneanu expectation wired for every tower instance",
+           "`HeckeTemperleyLieb/OcneanuExpectationLadder.lean`, `OcneanuExpectationHecke.lean`", "Open. Not on a scored row."),
+    "B4": ("Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
+           "`docs/audits/2026-12-07-mass-tower-colour-walk-and-cabled-cut.md`", "Open. Not on a scored row."),
+    "B5": ("E_Z not invariant under Markov stabilisation (M5)", "ruling 2026-12-04 (b = L)", "Open; same as B1."),
+    "B6": ("Verma origin: slot additivity (principle 2) and P+ (principle 5); N18 slot-level half not reached",
+           "`prop:mtower-verma-origin` (PR #11621), `ClusterLocality` (PR #12694)", "Open."),
+    "C1": ("`DeuteronCounitSkeinBinding`: 3B_d = m_e[3][4](q² − 1 + q⁻²)", "`QOU/MassTheory/DeuteronConwaySkeinJet.lean`",
+           "Open. The skein reading matches none of the other deuteron producers (+2.45 %, +6.8 %, −99.7 %)."),
+    "C2": ("`RuledTraceDeuteronBond`", "`QOU/Nuclear/NuclearBindingConjectures.lean`", "Open."),
+    "C3": ("Coulomb for ³He–³H and mirror pairs: `CellFibreSteps`, `WatsonFccThomsonBlobCoulombClass`, "
+           "`FccDiscretePoissonCoulombClass`, `UniformSphereFccCharge`",
+           "`QOU/Nuclear/CoulombCellFibreSteps.lean`, `KashiwaraCrystalAndA3D3RootLattice.lean`, "
+           "`FccDiscretePoissonCoulomb.lean`, `NuclearBindingConjectures.lean`",
+           "Open; shares A13's site spacing (PR #12799, merged)."),
+    "D1": ("C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e", "`QOU/Nuclear/NucleonSplitScale.lean`", "Open."),
+    "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
+           "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
+    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
+           "Open (labelled comparison column)."),
+    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
+           "Open (labelled comparison column)."),
+    "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
+           "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
+           "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
+    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (ruled a calibration, #9952)", "`QOU/MassTheory/MuonLeptonRelation.lean`",
+           "Open. Not a mass of the ruled tower: 9.4× over the tower bound."),
+    "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12; the 12 is a fitted integer (ruling 2026-11-18), 12 = 2·F_Bor(1) a reading",
+           "`ACCURACY.md` §1; audits `2026-12-06-proton-twelve-*.md`, `2026-12-07-proton-identity-vs-ruled-tower.md`",
+           "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by "
+           "−2.44 × 10⁻⁵ % at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed "
+           "orientation f(R̂) also fails (82–98 % short)."),
+    "D8": ("`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",
+           "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
+}
+# Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
+# placement) is ruled to join them but is not wired on main, so it sits on no row here.
+_PROD = ["A1", "A2", "A3", "A4"]
+# Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
+# the inventory items each rests on beyond the conjectures in CONJECTURES.
+RESTS_ON: dict[str, list[str]] = {
+    "m_p": ["D7"],
+    "m_mu": ["D6", "D7"],
+    "m_mu_type_b": ["D6", "D7"],
+    "m_n": ["D1", "D2", "D5", "D7"],
+    "delta_m_np": ["D1", "D2", "D5"],
+    "delta_m_np_strong_type_b": ["D7"],
+    "m_n_borromean_quadrupole": ["D7"],
+    "delta_m_np_borromean_quadrupole": ["D7"],
+    "q_beta_borromean_quadrupole": ["D7"],
+    "q_beta_free_neutron": ["D1", "D2", "D5"],
+    "m_n_em_insertion": ["D1", "D4"],
+    "kashaev_hbar_readout": ["D8"],
+    "deuteron_counit_skein": ["C1"],
+    "ruled_trace_2h": ["C2"],
+    "tetrahedral_3d_simplicial": _PROD + ["A8", "A9", "A15"],
+    "nuclear_rest_mass_3d": _PROD + ["A8", "A9", "A15", "D1", "D7"],
+    "binding_contact_budget": ["A1", "A2", "A3"],
+    "binding_min_port_budget": ["A2", "A14"],
+    "binding_one_cell_edge_share": ["A1", "A2", "A14"],
+    "binding_edge_share_unknown_mechanism": ["A1", "A2", "A14"],
+    "binding_pauli_ladder": _PROD + ["A11"],
+    "binding_pauli_ladder_edge_share": ["A1", "A2", "A4", "A11", "A14"],
+    "q_beta_pauli_ladder": _PROD + ["A11"],
+    "q_beta_pauli_pairing": _PROD + ["A11", "A12"],
+    "binding_one_density": _PROD + ["A13"],
+    "binding_one_density_octahedral": _PROD + ["A13", "A6", "A7"],
+    "binding_one_density_octahedral_tf": ["A1", "A2", "A4", "A13", "A6", "A7", "A5"],
+    "binding_one_density_octahedral_tf_ladder": ["A1", "A2", "A4", "A13", "A6", "A7", "A5", "A11"],
+    "coulomb_3h_3he_watson_fcc": ["C3"],
+    "coulomb_3h_3he_fcc_poisson": ["C3"],
+    "mirror_coulomb_cell_q0sq": ["C3"],
+    "mirror_coulomb_site_sum": ["C3", "A13"],
+    "mirror_coulomb_watson_fcc": ["C3"],
 }
 
 # Row -> the other scorecard rows its value or status is built on (owner, 2026-12-05: "If something is
@@ -464,6 +719,14 @@ NOT_YET: dict[str, str] = {
 # are in the register (intro-named-choices).
 DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_mu": [("m_p", True, "the proton calibration fixes the base point q0")],
+    "m_mu_type_b": [("m_p", True, "the Type-B pole-corrected proton calibration fixes q0^TypeB"),
+                    ("m_e", True, "electron mass sets the overall MeV scale")],
+    "delta_m_np_strong_type_b": [("m_p", True, "proton mass multiplies the fourth-order (3,1) pole character")],
+    "delta_m_np_borromean_quadrupole": [("m_p", True, "proton calibration fixes q0 and sets the hadronic rest-mass scale")],
+    "m_n_borromean_quadrupole": [("m_p", True, "neutron mass is proton mass plus the Borromean diquark-quadrupole split"),
+                                 ("delta_m_np_borromean_quadrupole", True, "adds the Borromean diquark-quadrupole nucleon mass split")],
+    "q_beta_borromean_quadrupole": [("delta_m_np_borromean_quadrupole", True, "free-neutron Q-value is the Borromean diquark-quadrupole split minus the electron mass"),
+                                    ("m_e", True, "subtracts the electron rest mass")],
     "m_tau_over_m_e": [("m_e", True, "welded to the electron mass"), ("m_mu", True, "welded to the model muon mass")],
     "m_k": [("mk_over_mpi", True, "kaon mass is the kaon-to-pion ratio times the pion mass"), ("m_pi", True, "the pion mass is the multiplier")],
     "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
@@ -472,6 +735,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
     "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
     "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
+    "binding_edge_share_unknown_mechanism": [("binding_one_cell_edge_share", True, "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2")],
     "binding_one_cell_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
     "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
@@ -487,6 +751,16 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
                       ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
                     ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
+    "ft_00_superallowed": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                           ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
+    "t_half_3h_mirror": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                         ("g_a_zero", True, "axial coupling at the base point"),
+                         ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
+                         ("alpha_form_b", False, "Dirac-Coulomb phase space uses the one-loop Form B alpha")],
+    "t_half_137cs_1u": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                        ("g_a_zero", True, "axial coupling at the base point"),
+                        ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
+                        ("alpha_form_b", False, "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha")],
     "mu_p_mu_n": [("g_a_zero", True, "shares the coupling G with the axial coupling")],
     "nuclear_rest_mass_3d": [("m_p", True, "Z proton masses plus N neutron masses minus the 3D binding"), ("m_n", True, "Z proton masses plus N neutron masses minus the 3D binding"),
                              ("tetrahedral_3d_simplicial", False, "the 3D binding is presumed to be this row; the basis does not name it")],
@@ -494,17 +768,20 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
 # Plain names for the rows that appear in DEPENDS_ON (no math: they become glossary terms in the paper).
 NAMES: dict[str, str] = {
     "m_e": "electron mass", "m_p": "proton-to-electron mass ratio", "m_pi": "charged-pion mass",
-    "m_mu": "muon mass", "m_tau_over_m_e": "tau-to-electron mass ratio",
+    "m_mu": "muon mass", "m_mu_type_b": "muon mass with Type-B boundary pole", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
-    "delta_m_np": "neutron-proton mass difference", "q_beta_free_neutron": "neutron beta-decay Q-value",
+    "delta_m_np": "neutron-proton mass difference", "delta_m_np_strong_type_b": "strong neutron-proton mass split, Type-B boundary pole", "q_beta_free_neutron": "neutron beta-decay Q-value",
+    "m_n_borromean_quadrupole": "neutron mass, Borromean diquark-quadrupole split",
+    "delta_m_np_borromean_quadrupole": "neutron-proton mass difference, Borromean diquark-quadrupole split",
+    "q_beta_borromean_quadrupole": "neutron beta-decay Q-value, Borromean diquark-quadrupole split",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
-    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
     "kashaev_hbar_readout": "Kashaev hbar-derivative readout of the muon relation",
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
-    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "v_weak": "electroweak scale",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale",
     "g_a_zero": "nucleon axial coupling", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
     "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",
@@ -590,6 +867,14 @@ def main() -> int:
             if dep not in NAMES:
                 failures.append(f"{rid}: dependency {dep} has no plain name in NAMES")
         rows_out[rid]["depends_on"] = [{"row": d, "verified": v, "note": n} for d, v, n in deps]
+    for rid, ids in RESTS_ON.items():
+        if rid not in rows_out:
+            failures.append(f"{rid}: inventory map names an unknown row")
+            continue
+        for i in ids:
+            if i not in INVENTORY:
+                failures.append(f"{rid}: unknown inventory item {i}")
+        rows_out[rid]["rests_on"] = list(ids)
     for rid in NAMES:
         if rid not in rows_out:
             failures.append(f"NAMES names an unknown row {rid}")
@@ -618,6 +903,11 @@ def main() -> int:
     wb.add_data("rows", rows_out)
     wb.add_data("counts", counts)
     wb.add_data("conditional_without_paper_conjecture", missing)
+    wb.add_data("mass_binding_inventory", {
+        "source": "docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784), as of 2026-12-07",
+        "items": {k: {"item": a, "where": b, "status": c} for k, (a, b, c) in INVENTORY.items()},
+        "rows": list(RESTS_ON),
+    })
     wb.add_assertion("every_basis_present_and_quoting", computed=str(len(failures)), expected="0",
                      tolerance="0", source="each basis file exists and contains its excerpt")
     wb.save({"q0Anchor": "independent",

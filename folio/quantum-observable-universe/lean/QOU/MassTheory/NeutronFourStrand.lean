@@ -127,8 +127,8 @@ theorem V3_4_eq (q : R) :
 
 /-- **Arm L-A.** The spectator reading has equal sector traces. -/
 theorem trN_V3_eq_trP_V3 (q : R) (hq : q ≠ 0) : trN (V3_4 q) = trP (V3_4 q) := by
-  rw [trN, trP, V3_4_eq, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₂₂, trace_borromeanV3A q hq,
-    trace_borromeanV3B q hq]
+  rw [trN, trP, V3_4_eq, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₂₂, trace_borromeanV3A q hq.isUnit,
+    trace_borromeanV3B q hq.isUnit]
 
 /-- The #8636 selected four-strand word `w = σ₁σ₃⁻¹`. -/
 def w (q : R) : Matrix Ix Ix R := s1 q * s3Inv q

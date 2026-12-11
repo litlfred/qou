@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fcc-discrete-poisson-coulomb",
+  "kind": "conjecture",
+  "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split",
+  "tags": [
+    "coulomb",
+    "fcc-lattice",
+    "mirror-nuclei"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
+  "text": "fcc-discrete-poisson-coulomb.md",
+  "provenance": "authored"
+}

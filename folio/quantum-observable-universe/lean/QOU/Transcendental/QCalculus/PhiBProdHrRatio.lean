@@ -1,8 +1,4 @@
-import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
-import QOU.Transcendental.QCalculus.FaddeevPhiStripGrowth
-import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Analysis.Analytic.Constructions
+import QOU.Transcendental.QCalculus.PhiBProdHrRatio.AnalyticAtOfStripGrowth
 
 /-!
 # The normal-form identity `hr_ratio` for `phiBProd` (G5 specialization)
@@ -30,54 +26,18 @@ Verified `lean`-direct against the Mathlib `Meromorphic.NormalForm` cone + merge
 Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-26-faddeev-keystone-7xvy-canonical-arc.md
--/
 
+The earlier steps of this file are a chain of modules under `PhiBProdHrRatio/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 hr_ratio_phiBProd
+-/
 open Complex Filter Topology Set
 open QOU.MathlibExt.PhiBProd
 open QOU.QBeta.PhiBProdProductConvergence
 open MeromorphicPuncturedBounded
 
 namespace QOU.QBeta.PhiBProdHrRatio
-
-/-- **`phiBProd` is analytic where it is nonzero.** `phiBProd = num/den` with `num`, `den`
-entire; `phiBProd z ≠ 0` forces `den z ≠ 0`, so the quotient is analytic at `z`. -/
-theorem phiBProd_analyticAt_of_ne_zero (b z : ℂ) (hβ : 0 < (b ^ 2).im)
-    (hz : phiBProd b z ≠ 0) : AnalyticAt ℂ (phiBProd b) z := by
-  have hden : (fun z => ∏' k, denFactor b z k) z ≠ 0 := by
-    intro h
-    apply hz
-    simp only [phiBProd, h, div_zero]
-  have hnum_ana : AnalyticAt ℂ (fun z => ∏' k, numFactor b z k) z :=
-    analyticOnNhd_num_tprod b hβ z (mem_univ z)
-  have hden_ana : AnalyticAt ℂ (fun z => ∏' k, denFactor b z k) z :=
-    analyticOnNhd_den_tprod b hβ z (mem_univ z)
-  have hfun : phiBProd b
-      = (fun z => ∏' k, numFactor b z k) / (fun z => ∏' k, denFactor b z k) := by
-    funext z; rfl
-  rw [hfun]
-  exact hnum_ana.div hden_ana hden
-
-/-- **A strip-growth second solution is analytic where `phiBProd` is nonzero** (given it is in
-normal form). Comparability bounds `‖Φ₁‖` by `C‖phiBProd‖`; `phiBProd` is continuous and
-nonzero at `z`, so `Φ₁` is bounded on a punctured neighborhood, giving order ≥ 0, i.e.
-analytic. -/
-theorem analyticAt_of_stripGrowth (b z : ℂ) (hβ : 0 < (b ^ 2).im) {Φ₁ : ℂ → ℂ}
-    [FaddeevPhiStripGrowth b Φ₁] (hΦ₁NF : MeromorphicNFOn Φ₁ Set.univ)
-    (hz : phiBProd b z ≠ 0) : AnalyticAt ℂ Φ₁ z := by
-  obtain ⟨C, _hC, hcomp⟩ := (inferInstance : FaddeevPhiStripGrowth b Φ₁).comparable
-  have hphi_ana : AnalyticAt ℂ (phiBProd b) z := phiBProd_analyticAt_of_ne_zero b z hβ hz
-  -- `‖phiBProd ·‖` continuous at z, so eventually ≤ ‖phiBProd z‖ + 1
-  have hbound_phi : ∀ᶠ w in 𝓝 z, ‖phiBProd b w‖ ≤ ‖phiBProd b z‖ + 1 :=
-    (hphi_ana.continuousAt.norm).eventually_le_const (by linarith)
-  -- punctured-neighborhood bound on ‖Φ₁‖
-  have hpunc : ∀ᶠ w in 𝓝[≠] z, ‖Φ₁ w‖ ≤ C * (‖phiBProd b z‖ + 1) := by
-    filter_upwards [hbound_phi.filter_mono nhdsWithin_le_nhds] with w hw
-    calc ‖Φ₁ w‖ ≤ C * ‖phiBProd b w‖ := (hcomp w).1
-      _ ≤ C * (‖phiBProd b z‖ + 1) :=
-          mul_le_mul_of_nonneg_left hw _hC.le
-  have hord : 0 ≤ meromorphicOrderAt Φ₁ z :=
-    meromorphicOrderAt_nonneg_of_bounded_punctured hpunc
-  exact (hΦ₁NF (mem_univ z)).meromorphicOrderAt_nonneg_iff_analyticAt.1 hord
 
 /-- **`hr_ratio` for `phiBProd`.** For a normal-form strip-growth second solution `Φ₁`: where
 `phiBProd b z ≠ 0`, the meromorphic normal form of `Φ₁/phiBProd` agrees with the pointwise

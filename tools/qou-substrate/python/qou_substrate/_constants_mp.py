@@ -668,7 +668,22 @@ try:
         return _E.ball_to_mpf(_E._certified(lambda: _E.residual_ball(key, _flint_ctx.prec), dps), _out(dps))
 
 except ImportError:
+    # Reached when mpmath OR python-flint is missing (`from flint import ctx`
+    # above is inside the try; python-flint is a declared dependency, see
+    # pyproject.toml). The names below are re-exported unconditionally by
+    # constants.py, so they must exist here, as None: the guarded consumer
+    # (`if HAS_MPMATH:` in __init__.py) never reads them, and an unguarded
+    # reader gets a visible None rather than an ImportError at import time.
     HAS_MPMATH = False
+    Q_MP = VOL_4_1_MP = Q_INV_MP = HBAR_Q_MP = HBAR_Q_SQ_MP = None
+    HA_MP = E_CROSS_MP = S_SKEIN_MP = TWO_Q_MP = TANH_LN_Q_MP = LN_Q_MP = None
+    Q_PROTON_TWO_TERM_50_DIGIT_STR = None
+
+    def q_muon_at(dps: int = _DPS_DEFAULT) -> Mpf:
+        raise RuntimeError("q_muon_at requires mpmath and python-flint; install them with `pip install mpmath python-flint`")
+
+    def _proton_identity_residual(q, vol, mp_me, two_term: bool):
+        raise RuntimeError("_proton_identity_residual requires mpmath and python-flint")
 
     def vol_4_1_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("vol_4_1_at requires mpmath; install it with `pip install mpmath`")

@@ -28,7 +28,8 @@ Bs_set = {"B_s=0": mp.mpf(0), "B_s=-0.074": mp.mpf("-0.074")}
 hbarc = mp.mpf("197.3269804"); mpi = mp.mpf("139.57039"); me = mp.mpf(M_E_MEV_STR)
 lam = hbarc / mpi; d = mp.mpf(3) / 2 * lam; a = lam / 2
 
-out = {"label": "calibration-swap, not derivation; scope (a); nothing wired", "fitted": {}}
+out = {"label": "calibration-swap, not derivation; scope (a); nothing wired",
+       "fitted": {"R1": ["g"], "R2": ["g", "K"], "R3": ["g"]}}  # matches the audit; K has no corpus object
 checks = []
 def chk(n, ok): checks.append((n, bool(ok))); print(("PASS " if ok else "FAIL ") + n)
 

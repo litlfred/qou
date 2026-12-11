@@ -59,7 +59,7 @@ mp.mp.dps = 60
 
 # Constants (computations/codata_constants.py, q_parameter.py, muon witness).
 M_E = mp.mpf("0.51099895069")
-Q_COD = mp.mpf("0.78233341")
+Q_COD = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 Q_MUON = mp.mpf(
     Q_MUON_LIVE_STR

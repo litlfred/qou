@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 
 /-!
-# Algebraic half of `QOU.Archimedean.integer_stability`
+# Algebraic half of `QOU.Archimedean.integer_stability_alpha_pos`
 
 Strangler split: the context, the Coulomb coefficient `a_C = (q − q⁻¹)·λ_C`
 and its positivity need no real power. The leading coefficient is stated for

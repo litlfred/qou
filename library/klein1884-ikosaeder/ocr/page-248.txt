@@ -1,0 +1,36 @@
+Kapitel V.
+Die allgemeinen Gleichungen fünften Grades.
+
+$ 1. Formulirung zweier Auflösungsmethoden.
+
+Indem wir uns jetzt zu den allgemeinen Gleichungen fünften
+Grades wenden, nehmen wir sofort das eigentliche Auflösungsproblem
+in Angriff*). Es handelt sich in der Hauptsache darum, aus fünf
+Grössen &,, X," %, welche der einzigen Bedingung &x = 0 unter-
+worfen sind, eine Function p (&, &, :  , %,) = A zusammenzusetzen,
+welche bei den geraden Vertauschungen der x sich ikosaedrisch sub-
+stituirt; wie wir später die einzelnen x rational durch A darstellen werden,
+ist eine Frage für sich, die wir für's Erste als secundär ‚betrachten.
+Indem wir uns vorab auf die Hauptfrage beschränken, legen wir geo-
+metrische Interpretation zu Grunde: wir deuten, wie es oben geschah,
+%:% 2° &, als Coordinaten eines Raumpunktes, A aber als Para-
+meter einer Erzeugenden erster Art auf der Hauptfläche zweiten
+Grades Z2°?=0. Unsere Aufgabe wird dann: dem beliebigen Raum-
+punkte x durch geeignete Construction eine Erzeugende A in covarianter
+Weise zuzuordnen, d. h. der Art zuzuordnen, dass die Beziehung zwi-
+schen Raumpunkt und Erzeugender ungeändert bleibt, wenn man beide
+simultan den geraden Collineationen unterwirft.
+
+Eine erste Lösung dieser Aufgabe ergibt sich, auf Grund unserer
+bisherigen Entwickelungen, wie von selbst. Wir werden nämlich dem
+Punkte x zwvörderst in covarianter Weise einen Punkt y der Hauptfläche
+zuweisen und dann als Erzeugende A die durch y hindurchlaufende Er-
+zeugende nehmen. Also, dass wir gleich die hieraus hervorgehende
+algebraische Behandlung der allgemeinen Gleichung fünften Grades
+charakterisiren: wir werden die allgemeine Gleichung fünften Grades
+durch eine geeignete Tschirnhaustransformation in eine Hauptgleichung
+
+*) Die im Folgenden gegebenen Entwickelungen sind ihren Grundzügen
+nach bereits in meinen öfter citirten Arbeiten in den Bänden 12, 14, 15 der
+Mathematischen Annalen enthalten, doch werden sie hier zum ersten Male in
+zusammenhängender Form zur Darstellung gebracht.

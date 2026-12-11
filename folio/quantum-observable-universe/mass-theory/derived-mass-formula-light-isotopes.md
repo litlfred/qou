@@ -17,7 +17,7 @@ $$
  $k = 0, \ldots, A{-}2$);*
 - *$\Delta_W = -m_e \cdot H_q((2,2)) \cdot \min(Z, N)/A$
  (Wigner $T=0$ pn pairing,
- [Wigner np pairing](#prop:wigner-np-pairing));*
+ [Wigner np pairing](#rem:wigner-np-pairing));*
 - *$\Delta_{T=1} = -m_e \cdot H_q((2,2)) \cdot (n_{pp} + n_{nn})/A$
  (natural $T=1$ isovector extension using the same self-conjugate
  partition $(2,2) \vdash 4$ and the same $1/A$ normalisation, with

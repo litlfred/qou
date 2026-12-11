@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-parity-regime-selection"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-positivity-filter"
+  ],
   "tags": [
     "frobenius",
     "positivity",
