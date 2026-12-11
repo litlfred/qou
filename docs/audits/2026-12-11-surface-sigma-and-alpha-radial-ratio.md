@@ -67,3 +67,28 @@ witness `rn-ra.witness.json`.
   general particle-versus-hole radial effect. One Po-only effect that would do this is proton–neutron coherence that grows
   with the proton count. Not adopted, scope (a). The quasi-spin rule W = N(Ω − N + 1) on its own now fits the four
   N = 126 → 128 steps (Po, Rn, Ra) to within 0.21 dex.
+
+## 4. Out-of-sample thorium test of the quasi-spin ratio
+
+Preregistered in `computations/probes/alpha_radial_overlap/PREREGISTRATION-th.md`
+(commit e8b929369) before the probe `th_probe.py` existed. Data: NNDC adopted
+levels, ²¹⁶Th 26.3 ms and ²¹⁸Th 122 ns, both 100 % α; Q from AME2020.
+
+| Element | empirical S(N=128)/S(N=126) | quasi-spin 5, dex | touching 5ρ, dex |
+|---|---|---|---|
+| Po | 8.09 | −0.209 | (in-sample) |
+| Rn | 6.53 | −0.116 | +0.163 |
+| Ra | 5.37 | −0.031 | +0.249 |
+| Th | 4.71 | **+0.026** | +0.307 |
+
+- **T1 held:** the parameter-free quasi-spin ratio 5 is within 0.21 dex on a fourth
+  element it never saw.
+- **T2 held:** the residual keeps rising monotonically with Z (steps +0.093, +0.085,
+  +0.057 dex) and crosses zero between Ra and Th.
+- The touching-radius variant keeps drifting away (+0.31 dex), confirming the N2
+  negative.
+
+Reading: the quasi-spin pair count is the derived content; what remains is a smooth
+proton-number trend in the residual, largest for Po (one proton pair in h9/2) and
+gone by Th (four pairs). That trend is a target for a proton–neutron correlation
+derivation; it is not fitted here, and no slope is adopted.
