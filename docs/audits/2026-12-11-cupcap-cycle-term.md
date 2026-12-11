@@ -36,3 +36,20 @@ On the two-row (Convention D) representation the Hecke algebra acts through `TL_
 - Jones–Wenzl idempotents (block split of TL_3 used in result 4): Wenzl, *On sequences of projections* (C. R. Math. Rep. Acad. Sci. Canada 9, 1987).
 - Partial (conditional-expectation) traces onto a subalgebra: Goodman, de la Harpe, Jones, *Coxeter graphs and towers of algebras* (MSRI Publ. 14, 1989), ch. 2.
 No new paper ingested.
+
+## Addendum: relabelling average (corpus technique), preregistered
+Owner, 2026-12-11 10:12 ET: "see corpus on braid averaging techniques". The corpus technique is the relabelling average of bean qou-3q7t (`2026-12-05-braided-averaging-connected-channel.md`). The trace is conjugation invariant, so only the labelling-dependent part is averaged, over the A! labellings. The primary weight is q^{2ℓ(v)}/[A]_{q²}!, the q-divided-power denominator (owner ruling 2026-12-04), and the arm is uniform. Here the labelling-dependent part is which nucleon sits in the middle. Over and under transport is the mirror q ↔ q⁻¹ on the bond, which is the open orientation bit χ (owner tap 2026-12-05, "adopt nothing"), so both are reported. Preregistration: `computations/probes/cupcap_cycle_term/PREREGISTRATION.md` (commit 722c9b5b44, before any number). Probe: `k3_relabel_average.py`.
+
+| nuclide | over, primary | under, primary | AME |
+|---|---|---|---|
+| ³H (p n n) | 9.503 MeV (+12.0 %) | 10.187 MeV (+20.1 %) | 8.482 |
+| ³He (p p n) | 9.865 MeV (+27.8 %) | 10.411 MeV (+34.9 %) | 7.718 |
+
+| prediction | outcome |
+|---|---|
+| P0 bare cells give 3 E0 ln[2] = 8.860 MeV | holds |
+| P1 primary vs uniform under 2 % | holds (≤ 0.06 %) |
+| P2 charge symmetry \|B(³He) − B(³H)\| < 0.3 MeV | **fails** over (+0.36), holds under (+0.22). The sign is the wrong way: the strong part binds ³He more, because R_p < R_n |
+| P3 ³H within 10 % (primary, either transport) | **fails** (12.0 % at best) |
+
+Reading: the triangle already overshoots ³H with bare cells (8.86 MeV against 8.48), and the cell term adds about 0.6–1.3 MeV more. So the K3 route with three full cup–cap bonds over-binds the A = 3 nuclei. That is evidence against reading every nucleon pair of a triangle as a full bond. It does not count against the exact cycle term itself. Nothing is wired.
