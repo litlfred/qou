@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "soma1981",
+  "type": "article-journal",
+  "title": "The Gromov invariant of links",
+  "author": [
+    {
+      "family": "Soma",
+      "given": "Teruhiko"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "64",
+  "issue": "3",
+  "page": "445-454",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01389276",
+  "note": "Gromov norm (hyperbolic volume) of a link exterior is the sum over the hyperbolic pieces of its JSJ decomposition; cited by conj:jsj-decomposition-linearity (2026-12-11)."
+}

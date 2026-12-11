@@ -18,7 +18,10 @@
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
   ],
   "cites": [
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/gromov1982",
+    "references/soma1981",
+    "references/birman1974"
   ],
   "tags": [
     "jsj-decomposition",

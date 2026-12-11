@@ -19,7 +19,10 @@
   ],
   "cites": [
     "references/lefschetz1926",
-    "references/neumann-zagier1985"
+    "references/neumann-zagier1985",
+    "references/hatcher2002",
+    "references/birman1974",
+    "references/thurston1978"
   ],
   "tags": [
     "tier:S",

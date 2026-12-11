@@ -16,7 +16,7 @@ $$
   \delta_S = [2]_q^3\,\lambda_\mathrm{ex}, \qquad
   \lambda_\mathrm{ex}\,(q - q^{-1})[6]_q[2]_q = \lambda_C\,[3]_q .
 $$
-The first two hold because asymmetry, volume and pairing share the factor $[7]_q$ and differ only in the remaining $q$-integers; the last two hold because $\lambda_\mathrm{ex}$ carries $[3]_q/[2]_q$, so multiplying back by the appropriate power of $[2]_q$ recovers $\delta_S$ and the Coulomb term. They are identities in any commutative ring in which $[2]_q$ is invertible, and Lean checks them with $q$ and $m_e$ as symbols.
+The first two hold because asymmetry, volume and pairing share the factor $[7]_q$ and differ only in the remaining $q$-integers; the last two hold because $\lambda_\mathrm{ex}$ carries $[3]_q/[2]_q$, so multiplying back by the appropriate power of $[2]_q$ recovers $\delta_S$ and the Coulomb term. They are identities in any commutative ring in which $[2]_q$ is invertible, and they are proved with $q$ and $m_e$ as symbols.
 
 These relations are what the conjecture predicts independently of any fit: for instance, the asymmetry coefficient must be exactly three halves of the volume coefficient. The volume, surface and Coulomb terms are read from the per-nucleon Wedderburn channel product; the pairing term reflects the Chebyshev sign alternation of iterated Hecke generators, not Pauli exclusion.
 

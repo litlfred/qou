@@ -16,4 +16,4 @@
 | pair-knot, product volume | $1056.9\%$ (T) | `probe-phiq-pair-knot-magic-shell` |
 | pair-knot, Markov-trace volume | $996.6\%$ (T) | `probe-phiq-pair-knot-markov-trace` |
 
-Per atom, some families do close individually: the per-eigenvalue operator form gives $-6.87\%$ for D at $k = 1$ and $-8.00\%$ for T at $k = 2$, and the product-volume pair-knot form gives $-19.43\%$ for ${}^4$He. No uniform choice closes ${}^3$He. At tritium the best per-eigenvalue value $B_{\mathrm{op}} = 2.9896$ MeV ($k = 1$) misses the AME value by $5.49$ MeV, against a $10\%$ threshold of $0.848$ MeV. Until 2026-12-11 these errors were Lean definitions compared with the threshold by `norm_num`; the Lean now states only the symbolic refutation, and the numbers are recorded here.
+Per atom, some families do close individually: the per-eigenvalue operator form gives $-6.87\%$ for D at $k = 1$ and $-8.00\%$ for T at $k = 2$, and the product-volume pair-knot form gives $-19.43\%$ for ${}^4$He. No uniform choice closes ${}^3$He. At tritium the best per-eigenvalue value $B_{\mathrm{op}} = 2.9896$ MeV ($k = 1$) misses the AME value by $5.49$ MeV, against a $10\%$ threshold of $0.848$ MeV.
