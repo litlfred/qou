@@ -19,19 +19,21 @@ Archimedean step: T3 coxeter_geometric_representation_real
 
 namespace QOU.Core.CoxeterGeometricGeneric
 
-open scoped Classical in
 /-- **The real geometric representation.** For every Coxeter system `(W, S)` with Coxeter
 matrix `M` there are form coefficients over `ℝ` with `⟨αᵢ, αᵢ⟩ = 1`,
 `⟨αᵢ, αⱼ⟩ = −cos(π/mᵢⱼ)` at a finite bond and `−1` at an infinite one, whose reflections
-`fᵢ v = v − 2⟨αᵢ, v⟩ αᵢ` satisfy every Coxeter relation, so `σᵢ ↦ fᵢ` is a representation
-`W → GL(ℝ^{(S)})`; and on each plane `ℝαᵢ ⊕ ℝαⱼ` with `mᵢⱼ < ∞` the form is positive
+`fᵢ v = v − 2⟨αᵢ, v⟩ αᵢ` are `ℝ`-linear and satisfy every Coxeter relation, so `σᵢ ↦ fᵢ` is a
+representation of `W` on `ℝ^{(S)}` (`geomRepG`, valued in additive endomorphisms, each a product
+of the linear involutions `fᵢ`); and on each plane `ℝαᵢ ⊕ ℝαⱼ` with `mᵢⱼ < ∞` the form is positive
 definite. -/
-theorem coxeter_geometric_representation_real {B W : Type*} [Group W] {M : CoxeterMatrix B}
+theorem coxeter_geometric_representation_real {B W : Type*} [DecidableEq B] [Group W]
+    {M : CoxeterMatrix B}
     (cs : CoxeterSystem M W) :
     ∃ G : GeomCoeff M ℝ,
       (∀ i j, G.b i j = if i = j then 1 else if M i j = 0 then -1
         else -Real.cos (Real.pi / M i j)) ∧
       (∀ i, geomRepG G cs (cs.simple i) = reflEndG G i) ∧
+      (∀ i (r : ℝ) v, reflEndG G i (r • v) = r • reflEndG G i v) ∧
       (∀ i, reflEndG G i * reflEndG G i = 1) ∧
       (∀ i j, (reflEndG G i * reflEndG G j) ^ M i j = 1) ∧
       (∀ i j, i ≠ j → M i j ≠ 0 → ∀ x y : ℝ, (x, y) ≠ (0, 0) →
@@ -116,7 +118,7 @@ theorem coxeter_geometric_representation_real {B W : Type*} [Group W] {M : Coxet
       have hpos : 0 < 2 - 2 * b i j ^ 2 := by linarith
       exact (mul_eq_zero.mp hx).resolve_left hpos.ne'
     two_regular := fun x hx => by linarith }, fun i j => rfl, geomRepG_simple _ cs,
-    reflEndG_mul_self _, fun i j => reflEndG_isLiftable _ i j, ?_⟩
+    reflEndG_smul _, reflEndG_mul_self _, fun i j => reflEndG_isLiftable _ i j, ?_⟩
   intro i j hij hm x y hxy
   have hlt : b i j ^ 2 < 1 := habs i j hij hm
   show 0 < x ^ 2 + 2 * b i j * x * y + y ^ 2

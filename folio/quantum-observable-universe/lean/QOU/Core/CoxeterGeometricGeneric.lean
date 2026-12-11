@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.LinearAlgebra.Finsupp.LSum
+import Mathlib.Algebra.Group.Hom.End
+import Mathlib.Data.Finsupp.Basic
 import Mathlib.Tactic
 
 /-!
@@ -17,10 +18,11 @@ any commutative ring `R`:
   Chebyshev recursion `u(k+2) = (4bᵢⱼ² − 2) u(k+1) − u(k)` returns to `u 0` at step `mᵢⱼ`, and
   `2 − 2bᵢⱼ²` and `2` are not zero divisors;
 * `formLinG`, `reflEndG`: the pairing `⟨αᵢ, ·⟩` and the reflection `v ↦ v − 2⟨αᵢ, v⟩ αᵢ` on
-  `B →₀ R`;
+  `B →₀ R`, as additive endomorphisms (each is `R`-linear, `reflEndG_smul`); stated without the
+  module API so that the file stays at pre-transcription stage T2;
 * `reflEndG_mul_self`, `reflEndG_comm_of_eq_two`, `reflEndG_pair_pow_eq_one`,
   `reflEndG_isLiftable`: every Coxeter relation holds;
-* `geomRepG`: the representation `W →* Module.End R (B →₀ R)` of any Coxeter system.
+* `geomRepG`: the representation `W →* AddMonoid.End (B →₀ R)` of any Coxeter system.
 
 The real form (`bᵢⱼ = −cos(π/mᵢⱼ)`) is the instance in
 `QOU/Transcendental/Coxeter/GeometricRepresentationReal.lean`.
@@ -29,8 +31,6 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 -/
 
 namespace QOU.Core.CoxeterGeometricGeneric
-
-open scoped Classical
 
 variable {B : Type*} {R : Type*} [CommRing R]
 
@@ -49,24 +49,32 @@ structure GeomCoeff (M : CoxeterMatrix B) (R : Type*) [CommRing R] where
 variable {M : CoxeterMatrix B} (G : GeomCoeff M R)
 
 /-- The pairing functional `⟨αᵢ, ·⟩`. -/
-noncomputable def formLinG (i : B) : (B →₀ R) →ₗ[R] R :=
-  Finsupp.lsum R (fun j => G.b i j • (LinearMap.id : R →ₗ[R] R))
+noncomputable def formLinG (i : B) : (B →₀ R) →+ R :=
+  Finsupp.liftAddHom fun j => AddMonoidHom.mulLeft (G.b i j)
 
 theorem formLinG_single (i j : B) (c : R) : formLinG G i (Finsupp.single j c) = G.b i j * c := by
-  simp [formLinG, mul_comm]
+  simp [formLinG]
+
+theorem formLinG_smul (i : B) (r : R) (v : B →₀ R) : formLinG G i (r • v) = r * formLinG G i v := by
+  induction v using Finsupp.induction_linear with
+  | zero => simp
+  | add v w hv hw => rw [smul_add, map_add, map_add, hv, hw, mul_add]
+  | single j c => rw [Finsupp.smul_single, formLinG_single, formLinG_single, smul_eq_mul]; ring
 
 /-- The reflection `v ↦ v − 2⟨αᵢ, v⟩ αᵢ`. -/
-noncomputable def reflEndG (i : B) : Module.End R (B →₀ R) :=
-  LinearMap.id - (2 : R) • ((Finsupp.lsingle i).comp (formLinG G i))
+noncomputable def reflEndG (i : B) : AddMonoid.End (B →₀ R) :=
+  AddMonoidHom.id _ - (Finsupp.singleAddHom i).comp ((AddMonoidHom.mulLeft 2).comp (formLinG G i))
 
 theorem reflEndG_apply (i : B) (v : B →₀ R) :
-    reflEndG G i v = v - Finsupp.single i (2 * formLinG G i v) := by
-  unfold reflEndG
-  rw [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.comp_apply,
-    LinearMap.id_apply, Finsupp.lsingle_apply, Finsupp.smul_single, smul_eq_mul]
+    reflEndG G i v = v - Finsupp.single i (2 * formLinG G i v) := rfl
+
+/-- Each reflection is `R`-linear. -/
+theorem reflEndG_smul (i : B) (r : R) (v : B →₀ R) : reflEndG G i (r • v) = r • reflEndG G i v := by
+  rw [reflEndG_apply, reflEndG_apply, formLinG_smul, smul_sub, Finsupp.smul_single, smul_eq_mul]
+  congr 2; ring
 
 theorem reflEndG_mul_self (i : B) : reflEndG G i * reflEndG G i = 1 := by
-  apply LinearMap.ext
+  apply AddMonoidHom.ext
   intro v
   show reflEndG G i (reflEndG G i v) = v
   have h : formLinG G i (reflEndG G i v) = -(formLinG G i v) := by
@@ -78,7 +86,7 @@ theorem reflEndG_comm_of_eq_two {i j : B} (hne : i ≠ j) (hm : M i j = 2) :
     reflEndG G i * reflEndG G j = reflEndG G j * reflEndG G i := by
   have hc : G.b i j = 0 := G.of_two i j hne hm
   have hc' : G.b j i = 0 := by rw [← G.symm]; exact hc
-  apply LinearMap.ext
+  apply AddMonoidHom.ext
   intro v
   show reflEndG G i (reflEndG G j v) = reflEndG G j (reflEndG G i v)
   rw [reflEndG_apply G j v, reflEndG_apply G i (v - _), map_sub,
@@ -104,9 +112,9 @@ theorem reflEndG_pair_pow_eq_one {i j : B} (hij : i ≠ j) (hm3 : 3 ≤ M i j) :
   set m := M i j with hm
   set c := G.b i j with hcdef
   set g := reflEndG G i * reflEndG G j with hg
-  apply LinearMap.ext
+  apply AddMonoidHom.ext
   intro w
-  show (g ^ m) w = (1 : Module.End R (B →₀ R)) w
+  show (g ^ m) w = (1 : AddMonoid.End (B →₀ R)) w
   set X : ℕ → R := fun k => formLinG G i ((g ^ k) w)
   set Y : ℕ → R := fun k => formLinG G j ((g ^ k) w)
   have hpow : ∀ k, (g ^ (k + 1)) w = g ((g ^ k) w) := by
@@ -191,9 +199,9 @@ theorem reflEndG_isLiftable : M.IsLiftable (reflEndG G) := by
           reflEndG_mul_self, reflEndG_mul_self, one_mul]
     · exact reflEndG_pair_pow_eq_one G hij h3
 
-/-- The geometric representation `W →* End_R(B →₀ R)` of a Coxeter system. -/
+/-- The geometric representation `W →* End(B →₀ R)` of a Coxeter system. -/
 noncomputable def geomRepG {W : Type*} [Group W] (cs : CoxeterSystem M W) :
-    W →* Module.End R (B →₀ R) :=
+    W →* AddMonoid.End (B →₀ R) :=
   cs.lift ⟨reflEndG G, reflEndG_isLiftable G⟩
 
 theorem geomRepG_simple {W : Type*} [Group W] (cs : CoxeterSystem M W) (i : B) :
