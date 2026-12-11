@@ -573,6 +573,7 @@ export default chapter({
         "spectral-sequence-h3-explicit-proof",
         "weak-spectral-completeness",
         "weak-spectral-completeness-proof",
+        "weak-spectral-completeness-ranks",
         "weak-symmetric-normalization",
         "knot-operator-lp-selection",
         "knot-operator-lp-selection-proof",
