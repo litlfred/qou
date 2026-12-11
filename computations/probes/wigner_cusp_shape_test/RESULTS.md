@@ -4,6 +4,13 @@ Preregistration `PREREGISTRATION.md` (commit `af8c9b158c23`, before any code). P
 `wigner_cusp_shape_test.py`, witness `wigner-cusp-shape-test.witness.json` (stamped at `093fa84cdcc8`).
 `selected = "none"`; no coefficient was fitted.
 
+**Arithmetic (amended after the first run, same rule and same verdict).** The first run worked in
+mpmath at 95 digits. The probe now runs in exact rationals: each per-pair deviation is
+`D = max(r/r_f, r_f/r)`, the witness records `G_f` (the product of the two middle deviations), and
+`L_f = ½ ln G_f` is the preregistered statistic, so the ranking and the 0.01 tie rule
+(`G_2/G_1 < e^0.02`, decided by rational bounds) are unchanged. The `L_f` values below agree with
+the first run to every printed digit.
+
 **Outcome.** On the 14 usable even-even pairs (`k = 4 … 30`, `A = 8 … 60`, all eight nuclei measured,
 none excluded), the measured cusp ratio `r_k = δV(k,k)/δV(k+2,k)` has median **2.43**. Under the
 preregistered rule (smallest median `|ln(r/r_f)|`), the ordering is:
