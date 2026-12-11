@@ -878,9 +878,9 @@ theorem habiro_residue_sum_equivalence {u ui w : K} (hu : u * ui = 1)
     linear_combination (Ui * Wm) * hN' + (-(T.tr m x) + aeval u P + aeval u B * Wm) * hue
       + (-(T.tr m x) * U * Ui + aeval u P * U * Ui + aeval u A * Ui) * hwm
 
-/-- **`prop:knot-indexed-convolution-grid`, items 1 and 3.**  (1) The Markov trace sends
+/-- **`prop:knot-indexed-convolution-grid`, items 1 and 2.**  (1) The Markov trace sends
 elements with coefficients in a subring `S` containing `q - qi`, `q·qi` and `z` (such as `ℚ(q)`)
-into `S`; (3) the image of every braid word lies in the integral Hecke algebra. -/
+into `S`; (2) the image of every braid word lies in the integral Hecke algebra. -/
 theorem knot_indexed_convolution_grid_depth_zero (S : Subalgebra ℤ K) (h1 : q - qi ∈ S)
     (h2 : q * qi ∈ S) (hzS : z ∈ S) (T : MarkovTraceFamily K q qi z) (m : ℕ) :
     (∀ x ∈ Algebra.adjoin S (Set.range (σ K q qi m)), T.tr m x ∈ S) ∧
