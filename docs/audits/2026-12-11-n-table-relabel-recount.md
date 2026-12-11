@@ -17,6 +17,23 @@ Register on main says 11 active (plus conventions N37, N45). Six retirements are
 | N43 spin-orbit lift | hypotheses ha, hd, hmu, hCompton, hTD | none | **Relabel stands**, and it carries physical quantities ($m_N$, $m_\pi$, $\hbar c$) as variables. |
 | N44 slot ansatz | $s_k = z_D\alpha^k$ and $(q+q^{-1})s_4=1$ as hypotheses | colour-k chart cut (branch claude/colour-k-cable-chart-2026-12-11): per-interface factor $[n+1]/[2]^n$ | **Lead.** The chart cut gives a multiplicative per-interface factor, which is the shape of the ansatz; whether it forces $\alpha$ is not checked. |
 
-## Recommendation
+## Recommendation (revised 2026-12-11, after the register PR)
 
-Count the six relabels again (17), and turn N8 into a true derivation from N26's one-strand case (neutrino = unknot, framing 0), moving neutrino chirality to the weights. N5 and N44 have leads (genus shift; chart cut); N13, N15 and N43 stay choices.
+The recount is done in PR #13464 (owner card in the colour-k thread): N5, N8, N15, N43, N44 counted again, N13 a cited premise.
+
+**Correction on N8.** The framing-0 derivation above reverses an owner ruling: on 2026-12-07 (owner-rulings row "The neutrino is the unknot with framing ±1", tap 08:41:34Z, thread "Pin down the neutron offset") the owner chose *"A: unknot, framing ±1 (σ1^±1)"* and did **not** choose framing 0. So N8 cannot be retired from N26 alone. It is dropped.
+
+**New lead: N8 is the $g = 0$ rung of N5.** Every lepton word in the corpus is a pure word of N26 with one Markov stabilisation $eta \mapsto eta\,\sigma_1^{\pm1}$:
+
+| lepton | pure word (N26) | linking $g$ | word | stabilisation |
+|---|---|---|---|---|
+| $
+u$ | empty word in $B_1$ (one strand) | 0 | $\sigma_0 \in B_2$ | $+$ |
+| $e^-$ | $\sigma_0^2$ (meson) | 1 | $\sigma_0\sigma_1\sigma_0 \sim \sigma_0^2\sigma_1$ | $+$ |
+| $\mu^-$ | $\sigma_0^4$ ($W$) | 2 | $\sigma_0^4\sigma_1^{-1}$ | $-$ |
+| $	au^-$ | $\sigma_0^6$ ($Z$) | 3 | $\sigma_0^6\sigma_1^{-1} \sim_{	ext{Markov}} \sigma_0^5\sigma_1\sigma_0$ | $\mp$ |
+
+Sources: `def:electron-knot` and N5 (conjugacy to $\sigma_0^2\sigma_1$), `muon.md`, `tau-lepton.md`, `knot-particle-dictionary.md`, ruling 2026-12-07 for $
+u$. The closure of $\sigma_1^{\pm1}$ on top of the one-strand empty word is exactly the unknot with framing $\pm1$, i.e. the owner's N8 reading. For the charged leptons the stabilisation sign is mass-blind (Markov class); for $g = 0$ it is the only datum, and the antineutrino is the mirror, which is N32's CP image (ruling 2026-12-07, 16:31:46Z). So one rule, "a lepton is an N26 pure word of linking $g \in \{0,1,2,3\}$ stabilised once", states both N5 and N8. That merges two counted rows into one (16 + N50–N54 = 20 → 19). It is a merge, not a derivation: the range $g \le 3$ and the reading as leptons stay chosen. Needs the owner's tap (register restatement).
+
+Open in this reading: the stabilisation sign is not uniform across the charged rungs ($+,-,-$); since it changes no mass this is cosmetic, but a uniform sign would make the rule cleaner. N44 (chart cut) and the N5 genus shift remain leads.
