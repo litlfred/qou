@@ -184,9 +184,6 @@
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "Bcont": [
-    "limit-existence"
-   ],
    "Bser": [
     "limit-existence"
    ],
