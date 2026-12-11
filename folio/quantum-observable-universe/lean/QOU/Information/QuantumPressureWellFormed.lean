@@ -11,8 +11,9 @@ definition well formed, reusing the divided-power site counting of
 until the archimedean layer).
 
 Data, over a commutative ring `R`:
-* an `R`-module `H` of algebra elements (the Hecke tower `H_∞(q)`), and an `R`-linear trace
-  `tr : H → R` (the Jones–Markov trace `tr_M`);
+* an additive group `H` of algebra elements (the Hecke tower `H_∞(q)`), and an additive trace
+  `tr : H →+ R` (the Jones–Markov trace `tr_M`; only additivity is used, so any `R`-linear
+  trace qualifies);
 * a finite set `S` of one-fibre knot states, with a Boltzmann element `b s ∈ H` for each
   (the element whose trace is the state's weight; at the archimedean layer, `e^{-β S_q}` in
   divided powers, `Σ_n γ_n(-β S_q)`);
@@ -44,38 +45,38 @@ namespace QOU.Information.QuantumPressureWellFormed
 
 open Finset QOU.Information.IdealGasSiteCounting
 
-variable {R : Type*} [CommRing R] {H : Type*} [AddCommGroup H] [Module R H]
+variable {R : Type*} [CommRing R] {H : Type*} [AddCommGroup H]
 variable {S : Type*} [Fintype S]
 
 /-- The traced fugacity `z = tr(Σ_s b s)`: the trace of an algebra element. -/
-def tracedFugacity (tr : H →ₗ[R] R) (b : S → H) : R := tr (∑ s, b s)
+def tracedFugacity (tr : H →+ R) (b : S → H) : R := tr (∑ s, b s)
 
 /-- The trace of the summed Boltzmann elements is the sum of the traced weights. -/
-theorem tracedFugacity_eq_sum (tr : H →ₗ[R] R) (b : S → H) :
+theorem tracedFugacity_eq_sum (tr : H →+ R) (b : S → H) :
     tracedFugacity tr b = onePart (fun s => tr (b s)) := by
   simp [tracedFugacity, onePart, map_sum]
 
 /-- The labelled configuration sum of traced weights over `(Fin U × S)^N` is `(U z)^N`. -/
-theorem partitionSum_traced (tr : H →ₗ[R] R) (b : S → H) (N U : ℕ) :
+theorem partitionSum_traced (tr : H →+ R) (b : S → H) (N U : ℕ) :
     partitionSum N U (fun s => tr (b s)) = ((U : R) * tracedFugacity tr b) ^ N := by
   rw [partitionSum_eq, tracedFugacity_eq_sum]
 
 variable {I : Ideal R} (hI : DividedPowers I)
 
 /-- The partition function on `Conf_N(U)`: the divided power `γ_N(U z)`. -/
-def partitionZ (tr : H →ₗ[R] R) (b : S → H) (N U : ℕ) : R :=
+def partitionZ (tr : H →+ R) (b : S → H) (N U : ℕ) : R :=
   dpPartition hI N U (tracedFugacity tr b)
 
 /-- `N! · Z_N(U)` is the labelled configuration sum: `Z_N(U)` counts configurations up to
 permutation of the `N` knots. -/
-theorem factorial_mul_partitionZ (tr : H →ₗ[R] R) (b : S → H) (N U : ℕ)
+theorem factorial_mul_partitionZ (tr : H →+ R) (b : S → H) (N U : ℕ)
     (hz : tracedFugacity tr b ∈ I) :
     (N.factorial : R) * partitionZ hI tr b N U = partitionSum N U (fun s => tr (b s)) := by
   rw [partitionZ, tracedFugacity_eq_sum] at *
   exact factorial_mul_dpPartition hI N U _ hz
 
 /-- **One-site volume step, division-free.** `U^N Z_N(U') = U'^N Z_N(U)`. -/
-theorem partitionZ_scaling (tr : H →ₗ[R] R) (b : S → H) (N U U' : ℕ)
+theorem partitionZ_scaling (tr : H →+ R) (b : S → H) (N U U' : ℕ)
     (hz : tracedFugacity tr b ∈ I) :
     (U : R) ^ N * partitionZ hI tr b N U' = (U' : R) ^ N * partitionZ hI tr b N U :=
   dpPartition_scaling hI N U U' _ hz
