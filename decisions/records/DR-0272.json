@@ -58,5 +58,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 459"
     }
-  ]
+  ],
+  "summary": "C2a = σ₀⁶σ₁⁻¹ is the first τ backup; C0 stays ruled",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L459",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10328",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

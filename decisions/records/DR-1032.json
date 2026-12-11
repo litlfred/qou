@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "N17: state the slot logarithm as derived (owner ruling 2026-12-11)",
+  "createdAt": "2026-12-11T14:27:40Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13439",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13439",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

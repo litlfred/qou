@@ -55,5 +55,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 354"
     }
-  ]
+  ],
+  "summary": "The Gröbner–Shirshov speed-ups relate to Markov peeling",
+  "createdAt": "2026-11-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L354",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9194",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

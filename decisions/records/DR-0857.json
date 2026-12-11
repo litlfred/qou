@@ -67,5 +67,41 @@
       "note": "from owner-rulings.md line 926"
     }
   ],
-  "duplicateOf": "DR-0857"
+  "duplicateOf": "DR-0857",
+  "summary": "Swarm manager merge grant extended 12 hours, to about 01:30Z 2026-12-08",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L926",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12866",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

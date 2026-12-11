@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Write four missing narrative proofs with Lean backing",
+  "createdAt": "2026-12-07T18:21:55Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13037",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13037",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

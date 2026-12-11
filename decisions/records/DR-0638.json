@@ -79,5 +79,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 775"
     }
-  ]
+  ],
+  "summary": "Antiparticles are read at q⁻¹ (named choice N32), so every antiparticle has its particle's mass",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L775",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11489",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

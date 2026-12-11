@@ -75,5 +75,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 18"
     }
-  ]
+  ],
+  "summary": "A standalone Standard Model volume, \"The Gauge Category and its Standard-Model Representations\", is inserted between Bring's surface and the particle chapters (new Volume IV; old…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L18",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13362",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

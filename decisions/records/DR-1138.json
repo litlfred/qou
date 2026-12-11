@@ -52,10 +52,40 @@
     "ids": [
       "N31"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "retired",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N26."
+  "context": "Rests on or refers to N26.",
+  "summary": "N31: Retired as a definition: the annular particle label of a word is its universal trace, through which every trace factors uniquely; which words are labelled is N26",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L43",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

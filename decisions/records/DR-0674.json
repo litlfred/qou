@@ -66,5 +66,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 815"
     }
-  ]
+  ],
+  "summary": "descended-level-zero: the counted-once telescoping becomes prop:descended-counted-once (proved); the literal display stays as conj:descended-level-zero, restated as tracelessness…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L815",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11621",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

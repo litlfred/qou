@@ -67,5 +67,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 191"
     }
-  ]
+  ],
+  "summary": "The nucleus bond count (gap G5) is fixed by the colour valence cap T3: each quark strand carries at most one inter-nucleon bond, and bonds carry one colour label, distinct at each…",
+  "createdAt": "2026-11-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L191",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9710",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

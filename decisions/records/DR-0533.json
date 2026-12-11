@@ -75,5 +75,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 141"
     }
-  ]
+  ],
+  "summary": "Item 2 of the Deligne/global-KZ work, the Reeb-invariance input to P2, is closed by regularity at infinity (option A)",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11127",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

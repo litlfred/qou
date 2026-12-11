@@ -72,5 +72,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 54"
     }
-  ]
+  ],
+  "summary": "Test a framing-free electron unit `[4]` (in place of the class mass `[4]/q³`) for consistency with `def:mass-identity`; then fix and derive the n–p splitting with Lean proofs",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L54",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13022",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

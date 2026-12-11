@@ -69,5 +69,47 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 34"
     }
-  ]
+  ],
+  "summary": "Keep the site, the PDF and ACCURACY.md current with the improved numbers: as new numbers are wired, regenerate and republish",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L34",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13368",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

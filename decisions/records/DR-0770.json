@@ -87,5 +87,53 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 78"
     }
-  ]
+  ],
+  "summary": "Mass-theory results with no possible proof: the 12 whose only support is a fit, a data match or a benchmark become remarks; each of the 11 ill-posed statements gets a bean",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L78",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12903",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12913",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12918",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "n–p EM term is not additive to the R2 cell; nucleon charge sums are sector-only (Lean)",
+  "createdAt": "2026-12-11T15:07:41Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13468",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13468",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

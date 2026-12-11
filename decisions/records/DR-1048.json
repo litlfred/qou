@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "qou-x4qm: colour-singlet cycles on Bring's surface are null-homologous",
+  "createdAt": "2026-12-11T15:04:28Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13467",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13467",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

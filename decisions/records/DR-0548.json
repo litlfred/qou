@@ -64,5 +64,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 705"
     }
-  ]
+  ],
+  "summary": "q-Langlands: the aether q₀ is the multiplicative difference parameter (route 2, q-difference connections s(qz) = A(z)s(z), Aganagic–Frenkel–Okounkov / FKSZ (G,q)-opers); the…",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L705",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11010",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

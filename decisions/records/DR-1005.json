@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "structure: unified MEQOU volume map, Part banners and a separate Appendices part",
+  "createdAt": "2026-12-10T18:31:31Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13378",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13378",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

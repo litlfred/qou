@@ -52,5 +52,34 @@
       "note": "from owner-rulings.md line 286"
     }
   ],
-  "duplicateOf": "DR-0532"
+  "duplicateOf": "DR-0532",
+  "summary": "Standing: when a thread has a new result (positive or negative, or a new proposal), it opens a PR without asking",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L286",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -84,5 +84,53 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 50"
     }
-  ]
+  ],
+  "summary": "Merge #13013, #13126 and #13069; Vol(4₁) and Vol(5₂) are worded as conditional only on Poincaré's polyhedron theorem (triangulations in Riley's coordinates, face pairings, edge…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L50",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13013",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13126",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13069",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

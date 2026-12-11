@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "SM volume SM-1: Volume IV skeleton (map entry, five chapters, section openers)",
+  "createdAt": "2026-12-10T18:45:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13382",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13382",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

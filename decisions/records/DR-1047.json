@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Form C: second-loop insertion = massless plane field free-energy shift",
+  "createdAt": "2026-12-11T15:02:47Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13466",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

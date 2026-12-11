@@ -52,9 +52,39 @@
     "ids": [
       "N21"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt00"
   },
   "outcome": "merged",
   "authority": "unrecorded",
-  "decidedAt": "2026-12-11"
+  "decidedAt": "2026-12-11",
+  "summary": "N21: Merged into the energy unit: binding energies are expressed in the unit $U = m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$, while $Q_\\beta(n)$ is a comparison value only",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L36",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

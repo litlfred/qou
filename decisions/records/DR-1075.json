@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base-ring: slotCoeff over CommRing, HornRepackAlgebra field-free (stacked on #13485)",
+  "createdAt": "2026-12-11T15:50:05Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13501",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13501",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

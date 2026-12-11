@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Restate the seminormal representation over a commutative ring",
+  "createdAt": "2026-12-11T16:18:12Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13525",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13525",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Combined arm of the winners (C1, C2, C3, D1) on arm_4: no winner by the preregistered rule — combined arm = arm_4",
+  "createdAt": "2026-12-11T05:31:19Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13425",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13425",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

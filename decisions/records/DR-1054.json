@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "named choices: label N50 (D_N = 11/500) a literature fit",
+  "createdAt": "2026-12-11T15:16:56Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13478",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13478",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

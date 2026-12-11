@@ -66,5 +66,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 726"
     }
-  ]
+  ],
+  "summary": "The Coulomb cell radius stays c = q₀² with the Z(Z−1) charge count; the screened-ball (Thomas–Fermi–Dirac), touching-ball packing and bar-even readings are recorded only",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L726",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

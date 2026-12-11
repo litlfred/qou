@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Glued TL category: braiding, BraidedCategory and BalancedCategory (needs √−1)",
+  "createdAt": "2026-12-11T14:50:20Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13460",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13460",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

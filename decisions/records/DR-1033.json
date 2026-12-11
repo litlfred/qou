@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "qou-pm7s: relative signs per open ± row; Witt glue bits are forced, common orientation reads χ·C",
+  "createdAt": "2026-12-11T14:27:44Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13440",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13440",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

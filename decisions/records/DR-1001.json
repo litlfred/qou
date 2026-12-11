@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "qou-djv9: one density, one length (three radius readings explained; named nuclear length)",
+  "createdAt": "2026-12-08T00:25:38Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13222",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13222",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

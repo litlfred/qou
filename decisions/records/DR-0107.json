@@ -59,5 +59,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 353"
     }
-  ]
+  ],
+  "summary": "The paper links the rendered Lean library through folio-assistant-sci's Lean pipeline, not the deprecated `litlfred.github.io/qou/lean/` Pages build",
+  "createdAt": "2026-11-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L353",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9194",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

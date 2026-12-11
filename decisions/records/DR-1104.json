@@ -52,10 +52,40 @@
     "ids": [
       "N37"
     ],
-    "counted": false
+    "counted": false,
+    "epic": "qou-nt12"
   },
   "outcome": "convention",
   "authority": "unrecorded",
   "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N26, N34, N36."
+  "context": "Rests on or refers to N26, N34, N36.",
+  "summary": "N37: Matter is the even part $\\Lambda^{\\mathrm{even}}\\mathbf 5 = \\mathbf 1 \\oplus \\Lambda^2\\mathbf 5 \\oplus \\mathbf{\\bar 5}$ (even-strand generation)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L9",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Mass tower: the colour-k chart factorises through cables",
+  "createdAt": "2026-12-11T14:50:27Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13461",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

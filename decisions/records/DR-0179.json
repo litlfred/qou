@@ -63,5 +63,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 403"
     }
-  ]
+  ],
+  "summary": "`def:observation` becomes the intent pair `(w_p, δq_p)` with `w_p ∈ h·W₁[[h]]`, and Majid–Simão Quantum Jet Bundles (arXiv:2202.03067) is ingested into `library/`",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L403",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9441",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

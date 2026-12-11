@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "N-table: reinstate N5, N8, N15, N43, N44 (owner card); N13 stays cited",
+  "createdAt": "2026-12-11T14:54:34Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13464",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13464",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

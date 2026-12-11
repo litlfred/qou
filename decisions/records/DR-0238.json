@@ -72,5 +72,47 @@
       "by": "agent:decision-log-backfill",
       "note": "ledger marks this superseded; successor not resolved automatically"
     }
-  ]
+  ],
+  "summary": "New Lean is also written up as a paper under the knowledge-graph conventions",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L444",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10156",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

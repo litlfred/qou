@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "N-table 19 → 21 honest: rank two given N46, declare N48/N49, restate N43(a), reword N13/N24/N33 (qou-nt00)",
+  "createdAt": "2026-12-07T22:50:31Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13181",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13181",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

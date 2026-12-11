@@ -67,5 +67,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 845"
     }
-  ]
+  ],
+  "summary": "The lepton Nahm data are labelled by the ruled words: μ = σ₀⁴σ₁⁻¹ ↦ R⁴L, τ = σ₀⁶σ₁⁻¹ ↦ R⁶L; R²L is a control",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L845",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11456",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

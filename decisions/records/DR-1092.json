@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "base-ring: gAZero, Cabibbo weights over CommRing (shard B, SM slice 1)",
+  "createdAt": "2026-12-11T16:07:39Z",
+  "priority": "medium",
+  "origin": "agent",
+  "targetLabel": "#13518",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "agent",
+        "id": "claude-code",
+        "displayName": "Claude Code (for litlfred)"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13518",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

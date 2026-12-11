@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "SM-1 on the approved volume map",
+  "createdAt": "2026-12-11T01:31:37Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13416",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13416",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

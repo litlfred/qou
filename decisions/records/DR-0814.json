@@ -58,5 +58,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 267"
     }
-  ]
+  ],
+  "summary": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L267",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12793",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

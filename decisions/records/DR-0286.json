@@ -60,5 +60,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 151"
     }
-  ]
+  ],
+  "summary": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U)",
+  "createdAt": "2026-11-30",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L151",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "lean: MassDerivation symbolic in the mass ratio; retire CODATA m_μ/m_e windows",
+  "createdAt": "2026-12-11T15:58:51Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13514",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13514",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

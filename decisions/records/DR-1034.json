@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "beans: strangulation milestones (qou-stm0..stm3) with Dec 11 counts",
+  "createdAt": "2026-12-11T14:30:14Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13443",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13443",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -69,5 +69,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 22"
     }
-  ]
+  ],
+  "summary": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L22",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13362",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

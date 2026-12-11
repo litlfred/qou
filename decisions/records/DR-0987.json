@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Figures: shared style module + snapshot pipeline wiring (plan A, steps 0–1)",
+  "createdAt": "2026-12-07T18:43:26Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13063",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13063",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

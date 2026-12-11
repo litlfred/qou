@@ -28,6 +28,36 @@ MOUNTED = [ROOT / "cat-harness/schemas/skills/decision-log/decision-record.schem
 ANCHORS = {"card", "message", "decision", "ledger-row", "pull-request", "issue", "commit"}
 
 
+ROLE_MAP = {"raiser": "feedback-provider", "triager": "review-coordinator", "recommender": "reviewer",
+            "decider": "adjudicator", "objector": "reviewer", "relayer": "session-coordinator",
+            "enactor": "authoring-agent", "reviewer": "qc-reviewer"}
+
+
+def as_todo(r: dict) -> dict:
+    """Fill the todo/1.0.0 fields from the record, so the platform's todos viewer reads it."""
+    r["summary"] = r["title"]
+    r["createdAt"] = r.get("raisedAt") or r.get("decidedAt") or "2026-12-11"
+    r.setdefault("priority", "high" if r["kind"] in ("ruling", "named-choice") else "medium")
+    human = any(p["kind"] == "person" and p["role"] in ("raiser", "decider") for p in r["participants"])
+    r["origin"] = "human" if human else "agent"
+    tgt = next((x["ref"] for x in r["sources"] if x["kind"] in ("file", "pull-request", "ledger-row")), None)
+    if tgt:
+        r["targetLabel"] = tgt
+    r["tags"] = {
+        "roles": sorted({ROLE_MAP[p["role"]] for p in r["participants"]}),
+        "processes": ["Process_DecisionLog"],
+        "tasks": [],
+        "identities": [{"provider": p["id"].split(":", 1)[0], "id": p["id"].split(":", 1)[1],
+                        **({"displayName": p["name"]} if p.get("name") else {})} for p in r["participants"]],
+        "references": [],
+        "artefacts": [{"kind": "pull-request", "id": x["ref"].lstrip("#"), "provider": "github",
+                       "repo": "litlfred/qou"} for x in r.get("effects", []) + r["sources"]
+                      if x["kind"] == "pull-request" and x["ref"].startswith("#")]
+                     + ([{"kind": "bean", "id": r["workItem"]}] if r.get("workItem") else []),
+    }
+    return r
+
+
 def main(argv: list[str]) -> int:
     check_only = "--check" in argv
     schema_path = next((p for p in MOUNTED if p.exists()), SCHEMA)
@@ -37,6 +67,11 @@ def main(argv: list[str]) -> int:
     problems = []
     for f in sorted(RECORDS.glob("DR-*.json")):
         r = json.loads(f.read_text())
+        if not check_only:
+            before = json.dumps(r, sort_keys=True)
+            as_todo(r)
+            if json.dumps(r, sort_keys=True) != before:
+                f.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
         if f.stem != r.get("id"):
             problems.append(f"{f.name}: id {r.get('id')} does not match file name")
         for e in validator.iter_errors(r):

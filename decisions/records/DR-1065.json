@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Retire muon_electron_ratio_from_topology (measured values in a statement) to fsh-guts",
+  "createdAt": "2026-12-11T15:35:01Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13491",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13491",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

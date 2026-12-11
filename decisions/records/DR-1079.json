@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "base-ring: eigenvalue_product_expansion over CommRing",
+  "createdAt": "2026-12-11T15:53:27Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13505",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13505",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

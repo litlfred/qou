@@ -52,7 +52,46 @@
     "ids": [
       "N26"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt04",
+    "blockedBy": [
+      "qou-nq01"
+    ]
   },
-  "context": "Rests on or refers to N1, N10, N5, N6, N7, N9."
+  "context": "Rests on or refers to N1, N10, N5, N6, N7, N9.",
+  "workItem": "qou-nq26",
+  "summary": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L7",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq26"
+      }
+    ]
+  }
 }

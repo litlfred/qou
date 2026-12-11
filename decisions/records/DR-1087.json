@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Hyperbolic volume strangler batch 4: ideal-tetrahedron shape algebra, Eisenstein edge equations and signed area out of Transcendental",
+  "createdAt": "2026-12-11T15:58:44Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13513",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13513",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

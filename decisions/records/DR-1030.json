@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "beans: Lean-formalisation beans for all provedIn blocks (epic qou-pcit)",
+  "createdAt": "2026-12-11T14:17:14Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13435",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13435",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

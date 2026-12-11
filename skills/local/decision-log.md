@@ -46,6 +46,10 @@ hand-cleaned ones (those whose history has a `clean` entry).
 
 Each row of the named-choices register (`intro-named-choices.md`) is a record of kind `named-choice` under milestone `qou-nt00` ("N-table to zero"): active rows are open questions (can it be derived, merged or retired?), conventions and retired rows are closed. `scripts/decision-log/import_named_choices.py` reads the register; `render_named_choices.py --check` proves the table regenerates from the records, in the format `named-choices-ratchet.py` parses. Ownership: the named-choices thread owns row content; this skill owns the records, generator and viewer (open `decisions/index.html#ntable`). When the register switches to generated, edit records and run `render_named_choices.py --write`.
 
+**Work items and hierarchy.** Each open row is also a bean (`qou-nq<N>`), nested milestone `qou-nt00` → group epic (`qou-nt02`…`qou-nt14`) → row, with `blocked_by` from its "Rests on" cell (`scripts/decision-log/sync_named_choice_beans.py <beans checkout>`); the record names it as `workItem`. Dependencies live in the beans, nowhere else. `render_named_choices.py --hierarchy` renders the table nested and indented with a Work item column (the ratchet parses it unchanged); the viewer nests the same way when filtered to the milestone.
+
+**Reused viewers.** Every record also carries the `todo/1.0.0` fields (filled by `build_index.py`), and `decisions/` is declared with typology `todo-items`, so the platform's todos state-viewer and boards read the log; the beans viewer shows the work items.
+
 ## Pull requests are open questions
 
 Every qou PR is a change-set record (`kind: change-set`): draft = raised, ready for review = recommended, merged = enacted, closed unmerged = withdrawn. The ones that never landed stay in the closed list as provenance of what was tried. A PR body's `Decisions: DR-…` line becomes a `decision` source on its record.

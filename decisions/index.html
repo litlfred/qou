@@ -55,6 +55,9 @@ body.showq .q{display:block}
 .toggle{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;min-height:44px}
 .toggle input{width:20px;height:20px}
 .empty{padding:28px 0;color:var(--mute)}
+li.ep{padding:16px 0 4px;font-weight:800;border-top:3px solid var(--ink)}li.ep small{font-weight:400;color:var(--mute);margin-left:8px}
+li.ms{padding:8px 0;font-size:20px;font-weight:800}
+.in li.r>button{padding-left:28px}.in li.r>button .t::before{content:"↳ ";color:var(--mute)}
 .more{display:block;margin:16px auto}
 @media(max-width:600px){li.r>button{grid-template-columns:10px minmax(0,1fr)}.d,.badge{grid-column:2}.d{order:-1}}
 @media(prefers-reduced-motion:no-preference){.det{animation:f .15s ease-out}@keyframes f{from{opacity:0}}}
@@ -149,6 +152,7 @@ function detail(r){
   const qs=r.sources.filter(x=>x.quote);if(qs.length)parts.push(qs.map(x=>`<p class="q">“${esc(x.quote)}”</p>`).join(""));
   parts.push(`<h3>Sources</h3><ul class="links">${r.sources.map(x=>`<li>${refLink(x)}</li>`).join("")}</ul>`);
   if(r.effects?.length)parts.push(`<h3>Effects</h3><ul class="links">${r.effects.map(x=>`<li>${refLink(x)}</li>`).join("")}</ul>`);
+  if(r.workItem)parts.push(`<h3>Work item</h3><p><code>${esc(r.workItem)}</code>${r.extensions?.epic?` under epic <code>${esc(r.extensions.epic)}</code>`:""}${r.extensions?.blockedBy?` · blocked by ${r.extensions.blockedBy.map(b=>`<code>${esc(b)}</code>`).join(", ")}`:""}</p>`);
   if(r.topics?.length)parts.push(`<div class="chips">${r.topics.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`);
   return `<div class="det">${parts.join("")}</div>`;
 }
@@ -156,7 +160,14 @@ function render(){
   for(const v of["open","closed","all"])$("t-"+v).setAttribute("aria-pressed",view===v);
   const R=rows();
   $("count").textContent=`${R.length} ${R.length===1?"decision":"decisions"}${week?" in the week of "+week:""}`;
-  $("list").innerHTML=R.length?R.slice(0,shown).map(r=>`<li class="r st-${esc(r.status)}" id="r-${esc(r.id)}"><button aria-expanded="${open.has(r.id)}" data-id="${esc(r.id)}"><span class="d">${esc((r.decidedAt||r.raisedAt||"").slice(0,10))}</span><span class="dot" style="background:${color(r.kind)}"></span><span class="t">${esc(r.title)}</span><span class="badge">${esc(r.id)} · ${esc(r.status)}</span></button>${open.has(r.id)?detail(r):""}</li>`).join("")
+  const row=r=>`<li class="r st-${esc(r.status)}" id="r-${esc(r.id)}"><button aria-expanded="${open.has(r.id)}" data-id="${esc(r.id)}"><span class="d">${esc((r.decidedAt||r.raisedAt||"").slice(0,10))}</span><span class="dot" style="background:${color(r.kind)}"></span><span class="t">${esc(r.title)}</span><span class="badge">${esc(r.workItem?r.workItem+" · ":"")}${esc(r.id)} · ${esc(r.status)}${r.extensions?.blockedBy?" · blocked by "+esc(r.extensions.blockedBy.join(", ")):""}</span></button>${open.has(r.id)?detail(r):""}</li>`;
+  const m=$("mile").value;
+  let html;
+  if(m&&R.length){const eps=[];const by={};for(const r of R){const e=r.extensions?.epic||m;if(!by[e]){by[e]=[];eps.push(e)}by[e].push(r)}
+    html=`<li class="ms">${esc(m)}</li>`+eps.map(e=>{const g=by[e][0].extensions?.group||"";return `<li class="ep">${esc(g.split(" (")[0]||e)}<small>epic ${esc(e)} · ${by[e].length}</small></li>`+by[e].map(row).join("")}).join("");
+    $("list").className="in"}
+  else{html=R.slice(0,shown).map(row).join("");$("list").className=""}
+  $("list").innerHTML=R.length?html
     :`<li class="empty">${view==="open"?"No open decisions right now. New questions enter here when they are raised, and move to Closed once decided.":"Nothing matches these filters."}</li>`;
   $("more").hidden=R.length<=shown;
 }

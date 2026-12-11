@@ -72,5 +72,40 @@
       "note": "from owner-rulings.md line 39"
     }
   ],
-  "duplicateOf": "DR-0925"
+  "duplicateOf": "DR-0925",
+  "summary": "Second cumulant of a Sklyanin double-row transfer matrix: the \"n–p 3/2 → 2.73\" framing is dropped and no probe is run; the `a_kin` 8.025 vs 11.673 discrepancy is resolved as a…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L39",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

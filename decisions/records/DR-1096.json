@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "base-ring: ring forms of the EW fixed-point cubic; neutron lifetime + EW uniqueness over CommRing (shard B, SM slice 2)",
+  "createdAt": "2026-12-11T16:15:42Z",
+  "priority": "medium",
+  "origin": "agent",
+  "targetLabel": "#13522",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "agent",
+        "id": "claude-code",
+        "displayName": "Claude Code (for litlfred)"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13522",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

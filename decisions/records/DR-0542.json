@@ -51,5 +51,34 @@
       "note": "from owner-rulings.md line 699"
     }
   ],
-  "supersededBy": "DR-0815"
+  "supersededBy": "DR-0815",
+  "summary": "Standing: any new result (positive or negative, a new proposal, etc.) gets its own PR without a per-PR ask; quantum pressure must be stated without volume, in categorical terms",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L699",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

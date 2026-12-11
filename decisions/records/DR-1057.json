@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base-ring drain shard B: Nuclear, Confinement, Observations over a commutative ring",
+  "createdAt": "2026-12-11T15:27:34Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13483",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13483",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

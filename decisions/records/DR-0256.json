@@ -63,5 +63,41 @@
       "note": "from owner-rulings.md line 169"
     }
   ],
-  "supersededBy": "DR-0255"
+  "supersededBy": "DR-0255",
+  "summary": "CAL-2 takes the quantum-dilogarithm (Stokes) form, $m_\\mu/m_e = \\mathrm{Vol}(4_1)\\,q/(\\ln q)^2$, in place of the leading-order form $\\mathrm{Vol}(4_1)/\\hbar_q^2$ with $\\hbar_q = 1…",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L169",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10317",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

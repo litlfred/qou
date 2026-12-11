@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Interacting quantum partition function: pair energy JᵀGJ and the exact one-site link to the field-sum pressure",
+  "createdAt": "2026-12-07T17:15:59Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#12997",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12997",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -63,5 +63,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 150"
     }
-  ]
+  ],
+  "summary": "𝔖_q zero point: the ideal-gas boundary correction uses the excess action over the vacuum, ⟨tr_M(ρ(β))⟩ − 1 (the unknot/unlink trace)",
+  "createdAt": "2026-11-30",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L150",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -94,5 +94,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 92"
     }
-  ]
+  ],
+  "summary": "Dilog above x = 1: record the no-uniform-limit result in `conj:dilogarithm-archimedean-limit`, state the off-resonance pointwise limit to Re Li₂(x) as the open conjecture for x >…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L92",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12892",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

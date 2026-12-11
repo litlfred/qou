@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Drain Vol I–II result-completeness findings, batch 8 (12 blocks)",
+  "createdAt": "2026-12-11T15:27:49Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13484",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13484",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

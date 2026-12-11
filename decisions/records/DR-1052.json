@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Refresh stale mass-table witness: rest mass median 0.058% → 0.046% (model m_n moved)",
+  "createdAt": "2026-12-11T15:14:11Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13474",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13474",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

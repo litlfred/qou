@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "QA: proved-here results rest on a sorry-free, axiom-clean Lean theorem",
+  "createdAt": "2026-12-11T14:32:59Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13447",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13447",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

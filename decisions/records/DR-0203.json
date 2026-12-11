@@ -68,5 +68,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 171"
     }
-  ]
+  ],
+  "summary": "The S₅-module of H¹(Bring; ℝ) is 2(W⊗sgn), not 2W; the 13 blocks that write \"H¹ = 2W\" are corrected after PR #10156 merges",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L171",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10156",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

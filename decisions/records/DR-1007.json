@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "retire(he4-sdp-compositional-probe): move probe + witness to fsh-guts (owner card)",
+  "createdAt": "2026-12-10T23:56:05Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13401",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13401",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

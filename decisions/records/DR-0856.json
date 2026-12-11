@@ -81,5 +81,41 @@
       "note": "from owner-rulings.md line 925"
     }
   ],
-  "duplicateOf": "DR-0856"
+  "duplicateOf": "DR-0856",
+  "summary": "Retire the Li₃-only route to the Bloch defect expansion and derive `BlochDefectJetExpansion` from the all-weight Bernoulli jet…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L925",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12834",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "skills: replace qou's forks of sci PDF/rendering skills with short overlays (qou-feso Q3)",
+  "createdAt": "2026-12-07T18:33:45Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13049",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13049",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

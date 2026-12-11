@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Move the 4 scipy angle producers to closed forms (qou-7k0l)",
+  "createdAt": "2026-12-11T15:35:05Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13492",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13492",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

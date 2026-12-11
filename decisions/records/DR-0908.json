@@ -79,5 +79,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 967"
     }
-  ]
+  ],
+  "summary": "Fluid-dynamics and quantum-networks results whose Lean proves less than the statement are fixed by the mixed route: bundle existing Lean lemmas into one theorem where they exist…",
+  "createdAt": "2026-12-08",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L967",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13200",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

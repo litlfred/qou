@@ -84,5 +84,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 79"
     }
-  ]
+  ],
+  "summary": "`conj:algebraic-geometric-dilog-equivalence` keeps clauses 1 (pole-to-tetrahedron bijection) and 2 (asymptotic Bloch–Wigner); clause 3 (the scalar-density mass formula) and the…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L79",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12932",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

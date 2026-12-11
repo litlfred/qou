@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "draft PR"
     }
-  ]
+  ],
+  "summary": "Lean: candidate definitions of E₀⁽ⁿ⁾ and which give the tower factor 1/(1−ħ_q²)",
+  "createdAt": "2026-11-29T10:27:10Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#10309",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10309",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

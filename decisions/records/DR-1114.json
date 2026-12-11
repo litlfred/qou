@@ -52,7 +52,46 @@
     "ids": [
       "N52"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt14",
+    "blockedBy": [
+      "qou-nq50"
+    ]
   },
-  "context": "Rests on or refers to N50."
+  "context": "Rests on or refers to N50.",
+  "workItem": "qou-nq52",
+  "summary": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L19",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq52"
+      }
+    ]
+  }
 }

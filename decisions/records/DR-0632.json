@@ -76,5 +76,41 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from owner-rulings.md line 769"
     }
-  ]
+  ],
+  "summary": "Open ± signs depend on two bits, recorded and not adopted: time χ (ε/GMO and Λ–Σ⁰, Gm orientation, crossing) and complex C (chirality, Bring orientation, Stokes ±i, Y with the T₃…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L769",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11357",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

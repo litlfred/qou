@@ -66,5 +66,41 @@
       "note": "from owner-rulings.md line 843"
     }
   ],
-  "duplicateOf": "DR-0702"
+  "duplicateOf": "DR-0702",
+  "summary": "The antiparticle is the dual-weight map; crossing reversal is time reversal (Route A)",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L843",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11720",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

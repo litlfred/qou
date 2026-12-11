@@ -52,7 +52,47 @@
     "ids": [
       "N12"
     ],
-    "counted": true
+    "counted": true,
+    "epic": "qou-nt05",
+    "blockedBy": [
+      "qou-nq34",
+      "qou-nq46"
+    ]
   },
-  "context": "Rests on or refers to N15, N34, N42, N46."
+  "context": "Rests on or refers to N15, N34, N42, N46.",
+  "workItem": "qou-nq12",
+  "summary": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L10",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq12"
+      }
+    ]
+  }
 }

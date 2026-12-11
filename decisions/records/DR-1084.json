@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base-ring drain shard B: SecondOrderGPMT quantum-integer bridge over a commutative ring",
+  "createdAt": "2026-12-11T15:53:50Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13510",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13510",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }

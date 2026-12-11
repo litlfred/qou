@@ -32,5 +32,35 @@
       "task": "Process_DecisionLog#Task_Raise",
       "note": "PR opened"
     }
-  ]
+  ],
+  "summary": "Base-ring drain shard C: Core + BringsSurface over CommRing (50 → 11 markers)",
+  "createdAt": "2026-12-11T15:28:48Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13485",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13485",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
 }
