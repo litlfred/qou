@@ -694,12 +694,6 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/BraidsAndKnots/PhotonSixJ.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11549",
-   "reason": "Upstream-bound: every importer of PhotonSixJ is over a field, so restating it alone gains nothing; revisit when its importers are restated (shrink-only entry)."
-  },
   "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
    "field-class": 1,
    "pr": "qou-tnz5",
