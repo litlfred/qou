@@ -126,3 +126,8 @@ No Wang curve: range from the exact exchange decay e^(-2R), depth 4.50243 eV (Co
 - (iii) VQD spread H2 0.326, D2 0.257 FAIL (same drift as R15).
 - Info: depth n = 1/x − 2 = 32.9 (H2), the same as R15's 32.5 reached through Wang. omega_e x_e/B_e not available (no r_e).
 - Status: candidate, Selected inputs (Herring-Flicker is standard QM, matched by exponent only); not adopted.
+
+## Addendum M: R21, defect drift diagnosis (preregistered; DIAGNOSTIC ONLY, no value feeds any derived route)
+A Morse fixed exactly by the measured E0, E1, E2 (M3; interpolation, so data-built) inverts the measured H2 levels v = 0..6 to within 0.024 of a quantum (D2: 0.015). R15 and R20 drift by 0.54-0.60 (H2) and 0.43-0.49 (D2) in the same anchor-free test.
+- Shape share 0.03-0.04 by the preregistered rule: the drift is mainly SCALE. The Morse family (the braid's claim) holds to a few hundredths of a quantum up to v = 6; the miss is in omega (Wang curvature, or QOU depth and a = 1/a0), which compounds level by level.
+- Model-free: third differences D3/|D2(0)| = +0.021 ... −0.006 (H2), so a cubic Dunham term is small (wy 0.81 cm^-1 H2, 0.35 D2).
