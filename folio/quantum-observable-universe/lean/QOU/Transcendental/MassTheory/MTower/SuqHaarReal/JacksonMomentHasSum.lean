@@ -18,7 +18,8 @@ theorem jackson_moment_hasSum {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) 
   have hpn1 : p ^ (n + 1) < 1 := pow_lt_one₀ hp0 hp1 (Nat.succ_ne_zero n)
   have hg := (hasSum_geometric_of_lt_one hpn0 hpn1).mul_left (1 - p)
   convert hg using 1
-  funext k
-  ring
+  · funext k
+    ring
+  · rw [div_eq_mul_inv]
 
 end QOU.MTowerF10

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
@@ -99,6 +100,7 @@ lemma transport_hasDerivAt (c : ℂ) (x : Fin 4 → ℂ) (t : ℝ) :
   have h := (e1.smul_const x).add ((e2.sub e1).smul_const (antiProj *ᵥ x))
   rw [casimir_mulVec_transport]
   convert h using 1
+  · funext s; rfl
   ext i
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
@@ -117,8 +119,9 @@ theorem kz_solution_unique (c : ℂ) (x : Fin 4 → ℂ) (F : ℝ → Fin 4 → 
     intro y; simp [L]
   have hv : ∀ t ∈ Ico (0:ℝ) 1, LipschitzOnWith ‖L‖₊ (fun y : Fin 4 → ℂ => c • (casimir *ᵥ y)) univ := by
     intro t _
-    have := L.lipschitz.lipschitzOnWith (s := univ)
-    simpa [hL] using this
+    have hfun : (fun y : Fin 4 → ℂ => c • (casimir *ᵥ y)) = ⇑L := funext fun y => (hL y).symm
+    rw [hfun]
+    exact L.lipschitz.lipschitzOnWith
   apply ODE_solution_unique_of_mem_Icc_right (v := fun (_ : ℝ) (y : Fin 4 → ℂ) => c • (casimir *ᵥ y))
     (s := fun _ => univ) hv
   · exact (continuous_iff_continuousAt.2 fun t => (hF t).continuousAt).continuousOn
