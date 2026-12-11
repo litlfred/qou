@@ -67,12 +67,13 @@ theorem schur_inverse_unique {q a b c : K} (hq : q ≠ 0)
   · unfold schurTriv poincareS3; linear_combination ha
   · unfold schurSign poincareS3
     have hq6 : q ^ 6 ≠ 0 := pow_ne_zero 6 hq
-    field_simp
-    linear_combination hb
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q*q⁻¹ + 1)*(q^4*b*q⁻¹^4 - q^4*q⁻¹^4 + 2*q^2*b*q⁻¹^4
+        + q^2*b*q⁻¹^2 - q^2*q⁻¹^2 + 2*b*q⁻¹^4 + 2*b*q⁻¹^2 + b - 1)) * hq' + (q⁻¹^6) * hb
   · unfold schurRefl
     have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-    field_simp
-    linear_combination hc
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q*q⁻¹ + 1)*(q^2*c + c - 1)) * hq' + (q⁻¹^2) * hc
 
 /-- **The factor in `F_Bor` is the sign Schur element.** -/
 theorem fBor_normaliser_eq_schurSign (q : K) (hq : q ≠ 0) :
@@ -84,13 +85,15 @@ theorem schurTriv_eq (q : K) (hq : q ≠ 0) :
     schurTriv q = q ^ 3 * qFactThreeBalanced q := by
   rw [balanced_is_already_centered q hq]
   unfold schurTriv
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(poincareS3 q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- The balanced `[3]_q!` is the geometric mean of the two linear Schur elements. -/
 theorem schurTriv_mul_schurSign (q : K) (hq : q ≠ 0) :
     schurTriv q * schurSign q = qFactThreeBalanced q ^ 2 := by
   rw [schurTriv_eq q hq, ← fBor_normaliser_eq_schurSign q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((qFactThreeBalanced q)^2*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **The mirror ratio is the generic degree of the sign character:**
 `c_triv / c_sign = q⁶`. -/
@@ -98,7 +101,8 @@ theorem schurTriv_div_schurSign (q : K) (hq : q ≠ 0)
     (hs : schurSign q ≠ 0) :
     schurTriv q / schurSign q = q ^ 6 := by
   rw [div_eq_iff hs, schurTriv_eq q hq, ← fBor_normaliser_eq_schurSign q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Classical limits: the linear Schur elements and `[3]_q!` all equal `6 = |S₃|`
 at `q = 1`; the reflection one equals `3`. -/
@@ -186,15 +190,16 @@ theorem schurSign_eq_schurRefl_iff {q : K} (hq : 0 < q) :
   unfold schurSign schurRefl poincareS3
   constructor
   · intro h
-    field_simp at h
     have key : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 - 1) = 0 := by
-      linear_combination -h
+      linear_combination -q ^ 6 * h + (q^5*q⁻¹^5 + 2*q^5*q⁻¹^3 + q^5*q⁻¹ + q^4*q⁻¹^4 + 2*q^4*q⁻¹^2 + q^4 + q^3*q⁻¹^3 +
+        2*q^3*q⁻¹ + q^2*q⁻¹^2 + 2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ h0
     rcases mul_eq_zero.mp key with h1 | h1
     · exact absurd h1 hR
     · linear_combination h1
   · intro h
-    field_simp
-    linear_combination -(q ^ 4 + q ^ 2 + 1) * h
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q*q⁻¹ + 1)*(q^6*q⁻¹^4 + q^4*q⁻¹^2 - q^2*q⁻¹^4
+        + q^2 - 2*q⁻¹^4 - q⁻¹^2)) * (mul_inv_cancel₀ h0) + (-q⁻¹^6*(q^2 - q + 1)*(q^2 + q + 1)) * h
 
 end Ordered
 
@@ -215,8 +220,12 @@ theorem wD_eq {q : K} (hq : 0 < q) : wD q = 1 / (q ^ 3 + q) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 3 + q ≠ 0 := by positivity
   unfold wD zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^5*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
+      + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q - q⁻¹ + (q ^ 3
+      + q)⁻¹) * (mul_inv_cancel₀ h0) + (q*q⁻¹*(q^6*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 3 + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q - q⁻¹ + (q ^ 3 + q)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (-q*q⁻¹*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ h2)
 
 /-- `z_D · w_D = [2]_q⁻²`: the loop value of the Markov normalisation is the
 quantum dimension `[2]_q = q + q⁻¹`. -/
@@ -224,17 +233,28 @@ theorem zD_mul_wD {q : K} (hq : 0 < q) : zD q * wD q = ((q + q⁻¹) ^ 2)⁻¹ :
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q + q⁻¹ ≠ 0 := by positivity
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
   rw [wD_eq hq]
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹*(2*q^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ h0) + (q^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹
+      + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ + q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + (q
+      + q⁻¹)⁻¹^2) * (mul_inv_cancel₀ h1) + (-(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q
+      + q⁻¹)⁻¹ + 1)*(q^3*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^3*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ + q*(q
+      + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ - (q + q⁻¹)⁻¹^2)) * (mul_inv_cancel₀ h2) + ((q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4*(q + q⁻¹)^2*(q^2 + 1)) * (mul_inv_cancel₀ h3)
 
 /-- `z_D / w_D = q⁴`: the per-crossing writhe factor is `λ = q⁻²`. -/
 theorem zD_div_wD {q : K} (hq : 0 < q) : zD q / wD q = q ^ 4 := by
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have h2 : q ^ 3 + q ≠ 0 := by positivity
   rw [wD_eq hq]
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4) * (mul_inv_cancel₀ h1)
 
 /-- **The Markov route gives `[2]_q²`, not `q⁻³`.** For a writhe-0 closure of a
 3-strand braid the normaliser is `(z_D w_D)⁻¹ = [2]_q²`, which exceeds `1`
@@ -266,7 +286,10 @@ theorem twist_sq_eq_q_cube {q : K} (hq : 0 < q) :
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2
+      + 2*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ h0)
+      + (q^6*q⁻¹^3*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h1)
 
 /-- **No symmetric framing gives `θ^{±2}`.** Equal integer framings `f` on the
 three components of a `ℤ/3`-symmetric link total `3f`, never `±2`. -/
@@ -333,14 +356,15 @@ theorem trXMinus_factor (q z : K) (hq : q ≠ 0) :
     trXMinus q z = (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4 := by
   unfold trXMinus
   rw [inv_neg]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*q⁻¹^3 + 2*q^2*z*q⁻¹^3 - q^2*q⁻¹^2 - q*z^2*q⁻¹^3
+      + 2*q*z*q⁻¹^2 - q*q⁻¹ - 2*z^2*q⁻¹^2 + z*q⁻¹^3 + 2*z*q⁻¹ - 1) * (mul_inv_cancel₀ hq)
 
 theorem trXPlus_factor (q z : K) (hq : q ≠ 0) :
     trXPlus q z = (q * z + 1) * (q ^ 3 * z + q * z + 1) := by
   unfold trXPlus
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*z^2) * (mul_inv_cancel₀ hq)
 
 end Tension
 
@@ -353,8 +377,8 @@ theorem trXMinus_zD {q : K} (hq : 0 < q) : trXMinus q (zD q) = 0 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   rw [trXMinus_factor q _ hq.ne']
   unfold zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4*q⁻¹^4*(q^2*(q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ h1)
 
 /-- **The relabelled convention D kills the trivial block**:
 `tr_{z'}(x₊) = 0` at `z' = z_D(−q⁻¹) = −1/(q³ + q)`. -/
@@ -362,8 +386,8 @@ theorem trXPlus_zD_relabel {q : K} (hq : 0 < q) :
     trXPlus q (-1 / (q ^ 3 + q)) = 0 := by
   have h1 : q ^ 3 + q ≠ 0 := by positivity
   rw [trXPlus_factor q _ hq.ne']
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q ^ 3 + q)⁻¹ - 1) * (mul_inv_cancel₀ h1)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The relabelling `q ↦ −q⁻¹` swaps the two linear Schur elements. -/
@@ -378,9 +402,17 @@ theorem zD_relabel {q : K} (hq : 0 < q) : zD (-q⁻¹) = -1 / (q ^ 3 + q) := by
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 3 + q ≠ 0 := by positivity
+  have h3 : (-q⁻¹) ^ 2 + 1 ≠ 0 := by positivity
   unfold zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*q⁻¹^5*(q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^4*q⁻¹^4*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^3*q⁻¹^5*(q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^3*q⁻¹^3*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*((-q⁻¹) ^ 2 + 1)⁻¹ - q^2*q⁻¹^2*(q ^ 3 + q)⁻¹
+      + q*q⁻¹^4*((-q⁻¹) ^ 2 + 1)⁻¹ - q*q⁻¹*(q ^ 3 + q)⁻¹ + q⁻¹^3*((-q⁻¹) ^ 2 + 1)⁻¹ - (q ^ 3
+      + q)⁻¹) * (mul_inv_cancel₀ h0) + (q^3*q⁻¹^3*(q⁻¹^3*((-q⁻¹) ^ 2 + 1)⁻¹ + q⁻¹^2*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ + (q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - (q ^ 3
+      + q)⁻¹)) * (mul_inv_cancel₀ h2) + (-q^4*q⁻¹^3*(q ^ 3 + q)⁻¹^2*(q^2
+      + 1)) * (mul_inv_cancel₀ h3)
 
 end TensionOrdered
 
@@ -417,8 +449,12 @@ theorem trXMinus_slope_zD {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
     Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
     zero_mul, mul_zero, zero_add, sub_zero, one_mul]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^3*(2*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹ + 2*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹
+      + 3*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹ - 2*q^6*q⁻¹^4 + 2*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 2*q^5*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - 2*q^5*q⁻¹^3 + 2*q^5*q⁻¹*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹^4
+      + 2*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 2*q^4*q⁻¹^2 + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^3*q⁻¹
+      + 1)) * (mul_inv_cancel₀ h0) + (q^4*q⁻¹^7*(2*q^3*q⁻¹ + q*q⁻¹ - 1)) * (mul_inv_cancel₀ h1)
 
 /-- The same function as the named trace, via `trXMinus_factor`. -/
 theorem trXMinus_eq_fun {q : K} (h0 : q ≠ 0) :
@@ -451,15 +487,34 @@ theorem trXMinus_idempotent_coord_slope {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 �
     intro h
     apply h1
     have hmul : q * (q + q⁻¹) = 0 := by rw [h, mul_zero]
-    have hexp : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have hexp : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ h0
     rwa [← hexp]
   unfold trXMinusIdempPoly
   simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
     Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
     zero_mul, mul_zero, zero_add, sub_zero, mul_one]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹^3*(q + q⁻¹)*(2*q^11*q⁻¹^6*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹
+      + 2*q^10*q⁻¹^7*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + 2*q^10*q⁻¹^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹
+      + 5*q^9*q⁻¹^6*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^9*q⁻¹^6*(q + q⁻¹)⁻¹ + 2*q^9*q⁻¹^4*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹ + 3*q^8*q⁻¹^7*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^8*q⁻¹^7*(q + q⁻¹)⁻¹
+      + 4*q^8*q⁻¹^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^8*q⁻¹^5*(q + q⁻¹)⁻¹ + 2*q^8*q⁻¹^3*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹ + 3*q^7*q⁻¹^6*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 4*q^7*q⁻¹^6*(q + q⁻¹)⁻¹
+      + 4*q^7*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^7*q⁻¹^4*(q + q⁻¹)⁻¹ + 2*q^7*q⁻¹^2*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹ + q^6*q⁻¹^7*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^6*q⁻¹^7*(q + q⁻¹)⁻¹
+      + q^6*q⁻¹^6 + 2*q^6*q⁻¹^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 4*q^6*q⁻¹^5*(q + q⁻¹)⁻¹
+      + 4*q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^6*q⁻¹^3*(q + q⁻¹)⁻¹ + 2*q^6*q⁻¹*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^5*q⁻¹^6*(q + q⁻¹)⁻¹ + 2*q^5*q⁻¹^5 + 2*q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹ - 4*q^5*q⁻¹^4*(q + q⁻¹)⁻¹ + 4*q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^5*q⁻¹^2*(q
+      + q⁻¹)⁻¹ - 2*q^4*q⁻¹^5*(q + q⁻¹)⁻¹ + 2*q^4*q⁻¹^4 + 2*q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹ - 4*q^4*q⁻¹^3*(q + q⁻¹)⁻¹ + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^4*q⁻¹*(q
+      + q⁻¹)⁻¹ - 2*q^3*q⁻¹^4*(q + q⁻¹)⁻¹ + 2*q^3*q⁻¹^3 + 2*q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹ - 4*q^3*q⁻¹^2*(q + q⁻¹)⁻¹ - 2*q^2*q⁻¹^3*(q + q⁻¹)⁻¹ + 2*q^2*q⁻¹^2 - 2*q^2*q⁻¹*(q
+      + q⁻¹)⁻¹ - 2*q*q⁻¹^2*(q + q⁻¹)⁻¹ + 2*q*q⁻¹ + 1)) * (mul_inv_cancel₀ h0) + (-q^6*q⁻¹^9*(q
+      + q⁻¹)*(2*q^4*q⁻¹*(q + q⁻¹)⁻¹ + 2*q^3*q⁻¹^2*(q + q⁻¹)⁻¹ + 2*q^2*q⁻¹*(q + q⁻¹)⁻¹
+      + 2*q*q⁻¹^2*(q + q⁻¹)⁻¹ - q*q⁻¹ - 1)) * (mul_inv_cancel₀ h1) + (q^6*q⁻¹^9*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)*(q^2 + 1)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ h2q)
 
 /-- Polynomial in `z` representing `tr_z(x₊) = (q z + 1)(q³ z + q z + 1)` over any field `K`. -/
 noncomputable def trXPlusPoly (q : K) : Polynomial K :=
@@ -486,8 +541,8 @@ theorem trXPlus_slope_zero {q : K} (h0 : q ≠ 0) (h1 : q ^ 3 + q ≠ 0) :
     Polynomial.derivative_C, Polynomial.derivative_one, Polynomial.eval_add, Polynomial.eval_mul,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
     zero_mul, zero_add, add_zero, mul_one]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q) * (mul_inv_cancel₀ h1)
 
 /-- The same function as the named trace, via `trXPlus_factor`. -/
 theorem trXPlus_eq_fun {q : K} (h0 : q ≠ 0) :
