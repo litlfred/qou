@@ -62,6 +62,7 @@ PRODUCERS = {
     "octahedron_reading.py": ["octahedron_reading.out.md", "octahedron_reading.out.json"],
     "trace_bond_count_cells.py": ["trace_bond_count_cells.out.md", "trace_bond_count_cells.out.json"],
     "trace_cells_a4.py": ["trace_cells_a4.out.md", "trace_cells_a4.out.json"],
+    "trace_single_bond_labels.py": ["trace_single_bond_labels.out.md", "trace_single_bond_labels.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
@@ -203,6 +204,9 @@ def check_invariants(rep, D=None):
               abs(a4["b2"] - 2.9532388) < 1e-6 and abs(a4["over"]["b4_4He"] + 0.4603) < 5e-4
               and abs(a4["under"]["b4_4He"] + 0.4187) < 5e-4)
 
+    sb = json.loads((D / "trace_single_bond_labels.out.json").read_text())
+    rep.check("invariants", "trace: one bond reads exactly 1 for all labels, ports, mirror bits",
+              sb["words"] == 90 and sb["max_abs_dev_upper"] < 1e-40, f"{sb['max_abs_dev_upper']:.1e}")
     oj = json.loads((D / "octahedron_reading.out.json").read_text())
     pb = next((r for r in oj["rows"] if (r["Z"], r["N"]) == (82, 126)), None)
     rep.check("invariants", "208Pb: 111 octahedra worth 125.58 MeV",
