@@ -28,7 +28,7 @@ identity-placeholder degeneracies), paired with:
 
 - **`ClassicalLimitIsStandardPart K`**: genuinely proved from continuity at `1` and infinitesimal
   proximity at `1 + ε` (`ClassicalLimitIsStandardPart.instProvable`, `polySurrealEval_standardPart_eq_classicalLimit`).
-- **`VacuumEpsilon' K`**, **`InfinitesimalFrobenius K`**, **`InfinitesimalObservability K`**:
+- **`InfinitesimalFrobenius K`**, **`InfinitesimalObservability K`**:
   genuinely open over `opaque` QOU functionals.
 - **`ArchimedeanIsStandardPart K`**: replaces `PUnit` with non-subsingleton `ArchimedeanQOU`
   (`1 < qParam`, `0 < massScale`, `¬ Subsingleton ArchimedeanQOU`) and `SurrealEpsilonQOU K`; derives
@@ -44,11 +44,6 @@ identity-placeholder degeneracies), paired with:
   and all-order `ε^N` asymptotic matching; proves unconditionally that every transcendental formal
   jet has infinitely many nonzero higher-order coefficients (`∀ M, ∃ k ≥ M, coeff k massJet ≠ 0`),
   derives first-order slope `1`, and refutes every polynomial truncation `(P : PowerSeries ℚ)`.
-- **`JonesBirthday KnotType jonesPoly`**: encodes all three clauses of `appendix-surreals/jones-birthday.md`
-  over `LaurentPolynomial ℤ` and `Ordinal` (sum recovery, birthday locality, and strict refinement
-  on a Jones-coincident knot pair); proves `k₁ ≠ k₂`, proves that any separated coincident pair
-  requires at least `2` distinct ordinal birthdays (`2 ≤ (supp k₁ ∪ supp k₂).card`), and refutes
-  single-birthday concentration.
 - **`OnPModularHecke p Cell frobCell cellDepth`**: replaces `abbrev Fin (p^n)` self-bijection with
   the characteristic-`p` nim-vector module `NimberDepthVector p n := Fin n → ZMod p` (`p • x = 0`,
   `Fintype.card = p^n`, `nimberSupportDepth`), requiring a `ℤ/pℤ`-equivariant, depth-preserving
@@ -92,8 +87,8 @@ theorem not_subsingleton_archimedeanQOU : ¬ Subsingleton ArchimedeanQOU := by
   have hq : (2 : ℝ) = 3 := congrArg ArchimedeanQOU.qParam heq
   norm_num at hq
 
-/-- Surreal QOU carrier alias used by the three `opaque`-functional classes (`VacuumEpsilon'`,
-`InfinitesimalFrobenius`, `InfinitesimalObservability`). -/
+/-- Surreal QOU carrier alias used by the `opaque`-functional classes (`InfinitesimalFrobenius`,
+`InfinitesimalObservability`). -/
 abbrev QOU_Surreal (K : Type u) [SurrealField K] : Type u := K
 
 /-- Opaque Frobenius pairing of a surreal QOU (`qou-ffwk` / #4797). -/
@@ -149,29 +144,6 @@ class InfinitesimalObservability where
     ∃ (SQ : QOU_Surreal K),
       QOU_ObservabilityNorm SQ ≠ 0
       ∧ SurrealField.IsInfinitesimal (QOU_ObservabilityNorm SQ)
-
-/-- **Conjecture: $\varepsilon$-vacuum normalisation (`conj:vacuum-epsilon`).** -/
-class VacuumEpsilon' where
-  exists_epsilon_vacuum :
-    ∃ (SQ : QOU_Surreal K),
-      QOU_VacuumEnergy SQ = epsilonSurreal K
-
-theorem VacuumEpsilon'.vacuum_energy_ne_zero [VacuumEpsilon' K] :
-    ∃ (SQ : QOU_Surreal K), QOU_VacuumEnergy SQ ≠ 0 := by
-  obtain ⟨SQ, hSQ⟩ := VacuumEpsilon'.exists_epsilon_vacuum (K := K)
-  exact ⟨SQ, hSQ ▸ epsilonSurreal_ne_zero K⟩
-
-theorem VacuumEpsilon'.vacuum_energy_isInfinitesimal [VacuumEpsilon' K] :
-    ∃ (SQ : QOU_Surreal K),
-      SurrealField.IsInfinitesimal (QOU_VacuumEnergy SQ) := by
-  obtain ⟨SQ, hSQ⟩ := VacuumEpsilon'.exists_epsilon_vacuum (K := K)
-  exact ⟨SQ, hSQ ▸ epsilonSurreal_isInfinitesimal K⟩
-
-theorem VacuumEpsilon'.vacuum_energy_isClose_zero [VacuumEpsilon' K] :
-    ∃ (SQ : QOU_Surreal K),
-      IsClose (QOU_VacuumEnergy SQ) (0 : K) := by
-  obtain ⟨SQ, hinf⟩ := VacuumEpsilon'.vacuum_energy_isInfinitesimal (K := K)
-  exact ⟨SQ, by unfold IsClose; rwa [sub_zero]⟩
 
 theorem frobenius_isFinite [InfinitesimalFrobenius K] :
     ∃ (SQ : QOU_Surreal K),
@@ -533,80 +505,6 @@ theorem HahnSubstrate.not_of_polynomial (P : Polynomial ℚ) (surrealMass : K �
   intro h
   exact MathlibExt.CategoricalPolyJets.not_isRationalFormalJet_of_transcendental
     h.jet_transcendental (MathlibExt.CategoricalPolyJets.coe_polynomial_isRationalFormalJet P)
-
-/-! ## §6 — Upgraded Kernel 4: `JonesBirthday` (`conj:jones-birthday`, `qou-g4x1` §B3) -/
-
-/-- **Upgraded `JonesBirthday` (`appendix-surreals/jones-birthday.md` clauses 1–3):**
-Encodes an ordinal-graded Laurent-polynomial refinement `(supp, J̃)` of a knot invariant
-`jonesPoly : KnotType → LaurentPolynomial ℤ` bounded by `maxBirthday : KnotType → Ordinal`:
-1. **Support discipline & recovery:** `J̃ k α = 0` outside `supp k`, and `∑ α ∈ supp k, J̃ k α = jonesPoly k`;
-2. **Birthday locality:** every active ordinal grade `α ∈ supp k` satisfies `α ≤ maxBirthday k`;
-3. **Strict refinement:** there exist knots `k₁, k₂` with `jonesPoly k₁ = jonesPoly k₂` yet `J̃ k₁ ≠ J̃ k₂`. -/
-class JonesBirthday (KnotType : Type) (jonesPoly : KnotType → LaurentPolynomial ℤ)
-    (maxBirthday : KnotType → Ordinal) where
-  supp : KnotType → Finset Ordinal
-  refined : KnotType → Ordinal → LaurentPolynomial ℤ
-  zero_outside_supp : ∀ (k : KnotType) (α : Ordinal), α ∉ supp k → refined k α = 0
-  recovers_jones : ∀ k : KnotType, ∑ α ∈ supp k, refined k α = jonesPoly k
-  birthday_locality : ∀ (k : KnotType) (α : Ordinal), α ∈ supp k → α ≤ maxBirthday k
-  strict_refinement :
-    ∃ k₁ k₂ : KnotType, jonesPoly k₁ = jonesPoly k₂ ∧ refined k₁ ≠ refined k₂
-
-/-- **Derived Consequence 1:** the Jones-coincident witness knots `k₁, k₂` are strictly distinct
-(`k₁ ≠ k₂`), so `KnotType` must have at least two distinct elements. -/
-theorem JonesBirthday.witness_knots_distinct
-    {KnotType : Type} {jonesPoly : KnotType → LaurentPolynomial ℤ}
-    {maxBirthday : KnotType → Ordinal}
-    [h : JonesBirthday KnotType jonesPoly maxBirthday] :
-    ∃ k₁ k₂ : KnotType, k₁ ≠ k₂ ∧ jonesPoly k₁ = jonesPoly k₂ := by
-  obtain ⟨k₁, k₂, hj, href⟩ := h.strict_refinement
-  refine ⟨k₁, k₂, ?_, hj⟩
-  intro heq
-  subst heq
-  exact href rfl
-
-/-- **Derived Consequence 2 (Multi-Birthday Dispersion Law):**
-On any Jones-coincident pair `(k₁, k₂)` separated by `refined`, the combined ordinal support
-`supp k₁ ∪ supp k₂` must contain **at least two distinct ordinals** (`2 ≤ (supp k₁ ∪ supp k₂).card`):
-if both knots concentrated on the same single birthday `α₀`, sum-recovery would force
-`refined k₁ = refined k₂`. -/
-theorem JonesBirthday.coincident_pair_requires_two_birthdays
-    {KnotType : Type} {jonesPoly : KnotType → LaurentPolynomial ℤ}
-    {maxBirthday : KnotType → Ordinal}
-    [h : JonesBirthday KnotType jonesPoly maxBirthday] :
-    ∃ k₁ k₂ : KnotType,
-      jonesPoly k₁ = jonesPoly k₂ ∧ 2 ≤ (h.supp k₁ ∪ h.supp k₂).card := by
-  obtain ⟨k₁, k₂, hj, href⟩ := h.strict_refinement
-  refine ⟨k₁, k₂, hj, ?_⟩
-  by_contra hlt2
-  have hle1 : (h.supp k₁ ∪ h.supp k₂).card ≤ 1 := by omega
-  rcases Finset.card_le_one_iff_subset_singleton.mp hle1 with ⟨α₀, hsub⟩
-  apply href
-  ext α
-  by_cases hα : α = α₀
-  · subst hα
-    have hsum_eq : ∀ k : KnotType, h.supp k ⊆ {α} → h.refined k α = jonesPoly k := by
-      intro k hksub
-      have hrec := h.recovers_jones k
-      by_cases hmem : α ∈ h.supp k
-      · have hset : h.supp k = {α} :=
-          Finset.Subset.antisymm hksub (Finset.singleton_subset_iff.mpr hmem)
-        simpa [hset] using hrec
-      · have hemp : h.supp k = ∅ := by
-          ext β
-          simp only [Finset.notMem_empty, iff_false]
-          intro hβ
-          have hβα : β = α := Finset.mem_singleton.mp (hksub hβ)
-          subst hβα
-          exact hmem hβ
-        rw [hemp, Finset.sum_empty] at hrec
-        rw [h.zero_outside_supp k α hmem, ← hrec]
-    have hs1 : h.supp k₁ ⊆ {α} := Finset.Subset.trans Finset.subset_union_left hsub
-    have hs2 : h.supp k₂ ⊆ {α} := Finset.Subset.trans Finset.subset_union_right hsub
-    rw [hsum_eq k₁ hs1, hsum_eq k₂ hs2, hj]
-  · have hn1 : α ∉ h.supp k₁ := fun hm => hα (Finset.mem_singleton.mp (hsub (Finset.mem_union_left _ hm)))
-    have hn2 : α ∉ h.supp k₂ := fun hm => hα (Finset.mem_singleton.mp (hsub (Finset.mem_union_right _ hm)))
-    rw [h.zero_outside_supp k₁ α hn1, h.zero_outside_supp k₂ α hn2]
 
 /-! ## §7 — Upgraded Kernel 5: `OnPModularHecke` (`conj:on-p-modular-hecke`, `qou-g4x1` §D) -/
 

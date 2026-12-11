@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the toy inhabitants csFaithfulOfGeometric, csFaithful_4_1, csFaithful_5_2 and csFaithful_B3 (a hand-chosen geometric series) made the conjecture look settled; they are in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The structure QOU.Archimedean.CSEvaluationFaithful stays (TowerHeightAttack uses it) but its decomposition is arbitrary data, so the Lean link is cleared. Constructing the Chern–Simons decomposition is tracked by qou-s4xp." },
     {
       kind: "status",
       date: "2026-12-07",
@@ -25,7 +26,7 @@ export default conjecture({
         "makes it a faithfulness claim rather than a tautology about " +
         "obstruction classes.\n\n" +
         "The real side is inherited, not introduced here: it arrives through " +
-        "`VolumeTowerDecomposition` (`prop:volume-tower-decomposition`), whose " +
+        "`VolumeTowerDecomposition` (`conj:volume-tower-decomposition`), whose " +
         "`levelContribution : ℕ → ℝ` is constrained by `Summable` and " +
         "`HasSum` against a positive real `totalVolume`. The shared file " +
         "`QOU/Archimedean/HyperbolicVolumeTranscendence.lean` supplies those " +
@@ -40,6 +41,7 @@ export default conjecture({
     },
   ],
   label: "conj:cs-evaluation-faithfulness",
+  tracking: ["qou-s4xp", "qou-w23g"],
   renamedFrom: ["prop:cs-evaluation-faithfulness"],
   title:
     "Faithfulness of the Chern--Simons evaluation on the brane tower",
@@ -51,10 +53,7 @@ export default conjecture({
     "brane-tower",
   ],
   uses: [
-    "prop:volume-tower-decomposition",
+    "conj:volume-tower-decomposition",
     "prop:yekutieli-lifting",
   ],
-  lean: { ref: "qou:QOU.Archimedean.CSEvaluationFaithful",
-    validation: "not_checked",
-  },
 });

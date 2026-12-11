@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation",
+    "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical"
   ],
@@ -26,8 +26,6 @@
     "wedderburn",
     "derived-coefficient"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
   "text": "mass-coefficient-shadow-price.md",
-  "leanSource": "mass-coefficient-shadow-price.lean",
   "provenance": "authored"
 }

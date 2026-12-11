@@ -1180,6 +1180,7 @@ import QOU.Core.QWalkDoobTransform
 import QOU.Core.QWalkHeatFactor
 import QOU.Core.QWalkKernelFactor
 import QOU.Core.QbetaFmapPowerClassPrune
+import QOU.Core.QuantumDilogDenomPos
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
@@ -2265,7 +2266,6 @@ import QOU.Observations.BraidNielsenThurston
 import QOU.Observations.CODATAChain
 import QOU.Observations.Calculations
 import QOU.Observations.Category6Cal3PionScaleMap
-import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.ConditionalRowConjectures
 import QOU.Observations.ConfinementLayerMullikenStoichiometry
@@ -2739,6 +2739,7 @@ import QOU.Transcendental.Bridges.Periods.Polylog
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
+import QOU.Transcendental.BringsSurface.BringFrobeniusTracesLocalZeta
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
@@ -2766,7 +2767,6 @@ import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
-import QOU.Transcendental.Confinement.WedderburnCatalanConfinementBridge
 import QOU.Transcendental.Confinement.WedderburnMassFormulaReal
 import QOU.Transcendental.Core.AetherRadialChart
 import QOU.Transcendental.Core.BlochDefectJet
@@ -3071,6 +3071,7 @@ import QOU.Transcendental.MassTheory.PairOddWindowReal
 import QOU.Transcendental.MassTheory.PerLoopPlaneFromPhi
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Transcendental.MassTheory.PhiKohnoNormalisation
+import QOU.Transcendental.MassTheory.PhiQConvergence.QuantumDilogPositive
 import QOU.Transcendental.MassTheory.PhiVanishingCyclePeriod
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.CharFromEigenphase
 import QOU.Transcendental.MassTheory.QReebEigenphaseCompact.CompactEigenphaseBounded
@@ -3326,7 +3327,6 @@ import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
 import QOU.Transcendental.Observations.BraneTowerResolvent
-import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
 import QOU.Transcendental.Observations.ConjecturesReal
 import QOU.Transcendental.Observations.ConnectorStokesJacobianReal
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal

@@ -2,23 +2,21 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:knot-mass-formula-unified",
+  tracking: ["qou-963q"],
   renamedFrom: ["thm:knot-mass-formula-unified"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding assumed the mass formula as a structure field, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-963q." },
     {
       kind: "status",
       date: "2026-12-07",
-      body: "Conjecture because it uses `conj:knot-factor-frobenius-pairing`. It has no proof, and its Lean assumes the formula as a structure field; it becomes a theorem when that conjecture is proved and the formula is derived rather than assumed.",
+      body: "Conjecture: it has no proof, and its Lean assumes the formula as a structure field; it becomes a theorem when the formula is derived rather than assumed.",
     },
   ],
   title:
     "Unified mass formula: tower + Frobenius co-Casimir correction",
-  lean: {
-    ref: "qou:BraidKnotOctonion.knot_mass_unified",
-    validation: "not_checked",
-  },
   uses: [
     "thm:frobenius-codim-universal",
-    "conj:knot-factor-frobenius-pairing",
+    "prop:knot-factor-frobenius-pairing",
     "def:atomic-mass-gb-nf",
   ],
   cites: ["kassel1995"],

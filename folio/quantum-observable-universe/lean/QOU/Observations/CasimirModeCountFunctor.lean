@@ -1,4 +1,3 @@
-import QOU.Observations.CasimirEpsilonVacuum
 import QOU.Observations.CasimirZetaPrefactor
 import Mathlib.Tactic.Ring
 
@@ -10,8 +9,8 @@ Stage C of the `N_⊙`-construction workplan
 [`conj:casimir-epsilon-vacuum`](../../../quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md).
 
 Following `CasimirZetaPrefactor` (`qou-dk7p`), the geometric period `π` enters as a scalar
-symbol `p : ℝ`. The real-calculus force-per-area corollary (`force_per_area_of_functor`) lives in
-`QOU.Transcendental.Observations.CasimirEpsilonVacuumReal`.
+symbol `p : ℝ`. This file is scaffolding only: no instance of `PlateModeCountFunctor` is
+provided, and nothing here formalises the conjecture itself.
 
 Ref: [casimir1948] https://dwc.knaw.nl/DL/publications/PU00018547.pdf
 Ref: [leitner2026] appendix-surreals/casimir-epsilon-vacuum.md
@@ -31,12 +30,6 @@ class PlateModeCountFunctor (p : ℝ) where
   /-- Per-area disjoint-unknot scaling `-p² / (720 d³)` for `0 < d`. -/
   per_area_scaling :
     ∀ d : ℝ, 0 < d → modeCountDiff 1 d = -(p ^ 2) / (720 * d ^ 3)
-
-/-- **`N_⊙ ⇒ CasimirEpsilonVacuum`.** -/
-instance casimirEpsilonVacuum_of_functor (p : ℝ) [PlateModeCountFunctor p] :
-    CasimirEpsilonVacuum p where
-  energyPerArea d := PlateModeCountFunctor.modeCountDiff (p := p) 1 d
-  energyPerArea_eq d hd := PlateModeCountFunctor.per_area_scaling (p := p) d hd
 
 /-- Area-extensivity of the total energy. -/
 theorem modeCountDiff_extensive (p : ℝ) [PlateModeCountFunctor p] (A d : ℝ) :

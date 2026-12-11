@@ -44,8 +44,6 @@
     "open-problem",
     "keystone"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
   "text": "gb-depth-period-correspondence.md",
-  "leanSource": "gb-depth-period-correspondence.lean",
   "provenance": "authored"
 }

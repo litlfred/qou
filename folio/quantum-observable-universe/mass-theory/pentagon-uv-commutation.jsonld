@@ -33,7 +33,7 @@
     "jet-tower",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.QuantumBloch.pentagon_uv_commutation_inter_level",
+  "leanRef": "qou:QOU.QuantumBloch.PentagonInterLevelCommutation",
   "text": "pentagon-uv-commutation.md",
   "provenance": "authored"
 }

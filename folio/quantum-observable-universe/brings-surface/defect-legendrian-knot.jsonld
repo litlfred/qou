@@ -26,8 +26,6 @@
     "contact-geometry",
     "torsion-leaf"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.defect_legendrian_knot",
   "text": "defect-legendrian-knot.md",
-  "leanSource": "defect-legendrian-knot.lean",
   "provenance": "authored"
 }

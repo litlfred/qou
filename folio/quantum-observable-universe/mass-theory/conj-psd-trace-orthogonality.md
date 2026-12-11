@@ -2,4 +2,4 @@
 
 The two objectives of the operator-selection problem—maximising the Markov trace and minimising the PSD scaling penalty—pull the solution toward disjoint sectors of the Young lattice. The tension forces the optimal knot operator into compromise Wedderburn channels.
 
-**Lean statement.** `emptyDecomp A` takes both shape families empty and the separation bound equal to $10^{2A-3}$, and meets every field of `PSDTraceOrthogonalDecomp A`. `psdTraceOrthogonalityHolds_vacuous` says the conjecture carrier `PSDTraceOrthogonalityHolds` is inhabited with no Hecke-algebra input. So the Lean class records no content; a faithful version must define the two families from $|y_\lambda(q)|$ and the PSD obstruction (conjecture audit M2, 2026-11-28).
+**Status.** The two families are not yet defined from $|y_\lambda(q)|$ and the PSD obstruction, so the conjecture has no formal statement yet; defining them is the open work.

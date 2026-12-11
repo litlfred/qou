@@ -2,11 +2,9 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:jet-convergence-classical-limit",
+  tracking: ["qou-963q"],
   title:
     "Jet-filtered knot invariant converges to classical dimension-weighted average",
-  lean: { ref: "qou:BraidKnotOctonion.jet_convergence_classical_limit",
-    validation: "not_checked",
-  },
   uses: [],
   tags: [
     "convergence",
@@ -23,6 +21,7 @@ export default conjecture({
     "fulman2003",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding was a class over a free sequence and limit, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-963q. The supporting q-Wedderburn and branching lemmas in BraidKnotOctonion/jet_convergence_classical_limit.lean stay." },
     {
       kind: "caveat",
       date: "2026-12-04",

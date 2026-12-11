@@ -29,7 +29,6 @@
     "computational-bound",
     "klr-module"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.graded_hecke_energy_truncation_bound",
   "text": "graded-hecke-energy-truncation-bound.md",
   "leanSource": "graded-hecke-energy-truncation-bound.lean",
   "provenance": "authored"

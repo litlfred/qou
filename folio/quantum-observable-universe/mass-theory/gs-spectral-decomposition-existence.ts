@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:gs-spectral-decomposition-existence",
+  tracking: ["qou-31mb"],
   title:
     "Spectral decomposition of the mass into descended trace and residue sum",
   // This ref is CORRECT and was left unchanged (bean qou-ref10).
@@ -13,10 +14,6 @@ export default conjecture({
   // exactly `QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition`, and
   // the ref also resolves by module path to
   // `lean/QOU/BraidKnot/GBResidueSpectralSum.lean`. Nothing to fix.
-  lean: {
-    ref: "qou:QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition",
-    validation: "not_checked",
-  },
   uses: [
     "prop:graded-trace-residue-split",
     "conj:gs-residue-at-root-existence",
@@ -31,6 +28,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the link pointed at the field spectral_decomposition of the class QOU.BraidKnot.GBResidueSpectralSum, i.e. the claim assumed as a field, so it is cleared (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The class is not retired: conj:gb-residue-spectral-sum and BraidKnot.lean use it. The missing GS objects are tracked by qou-31mb." },
     {
       kind: "caveat",
       date: "2026-11-24",

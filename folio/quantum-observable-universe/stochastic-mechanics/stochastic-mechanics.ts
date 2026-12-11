@@ -115,7 +115,6 @@ export default chapter({
       label: "sec:classical-limit-implications",
       blocks: [
         "classical-limit-implications-intro",
-        "graded-baer-star-Hq",
         "two-filtration-bridge-small-cases",
         "two-filtration-bridge-small-cases-table-data",
         "classical-riemann-zeta",

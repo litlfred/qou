@@ -2,12 +2,13 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:psd-trace-orthogonality",
+  tracking: ["qou-0d7z"],
   title:
     "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
-  lean: { ref: "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms" },
   uses: [],
   cites: [],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding was a carrier satisfied by an empty decomposition, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-0d7z." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "note",

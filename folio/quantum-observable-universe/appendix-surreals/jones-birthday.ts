@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean: the earlier encoding took the ordinal-graded refinement as free data, so any splitting satisfied it, so it said nothing about the claim; it is in fsh-guts at retired-lean/empty-conjecture-lean-2026-12-11/ (owner card 2026-12-11, \"Retire Lean + beans (Recommended)\"). The conjecture stands with no Lean link until its objects exist; the missing objects are tracked by qou-40n1." },
     {
       kind: "note",
       date: "2026-08-09",
@@ -39,9 +40,9 @@ export default conjecture({
     },
   ],
   label: "conj:jones-birthday",
+  tracking: ["qou-40n1"],
   title:
     "Birthday refinement of the Jones polynomial",
-  lean: { ref: "qou:QOU.AppendixSurreals.JonesBirthday", validation: "stub" },
   tags: [
     "tier:P",
     "surreal-numbers",

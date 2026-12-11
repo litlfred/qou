@@ -24,8 +24,6 @@
     "blow-up",
     "braiding"
   ],
-  "leanRef": "qou:QOU.vertex_is_exceptional_divisor",
   "text": "vertex-is-exceptional-divisor.md",
-  "leanSource": "vertex-is-exceptional-divisor.lean",
   "provenance": "authored"
 }

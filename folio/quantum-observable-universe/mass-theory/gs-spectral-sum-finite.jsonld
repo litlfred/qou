@@ -24,7 +24,6 @@
     "noncomputable-opaque",
     "audit-flag-13a"
   ],
-  "leanRef": "qou:QOU.BraidKnot.spectral_sum_finite",
   "text": "gs-spectral-sum-finite.md",
   "provenance": "authored"
 }
