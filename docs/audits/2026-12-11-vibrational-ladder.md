@@ -154,3 +154,9 @@ Reading: the vibrational mode sits n q-steps below the electronic resonance, q0^
 - (a) mode rate: H2 n = 32.69, x +4.6 % PASS; D2 +32.6 %, HD +15.3 % FAIL; isotope ratio (n+2) D2/H2 = 1.096 vs BO 1.414 FAIL.
 - (b) level rate: all FAIL (+98 to +152 %).
 - Reading: counting q-steps gives a depth that grows like ln(mu), but Born-Oppenheimer needs n + 2 proportional to mu^(1/2). The H2 match of (a) is a coincidence of one mass. A tower reading can only work if the number of steps itself scales as mu^(1/2), not the product of step rates.
+
+## Addendum R: R26, continuous separation through the covalent ratio q0^(2t) (preregistered, Carl tap 21:09Z)
+Production H2 Phi_1 with the covalent crossing's ratio q0^(2t), t continuous (t = 1 = production), min over orderings.
+- (L) FAIL: E(t) does not approach two separated atoms as t -> infinity; it swings (t = 5: −2.33, t = 8: −5.12, t = 20: +1.58), because ln|V| grows with q0^t.
+- (T0) FAIL: around the production point t = 1 the curve has a local maximum, not a well.
+- Reading: the corpus remark's map (ratio 1 = zero length, ratio -> infinity = separated) is not realised by the production Phi_1; making the ratio continuous inside it gives no bond curve.
