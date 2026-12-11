@@ -81,8 +81,9 @@ structure PairSums (A S2 T2 c sumS sumT sumST nEven : R) : Prop where
   content : sumST = c
   even_count : 4 * nEven = A * (A - 1) - 2 * c
 
-/-- **The contact energy of a nucleus.**  With the pair sums (cited), the even-sector identity
-(proved: the even-pair sum of `s − t` is the all-pair sum), and contact counting
+/-- **The contact energy of a nucleus.**  With the pair sums (cited), the even-sector sum
+`hEvenF4` (a hypothesis: the pair-sum reading of `even_projector_split`, that the even-pair sum of
+`s − t` is the all-pair sum), and contact counting
 `8 · nEven · E = z A · (Σ_even force4)` (that is, `nEven · E = (zA/2) · Σ_even F` with
 `F = force4/4`), where on the even sector `force4 = 2Σ + Δ(s − t)`:
 `32 · nEven · E = 8 z A Σ nEven + z A Δ (S2 − T2)`. -/

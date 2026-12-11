@@ -1,7 +1,7 @@
 Let $R$ be a commutative ring. Consider a nucleus of $A$ nucleons with spin $S$, isospin $T$ and spin–isospin Young shape $\lambda$ with content sum $c(\lambda)$. Take the contact force of [the channel split](#prop:spin-isospin-edge-channel-split), four times which is $\Sigma(1 - st) + \Delta(s - t)$, and assume:
 
 - *(pair sums, cited)* $4\sum_{i<j} s_{ij} = 4S(S+1) + A(A-4)$ and $4\sum_{i<j} t_{ij} = 4T(T+1) + A(A-4)$ (Dirac's exchange identity), $\sum_{i<j}(st)_{ij} = c(\lambda)$ (the sum of all transpositions acts by the content sum), and the number of spatially even pairs satisfies $4N_{\mathrm{even}} = A(A-1) - 2c(\lambda)$;
-- *(contact counting)* the $zA/2$ contacts are spread evenly over the even pairs, each carrying the mean force of its pair. This is the reading of the edge weights as unpolarised means over physical contact states, applied to the whole nucleus.
+- *(contact counting)* the $zA/2$ contacts are spread evenly over the even pairs, each carrying the mean force of its pair. This is the reading of the edge weights as unpolarised means over physical contact states, applied to the whole nucleus. On the pair sums, the even pairs carry the whole sum of $s - t$: $\sum_{\mathrm{even}}(s - t) = \sum_{i<j}(s_{ij} - t_{ij})$, the pair-sum reading of item 1.
 
 1. *For commuting involutions $s, t$: $(1 - st)(s - t) = 2(s - t)$. So $s - t$ has the same sum over the even pairs as over all pairs.*
 2. *The contact energy $E$ satisfies*
