@@ -17,7 +17,8 @@
         prop:macdonald-hook-telescope,
         prop:y-lambda-closed-form-wenzl-bridge,
         [fulton-harris1991] Fulton–Harris, Representation Theory,
-                       Thm. 6.3 (character of S_λ ℂⁿ is s_λ);
+                       Thm. 6.3 (character of S_λ ℂⁿ is s_λ); S_λ ℂⁿ as the
+                       irreducible of highest weight λ (no locator checked);
         [macdonald1995] Macdonald, Symmetric Functions, I (5.12)
                        (s_λ as the sum over semistandard tableaux);
         [lecouvey2007] Lecouvey, "Combinatorics of crystal graphs and
@@ -74,6 +75,8 @@ class DemazureModel (Partition : ℕ → Type) (n : ℕ) where
       demazureCharacter lam w0 q = macdonaldHookPrincipal Partition n lam q
 
 /-! ## Demazure-fiber Markov-trace functional -/
+
+section WithModel
 
 variable {Partition : ℕ → Type} {n : ℕ} [inst : DemazureModel Partition n]
 
@@ -233,5 +236,69 @@ theorem demazure_principal_specialization_eq_schur
 theorem demazure_fiber_markov_trace_witness_scope :
     (4 + 18 = 22) ∧ (2 + 3 = 5) := by
   refine ⟨?_, ?_⟩ <;> decide
+
+end WithModel
+
+/-! ## Saturation at `w₀` with explicit data, no `DemazureModel` class
+
+The theorems above work under `[DemazureModel Partition n]`, whose fields
+`schur_nonzero` and `schur_recovery` mention the `opaque` constant
+`macdonaldHookPrincipal`; no instance of that class is available.  The
+theorem below does not use the class.  It takes the Demazure character `D`
+(at the principal specialisation), a word `w0` for the longest element and
+the Markov coefficient `y` as explicit arguments, so the cited tableau
+expansion `hD` is its only hypothesis on `D`.  The shape is a Young
+diagram `μ` (read as the shape of `λ`), `hμ` is `ℓ(λ) ≤ n`, and `hS` only
+says which tableaux the finite set `S` contains. -/
+
+section Explicit
+
+variable {Partition : ℕ → Type} {n : ℕ}
+
+/-- `T^Dem(λ; w) = y_λ · D_w(λ) / D_{w₀}(λ)` with the Demazure character
+    `D`, the longest word `w0` and the coefficient `y` given explicitly. -/
+noncomputable def demazureFiberTraceOf
+    (D : Partition n → ReducedWord n → ℝ → ℝ) (w0 : ReducedWord n)
+    (y : Partition n → ℝ → ℝ)
+    (lam : Partition n) (w : ReducedWord n) (q : ℝ) : ℝ :=
+  y lam q * (D lam w q / D lam w0 q)
+
+/-- **Saturation at `w₀`, explicit data**: for `q > 0`, a shape `μ` with
+    `μ.colLen 0 ≤ n`, and `D_{w₀}(λ)` equal to a sum `hD` of `q`-powers over
+    a finite set `S` containing every semistandard tableau of shape `μ` with
+    entries `< n`, the denominator `D_{w₀}(λ)` is non-zero and
+    `T^Dem(λ; w₀) = y_λ`.  No class and no other hypothesis on `D`. -/
+theorem demazure_trace_at_w0_eq_y_of_ssyt_sum
+    (D : Partition n → ReducedWord n → ℝ → ℝ) (w0 : ReducedWord n)
+    (y : Partition n → ℝ → ℝ)
+    (lam : Partition n) {q : ℝ} (hq : 0 < q)
+    (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
+    (S : Finset (SemistandardYoungTableau μ))
+    (hS : ∀ T : SemistandardYoungTableau μ, (∀ i j, (i, j) ∈ μ → T i j < n) → T ∈ S)
+    (e : SemistandardYoungTableau μ → ℕ)
+    (hD : D lam w0 q = ∑ T ∈ S, q ^ e T) :
+    demazureFiberTraceOf D w0 y lam w0 q = y lam q ∧ D lam w0 q ≠ 0 := by
+  have hne : D lam w0 q ≠ 0 := by
+    rw [hD]
+    exact (principal_tableau_sum_pos S (ssyt_set_nonempty μ n hμ S hS) e hq).ne'
+  refine ⟨?_, hne⟩
+  unfold demazureFiberTraceOf
+  rw [div_self hne]
+  ring
+
+end Explicit
+
+section Bridge
+
+variable {Partition : ℕ → Type} {n : ℕ} [inst : DemazureModel Partition n]
+
+/-- The class-based functional is the explicit one at the class's data. -/
+theorem demazureFiberMarkovTrace_eq_traceOf
+    (lam : Partition n) (w : ReducedWord n) (q : ℝ) :
+    demazureFiberMarkovTrace lam w q
+      = demazureFiberTraceOf inst.demazureCharacter inst.w0
+          (fun l r => yLambda l r) lam w q := rfl
+
+end Bridge
 
 end QOU.BraidsAndKnots

@@ -4,7 +4,11 @@ nonempty sum of positive terms, and at $w = w_0$ numerator and denominator coinc
 so the ratio is $1$. Two classical facts are cited and not proved here. First, the
 irreducible polynomial $\mathrm{GL}_n$-module of highest weight $\lambda$ is the Schur
 functor $S_\lambda \mathbb{C}^n$, whose character is the Schur polynomial
-$s_\lambda(x_1, \dots, x_n)$ \cite[Thm. 6.3]{fulton-harris1991}. Second, $s_\lambda$ is the
+$s_\lambda(x_1, \dots, x_n)$. The character formula for $S_\lambda \mathbb{C}^n$ is
+\cite[Thm. 6.3]{fulton-harris1991}; the identification of
+$S_\lambda \mathbb{C}^n$ as the irreducible module of highest weight $\lambda$ is cited to
+the same book without a theorem number, because we could not check one against it. This
+identification is the step of Step 1 that rests on the citation. Second, $s_\lambda$ is the
 sum over semistandard tableaux $T$ of shape $\lambda$ with entries in $\{1, \dots, n\}$
 of the monomials $x^T$ \cite[I (5.12)]{macdonald1995}. Together they express
 $D_{w_0}(\lambda)$ as a sum of monomials over a finite set of tableaux; everything after
@@ -12,12 +16,16 @@ that is proved. Nothing is asserted about $y_\lambda$ beyond its being the given
 Markov coefficient.
 
 *What the Lean assumes.* The Lean theorem
-`demazure_at_w0_equals_y_lambda_of_ssyt_sum` takes the cited tableau expansion as its
-one hypothesis `hD`: $D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}$ for a finite set $S$
-containing every semistandard tableau of the shape with entries below $n$ (Mathlib's
-tableaux are $0$-indexed, so entry $k$ stands for $k+1$, and $e(T)$ is the sum of the
-entries). The non-emptiness of $S$ in Step 1 is not assumed: the Lean proves it from
-$\ell(\lambda) \le n$ with the same tableau as Step 1.
+`demazure_trace_at_w0_eq_y_of_ssyt_sum` uses no class: it takes the Demazure
+character $D$ (at the principal specialisation), a word $w_0$ for the longest element and
+the coefficient $y_\lambda$ as explicit arguments, and its one hypothesis on $D$ is the
+cited tableau expansion `hD`: $D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}$ for a finite set
+$S$ containing every semistandard tableau of shape $\mu$ with entries below $n$, where
+$\mu$ is the shape of $\lambda$ (Mathlib's tableaux are $0$-indexed, so entry $k$ stands
+for $k+1$). In the cited expansion $e(T)$ is the sum of the entries; the Lean allows any
+exponents, which is more general. The non-emptiness of $S$ in Step 1 is not assumed: the
+Lean proves it from $\ell(\lambda) \le n$, stated as "the first column of $\mu$ has length
+at most $n$", with the same tableau as Step 1.
 
 *Step 1: the denominator is nonzero.* At $w = w_0$ the Demazure module
 $U(\mathfrak{b})\, v_{w_0\lambda}$ is all of $V(\lambda)$: the vector $v_{w_0\lambda}$

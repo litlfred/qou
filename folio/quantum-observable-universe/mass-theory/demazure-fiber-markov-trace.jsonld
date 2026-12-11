@@ -33,7 +33,7 @@
     "wenzl-bridge",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_ssyt_sum",
+  "leanRef": "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
   "text": "demazure-fiber-markov-trace.md",
   "leanSource": "demazure-fiber-markov-trace.lean",
   "provenance": "authored"

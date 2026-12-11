@@ -5,6 +5,11 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
+      body: "Fix round 3 after independent review (the round 2 lean.ref still worked under the class DemazureModel, which has no instance). New lean.ref demazure_trace_at_w0_eq_y_of_ssyt_sum takes the Demazure character D, the longest word w0 and y_lambda as explicit arguments, with no class, so the tableau expansion hD is its only hypothesis on D; the bridge demazureFiberMarkovTrace_eq_traceOf (rfl) relates it to the class-based functional. The proof says that mu is the shape of lambda and that the Lean allows any exponents e. Locators: macdonald1995 I (5.12) kept; fulton-harris1991 Thm. 6.3 kept for the character of S_lambda C^n only; the highest-weight identification of S_lambda C^n is cited to fulton-harris1991 without a theorem number, because no locator could be checked (the book is not in library/ and its reference record lists no contents).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Fix round 2 after independent review. New Lean demazure_at_w0_equals_y_lambda_of_ssyt_sum (new lean.ref) indexes the tableau sum by Mathlib SemistandardYoungTableau and proves the non-emptiness from l(lambda) <= n (highestWeight, row i filled by i), so the cited tableau expansion hD is the only hypothesis; the proof says so. Locators: the character of the irreducible GL_n-module is s_lambda, fulton-harris1991 Thm. 6.3 (replaces the bare kashiwara1991, which is not a source for it); s_lambda as the SSYT sum, macdonald1995 I (5.12). The identification of the Demazure module at w_0 with V(lambda) is argued in Step 1. Lean bean qou-iicg.",
     },
     {
@@ -50,7 +55,7 @@ export default proposition({
   title:
     "Demazure-fiber Markov-trace functional $T^{\\mathrm{Dem}}(\\lambda; w) = y_\\lambda \\cdot D_w(\\lambda) / D_{w_0}(\\lambda)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_ssyt_sum",
+    ref: "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
     validation: "not_checked",
   },
   computation: {
