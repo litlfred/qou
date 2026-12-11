@@ -2,14 +2,14 @@
 # qou-j2lh
 $schema: bean/1.0.0
 title: 'Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-11T20:30:00Z
 parent: qou-n72n
 ---
 
@@ -21,3 +21,7 @@ parent: qou-n72n
 The knot match is decided exactly with a recorded margin, and snappy_cusp_seeding is counted and moved to verified or exact shapes.
 
 Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
+
+## Progress (2026-12-11, PR 13585)
+
+intermediate_knot_detection: the knot label is certified. NFs are built in mpmath iv at 400 dps around the pin's exact q, and the winner's margin interval must exclude 0. All labels are unchanged; the smallest margin is 2.8e-4. Exact rationals do not finish for Ca-40. snappy_cusp_seeding is still open (snappy not installed in the cloud container).

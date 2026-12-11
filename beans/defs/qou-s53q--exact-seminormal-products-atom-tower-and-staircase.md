@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-11T20:30:00Z
 parent: qou-n72n
 ---
 
@@ -23,3 +23,7 @@ Exact route: seminormal entries are rational functions of q (Young orthogonal fo
 Both witnesses are produced without float64 on the value path, and the cited numbers are unchanged to their printed width (or the change is stated).
 
 Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
+
+## Note (2026-12-11)
+
+Not started. The float runs take about 10 min (atom tower) and 8 min (staircase, 87k sparse matmuls plus ARPACK). mpf object matrices cost about 642x (mass_at_3A_proper note), so an exact route needs structure: traces of word products from SYT-path sums, or block-diagonal characters via Murnaghan-Nakayama-type q-formulas, rather than dense products.

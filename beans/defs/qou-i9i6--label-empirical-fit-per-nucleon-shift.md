@@ -2,14 +2,14 @@
 # qou-i9i6
 $schema: bean/1.0.0
 title: 'State the empirical least-squares fit in per_nucleon_shift_derivation (no exact source); unblock he4_sdp_compositional_probe'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-11T20:30:00Z
 parent: qou-n72n
 ---
 
@@ -21,3 +21,7 @@ parent: qou-n72n
 The per-nucleon witness labels the fit as empirical (class iii), and the he4 probe runs or is retired.
 
 Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
+
+## Done (2026-12-11, PR 13585)
+
+Correction to the triage: per_nucleon_shift_derivation is NOT a fit to measured data. EMPIRICAL_SHIFT and the cancellation counts are computed integers and halves (markov_peel / canonical crossings). The regression is now exact rational least squares: c_adj = 57/10, c_avg = -219/130, RSS = 99/65, so the two-term linear conjecture is not exact. The committed witness was stale (pre-canonicalisation adjacency counts). The he4 probe is still not runnable: its input magic-shell-empirical-instantiation.witness.json is missing. That is left open here.
