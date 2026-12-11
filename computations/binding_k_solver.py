@@ -649,7 +649,7 @@ def analyze_atom(atom: dict) -> dict:
     )
     dom = rho_analysis["dominant_lambda_K"]
     print(f"    dominant λ*(K) = {tuple(dom)}, dim_q = "
-          f"{rho_analysis['dominant_dim_q_K_at_q0']:.6f}, "
+          f"{mp.nstr(mpf(rho_analysis['dominant_dim_q_K_at_q0']), 7)}, "
           f"is_hook = {rho_analysis['dominant_is_hook']}")
     for rk, rv in rho_analysis["candidate_rules"].items():
         tick = "✓" if rv["matches_obs"] else "✗"
@@ -663,7 +663,7 @@ def analyze_atom(atom: dict) -> dict:
         print(f"  ─ explicit-K heuristic ({explicit['K_word_explicit']}): "
               f"α_gap = {explicit['K_alpha_gap_explicit']:.4f}, "
               f"dominant λ* = {tuple(ex_dom)}, dim_q = "
-              f"{explicit['dominant_dim_q_explicit']:.4f}")
+              f"{mp.nstr(mpf(explicit['dominant_dim_q_explicit']), 5)}")
 
     return {
         "atom": atom["name"],
