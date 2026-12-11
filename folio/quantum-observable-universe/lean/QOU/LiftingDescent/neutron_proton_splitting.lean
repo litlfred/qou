@@ -1,132 +1,117 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic
 
 /-!
-# QOU.Torsion.neutron_proton_splitting — neutron-proton mass splitting
+# Neutron-proton mass splitting from the quark-ordering volumes (symbolic)
 
-**Proposition** ([`rem:neutron-proton-splitting`](../../../quantum-observable-universe/particle-interactions/neutron-proton-splitting.md)).
+**Remark** `rem:neutron-proton-splitting`
+(`mass-theory/neutron-proton-splitting.md`).
 
 *The model neutron–proton splitting is*
 
 ```
-  Δm := α · |Φ(udd) − Φ(uud)| = 3.7449 · 0.2815 = 1.05418935   (MeV units)
+  Δm := α · |Φ(udd) − Φ(uud)|
 ```
 
-*where `Φ(uud)` and `Φ(udd)` are the quantum-dilogarithm volumes of the
-proton and neutron quark orderings respectively, and `α = m_e · 8G` is the
-same binding scale as the atomic mass formula.*
+*where `Φ(uud)` and `Φ(udd)` are the traced volumes of the proton and neutron
+quark orderings and `α` is the binding scale.*
 
-This file states only the model value.  Its comparison with the measured
-CODATA splitting is an empirical claim and is recorded in the content block's
-comparison paragraph, not in Lean (owner rule 2026-11-15).  The file is
-**sorry-free**: the corpus values of `α`, `Φ(uud)`, `Φ(udd)` are pinned as
-provenance-cited hypothesis fields (`NeutronProtonSplittingNumerics`) and the
-value is derived from them by arithmetic.  Porting the exact closed forms of
-the traced-volumes themselves stays open.
+Everything here is stated for **arbitrary** `α`, `Φ(uud)`, `Φ(udd)` in a
+linearly ordered commutative ring: no measured or fitted number enters a
+statement or a proof (owner ruling 2026-12-11, "Symbolic + remark
+(Recommended)").  The evaluation at the aether value `q₀`
+(`Φ(uud) ≈ −0.6149`, `Φ(udd) ≈ −0.8964`, `α = m_e·8G ≈ 3.7449`, model value
+`≈ 1.054 MeV`) and its comparison with the CODATA splitting are in
+`rem:neutron-proton-mass-splitting-comparison` (observations chapter).  The
+previous version of this file pinned those decimals as class fields
+(`NeutronProtonSplittingNumerics`) and proved `Δm = 3.7449 · 0.2815`; it is
+kept byte-identical in the Recycle Bin at
+`fsh-guts/retired-lean/measured-to-symbolic-2026-12-11/lean/QOU/LiftingDescent/neutron_proton_splitting.lean`
+(fsh-guts commit 7726067ad).
 
-The two `Φ` volumes (`Φ(uud) ≈ -0.6149`, `Φ(udd) ≈ -0.8964`, convention D) **are derived**:
-they are the canonical Hecke **traced-volume** of the quark orderings
-(uud = `[1,1,0]`, udd = `[1,0,0]`), `Φ(K) = Σᵢ log|V̂ᵢ(K)|` with
-`V̂ᵢ = z·M₁₀ + M₁₁` the transfer-matrix product over the quark crossings
-(`computations/level1-qvalues.py`, `HeckeRational.traced_volume`).  This has an
-exact closed form — `log` of a rational function of `q` and the Markov
-parameter `z`.  The pins below use the canonical convention-D parameter
-`z = q³/(q²+1)` at the proton `q₀` (owner ruling 2026-11-15: replace the
-convention-C values with convention D).  The audit's closed forms were written
-with the convention-C `z = 4993/10000` (rounded `√q/(q+1)`), which gave
-`Φ(uud) ≈ -0.8785`, `Φ(udd) ≈ -1.2261`, `Δm ≈ 1.3017`; those are kept only as a
-historical comparison.  The strand pairing is the all-pairs reading of
-`level1-qvalues.py` (each strand with every later strand).  Provenance + symbolic derivation:
-`docs/audits/2026-07-11-quark-volume-provenance.md`.  (This transfer-matrix
-`V̂ᵢ` is a *different* object from the `Φ_q` q-Pochhammer of
-`QOU.MathlibExt.QuantumDilogarithm`.)  They remain opaque
-`NeutronProtonSplittingContext` fields (§3b-cond) here only because the
-`traced_volume` construction is not yet ported to Lean
-(AGENTS.md anti-laundering rule).
+The main theorem was called `QOU.Torsion.neutron_proton_splitting`, the same
+name as a different theorem in `knots-particles-confinement/categorical-neutron.lean`.
+It is renamed `QOU.Torsion.neutron_proton_splitting_traced_volume`.
 
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/neutron-proton-splitting.md
+The traced volumes themselves (`Φ(K) = Σᵢ log|V̂ᵢ(K)|`, with the ring-level
+transfer-matrix closed forms in `QOU.MassTheory.PhysicsProofGapsClosure` §1)
+are not constructed here; `Φ(uud)`, `Φ(udd)` enter as variables.
+
+-- Ref: [leitner2026] mass-theory/neutron-proton-splitting.md
 -/
 
 namespace QOU.Torsion
 
-/-- Inputs for the neutron-proton splitting: the binding scale `α = m_e·8G`,
-    the proton/neutron quantum-dilogarithm volumes `Φ(uud)`, `Φ(udd)`, and
-    the physical masses `m_p`, `m_n`. -/
+section Ring
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- The model splitting `α · |Φ(udd) − Φ(uud)|` for a binding scale `α` and
+    quark-ordering volumes `Φ(uud)`, `Φ(udd)`. -/
+def splittingModel (α Φ_uud Φ_udd : R) : R :=
+  α * |Φ_udd - Φ_uud|
+
+/-- **Neutron-proton splitting from the traced volumes (symbolic).**
+    For any binding scale `α ≥ 0` and any volumes with `Φ(udd) ≤ Φ(uud)`
+    (the `dd` crossing carries more confinement energy), the model
+    splitting is `α · (Φ(uud) − Φ(udd))`, it is non-negative, and it is
+    strictly positive exactly when `α > 0` and the two volumes differ. -/
+theorem neutron_proton_splitting_traced_volume (α Φ_uud Φ_udd : R)
+    (hα : 0 ≤ α) (hΦ : Φ_udd ≤ Φ_uud) :
+    splittingModel α Φ_uud Φ_udd = α * (Φ_uud - Φ_udd) ∧
+    0 ≤ splittingModel α Φ_uud Φ_udd ∧
+    (0 < splittingModel α Φ_uud Φ_udd ↔ 0 < α ∧ Φ_udd ≠ Φ_uud) := by
+  have habs : |Φ_udd - Φ_uud| = Φ_uud - Φ_udd := by
+    rw [abs_sub_comm]; exact abs_of_nonneg (sub_nonneg.mpr hΦ)
+  have heq : splittingModel α Φ_uud Φ_udd = α * (Φ_uud - Φ_udd) := by
+    rw [splittingModel, habs]
+  refine ⟨heq, ?_, ?_⟩
+  · rw [heq]; exact mul_nonneg hα (sub_nonneg.mpr hΦ)
+  · rw [heq]
+    constructor
+    · intro h
+      have hd : 0 ≤ Φ_uud - Φ_udd := sub_nonneg.mpr hΦ
+      refine ⟨?_, ?_⟩
+      · rcases hα.lt_or_eq with h' | h'
+        · exact h'
+        · rw [← h', zero_mul] at h; exact absurd h (lt_irrefl 0)
+      · intro he; rw [he, sub_self, mul_zero] at h; exact absurd h (lt_irrefl 0)
+    · rintro ⟨hα', hne⟩
+      exact mul_pos hα' (sub_pos.mpr (lt_of_le_of_ne hΦ hne))
+
+omit [IsStrictOrderedRing R] in
+/-- The model splitting does not depend on the order of the two volumes. -/
+theorem splittingModel_symm (α Φ_uud Φ_udd : R) :
+    splittingModel α Φ_uud Φ_udd = splittingModel α Φ_udd Φ_uud := by
+  simp only [splittingModel, abs_sub_comm]
+
+end Ring
+
+/-- Inputs for the neutron-proton splitting: the binding scale `α`, the
+    proton/neutron quark-ordering volumes `Φ(uud)`, `Φ(udd)`, and the
+    physical masses `m_p`, `m_n`.  All are free; no value is pinned. -/
 class NeutronProtonSplittingContext where
-  /-- Binding scale `α = m_e · 8G`. -/
+  /-- Binding scale `α`. -/
   α : ℝ
-  /-- Quantum-dilogarithm volume of the proton (uud) braid. -/
+  /-- Traced volume of the proton (uud) ordering. -/
   Φ_uud : ℝ
-  /-- Quantum-dilogarithm volume of the neutron (udd) braid. -/
+  /-- Traced volume of the neutron (udd) ordering. -/
   Φ_udd : ℝ
-  /-- Proton rest mass (MeV). -/
+  /-- Proton rest mass. -/
   m_p : ℝ
-  /-- Neutron rest mass (MeV). -/
+  /-- Neutron rest mass. -/
   m_n : ℝ
 
-/-- The framework-predicted neutron-proton mass difference in MeV
-    (`α · |Φ(udd) − Φ(uud)|` per the manuscript). -/
-def predictedNeutronProtonSplitting [ctx : NeutronProtonSplittingContext] : ℝ :=
-  ctx.α * |ctx.Φ_udd - ctx.Φ_uud|
+/-- The framework-predicted neutron-proton mass difference
+    (`α · |Φ(udd) − Φ(uud)|`). -/
+noncomputable def predictedNeutronProtonSplitting [ctx : NeutronProtonSplittingContext] : ℝ :=
+  splittingModel ctx.α ctx.Φ_uud ctx.Φ_udd
 
-/-- **Corpus-pinned numerics** for the splitting (the `qou-octr` fix: give
-    the class the hypotheses the derivation needs).  Each pin is a genuine
-    *input* with provenance, not the conclusion:
-
-    - `α = 3.7449` — the binding scale `m_e·8G` (`m_e = 0.511 MeV`,
-      `G` Catalan's constant, `8G ≈ 7.3286`); same scale as the atomic
-      mass formula.
-    - `Φ(uud) = −0.6149`, `Φ(udd) = −0.8964` — the canonical Hecke
-      traced-volumes of the quark orderings; **derived** in the corpus
-      with exact closed forms (`log` of a rational function of `q`), see
-      `docs/audits/2026-07-11-quark-volume-provenance.md` and
-      `computations/level1-qvalues.py`, evaluated at convention D
-      (`z = q³/(q²+1)`, all-pairs reading).  Decimal pins at manuscript
-      precision (4 d.p.); porting the closed forms themselves to Lean is
-      the remaining formalization item.
-
-    From these three pins the value of the prediction below is *derived* by
-    arithmetic — the class does not carry the conclusion. -/
-class NeutronProtonSplittingNumerics extends NeutronProtonSplittingContext where
-  /-- Binding-scale pin `α = m_e·8G ≈ 3.7449` (provenance above). -/
-  α_val : α = 3.7449
-  /-- Proton (uud) traced-volume pin (provenance above). -/
-  Φ_uud_val : Φ_uud = -0.6149
-  /-- Neutron (udd) traced-volume pin (provenance above). -/
-  Φ_udd_val : Φ_udd = -0.8964
-
-/-- **Neutron-proton mass splitting** ([`rem:neutron-proton-splitting`]),
-    conditional on the corpus-pinned numerics — **sorry-free**.
-
-    The framework *prediction* is `α · |Φ(udd) − Φ(uud)|`
-    (`predictedNeutronProtonSplitting`); with the pinned values it equals
-    exactly `3.7449 · 0.2815 = 1.05418935` (MeV units).
-
-    This statement is model mathematics only.  The comparison with the
-    measured (CODATA) splitting is an empirical claim and lives in the
-    content block's comparison paragraph, not here (owner rule 2026-11-15:
-    no empirical values in formal statements).  An earlier version carried
-    a CODATA-tolerance conjunct, and before that an exact-equality conjunct
-    `m_n − m_p = α·|Φ(udd) − Φ(uud)|` that was refutable as written
-    (`neutron_proton_splitting_unconstrained_false` below). -/
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/neutron-proton-splitting.md
-theorem neutron_proton_splitting [cm : NeutronProtonSplittingNumerics] :
-    (predictedNeutronProtonSplitting = cm.α * |cm.Φ_udd - cm.Φ_uud|) ∧
-    (predictedNeutronProtonSplitting = (3.7449 : ℝ) * 0.2815) := by
-  constructor
-  · rfl
-  · unfold predictedNeutronProtonSplitting
-    rw [cm.α_val, cm.Φ_uud_val, cm.Φ_udd_val]
-    have h1 : (-0.8964 : ℝ) - (-0.6149) = -0.2815 := by norm_num
-    rw [h1, abs_neg, abs_of_pos (by norm_num : (0.2815 : ℝ) > 0)]
-
-/-- **The exact-equality form is refutable as written** — the base class
-    never relates the fields the conclusion names, so `∀ instances` admits
-    ones that simply disagree (and per §7ab the manuscript never claimed
-    exact equality of the measured splitting to the derived value in the
-    first place).  Kept as the documented evidence for why the resolving
-    theorem above states the prediction form instead
-    (bean qou-octr, criterion §10 `proof-unclosable-context-sorry`). -/
+/-- **The exact-equality form is refutable as written**: the context never
+    relates the masses to the volumes, so `∀ contexts` admits ones that
+    disagree.  Kept as the reason the remark states the model value and
+    puts the comparison with the measured splitting in a separate remark
+    (bean qou-octr). -/
 theorem neutron_proton_splitting_unconstrained_false :
     ¬ ∀ ctx : NeutronProtonSplittingContext,
         ctx.m_n - ctx.m_p = ctx.α * |ctx.Φ_udd - ctx.Φ_uud| := by

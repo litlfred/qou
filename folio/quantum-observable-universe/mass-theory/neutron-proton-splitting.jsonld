@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.neutron_proton_splitting",
+  "leanRef": "qou:QOU.Torsion.neutron_proton_splitting_traced_volume",
   "text": "neutron-proton-splitting.md",
   "provenance": "authored"
 }

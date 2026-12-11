@@ -38,11 +38,12 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): the AME field B_AME_MeV, err_ppb, ameRelativeResidual and the ten per-atom certificates with their norm_num MassIdentity theorems are removed; added categoricalMassInvariant, realisedBinding (with expansion, ν-linearity and non-negativity) and massIdentity_of_realisation over symbols. The per-atom predictions and the AME comparison moved to rem:atom-knot-mass-derivation-measured-comparison. The conjecture's lean ref atom_knot_mass_derivation is unchanged; it still proves only B_pred ≥ 0 (trivial once symbolic: a product of non-negatives); the identity M = ν[tr_M + tower + tr_M(C)] for the actual traces is not proved." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-twjt holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "refined-framing",
       date: "2026-12-07",
-      body: "`MassIdentity` is B_pred ≥ 0, derived in the conjecture class from B = m_e·M(𝔥) with m_e, M ≥ 0; the AME comparison is recorded data (`ameRelativeResidual`) with no bound.",
+      body: "`MassIdentity` is B_pred ≥ 0, derived in the conjecture class from B = m_e·M(𝔥) with m_e, M ≥ 0; the AME comparison is in rem:atom-knot-mass-derivation-measured-comparison (until 2026-12-11 it was recorded data `ameRelativeResidual` in Lean), with no bound.",
     },
     {
       kind: "status",

@@ -22,6 +22,7 @@ export default conjecture({
     "chirality",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): regimeSwitchedBinding takes the three evaluations as arbitrary functions, with dispatch theorems for every A in each regime and the boundary criterion (A-3)(A-4) = 0 iff 3 ≤ A ≤ 4. The AME values that stood in for the evaluations moved to rem:mass-formula-regime-switching-measured-comparison. Once symbolic the dispatch theorems are trivial (they unfold an if); the conjectured A-uniform evaluation is still not stated in Lean." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-dnoz." },
     {
       kind: "deprecated",

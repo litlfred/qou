@@ -23,6 +23,7 @@ export default conjecture({
     "algebraic-cauchy-limit-half-open",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"). The class BraneTowerZHabiro now states claim (1), Cauchy convergence in the z-Habiro topology, ring-first (q a unit, partial sums in R[z], P_n the z-Pochhammer); claim (2) is the separate class BraneTowerLevelSelection over symbolic projections, targets and tolerance. Neither has an instance: the True-valued recoversBinding and its global instance are removed. The AME values and the six witness comparisons moved to rem:brane-tower-z-habiro-measured-comparison; levelSelection_isEmpty_of_miss states the refutation symbolically (elementary once symbolic). The partial sums are a parameter, not constructed from the volumes." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj03 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "caveat",

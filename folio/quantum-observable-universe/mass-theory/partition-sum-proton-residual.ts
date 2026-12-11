@@ -30,6 +30,7 @@ export default conjecture({
     "gb-filtration",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): proton_tower_residual_frobenius now proves, for any residual Δ, scale m_e and unit b = [2]_q, that Δ = m_e(2 + 1/[2]_q) iff [2]_q·Δ = m_e(2[2]_q + 1), with the partition sum over λ ⊢ 3 defined (no longer a stub returning 0). The decimals, the 0.4 % tolerance and the neutron-side miss moved to rem:partition-sum-proton-residual-measured-comparison. Once symbolic the theorem is an elementary rewriting; the conjecture itself (audit verdict FALSE) is not asserted." },
     {
       kind: "deprecated",
       date: "2026-11-28",
