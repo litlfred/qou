@@ -3969,6 +3969,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
+  { id: "beggs-majid2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
@@ -4177,6 +4183,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baeyer1885" },
   { id: "huckel1931" },
   { id: "woodward-hoffmann1969" },
+  // 2026-12-10: trace monoids, prefix lattices and the causal site (prop:trace-prefix-causal-site, rem:trace-monoid-braid-words).
+  { id: "cartier-foata1969" },
+  { id: "mazurkiewicz1977" },
+  { id: "diekert-rozenberg1995" },
+  { id: "elrifai-morton1994" },
+  { id: "diekert1990" },
+  { id: "birkhoff1937" },
+  { id: "nielsen-plotkin-winskel1981" },
+  { id: "johnstone2002" },
   // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
   { id: "landau1975" },
 ];

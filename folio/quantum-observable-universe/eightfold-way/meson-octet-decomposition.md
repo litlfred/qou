@@ -1,7 +1,7 @@
 *The tensor product of the fundamental triplet and its conjugate
 splits canonically as $V \otimes V^* = \operatorname{im} c \oplus \ker e$,
 the image of coevaluation and the kernel of evaluation, of dimensions $1$
-and $8$: the flavor singlet and the :refterm[meson]{#categorical-meson} octet.
+and $8 = (\dim V)^2 - 1$ at $\dim V = 3$: the flavor singlet and the octet.
 That the octet is irreducible, so that the splitting is
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
 into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$

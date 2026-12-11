@@ -1,4 +1,5 @@
 import QOU.Core.Basic
+import QOU.Core.AetherParameterRing
 import QOU.Core.Glossary
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Functor.Basic
@@ -15,12 +16,17 @@ import Mathlib.Tactic
 /-!
 # QOU.AetherParameter
 
-The substrate parameter is the fibre coordinate q ∈ k× on the
-one-parameter family of interpolations between the full differential d
-and the vertical projection π_V ∘ d.  Categorically, it is the unique
-scalar such that d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d, with π_V = θ_A ∧ ι_ξ
-the contact projection, has output components π_H ∘ d_q = q⁻¹ π_H ∘ d
-and π_V ∘ d_q = π_V ∘ d.
+The aether parameter is a unit q of a commutative ring R indexing the
+one-parameter family of interpolations between a differential d and its
+vertical part π_V ∘ d, for ANY vertical splitting (an idempotent π_V on
+the target): d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d is the unique morphism with
+π_H ∘ d_q = q⁻¹ π_H ∘ d and π_V ∘ d_q = π_V ∘ d.  The ring-level content
+is `QOU.AetherParameterRing.aether_parameter_ring` (uniqueness, the
+fraction-free relation q d_q = π_H ∘ d + q π_V ∘ d, determination of q
+when π_H ∘ d is torsion-free, and d_q = d at q = 1).  The contact
+projection π_V = θ_A ∧ ι_ξ of a quantum observable universe is one
+vertical splitting (transcription level); the archimedean field below is
+the specialisation q ↦ q₀.
 
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
 Part of the formal proof chain. The parameter `q` is the canonical

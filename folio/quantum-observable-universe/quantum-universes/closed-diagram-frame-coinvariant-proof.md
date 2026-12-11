@@ -1,0 +1,5 @@
+The point is that a closure is itself a morphism of $\mathbf{C}$. The frame coaction must commute with it, which moves the coaction from $X$ onto the unit object, where the second hypothesis fixes it.
+
+Naturality of $\delta$ at the morphism $f \colon X \to \mathbf{1}$ is the square
+$$(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_{\mathbf{1}} \circ f.$$
+Substituting the unit coaction gives $(\eta_A \otimes \mathrm{id}_{\mathbf{1}}) \circ \lambda_{\mathbf{1}}^{-1} \circ f$. Naturality of the left unitor turns $\lambda_{\mathbf{1}}^{-1} \circ f$ into $(\mathrm{id}_{\mathbf{1}} \otimes f) \circ \lambda_X^{-1}$, and the interchange law combines $\eta_A \otimes \mathrm{id}_{\mathbf{1}}$ with $\mathrm{id}_{\mathbf{1}} \otimes f$ into $\eta_A \otimes f$. Nothing about the Hopf structure of $A$, its Haar integral or a ground ring is used; only the two hypotheses and monoidal coherence enter. The formal check is `closed_frame_coinvariant`, which rewrites with the naturality square, the hypothesis on $\delta_{\mathbf{1}}$ and Mathlib's `leftUnitor_inv_naturality`. It holds in any monoidal category. $\blacksquare$
