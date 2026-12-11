@@ -4,6 +4,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Algebra.Group.End
 
 
 /-!
@@ -149,5 +151,57 @@ theorem neutrino_energy_barrier (q : ℝ) (hq : 1 < q)
 -- Ref: [leitner2026] §6/box-braid-irreducibility
 noncomputable def BoxBraidIrreducibility : Prop :=
   T35.crossingNumber = 10
+
+/-! ## Combinatorial core of `prop:box-braid-irreducibility`
+
+What is proved below, from the braid words themselves: the standard word
+`(σ₀σ₁)⁵ ∈ B₃` has `10` letters and uses only the generators of `B₃`; its
+permutation is a single `3`-cycle, so its closure is a knot (one component), and
+likewise for the other standard presentation `(σ₀σ₁σ₂σ₃)³ ∈ B₅`, which has `12`
+letters; the smaller of the two counts is `10`.
+
+What rests on citation and is not formalised (Mathlib has no knot diagrams):
+that the closure is `T₃,₅`, that no diagram of `T₃,₅` has fewer than
+`min((m−1)n, (n−1)m) = 10` crossings [murasugi1996], and that no braid on fewer
+than `3` strands closes to it (Morton–Franks–Williams, [morton1986], [franks1987]).
+
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.md
+-/
+
+/-- The word `σ₀σ₁⋯σ_{m−2}` (generator indices). -/
+def stdGenWord (m : ℕ) : List ℕ := List.range (m - 1)
+
+/-- The standard torus-knot braid word `(σ₀σ₁⋯σ_{m−2})ⁿ ∈ B_m`. -/
+def torusWord (m n : ℕ) : List ℕ := (List.replicate n (stdGenWord m)).flatten
+
+/-- `(σ₀⋯σ_{m−2})ⁿ` has `(m − 1) n` letters, i.e. crossings. -/
+theorem torusWord_length (m n : ℕ) : (torusWord m n).length = (m - 1) * n := by
+  simp [torusWord, stdGenWord, List.length_flatten, Nat.mul_comm]
+
+/-- The permutation of the generator `σᵢ` in `S_k`: the transposition `(i, i+1)`. -/
+def genPerm (k i : ℕ) : Equiv.Perm (Fin k) :=
+  if h : i + 1 < k then Equiv.swap ⟨i, by omega⟩ ⟨i + 1, h⟩ else 1
+
+/-- The permutation of a positive braid word in `S_k`. -/
+def wordPerm (k : ℕ) (w : List ℕ) : Equiv.Perm (Fin k) := (w.map (genPerm k)).prod
+
+/-- **Combinatorial core.** `(σ₀σ₁)⁵` is the word `σ₀σ₁σ₀σ₁σ₀σ₁σ₀σ₁σ₀σ₁` on the
+    generators of `B₃`, with `10` letters; its permutation is transitive on the three
+    strands (the closure is a knot); the five-strand word `(σ₀σ₁σ₂σ₃)³` has `12`
+    letters and also closes to a knot; and `min(10, 12) = 10` is attained by the
+    three-strand word. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.md
+-- Ref: [murasugi1996] Murasugi, Knot Theory and Its Applications (1996)
+theorem T35_box_braid_combinatorial_core :
+    torusWord 3 5 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1] ∧
+    (∀ g ∈ torusWord 3 5, g + 1 < 3) ∧
+    (torusWord 3 5).length = 10 ∧
+    (torusWord 5 3).length = 12 ∧
+    min (torusWord 3 5).length (torusWord 5 3).length = (torusWord 3 5).length ∧
+    (∀ i : Fin 3, wordPerm 3 (torusWord 3 5) i ≠ i) ∧
+    (∀ i j : Fin 3, ∃ k : Fin 3, (wordPerm 3 (torusWord 3 5) ^ (k : ℕ)) i = j) ∧
+    (∀ i j : Fin 5, ∃ k : Fin 5, (wordPerm 5 (torusWord 5 3) ^ (k : ℕ)) i = j) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
 
 end QOU.Archimedean

@@ -73,19 +73,6 @@
     "limit-existence"
    ]
   },
-  "FluidDynamics/q_ns_block_heat_loss.lean": {
-   "blockLoss": [
-    "limit-existence"
-   ]
-  },
-  "FluidDynamics/q_ns_enstrophy_order_parameter.lean": {
-   "omega": [
-    "limit-existence"
-   ],
-   "qnsEnstrophy": [
-    "limit-existence"
-   ]
-  },
   "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
    "genFund": [
     "classical-choice"
@@ -133,11 +120,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BorelLaplace.lean": {
-   "borelSum": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/CechChernGoodCoverLift.lean": {
    "nullHomotopicRealLift": [
     "classical-choice"
@@ -146,11 +128,6 @@
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "Nuclear/C1ConnectionPoles.lean": {
-   "qThetaC": [
-    "limit-existence"
    ]
   },
   "Nuclear/PressureRadiusGrowth.lean": {
@@ -183,20 +160,6 @@
     "limit-existence"
    ],
    "fMinus1": [
-    "limit-existence"
-   ],
-   "g00": [
-    "limit-existence"
-   ],
-   "g01": [
-    "limit-existence"
-   ],
-   "thetaPrime": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
-   "phi": [
     "limit-existence"
    ]
   }
