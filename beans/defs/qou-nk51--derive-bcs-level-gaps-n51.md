@@ -1,0 +1,25 @@
+---
+# qou-nk51
+$schema: bean/1.0.0
+title: 'Derive the two-level BCS gaps 27/26 and 33/26 E_TD (named choice N51)'
+status: todo
+type: task
+priority: normal
+tags:
+    - n-table
+    - nuclear
+    - named-choice
+    - unstaffed
+parent: qou-nt00
+related: [qou-dn2m]
+created_at: 2026-12-11T14:45:00Z
+updated_at: 2026-12-11T14:45:00Z
+---
+
+Opened 2026-12-11 on the owner card (verbatim) *"Named choices, no number change"* and the owner's words in thread "Audit the production nuclear constants": *"try derive fitted"*, *"make sure tracked"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).
+
+The production arm reads the proton 2f7/2–1h9/2 and neutron 2g9/2–1i11/2 gaps above ²⁰⁸Pb at the chamber point (ω, C, D) = (400, 26, 10). (400, 27, 10) is equally admissible and unused, and this point has D/ω = 1/40, not N50's 11/500, so the arm uses two Nilsson points.
+
+**Task.** Replace the hand-picked chamber point by the arm's own (C_K(q₀), D_N) spectrum, so the gaps follow from N50 (or from its derivation). That makes N51 derived from N50. Literature: Mayer–Jensen 1955.
+
+**Rules.** No fitting; preregister; production change needs the owner's card. Effect today: WKB 1.003 vs 0.991 dex only.
