@@ -41,8 +41,13 @@ from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 try:
     import snappy
 except ImportError:
-    print("ERROR: snappy not installed. Run: pip install snappy", file=sys.stderr)
-    sys.exit(1)
+    # No hard exit: without SnapPy the hyperbolic entries are still checked
+    # against the substrate registry's closed-form / high-precision volumes
+    # (`substrate/knot_volumes.vol_at`), which are computed independently of
+    # the "expected" literals below. The non-hyperbolic entries are reported
+    # as unchecked, and NO witness is written: the cited witness records a
+    # SnapPy run, and a weaker run must not overwrite it.
+    snappy = None
 
 
 # 8·G from the substrate registry, as binary64: this registry compares in float.
@@ -199,17 +204,32 @@ MASS_ASSERTIONS = [
 
 
 def compute_volume(manifold_name: str) -> float:
-    """Compute hyperbolic volume of a knot/link complement via SnapPy."""
+    """Compute hyperbolic volume of a knot/link complement via SnapPy.
+
+    Without SnapPy, returns the substrate registry volume
+    (`knot_volumes.vol_at`) for a hyperbolic entry it knows, and None for one
+    it does not (the torus knots/links, whose volume 0 is not computed there).
+    A SnapPy failure on both the Manifold and the Link route now raises: it
+    used to return 0.0, which silently "passed" every expected-0 entry.
+    """
+    if snappy is None:
+        from knot_volumes import vol_at  # noqa: E402
+        try:
+            return float(vol_at(manifold_name))  # registry compares in float
+        except KeyError:
+            return None
     try:
         M = snappy.Manifold(manifold_name)
         return float(M.volume())
-    except Exception:
+    except Exception as e_manifold:
         # Some manifolds may need Link instead of Manifold
         try:
             M = snappy.Link(manifold_name)
             return float(M.complement().volume())
-        except Exception:
-            return 0.0
+        except Exception as e_link:
+            raise RuntimeError(
+                f"SnapPy could not build {manifold_name!r}: Manifold -> "
+                f"{e_manifold!r}; Link -> {e_link!r}") from e_link
 
 
 def main():
@@ -218,9 +238,14 @@ def main():
     all_passed = True
 
     # ── Knot volumes ──────────────────────────────────────────
+    unchecked = []
     for entry in KNOT_REGISTRY + LINK_REGISTRY:
         computed = compute_volume(entry["manifold"])
         expected = entry["expected"]
+        if computed is None:
+            unchecked.append(entry["name"])
+            print(f"  SKIP (needs SnapPy): {entry['name']}")
+            continue
         tol = entry["tolerance"]
         passed = abs(computed - expected) <= float(tol)  # _tol may return a str
 
@@ -279,6 +304,16 @@ def main():
         })
 
     duration_ms = int((time.monotonic() - start) * 1000)
+
+    if snappy is None:
+        print("\nSnapPy is not installed: hyperbolic volumes were checked "
+              "against the substrate registry (substrate/knot_volumes.py); "
+              f"{len(unchecked)} non-hyperbolic entries were NOT checked "
+              f"({', '.join(unchecked)}).")
+        print("Witness NOT written (the cited witness records a SnapPy run). "
+              "To re-stamp it: pip install snappy, then re-run.")
+        print(f"All checked passed: {all_passed} ({len(assertions)} assertions)")
+        sys.exit(0 if all_passed else 1)
 
     # ── Write witness ─────────────────────────────────────────
     witness = {
