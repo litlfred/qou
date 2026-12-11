@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) with [aether parameter](#def:aether-parameter) $q > 1$, generic (not a root of unity). Let $\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}$ denote the simple objects of $\mathbf{C}$ indexed by spin $j$, with vector-space dimension $2j + 1$ and categorical (quantum) dimension $\dim_q(V_j) = [2j+1]_q$. For indices $-j \leq m, n \leq j$, define the **matrix coefficient**
+Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) with [aether deformation parameter](#def:aether-parameter) $q > 1$, generic (not a root of unity). Let $\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}$ denote the simple objects of $\mathbf{C}$ indexed by spin $j$, with vector-space dimension $2j + 1$ and categorical (quantum) dimension $\dim_q(V_j) = [2j+1]_q$. For indices $-j \leq m, n \leq j$, define the **matrix coefficient**
 
 $$
   D^j_{mn}

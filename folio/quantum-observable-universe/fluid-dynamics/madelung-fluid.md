@@ -15,7 +15,7 @@ $$
 where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum pressure term in Madelung hydrodynamics. It is a scalar potential in the Euler equation, not the thermodynamic :refterm[quantum pressure]{#quantum-pressure} $P_q = -\partial F_q/\partial V_q$ of the information-theory chapter. Its discrete form is the discrete quantum pressure.
 
 **$|\psi|^2$ as fluid density; $q$ as :refterm[brane]{#brane} thickness.**
-The [aether parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. The prefactor of $Q_q$ is $\hbar_q^2/2$ with $\hbar_q = 1 - q^{-1}$. As $q \to 1$ it tends to $0$ and the Euler equation loses the $Q_q$ term; as $q \to \infty$ it increases to $1/2$. No relation between $Q_q$ and inertial mass is derived.
+The [aether deformation parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. The prefactor of $Q_q$ is $\hbar_q^2/2$ with $\hbar_q = 1 - q^{-1}$. As $q \to 1$ it tends to $0$ and the Euler equation loses the $Q_q$ term; as $q \to \infty$ it increases to $1/2$. No relation between $Q_q$ and inertial mass is derived.
 
 **The state $\psi = 0$.**
 At $\psi = 0$ the density is $\rho = 0$, the phase $S$ is undefined, and $Q_q$ is undefined because it divides by $\sqrt{\rho}$. The Madelung variables $(\rho, v)$ therefore do not cover $\psi = 0$, and the quantum potential assigns it no value. The discrete form requires the same: the discrete quantum pressure is defined only where the amplitude is nonzero.

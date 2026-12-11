@@ -1,6 +1,6 @@
 **Refuted as stated (2026-12-11).** With the second-row skein readout of [the transfer-matrix proposition](#prop:skein-polynomial-transfer-matrix), Form B is $4\ln q \cdot E_0/z$ and the ratio $\mathfrak{Q}_\beta^{\mathrm{A}}/\mathfrak{Q}_\beta^{\mathrm{B}}$ tends to $\tfrac14$ as $q \to 1$, not to $1$. The statement below is kept as it was conjectured; the refutation follows it. This is a scope-limited negative: it concerns this pair of normalisations, not the ingredients.
 
-*Let $\mathcal{B}_n$ be the canonical free-neutron braid word with single wrap $A = 1$. Let $q = q_0$ be the :refterm[aether parameter]{#aether-parameter} and $h := q - q^{-1}$. Define the Markov–Jones parameter as:*
+*Let $\mathcal{B}_n$ be the canonical free-neutron braid word with single wrap $A = 1$. Let $q = q_0$ be the :refterm[aether deformation parameter]{#aether-parameter} and $h := q - q^{-1}$. Define the Markov–Jones parameter as:*
 $$
   z \;:=\; \frac{q^{3}}{q^{2}+1} \;=\; \frac{q^{2}}{[2]_q}.
 $$

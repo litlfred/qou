@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over a Noetherian ring $R$ with :refterm[aether parameter]{#aether-parameter} $q$ and classical limit functor $\mathcal{L} : \mathbf{C}_q \to \mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **:defterm[classical limit obstruction]{#classical-limit-obstruction}** of the quantum universe is the Hochschild cohomology group
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over a Noetherian ring $R$ with :refterm[aether deformation parameter]{#aether-parameter} $q$ and classical limit functor $\mathcal{L} : \mathbf{C}_q \to \mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **:defterm[classical limit obstruction]{#classical-limit-obstruction}** of the quantum universe is the Hochschild cohomology group
 
 $$
 \mathrm{Obs}(\mathbf{C}, q \to 1)

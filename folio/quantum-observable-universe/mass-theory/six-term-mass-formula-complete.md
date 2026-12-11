@@ -1,4 +1,4 @@
-For a particle $\varrho$ with canonical braid word $T_w$ at :refterm[aether parameter]{#aether-parameter} $q_0$, the **six-term mass expression** $\mathfrak{m}_6(\varrho)$ is the sum of six terms:
+For a particle $\varrho$ with canonical braid word $T_w$ at :refterm[aether deformation parameter]{#aether-parameter} $q_0$, the **six-term mass expression** $\mathfrak{m}_6(\varrho)$ is the sum of six terms:
 
 $$
 \begin{aligned}

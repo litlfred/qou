@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, let $q \in R$ be an :refterm[aether parameter]{#aether-parameter} with $q - 1$ a unit, and let $c_q \in R$ be the causal-cone speed, $c_q\,(q - 1) = 1$ ([speed of light](#def:information-speed-of-light)). Let $m, v, \gamma \in R$ satisfy*
+*Let $R$ be a commutative ring, let $q \in R$ be an :refterm[aether deformation parameter]{#aether-parameter} with $q - 1$ a unit, and let $c_q \in R$ be the causal-cone speed, $c_q\,(q - 1) = 1$ ([speed of light](#def:information-speed-of-light)). Let $m, v, \gamma \in R$ satisfy*
 $$
   \gamma^2\,\bigl(c_q^2 - v^2\bigr) = c_q^2,
 $$

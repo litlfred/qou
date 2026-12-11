@@ -1637,6 +1637,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term (Field, q ne 0, [2]_q ne 0): integer-index [m]_q three-term recursion for all m, branching coherence y_(n+1-k,k)+y_(n-k,k+1)=y_(n-k,k) for all n,k, and the clearing identity making coherence equivalent to the recursion at m=n-2k."
+      },
+      {
+        "field_hash": {
+          "md": "df6acee458ca",
+          "ts": "01f88bfcc385"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.512Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2269,5 +2285,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:31:30.689Z"
+  "updated_at": "2026-12-11T18:31:17.512Z"
 }

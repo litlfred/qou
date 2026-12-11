@@ -1,4 +1,4 @@
-Let $K$ be a field, $q \in K^\times$ an [aether parameter](#def:aether-parameter) with $q^2 + 1$ invertible, and write $[2] = q + q^{-1}$ and $h = q - q^{-1}$. The **:defterm[hyperbolic coordinate]{#hyperbolic-coordinate}** of $q$ is
+Let $K$ be a field, $q \in K^\times$ an [aether deformation parameter](#def:aether-parameter) with $q^2 + 1$ invertible, and write $[2] = q + q^{-1}$ and $h = q - q^{-1}$. The **:defterm[hyperbolic coordinate]{#hyperbolic-coordinate}** of $q$ is
 
 $$
   o(q) = \frac{q^2 - 1}{q^2 + 1} = \frac{h}{[2]} .

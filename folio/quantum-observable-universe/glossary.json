@@ -78,7 +78,7 @@
       "slug": "aether-line-bundle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:aether-line-bundle",
       "kind": "definition",
       "lean": "qou:SubstrateLineBundle"
@@ -87,7 +87,7 @@
       "slug": "aether-parameter",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
       "lean": "qou:QOU.AetherParameterRing.aether_parameter_ring"
@@ -2085,7 +2085,7 @@
       "slug": "hyperbolic-coordinate",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:hyperbolic-coordinate-o",
       "kind": "definition",
       "lean": "qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate"

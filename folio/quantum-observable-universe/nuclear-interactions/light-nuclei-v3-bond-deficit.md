@@ -15,7 +15,7 @@ $$
 $$
 (the second equality when $4 \ne 0$ in $F$), with leading Taylor coefficients $\frac{3}{4} h^4 + \frac{13}{16} h^6$.
 
-**Evaluation at the input $q_0$.** The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed form in item 2, not part of the proposition, with no Lean. At $q = q_0$, the ratio $r_2$ at $h = q - q^{-1}$ and $z_D = q^3 / (q^2 + 1)$ satisfies $0 < r_2 < 1$ and
+**Evaluation at the input $q_0$.** The :refterm[aether deformation parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed form in item 2, not part of the proposition, with no Lean. At $q = q_0$, the ratio $r_2$ at $h = q - q^{-1}$ and $z_D = q^3 / (q^2 + 1)$ satisfies $0 < r_2 < 1$ and
 $$
 \frac{1501}{1000000} < 1 - r_2 < \frac{1504}{1000000}, \qquad \frac{1503}{1000000} < \frac{1 - r_2}{r_2} < \frac{1507}{1000000} < \frac{21}{10000}.
 $$

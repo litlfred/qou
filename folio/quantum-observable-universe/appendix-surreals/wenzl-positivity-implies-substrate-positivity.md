@@ -58,7 +58,7 @@ The criterion is sharp: outside these two regions, the categorical
 trace fails to be positive, and no $C^*$-completion of the underlying
 algebra makes $\mathrm{Rep}$ a $C^*$-tensor category.
 
-The QOU aether parameter $q_0 \approx 1.10998$ lies in the second
+The QOU aether deformation parameter $q_0 \approx 1.10998$ lies in the second
 region (real positive). Wenzl's criterion therefore applies, and
 $\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ is unitary. By the standard
 Müger / BKLR theory, *every* Frobenius algebra in a unitary

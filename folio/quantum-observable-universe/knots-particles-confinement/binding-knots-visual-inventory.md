@@ -55,7 +55,7 @@ In the preserved two-strand comparison ladder, the torus-knot family $T(2, 2k+1)
 
 ## Figure-eight $4_1$ --- the mass mechanism
 
-The figure-eight $4_1$ is the smallest hyperbolic knot ($\mathrm{Vol}(4_1) \approx 2.0299$, entering the Higgs Yukawa period-coupling relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_{q_0}^2$, evaluated as a $+211.21\;\mathrm{ppb}$ forward prediction at the proton-pinned aether parameter $q_0$ while the CAL-2 muon-ratio pin remains on hold). Its braid word is $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$. The alternating positive/negative crossings give amphichirality $4_1 \cong 4_1^{\,\text{mirror}}$ (invariance under $q \mapsto q^{-1}$). This property selects $4_1$ as the **Higgs / mass mechanism**.
+The figure-eight $4_1$ is the smallest hyperbolic knot ($\mathrm{Vol}(4_1) \approx 2.0299$, entering the Higgs Yukawa period-coupling relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_{q_0}^2$, evaluated as a $+211.21\;\mathrm{ppb}$ forward prediction at the proton-pinned aether deformation parameter $q_0$ while the CAL-2 muon-ratio pin remains on hold). Its braid word is $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$. The alternating positive/negative crossings give amphichirality $4_1 \cong 4_1^{\,\text{mirror}}$ (invariance under $q \mapsto q^{-1}$). This property selects $4_1$ as the **Higgs / mass mechanism**.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt]

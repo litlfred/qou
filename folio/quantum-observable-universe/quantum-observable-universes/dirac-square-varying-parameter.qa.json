@@ -34,8 +34,24 @@
         "reviewed_sha": "609757ca664406e4ccf11a00479457a3f145fb11",
         "evidence": "Re-review of item 6 (supersedes my 55a62788bb0 fail): statement now assumes iota A-linear (iota(q^-1 w) = q^-1 iota(w)) and iota o pi_H = 0; Lean twist_comp_contraction_central takes hH : (1 - piV) >> iota = 0 and hlin : LY >> iota = iota >> LZ, proves ((1 - piV) >> LY + piV) >> iota = iota, i.e. iota o (q^-1 pi_H + pi_V) = iota for varying q-hat; scalar twist_comp_contraction is its corollary. Items 1-5 unchanged (dirac_square_varying_parameter). T2DiracVaryingParameter.lean compiles lean-direct, rc=0, 0 sorry.",
         "notes": "Head 609757ca66. Retargeted base to main (parent #13361 merged); branch conflicts with main and needs a merge of main (not done here: depth-1 fetch rule leaves no merge base)."
+      },
+      {
+        "field_hash": {
+          "md": "20463390daf3",
+          "ts": "485334072c28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:18.442Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-11T05:05:18.970Z"
+  "updated_at": "2026-12-11T18:31:18.442Z"
 }

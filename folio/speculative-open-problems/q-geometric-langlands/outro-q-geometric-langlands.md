@@ -1,5 +1,5 @@
 This chapter proposes a single functorial picture in which the
-[aether parameter](quantum-observable-universe:def:aether-parameter) $q$ controls both the
+[aether deformation parameter](quantum-observable-universe:def:aether-parameter) $q$ controls both the
 categorical structure of $\mathbf{C}$ and the spectral distribution of
 its associated $L$-functions. The picture is not established. Its
 central statement is a conjecture; it is formulated with the

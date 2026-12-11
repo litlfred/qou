@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} = 1$, with deformation coordinate $s := \hbar_q = 1 - q^{-1}$ given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
+*Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} = 1$, with deformation coordinate $s := \hbar_q = 1 - q^{-1}$ given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether deformation parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
 
 $$
   B_1(q) := \begin{pmatrix} -q & 1 \\ 0 & 1 \end{pmatrix}, \qquad

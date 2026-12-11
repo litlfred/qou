@@ -39,7 +39,7 @@ export default paper({
     "compare with experiment.\n\n" +
     "This monograph asks whether matter and its interactions can be rebuilt from how " +
     "processes fit together, one after another and side by side, once ordinary symmetry " +
-    "is bent by a single number, the aether parameter $q$.  A quantum observable universe " +
+    "is bent by a single number, the aether deformation parameter $q$.  A quantum observable universe " +
     "is a rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius--Hopf " +
     "object $A \\in \\mathbf{C}$ (the aether, shared by every observer), and a " +
     "transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that " +

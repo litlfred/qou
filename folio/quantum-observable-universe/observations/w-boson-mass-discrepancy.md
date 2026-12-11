@@ -67,7 +67,7 @@ See [Table 4](#tbl:w-boson-mass-discrepancy-table4-data).
 
 ## Inferred $\delta q$ per experiment
 
-The backward-inferred $\delta q$ restates the mass deviations in units of the aether parameter.
+The backward-inferred $\delta q$ restates the mass deviations in units of the aether deformation parameter.
 
 See [Table 5](#tbl:w-boson-mass-discrepancy-table5-data).
 See [Table 6](#tbl:w-boson-mass-discrepancy-table6-data).

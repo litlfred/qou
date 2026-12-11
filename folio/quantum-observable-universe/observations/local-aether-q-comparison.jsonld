@@ -12,7 +12,7 @@
   ],
   "label": "rem:local-aether-q-comparison",
   "kind": "remark",
-  "title": "Comparison of the local aether parameter with measurement",
+  "title": "Comparison of the local aether deformation parameter with measurement",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-local-aether-q"
   ],

@@ -1617,8 +1617,25 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "gamma-gamma-two-nucleon-tower-vertex.lean gamma_gamma_two_nucleon_tower_vertex_complete matches Items 1-4 of statement and proof including word-level writhe homomorphism, C(N+1,2) component-pair sum, cabled word Sigma_1^c writhe bounds, staircase telescoping, tr_{H_3}(V) = z^2 - hz, and both H_12->H_6 and H_12->H_3 Ocneanu factorisations (0 sorry).",
         "notes": "Bundled Items 1-4 into gamma_gamma_two_nucleon_tower_vertex_complete, aligned .md:32 with proof/Lean hypotheses, and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "94e0d5ae5560",
+          "ts": "87025536ab5e",
+          "lean": "3f3bce098a3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.974Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-10T06:01:03.051Z"
+  "updated_at": "2026-12-11T18:31:17.974Z"
 }

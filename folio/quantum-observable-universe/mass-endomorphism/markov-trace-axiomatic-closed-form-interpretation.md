@@ -17,7 +17,7 @@ whose denominator is not $12 q^{10}$, so it is not $p(q)/(12 q^{10})$. Nor is it
 
 ## Evaluation at $q_0$ and the comparison with measurement
 
-Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the closed form and evaluating at the aether parameter $q_0$ gives
+Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the closed form and evaluating at the aether deformation parameter $q_0$ gives
 
 $$
   \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q_0) \;\approx\; 1.884319\,467.

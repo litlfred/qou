@@ -8,7 +8,7 @@ but the next section makes it concrete by instantiating the
 correspondence as $q$-opers.
 
 The section opens with the Definition: $q$-Langlands dual group, the deformation
-of the classical dual that carries the [aether parameter](quantum-observable-universe:def:aether-parameter) on the
+of the classical dual that carries the [aether deformation parameter](quantum-observable-universe:def:aether-parameter) on the
 spectral side. The Conjecture: $q$-Geometric Langlands correspondence
 then states the equivalence itself — between $q$-$\mathcal{D}$-modules
 on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on

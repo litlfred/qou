@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universe](#def:quantum-observable-universe)) with [aether parameter](#def:aether-parameter):
+Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universe](#def:quantum-observable-universe)) with [aether deformation parameter](#def:aether-parameter):
 
 1. *Two-stage projective threshold matching.* For any unified inverse coupling $u_U \in R$, ultraviolet and infrared one-loop slope pairs $(b_{1,\mathrm{UV}}, b_{2,\mathrm{UV}}), (b_{1,\mathrm{IR}}, b_{2,\mathrm{IR}}) \in R^2$, and logarithmic intervals $L_{\mathrm{UV}}, L_{\mathrm{IR}} \in R$, define the evolved couplings $u_i := u_U + b_{i,\mathrm{UV}} L_{\mathrm{UV}} + b_{i,\mathrm{IR}} L_{\mathrm{IR}}$ ($i \in \{1, 2\}$) and the projective Weinberg numerator and denominator $\mathcal{N}_W := 3 u_2$, $\mathcal{D}_W := 5 u_1 + 3 u_2$ \cite{amaldi-deboer-furstenau1991}. Then
 $$

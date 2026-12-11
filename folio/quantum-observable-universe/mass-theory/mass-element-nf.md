@@ -26,7 +26,7 @@ $$
 
 *so the transient part has zero $\gamma$ coefficient, and $\Phi_{\mathrm{mass}}(\beta) = a_0\,\gamma + \Phi^{\mathrm{trans}}(\beta)$.*
 
-For the particles evaluated below the three transient coefficients are positive, $a_1, a_3, a_5 > 0$, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether parameter, not part of the proposition.
+For the particles evaluated below the three transient coefficients are positive, $a_1, a_3, a_5 > 0$, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether deformation parameter, not part of the proposition.
 
 ## Vanishing of $\gamma$ (photon masslessness)
 

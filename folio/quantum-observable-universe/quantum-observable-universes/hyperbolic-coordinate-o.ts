@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:hyperbolic-coordinate-o",
-  title: "The hyperbolic coordinate $o$ of the aether parameter",
+  title: "The hyperbolic coordinate $o$ of the aether deformation parameter",
   lean: { ref: "qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate" },
   uses: ["def:aether-parameter", "prop:aether-parameter-formal-group"],
   defines: ["hyperbolic-coordinate"],

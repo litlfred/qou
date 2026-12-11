@@ -29,6 +29,6 @@ $$
 
 This is a rational function of $q$ with rational coefficients ([closed form](#prop:trm-hopf-sigma1-sq-closed-form)). Normalising for the number of strands and the writhe turns it into a link invariant, $q^{-1} + q^{-5}$, the standard Jones value of the positive Hopf link. Setting $q = 1$ makes $\sigma_1^2 = 1$, and the trace returns $1$, the value of the trivial braid: the deformation $q \neq 1$ is what lets the trace see the linking.
 
-**4. A number.** Only now is a value of $q$ substituted. At the aether parameter $q_0 \approx 1.10997858$, fixed by the proton pin ([the aether parameter](#prose:intro-aether-parameter)), the trace is $\mathrm{tr}_M(\sigma_1^2) = 1.128088744114\ldots$ and the Hopf invariant is $q_0^{-1} + q_0^{-5} = 1.494426868007\ldots$.
+**4. A number.** Only now is a value of $q$ substituted. At the aether deformation parameter $q_0 \approx 1.10997858$, fixed by the proton pin ([the aether deformation parameter](#prose:intro-aether-parameter)), the trace is $\mathrm{tr}_M(\sigma_1^2) = 1.128088744114\ldots$ and the Hopf invariant is $q_0^{-1} + q_0^{-5} = 1.494426868007\ldots$.
 
 Every result in the paper follows this pattern with longer words and more strands. The algebra stays exact in $\mathbb{Q}(q)$, and $q_0$ enters only at the end.

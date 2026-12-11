@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-08T23:50:01.024Z",
         "reviewed_sha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
         "evidence": "Verified 1-to-1 correspondence between Items 1-2 of thm:muon-n5-connector-and-frechet (and prf:muon-n5-connector-and-frechet) and QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package (Stage T0 Artin B_3 conjugation + Stage T2 [CommRing R] DualJet Frechet Jacobian, 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "4e2ff5e9fff8",
+          "ts": "e554d54edfec",
+          "lean": "59ec8e86588b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.805Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-08T23:50:01.024Z"
+  "updated_at": "2026-12-11T18:31:17.805Z"
 }

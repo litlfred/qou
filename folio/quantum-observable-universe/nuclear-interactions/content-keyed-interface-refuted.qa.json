@@ -1579,8 +1579,24 @@
         "reviewed_at": "2026-12-08T00:18:12.188Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:379 content_keyed_interface_refuted states exactly the fibre argument of the proof (content : Channel -> Content, B : Content -> R over an ordered field, same content, 0 < B on triplet, B <= 0 on singlet -> False); only signs used, as in the narrative. Finding (not drift): measured values 2.224566 MeV / -0.066 MeV appear in the statement .md:8,:41, and the archimedean boilerplate (.md 'numerical evaluation at q_0') is inapplicable to an ordered-field argument."
+      },
+      {
+        "field_hash": {
+          "md": "4822c2b8abd9",
+          "ts": "b9fe8bef64fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.919Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:12.188Z"
+  "updated_at": "2026-12-11T18:31:17.919Z"
 }

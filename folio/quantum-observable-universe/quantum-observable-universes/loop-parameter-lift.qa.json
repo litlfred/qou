@@ -16,6 +16,22 @@
         "reviewed_at": "2026-12-11T00:31:01.298Z",
         "reviewed_sha": "8fec1fea7777c2abbd4efc9c187b6f9998585c7f",
         "notes": "Items 1-4 match loop_parameter_lift over CommRing S with q*q + d*q + 1 = 0: q*(-(q+d)) = 1; (2q+d)^2 = d^2-4; IsUnit(d^2-4) → ∀δ ∃! η, IsLoopRoot (d+δε) (q+ηε) in DualNumber S; 2q+d = 0 → any lift forces δ = 0. isLoopRoot_iff gives the coordinatewise Newton condition (2q+d)η + qδ = 0, as in the proof. Compiled v4.24.0; axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "e96684e5315f",
+          "ts": "1e617602e7aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:18.472Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "proof-substantive": [
@@ -36,5 +52,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T00:31:04.192Z"
+  "updated_at": "2026-12-11T18:31:18.472Z"
 }

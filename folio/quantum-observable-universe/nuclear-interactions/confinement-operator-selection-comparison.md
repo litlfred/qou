@@ -1,6 +1,6 @@
-These evaluations at the aether parameter illustrate, but do not enter, [the selection of the confinement operator](#prop:confinement-operator-selection).
+These evaluations at the aether deformation parameter illustrate, but do not enter, [the selection of the confinement operator](#prop:confinement-operator-selection).
 
-At the aether parameter $q_0$, in $H_3(q_0)$, the unconfined proton quarks $(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ yield the product of typed crossing elements:
+At the aether deformation parameter $q_0$, in $H_3(q_0)$, the unconfined proton quarks $(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ yield the product of typed crossing elements:
 
 $$
   \mathrm{NF}(\sigma_0 \cdot (\sigma_0 - \tfrac{1}{2}h_{\mathrm{A}}) \cdot (\sigma_1 - \tfrac{1}{2}h_{\mathrm{A}}))

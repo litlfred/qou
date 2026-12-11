@@ -1,7 +1,7 @@
 import QOU.Core.QExtDerivUniversal
 
 /-!
-# The aether parameter at ring level
+# The aether deformation parameter at ring level
 
 Serves `def:aether-parameter`. Over a commutative ring `R`, in an `R`-linear category, take a
 morphism `d : X ⟶ Y` (a differential) and a **vertical splitting** of its target: an idempotent
@@ -67,7 +67,7 @@ theorem q_eq_of_qinv_eq {q₁ q₂ qinv₁ qinv₂ : R} (h₁ : q₁ * qinv₁ =
 theorem dq_qinv_one (d : X ⟶ Y) (πV : Y ⟶ Y) : dq (1 : R) d πV = d := by
   simp [dq]
 
-/-- **The aether parameter at ring level** (`def:aether-parameter`). For a vertical splitting
+/-- **The aether deformation parameter at ring level** (`def:aether-parameter`). For a vertical splitting
 `π_V` (an idempotent) of the target of `d` and a unit `q`:
 1. `d_q` is the unique morphism scaling the horizontal component by `q⁻¹` and fixing the vertical
    one;

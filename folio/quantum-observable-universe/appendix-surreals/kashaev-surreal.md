@@ -181,7 +181,7 @@ statement remains open, exactly as for the classical volume
 conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
-rather than a conjectural limit. The aether parameter $q_0$ is pinned
+rather than a conjectural limit. The aether deformation parameter $q_0$ is pinned
 by the proton anchor (CAL-2); the earlier muon anchor
 $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
 is superseded and is not used here.

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:hausdorff-dimension-recurrence-table1-data",
   "kind": "table",
-  "title": "Deformed Hausdorff dimension $d_{H,q}$ across regimes of the aether parameter $q$",
+  "title": "Deformed Hausdorff dimension $d_{H,q}$ across regimes of the aether deformation parameter $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hausdorff-dimension-recurrence"
   ],

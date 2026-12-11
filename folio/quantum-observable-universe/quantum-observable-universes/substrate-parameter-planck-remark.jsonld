@@ -12,7 +12,7 @@
   ],
   "label": "rem:aether-parameter-planck-remark",
   "kind": "remark",
-  "title": "The aether parameter as a measure of non-commutativity",
+  "title": "The aether deformation parameter as a measure of non-commutativity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter-planck"
   ],

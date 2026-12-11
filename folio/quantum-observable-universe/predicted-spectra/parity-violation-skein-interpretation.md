@@ -1,6 +1,6 @@
 The physical reading of the proposition is that parity is violated by the weak interaction if and only if $q \neq 1$. Beta decay is a crossing change ([beta decay](#def:beta-decay-skein)), and its amplitudes are computed with the Skein relation. For $q \neq 1$ the relation distinguishes a crossing from its mirror image, so the amplitudes it assigns to a chiral nuclear link and to its mirror image need not agree.
 
-The Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ breaks the symmetry between positive and negative crossings. At $q = 1$, $\sigma^2 = 1$. Parity is conserved. At the :refterm[aether parameter]{#aether-parameter} $q_0$, the relation becomes $\sigma^2 = 0.209\,\sigma + 1$. The $0.209\,\sigma$ term distinguishes positive from negative crossings. This violates parity.
+The Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ breaks the symmetry between positive and negative crossings. At $q = 1$, $\sigma^2 = 1$. Parity is conserved. At the :refterm[aether deformation parameter]{#aether-parameter} $q_0$, the relation becomes $\sigma^2 = 0.209\,\sigma + 1$. The $0.209\,\sigma$ term distinguishes positive from negative crossings. This violates parity.
 
 The Hecke deformation parameter controls the degree of parity violation:
 

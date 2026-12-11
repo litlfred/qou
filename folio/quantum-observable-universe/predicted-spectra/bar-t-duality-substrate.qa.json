@@ -1171,6 +1171,23 @@
         "reviewed_at": "2026-12-07T18:40:34.793Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New sorry-free theorem QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes in bar-t-duality-substrate.lean (ordered field K): zOf s^-1 = -zOf s, r(z)=0 iff z=-1, r(-z)=0 iff z=1, p(z)>0, -4p^3-27r^2<0; plus zOf_eq_neg_one_iff (z=-1 iff s^2+s-1=0) and weierR_factor. Matches proof steps (1) and (3) in the z variable. Not formal: the j=1728 evaluation and the band-maximality sentence. Requires lean.ref repoint from bar_t_duality_substrate."
+      },
+      {
+        "field_hash": {
+          "md": "38e2f647500a",
+          "ts": "dac235418b3a",
+          "lean": "9650d121f1d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:18.176Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2337,6 +2354,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:34.793Z",
+  "updated_at": "2026-12-11T18:31:18.176Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

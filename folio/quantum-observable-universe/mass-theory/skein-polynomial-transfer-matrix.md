@@ -1,4 +1,4 @@
-The :refterm[aether parameter]{#aether-parameter} $q$ acts as the variable of the nuclear Skein polynomial. The :refterm[transfer matrix]{#transfer-matrix-operator} product computes this polynomial in factored form without expansion.
+The :refterm[aether deformation parameter]{#aether-parameter} $q$ acts as the variable of the nuclear Skein polynomial. The :refterm[transfer matrix]{#transfer-matrix-operator} product computes this polynomial in factored form without expansion.
 
 *Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus} with $A = Z + N$ nucleons, presented as in the [factorization theorem](#thm:markov-trace-factorization): $\mathcal{N} = X_0 X_1 \cdots X_{A-2}$, where $X_i$ is a product of $k_i = A - i - 1$ crossing factors $c_j\,\sigma_i + d_j$ ($j = i+1, \dots, A-1$), one for each nucleon pair, with $c_j = 1$ and $d_j \in \{0,\, -h,\, -\tfrac12 h\}$ for the $\mathfrak{p}$-$\mathfrak{p}$, $\mathfrak{n}$-$\mathfrak{n}$ and mixed pairs, $h = q - q^{-1}$. Let*
 

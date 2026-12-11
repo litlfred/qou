@@ -1,4 +1,4 @@
-**Question.** What closed form does the [gravitational constant](#def:gravitational-constant) $G_q$ take in terms of the :refterm[aether parameter]{#aether-parameter} $q$, and what does its value in Planck units say?
+**Question.** What closed form does the [gravitational constant](#def:gravitational-constant) $G_q$ take in terms of the :refterm[aether deformation parameter]{#aether-parameter} $q$, and what does its value in Planck units say?
 
 **Closed $q$-rational form.**
 
@@ -46,7 +46,7 @@ These are rational functions of $q$ alone.
 
 **Relation to Newton's constant.** No field equation in this paper carries $G_q$, so nothing here identifies $G_q$ with Newton's constant. The coupling that would do so is the subject of [the gravitational-coupling conjecture](#conj:gravitational-coupling-fefferman). The universal-residue prefactor $\alpha = m_e \cdot 8\,G$ of [the gravity spectral prefactor](#conj:gravity-spectral-prefactor) concerns Catalan's constant, not $G_q$.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall and uses numerical evaluation at the aether parameter $q_0$. In SI units, Newton's constant $G_{\mathrm{Newton}} \approx 6.674 \times 10^{-11}\, \mathrm{m^3\, kg^{-1}\, s^{-2}}$ sets the Planck length, mass and time through $\ell_P = \sqrt{\hbar G / c^3}$, $m_P = \sqrt{\hbar c / G}$ and $t_P = \sqrt{\hbar G / c^5}$. It enters only as an empirical unit chart (stratified length and distance scales). The measured dimensionless ratio $m_P/m_e \approx 2.4 \times 10^{22}$ is not derived in this paper. At $q_0$ the algebraic Planck mass is $m_P = (q_0-1)^2/q_0^{3/2} \approx 0.0104$ in the algebraic units above; relating that unit to the electron mass is the open question, not a result.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall and uses numerical evaluation at the aether deformation parameter $q_0$. In SI units, Newton's constant $G_{\mathrm{Newton}} \approx 6.674 \times 10^{-11}\, \mathrm{m^3\, kg^{-1}\, s^{-2}}$ sets the Planck length, mass and time through $\ell_P = \sqrt{\hbar G / c^3}$, $m_P = \sqrt{\hbar c / G}$ and $t_P = \sqrt{\hbar G / c^5}$. It enters only as an empirical unit chart (stratified length and distance scales). The measured dimensionless ratio $m_P/m_e \approx 2.4 \times 10^{22}$ is not derived in this paper. At $q_0$ the algebraic Planck mass is $m_P = (q_0-1)^2/q_0^{3/2} \approx 0.0104$ in the algebraic units above; relating that unit to the electron mass is the open question, not a result.
 
 **Summary.**
 

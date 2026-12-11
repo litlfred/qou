@@ -1585,6 +1585,23 @@
         "reviewed_at": "2026-12-07T23:55:41.495Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "surreal_squeeze_nonarchimedean: for any ordered field F with strictly monotone ι: R->F and positive infinitesimal ε (ε < ι r for all r>0), ε^3 < (ι δ)^2 ε^-1 for every real δ>0. Faithful generalisation of the R(ε) statement; library proof reduces to ε^4 < δ^2 exactly as the narrative does. Sorry-free, standard axioms. Note: the sibling surreal-squeeze.lean declares the same fully-qualified name (same statement), so lean.ref is ambiguous between two files."
+      },
+      {
+        "field_hash": {
+          "md": "a7f3be0a0a5a",
+          "ts": "2a3b681d2c36",
+          "lean": "34cbb80b1616"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:17.121Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ],
     "proof-no-axiom-growth": [
@@ -3059,6 +3076,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:55:41.495Z",
+  "updated_at": "2026-12-11T18:31:17.121Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

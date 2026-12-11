@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$ and Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)).
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether deformation parameter]{#aether-parameter} $q$ and Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)).
 
 The **invariant Hom-group** of an object $E_q \in \mathrm{Ob}(\mathbf{C})$ whose fibre-functor image is $\tau(E_q) = H^1(\mathcal{E}_q, \mathbb{Z})$ is
 

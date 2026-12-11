@@ -18,8 +18,24 @@
         "reviewed_at": "2026-12-07T23:53:14.074Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "notes": "Compared the displayed identity hbar_{qq'} = hbar_q + hbar_{q'} - hbar_q hbar_{q'} for units of a field with QOU.PhotonDiscussionChecks.hbar_mul (Transcendental/StandardModel/PhotonDiscussionChecks.lean:66): 1 - (q*q')^-1 = (1-q^-1)+(1-q'^-1)-(1-q^-1)(1-q'^-1) over any Field K, proved by mul_inv; ring, sorry-free (slightly more general: no unit hypothesis needed). Narrative proof (1-hbar multiplicative, expand) is the Lean argument. Notes: the trailing logarithm clause -log(1-hbar_q)=log q is not formalised (immediate from 1-hbar_q=q^-1); the decl is algebraic yet sits in a Transcendental module; uses field inverse rather than ring-first form. Proof is terse."
+      },
+      {
+        "field_hash": {
+          "md": "82577d0a2d73",
+          "ts": "44465b8ed41e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:31:18.390Z",
+        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
+        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
+        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:53:14.074Z"
+  "updated_at": "2026-12-11T18:31:18.390Z"
 }

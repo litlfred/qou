@@ -13,6 +13,6 @@ $$
 $$
 The coefficient $3/4$ is forced by the identity.
 
-The :refterm[aether parameter]{#aether-parameter} $q_0$ is pinned by the proton anchor (CAL-2), not through $\mathrm{Vol}(4_1)$; the earlier muon anchor that fixed $q_0$ through $\mathrm{Vol}(4_1)$ is superseded. The weight $J_{4_1}$ is evaluated at that $q_0$.
+The :refterm[aether deformation parameter]{#aether-parameter} $q_0$ is pinned by the proton anchor (CAL-2), not through $\mathrm{Vol}(4_1)$; the earlier muon anchor that fixed $q_0$ through $\mathrm{Vol}(4_1)$ is superseded. The weight $J_{4_1}$ is evaluated at that $q_0$.
 
 The conjecture requires the interacting-mode mode-sum. The $1/d^6$ power is an expectation, not a derivation. The absolute magnitude is suppressed by $\sim \alpha \lambda_C/d$, below current precision. Falsification requires showing the first non-vanishing aether correction is not weighted by $J_{4_1}$.

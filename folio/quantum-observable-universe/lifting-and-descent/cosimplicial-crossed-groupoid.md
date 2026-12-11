@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with recursive brane tower $\{A_n\}_{n \geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and :refterm[aether parameter]{#aether-parameter} $q$. Equip the levels with the Yekutieli triples $(x^{(n)}, g^{(n)}, a^{(n)})$ ([Yekutieli triple](#def:yekutieli-triple)), and define coface and codegeneracy maps as in items 1 and 2 below. Assume that these maps satisfy the [cosimplicial identities](#def:ccg-cosimplicial-identities). Then the assignment
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with recursive brane tower $\{A_n\}_{n \geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and :refterm[aether deformation parameter]{#aether-parameter} $q$. Equip the levels with the Yekutieli triples $(x^{(n)}, g^{(n)}, a^{(n)})$ ([Yekutieli triple](#def:yekutieli-triple)), and define coface and codegeneracy maps as in items 1 and 2 below. Assume that these maps satisfy the [cosimplicial identities](#def:ccg-cosimplicial-identities). Then the assignment
 
 $$
   [n]  \longmapsto  \mathfrak{G}_n

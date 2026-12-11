@@ -15,7 +15,7 @@ import { chapter, section } from "../../schema/builders";
  *                                Heisenberg, Wigner, Leibniz, Noether).
  *   0.3  Chapter overview      — chapter-by-chapter walkthrough.
  *   0.4  For physicists        — the accuracy dashboard (moved from the
- *                                authors' note, owner 2026-12-03), the aether parameter, state space and knots,
+ *                                authors' note, owner 2026-12-03), the aether deformation parameter, state space and knots,
  *                                from structure to numbers, mathematics and
  *                                measurement, the 26-parameter SM table, the
  *                                two-photon hadron and Eightfold tables, then

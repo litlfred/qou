@@ -66,7 +66,7 @@ theorem lightcone_gt_barEven {F : Type*} [CommRing F] [LinearOrder F] [IsStrictO
 /-- **Conjecture (no instance).** The cell coefficient `c` is the holonomy of the unknot's
 meridian steps in the exceptional divisor, and that step count is two. -/
 class CellFibreSteps (R : Type*) [CommRing R] where
-  /-- the aether parameter -/
+  /-- the aether deformation parameter -/
   q : R
   q_ne : IsUnit q
   /-- number of meridian steps the nucleon's unknot takes inside the divisor -/
