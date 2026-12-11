@@ -1222,6 +1222,7 @@ import QOU.Core.SurfaceExponentChainAlgebra
 import QOU.Core.SurfaceLawTower
 import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
 import QOU.Core.SymmetricRunTailRealAlgebra
+import QOU.Core.TLBratteliWalkWeights
 import QOU.Core.TarskiSign
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaev
@@ -3376,6 +3377,7 @@ import QOU.Transcendental.Observations.QVolumeCarrier
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
+import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth
