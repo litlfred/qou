@@ -112,3 +112,9 @@ Energy E(s) = -c x (h-weights of S-polynomial reductions) for the H2 word at str
 - Leading-branch count L = 5, 4, 4 (s = 0, 1, 2), atoms 0; top h-degree the same; all-branch count 21, 14, 11.
 - T0 (well at the corpus ordering s = 1): FAIL for all three weightings. The h-weight grows as the protons come together, so the curve has no minimum and no repulsive wall; Delta is not read (formally −1/8, −1/7).
 - Reading: S-polynomial weights behave like attraction only. The wall has to come from a term with the opposite sign (the inter-nuclear crossing p1p2 carries d = 0 in the corpus table, so it adds no h-weight).
+
+## Addendum K: R19, vibrational quantum defect test of R15 (preregistered, Carl tap 20:48Z; method jelassi2025)
+delta(v) = v_D - v - sqrt(D0_obs(v)/(omega x)) for the R15 Morse ladder (Wang omega, QOU depth), Komasa levels v = 0..6.
+- H2: delta from −0.453 to −0.186, spread 0.268 (rule < 0.10) FAIL; slope +0.044 per quantum, rising faster at high v.
+- D2: spread 0.199 FAIL; slope +0.033.
+- So R15 passes the one-number tests (x within 5 %) but its level spacing does not track the measured ladder level by level: the drift is the ~4.5 % omega error from the Wang curvature compounding plus a non-Morse shape at higher v. Information with Wang D_e in R19-output.txt.
