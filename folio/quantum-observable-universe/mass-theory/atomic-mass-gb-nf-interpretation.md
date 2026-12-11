@@ -96,7 +96,7 @@ the nucleon-mass anchors $m_{\mathfrak{p}}$ and $m_{\mathfrak{n}}$ from $H_3(q_0
 Once these anchors become categorically self-determined, the
 constituent decomposition plus binding correction recovers atomic
 mass ratios to sub-percent across the full $A = 1..20$ range
-([Wedderburn mass](#thm:wedderburn-mass-formula)). The definitive
+([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)). The definitive
 resolution is the **muon-anchored Hecke energy** identity:
 $m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)$, which fixes the
 nucleon-mass ratio $m_{\mathfrak{p}}/m_e$ natively (through the muon ratio
