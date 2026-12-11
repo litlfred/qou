@@ -1022,6 +1022,10 @@ def main() -> int:
             ua = am ** (-one / three)
             ec_val = ec_fn(zi, ai, r0_pi_fm)
             d_iso = abs(ni - zi)
+            # Symmetry term 2 a_kin/(1+kappa A^-1/3) D(D+2)/A = a_kin/(1+...)[D^2 + D(D+4)]/A, D = |N-Z|.
+            # D^2 half: derived kinetic a_kin D^2/A, a_kin = eps_F/3 at r0^FCC (#13387;
+            # QOU/Nuclear/PauliKineticSymmetryShape.lean). D(D+4) = 4T(T+2) half: shape and coefficient
+            # Reading (virial), not derived (owner card 2026-12-11; label only, arithmetic unchanged).
             e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)
             b2_eff, th2_sq, b4_eff = beta2_beta4_eff(zi, ni, use_ln)
 
@@ -1063,6 +1067,7 @@ def main() -> int:
             aa = za + na
             am = mp.mpf(aa)
             ua = am ** (-one / three)
+            # Same symmetry term: D^2 half derived (kinetic), D(D+4) half Reading (virial), not derived.
             a_eff = (two * a_kin_fcc) / (one + kappa_ss * ua)
             di = abs(na - za)
             df = abs((na - 1) - (za + 1))
