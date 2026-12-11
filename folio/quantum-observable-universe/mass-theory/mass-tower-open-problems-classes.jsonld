@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Hypothesis classes packaging the four open problems of the mass tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode"
+    "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode",
   "cites": [
     "references/borel1974",
     "references/bloch2000",

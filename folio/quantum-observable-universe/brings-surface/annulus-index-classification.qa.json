@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f74a60dd93e",
+          "ts": "c4b2e34b5719"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:02:25.197Z",
+        "reviewed_sha": "a1d151509226b3fcc7b4c19523186a72597b047b",
+        "evidence": "gen is defined in Lean exactly as the orientation-annulus index (one point per orientation that does not bound an annulus). H1–H3 are the fields cable/antiparallel/parallel of AnnulusHypotheses with the narrative's wording; classification gives gen = 0 for twist k with |k| = 1, 1 for |k| ≥ 2, 2 when not a torus link — the narrative's three cases. Minor: the closing remark that all three values occur is witnessed by the ladder (ladder_genIndex) rather than by classification itself.",
+        "notes": "Narrative–Lean review for PR #10137 (2026-12-11)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:02:25.197Z"
+}

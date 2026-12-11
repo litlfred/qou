@@ -37,7 +37,7 @@
     "seifert-genus",
     "S5"
   ],
-  "leanRef": "qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel",
+  "leanRef": "qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel_statement",
   "text": "bring-trefoil-cinquefoil-channel.md",
   "leanSource": "bring-trefoil-cinquefoil-channel.lean",
   "provenance": "authored"

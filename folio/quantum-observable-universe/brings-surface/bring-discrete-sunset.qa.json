@@ -20,8 +20,23 @@
         "severity": "major",
         "evidence": "disagree: lean.ref discrete_sunset (BringDiscreteSunset.lean:649) proves item (iv) only; 'The other 25 unordered allowed triples ... are nonzero' and the 7- vs 6-dimensional commutant (.md:19-21) are formalised nowhere.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "903360589431",
+          "ts": "467a87f0e69d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:45.655Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md (i)-(vi) vs BringDiscreteSunsetOperators.lean discrete_sunset_statement: projector family, characters, Laplacian on types, Green fn, selection rule, allowed-but-zero and allowed_nonzero_except (26 unordered), sunset value, sunset/bubble scalar on types and splitting eigenvalue 2 (rational values in sunset_eigenvalues_on_two/bubble_eigenvalues_on_two, same file), Foster/Kirchhoff; proof explains Schur step for (v). Axioms standard."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:37.266Z"
+  "updated_at": "2026-12-11T15:38:45.655Z"
 }

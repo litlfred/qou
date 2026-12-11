@@ -519,11 +519,6 @@
    "pr": "#11573",
    "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
   },
-  "MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean": {
-   "field-tactic": 3,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: ℝ-typed classification of polarised Hodge data by ℝˣ × ℍ (positive definiteness of gmat ⊗ gram, surjectivity of param), so no ring restatement applies; the three jmat identities now close by unit certificates, and the three field_simp calls left normalise quotients by Im τ and by matrix entries ahead of nlinarith/linarith."
-  },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -1290,7 +1285,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize Field F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (50 errors; first: failed to synthesize HDiv K K ?m.16). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1530,7 +1525,7 @@
    "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 20,
+   "field-class": 8,
    "field-tactic": 10,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize StrongRankCondition F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
@@ -1572,12 +1567,6 @@
    "field-tactic": 2,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean": {
-   "field-class": 11,
-   "field-tactic": 6,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean": {
    "field-class": 3,

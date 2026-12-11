@@ -25,26 +25,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSphereFine.lean": {
-   "Covers": [
-    "classical-choice"
-   ],
-   "Reach": [
-    "classical-choice"
-   ],
-   "coreData": [
-    "classical-choice"
-   ],
-   "fam": [
-    "classical-choice"
-   ],
-   "split0": [
-    "classical-choice"
-   ],
-   "split1": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "realRoot": [
     "classical-choice"
@@ -90,19 +70,6 @@
   },
   "BraidsAndKnots/KZComplex.lean": {
    "cseries": [
-    "limit-existence"
-   ]
-  },
-  "FluidDynamics/q_ns_block_heat_loss.lean": {
-   "blockLoss": [
-    "limit-existence"
-   ]
-  },
-  "FluidDynamics/q_ns_enstrophy_order_parameter.lean": {
-   "omega": [
-    "limit-existence"
-   ],
-   "qnsEnstrophy": [
     "limit-existence"
    ]
   },
@@ -153,11 +120,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BorelLaplace.lean": {
-   "borelSum": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/CechChernGoodCoverLift.lean": {
    "nullHomotopicRealLift": [
     "classical-choice"
@@ -168,27 +130,11 @@
     "classical-choice"
    ]
   },
-  "MathlibExt/MultipleZetaReal.lean": {
-   "compConst": [
-    "limit-existence"
-   ],
-   "mzv": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/C1ConnectionAnalyticDischarge.lean": {
    "infSideSeries": [
     "limit-existence"
    ],
    "zeroSideSeries": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/C1ConnectionPoles.lean": {
-   "qTheta": [
-    "limit-existence"
-   ],
-   "qThetaC": [
     "limit-existence"
    ]
   },
@@ -221,27 +167,10 @@
    "Bser": [
     "limit-existence"
    ],
-   "E1": [
-    "limit-existence"
-   ],
    "f1": [
     "limit-existence"
    ],
    "fMinus1": [
-    "limit-existence"
-   ],
-   "g00": [
-    "limit-existence"
-   ],
-   "g01": [
-    "limit-existence"
-   ],
-   "thetaPrime": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
-   "phi": [
     "limit-existence"
    ]
   }

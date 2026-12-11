@@ -97,7 +97,7 @@
   that quartic's only positive root is `q ≈ 1.17296`, 5.7 % from `q₀`, so the
   refutation is now prose; the guard below checks that the criterion is present.
 -/
-import QOU.Transcendental.MassTheory.HadronicMassData
+import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 
 open QOU.HadronicMass in
 /-- **Guard: the exact criterion for the (p, n, d) instantiation is present.** -/

@@ -1,6 +1,5 @@
 import QOU.Transcendental.MassTheory.HadronicMassData
-
-
+import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 /-!
 # QOU.HadronicMass.nucleon_borromean_topology
 
@@ -38,8 +37,9 @@ namespace QOU.HadronicMass
     that models pairwise binding.
     The lemma packages the existence of a coherent datum: the Lake
     module's `proton_quarks q` realises one such instance at every
-    substrate parameter `q`; the witness below takes `q = 1`, since the
-    statement concerns the quark content only. -/
+    substrate parameter `q`; the witness takes `q = 1`, since the
+    statement concerns the quark content only.
+    The existence statement holds. -/
 -- Ref: [leitner2026] §10 Observations / nucleon-borromean-topology
 theorem nucleon_borromean_topology :
     ∃ (qff : QuarkFlavorFactor) (v_borr v_hopf : ℝ),

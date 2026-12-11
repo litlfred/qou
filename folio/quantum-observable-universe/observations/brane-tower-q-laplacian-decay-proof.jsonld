@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-brane-tower-q-laplacian-decay",
     "papers/quantum-observable-universe/blocks/def-q-resolvent"
   ],
+  "leanRef": "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le",
   "text": "brane-tower-q-laplacian-decay-proof.md",
   "provenance": "authored"
 }

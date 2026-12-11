@@ -19,8 +19,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref proves only item 3 (span second differences under the stated degree laws). Items 1 and 3 are proved in NucleonColourTowerRecurrence.lean, but item 2 encodes the five cleared J_1 polynomials as defs (clearedJ1WordA..F) without deriving them from the 3-braid closures, and the closing paragraph is computational/cited."
+      },
+      {
+        "field_hash": {
+          "md": "6f28528700bf",
+          "ts": "76cce7f6d6ea",
+          "lean": "bf71e2c9ab92",
+          "lean_statement": "8463d5df0ac4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:30:15.217Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Items 1-2 (md:3-15) vs nucleon_colour_recurrence_items (sibling .lean:27): cleared three-term identity, companion step, unknot (q-q^-1)U_k and three-term, Hopf closed form q-q^-(2k^2+4k+1) and order-2 annihilator, Hahn-Exton contiguity + non-vacuity witness; item 2 spans/second differences 22, 26, outer slopes 8,14,12, framing invariance, exclusion of every curvature <=6, with the degree laws as defs (stated as hypothesis in md). Former item 2 polynomials and NTT paragraph moved to rem:mtower-nucleon-colour-symbolic-data (diff checked). Compiled, standard axioms. Note: comparator curvatures in md:15 (trefoil 6, Hahn-Exton <=2) are not derived here; the claim proved is 'unequal to every integer <=6'."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:31:55.566Z"
+  "updated_at": "2026-12-11T16:30:15.217Z"
 }
