@@ -1,4 +1,4 @@
-two-row cap equivalence; dps=50 requested, ambient mp.dps=70; tolerance 1.0e-48 relative; q0 = 1.10997858275138080759166909561
+two-row cap equivalence; dps=50 requested; tolerance 1.0e-48 relative; q0 = 1.10997858275138080759166909561
 
 == D  n=6  partitions=11  nonzero y on >=3 rows: 0
   atom: <=2-row lambda=4  bitwise-equal=4  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]

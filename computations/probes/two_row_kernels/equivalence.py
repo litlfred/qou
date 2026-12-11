@@ -188,8 +188,8 @@ def main() -> int:
         return monotone_check()
     extra = [a for a in sys.argv[1:] if a in ATOMS and a not in PREREG]
     atoms = PREREG + extra
-    print(f"two-row cap equivalence; dps={DPS} requested, ambient mp.dps="
-          f"{mp.mp.dps}; tolerance {s(TOL)} relative; q0 = {mp.nstr(Q0, 30)}")
+    print(f"two-row cap equivalence; dps={DPS} requested; "
+          f"tolerance {s(TOL)} relative; q0 = {mp.nstr(Q0, 30)}")
     all_ok = True
     rows = []
     for a in atoms:
