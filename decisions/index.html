@@ -90,7 +90,7 @@ body.showq .q{display:block}
 <script>
 {
 const OPEN=new Set(["raised","triaged","recommended"]);
-const KIND={ruling:"Ruling","working-instruction":"Working instruction","standing-rule":"Standing rule",editorial:"Editorial","research-direction":"Research direction",scope:"Scope",adjudication:"Adjudication",gate:"Gate","agent-choice":"Agent choice","public-comment":"Public comment"};
+const KIND={ruling:"Ruling","working-instruction":"Working instruction","standing-rule":"Standing rule",editorial:"Editorial","research-direction":"Research direction",scope:"Scope",adjudication:"Adjudication",gate:"Gate","agent-choice":"Agent choice","public-comment":"Public comment","change-set":"Change-set (PR)"};
 const AUTH={"own-tap":"Own tap","own-words":"Own words","standing-rule":"Standing rule",delegated:"Delegated",gate:"Gate",unrecorded:"Anchor not recorded"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
