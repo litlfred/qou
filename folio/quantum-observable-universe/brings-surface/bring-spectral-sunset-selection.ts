@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-spectral-sunset-selection",
   title: "Selection rule for the typed spectral sunset on Bring's surface",
-  lean: { ref: "qou:QOU.Transcendental.Brings.SpectralSunset.spectral_sunset_statement" },
+  lean: { ref: "qou:QOU.Brings.SchurSelection.spectral_sunset_selection_full" },
   uses: ["prop:bring-harmonic-types", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "two-loop", "selection-rule"],
   proofs: ["prf:bring-spectral-sunset-selection"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Hypothesis (S) weakened (owner card tap 2026-12-11, verbatim option \"All 9 (Recommended)\"; docs/coordination/owner-rulings.md): (S) no longer assumes the selection rule; it asks that $S_5 \\times \\langle c\\rangle$ act on functions by algebra automorphisms preserving the integral, with the typed pieces of the cut stable and carrying characters $m\\,\\chi_{\\rho^\\pm}$. The selection rule is now a conclusion, for weights and triple products in an integral domain of characteristic $0$; the regrouping given the rule still holds over any commutative ring. lean.ref moves to the new sibling bundle `QOU.Brings.SchurSelection.spectral_sunset_selection_full`: `spectral_sunset_statement` (any commutative ring, rule as hypothesis, counts) ∧, for every `SchurTypedCut`, `SchurTypedCut.selection` (the rule, by averaging: an idempotent of trace zero over a characteristic-zero domain is zero) and `schur_sunset_by_type`. Exactly what the Lean takes as input: the field `forbidden` of `SchurTypedCut`, that on every forbidden typed triple the character average of the three typed representations vanishes or one group element acts on them by signs with product $-1$. The one-line character computation from \"$m\\,\\chi_{\\rho^\\pm}$\" to that vanishing (summing over $\\epsilon \\in \\{1, c\\}$ gives $N$ or $0$) is in the proof, not in Lean. Cited, not formalised: that the isometries act on $L^2(\\mathcal{B})$ this way (Mathlib has no Riemannian surface). rem:bring-sunset-selection-schur updated: it no longer says neither step is formalised." },
     {
       kind: "status",
       date: "2026-12-11",

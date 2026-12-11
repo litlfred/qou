@@ -20,7 +20,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-color-elliptic"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ColourEllipticBlock.color_elliptic_full",
+  "leanRef": "qou:QOU.BringsSurface.ColourEllipticBlock.color_elliptic_six_zeros",
   "text": "color-elliptic.md",
   "leanSource": "color-elliptic.lean",
   "provenance": "authored"

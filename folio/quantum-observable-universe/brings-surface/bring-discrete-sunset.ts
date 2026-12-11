@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-discrete-sunset",
   title: "The exact discrete sunset on the Bring map graph",
-  lean: { ref: "qou:QOU.Brings.DiscreteSunset.discrete_sunset_statement" },
+  lean: { ref: "qou:QOU.Brings.DiscreteSunsetBlock.discrete_sunset_block" },
   uses: ["prop:bring-spectral-sunset-selection", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "two-loop", "selection-rule", "graph-laplacian"],
   proofs: ["prf:bring-discrete-sunset"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Item (v) strengthened (owner card tap 2026-12-11, verbatim option \"All 9 (Recommended)\"; docs/coordination/owner-rulings.md): neither the sunset $\\Sigma = G\\circ G\\circ G$ nor the bubble $G \\circ G$ is a polynomial in $\\Delta$. lean.ref moves from `discrete_sunset_statement` to `QOU.Brings.DiscreteSunsetBlock.discrete_sunset_block` (`BringDiscreteSunsetBlock.lean`, sorry-free), the conjunction of (i)–(vi) that includes `sunset_not_polynomial_in_laplacian` and `bubble_not_polynomial_in_laplacian` (stated for the integer-scaled kernels $50400^3\\,\\Sigma$ and $50400^2\\,G\\circ G$ over $\\mathbb{Q}$; a non-zero rational multiple of a polynomial in $\\Delta$ is again one, so this is the statement). The proof of (v) now gives the argument: $p(\\Delta)$ is the scalar $p(2)$ on both types of the eigenvalue $2$, the kernels are not. The dimension count $6 < 7$ stays as an explanation and is not formalised." },
     {
       kind: "status",
       date: "2026-12-11",

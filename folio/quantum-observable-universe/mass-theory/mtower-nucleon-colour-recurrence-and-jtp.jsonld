@@ -34,7 +34,7 @@
     "q-bessel",
     "little-q-jacobi"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_items",
+  "leanRef": "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_with_braid_closures",
   "text": "mtower-nucleon-colour-recurrence-and-jtp.md",
   "leanSource": "mtower-nucleon-colour-recurrence-and-jtp.lean",
   "provenance": "authored"

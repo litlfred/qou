@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
   ],
+  "cites": [
+    "references/edge1978",
+    "references/riera-rodriguez-1992"
+  ],
   "text": "bring-reflection-parity-proof.md",
   "provenance": "authored"
 }

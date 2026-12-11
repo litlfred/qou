@@ -13,13 +13,18 @@ summable by comparison. Multipliability of $\prod_k (1 + g_k) =
 criterion for infinite products.
 
 Convergence alone does not exclude the value $0$: a convergent product
-such as $\prod_k \tfrac12$ has value $0$. Here the value is non-zero
-because the deviations are absolutely summable and no factor vanishes.
-Each factor $1 + g_k = (1 - a_k)^{-1}$ is positive, and
-$\log(1 + g_k)$ is bounded in size by a constant multiple of
-$\lvert g_k\rvert$ once $\lvert g_k\rvert$ is small, so the series
-$\sum_k \log(1 + g_k)$ converges. The product is the exponential of its
-sum, and an exponential is never $0$. $\square$
+such as $\prod_k \tfrac12$ has value $0$. Here the value is positive,
+and the reason is that the product can be written as an exponential.
+Each factor is positive: $q^{-k}z \le \lvert z\rvert/q < 1$, so
+$1 - a_k > 0$ and $(1 - a_k)^{-1} > 0$. Its logarithm is
+$\log (1 - a_k)^{-1} = -\log(1 - a_k)$, and since
+$\lvert\log(1 + x)\rvert$ is bounded by a constant multiple of
+$\lvert x\rvert$ for small $\lvert x\rvert$, the summability of the
+geometric terms $a_k$ gives the convergence of
+$\sum_k \log (1 - a_k)^{-1}$. For positive factors with summable
+logarithms, the infinite product equals the exponential of that sum,
+$\Phi_q(z) = \exp\bigl(\sum_k \log(1 - a_k)^{-1}\bigr)$, and an
+exponential is positive. $\square$
 
 *This is the **convergence half** of the brane-tower programme — the
 claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that
@@ -28,4 +33,4 @@ establishes that $\Phi_q$ is a genuine analytic object on $\lvert z\rvert
 < q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
 target.*
 
-The proposition establishes convergence and non-vanishing, not a uniform bound on the values as $\lvert z\rvert \to 1$; that is discussed in [the scope of the convergence result](#rem:quantum-dilog-convergence-scope).
+The proposition establishes convergence and positivity, not a uniform bound on the values as $\lvert z\rvert \to 1$; that is discussed in [the scope of the convergence result](#rem:quantum-dilog-convergence-scope).

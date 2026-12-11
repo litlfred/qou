@@ -18,7 +18,22 @@ Both diagonal amplitudes are strictly positive for all $q > 0$. Because both sex
 
 2. **(Operator threshold.)** On $(0,\infty)$ the amplitude family has a single zero at $q = 1$, summarized in [Table 1](#tbl:toffoli-lp-stability-table1-data), where $(q - 1)$ annihilates both off-diagonal channels and $P_{7,7}(1) = 1/2$.
 
-3. **(Radical vector.)** At $z = q^3/(q^2+1)$, where the three-row Ocneanu weight vanishes ($y_{(1^3)} = 0$), the vector $v_{\mathrm{rad}}(q) = (1, -q^{-1}, -q^{-1}, q^{-2}, q^{-2}, -q^{-3})$ lies in $\ker G(q)$ for every $q \neq 0$ (where $v_{\mathrm{rad}}(q)$ and $\hbar_\times$ are defined), so the Gram pairing $G\vec{t}(q)$ is invariant under translations along $v_{\mathrm{rad}}(q)$ ([LP-dual stability](#prop:lp-dual-stability)). The spectrum of $G(q)$ and the conditioning of the radical quotient are described in [the spectrum of the Toffoli Gram matrix](#rem:toffoli-lp-stability-spectrum).
+3. **(Radical and spectrum.)** At $z = q^3/(q^2+1)$, where the three-row Ocneanu weight vanishes ($y_{(1^3)} = 0$), the vector $v_{\mathrm{rad}}(q) = (1, -q^{-1}, -q^{-1}, q^{-2}, q^{-2}, -q^{-3})$ lies in $\ker G(q)$ for every $q \neq 0$ (where $v_{\mathrm{rad}}(q)$ and $\hbar_\times$ are defined), so the Gram pairing $G\vec{t}(q)$ is invariant under translations along $v_{\mathrm{rad}}(q)$ ([LP-dual stability](#prop:lp-dual-stability)). For every $q > 0$, moreover, the radical is exactly one-dimensional, $\ker G(q) = \mathbb{R}\,v_{\mathrm{rad}}(q)$, and $G(q)$ is diagonalisable with spectrum $\{0, -a, a, a, a, b\}$ (listed with multiplicity), where
+
+$$
+  a(q) = \frac{q^4+q^2+1}{(q^2+1)^2},
+  \qquad
+  b(q) = \frac{q^8+q^6+2q^4+q^2+1}{q^2+1},
+  \qquad 0 < a(q) \leq b(q).
+$$
+
+Hence the condition number of $G(q)$ on the quotient by its radical, the ratio of the largest to the smallest modulus of a non-zero eigenvalue, is
+
+$$
+  \kappa_{\mathrm{quot}}(G(q)) \;=\; \frac{b(q)}{a(q)} \;=\; \frac{(q^2+1)(q^8+q^6+2q^4+q^2+1)}{q^4+q^2+1}.
+$$
+
+Numerical values of these closed forms at $q_0$ are in [the spectrum remark](#rem:toffoli-lp-stability-spectrum).
 
 4. **(Direct LP-cone positivity and degree-2 amplitude relation.)** Constructing $T_q$ directly from the :refterm[crossing coefficients]{#chebyshev-torus-coefficients} $C_{ij} = c_j\sigma_i + d_j$ reduced by $\sigma_i^2 = \hbar_\times\sigma_i + 1$ gives, for the all-proton ordering $(1,1,1)$,
 

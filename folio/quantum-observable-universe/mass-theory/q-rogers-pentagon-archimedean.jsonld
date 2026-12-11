@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean",
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:q-rogers-pentagon-archimedean",
-  "kind": "conjecture",
+  "label": "prop:q-rogers-pentagon-archimedean",
+  "kind": "proposition",
   "title": "Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",

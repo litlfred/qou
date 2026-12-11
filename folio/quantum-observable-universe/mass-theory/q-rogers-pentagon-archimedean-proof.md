@@ -20,7 +20,11 @@ $$
   \bigl|\mathrm{Li}_2^q(z) - \mathrm{Li}_2(z)\bigr| \leq \sum_{n \geq 1} \frac{|z|^n}{n}\,\Bigl|\frac{1}{[n]_q} - \frac{1}{n}\Bigr| \leq h^2 \sum_{n \geq 1} r^n,
 $$
 
-and for $|x - 1| \leq r < 1$, likewise $|\log_q(x) - \log(x)| \leq h^2 \sum_n n\,r^n$. For $(u, v)$ in a compact subset of $(0,1)^2$, the five arguments $u, v, uv, \alpha, \beta$ lie in a compact subset of $(0,1)$, and $(1-u)/(1-uv)$, $(1-v)/(1-uv)$ lie in a compact subset of $(0,1)$, so all these bounds apply with one $r < 1$, and $\log_q$ of either argument stays bounded. Therefore each side of the displayed identity differs from its classical counterpart by $O(h^2)$, uniformly.
+and for $|x - 1| \leq r < 1$, likewise $|\log_q(x) - \log(x)| \leq h^2 \sum_n n\,r^n$. Now assemble, under the hypotheses of the statement. Each of the five dilogarithm terms moves by at most $h^2 r/(1-r)$, which accounts for $5r/(1-r)$. For the product, write
+$$
+  \log_q A\,\log_q B - \log A\,\log B = (\log_q A - \log A)\,\log_q B + \log A\,(\log_q B - \log B).
+$$
+With $S(r) = \sum_n n\,r^n$ as in the statement, one has $|\log x| \le \sum_n |x-1|^n/n \le S(r)$, and $|\log_q B| \le |\log B| + S(r)h^2 \le 2S(r)$ for $|h| \le 1$, so the product moves by at most $S(r)h^2 \cdot 2S(r) + S(r) \cdot S(r)h^2 = 3S(r)^2h^2$.
 
 At $h = 0$ the two classical counterparts agree by the Rogers–Abel five-term identity \cite{rogers1907, abel1826}, in the form
 
@@ -30,4 +34,6 @@ $$
   \log\!\!\left(\frac{1-u}{1-uv}\right) \cdot \log\!\!\left(\frac{1-v}{1-uv}\right)
 $$
 
-(Lewin \cite{lewin1981}, §1.6). Subtracting gives the claim. $\square$
+(Lewin \cite{lewin1981}, §1.6). This classical identity is cited, not reproved. Subtracting it from the $q$-deformed combination leaves only the differences bounded above, which gives the displayed estimate.
+
+For $q \in [\tfrac12, 2]$, $h = \log q$ satisfies $|h| \le 1$ and $|h| \le 2|q-1|$, so $h^2 \le 4(q-1)^2$. For the uniform statement, let $K$ be a compact subset of $(0,1)^2$. The seven functions $u, v, uv, \alpha, \beta$ and $1 - A$, $1 - B$ are continuous on $K$ with values in $(0, 1)$, so each attains a maximum below $1$ there. Taking $r$ to be the largest of these maxima, one $r < 1$ serves for every $(u, v) \in K$, and the constant $5r/(1-r) + 3S(r)^2$ does not depend on $(u, v)$. $\square$

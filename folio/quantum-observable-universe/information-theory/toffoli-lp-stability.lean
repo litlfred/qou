@@ -1,5 +1,6 @@
 import MathlibExt.GroundRingCore
 import QOU.InformationTheory.ToffoliTransferAmplitudes
+import QOU.InformationTheory.ToffoliLPStabilityRows
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 import Mathlib.Algebra.Polynomial.Laurent
@@ -1211,5 +1212,44 @@ theorem toffoli_lp_stability_with_spectrum {F : Type*} [Field F] [LinearOrder F]
     fun x hx => toffGram_radical_pos hq x hx, toff_quotient_condition_number hq⟩
 
 end BlockTheorem
+
+section FullStatement
+
+open Matrix QOU.InformationTheory
+
+/-- `toffGram` is the Gram matrix `G(q)` of the statement bundle, written with `q⁻¹`. -/
+theorem toffGram_eq_gramMatrixZH {F : Type*} [Field F] (q : F) :
+    toffGram q = Matrix.of (gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹)) := by
+  simp [toffGram, gramConvD, div_eq_mul_inv]
+
+/-- **Resolving declaration of `prop:toffoli-lp-stability` (2026-12-11, owner card "All 9").**
+The whole of `QOU.InformationTheory.toffoli_lp_stability_statement` (items 1, 2, 4 and the
+kernel half of item 3), together with the rest of item 3 for every real `q > 0`:
+`G(q)` is the matrix of the statement (`toffGram_eq_gramMatrixZH`); it is diagonalised by the
+explicit invertible matrix `toffEigP q` (inverse `toffEigQ q`) with diagonal
+`(0, -a, a, a, a, b)`, so its spectrum is `{0, -a, a, a, a, b}`; its radical is exactly the line
+through `(-q³, q², q², -q, -q, 1)`; and `0 < a ≤ b`, so the quotient condition number is
+`b/a = (q²+1)(q⁸+q⁶+2q⁴+q²+1)/(q⁴+q²+1)`. -/
+theorem toffoli_lp_stability_full :
+    type_of% QOU.InformationTheory.toffoli_lp_stability_statement ∧
+    ∀ q : ℝ, 0 < q →
+      toffGram q = Matrix.of (gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹)) ∧
+      toffGram q * toffEigP q = toffEigP q * toffEigD q ∧
+      toffEigQ q * toffEigP q = 1 ∧
+      toffEigD q = Matrix.diagonal ![0, -toffEigA q, toffEigA q, toffEigA q, toffEigA q,
+        toffEigB q] ∧
+      (∀ x : Fin 6 → ℝ, toffGram q *ᵥ x = 0 →
+        ∃ c : ℝ, x = c • ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1]) ∧
+      (0 < toffEigA q ∧ toffEigA q ≤ toffEigB q ∧
+        toffEigB q / toffEigA q =
+          (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1)) := by
+  refine ⟨QOU.InformationTheory.toffoli_lp_stability_statement, fun q hq => ?_⟩
+  have hd : q ^ 2 + 1 ≠ 0 := by positivity
+  have he : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
+  exact ⟨toffGram_eq_gramMatrixZH q, toffGram_mul_eigP hq.ne' hd,
+    toffEigQ_mul_eigP hq.ne' hd he two_ne_zero, rfl,
+    fun x hx => toffGram_radical_pos hq x hx, toff_quotient_condition_number hq⟩
+
+end FullStatement
 
 end QOU.Information

@@ -32,7 +32,8 @@
     "reflection",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.Brings.ReflectionParity.reflection_parity_statement",
+  "leanRef": "qou:QOU.Brings.ReflectionParityBlock.reflection_parity_full",
   "text": "bring-reflection-parity.md",
+  "leanSource": "bring-reflection-parity.lean",
   "provenance": "authored"
 }

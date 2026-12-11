@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.Ring
+import QOU.BringsSurface.BringColourEllipticBlock
 
 
 /-!
@@ -80,3 +81,24 @@ theorem color_cubic_at_z_zero (X : R_q) :
 end
 
 end QOU.Brings
+
+namespace QOU.BringsSurface.ColourEllipticBlock
+
+open Polynomial
+
+/-- **Resolving declaration of `prop:color-elliptic` (2026-12-11, owner card "All 9").**
+`color_elliptic_full` over an integral domain `K` in which `60` is a unit (smoothness, the
+two-way equivalence with 50a1 and its invariants, repeated colour roots exactly over the zeros of
+`D`, `D(1, 0) = 16`, `D(z, 1)` separable of degree `6`, `E_z` elliptic exactly where `D(z, 1)` is a
+unit, `j(E_z) · D(z, 1) = 256 (2z² + z + 2)³`), together with the six distinct zeros of `D(z, 1)`:
+over every integral domain that is a `ℚ`-algebra in which `D(z, 1)` has six roots counted with
+multiplicity they are distinct (`sextic_six_roots`), and over the algebraic closure of `ℚ` it has
+exactly six distinct zeros (`sextic_six_roots_algClosure`). -/
+theorem color_elliptic_six_zeros (K : Type*) [CommRing K] [IsDomain K] (h60 : IsUnit (60 : K)) :
+    type_of% (color_elliptic_full K h60) ∧
+    (∀ (R : Type) [CommRing R] [IsDomain R] [DecidableEq R] [Algebra ℚ R],
+      Multiset.card (sexticPoly.aroots R) = 6 → Fintype.card (sexticPoly.rootSet R) = 6) ∧
+    Fintype.card (sexticPoly.rootSet (AlgebraicClosure ℚ)) = 6 :=
+  ⟨color_elliptic_full K h60, fun _ _ _ _ _ h => sextic_six_roots h, sextic_six_roots_algClosure⟩
+
+end QOU.BringsSurface.ColourEllipticBlock

@@ -25,6 +25,7 @@
     "resolution",
     "color"
   ],
+  "leanRef": "qou:QOU.BringsSurface.SmoothnessResolution.intrinsic_resolution",
   "text": "brings-intrinsic-resolution.md",
   "provenance": "authored"
 }

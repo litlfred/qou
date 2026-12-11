@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:color-elliptic",
-  lean: { ref: "qou:QOU.BringsSurface.ColourEllipticBlock.color_elliptic_full",
+  lean: { ref: "qou:QOU.BringsSurface.ColourEllipticBlock.color_elliptic_six_zeros",
     validation: "not_checked",
   },
   title: "Color cubic and its elliptic curves",
@@ -12,6 +12,7 @@ export default proposition({
     { mime: "image/svg+xml", url: "rendered/color-elliptic-0.svg", blockIndex: 0, hash: "3b18553affcb" },
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Stronger statement restored (owner card tap 2026-12-11, verbatim option \"All 9 (Recommended)\"; docs/coordination/owner-rulings.md): \"six distinct zeros of D\" is back in items 1 and 2, and the prose is ring-first: the algebra is stated over an integral domain $R$ in which $60$ is a unit, $\\mathcal{E}_z$ is elliptic exactly when $D(z,1)$ is a unit (over a field: $D(z,1) \\ne 0$), and $j(\\mathcal{E}_z) \\cdot D(z,1) = 256(2z^2+z+2)^3$ without division. lean.ref moves to the new bundle `QOU.BringsSurface.ColourEllipticBlock.color_elliptic_six_zeros` in the sibling `.lean`: `color_elliptic_full` conjoined with `sextic_six_roots` (over a $\\mathbb{Q}$-algebra domain in which $D(z,1)$ has six roots with multiplicity they are distinct) and `sextic_six_roots_algClosure` (exactly six distinct zeros over the algebraic closure of $\\mathbb{Q}$, hence over $\\mathbb{C}$). The proof gives the Bézout certificate. Cited, not formalised: genus $1$ of a smooth plane cubic (degree–genus formula) and invariance of $j$ under projective equivalence." },
     { kind: "status", date: "2026-12-11", body: "Result-completeness drain: the algebraic content is now in Lean, `QOU/BringsSurface/ColorEllipticStatement.lean` (`color_elliptic_statement`): the cubic lies in the power-sum ideal, the projective equivalence with 50a1 both ways, $c_4 = 25$, $\\Delta = -1250$, $j = -25/2$, the discriminant $-D(z,1)$, $D(1,0) = 16$, and $j(\\mathcal{E}_z)$ at $z = 0, 2$. lean.ref moves there from `color_elliptic_of_powerSum` (the elimination step only). \"six zeros\" became \"the zeros\": that $D$ is squarefree is not proved here (superseded 2026-12-11: `sextic_separable` in `BringColourEllipticBlock.lean` proves it; see the note of that date). Smoothness of the colour curve is now argued from the equivalence with 50a1." },
     {
       kind: "status",

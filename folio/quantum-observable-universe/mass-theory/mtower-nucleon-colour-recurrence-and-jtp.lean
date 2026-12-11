@@ -69,4 +69,52 @@ theorem nucleon_colour_recurrence_items {R : Type*} [CommRing R] (q : Rˣ) :
     fun dMax dMin τ => (framing_twist_span_invariant dMax dMin τ).1,
     fun τ k sRef hs => nucleon_not_qAskey_or_torus_span τ k sRef hs⟩
 
+/-- **Resolving declaration of `prop:mtower-nucleon-colour-recurrence-and-jtp` (2026-12-11,
+owner card "All 9").** Items (1) and (2) as in `nucleon_colour_recurrence_items`, together with
+the colour-one nucleon polynomials computed from the five eleven-letter braid closures:
+the representation `heckeGenMat` of `B₃` on the multiplicity space of `V_{1/2}` in `V^{⊗3}`
+satisfies the inverse relations, the braid relation and the Hecke quadratic relation; the
+closure value `closureJones3` (framing-corrected quantum trace over the two channels of
+`V^{⊗3}`) is invariant under conjugation of the braid word; and the cleared sums
+`q¹⁸(J(a)+J(b)+J(c)+J(d))` and `q¹⁸(J(b)+2J(d)+J(f))` are the stated polynomials, with every
+pure closure equal to `4` at `q = 1`. That this trace agrees with the Markov trace across strand
+numbers (so that it is a link invariant) is cited (Jones 1987), not proved here. -/
+theorem nucleon_colour_recurrence_with_braid_closures {R : Type*} [CommRing R] (q : Rˣ) :
+    type_of% (nucleon_colour_recurrence_items q) ∧
+    (∀ i : Fin 2,
+      heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, true) *
+          heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, false) = 1 ∧
+        heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, false) *
+          heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, true) = 1) ∧
+    heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (0, true) * heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (1, true) *
+        heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (0, true) =
+      heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (1, true) * heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (0, true) *
+        heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (1, true) ∧
+    (∀ i : Fin 2, (heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, true) - (q : R) • 1) *
+        (heckeGenMat (q : R) ((q⁻¹ : Rˣ) : R) (i, true) + ((q⁻¹ : Rˣ) : R) • 1) = 0) ∧
+    (∀ w v : List BraidLetter, closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) (w ++ v) =
+        closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) (v ++ w)) ∧
+    ((q : R) ^ 18 * (closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordA +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordB +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordC +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordD) =
+        (q : R) ^ 26 - (q : R) ^ 24 - (q : R) ^ 22 + 3 * (q : R) ^ 20 - 2 * (q : R) ^ 18 +
+          9 * (q : R) ^ 16 - 3 * (q : R) ^ 14 + 7 * (q : R) ^ 12 + 2 * (q : R) ^ 10 -
+          2 * (q : R) ^ 8 + 6 * (q : R) ^ 6 - 6 * (q : R) ^ 4 + 5 * (q : R) ^ 2 - 2 ∧
+      (q : R) ^ 18 * (closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordB +
+          2 * closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordD +
+          closureJones3 (q : R) ((q⁻¹ : Rˣ) : R) nucleonWordF) =
+        (q : R) ^ 30 - (q : R) ^ 28 + 2 * (q : R) ^ 26 - 4 * (q : R) ^ 24 + 2 * (q : R) ^ 22 +
+          (q : R) ^ 20 + (q : R) ^ 18 + 9 * (q : R) ^ 16 - 2 * (q : R) ^ 14 +
+          8 * (q : R) ^ 12 - 2 * (q : R) ^ 10 + 3 * (q : R) ^ 6 - 4 * (q : R) ^ 4 +
+          3 * (q : R) ^ 2 - 1 ∧
+      (closureJones3 (1 : ℤ) 1 nucleonWordA = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordB = 4 ∧
+        closureJones3 (1 : ℤ) 1 nucleonWordC = 4 ∧ closureJones3 (1 : ℤ) 1 nucleonWordD = 4 ∧
+        closureJones3 (1 : ℤ) 1 nucleonWordF = 4)) := by
+  have h : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
+  exact ⟨nucleon_colour_recurrence_items q, fun i => heckeGenMat_inv _ _ h i,
+    heckeGenMat_braid _ _ h, fun i => heckeGenMat_quadratic _ _ i,
+    fun w v => closureJones3_conj _ _ w v,
+    (mtower_nucleon_colour_recurrence_and_jtp q 0 (fun _ => 0) 0 0 (by norm_num)).2.1⟩
+
 end QOU.MassTheory.MTower.NucleonColourTowerRecurrence

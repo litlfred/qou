@@ -28,7 +28,8 @@
     "two-loop",
     "selection-rule"
   ],
-  "leanRef": "qou:QOU.Transcendental.Brings.SpectralSunset.spectral_sunset_statement",
+  "leanRef": "qou:QOU.Brings.SchurSelection.spectral_sunset_selection_full",
   "text": "bring-spectral-sunset-selection.md",
+  "leanSource": "bring-spectral-sunset-selection.lean",
   "provenance": "authored"
 }

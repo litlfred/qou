@@ -4,4 +4,8 @@ At each branch point of the colour projection $\pi\colon\mathcal{S}\to\mathbb{P}
 
 This is what "intrinsic" means here. The projection to the $z$-line looks singular at $z_c$ because two sheets meet, but $\delta$ (equivalently $X-X_c$) is a holomorphic coordinate on the curve itself, in which the projection is the double cover $\delta\mapsto z_c+\tfrac c4\delta^2(1+O(\delta))$. The parameter one would introduce by blowing up the collision is already present as a difference of colour coordinates, so the smooth curve needs no further resolution.
 
-This argument uses the smoothness of the colour cubic, the squarefree discriminant and the implicit function theorem; it is not in Lean, which proves only the smoothness of $\mathcal{S}$.
+The algebraic core of this argument is proved, over any integral domain of characteristic zero. Let $r_1, r_2, r_3$ be the colour values over $z$ and $z_c$ a branch point. Write $D(z,1) - D(z_c,1) = (z - z_c)\,Q(z, z_c)$. Then
+$$
+  (r_1 - r_2)^2\,\bigl((r_1 - r_3)(r_2 - r_3)\bigr)^2 = -(z - z_c)\,Q(z, z_c),
+$$
+because the left side is the discriminant $-D(z,1)$ and $D(z_c,1) = 0$. Moreover $Q(z_c, z_c) = D'(z_c) \neq 0$, by the Bézout certificate for $D$ and $D'$, so each branch point is a simple zero of $D$. The colour cubic has no triple root, since the three Vieta conditions for one generate an ideal containing $90$. So at a collision $r_1 = r_2$ over $z_c$ the factor $\bigl((r_1 - r_3)(r_2 - r_3)\bigr)^2$ is non-zero, and only two sheets meet. This identity is the exact form of $z - z_c \sim \delta^2$. The analytic steps, namely the implicit function theorem, the holomorphic local coordinate and the square-root expansion of the two sheets, rest on the analytic argument above.

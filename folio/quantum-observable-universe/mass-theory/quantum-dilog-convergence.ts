@@ -4,10 +4,10 @@ export default proposition({
   label: "prop:quantum-dilog-convergence",
   title:
     "Convergence of the quantum dilogarithm $\\Phi_q$ on $\\lvert z\\rvert < q$",
-  // The proof lives in the library file PhiQConvergence.lean (sorry-free);
+  // The proof lives in the library file QuantumDilogPositive.lean (sorry-free);
   // ref the library decl directly — no sibling stub (AGENTS.md no-shadowing).
   lean: {
-    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_ne_zero",
+    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos",
     validation: "not_checked",
   },
   uses: ["conj:quantum-dilogarithm"],
@@ -19,6 +19,7 @@ export default proposition({
     "algebraic-cauchy-limit-half",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "\"Non-zero\" becomes \"positive\" (owner card tap 2026-12-11, verbatim option \"All 9 (Recommended)\"; docs/coordination/owner-rulings.md). lean.ref moves from `quantumDilog_converges_ne_zero` to `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` (module `QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogPositive.lean`, sorry-free), which proves exactly `Multipliable` and `0 < ∏'` for $1 < q$, $|z| < q$. The proof now argues positivity: positive factors with summable logarithms, product $= \\exp(\\sum \\log) > 0$. `quantumDilog_converges_ne_zero` is kept." },
     {
       kind: "status",
       date: "2026-12-11",

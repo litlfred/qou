@@ -3,12 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-reflection-parity",
   title: "Reflection parity of the harmonics of Bring's surface",
-  lean: { ref: "qou:QOU.Brings.ReflectionParity.reflection_parity_statement" },
+  lean: { ref: "qou:QOU.Brings.ReflectionParityBlock.reflection_parity_full" },
   uses: ["prop:bring-harmonic-types", "lem:bring-map-euler-characteristic"],
   cites: ["edge1978", "riera-rodriguez-1992"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "reflection", "combinatorial-map"],
   proofs: ["prf:bring-reflection-parity"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Order 240 now rests on the computed map symmetry group plus the citation edge1978 (owner card tap 2026-12-11, verbatim option \"All 9 (Recommended)\"; docs/coordination/owner-rulings.md). The statement says that the orientation-preserving map automorphisms are exactly the 120 left multiplications and the orientation-reversing ones exactly the 120 maps $x \\mapsto gxT$ (proved), and that the isometry group of the hyperbolic surface equals the symmetry group of its $(2,4,5)$ map (cited, edge1978); Riera–Rodríguez 1992 is kept as corroboration. lean.ref moves to the new sibling bundle `QOU.Brings.ReflectionParityBlock.reflection_parity_full`: `reflection_parity_statement` ∧ `reflection_parity_block` ∧ `symmetry_group_card` in full (including faithfulness and disjointness of the two families, which the block theorem drops) ∧ `c_central`. The proof now derives the group: the commuting subgroup contains the generators $S, A$; composing with $c$ turns a reversing automorphism into a preserving one. Still cited: edge1978 for isometries = map symmetries, the Hopf trace formula and Hodge theory used for item 3. Bean qou-aguv (formalising the conformal group) is no longer load-bearing for the order 240." },
     {
       kind: "status",
       date: "2026-12-11",

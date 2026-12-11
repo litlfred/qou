@@ -2,7 +2,8 @@ import { remark } from "../../schema/builders";
 
 /**
  * Why the selection rule (S) of the typed spectral sunset holds: isometry
- * invariance of the triple integral and Schur's lemma. Not formalised.
+ * invariance of the triple integral and Schur's lemma. The algebraic step is
+ * formalised (BringSchurSelection.lean); the analytic input is not.
  */
 export default remark({
   label: "rem:bring-sunset-selection-schur",
@@ -11,6 +12,7 @@ export default remark({
   uses: ["prop:bring-spectral-sunset-selection", "prop:bring-reflection-parity"],
   cites: ["serre1977"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Last paragraph updated (owner card tap 2026-12-11, \"All 9 (Recommended)\"): the algebraic step (invariant trilinear form, averaging, vanishing on forbidden triples) is now formalised (`QOU/BringsSurface/BringSchurSelection.lean`, `SchurTypedCut.selection`) and the proposition derives the rule from the weaker hypothesis that the eigenspaces carry the $S_5 \\times C_2$ characters. Still not formalised: the analytic input that isometries act on functions on $\\mathcal{B}$ by integral-preserving algebra automorphisms." },
     {
       kind: "status",
       date: "2026-12-11",
