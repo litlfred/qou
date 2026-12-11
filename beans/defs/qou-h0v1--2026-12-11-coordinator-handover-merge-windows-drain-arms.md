@@ -146,3 +146,18 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
   - Wire a refutation criterion as outcome data, never as an assertion; otherwise `allPassed` is false.
   - Pass `q0Anchor` to `wb.save()` explicitly.
   - Two reboots and three disk dips cost about 3 hours of compute; checkpoint anything longer than 10 minutes.
+
+## Sibling: drain
+- Stack (all DRAFT, need independent review; each PR is based on the previous one's branch, so retarget to main once its parent lands): #13403 (e92f62fee766), then #13408 (94f0616f5c76) → #13412 (5834c70f1fb5) → #13414 (078acaf3bc96) → #13417 (7a8e67c4301b) → #13419 (b6c0e016a0d8).
+- #13419: batch 6, 10 Vol I–II results: hypotheses stated, new Lean (topological-mass-upper-bound, vacuum-state, trm-hopf, trace-locality, lepton-meson), 3 remarks. Also the knot card (item 1 provedIn jimbo1986; conj:knot-eigenbasis-detection and conj:knot-eigenbasis-spanning) and 3 owner-rulings rows. KG PASS.
+- #13421 (docs, can be marked ready): a citation counts as proved and needs a Lean-formalisation bean.
+- Beans pushed at 567548b010b3. Lean beans for citations: qou-vaxh (knot item 1), qou-n7c8 (skew-poisson, leitner2006 Thm 3.7). Conjecture beans: qou-eocf, qou-lxvm.
+- Open: 37 of the 52 provedIn blocks on main name no bean at all; each needs a Lean-formalisation bean. The other 15 mention a bean, not checked.
+- Open, Vol I–II, 15 findings:
+  - Rule 4 (keep the proved part): frobenius-gram-matrix, markov-gram-star-positive, t-beta-markov-frobenius-collapse.
+  - colour-ladder-massive-kenyon-chain, colour-singlet-flavour-generator, coxeter-geometric-representation, hecke-satisfies-blitvic-hypothesis, pion-half-figure-eight, braid-prime-tests-are-frobenius-tests.
+  - chi-sym-alt-closed-form, shadow-price-continuity, binding-period-involution-statistic, categorical-mass-markov, hecke-branching-trace-decomposition, categorical-connection-exists.
+  - Each one's newest proof-narrative-lean-equiv entry in its .qa.json says what is missing.
+- Open: Vol III+ has not been started. Ratchet findings: III 27, IV 51, V 14, VI 13.
+- Next: the steward runs strangler-ratchet-diff on #13419 under `flock strangler.lock` (never run). A reviewer records agreement verdicts, then runs `result-completeness-ratchet.py --update` on a FULL checkout.
+- Traps: a sparse checkout makes `--update` drain other papers' keys falsely; pass sparse patterns with `--stdin` (an unquoted `/*` expands to the root filesystem); a strangler cache is ~263 MB; mount-from-lock needs `index.lock.json` checked out; the block .lean siblings need /home/claude/lean-cache/qou-lake/build/lib/lean on LEAN_PATH.
