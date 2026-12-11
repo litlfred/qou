@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7fb9209c551f",
+          "ts": "9e4b38ae2aa7",
+          "lean": "76a2bd2c082e",
+          "proof_md": "032a4411b807"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot05-w6s1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:10:00.000Z",
+        "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:nearest-neighbor-complex-cayley-su3 (Items 1-4) and prf:nearest-neighbor-complex-cayley-su3 against Stage-T2 QOU.StandardModel.StrongCPNearestNeighborSU3 (strong_cp_nearest_neighbor_su3_package, det3_one_plus_skewGen3_general, nearest_neighbor_cayley_det_real_and_equal, nearest_neighbor_cayley_su3_unitarity_and_unit_det, Mat3G.det3_mul, Mat3G.det3_conjTranspose, biunitary_quark_mass_det_real_positive, ckmCleared3_det_real_cube, ckm_cp_nonzero_coexists_with_zero_strong_cp) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real/Complex imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:10:00.000Z"
+}

@@ -289,7 +289,7 @@ end QOU.BraidKnot.Hecke1dIrrep
 
 namespace QOU.Hecke1dIrrepClosedFormCharacter.ConditionalAudit
 
-/-- **§3b-cond hypothesis class** for `conj:borromean-quark`.
+/-- **§3b-cond hypothesis class** for `def:borromean-quark`.
 
     A baryon is the Borromean link `𝓑₃` of three unknots
     (neutrinos `ν_r, ν_g, ν_b` in the three colour tubes) bound by the
@@ -301,14 +301,14 @@ namespace QOU.Hecke1dIrrepClosedFormCharacter.ConditionalAudit
     of pairwise linking numbers `pairLink : Fin 3 → Fin 3 → ℤ` that
     vanishes on every pair (`pairLink i j = 0`) — the algebraic
     signature of the Borromean property. -/
--- Ref: [leitner2026] conj:borromean-quark
+-- Ref: [leitner2026] def:borromean-quark
 class BorromeanQuark : Prop where
   /-- The three colour-tube constituents are pairwise unlinked:
       every pairwise linking number vanishes (Borromean signature). -/
   pairwise_unlinked :
     ∃ pairLink : Fin 3 → Fin 3 → ℤ, ∀ i j : Fin 3, pairLink i j = 0
 
-/-- **Conditional on `conj:borromean-quark`.** Under the Borromean
+/-- **Conditional on `def:borromean-quark`.** Under the Borromean
     hypothesis the total pairwise linking over the three colour tubes
     is zero: `Σ_{i,j} pairLink i j = 0`. Derived from the class field
     (every summand vanishes), not assumed. -/

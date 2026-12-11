@@ -214,7 +214,7 @@ tower/filtration to keep it solvable"). Same Hamiltonian and the same classes as
 RMP 76 (2004) 643 (the pairing Hamiltonian is exactly solvable; seniority-zero diagonalisation is the finite form used here); Talmi
 (single-j seniority, the t = 0 closed form); Bertsch et al. 2009 (Δ3 at odd n). Every number is an Arb ball at 240 bits; the lowest
 eigenvalue is a certified enclosure (`acb_mat.eig`). No root finder, fit or float. `bcs_probe.py` is retired to fsh-guts
-(`retired-probes/pairing_strand_scale/`); its witness and Addendum 8 stay as the record.
+(`retired-probes/pairing_strand_scale/`), and its witness `bcs.witness.json` beside it (issue #12961); Addendum 8 is the record.
 
 | level t (orbits in window) | points | spread of 12 bin medians of r | median r |
 |---|---|---|---|

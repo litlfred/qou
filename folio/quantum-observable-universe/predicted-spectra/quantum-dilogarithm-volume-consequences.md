@@ -34,7 +34,7 @@ $$
   \right|^2,
 $$
 
-where $s = q^{1/2} - q^{-1/2}$ and $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$. The parameter $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($v = N_v\mathfrak{E}_{\times}\mu_0$). The prefactor replaces $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#prop:hadron-half-life)). Every quantity is determined by the Iwahori–Hecke algebra computation at $q$, plus $\mu_0$ (unit choice) and $N_v$ (topological invariant of the weak scale).
+where $s = q^{1/2} - q^{-1/2}$ and $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$. The parameter $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($v = N_v\mathfrak{E}_{\times}\mu_0$). The prefactor replaces $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). Every quantity is determined by the Iwahori–Hecke algebra computation at $q$, plus $\mu_0$ (unit choice) and $N_v$ (topological invariant of the weak scale).
 
 ## Two-level structure (cosimplicial)
 

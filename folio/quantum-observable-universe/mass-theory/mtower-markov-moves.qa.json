@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f946d8fed166",
+          "ts": "91922e84f5bc",
+          "lean": "5ab4de2834e1",
+          "lean_statement": "5e526fef034a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:54.348Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves: in the slot-ratio tower (tower property and Markov rule E_n(a s)=z a as premises, star s = s, s^2=1+hs), both moves leave R_k (k<n) unchanged and append ratioPos q=[4]q^-3 / ratioNeg q=[4]q^3 at convention D; R+=massE, R+R-=[4]^2, [4]-duality and g-symmetry; two-slot cumulant on H_3; Ursell regrouping, identity slot, vacuum shift, pair coefficient 1. The What-fails counterexamples are numerical and outside the claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:31:54.348Z"
+}

@@ -8,8 +8,8 @@ $$
 
 for a unit $\zeta$ of finite order $\Omega$, $\zeta^{\Omega} = 1$. Then $\chi_\zeta^{\Omega} = \mathrm{id}_A$, and the **charge** of a nonzero $a \in A_n$ is its weight $n$, the eigenvalue of the weight derivation $\xi$; it does not depend on $\zeta$.
 
-Conversely, if some charge-type step $\varphi_u$ returns a nonzero $a \in A_n$ to itself after $\Omega$ applications, then $(u^{\Omega})^{n} = 1$ (`QOU.Core.ReebStepReadings.zpow_eq_one_of_step_periodic`), so periodicity on a charged element forces finite order.
+Conversely, if some charge-type step $\varphi_u$ returns a nonzero $a \in A_n$ to itself after $\Omega$ applications, then $(u^{\Omega})^{n} = 1$, so periodicity on a charged element forces finite order.
 
-**Reading.** In physical language this is the electromagnetic $U(1)$, and the charge is the momentum along it. That identification and the length of the circle are not derived here.
+**Reading.** In physical language this is the electromagnetic $U(1)$, and the charge is the momentum along it. That identification and the length of the circle are pending.
 
-**Relation to the thermal circle.** Charge steps and the thermal step commute (`QOU.Core.ReebStepReadings.step_comm`) and act on the same weights. With a single grading there is one generator $\xi$, so the modular operator and the charge operator are both functions of $\xi$; separating temperature from charge as independent directions would need a second, independent grading.
+**Relation to the thermal circle.** Charge steps and the thermal step commute and act on the same weights. With a single grading there is one generator $\xi$, so the modular operator and the charge operator are both functions of $\xi$; separating temperature from charge as independent directions would need a second, independent grading.

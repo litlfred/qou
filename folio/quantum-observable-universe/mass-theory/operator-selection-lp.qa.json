@@ -111,6 +111,24 @@
         "reviewed_at": "2026-11-17T18:12:42.530Z",
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "evidence": "Re-read 2026-11-17. operator_selection_lp proves feasibility and optimality of x* from a dual certificate with zero gap (weak duality via dual_bound_le_objective), matching the boxed claim that the certificate certifies optimality. The degeneracy section's y_0 = 0 is proved (y_0_eq_zero_of_radical); the 'at least six vertices at n = 3' remark is computational and outside the boxed statement."
+      },
+      {
+        "field_hash": {
+          "md": "aec8f47a52ba",
+          "ts": "7a54129d39a6",
+          "lean": "2178a9f9fb58",
+          "lean_statement": "eca215ff1d9c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:46:07.302Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref does not resolve; actual decl QOU.ParticleInteractions.operator_selection_lp is conditional on a Context class carrying feasibility of x* and the zero-gap identity (the conclusion). The 'optimal value identically zero whenever feasible' claim needs a feasible point with t.x = 0, which the proof assumes rather than proves; general LP strong duality and the n=3 six-vertex claim are not formalised. Partial Lean (weak duality, t.x >= 0, identity-row certificate) in Backing.OperatorSelectionLp."
       }
     ],
     "proof-statement-integrity": [
@@ -2528,6 +2546,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-17T18:12:42.530Z",
+  "updated_at": "2026-12-07T18:46:07.302Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

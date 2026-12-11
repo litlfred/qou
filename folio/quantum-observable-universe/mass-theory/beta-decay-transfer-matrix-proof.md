@@ -1,65 +1,23 @@
-*Proof.*
-Write $h = q - q^{-1}$.  Then:
-
-$T_{pp} = T(1, 0)$: entries $[[h, 1], [1, 0]]$
-
-$T_{nn} = T(1, -h)$: entries $[[0, 1], [1, -h]]$
-
-$T_{\mathrm{mix}} = T(1, -h/2)$: entries $[[h/2, 1], [1, -h/2]]$
-
-The differences $T_{\mathrm{mix}} - T_{nn}$ and
-$T_{pp} - T_{\mathrm{mix}}$ both equal
-$[[h/2, 0], [0, h/2]] = \frac{h}{2} \mathbb{I}$.
-
-## The decay formula
-
-At generator $\sigma_i$ (affected by the converting nucleon
-at position $p$), the transfer matrix product factors as:
+*Proof.* The crossing matrix $T(c, d)$ depends on $d$ only through the term $d\,\mathbb{I}$: from the definition,
 
 $$
-  M_i^{\mathrm{par}}(q) = L_i(q) \cdot T_{\mathrm{par}}(q) \cdot R_i(q)
+  T(c, d) = c\begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix} + d\,\mathbb{I}.
 $$
 
-where $L_i$ is the product of matrices to the left of the
-converting crossing (unchanged) and $R_i$ to the right
-(unchanged).  The daughter matrix product is:
+All three crossing types have $c = 1$, so any two of them differ by $(d - d')\,\mathbb{I}$, a scalar matrix. Writing $h = q - q^{-1}$, the three $d$-values are $d_{nn} = -h$, $d_{\mathrm{mix}} = -h/2$ and $d_{pp} = 0$. They are equally spaced, because the mixed weight $\tfrac12(\sigma + \sigma^{-1})$, the trace average of one crossing $\sigma^{\pm 1}$, is the average of the other two and $T$ is affine in the crossing element. Hence
 
 $$
-  M_i^{\mathrm{dau}}(q) = L_i(q) \cdot (T_{\mathrm{par}}(q) + \Delta_\beta(q)) \cdot R_i(q)
+  T_{\mathrm{mix}} - T_{nn} = \bigl(-\tfrac{h}{2} + h\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},
+  \qquad
+  T_{pp} - T_{\mathrm{mix}} = \bigl(0 + \tfrac{h}{2}\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},
 $$
 
-The change in the transfer matrix product:
+and the two elementary decay matrices coincide with $\Delta_\beta = \tfrac12(q - q^{-1})\,\mathbb{I}$. The coefficient $\tfrac12$ is why $\Delta_\beta$ lies in $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$ rather than over $\mathbb{Z}[q^{\pm1}]$.
+
+The word *universal* in the statement refers to what a scalar insertion does inside a chain. If a converting crossing sits between a left product $L_i$ and a right product $R_i$, replacing $T_{\mathrm{par}}$ by $T_{\mathrm{par}} + \Delta_\beta$ changes the chain by
 
 $$
-  \Delta M_i(q) = L_i(q) \cdot \Delta_\beta(q) \cdot R_i(q)
+  L_i\,\Delta_\beta\,R_i = \tfrac{h}{2}\,L_i R_i ,
 $$
 
-The change in the Markov-traced volume:
-
-$$
-  \Delta \hat{V}_i(q)
-  = 
-  z \cdot (\Delta M_i)_{11} + (\Delta M_i)_{21}
-$$
-
-The $Q$-value in **eigenfunction-basis
-(log-ratio) form**:
-
-$$
-  \mathfrak{Q}_\beta^{\mathrm{B}}
-  \;:=\;
-  \ln \frac{P_{\mathrm{dau}}(q)}{P_{\mathrm{par}}(q)}
-  \cdot \frac{E_0}{z}
-  \;=\;
-  \frac{E_0}{z} \,
-  \sum_{i=0}^{p} \ln \frac{\hat{V}_i^{\mathrm{dau}}(q)}{\hat{V}_i^{\mathrm{par}}(q)},
-$$
-
-where the sum runs only over generators affected by the
-converting nucleon (generators $\sigma_i$ with $i > p$ cancel
-exactly), $z = q^3/(q^2 + 1) = q^2/[2]_q$ is the Markov--Jones
-parameter, and the factor $1/z$ is the normalisation that maps the
-eigenfunction observable $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$
-onto the energy scale $E_0$.
-
-Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis; the counit expression at $z = 1$ is not an admissible specialisation at $z = q^3/(q^2 + 1)$. $\square$
+since a scalar matrix commutes with everything. The change therefore depends on the surrounding nucleus only through the product of the other crossings, and not on which of the two elementary conversions ($nn \to \mathrm{mix}$ or $\mathrm{mix} \to pp$) takes place. $\square$

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25e3ae9f86fd",
+          "ts": "3bca678d4634",
+          "lean": "57c6a3af4ba0",
+          "lean_statement": "c6512d317d2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-i-p-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:42.820Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "Iff of curvature zero with the infinitesimal pure braid relations is curvature_zero_iff_isFlat (InfinitesimalPureBraid.lean), over char-0 field; Casimir clause for every n is casimir_curvature_zero via S.casimir_isFlat. Extra Lean hypothesis hdiag concerns diagonal entries the statement does not index (take M_ii = 0). Narrative (invariance, Arnold relation, residues for converse) matches."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:42.820Z"
+}

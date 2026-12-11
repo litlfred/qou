@@ -26,10 +26,14 @@ export default remark({
   tags: ["path-integral", "feynman", "dictionary", "categorical-trace"],
   uses: [
     "def:categorical-transfer-matrix",
+    "thm:feynman-history-vs-spectral-collapse",
     "conj:feynman-classical-limit",
     "prop:photon-threading-mass",
   ],
   cites: [
     "yekutieli2015",
+    "ram2006",
+    "okounkov-vershik1996",
+    "hoefsmit1974",
   ],
 });

@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:double-slit-massive-pattern",
+  interprets: "rem:double-slit-massive-pattern",
   label: "rem:double-slit-two-modes",
   title: "Two scattering modes and band-width anomalies",
   uses: [
-    "prop:double-slit-massive-pattern",
+    "rem:double-slit-massive-pattern",
     "def:observation",
     "rem:knot-basis-color-content",
   ],

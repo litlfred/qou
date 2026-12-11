@@ -7,7 +7,7 @@ export default remark({
     "Frobenius-antipode symmetrization closes the neutron tower",
   uses: [
     "conj:frobenius-antipode-unifies-chirality-and-tower",
-    "conj:six-term-mass-formula-complete",
+    "def:six-term-mass-expression",
   ],
   cites: ["kassel1995"],
   tags: [

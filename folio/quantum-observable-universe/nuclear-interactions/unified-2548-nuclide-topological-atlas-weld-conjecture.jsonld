@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-unified-2548-nuclide-topological-atlas-weld",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:unified-2548-nuclide-topological-atlas-weld",
+  "kind": "conjecture",
+  "title": "Conditional scale realization of the unified $A = 2\\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\\mathrm{Be}$ touching-$2\\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\\Lambda_{\\mathrm{FCC}}$ ${}^3\\mathrm{He}$ splitting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-unified-2548-nuclide-topological-atlas-weld",
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/saito1969",
+    "references/cottingham1963",
+    "references/walker-loud-carlson-miller2012"
+  ],
+  "tags": [
+    "simplicial-homology",
+    "nuclear-binding",
+    "alpha-clustering",
+    "beryllium-8",
+    "tritium",
+    "alpha-decay",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UnifiedTopologicalAtlasWeld.UnifiedTopologicalAtlasWeldClass",
+  "text": "unified-2548-nuclide-topological-atlas-weld-conjecture.md",
+  "provenance": "authored"
+}

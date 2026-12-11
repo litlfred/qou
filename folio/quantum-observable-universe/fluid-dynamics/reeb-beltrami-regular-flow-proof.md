@@ -18,4 +18,6 @@ for instance $2g(\nabla_{e_1}e_2, e_3) = s - (-\tfrac1s) + (-\tfrac1s) = s$.
 
 For item 3 write $u(t) = a(t)\,V$. Then $\mathrm{div}\,u = 0$ and $\nabla_u u = a^2\,\nabla_V V = 0$ by item 1, so with constant $p$ the equations reduce to $a'(t)\,V = \nu\,a(t)\,L V$. By items 1 and 2, $L_{\mathrm{Def}} V = -(s^2 - s^2)\,V = 0$, $L_H V = -s^2 V$ and $L_B V = -\tfrac{s^2}{2} V$. This gives $a' = 0$, $a' = -\nu s^2 a$ and $a' = -\tfrac{\nu s^2}{2} a$ respectively, with the stated solutions. Each $u(t)$ is a smooth multiple of the smooth field $V$ for all $t$.
 
+The Lean theorem `reeb_beltrami_regular_flow` checks items 1 and 2 and the reduction of item 3 on the Lie algebra: it computes the three operators on multiples of $V$ and checks that each flow makes the Navier--Stokes residual $\partial_t u + \nabla_u u - \nu L u$ vanish.
+
 Two standard facts are used throughout: left-invariant vector fields, forms and metrics on $\mathrm{PSL}_2(\mathbb{R})$ descend to $\Gamma\backslash\mathrm{PSL}_2(\mathbb{R})$, and on left-invariant fields the operators $\nabla$, $\mathrm{Ric}$, $\nabla^*\nabla$ and $\Delta_H$ of $(M, g_s)$ are computed in the Lie algebra, as above. $\square$

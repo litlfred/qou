@@ -37,10 +37,9 @@ theorem padicValRat_prime_zpow (q p : ℕ) [Fact q.Prime] (hp : p.Prime) (a : �
 
 /-- The `q`-adic valuation of a finite product of prime powers is the sum of the exponents of
 the factors equal to `q`. -/
-theorem padicValRat_prod {ι : Type*} (q : ℕ) [Fact q.Prime] (s : Finset ι) (f : ι → ℕ)
+theorem padicValRat_prod {ι : Type*} [DecidableEq ι] (q : ℕ) [Fact q.Prime] (s : Finset ι) (f : ι → ℕ)
     (hf : ∀ i ∈ s, (f i).Prime) (a : ι → ℤ) :
     padicValRat q (∏ i ∈ s, (f i : ℚ) ^ a i) = ∑ i ∈ s, if f i = q then a i else 0 := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hjs ih =>
@@ -55,10 +54,9 @@ theorem padicValRat_prod {ι : Type*} (q : ℕ) [Fact q.Prime] (s : Finset ι) (
 
 /-- **Unique factorisation in `ℚˣ`.** If `∏_{i ∈ s} p_i^{a_i} = 1` for distinct primes `p_i`,
 every exponent vanishes. -/
-theorem exponents_eq_zero_of_prod_eq_one {ι : Type*} (s : Finset ι) (f : ι → ℕ)
+theorem exponents_eq_zero_of_prod_eq_one {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℕ)
     (hf : ∀ i ∈ s, (f i).Prime) (hinj : Set.InjOn f s) (a : ι → ℤ)
     (h : ∏ i ∈ s, (f i : ℚ) ^ a i = 1) : ∀ j ∈ s, a j = 0 := by
-  classical
   intro j hj
   haveI : Fact (f j).Prime := ⟨hf j hj⟩
   have hv := padicValRat_prod (f j) s f hf a

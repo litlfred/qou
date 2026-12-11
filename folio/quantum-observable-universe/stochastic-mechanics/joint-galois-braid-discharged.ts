@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Joint motivic-Galois $\\times$ braid action commutes on cells with a central factorisation",
   lean: {
-    ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.joint_action_discharged",
+    ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.centralCell_galois_braid_commute",
     validation: "not_checked",
   },
   uses: [],
@@ -21,6 +21,7 @@ export default proposition({
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:joint-galois-braid-figure-8-verified` from uses: the commutation is proved from the stated central-factorisation and conjugation hypotheses; the figure-eight case is a special case, not an input." },
+    { kind: "note", date: "2026-12-07", body: "Lean ref moved from joint_action_discharged (conditional on the class JointGaloisBraidDecomposition, whose fields are not the statement's hypotheses) to centralCell_galois_braid_commute, which takes hypotheses 1 and 2 directly: a central idempotent e, a central Galois image, a scalar factor r, and conjugation by a unit beta. It is unconditional over any commutative ring R and R-algebra H." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration joint_action_discharged proves the commutation from an injective product decomposition on which the two actions move separate factors, carried as fields of JointGaloisBraidDecomposition; the existence of that decomposition for H_q^(n,K) is not formalised." },
     {
       kind: "note",

@@ -14,15 +14,14 @@ export default remark({
   uses: [
     "def:atomic-mass-gb-nf",
     "prop:categorical-mass-markov",
-    "prop:rho-k-graded-expansion",
+    "rem:rho-k-graded-expansion",
     "prop:alpha-shift-torus-knot",
     "prop:alpha-em-shift-multiplicative-chain",
     "conj:binding-scale-catalan",
     "sec:atomic-braid-mass-foundations",
-    "prop:per-nucleon-shift-additive-linearity",
-    "thm:wedderburn-mass-formula",
+    "conj:per-nucleon-shift-additive-linearity",
+    "rem:wedderburn-functional-atomic-reading",
     "conj:knot-mass-formula-unified",
   ],
   cites: ["kassel1995", "jones1987", "codata2022"],
-  authorNotes: [],
 });

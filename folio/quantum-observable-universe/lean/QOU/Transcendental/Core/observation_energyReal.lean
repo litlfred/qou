@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # Calculus Mean-Value Constructor for `ObservationEnergyContext`
 
-Proves that `C^{1,1}` differentiability (`HasDerivAt S (S' x) x` with `|S' x - dS_dq| ≤ L · |x - q|`
+Proves that `C^{1,1}` differentiability near `q` (`HasDerivAt S (S' x) x` on `|x - q| ≤ δq`, with `|S' x - dS_dq| ≤ L · |x - q|`
 on `|x - q| ≤ δq`) constructs a valid `QOU.QuantumObservableUniverse.ObservationEnergyContext`
 via `Convex.norm_image_sub_le_of_norm_hasDerivWithin_le`.
 -/
@@ -18,47 +18,50 @@ namespace QOU.QuantumObservableUniverse
 theorem hasDerivAt_taylor_remainder_le
     {q δq dS_dq L : ℝ} {S S' : ℝ → ℝ}
     (hL : 0 ≤ L)
-    (hderiv : ∀ x : ℝ, HasDerivAt S (S' x) x)
+    (hderiv : ∀ x : ℝ, |x - q| ≤ δq → HasDerivAt S (S' x) x)
     (hlip : ∀ x : ℝ, |x - q| ≤ δq → |S' x - dS_dq| ≤ L * |x - q|)
     {δ : ℝ} (hδ : |δ| ≤ δq) :
     |S (q + δ) - S q - δ * dS_dq| ≤ L * |δ| * |δ| := by
-  have hgderiv : ∀ t : ℝ,
+  have hgderiv : ∀ t : ℝ, |t| ≤ δq →
       HasDerivAt (fun s : ℝ => S (q + s) - S q - s * dS_dq)
         (S' (q + t) - dS_dq) t := by
-    intro t
+    intro t ht
     have h1 : HasDerivAt (fun s : ℝ => S (q + s)) (S' (q + t)) t := by
-      simpa using (hderiv (q + t)).comp t ((hasDerivAt_id t).const_add q)
+      have hx := hderiv (q + t) (by rw [add_sub_cancel_left]; exact ht)
+      simpa using hx.comp t ((hasDerivAt_id t).const_add q)
     have h2 : HasDerivAt (fun s : ℝ => s * dS_dq) dS_dq t := by
       simpa using (hasDerivAt_id t).mul_const dS_dq
     simpa using (h1.sub_const (S q)).sub h2
+  have hxabs_of : ∀ x ∈ Set.uIcc (0 : ℝ) δ, |x| ≤ |δ| := by
+    intro x hx
+    rw [Set.mem_uIcc] at hx
+    rcases hx with ⟨h0, hd⟩ | ⟨hd, h0⟩
+    · rw [abs_of_nonneg h0, abs_of_nonneg (le_trans h0 hd)]; linarith
+    · rw [abs_of_nonpos h0, abs_of_nonpos (le_trans hd h0)]; linarith
   have hbnd : ∀ x ∈ Set.uIcc (0 : ℝ) δ,
       ‖S' (q + x) - dS_dq‖ ≤ L * |δ| := by
     intro x hx
-    rw [Set.mem_uIcc] at hx
-    have hxabs : |x| ≤ |δ| := by
-      rcases hx with ⟨h0, hd⟩ | ⟨hd, h0⟩
-      · rw [abs_of_nonneg h0, abs_of_nonneg (le_trans h0 hd)]; linarith
-      · rw [abs_of_nonpos h0, abs_of_nonpos (le_trans hd h0)]; linarith
+    have hxabs : |x| ≤ |δ| := hxabs_of x hx
     have hlip' := hlip (q + x) (by rw [add_sub_cancel_left]; exact le_trans hxabs hδ)
     rw [add_sub_cancel_left] at hlip'
     rw [Real.norm_eq_abs]
     exact le_trans hlip' (mul_le_mul_of_nonneg_left hxabs hL)
   have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun x _ => (hgderiv x).hasDerivWithinAt) hbnd (convex_uIcc 0 δ)
+    (fun x hx => (hgderiv x (le_trans (hxabs_of x hx) hδ)).hasDerivWithinAt) hbnd (convex_uIcc 0 δ)
     Set.left_mem_uIcc Set.right_mem_uIcc
   simp only [add_zero, sub_zero, sub_self, zero_mul] at key
   rwa [Real.norm_eq_abs, Real.norm_eq_abs] at key
 
-/-- Construct an `ObservationEnergyContext` from `C^{1,1}` calculus hypotheses (`HasDerivAt`
-plus Lipschitz derivative on `|x - q| ≤ δq`). -/
+/-- Construct an `ObservationEnergyContext` from `C^{1,1}` calculus hypotheses near `q`
+(`HasDerivAt` and a Lipschitz derivative, both on `|x - q| ≤ δq`). -/
 noncomputable def ObservationEnergyContext.ofHasDerivAt
-    (q : ℝ) (hq : 1 < q) (δq : ℝ) (hδq : 0 < δq)
+    (q : ℝ) (hq : 0 < q) (δq : ℝ) (hδq : 0 < δq)
     (S S' E_classical : ℝ → ℝ) (dS_dq L : ℝ) (hL : 0 ≤ L)
-    (hderiv : ∀ x : ℝ, HasDerivAt S (S' x) x)
+    (hderiv : ∀ x : ℝ, |x - q| ≤ δq → HasDerivAt S (S' x) x)
     (hlip : ∀ x : ℝ, |x - q| ≤ δq → |S' x - dS_dq| ≤ L * |x - q|) :
     ObservationEnergyContext where
   q := q
-  q_gt_one := hq
+  q_pos := hq
   δq := δq
   δq_pos := hδq
   hbar := fun x => 1 - x⁻¹

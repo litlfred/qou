@@ -60,14 +60,11 @@ algebraic coincidence. The mass predictions
 and the categorical derivation live entirely over $\mathbb{Z}[q, q^{-1}]$. They function independently of whether the volumes are transcendental, algebraic, or
 rational.
 
-**Lean statement.** For every complex root $z$ of $z^3 - z^2 + 1$ with
+**Transcendence over $\mathbb{Q}$.** For every complex root $z$ of $z^3 - z^2 + 1$ with
 positive imaginary part, the three real numbers $2\,\mathrm{Cl}_2(\pi/3)$,
-$3\,D(z)$ and $8G$ are algebraically independent over $\mathbb{Q}$. Here
-$\mathrm{Cl}_2$ is the Clausen function, $D$ is the Bloch--Wigner function
-and $G$ is Catalan's constant, each defined in Lean as a series. These are
-$\mathrm{Vol}(4_1)$, $\mathrm{Vol}(5_2)$ and $\mathrm{Vol}(\mathcal{B}_3)$ by
-classical hyperbolic geometry; that identification is not formalised. The
-Lean states independence over $\mathbb{Q}$. Over $\mathbb{Q}[q, q^{-1}]$ with
+$3\,D(z)$ and $8G$ are conjectured to be algebraically independent over $\mathbb{Q}$, where
+$\mathrm{Cl}_2$ is the Clausen function, $D$ is the Bloch--Wigner function,
+and $G$ is Catalan's constant, corresponding by classical hyperbolic geometry to
+$\mathrm{Vol}(4_1)$, $\mathrm{Vol}(5_2)$, and $\mathrm{Vol}(\mathcal{B}_3)$. Over $\mathbb{Q}[q, q^{-1}]$ with
 $q$ a formal variable this is the same statement, since the three numbers are
-constants. The clause over $\mathbb{Q}(q_0)$ depends on the measured value
-$q_0$ and is not part of the Lean statement.
+constants, whereas the stronger clause over $\mathbb{Q}(q_0)$ depends additionally on the calibrated value $q_0$.

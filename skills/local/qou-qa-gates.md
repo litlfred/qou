@@ -47,6 +47,25 @@ link) and
 [`literature-first-check.py`](../../scripts/literature-first-check.py)
 (⚠ on a new audit doc with no literature section). Each has `--selftest`.
 
+**Result trichotomy at every stage (owner, 2026-12-07).** Each result block is
+proved (explanatory narrative proof plus a consistent, non-vacuous Lean proof),
+a `conj:` with tracking beans, or cited to an external paper. Authors check it
+before commit, reviewers on the PR, and the post-publication QA run on `main`
+reports every block that is none of the three. The existing backlog is never gated, and the commit hook only warns. A NEW
+structural gap, or a new missing, stale or disagreeing narrative–Lean agreement
+verdict, blocks in the merge queue through `strangler-ratchet-diff.py` (owner card
+18:47:39Z, *"Three-way check plus agreement ratchet"*). Rule,
+stages and checker (`scripts/result-completeness-ratchet.py`, PR #13040):
+[`qou-content-architecture`](qou-content-architecture.md) §3.
+
+**Probes are preregistered; measured values stay out of proofs.** A probe of an
+open gap commits its `PREREGISTRATION.md` (expected outcome, what refutes it,
+fixed inputs, literature section) before it first runs
+([`swarm-sibling-launch`](swarm-sibling-launch.md),
+[`evidence-gathering-and-provenance`](evidence-gathering-and-provenance.md)).
+No measured value enters a statement, a narrative proof or a Lean proof
+(`req:content-lifecycle#no-measured-values-in-proofs`).
+
 **Lean audits — the fast ratchets before every commit, the full table on publish
 (owner, 2026-12-03).** Verbatim: *"three should be LOTS of lean audits...
 vacuity, axioms, etc."* and *"add QA checks these to skills/process tools for
@@ -55,9 +74,13 @@ runs every source-level Lean audit and writes one record per gate to
 `test/results/lean-qa/<gate>.json`, in the shared `counts` vocabulary.
 
 - **Before a commit that touches `.lean`:** `python3 scripts/lean-qa.py --fast`
-  (also run by `scripts/check-sidecars.sh`). It runs the five drain-only
-  ratchets: transcendental boundary, Coev routing, divided powers, base ring
-  (§7c), MathlibExt namespace. Red means this tree added something across a line that only drains.
+  (also run by `scripts/check-sidecars.sh`). It runs every `strict`
+  drain-only ratchet (`--list` names them), among them transcendental boundary,
+  Coev routing, divided powers, base ring (§7c, ring first), local classical
+  use, named choices, non-exact compute and MathlibExt namespace, and the other
+  strict rows of `lean-qa.py`, among them [`result-completeness`](result-completeness.md)
+  (every result is proved here with agreeing narrative and Lean, a tracked
+  conjecture, or `provedIn` an external paper; owner 2026-12-07). Red means this tree added something across a line that only drains.
   Fix at the source; never rebaseline to grow a baseline.
 - **Diff-scoped, on every Lean commit and every PR:**
   `python3 scripts/strangler-ratchet-diff.py` runs the same strict ratchets on

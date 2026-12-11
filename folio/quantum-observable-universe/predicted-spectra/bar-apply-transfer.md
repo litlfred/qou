@@ -14,8 +14,7 @@ For every $a > 0$:
    If $a < 1$ and $\bigl(\forall q \in (a, a^{-1}),\, P(q)\bigr)$, then
    $\bigl(\forall q \in \mathbb{R}_{>0} \setminus \{a, a^{-1}\},\, P(q)\bigr)$
    does not follow in general. If $P$ is continuous on
-   $\mathbb{R}_{>0}$, bar-invariance forces $P$ to extend symmetrically
-   across both endpoints.
+   $\mathbb{R}_{>0}$, $P$ extends to all of $\mathbb{R}_{>0}$.
 
 3. **Negation transfer.**
    $\bigl(\exists q < a,\, q > 0 \land \neg P(q)\bigr) \iff

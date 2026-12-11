@@ -26,7 +26,7 @@
     "phase-boundary",
     "substrate-parameter"
   ],
-  "leanRef": "qou:QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band",
+  "leanRef": "qou:QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band_maximal",
   "text": "bar-self-dual-confinement-band.md",
   "leanSource": "bar-self-dual-confinement-band.lean",
   "provenance": "authored"

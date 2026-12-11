@@ -62,6 +62,41 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3dd70a9ce9e8",
+          "ts": "1ff8e029e877",
+          "lean": "65d5542ae62f",
+          "lean_statement": "830492dd08ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:05:55.900Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New delta_max_uniform_bound: on a finite-dim inner product space W over R or C, for operators xFree n, xAtom n with op-norm <= normRho for n>=1, |Tr xFree n - Tr xAtom n| <= 2 * dim W * normRho for every n>=1 (via |Tr x| <= dim W * ||x||). The old ref was a structure field carrying a different (conjectural) bound."
+      },
+      {
+        "field_hash": {
+          "md": "3dd70a9ce9e8",
+          "ts": "fbbc8cbec517",
+          "lean": "30bbd0247646",
+          "lean_statement": "ca8f7e59795f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:15:39.357Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "QOU.Transcendental...DeltaMaxUniformBound.delta_max_uniform_bound: on a finite-dim inner product space over R or C, |Tr x_free n - Tr x_atom n| <= 2 d_q normRho for all n >= 1 given the per-level operator-norm hypothesis (trace <= dim * op-norm via an orthonormal basis inline); moved behind the transcendental boundary, statement unchanged."
       }
     ],
     "proof-statement-integrity": [
@@ -3025,6 +3060,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z",
+  "updated_at": "2026-12-07T20:15:39.357Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

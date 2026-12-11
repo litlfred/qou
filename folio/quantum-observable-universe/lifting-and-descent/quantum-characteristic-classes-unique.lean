@@ -1,5 +1,6 @@
 import QOU.Core.Basic
 import QOU.LiftingDescent.QuantumCharacteristicClassDisplay
+import QOU.LiftingDescent.QuantumCharClassCocycle
 
 
 /-!
@@ -59,5 +60,24 @@ theorem QuantumCharClasses.unique
   subst hinst
   subst hkappa
   rfl
+
+/-- **Quantum characteristic classes are unique** ([`prop:quantum-characteristic-classes-unique`]):
+    two choices `ξ, ξ'` of local lifts of the same cocycle give defects that
+    differ by the coboundary of the band-valued cochain `β = ξ' ξ⁻¹`, so they
+    represent the same class. Replaces `QuantumCharClasses.unique`. -/
+-- Ref: [leitner2026] lifting-and-descent/quantum-characteristic-classes-unique-proof.md
+theorem QuantumCharClasses.defect_cohomologous {I G' G : Type*} [Group G'] [Group G]
+    (π : G' →* G) (hcent : ∀ x : G', π x = 1 → ∀ y : G', x * y = y * x)
+    (ξ ξ' : I → I → G') (h : ∀ a b, π (ξ' a b) = π (ξ a b)) (a b c : I) :
+    π (ξ' a b * (ξ a b)⁻¹) = 1 ∧
+    QuantumCharClasses.defect ξ' a b c
+      = (ξ' a b * (ξ a b)⁻¹) * (ξ' b c * (ξ b c)⁻¹) * (ξ' a c * (ξ a c)⁻¹)⁻¹
+        * QuantumCharClasses.defect ξ a b c := by
+  have hβ : ∀ x y, π (ξ' x y * (ξ x y)⁻¹) = 1 := fun x y => by
+    rw [map_mul, map_inv, h, mul_inv_cancel]
+  refine ⟨hβ a b, ?_⟩
+  have := QuantumCharClasses.defect_change_of_lift π hcent ξ
+    (fun x y => ξ' x y * (ξ x y)⁻¹) hβ a b c
+  simpa only [inv_mul_cancel_right] using this
 
 end QOU

@@ -183,7 +183,7 @@ theorem mulLeft_pi_eq_piMapEndo {ι : Type*} {F : Type*} [CommRing F] {A : ι �
   ext x i; simp [piMapEndo, LinearMap.mulLeft_apply, Pi.mul_apply]
 
 /-- A central element of a finite product ring is central componentwise. -/
-theorem center_pi_componentwise {ι : Type*} {A : ι → Type*} [∀ i, Ring (A i)]
+theorem center_pi_componentwise {ι : Type*} [DecidableEq ι] {A : ι → Type*} [∀ i, Ring (A i)]
     (z : ∀ i, A i) (hz : z ∈ Set.center (∀ i, A i)) (i : ι) :
     z i ∈ Set.center (A i) := by
   rw [Semigroup.mem_center_iff] at hz ⊢

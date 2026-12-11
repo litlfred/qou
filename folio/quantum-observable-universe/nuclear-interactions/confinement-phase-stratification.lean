@@ -71,13 +71,11 @@ theorem isOpen_strictLocus [Finite ι] (g : ι → ℝ × E → ℝ)
 
 /-- The active support at `q`: dual variables that are strictly positive. -/
 noncomputable def activeSupport {κ : Type*} [Fintype κ] (y : κ → ℝ → ℝ) (q : ℝ) :
-    Finset κ := by
-  classical
-  exact Finset.univ.filter (fun i => 0 < y i q)
+    Finset κ :=
+  Finset.univ.filter (fun i => 0 < y i q)
 
 theorem mem_activeSupport {κ : Type*} [Fintype κ] (y : κ → ℝ → ℝ) (q : ℝ) (i : κ) :
     i ∈ activeSupport y q ↔ 0 < y i q := by
-  classical
   simp [activeSupport]
 
 /-- On a preconnected set, a strictly complementary pair of continuous

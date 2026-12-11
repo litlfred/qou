@@ -21,4 +21,4 @@ Suppose the [algebraic independence conjecture](#conj:hyperbolic-volume-transcen
 5. **Bandwidth bounds.** The :refterm[aether]{#aether} satisfies the information-bandwidth bounds $\mathfrak{B}(q)$ with slack. The topological mass formula, the Gröbner--Shirshov construction, and the spectral predictions remain valid. They reside in $\mathbb{Z}[q, q^{-1}]$ (see [formal chain remark](#rem:formal-chain-transcendence)).
 
 **Consequence for the conditional results.**
-Dependence implies that the independence hypothesis fails. The conditional implication from tower non-collapse to independence then holds only vacuously: its hypothesis, the :refterm[Yekutieli lifting condition]{#yekutieli-lifting-condition}, is unsatisfiable.
+Dependence implies that the independence hypothesis fails. The conditional implication from tower non-collapse to independence then holds only vacuously: its hypothesis, the :refterm[quantum lifting condition]{#yekutieli-lifting-condition}, is unsatisfiable.

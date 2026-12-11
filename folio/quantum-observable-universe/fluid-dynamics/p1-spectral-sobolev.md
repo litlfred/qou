@@ -1,3 +1,5 @@
+Parts (a) and (c) assume the completeness of the quantum Peter–Weyl theorem, which holds at generic $q$, and a Fourier model in which the eigenforms of $\Delta_q$ are indexed by $k \in \mathbb{Z}$ with eigenvalue $[k]_q^2$; that model is used in the argument sketch and not yet constructed in $\Omega^1(A)$. The bounds in (b) on $[k]_q^2$ are elementary and hold for every $q > 1$.
+
 Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) carrying [aether parameter](#def:aether-parameter) $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ be the [$q$-Laplacian](#rem:q-laplacian-interpretation) operating on $\Omega^1(A)$, and let $\langle \cdot, \cdot \rangle_\varTheta$ supply the [Tanaka–Webster inner product](#rem:hodge-laplacian-relation).
 
 Then:
@@ -35,4 +37,4 @@ $$
   C_q = \Bigl(1 + 2\sum_{k=1}^\infty \frac{1}{1+[k]_q^2}\Bigr)^{1/2},
 $$
 
-and this constant is sharp. The constant $C_q$ converges for all $q > 1$ because $(1+[k]_q^2)^{-1} = O(q^{-2k})$. In the one-dimensional :refterm[classical limit]{#classical-limit-functor} ($q \to 1$), $[k]_q \to k$ and $C_q^2 \to 1 + 2\sum_{k \geq 1}(1+k^2)^{-1} = \pi\coth\pi$. However, across the 3-dimensional state bundle $\mathcal{S}$, the growing eigenvalue multiplicities $(2j+1)^2$ force $C_q$ to diverge. The embedding fails in the classical 3D limit.
+The constant $C_q$ converges for all $q > 1$ because $(1+[k]_q^2)^{-1} = O(q^{-2k})$. In the one-dimensional :refterm[classical limit]{#classical-limit-functor} ($q \to 1$), $[k]_q \to k$ and $C_q^2 \to 1 + 2\sum_{k \geq 1}(1+k^2)^{-1} = \pi\coth\pi$. However, across the 3-dimensional state bundle $\mathcal{S}$, the growing eigenvalue multiplicities $(2j+1)^2$ force $C_q$ to diverge. The embedding fails in the classical 3D limit.

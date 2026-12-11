@@ -1,5 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Instances.RealVectorSpace
+import QOU.Transcendental.MassTheory.LogEnergyUniqueness.EnergyEqMulLog
 
 /-!
 # The logarithm is the only continuous additive reading of a positive multiplicative trace
@@ -21,52 +20,16 @@ What this does NOT prove (these remain premises of the bridge, item 2 of
 * the constant c, i.e. the unit E₀ and its sign.
 
 Audit: `docs/audits/2026-12-03-energy-bridge-log-uniqueness-and-eigenphase-wraps.md`.
+
+The earlier steps of this file are a chain of modules under `LogEnergyUniqueness/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 mul_log_mul_add
 -/
 
 namespace QOU.MassTheory.LogEnergyUniqueness
 
 open Real
-
-/-- **Cauchy on (0, ∞).** A function continuous on (0, ∞) that turns products of positive
-numbers into sums is `c · log`, with `c = g (exp 1)`. -/
-theorem eq_mul_log_of_mul_add {g : ℝ → ℝ}
-    (hmul : ∀ x y, 0 < x → 0 < y → g (x * y) = g x + g y)
-    (hcont : ContinuousOn g (Set.Ioi 0)) :
-    ∀ x, 0 < x → g x = g (exp 1) * log x := by
-  let f : ℝ →+ ℝ :=
-    { toFun := fun t => g (exp t)
-      map_zero' := by
-        have h := hmul 1 1 one_pos one_pos
-        rw [mul_one] at h
-        show g (exp 0) = 0
-        rw [exp_zero]
-        linarith
-      map_add' := fun s t => by
-        show g (exp (s + t)) = g (exp s) + g (exp t)
-        rw [exp_add]
-        exact hmul _ _ (exp_pos s) (exp_pos t) }
-  have hf : Continuous f :=
-    hcont.comp_continuous continuous_exp (fun t => exp_pos t)
-  intro x hx
-  have h := map_real_smul f hf (log x) 1
-  simp only [smul_eq_mul, mul_one] at h
-  have hx' : g x = f (log x) := by
-    show g x = g (exp (log x))
-    rw [exp_log hx]
-  rw [hx', h]
-  show log x * g (exp 1) = g (exp 1) * log x
-  ring
-
-/-- **The energy reading.** Let `v` be a positive value attached to each word (for the bridge,
-the paired trace τ(x†x)), and let the energy be `E w = g (v w)` with `g` continuous on (0, ∞)
-and additive on products. Then `E w = c · log (v w)` with `c = g (exp 1)`. The constant `c`
-is not fixed. -/
-theorem energy_eq_mul_log {W : Type*} (v : W → ℝ) (hpos : ∀ w, 0 < v w)
-    {g : ℝ → ℝ} (hmul : ∀ x y, 0 < x → 0 < y → g (x * y) = g x + g y)
-    (hcont : ContinuousOn g (Set.Ioi 0)) (E : W → ℝ) (hE : ∀ w, E w = g (v w)) :
-    ∀ w, E w = g (exp 1) * log (v w) := fun w => by
-  rw [hE w]
-  exact eq_mul_log_of_mul_add hmul hcont (v w) (hpos w)
 
 /-- Additivity alone does not fix the constant: every `c · log` satisfies the hypotheses. -/
 theorem mul_log_mul_add (c : ℝ) :

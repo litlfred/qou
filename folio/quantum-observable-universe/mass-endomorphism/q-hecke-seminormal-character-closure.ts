@@ -38,7 +38,7 @@ export default proposition({
     "Partition-sum form of $\\mathrm{tr}_M$ via Wenzl $y_\\lambda$ and " +
     "Hoefsmit $\\chi^\\lambda_q$ agrees with the canonical Markov-axiom reducer",
   lean: {
-    ref: "qou:QOU.BraidKnot.QHeckeSeminormalCharacterClosure.character_closure",
+    ref: "qou:QOU.BraidKnot.ReducerCharacterClosure.q_hecke_seminormal_character_closure",
     validation: "not_checked",
   },
   proofs: ["prf:q-hecke-seminormal-character-closure"],
@@ -72,6 +72,11 @@ export default proposition({
     "infrastructure",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "lean.ref repointed to q_hecke_seminormal_character_closure (new sibling .lean): the canonical reducer towerTr, read on H_{n+1}(q) through σ_i ↦ σ_i, is a Markov trace family (reducerFamily), so it equals the Wenzl-weighted seminormal character sum exactly, for every element and every generic q; every Markov trace family at z_D does; three-row weights vanish. The numerical agreement at q₀ is a special case. Sorry-free; axioms propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "refined-framing",
       date: "2026-12-07",

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "coleman-weinberg1973",
+  "type": "article-journal",
+  "title": "Radiative Corrections as the Origin of Spontaneous Symmetry Breaking",
+  "author": [
+    {
+      "family": "Coleman",
+      "given": "Sidney"
+    },
+    {
+      "family": "Weinberg",
+      "given": "Erick"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "volume": "7",
+  "issue": "6",
+  "page": "1888-1910",
+  "DOI": "10.1103/PhysRevD.7.1888",
+  "URL": "https://doi.org/10.1103/PhysRevD.7.1888"
+}

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Alternation of $\\mathfrak{Q}_\\beta$ precision-ladder coefficients $c_k$ between Kashiwara matrix elements (intra-block) and Jones invariants (inter-block): interpretation via two moduli spaces meeting at Markov closure, twisted by GB jet order",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
   "cites": [
     "references/kashiwara1990",
     "references/jones1985"
