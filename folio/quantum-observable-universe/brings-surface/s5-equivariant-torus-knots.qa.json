@@ -1249,6 +1249,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "710c98d40b44",
+          "ts": "94e31d6231e4",
+          "lean": "5b329c25963f"
+        },
+        "result": "pass",
+        "notes": "Both order tests stated as iff for odd s ≥ 3 over Perm (Fin 5)",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "s5_torus_knot_tests (s5-equivariant-torus-knots.lean:168) states, for 3 ≤ s odd, (∃ σ : Perm (Fin 5), orderOf σ = s) ↔ s = 3 ∨ s = 5 and (∃ σ, orderOf σ = 2s) ↔ s = 3 — the .md's tests 1 and 2; the knot-symmetry reading is interpretation, which the .md itself separates from the tests."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1763,6 +1782,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "710c98d40b44",
+          "ts": "94e31d6231e4",
+          "lean": "5b329c25963f"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the .md's claims are exactly the two order statements",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md defines each test as 'S5 contains an element of order s / 2s' and asserts the iffs; s5_torus_knot_tests (:168) proves both. The caveat correctly notes the equivariant-embedding reading is not formalised, and the .md does not claim it as part of the tests."
       }
     ],
     "da-citation-misuse": [

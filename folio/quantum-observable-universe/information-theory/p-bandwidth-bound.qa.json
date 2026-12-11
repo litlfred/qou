@@ -130,6 +130,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d7d5a3e12ce0",
+          "ts": "61431c525c06",
+          "lean": "6e1fe8123020",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/p_bandwidth_bound.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture encoded with free Prop carriers inP and bandwidthBounded, both directions assumed.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PBandwidthContext (p_bandwidth_bound.lean:70) has free fields inP : Prop and bandwidthBounded : Prop plus p_to_bandwidth and bandwidth_to_p; theorem p_bandwidth_bound returns the pair as the iff. The carriers are not tied to P-time decision or to the transfer-matrix cost, so the class is trivially inhabited (both True) and does not state the .md's bandwidth equivalence."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -391,6 +411,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d7d5a3e12ce0",
+          "ts": "61431c525c06",
+          "lean": "6e1fe8123020",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/p_bandwidth_bound.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: vacuous encoding.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "With inP and bandwidthBounded free Props, any instance (e.g. both True) satisfies the class, so L(B) is vacuously implied and says nothing about the .md's t(c) <= B(q)^-1 poly(c) characterisation; the .ts caveat itself notes the whole content is carried by the two hypotheses."
       }
     ],
     "da-citation-misuse": [

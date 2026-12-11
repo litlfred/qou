@@ -1259,6 +1259,25 @@
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
         "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/geom-universality.lean uses a class-conjecture pattern, matching the conjectural nature of 'Universality of $\\\\mathrm{Geom}(K)$: the categorical volume form yields $\\\\mathrm{Vol}(K)$ and $\\\\mathrm{CS}(K)$'.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "43f28f698d43",
+          "ts": "a4a545c43d4b",
+          "lean": "38687e0e62e9"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection of a trivially inhabited context; conjecture deprecated as false.",
+        "reviewed_at": "2026-12-11T16:45:24.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.geom_universality (lean/QOU/BraidsAndKnots/geom_universality.lean:73) returns ctx.claim_universality verbatim; the GeomUniversalityContext fields (Knot, Geom, Vol_4_1) are free, so e.g. Knot := Unit inhabits it. Functoriality (condition 2) and the Vol/CS identification of the .md are not encoded."
       }
     ],
     "da-citation-misuse": [
@@ -1471,6 +1490,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "43f28f698d43",
+          "ts": "a4a545c43d4b",
+          "lean": "38687e0e62e9"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection of a trivially inhabited context; conjecture deprecated as false.",
+        "reviewed_at": "2026-12-11T16:45:24.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.geom_universality (lean/QOU/BraidsAndKnots/geom_universality.lean:73) returns ctx.claim_universality verbatim; the GeomUniversalityContext fields (Knot, Geom, Vol_4_1) are free, so e.g. Knot := Unit inhabits it. Functoriality (condition 2) and the Vol/CS identification of the .md are not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [

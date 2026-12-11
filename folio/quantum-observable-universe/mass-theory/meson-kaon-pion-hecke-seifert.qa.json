@@ -135,6 +135,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b478a43ab03e",
+          "ts": "a7e2b529d69b",
+          "lean": "a27e95cf9cf6"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the full .md claim: a genuine (2,1) Hecke representation (quadratic and braid relations checked), tr(sigma_1^5) = q^5 - q^-5, the Seifert ratio 9/5, and the product 81/25 (q^5 - q^-5).",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem meson_kaon_pion_hecke_seifert (lean/QOU/MassTheory/Backing/MesonKaonPionHeckeSeifert.lean) : for q*qi = 1 and V3, V5 satisfying IsSeifertVol (2 n v = c (n-2)), proves the H_3 relations for the 2x2 matrices s1, s2, trace(s1^5) = q^5 - qi^5, 5 (V5/V3) = 9 and 25 * trace(s1^5) * (V5/V3)^2 = 81 (q^5 - qi^5). The ratio is a definition in the .md, so the content is exactly these two evaluations and their product."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -396,6 +415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b478a43ab03e",
+          "ts": "a7e2b529d69b",
+          "lean": "a27e95cf9cf6"
+        },
+        "result": "pass",
+        "notes": "Library Lean states the full .md claim: a genuine (2,1) Hecke representation (quadratic and braid relations checked), tr(sigma_1^5) = q^5 - q^-5, the Seifert ratio 9/5, and the product 81/25 (q^5 - q^-5).",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem meson_kaon_pion_hecke_seifert (lean/QOU/MassTheory/Backing/MesonKaonPionHeckeSeifert.lean) : for q*qi = 1 and V3, V5 satisfying IsSeifertVol (2 n v = c (n-2)), proves the H_3 relations for the 2x2 matrices s1, s2, trace(s1^5) = q^5 - qi^5, 5 (V5/V3) = 9 and 25 * trace(s1^5) * (V5/V3)^2 = 81 (q^5 - qi^5). The ratio is a definition in the .md, so the content is exactly these two evaluations and their product."
       }
     ],
     "da-citation-misuse": [

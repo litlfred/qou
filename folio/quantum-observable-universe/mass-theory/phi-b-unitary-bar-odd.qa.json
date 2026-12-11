@@ -1922,6 +1922,50 @@
         "severity": "major",
         "evidence": "New bundle QOU.MassTheory.Backing.PhiBUnitaryBarOdd.phi_b_unitary_bar_odd: 1 is sigma-unitary, closure under products, bar-even sigma-unitary has u^2=1, sigma-unitary with u^2 ne 1 is not bar-even; over any CommRing with ring endomorphism sigma. Interpretation section (unimodularity of Phi_b) is outside the claim."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "fefe2a2a4b90",
+          "ts": "42577e9739ca",
+          "lean": "fb75913e5a95",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PhiBUnitaryBarOdd.lean"
+        },
+        "result": "pass",
+        "notes": "Library Lean states all three clauses over any CommRing with a ring endomorphism sigma: 1 is sigma-unitary and closure under products; bar-even unitary squares to 1; u^2 != 1 forces sigma u != u.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem phi_b_unitary_bar_odd (lean/QOU/MassTheory/Backing/PhiBUnitaryBarOdd.lean) : IsSigmaUnitary sigma 1, closure under multiplication, (IsSigmaUnitary u -> sigma u = u -> u^2 = 1), (IsSigmaUnitary u -> u^2 != 1 -> sigma u != u), with IsSigmaUnitary sigma u := sigma u * u = 1 (QCalculus/FaddeevModularDouble.lean:86). Matches the .md's clauses 1-3 unweakened; sigma need not be an involution, a generalisation. The interpretation section is outside the statement."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "fefe2a2a4b90",
+          "ts": "42577e9739ca",
+          "lean": "fb75913e5a95",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PhiBUnitaryBarOdd.lean"
+        },
+        "result": "pass",
+        "notes": "Library Lean states all three clauses over any CommRing with a ring endomorphism sigma: 1 is sigma-unitary and closure under products; bar-even unitary squares to 1; u^2 != 1 forces sigma u != u.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem phi_b_unitary_bar_odd (lean/QOU/MassTheory/Backing/PhiBUnitaryBarOdd.lean) : IsSigmaUnitary sigma 1, closure under multiplication, (IsSigmaUnitary u -> sigma u = u -> u^2 = 1), (IsSigmaUnitary u -> u^2 != 1 -> sigma u != u), with IsSigmaUnitary sigma u := sigma u * u = 1 (QCalculus/FaddeevModularDouble.lean:86). Matches the .md's clauses 1-3 unweakened; sigma need not be an involution, a generalisation. The interpretation section is outside the statement."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:32:12.463Z",

@@ -117,6 +117,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c55cc3e409c3",
+          "ts": "7a237b71d7ef",
+          "lean": "b0f2edc4e546"
+        },
+        "result": "pass",
+        "notes": "Now rem:binding-alpha-shift-extension; Lean states its uniqueness claim faithfully: two evaluators with the same m_e, ρ_0 and force-carrier knots (p,k) agree; factorisation is a class hypothesis, as the .md hypothesises it",
+        "reviewed_at": "2026-12-11T16:44:50.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_unique_via_alpha_shift (binding-alpha-shift-extension.lean:137) proves 'B = B'' from [BindingPerRepReebPhase B m_e ρ_0] (field 'factors : ∀ A, B A = m_e * ρ_0 * (αShiftAt A : R)'), the same for B', and [BindingForceCarrierKnot hB.αShiftAt p k] (matches_alpha_shift : αShiftAt A = bindingAlphaShift (p A) (k A)). The .md says B(A) = m_e·ρ_0·α_shift(T(p_A,k_A)) 'is uniquely determined by' ρ_0 and the knot, with the (p_A,k_A) 'hypothesised'; no sorry, no measured value, no instance."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -482,6 +501,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c55cc3e409c3",
+          "ts": "7a237b71d7ef",
+          "lean": "b0f2edc4e546"
+        },
+        "result": "warn",
+        "notes": "Partial: uniqueness holds by construction once the factorisation is assumed; the substantive closure B = m_e ρ_0 k(p−1) and the knot assignment are hypotheses, disclosed as open in the .md",
+        "reviewed_at": "2026-12-11T16:44:51.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: binding_unique_via_alpha_shift (line 137) is a rewrite of two class fields, so it says nothing about whether any binding energy factors through α_shift. Partly rebutted: the block is a remark and says 'The candidate (p_A, k_A) pairs per light nucleus are hypothesised; deriving them … remains open', so the Lean claims no more than the text; the closure identity itself has no formal content."
       }
     ],
     "da-citation-misuse": [

@@ -706,6 +706,26 @@
         "reviewed_at": "2026-11-24T09:17:14.347Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "bf3c2545a863",
+          "lean": "74efe6b4f1a0",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean"
+        },
+        "result": "pass",
+        "notes": "All four cross-checks plus centrality, non-vanishing, primitivity and '# fixes e_λ iff λ = λ'' are stated; bar-invariance for every map with the bar properties.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "explicit_central_idempotent_cross_checks_all (lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean:185) proves Σ e_λ = 1, e_λe_μ = δ e_λ, φ(e_λ) = e_λ for every IsBar q n τ φ (ring map, τ q = q⁻¹, σ_i ↦ σ_i⁻¹), hashMap e_λ = e_{λ'} and the iff, centrality, e_λ ≠ 0 and primitivity, at q ≠ 0 not a root of unity, as the .md states."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1721,6 +1741,26 @@
         "reviewed_at": "2026-11-24T09:17:14.347Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "bf3c2545a863",
+          "lean": "74efe6b4f1a0",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean"
+        },
+        "result": "pass",
+        "notes": "All four cross-checks plus centrality, non-vanishing, primitivity and '# fixes e_λ iff λ = λ'' are stated; bar-invariance for every map with the bar properties.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "explicit_central_idempotent_cross_checks_all (lean/BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean:185) proves Σ e_λ = 1, e_λe_μ = δ e_λ, φ(e_λ) = e_λ for every IsBar q n τ φ (ring map, τ q = q⁻¹, σ_i ↦ σ_i⁻¹), hashMap e_λ = e_{λ'} and the iff, centrality, e_λ ≠ 0 and primitivity, at q ≠ 0 not a root of unity, as the .md states."
       }
     ],
     "da-citation-misuse": [

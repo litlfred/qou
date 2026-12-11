@@ -1150,6 +1150,24 @@
         },
         "reviewed_tree": "766b26f0b2b4db5cd1ec358a0acb0c9902903ac6",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "e69f1ee77418",
+          "ts": "5573cb589853"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean reference",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts of conj:confinement-phase-boundaries has no lean field and there is no sibling .lean; per the rule a conjecture without Lean is n/a."
       }
     ],
     "da-citation-misuse": [
@@ -1635,6 +1653,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "confinement-phase-boundaries.ts is conjecture({ label: 'conj:confinement-phase-boundaries', tracking: ['qou-50a7', 'qou-qynz'], ... }) with no lean field, and its 2026-11-28 status note says 'UNFORMALIZABLE-NOW ... σ_F, Ω(P) depend on the SDP, which has no Lean definition.' The md states five claims and a 'Supporting argument (not a proof)', so no narrative proof claims a Lean counterpart."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "e69f1ee77418",
+          "ts": "5573cb589853"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean reference",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts of conj:confinement-phase-boundaries has no lean field and there is no sibling .lean; per the rule a conjecture without Lean is n/a."
       }
     ]
   },

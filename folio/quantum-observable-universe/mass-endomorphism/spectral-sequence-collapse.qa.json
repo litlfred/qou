@@ -136,6 +136,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d854c32edc3e",
+          "ts": "448407d176e7",
+          "lean": "40476a559b48"
+        },
+        "result": "n/a",
+        "notes": "provedIn-cited result (weibel1994 §9.1-9.2, §5.5) with no lean.ref; the sibling .lean honestly records that the limit-page claim is not stated",
+        "reviewed_at": "2026-12-11T16:27:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts carries provedIn {cite: weibel1994, locator §9.2/§9.1/§5.5} and no lean field (note 2026-11-21: 'no Lean declaration states the limit-page claim yet'). Sibling spectral-sequence-collapse.lean has centralIdempotent_idem (line 130, 'e * e = e') whose docstring says 'This does NOT establish the spectral-sequence collapse', plus a GAP comment; nothing claims to formalise HH^k(A,A) = 0 or E_∞ = Z(A)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -397,6 +416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d854c32edc3e",
+          "ts": "448407d176e7",
+          "lean": "40476a559b48"
+        },
+        "result": "n/a",
+        "notes": "No L(B) claims to back S(B): result is cited to weibel1994; sibling Lean explicitly disclaims the collapse",
+        "reviewed_at": "2026-12-11T16:27:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The divergence objection needs an L(B) offered as the claim's formalisation; the block offers none (no lean field, provedIn weibel1994). The sibling's only theorem near the claim, centralIdempotent_idem (spectral-sequence-collapse.lean:130), is documented as not establishing the collapse, so it is not passed off as S(B)."
       }
     ],
     "da-citation-misuse": [

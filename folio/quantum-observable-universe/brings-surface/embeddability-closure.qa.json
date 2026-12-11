@@ -1227,6 +1227,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ccd20bf3a8e6",
+          "ts": "60010a1888c7",
+          "lean": "ad6e420c0479"
+        },
+        "result": "fail",
+        "notes": "Finite hand-entered list of (name, genus) pairs checked ≤ 4; items 2-3 absent",
+        "reviewed_at": "2026-12-11T16:28:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "embeddability_closure (embeddability-closure.lean:87) states ∀ K ∈ particleDictionary, embeddable K, where particleDictionary (:58-75) is a list of KnotWithGenus records whose genus field is typed in by hand and embeddable K := K.genus ≤ 4. No knot, link, Hopf linking or color-tube threading is modelled, and the conditional items 2-3 (localized knot, descent under τ) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1488,6 +1507,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ccd20bf3a8e6",
+          "ts": "60010a1888c7",
+          "lean": "ad6e420c0479"
+        },
+        "result": "fail",
+        "notes": "Objection survives: numeric wrapper over hand-entered genera; undisclosed",
+        "reviewed_at": "2026-12-11T16:28:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) (:87) checks inequalities like 4 ≤ 4 on a String-labelled table, so it is a fake numeric wrapper for the Seifert-genus bound; items 2-3 have no Lean, and no authorNote discloses this."
       }
     ],
     "da-citation-misuse": [

@@ -1260,6 +1260,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e3ecb27a732a",
+          "ts": "0829628cf9b2",
+          "lean": "9e5a58fd358e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KazhdanLusztigClassicalLimit.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class trivially inhabited; monoidal KL functor and b_w -> C_w not encoded.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class KazhdanLusztigClassicalLimit (KazhdanLusztigClassicalLimit.lean:71) has free KLBasisElt, klMap, statSign and the field kl_compatible_with_tau (q = 1 -> statSign = +-1); the file's own def canonical (KLBasisElt := PUnit, statSign := 1) inhabits it. The .md's monoidal functor, b_w -> C_w specialisation and tau-compatibility on the spectrum are not stated (docstring says so)."
       }
     ],
     "da-citation-misuse": [
@@ -1534,6 +1554,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e3ecb27a732a",
+          "ts": "0829628cf9b2",
+          "lean": "9e5a58fd358e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KazhdanLusztigClassicalLimit.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class trivially inhabited; monoidal KL functor and b_w -> C_w not encoded.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class KazhdanLusztigClassicalLimit (KazhdanLusztigClassicalLimit.lean:71) has free KLBasisElt, klMap, statSign and the field kl_compatible_with_tau (q = 1 -> statSign = +-1); the file's own def canonical (KLBasisElt := PUnit, statSign := 1) inhabits it. The .md's monoidal functor, b_w -> C_w specialisation and tau-compatibility on the spectrum are not stated (docstring says so)."
       }
     ],
     "proof-no-self-assuming-projection": [

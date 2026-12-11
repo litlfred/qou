@@ -1247,6 +1247,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a463653b847c",
+          "ts": "511ea27d65c6",
+          "lean": "f67d65928ddb"
+        },
+        "result": "fail",
+        "notes": "Conjecture class bundles a free histogram field; trivially inhabited for every Z",
+        "reviewed_at": "2026-12-11T16:40:35.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PalindromicityOrbitalType (palindromicity-orbital-type.lean:75) has a free field histogram with palindromic_iff_s_type : IsPalindromic histogram <-> Z <= 4; for any Z one can supply a palindromic or non-palindromic list to match, so the class does not constrain the quotient-atom NF histogram of the .md."
       }
     ],
     "da-citation-misuse": [
@@ -1547,6 +1566,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a463653b847c",
+          "ts": "511ea27d65c6",
+          "lean": "f67d65928ddb"
+        },
+        "result": "fail",
+        "notes": "Conjecture class bundles a free histogram field; trivially inhabited for every Z",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PalindromicityOrbitalType (palindromicity-orbital-type.lean:75) has a free field histogram with palindromic_iff_s_type : IsPalindromic histogram <-> Z <= 4; for any Z one can supply a palindromic or non-palindromic list to match, so the class does not constrain the quotient-atom NF histogram of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [

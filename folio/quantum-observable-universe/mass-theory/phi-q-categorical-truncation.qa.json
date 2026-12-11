@@ -790,7 +790,7 @@
           "in_degree": 1,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 179,
           "edge_span_mean": 179,
           "worst_target": ""
@@ -1338,6 +1338,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "624747ad5fc9",
+          "ts": "1d9efd8d6d28",
+          "lean": "4ce3ab8f612e"
+        },
+        "result": "fail",
+        "notes": "Lean proves only that a finite sum stabilises past k_star when vanishing above k_star is assumed (a structure field); k_star is a free field not tied to the maximum GB-depth (Lusztig a-function), mass_at_depth is free, and the Phi_q equality is absent.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem phi_q_categorical_truncation (phi-q-categorical-truncation.lean) : given collapse : SpectralSequenceCollapse with free k_star and field vanishing : j > k_star -> mass_at_depth j = 0, sum_{j <= k} mass_at_depth j = sum_{j <= k_star} mass_at_depth j for k >= k_star. GBStratifiedAlgebra has a free depth function. The conjecture's content (k_star(T_w) = max GB-depth of the support; the tower equals sum Phi_q^{[<= k_star]}(z_i)) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1648,6 +1667,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "624747ad5fc9",
+          "ts": "1d9efd8d6d28",
+          "lean": "4ce3ab8f612e"
+        },
+        "result": "fail",
+        "notes": "Lean proves only that a finite sum stabilises past k_star when vanishing above k_star is assumed (a structure field); k_star is a free field not tied to the maximum GB-depth (Lusztig a-function), mass_at_depth is free, and the Phi_q equality is absent.",
+        "reviewed_at": "2026-12-11T16:38:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem phi_q_categorical_truncation (phi-q-categorical-truncation.lean) : given collapse : SpectralSequenceCollapse with free k_star and field vanishing : j > k_star -> mass_at_depth j = 0, sum_{j <= k} mass_at_depth j = sum_{j <= k_star} mass_at_depth j for k >= k_star. GBStratifiedAlgebra has a free depth function. The conjecture's content (k_star(T_w) = max GB-depth of the support; the tower equals sum Phi_q^{[<= k_star]}(z_i)) is not stated."
       }
     ],
     "da-citation-misuse": [

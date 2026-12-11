@@ -1476,6 +1476,50 @@
         },
         "evidence": "Lean: class AtomicJSJDecomposition (LinearJSJVolume.lean:77) states the conjectured linear decomposition; JSJ_volume_additivity (line 91) and the increment lemmas (lines 102-137) follow from it. The block is a conjecture and the class names its postulate honestly; volume additivity is assumed inside the class rather than derived, which is acceptable for a conjecture but worth a bean."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "287cd9005844",
+          "ts": "89207c8f632c",
+          "lean": "5987cd5b72c0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "fail",
+        "notes": "Volume law over opaque Vol/AtomicKnot/Vol_p; class fields compose to the conclusion; JSJ decomposition not encoded.",
+        "reviewed_at": "2026-12-11T16:31:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class AtomicJSJDecomposition (LinearJSJVolume.lean:77) has free protonPieceVol, neutronPieceVol with proton_piece_sum, neutron_piece_sum and thurston_jsj_split; JSJ_volume_additivity (line 91) rewrites them. Vol, AtomicKnot, Vol_p, Vol_n are opaque constants (lines 13-29), not knot complements or hyperbolic volume, and no essential tori or pieces appear."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "287cd9005844",
+          "ts": "89207c8f632c",
+          "lean": "5987cd5b72c0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the encoding restates the volume law over opaque symbols.",
+        "reviewed_at": "2026-12-11T16:31:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md places the conjectural content in the JSJ decomposition into Z proton and N neutron hyperbolic pieces; L(B) assumes the resulting volume split over opaque carriers, so it does not state that hypothesis."
+      }
     ]
   },
   "updated_at": "2026-08-15T21:15:41.696Z",

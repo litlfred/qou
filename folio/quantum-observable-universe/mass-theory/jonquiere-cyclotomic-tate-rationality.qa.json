@@ -1396,6 +1396,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "45f84eb99aa5",
+          "ts": "8accb3e34e0e",
+          "lean": "0b1a844c3d6d",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean"
+        },
+        "result": "warn",
+        "notes": "Ref proves only a Bernoulli-side rationality property; the faithful complex identity is a separate theorem closed by sorry with a -- Ref: [lewin1981] citation",
+        "reviewed_at": "2026-12-11T16:29:26.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref jonquiere_tate_rationality (lean/BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean:122) proves jonquiereWrongParityAlg n (1/K) τ = coeff·τⁿ and Bernoulli reflection facts: properties of the right-hand side only. The .md identity Li_n(ζ_K) − (−1)^{n−1}Li_n(ζ_K⁻¹) = −((2πi)ⁿ/n!)B_n(1/K) is stated faithfully (n ≥ 2, K ≥ 2) as jonquiere_tate_rationality_complex (lean/QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean:27) and closed by sorry with '-- Ref: [lewin1981] … §7.2', an allowed cited classical result; the ref should point there."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2264,6 +2284,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "45f84eb99aa5",
+          "ts": "8accb3e34e0e",
+          "lean": "0b1a844c3d6d",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean"
+        },
+        "result": "warn",
+        "notes": "Ref proves only a Bernoulli-side rationality property; the faithful complex identity is a separate theorem closed by sorry with a -- Ref: [lewin1981] citation",
+        "reviewed_at": "2026-12-11T16:29:26.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref jonquiere_tate_rationality (lean/BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean:122) proves jonquiereWrongParityAlg n (1/K) τ = coeff·τⁿ and Bernoulli reflection facts: properties of the right-hand side only. The .md identity Li_n(ζ_K) − (−1)^{n−1}Li_n(ζ_K⁻¹) = −((2πi)ⁿ/n!)B_n(1/K) is stated faithfully (n ≥ 2, K ≥ 2) as jonquiere_tate_rationality_complex (lean/QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean:27) and closed by sorry with '-- Ref: [lewin1981] … §7.2', an allowed cited classical result; the ref should point there."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1281,6 +1281,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d920081fe2c2",
+          "ts": "4266cea521e2",
+          "lean": "633a286a4960",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/h2_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Selection class over free Phi1 fields trivially inhabited; conclusion 0 <= y is weaker than the .md's y > 0",
+        "reviewed_at": "2026-12-11T16:40:33.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "h2_lp_dual_binding (lean/QOU/Observations/h2_lp_dual_binding.lean:77) concludes Phi1_H2 = sum of logMag terms and 0 <= Phi1_sep - Phi1_H2 from H2GroundStateSelection over free fields Phi1_of_ordering, Phi1_sep; the actual Markov-trace Phi1 of the H2 braid is not modelled and the .md's positivity of y_cov is weakened to non-negativity."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1592,6 +1612,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d920081fe2c2",
+          "ts": "4266cea521e2",
+          "lean": "633a286a4960",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/h2_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Selection class over free Phi1 fields trivially inhabited; conclusion 0 <= y is weaker than the .md's y > 0",
+        "reviewed_at": "2026-12-11T16:40:33.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "h2_lp_dual_binding (lean/QOU/Observations/h2_lp_dual_binding.lean:77) concludes Phi1_H2 = sum of logMag terms and 0 <= Phi1_sep - Phi1_H2 from H2GroundStateSelection over free fields Phi1_of_ordering, Phi1_sep; the actual Markov-trace Phi1 of the H2 braid is not modelled and the .md's positivity of y_cov is weakened to non-negativity."
       }
     ],
     "da-citation-misuse": [

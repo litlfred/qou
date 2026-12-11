@@ -1421,6 +1421,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2ae1618e488a",
+          "ts": "e9a33a942fac",
+          "lean": "878089a05175",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/mass_categorical_descent.lean"
+        },
+        "result": "fail",
+        "notes": "lean.ref proves only that a finite sum splits along a decidable predicate (B_total = B_desc + B_trans by definition); the conjecture's items 1-2 about pi_Z, the mass element M and the functional Phi are not stated.",
+        "reviewed_at": "2026-12-11T16:38:30.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem mass_categorical_descent [MassDescentChannels] (lean/QOU/Confinement/mass_categorical_descent.lean:139) := descent_decomposition, where B_desc/B_trans are defined as the two filtered halves of the sum defining B_total (Finset.sum_filter_add_sum_filter_not). Its docstring says the identity 'holds for every channel structure'; the .md's dependence-on-central-character and vanishing-under-pi_Z claims have no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2150,6 +2170,26 @@
         "reviewed_at": "2026-11-24T09:27:25.902Z",
         "reviewed_tree": "729a709e7cd0596513a84d479f9325d430d12344",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "2ae1618e488a",
+          "ts": "e9a33a942fac",
+          "lean": "878089a05175",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/mass_categorical_descent.lean"
+        },
+        "result": "fail",
+        "notes": "lean.ref proves only that a finite sum splits along a decidable predicate (B_total = B_desc + B_trans by definition); the conjecture's items 1-2 about pi_Z, the mass element M and the functional Phi are not stated.",
+        "reviewed_at": "2026-12-11T16:38:30.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem mass_categorical_descent [MassDescentChannels] (lean/QOU/Confinement/mass_categorical_descent.lean:139) := descent_decomposition, where B_desc/B_trans are defined as the two filtered halves of the sum defining B_total (Finset.sum_filter_add_sum_filter_not). Its docstring says the identity 'holds for every channel structure'; the .md's dependence-on-central-character and vanishing-under-pi_Z claims have no Lean statement."
       }
     ],
     "milnor-amalgamated-flow": [

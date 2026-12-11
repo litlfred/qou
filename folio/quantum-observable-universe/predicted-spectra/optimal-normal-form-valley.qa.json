@@ -987,7 +987,7 @@
           "in_degree": 0,
           "cone_size": 7,
           "depth": 7,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 3,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1204,6 +1204,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "60d0c383b0ed",
+          "ts": "54eb45e79555",
+          "lean": "3c42c3c146f4"
+        },
+        "result": "pass",
+        "notes": "prefix-closed support with 1 and all generators ⇒ survivors are exactly the standard basis, A of them",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "optimal_nf_prefix_closed_count (predicted-spectra/optimal-normal-form-valley.lean:153) proves, for A ≥ 2 and S prefix-closed, generator-bounded, containing [] and every [i], that w ∈ S ∧ ¬absorbable ↔ w ∈ standardBasis (A−1), whose length is A. This is the .md theorem."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1525,6 +1544,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "60d0c383b0ed",
+          "ts": "54eb45e79555",
+          "lean": "3c42c3c146f4"
+        },
+        "result": "pass",
+        "notes": "generator bound is the .md's own alphabet restriction; valley link left to a separate conjecture",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the h_bounded hypothesis is extra. Rebutted: the .md restricts words to σ_0..σ_{A−2}, and it explicitly defers the valley-of-stability support claim to another conjecture."
       }
     ],
     "da-citation-misuse": [

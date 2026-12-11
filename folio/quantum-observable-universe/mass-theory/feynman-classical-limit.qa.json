@@ -158,6 +158,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61554809cd4a",
+          "ts": "322ef83c5130",
+          "lean": "66982c84ddb3"
+        },
+        "result": "fail",
+        "notes": "Ref is a structure whose fields carry the degenerations as data; tr_M -> 2^{-(n-c(w))} and J_K(1)=1 not proved",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:287) is a structure with fields symmetric_degeneration, planck_limit, qdim_limit assumed as data, not a theorem. The Markov-trace limit tr_M(w) -> 2^{-(n-c(w))} and the classical-action clause are not stated; the sibling class ClassicalLimitStpart assumes jones K 1 = 1 as a field (instance only for the T(2,2K+1) family)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -419,6 +438,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61554809cd4a",
+          "ts": "322ef83c5130",
+          "lean": "66982c84ddb3"
+        },
+        "result": "fail",
+        "notes": "Ref is a structure whose fields carry the degenerations as data; tr_M -> 2^{-(n-c(w))} and J_K(1)=1 not proved",
+        "reviewed_at": "2026-12-11T16:29:20.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration (lean/QOU/StandardModel/FeynmanPathIntegrals.lean:287) is a structure with fields symmetric_degeneration, planck_limit, qdim_limit assumed as data, not a theorem. The Markov-trace limit tr_M(w) -> 2^{-(n-c(w))} and the classical-action clause are not stated; the sibling class ClassicalLimitStpart assumes jones K 1 = 1 as a field (instance only for the T(2,2K+1) family)."
       }
     ],
     "da-citation-misuse": [

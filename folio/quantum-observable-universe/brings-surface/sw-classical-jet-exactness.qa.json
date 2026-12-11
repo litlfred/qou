@@ -1758,6 +1758,48 @@
         },
         "evidence": "The .md: for n ≥ 1, λ^(n)_SW = X^(n) dz = d(X^(n−1)) is exact, so Res_p λ^(n) = 0 at every p, ∮_γ λ^(n) = 0, the residue-sum period vanishes, and so cannot equal a_D^(m) = I(m)/m. Sibling sw-classical-jet-exactness.lean: theorem fresidue_fderiv (the t⁻¹ coefficient of a termwise derivative is ((−1)+1)·f(0) = 0); theorem classical_jet_period_zero (residues period twoPiI) (hperiod : period = twoPiI * Σ residues) (Xs) (hres : ∀ p, residues p = fresidue (jet (Xs p) (n + 1))) : period = 0; theorem classical_jet_period_ne_lw adds involutionNumber_ne_zero to get period ≠ I(m)/m. The narrative proof (sw-classical-jet-exactness-proof.md) gives the same mechanism (\"contains no t^{-1} dt term\"). The meromorphy/exactness step and the residue-sum period formula are hypotheses, not derived; Stokes over arbitrary cycles is not formalised."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "a6751e5f39fb",
+          "ts": "c2f94f00d5b1",
+          "lean": "94238e3cc51c"
+        },
+        "result": "warn",
+        "notes": "Residue-of-derivative invariant proved on a formal Laurent model; curve-level exactness and cycle integrals not stated",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "classical_jet_period_zero (sw-classical-jet-exactness.lean:85) proves period = 0 from period = 2πi Σ residues and each residue being fresidue (jet X (n+1)), with fresidue_fderiv (:64) the genuine formal fact Res(f') = 0. The .md's λ^(n) = d(X^(n-1)) on Σ and ∮_γ λ^(n) = 0 over closed cycles are not stated (caveat concedes)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "a6751e5f39fb",
+          "ts": "c2f94f00d5b1",
+          "lean": "94238e3cc51c"
+        },
+        "result": "warn",
+        "notes": "Lean honest local model; global statements disclosed as unformalised",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that L(B) (:85) assumes the residue-sum shape and models only local expansions survives partly; the caveat and module docstring state that the residue-sum form is an explicit hypothesis and that exactness on Σ and the cycle integrals are not formalised."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:36:11.450Z",

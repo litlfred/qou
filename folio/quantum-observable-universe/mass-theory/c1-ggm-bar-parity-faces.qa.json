@@ -2527,6 +2527,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "f3d5c54ec2a7",
+          "ts": "f60966fc1d65",
+          "lean": "40e298ed0232",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/DoorVParityNoIdentity.lean"
+        },
+        "result": "warn",
+        "notes": "Lean honestly proves only the obstruction half the .md calls proved; the conjectured positive (exact twisted agreement) half is not stated in Lean",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "doorV_parity_no_identity (lean/QOU/MassTheory/DoorVParityNoIdentity.lean:83) proves that for p,q >= 0, alpha,beta >= 0 and y m * y (m+1) < 0, not (forall n, alpha * p n + beta * q n = y n), the .md's 'obstruction half is proved'. The conjecture proper ('after the (-1)^m twist the agreement is exact') has no Lean carrier; honest and disclosed, but partial."
       }
     ],
     "da-citation-misuse": [
@@ -2774,6 +2794,28 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Narrative: 'No combination alpha p_n + beta q_n with alpha,beta >= 0 and p,q >= 0 can equal a sequence with a single consecutive sign flip: the left side lies in the non-negative cone'; 'What is conjectural is the positive half'. Lean QOU/MassTheory/DoorVParityNoIdentity.lean:83 doorV_parity_no_identity (hp, hq nonneg, hα hβ nonneg, hy : y m * y (m+1) < 0) : ¬ (∀ n, α * p n + β * q n = y n), proved from posCone_nonneg (:60) and mul_nonneg; barTwist_consecutive_product (:161) and twist_clears_only_if_everywhere_alternating (:207) back the 'one reading excluded' paragraph. No sorry, no claim of the conjectural module-level identity."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "f3d5c54ec2a7",
+          "ts": "f60966fc1d65",
+          "lean": "40e298ed0232",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/DoorVParityNoIdentity.lean"
+        },
+        "result": "warn",
+        "notes": "Lean honestly proves only the obstruction half the .md calls proved; the conjectured positive (exact twisted agreement) half is not stated in Lean",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "doorV_parity_no_identity (lean/QOU/MassTheory/DoorVParityNoIdentity.lean:83) proves that for p,q >= 0, alpha,beta >= 0 and y m * y (m+1) < 0, not (forall n, alpha * p n + beta * q n = y n), the .md's 'obstruction half is proved'. The conjecture proper ('after the (-1)^m twist the agreement is exact') has no Lean carrier; honest and disclosed, but partial."
       }
     ]
   },

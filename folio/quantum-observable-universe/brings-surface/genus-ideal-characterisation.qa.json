@@ -1341,6 +1341,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "21c5f3007cf6",
+          "ts": "8677257c1e2d",
+          "lean": "22511c9b8ad6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/genus_ideal_characterisation.lean"
+        },
+        "result": "pass",
+        "notes": "Statement restated to ker(Z[u] → Z[u]/(u^5)) = (u^5); Lean states exactly that",
+        "reviewed_at": "2026-12-11T16:29:02.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "genus_ideal_characterisation (lean/QOU/MassTheory/genus_ideal_characterisation.lean:50) states RingHom.ker (Ideal.Quotient.mk (span {X^5})) = span {X^5} in ℤ[X], the .md claim verbatim; the .md itself says this is the general ideal-kernel fact and excludes the Chebyshev reading."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1658,6 +1678,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "21c5f3007cf6",
+          "ts": "8677257c1e2d"
+        },
+        "result": "pass",
+        "notes": "Objection (trivial content) rebutted by the .md's own disclaimer",
+        "reviewed_at": "2026-12-11T16:29:02.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The strongest objection, that L(B) (:50) is Ideal.mk_ker and says nothing about genus, is conceded by the .md ('the general fact that an ideal is the kernel of its quotient map'), so L(B) and S(B) coincide."
       }
     ],
     "da-citation-misuse": [

@@ -1381,6 +1381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d8a986e45909",
+          "ts": "626896e19753",
+          "lean": "8d536de2fdb2"
+        },
+        "result": "pass",
+        "notes": "Hypothesis (I) and the exact pair sum over i<j stated faithfully; proved by summation, not projection.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TowerPairEqualityFixedLevel (tower-pair-equality-fixed-level.lean:70) assumes hI : ∀ p ∈ pairCentres N, T p = zSq * Φ p, with pairCentres N = {(i,j) : i < j} in Fin N × Fin N, and proves pairsAtLevel N T = zSq * Σ_{p ∈ pairCentres N} Φ p by Finset.mul_sum and sum_congr; this is the .md's (I) ⇒ pairs_n = z^2 Σ Φ_q(|V̂_i V̂_j|) as an exact equality."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1797,6 +1816,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d8a986e45909",
+          "ts": "626896e19753",
+          "lean": "8d536de2fdb2"
+        },
+        "result": "pass",
+        "notes": "Objection that the lemma is trivial under (I) is rebutted: the .md states it as a conditional exact equality, which is what Lean proves.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with (I) assumed the result is just linearity of a finite sum, and Φ_q(|V̂ V̂|) is abstracted to Φ p. Rebutted: the .md explicitly says 'Under (I) the formula is an exact equality, not an upper bound', which TowerPairEqualityFixedLevel (tower-pair-equality-fixed-level.lean:70-77) proves over the finite index set of pairs i < j."
       }
     ],
     "da-citation-misuse": [

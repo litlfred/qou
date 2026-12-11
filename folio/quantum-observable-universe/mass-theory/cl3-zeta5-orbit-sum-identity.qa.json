@@ -99,6 +99,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fea04a1bd236",
+          "ts": "2918a259a791",
+          "lean": "7ab956ddcde1",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Cl3Zeta5HalfOrbitReal.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves 25(Cl_3(2pi/5)+Cl_3(4pi/5)) = -12 zeta(3) as tsums, the .md identity in fraction-free form",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_zeta5_half_orbit (lean/QOU/Transcendental/BraidKnotOctonion/Cl3Zeta5HalfOrbitReal.lean:20) proves 25 * (sum' cos(2 pi m/5)/m^3 + sum' cos(4 pi m/5)/m^3) = -12 * sum' 1/m^3. This is the .md's Cl_3(2pi/5) + Cl_3(4pi/5) = -(12/25) zeta(3) multiplied through by 25, unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -360,6 +380,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fea04a1bd236",
+          "ts": "2918a259a791",
+          "lean": "7ab956ddcde1",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Cl3Zeta5HalfOrbitReal.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves 25(Cl_3(2pi/5)+Cl_3(4pi/5)) = -12 zeta(3) as tsums, the .md identity in fraction-free form",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_zeta5_half_orbit (lean/QOU/Transcendental/BraidKnotOctonion/Cl3Zeta5HalfOrbitReal.lean:20) proves 25 * (sum' cos(2 pi m/5)/m^3 + sum' cos(4 pi m/5)/m^3) = -12 * sum' 1/m^3. This is the .md's Cl_3(2pi/5) + Cl_3(4pi/5) = -(12/25) zeta(3) multiplied through by 25, unweakened."
       }
     ],
     "da-citation-misuse": [

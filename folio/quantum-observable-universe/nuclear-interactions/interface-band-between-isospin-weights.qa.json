@@ -1734,6 +1734,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3729f431c8f9",
+          "ts": "07701ff79044",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the band separation with the .md's two reduced inequalities, for general z.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "band_strictly_between (Nuclear/GramSignature.lean:723) assumes 0 < q+q^-1, q - z < (z-h)(q+q^-1), z(q+q^-1) < z+q^-1 and -h <= d <= 0 and concludes (q-z)/(q+q^-1) < z+d < (z+q^-1)/(q+q^-1), i.e. mu_- < mu < mu_+ as boxed in the .md (stated for general z, which covers z = q^3/(q^2+1))."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2052,6 +2072,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3729f431c8f9",
+          "ts": "07701ff79044",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the band separation with the .md's two reduced inequalities, for general z.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "band_strictly_between (Nuclear/GramSignature.lean:723) assumes 0 < q+q^-1, q - z < (z-h)(q+q^-1), z(q+q^-1) < z+q^-1 and -h <= d <= 0 and concludes (q-z)/(q+q^-1) < z+d < (z+q^-1)/(q+q^-1), i.e. mu_- < mu < mu_+ as boxed in the .md (stated for general z, which covers z = q^3/(q^2+1))."
       }
     ],
     "da-citation-misuse": [

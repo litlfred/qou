@@ -1412,6 +1412,46 @@
         },
         "evidence": "The .md heads itself 'Proposition (Toroidal Harmonics Global Basis)' and claims the continuum limit of Δτ_M on the trefoil 'is governed by Toroidal Harmonics of half-integer degree P_{n-1/2}^m'; its sketch says 'None of the three steps below is proved' and that c_4 = 2 and C = −22 'are stated rather than derived'. The .ts (proposition builder, label prop:qbeta-toroidal-harmonics-basis) has no lean field, and there is no qbeta-toroidal-harmonics-basis.lean. The .ts comment says the block is deliberately not wired into the chapter manifest. With no Lean and no proof, the criterion cannot pass."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "9ff580956c3e",
+          "ts": "b101aa672e9a"
+        },
+        "result": "fail",
+        "notes": "Proposition with no Lean (no lean field, no sibling .lean) and no proof; not a conjecture and not provedIn-cited",
+        "reviewed_at": "2026-12-11T16:26:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts uses the proposition builder (label prop:qbeta-toroidal-harmonics-basis) with no lean field and no provedIn, and no qbeta-toroidal-harmonics-basis.lean exists. The .md asserts 'The continuum limit … is governed by Toroidal Harmonics of half-integer degree P_{n-1/2}^m'; with no L(B) the claim has no backing statement."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "9ff580956c3e",
+          "ts": "b101aa672e9a"
+        },
+        "result": "fail",
+        "notes": "No L(B) for a proposition: the objection that nothing formal backs S(B) survives",
+        "reviewed_at": "2026-12-11T16:26:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "There is no Lean declaration for prop:qbeta-toroidal-harmonics-basis (no .ts lean field, no sibling .lean). The .md's three claims (toroidal-harmonic basis, Weber ODE as Liouville–Green limit, order-gap = mode projection) are stated as a proposition, so the Formalist objection 'L(B) proves nothing of S(B)' cannot be rebutted from the block's text."
+      }
     ]
   },
   "updated_at": "2026-08-29T15:52:33.383Z"

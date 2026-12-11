@@ -1434,6 +1434,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b4168839e272",
+          "ts": "429cd47ab31c",
+          "lean": "9a6c676da8d5",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/parity_regime_selection.lean"
+        },
+        "result": "pass",
+        "notes": "Sign identity stated exactly as in the .md, over any strictly ordered ring.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "parity_regime_selection (Confinement/parity_regime_selection.lean:38): for a < 0, b < 0, N >= 1, 0 < (-1)^(Z+N-1) * (a^Z * b^(N-1)), i.e. the .md's (-1)^(A-1) a^Z b^(N-1) > 0 with A = Z+N; no self-projection, proved by rewriting to (-a)^Z (-b)^M."
       }
     ],
     "proof-no-self-assuming-projection": [

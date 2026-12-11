@@ -1244,6 +1244,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Capstone covers items 1-3; Phi and weight identities proved in the same file",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "three_invariant_readouts (wedderburn-mass-formula.lean:227) proves chainMat = transfer(chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt, markov z = z*M01 + M11; epsSym_mul/epsAlt_mul, phi1_eq/phi2_eq/phi2_add_phi3 and weights_relation (:108-254) cover the character, Phi and 2b3+b2+6=0 claims; weights (W) are disclosed as choices in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1541,6 +1560,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Capstone covers items 1-3; Phi and weight identities proved in the same file",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "three_invariant_readouts (wedderburn-mass-formula.lean:227) proves chainMat = transfer(chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt, markov z = z*M01 + M11; epsSym_mul/epsAlt_mul, phi1_eq/phi2_eq/phi2_add_phi3 and weights_relation (:108-254) cover the character, Phi and 2b3+b2+6=0 claims; weights (W) are disclosed as choices in the .md."
       }
     ],
     "da-citation-misuse": [

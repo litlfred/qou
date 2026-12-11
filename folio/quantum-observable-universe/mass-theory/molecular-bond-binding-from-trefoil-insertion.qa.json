@@ -118,6 +118,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "30a358150644",
+          "ts": "abbec0f5c178",
+          "lean": "0033cd85639d"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md implication: with the bond energy defined as the weighted channel sum times E_mol, scaling every channel shift by n scales the energy by n.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem bondEnergy_n_scaling (molecular-bond-binding-from-trefoil-insertion.lean) : bondEnergy W (n*dPhi_sym) (n*dPhi_std) (n*dPhi_alt) Emol = n * bondEnergy W dPhi_sym dPhi_std dPhi_alt Emol over a CommRing, with bondEnergy defined as (Wsym*dPhi_sym + Wstd*dPhi_std + Walt*dPhi_alt)*Emol, matching the .md definition and hypothesis Delta Phi^(n) = n Delta Phi^(1). n ranges over R, a harmless generalisation of n >= 1."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +398,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "30a358150644",
+          "ts": "abbec0f5c178",
+          "lean": "0033cd85639d"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md implication: with the bond energy defined as the weighted channel sum times E_mol, scaling every channel shift by n scales the energy by n.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem bondEnergy_n_scaling (molecular-bond-binding-from-trefoil-insertion.lean) : bondEnergy W (n*dPhi_sym) (n*dPhi_std) (n*dPhi_alt) Emol = n * bondEnergy W dPhi_sym dPhi_std dPhi_alt Emol over a CommRing, with bondEnergy defined as (Wsym*dPhi_sym + Wstd*dPhi_std + Walt*dPhi_alt)*Emol, matching the .md definition and hypothesis Delta Phi^(n) = n Delta Phi^(1). n ranges over R, a harmless generalisation of n >= 1."
       }
     ],
     "da-citation-misuse": [
@@ -1501,7 +1539,7 @@
           "in_degree": 0,
           "cone_size": 4,
           "depth": 4,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""

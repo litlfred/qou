@@ -2285,6 +2285,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4727263a5dc1",
+          "ts": "627b56b481e2",
+          "lean": "4b0cfaa0b3e3"
+        },
+        "result": "n/a",
+        "notes": "Block is now def:lepton-meson-torus-knot-dictionary (definition), not a result block.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts exports definition(). Its Lean (lepton-meson-torus-knot-dictionary.lean) defines label tables leptonTorusKnotIndex and mesonCrossingCount and proves lepton_meson_crossing_match and meson_crossing_is_sum by rfl; the Hopf-link closure of sigma_0 sigma_1 sigma_0 is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2604,6 +2623,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4727263a5dc1",
+          "ts": "627b56b481e2",
+          "lean": "4b0cfaa0b3e3"
+        },
+        "result": "n/a",
+        "notes": "Definition block; result-claim divergence criterion does not apply.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def:lepton-meson-torus-knot-dictionary is a labelling; its Lean is label arithmetic, as its header says."
       }
     ],
     "da-citation-misuse": [

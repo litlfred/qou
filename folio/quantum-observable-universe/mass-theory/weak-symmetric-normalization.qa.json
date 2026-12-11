@@ -119,6 +119,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d078b6814c1a",
+          "ts": "fd9d996ba6c3",
+          "lean": "3519e0cb8260"
+        },
+        "result": "pass",
+        "notes": "Definition block; Lean def matches the .md polynomial and factored form",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "weak_symmetric_normalization (weak-symmetric-normalization.lean:133) defines invOf 3 * (q^4+q^6+q^8) over a CommRing with Invertible 3, matching the .md N_sym; weak_symmetric_normalization_factored proves the q^4(1+q^2+q^4)/3 form by ring."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -380,6 +399,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d078b6814c1a",
+          "ts": "fd9d996ba6c3",
+          "lean": "3519e0cb8260"
+        },
+        "result": "pass",
+        "notes": "Definition block; Lean def matches the .md polynomial and factored form",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "weak_symmetric_normalization (weak-symmetric-normalization.lean:133) defines invOf 3 * (q^4+q^6+q^8) over a CommRing with Invertible 3, matching the .md N_sym; weak_symmetric_normalization_factored proves the q^4(1+q^2+q^4)/3 form by ring."
       }
     ],
     "da-citation-misuse": [

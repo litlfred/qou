@@ -1879,6 +1879,26 @@
         "reviewed_at": "2026-11-24T07:48:44.949Z",
         "reviewed_tree": "9e79dabe586786c4ca930079177425044e3c5f8f",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ef263f0a2177",
+          "ts": "6299c0ea31ec",
+          "lean": "20e826935004",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/geom_yekutieli_alignment.lean"
+        },
+        "result": "fail",
+        "notes": "Ref theorems project/rewrite fields of a context class that assumes Geom = Vol·ħ⁻² + CS·ħ² and free Prop carriers",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "geom_yekutieli_alignment (lean/QOU/BraidsAndKnots/geom_yekutieli_alignment.lean) is derived from class GeomYekutieliAlignmentContext fields geom_identity, is_hyperbolic/is_torus/is_trivial : Prop (free carriers) and hyperbolic_implies_cs_zero etc. The rigid dualizing complex and Frobenius pairing ⟨ω_A, S³∖K⟩ of the .md are not encoded; the case formula is assumed, not derived."
       }
     ],
     "expo-milnor-clarity": [
@@ -1973,6 +1993,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ef263f0a2177",
+          "ts": "6299c0ea31ec",
+          "lean": "20e826935004",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/geom_yekutieli_alignment.lean"
+        },
+        "result": "fail",
+        "notes": "Ref theorems project/rewrite fields of a context class that assumes Geom = Vol·ħ⁻² + CS·ħ² and free Prop carriers",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "geom_yekutieli_alignment (lean/QOU/BraidsAndKnots/geom_yekutieli_alignment.lean) is derived from class GeomYekutieliAlignmentContext fields geom_identity, is_hyperbolic/is_torus/is_trivial : Prop (free carriers) and hyperbolic_implies_cs_zero etc. The rigid dualizing complex and Frobenius pairing ⟨ω_A, S³∖K⟩ of the .md are not encoded; the case formula is assumed, not derived."
       }
     ],
     "proof-no-self-assuming-projection": [

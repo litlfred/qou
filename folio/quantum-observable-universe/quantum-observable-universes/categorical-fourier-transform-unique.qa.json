@@ -150,6 +150,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2fc5985cfeb7",
+          "ts": "c862b119eb17",
+          "lean": "367373fbdd2b"
+        },
+        "result": "warn",
+        "notes": "Conjecture has no lean ref; co-located Lean honestly proves only structure extensionality and records the degeneracy (project_const); the uniqueness-up-to-monoidal-iso conjecture is not stated.",
+        "reviewed_at": "2026-12-11T16:47:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalFourier.unique (categorical-fourier-transform-unique.lean:48) proves F₁ = F₂ from F₁.project = F₂.project, and project_const (line 63) proves the current structure is degenerate. The .md conjecture (any two monoidal, Peter–Weyl-preserving transforms are naturally monoidally isomorphic) has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1548,6 +1567,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2fc5985cfeb7",
+          "ts": "c862b119eb17",
+          "lean": "367373fbdd2b"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean is honest and discloses its limits, but it states extensionality, not the conjectured uniqueness up to natural monoidal isomorphism.",
+        "reviewed_at": "2026-12-11T16:47:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an extensionality lemma could pass for 'uniqueness'. Rebutted in part because the sibling docstring calls it 'proved extensionality' and exposes the defect, and the .ts carries no lean ref; still no Lean states S(B)."
       }
     ],
     "da-citation-misuse": [

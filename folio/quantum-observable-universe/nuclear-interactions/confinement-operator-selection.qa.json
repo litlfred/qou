@@ -1415,6 +1415,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64d043ffcf5e",
+          "ts": "a70d2ca4cdd9",
+          "lean": "e3cf548d7b7f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_operator_selection.lean"
+        },
+        "result": "fail",
+        "notes": "Every conjunct is a projection of a BorromeanConfinement context field",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_operator_selection (lean/QOU/Confinement/confinement_operator_selection.lean:194) returns ctx.exists_impl_three_le, ctx.three_le_impl_exists, ctx.is_nontrivial, ctx.is_brunnian, ctx.is_minimal, ctx.borromean_identity and ctx.confine_three; the .md selection of (sigma0 sigma1^-1)^3 as the crossing-minimal nontrivial Brunnian closure is assumed, not proved."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1726,6 +1746,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "64d043ffcf5e",
+          "ts": "a70d2ca4cdd9",
+          "lean": "e3cf548d7b7f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_operator_selection.lean"
+        },
+        "result": "fail",
+        "notes": "Every conjunct is a projection of a BorromeanConfinement context field",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_operator_selection (lean/QOU/Confinement/confinement_operator_selection.lean:194) returns ctx.exists_impl_three_le, ctx.three_le_impl_exists, ctx.is_nontrivial, ctx.is_brunnian, ctx.is_minimal, ctx.borromean_identity and ctx.confine_three; the .md selection of (sigma0 sigma1^-1)^3 as the crossing-minimal nontrivial Brunnian closure is assumed, not proved."
       }
     ],
     "da-citation-misuse": [

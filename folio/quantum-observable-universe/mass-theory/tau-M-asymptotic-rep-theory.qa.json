@@ -177,6 +177,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b122852085e",
+          "ts": "e274c27c5dff",
+          "lean": "ff7c7fae3f8c"
+        },
+        "result": "fail",
+        "notes": "Referenced theorem projects pinned fields of free classes (c_0 = 0, c_1 = b, p_1 = 0); the boxed tr_M ladder factorisation is not stated.",
+        "reviewed_at": "2026-12-11T16:42:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tau_M_asymptotic_rep_theory (tau-M-asymptotic-rep-theory.lean:108) concludes KashiwaraCrystal.c_k 0 = 0 ∧ c_k 1 = b_lambda ∧ JucysMurphySpectrum.power_sum 1 q = 0, each discharged by the class fields c_0_zero, c_1_eq_b, p_1_vanish. The .md factorisation tr_M^{V_λ}(β) = Tr ρ_λ(β) · cos(α_λ - b_λ ħ_q^2/2) · Π_{k≥2}(1 + c_k u_λ^k) does not appear."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -691,6 +710,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b122852085e",
+          "ts": "e274c27c5dff",
+          "lean": "ff7c7fae3f8c"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is self-assuming projections unrelated to the boxed claim.",
+        "reviewed_at": "2026-12-11T16:42:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) restates class fields and says nothing about Hoefsmit representations or the ladder. It survives: the proof of tau_M_asymptotic_rep_theory (tau-M-asymptotic-rep-theory.lean:117-120) is three field projections, and the factorisation, b_λ for V_(2,1) and the cosine envelope are absent."
       }
     ],
     "da-citation-misuse": [

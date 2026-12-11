@@ -1023,6 +1023,46 @@
         },
         "evidence": ".md: \"by Schur's lemma the operator $H$ is constant on each isotypic component\"; .ts authorNote: \"Verdict: FALSE step.\""
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "c50af449fa7d",
+          "ts": "243e6bc222a7"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean formalisation (no sibling .lean, no lean.ref).",
+        "reviewed_at": "2026-12-11T16:20:14.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts carries no lean field and there is no sibling .lean; the block is a conjecture, so neither statement integrity nor Lean/narrative divergence applies."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "c50af449fa7d",
+          "ts": "243e6bc222a7"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean formalisation (no sibling .lean, no lean.ref).",
+        "reviewed_at": "2026-12-11T16:20:14.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts carries no lean field and there is no sibling .lean; the block is a conjecture, so neither statement integrity nor Lean/narrative divergence applies."
+      }
     ]
   },
   "updated_at": "2026-08-29T19:41:17.240Z"

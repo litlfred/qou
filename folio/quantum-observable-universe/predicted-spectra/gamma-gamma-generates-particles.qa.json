@@ -841,6 +841,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d08aa19819d4",
+          "ts": "1805acae323b",
+          "lean": "d77f9e7a1e28"
+        },
+        "result": "pass",
+        "notes": "R-span of two-photon products is all of H₃ (6-dim), with the correct photon",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gamma_gamma_span_top (predicted-spectra/gamma-gamma-generates-particles.lean:102) proves the R-span of pairNFChiral h a b over all coefficients is ⊤ in R⁶, where photon = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ (PhotonPairNormalForm.lean:160). This is the .md claim that two-photon products reach every basis operator."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1158,6 +1177,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d08aa19819d4",
+          "ts": "1805acae323b",
+          "lean": "d77f9e7a1e28"
+        },
+        "result": "pass",
+        "notes": "\"reach\" read as linear span; uses the current photon form, not the old σ₀σ₁ one",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: \"reach\" could mean each basis element is a single product. Rebutted: the .md's basis claim is naturally the span reading and the Lean uses the ruled photon 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹."
       }
     ],
     "da-citation-misuse": [
@@ -2684,7 +2722,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -2717,7 +2755,7 @@
           "in_degree": 1,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000084,
+          "pagerank": 8.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

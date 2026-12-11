@@ -115,6 +115,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "44b2f75365ca",
+          "ts": "3f155845884e",
+          "lean": "10bd16caf084"
+        },
+        "result": "fail",
+        "notes": "free-token class with a trivial all-zero instance; C(q), ρ_(2,2) not encoded",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "EHartreeCategoricalDerivation (predicted-spectra/e-hartree-categorical-derivation.lean:69) has free fields m_e_cat, c_q_sq, alpha_sq, c_2, E_h_cat : R_q with hartree_identity E_h_cat = c_2·m_e·c_q²·α², and a noncomputable instance setting all to 0. The .md conjectures ρ_(2,2) = χ/(q[9][10])² = h(dim_q V_(2,2))²·α²; the class is trivially inhabited and states none of it."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -440,6 +459,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "44b2f75365ca",
+          "ts": "3f155845884e",
+          "lean": "10bd16caf084"
+        },
+        "result": "fail",
+        "notes": "vacuous: c_2 is free and an all-zero instance discharges the class",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: with c_2 and every token free, the identity can be met by anything, and the file supplies the zero instance. The objection that L(B) is vacuously implied survives."
       }
     ],
     "da-citation-misuse": [

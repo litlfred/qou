@@ -1242,6 +1242,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1db25e548cbb",
+          "ts": "424a2d10bcca",
+          "lean": "0b5ce8f3d37e"
+        },
+        "result": "fail",
+        "notes": "Ref proves only Euler-characteristic constancy from a stability structure; items 1-6 are absent from it, and the sibling projects items 2-4 from structure fields.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.qu_to_qou (lean/QOU/LiftingDescent/YekutieliTriple.lean:149) concludes only ∀ n, ecs.eulerChar n = 2 - 2g via euler_char_constant. The sibling qu-to-qou.lean's QuToQou structure carries the Kummer, Riemann-Hurwitz and first-obstruction claims as fields, and qu_to_qou_first_obstruction_eq_euler etc. (:128-151) return them. None states κ₀ = e(ξ), n-th-root iff n | χ, or the lifting criterion."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1488,6 +1507,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1db25e548cbb",
+          "ts": "424a2d10bcca",
+          "lean": "0b5ce8f3d37e"
+        },
+        "result": "fail",
+        "notes": "Ref proves only Euler-characteristic constancy from a stability structure; items 1-6 are absent from it, and the sibling projects items 2-4 from structure fields.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.qu_to_qou (lean/QOU/LiftingDescent/YekutieliTriple.lean:149) concludes only ∀ n, ecs.eulerChar n = 2 - 2g via euler_char_constant. The sibling qu-to-qou.lean's QuToQou structure carries the Kummer, Riemann-Hurwitz and first-obstruction claims as fields, and qu_to_qou_first_obstruction_eq_euler etc. (:128-151) return them. None states κ₀ = e(ξ), n-th-root iff n | χ, or the lifting criterion."
       }
     ],
     "da-citation-misuse": [

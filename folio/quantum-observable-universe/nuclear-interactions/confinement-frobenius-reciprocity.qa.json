@@ -2128,6 +2128,26 @@
         "reviewed_at": "2026-11-21T19:59:59.000Z",
         "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
         "evidence": "Re-read at e7cbb8f. 28b40d0730 changed one sentence of 'Sketch of Proof' Part 2: 'Substituting x_i^* = (G^-1 u^*)_i on the active set A*(T) gives the boxed formula' now reads 'The boxed formula would follow from the substitution x_i^* = (G^-1 u^*)_i on the active set A*(T), which is not justified by the linear program (see the open step below).' Nothing else changed; the Lean is unchanged. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "8e5d92a6a55f",
+          "ts": "d0f2151de71c",
+          "lean": "8fa71b69a359",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_frobenius_reciprocity.lean"
+        },
+        "result": "warn",
+        "notes": "Conditional formula proved with stationarity as hypothesis (honest); Frobenius reciprocity also assumed and H_n(q) not modelled",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_frobenius_reciprocity (lean/QOU/Confinement/confinement_frobenius_reciprocity.lean:72) proves physExp O = sum_{i,j in active} u_i Ginv_ij pairing O j from the stationarity hypothesis hstat, support hsupp and hlin : physExp O = sum x_j pairing O j; the .md's open step is the explicit hypothesis, but Part 1 (Frobenius reciprocity on H_n(q) with the Markov Gram matrix) is also an abstract hypothesis."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2986,6 +3006,26 @@
         "reviewed_at": "2026-11-24T10:24:01.832Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "8e5d92a6a55f",
+          "ts": "d0f2151de71c",
+          "lean": "8fa71b69a359",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_frobenius_reciprocity.lean"
+        },
+        "result": "warn",
+        "notes": "Conditional formula proved with stationarity as hypothesis (honest); Frobenius reciprocity also assumed and H_n(q) not modelled",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_frobenius_reciprocity (lean/QOU/Confinement/confinement_frobenius_reciprocity.lean:72) proves physExp O = sum_{i,j in active} u_i Ginv_ij pairing O j from the stationarity hypothesis hstat, support hsupp and hlin : physExp O = sum x_j pairing O j; the .md's open step is the explicit hypothesis, but Part 1 (Frobenius reciprocity on H_n(q) with the Markov Gram matrix) is also an abstract hypothesis."
       }
     ],
     "da-citation-misuse": [

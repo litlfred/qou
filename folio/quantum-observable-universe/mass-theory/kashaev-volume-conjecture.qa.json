@@ -122,6 +122,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c43f098b4848",
+          "ts": "cbd653ee1f0e",
+          "lean": "b7f5fddb733c"
+        },
+        "result": "warn",
+        "notes": "Honest class with real anchors at 4_1 and Borromean; off the anchors hypVolume and kashaevInvariant are instance data, so general KVC is not pinned.",
+        "reviewed_at": "2026-12-11T16:38:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Class VolumeConjecture (kashaev-volume-conjecture.lean) has kvc_holds : hypVolume b = kashaevLimit b, a genuine Tendsto spec kashaevLimit_spec, and anchor fields tying kashaevInvariant/hypVolume at fourOneBraid and borromeanBraid to proved objects. Elsewhere kashaevInvariant and hypVolume are free data, so the .md's 'for every hyperbolic knot' with J_N(K) at q=exp(2 pi i/N) is stated only on the anchors; not used to fake a proof."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -398,6 +417,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c43f098b4848",
+          "ts": "cbd653ee1f0e",
+          "lean": "b7f5fddb733c"
+        },
+        "result": "warn",
+        "notes": "Honest class with real anchors at 4_1 and Borromean; off the anchors hypVolume and kashaevInvariant are instance data, so general KVC is not pinned.",
+        "reviewed_at": "2026-12-11T16:38:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Class VolumeConjecture (kashaev-volume-conjecture.lean) has kvc_holds : hypVolume b = kashaevLimit b, a genuine Tendsto spec kashaevLimit_spec, and anchor fields tying kashaevInvariant/hypVolume at fourOneBraid and borromeanBraid to proved objects. Elsewhere kashaevInvariant and hypVolume are free data, so the .md's 'for every hyperbolic knot' with J_N(K) at q=exp(2 pi i/N) is stated only on the anchors; not used to fake a proof."
       }
     ],
     "da-citation-misuse": [

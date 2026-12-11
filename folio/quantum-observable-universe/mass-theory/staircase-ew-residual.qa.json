@@ -101,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0409cb3a5851",
+          "ts": "6955ae3ef455",
+          "lean": "700518c3fab2",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/StaircaseCornerHook.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class quantifies over an arbitrary scale function; the intended q^(1/(2k-1)) is an opaque constant with value 0, so the exponent claim is not encoded.",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class StaircaseEWResidual q scale (lean/BraidKnotOctonion/StaircaseCornerHook.lean:~150) asserts ∀ k ≥ 2, StaircaseEWSpectralContent q (scale k) k (two eigenvalues of the β_EW word image on V_{ρ_k} with ratio scale k), with scale a free parameter; the refined form uses canonicalScale q k := canonicalScaleAxiom q k, declared 'opaque ... := 0' and documented as asserting nothing. The .md's ratio q^{1/(2k-1)} = q^{1/h_corner} is therefore not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -479,6 +499,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0409cb3a5851",
+          "ts": "6955ae3ef455",
+          "lean": "700518c3fab2",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/StaircaseCornerHook.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean conjecture is about an unspecified scale, not q^(1/(2k-1)).",
+        "reviewed_at": "2026-12-11T16:41:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: StaircaseEWResidual (lean/BraidKnotOctonion/StaircaseCornerHook.lean) holds for any scale a caller chooses to match some eigenvalue ratio, and the canonical scale is an opaque placeholder, so L(B) does not express the corner-hook exponent. It survives; the .md does not disclose the placeholder."
       }
     ],
     "da-citation-misuse": [

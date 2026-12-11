@@ -113,6 +113,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "daa6b2c7903e",
+          "ts": "dce404138384",
+          "lean": "968e1e1bb1e8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean"
+        },
+        "result": "fail",
+        "notes": "Class encodes capacity/occupancy laws not in the .md and is inhabited by degenerate data.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WignerSU4FromSpinIsospin (WignerSU4FromSpinIsospin.lean:140) asserts E_gate = E_0*logInvW and c = B_AME/E_gate for caller families, with wignerSU4FromSpinIsospin_satisfiable inhabiting it by logInvW = 0; neither SU(4) arising from spin x isospin nor the magic A*8G = SU(4)-singlet coefficient claim of the .md is stated. Lambda^4(C^4) dimension 1 is proved separately but is classical."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1089,7 +1109,7 @@
           "in_degree": 0,
           "cone_size": 57,
           "depth": 20,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: conj:isospin-from-canonical-bowtie"
@@ -1357,6 +1377,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "daa6b2c7903e",
+          "ts": "dce404138384",
+          "lean": "968e1e1bb1e8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean"
+        },
+        "result": "fail",
+        "notes": "Class encodes capacity/occupancy laws not in the .md and is inhabited by degenerate data.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WignerSU4FromSpinIsospin (WignerSU4FromSpinIsospin.lean:140) asserts E_gate = E_0*logInvW and c = B_AME/E_gate for caller families, with wignerSU4FromSpinIsospin_satisfiable inhabiting it by logInvW = 0; neither SU(4) arising from spin x isospin nor the magic A*8G = SU(4)-singlet coefficient claim of the .md is stated. Lambda^4(C^4) dimension 1 is proved separately but is classical."
       }
     ],
     "da-citation-misuse": [

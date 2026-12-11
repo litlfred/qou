@@ -1496,6 +1496,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fed7508b11d2",
+          "ts": "00151f2488a1",
+          "lean": "b738532620b8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/neutron_qvalue_symbolic.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form derived from typed-crossing NF(p), NF(n) and a linear trace at z_D.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "neutron_qvalue_symbolic (Confinement/neutron_qvalue_symbolic.lean:201) takes NF(p) = s0(s1 - h/2), NF(n) = (s0 - h/2)(s1 - h) in any algebra, tr 1 = 1, tr s_i = z with z(q^2+1) = q^3, the tower-summed E0, q > 1, and proves |tr(NF(n)-NF(p))| * E0 * 2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1), the .md's |h^2/2 - hz| * m_e/(q(q-1)(1-hbar^2)) in cleared form. Conditional inputs match the .md's conditional framing."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2194,6 +2214,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "fed7508b11d2",
+          "ts": "00151f2488a1",
+          "lean": "b738532620b8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/neutron_qvalue_symbolic.lean"
+        },
+        "result": "pass",
+        "notes": "Closed form derived from typed-crossing NF(p), NF(n) and a linear trace at z_D.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "neutron_qvalue_symbolic (Confinement/neutron_qvalue_symbolic.lean:201) takes NF(p) = s0(s1 - h/2), NF(n) = (s0 - h/2)(s1 - h) in any algebra, tr 1 = 1, tr s_i = z with z(q^2+1) = q^3, the tower-summed E0, q > 1, and proves |tr(NF(n)-NF(p))| * E0 * 2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1), the .md's |h^2/2 - hz| * m_e/(q(q-1)(1-hbar^2)) in cleared form. Conditional inputs match the .md's conditional framing."
       }
     ],
     "da-citation-misuse": [

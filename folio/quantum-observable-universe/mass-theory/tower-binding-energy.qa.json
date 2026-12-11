@@ -1195,6 +1195,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cebbf72ae9d2",
+          "ts": "9f6304c11db7",
+          "lean": "c36f074dbde4"
+        },
+        "result": "fail",
+        "notes": "Referenced decl is a noncomputable def of the sum, not a theorem; the zero-fitted-parameter and data-tracking claims are not formalised.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "towerBinding (tower-binding-energy.lean:64) defines Σ_{λ : Fin 3} bindingCoeff λ · Σ_i log(quantumDilog q |V λ i|) over caller-supplied V; no proposition is asserted about it. The .md claims B(Z,N) is this three-channel sum with weights w_λ m_e, that it uses zero fitted parameters, and that it tracks Z = 1..20 data; Lean only names the formula."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1456,6 +1475,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cebbf72ae9d2",
+          "ts": "9f6304c11db7",
+          "lean": "c36f074dbde4"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a definition, so the proposition has no formal statement.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: a def cannot back a proposition, and the V̂_i^λ inputs are free reals, so nothing ties the sum to nuclear binding. It survives: tower-binding-energy.lean:64-73 contains only defs (towerBinding, atomMass), and the .md gives no scope note."
       }
     ],
     "da-citation-misuse": [

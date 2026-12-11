@@ -1362,6 +1362,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7d663cf2362",
+          "ts": "a920f567a8df",
+          "lean": "6feb0d7b15d7"
+        },
+        "result": "fail",
+        "notes": "'Embeds in Σ4' replaced by a genus inequality on hard-coded numbers; item 2 and Q(√5)-uniqueness absent",
+        "reviewed_at": "2026-12-11T16:26:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bring_trefoil_cinquefoil_channel (bring-trefoil-cinquefoil-channel.lean:55) states torusKnotGenus 2 3 = 1, torusKnotGenus 2 5 = 2, both ≤ bringsGenus (:42, def = 4) and distinct, by decide — no embedding into Σ4. quintic_gauss_sum_sq_eq_five (:94) gives g^2 = 5, but g = +√5, Q(√5) the only quadratic subfield, and item 2 (Z5 acting trivially on the cubic fibre; w1 eigenvector) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1671,6 +1690,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7d663cf2362",
+          "ts": "a920f567a8df",
+          "lean": "6feb0d7b15d7"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the embedding is a numeric wrapper; undisclosed",
+        "reviewed_at": "2026-12-11T16:26:07.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the module docstring calls the decide-proved inequalities 1 ≤ 4, 2 ≤ 4 'the genus/embedding/distinctness combinatorics', but genus ≤ 4 does not give an embedding of T_{2,3}, T_{2,5} in Σ4; items 2 and 3b are unformalised and no authorNote discloses this."
       }
     ],
     "da-citation-misuse": [

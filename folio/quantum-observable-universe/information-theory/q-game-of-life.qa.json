@@ -147,6 +147,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7f9e63595379",
+          "ts": "16a348a108ce",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "warn",
+        "notes": "Items 4 and the well-definedness condition genuinely stated; items 2, 3, 5 excluded (disclosed).",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qGameOfLife_reversible_and_well_defined (QGameOfLife.lean:379) proves the tick built from gates satisfying the Hecke quadratic is a unit with explicit inverse, heckeCrossingInv sigma = sigma iff q = q^-1, positivity of the P_77 numerator/denominator, and P_76 numerator = 0 iff q = 1, over an ordered comm ring. Its docstring says items 2, 3 and 5 are not part of the statement; the .md proposition asserts all five."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -408,6 +427,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7f9e63595379",
+          "ts": "16a348a108ce",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed coverage; no vacuity.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the Lean omits Conway-rule circuits and the bandwidth budget. Rebuttal for the covered part: invertibility and the P_76 zero set are derived, not assumed. Item 2 is cited universality at q=1. Items 3 and 5 remain unformalised, disclosed in the Lean docstring."
       }
     ],
     "da-citation-misuse": [

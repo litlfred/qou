@@ -1395,6 +1395,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "249fb9507704",
+          "ts": "6ff47e9dba5c",
+          "lean": "9790e2239393",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "warn",
+        "notes": "Closed-form algebra correct, but epsilon(Delta) is a hardcoded definition, not computed from Delta.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Qbeta_closed (Confinement/qbeta_energy_scale.lean:88) proves epsNPq q * E0 me q d = me(q+1)(q^2-2q-1)/(2q^3) (division-free) with E0 = m_e/(q(q-1)); epsNPq is defined as (q^2-1)(q^2-2q-1)/(2q^2) (= h^2/2 - h via QBetaCounitTrace.epsNP_q) rather than derived as the coordinate sum of NF(n) - NF(p). The .md identity is matched given that input."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1818,6 +1838,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "249fb9507704",
+          "ts": "6ff47e9dba5c",
+          "lean": "9790e2239393",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "warn",
+        "notes": "Closed-form algebra correct, but epsilon(Delta) is a hardcoded definition, not computed from Delta.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Qbeta_closed (Confinement/qbeta_energy_scale.lean:88) proves epsNPq q * E0 me q d = me(q+1)(q^2-2q-1)/(2q^3) (division-free) with E0 = m_e/(q(q-1)); epsNPq is defined as (q^2-1)(q^2-2q-1)/(2q^2) (= h^2/2 - h via QBetaCounitTrace.epsNP_q) rather than derived as the coordinate sum of NF(n) - NF(p). The .md identity is matched given that input."
       }
     ],
     "da-citation-misuse": [

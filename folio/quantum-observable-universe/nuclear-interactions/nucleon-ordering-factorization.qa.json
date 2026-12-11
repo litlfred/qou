@@ -1404,6 +1404,26 @@
         "severity": "critical",
         "evidence": "The master factorisation is still unproved. Until this branch, lean/QOU/Interactions/nucleon_ordering_factorization.lean carried factorization_ident (the conclusion verbatim) as a class field and the theorem body was ctx.factorization_ident, under a dated docstring asserting the opposite: \"The field is deleted and the body is a real sorry, so #print axioms now agrees with the prose.\" Commit b67ee924e84 \"Convert sorry to class fields for all 15 EXT_CITE files\" re-added the field and replaced the sorry with the projection in one diff, reverting a fix made 2026-08-08 and leaving that fixs own notice standing as a false claim. Measured 2026-09-03: 14 of those 15 files are still projecting, 8 with a docstring asserting a sorry the body lacks.",
         "notes": "Repaired to AGENTS.md 1a disposition 3. Restoring the sorry would undo what b67ee924e84 was for; the projection is 3b-cond item 5; naming over parameters is neither. Verdict stays fail because the Wedderburn block decomposition of H_3(q) evaluated on the nuclear braid word is unencoded - nothing here constructs tr_M, the W_* weights, or the standard-representation matrix product, and S(pi), A(pi) are not tied to q. What IS proved sorry-free: sub-claim (i) (scalar_channel_ordering_independent) and, newly, the propositions ordering-independence conclusion derived from the named decomposition (trace_ordering_independent). Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "c3e63e93b174",
+          "ts": "dea12b7ae40b",
+          "lean": "be23f1026d1b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/nucleon_ordering_factorization.lean"
+        },
+        "result": "warn",
+        "notes": "Factorisation derived honestly but from an assumed channel decomposition of the trace (hdecomp).",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "nucleon_ordering_factorization_of_wedderburn (Confinement/nucleon_ordering_factorization.lean:163) proves tr(ts.prod) = W_sym prod rho_sym + W_std trace(prod rho_std) + W_alt prod rho_alt given hdecomp (tr = channel-weighted characters) and monoid homs; the Wedderburn decomposition of H_3(q) on the nuclear word is a hypothesis, not constructed, and items (iii)-(iv) are not formalised. Ordering independence (i) is scalar_channel_ordering_independent."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1732,6 +1752,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3e63e93b174",
+          "ts": "dea12b7ae40b",
+          "lean": "be23f1026d1b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/nucleon_ordering_factorization.lean"
+        },
+        "result": "warn",
+        "notes": "Factorisation derived honestly but from an assumed channel decomposition of the trace (hdecomp).",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "nucleon_ordering_factorization_of_wedderburn (Confinement/nucleon_ordering_factorization.lean:163) proves tr(ts.prod) = W_sym prod rho_sym + W_std trace(prod rho_std) + W_alt prod rho_alt given hdecomp (tr = channel-weighted characters) and monoid homs; the Wedderburn decomposition of H_3(q) on the nuclear word is a hypothesis, not constructed, and items (iii)-(iv) are not formalised. Ordering independence (i) is scalar_channel_ordering_independent."
       }
     ],
     "da-citation-misuse": [

@@ -1202,6 +1202,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8ae2aef964fc",
+          "ts": "a635483558a1",
+          "lean": "0a78dc63f05c",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/three_parameters_wedderburn.lean"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: partitionCountOfThree is defined as 3 and proved = 3 by rfl; semisimplicity and the M1+M2+M1 decomposition are absent (result is provedIn-cited to Geck-Pfeiffer).",
+        "reviewed_at": "2026-12-11T16:43:42.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "three_parameters_wedderburn (lean/HeckeTemperleyLieb/three_parameters_wedderburn.lean:33) states partitionCountOfThree = 3 where partitionCountOfThree is the literal def := 3, proved by rfl. The .md claim (H_3 ⊗ k semisimple for (q^2+1)(q^4+q^2+1) invertible, ≅ M_1 ⊕ M_2 ⊕ M_1, with the stated σ_i eigenvalues) is not stated; the block's provedIn cites Geck-Pfeiffer, but the referenced Lean is vacuous."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1716,6 +1736,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8ae2aef964fc",
+          "ts": "a635483558a1",
+          "lean": "0a78dc63f05c",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/three_parameters_wedderburn.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is 3 = 3.",
+        "reviewed_at": "2026-12-11T16:43:42.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is vacuously true and unrelated to the Wedderburn decomposition. It survives: three_parameters_wedderburn.lean:28-36 defines a constant 3 and proves it equals 3 by rfl; no Hecke algebra, idempotent or eigenvalue appears."
       }
     ],
     "da-citation-misuse": [

@@ -1348,6 +1348,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7249c09dfa77",
+          "ts": "0a0b6519152c",
+          "lean": "b533eb556597",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_obstruction_tower.lean"
+        },
+        "result": "fail",
+        "notes": "The iff is the pair of the two hypothesis fields over a free Prop is_NS_singular; the vanishing res_Sigma(kappa_n) = 0 on a curve is not stated.",
+        "reviewed_at": "2026-12-11T16:29:57.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ns_obstruction_tower.lean:46 ns_obstruction_tower [ctx : NsObstructionTowerContext R] : ctx.is_NS_singular <-> exists n, ctx.res_sigma n != 0 := <ctx.singular_exhibits_obstruction, ctx.obstruction_forces_singular>, with is_NS_singular : Prop and res_sigma : N -> R free fields. The .md's point, that H^2(Sigma, F) = 0 on a one-dimensional curve so res_Sigma(kappa_n) = 0 identically, has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1652,6 +1672,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7249c09dfa77",
+          "ts": "0a0b6519152c",
+          "lean": "b533eb556597",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_obstruction_tower.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: the .md states the iff as conditional on the two hypotheses, which L(B) mirrors verbatim; the decisive vanishing claim is omitted.",
+        "reviewed_at": "2026-12-11T16:29:57.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) holds for any Prop and any res_sigma, so it carries no content about NS singularity. Partly rebutted: S(B) says 'Assuming the sufficiency and necessity hypotheses ... singular behaviour holds if and only if', so the pairing is what is claimed for that clause; the objection survives for the H^2(Sigma) = 0 vanishing."
       }
     ],
     "da-citation-misuse": [

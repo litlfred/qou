@@ -1225,6 +1225,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "d84cd68c4614",
+          "lean": "74c29c88de91"
+        },
+        "result": "warn",
+        "notes": "q-reparametrisation of the coefficients proved; reduction of E_z to that Weierstrass form not stated",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "descartes_elliptic_curve (descartes-elliptic-curve.lean:77) states, for q > 0, s = q^(1/2), z = s - s^-1, that p_z = 2/3 z^2 + 1/3 z + 2/3 and r_z = 20/27 z^3 + 5/9 z^2 + 5/9 z + 20/27 equal weierstrass_p q, weierstrass_r q. p_z, r_z are posited as let-bindings; the .md's claim that y^2 = F(X,z) is this Weierstrass curve (depressing the cubic) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1486,6 +1505,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "d84cd68c4614",
+          "lean": "74c29c88de91"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean covers the q-form identities, not the curve identification; undisclosed",
+        "reviewed_at": "2026-12-11T16:28:15.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (:77) never mentions F(X,z), so it proves that two coefficient formulas agree, not that E_z has those coefficients. Partly rebutted: the depressed-cubic step (shift X by -(z+1)/3) is elementary and p_z checks against it by hand, but it is not formalised."
       }
     ],
     "da-citation-misuse": [

@@ -1486,6 +1486,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "68f74b8e3352",
+          "ts": "1cd23991f728",
+          "lean": "648ee20a2d0e"
+        },
+        "result": "pass",
+        "notes": "Lean proves items 1-3 (linearity, L[f](0)=tr f, D_q L[f] = -L[X∘f], uniqueness among all assignments) ring-first with chosen inverses of [n]_q; matches the .md.",
+        "reviewed_at": "2026-12-11T16:49:41.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_laplace_exists (categorical-laplace-transform-exists.lean:65) proves, given w n * [n+1]_q = 1, additivity and R-homogeneity of f ↦ laplace, laplace f 0 = tr f, Dq (laplace f) = -laplace (X*f), and every Λ with Λ g 0 = tr g and Dq (Λ g) = -Λ (X*g) equals laplace, where laplace f n = ((-1)^n a_n)•tr(X^n f)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1806,6 +1825,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "68f74b8e3352",
+          "ts": "1cd23991f728",
+          "lean": "648ee20a2d0e"
+        },
+        "result": "pass",
+        "notes": "Objection that the q-exponential is not literally used is rebutted: the coefficient sequence (-1)^n/[n]_q! · tr(X^n f) is the .md's series term by term, recorded as coefficients.",
+        "reviewed_at": "2026-12-11T16:49:41.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: formal series encoded as ℕ → T could miss a convergence claim; but S(B) explicitly works with formal power series in s, and L(B) (categorical-laplace-transform-exists.lean:65) proves linearity, initial value, q-difference equation and uniqueness, which are items 1-3 in full."
       }
     ],
     "da-citation-misuse": [

@@ -170,6 +170,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7599ce3e39f",
+          "ts": "d1ed8fa088c7",
+          "lean": "06121b1a082c"
+        },
+        "result": "fail",
+        "notes": "Lean states only an abelian finite-cochain Ampère toy and a nondegenerate-pairing step; ∇, ⋆_q, the categorical action and the Yang–Mills equation are absent.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.VariationalEquations.variational_equations (variational-equations.lean:137) proves ((∀ a, (d1ᵀ(d1 A) - J) ⬝ a = 0) ↔ d1ᵀ(d1 A) = J) ∧ ((∀ δ, B Dψ δ = 0) → Dψ = 0) for d1 : Matrix F E K and a nondegenerate bilinear form B. The .md claims the categorical Yang–Mills equation d_∇ ⋆_q F_∇ = ⋆_q J_ψ and the transport equation as Euler–Lagrange equations of 𝔖_q."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2516,6 +2535,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e7599ce3e39f",
+          "ts": "d1ed8fa088c7",
+          "lean": "06121b1a082c"
+        },
+        "result": "fail",
+        "notes": "Objection survives: item (2) is replaced by d1ᵀ d1 A = J for matrices over a field, and item (3) by 'B Dψ δ = 0 for all δ implies Dψ = 0'; the .md does not disclose the reduction.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.VariationalEquations.variational_equations (variational-equations.lean:137) proves ((∀ a, (d1ᵀ(d1 A) - J) ⬝ a = 0) ↔ d1ᵀ(d1 A) = J) ∧ ((∀ δ, B Dψ δ = 0) → Dψ = 0) for d1 : Matrix F E K and a nondegenerate bilinear form B. The .md claims the categorical Yang–Mills equation d_∇ ⋆_q F_∇ = ⋆_q J_ψ and the transport equation as Euler–Lagrange equations of 𝔖_q."
       }
     ],
     "da-citation-misuse": [

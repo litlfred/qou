@@ -1197,6 +1197,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b3d6178056e",
+          "ts": "edc519da0a5f",
+          "lean": "d7c0532e01fb"
+        },
+        "result": "fail",
+        "notes": "Lean atlas is a list of String/measured-mass records, not Markov classes of Hecke closures.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def atomKnotAtlas : List AtlasEntry (recursive-atom-knot-atlas.lean:98) stores braid_word := \"σ_1 σ_2 σ_1\" and closure_knot := \"T(2,3) = 3_1 (trefoil)\" as strings with m_AME_MeV := 938.27208943 (CODATA 2022) and a neutron m_pred_MeV := 411.227. The .md defines entries as Markov classes [closure of T_w], T_w ∈ H_{n0}(q0), with SDP-certified confinement; no Hecke element, Markov equivalence or certificate appears. Fake numeric/string wrapper carrying measured values."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1458,6 +1477,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b3d6178056e",
+          "ts": "edc519da0a5f",
+          "lean": "d7c0532e01fb"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean is a string/number table, not the defined Markov-class atlas.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is a record list (recursive-atom-knot-atlas.lean:98) of string braid words and CODATA masses; nothing in it is a Hecke element T_w, a Markov class or the confinement SDP the .md definition requires. The block text gives no rebuttal. Objection survives."
       }
     ],
     "da-citation-misuse": [

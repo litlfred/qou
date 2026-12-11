@@ -101,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a8d0410f3794",
+          "ts": "2cfe4d463532",
+          "lean": "aa031c836c11",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is free real fields tied to Li_3 only by docstrings; trivially inhabited, does not state tau_arch(Li_3^q(zeta_5)) = Cl_3 + i S_3",
+        "reviewed_at": "2026-12-11T16:40:20.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BringTrilogDepth3Witness (lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean:56) has free ℝ fields zeta3, cl3_2pi5, s3_2pi5, cl3_4pi5, s3_4pi5 with orbit_sum_real and positivity fields; nothing ties them to Li_3^q, tau_arch or P_3/P_2, so any reals with the right sum and signs inhabit it. The .md's realisation claim tau_arch(Li_3^q(zeta_5)) = Cl_3(2pi/5) + i S_3(2pi/5) in P_3/P_2 is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -479,6 +499,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a8d0410f3794",
+          "ts": "2cfe4d463532",
+          "lean": "aa031c836c11",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is free real fields tied to Li_3 only by docstrings; trivially inhabited, does not state tau_arch(Li_3^q(zeta_5)) = Cl_3 + i S_3",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BringTrilogDepth3Witness (lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean:56) has free ℝ fields zeta3, cl3_2pi5, s3_2pi5, cl3_4pi5, s3_4pi5 with orbit_sum_real and positivity fields; nothing ties them to Li_3^q, tau_arch or P_3/P_2, so any reals with the right sum and signs inhabit it. The .md's realisation claim tau_arch(Li_3^q(zeta_5)) = Cl_3(2pi/5) + i S_3(2pi/5) in P_3/P_2 is not stated."
       }
     ],
     "da-citation-misuse": [

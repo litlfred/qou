@@ -1213,6 +1213,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "54c84d2ba959",
+          "ts": "ce569b267960",
+          "lean": "4e746fd5688b"
+        },
+        "result": "fail",
+        "notes": "jonesMarkovCoefficient is defined as the Wenzl Schur ratio; the identity is definitional",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y_lambda_closed_form_wenzl_bridge (y-lambda-closed-form-wenzl-bridge.lean:194) equates jonesMarkovCoefficient, defined (:184) as wenzlSchurElement lam q^2 q^4 / wenzlNormalization, with the same expression via wenzlX_eq_pow_four; the Lean 'y_lambda' is never the Markov-trace weight, so the .md closed form is not proved about y_lambda."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1474,6 +1493,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "54c84d2ba959",
+          "ts": "ce569b267960",
+          "lean": "4e746fd5688b"
+        },
+        "result": "fail",
+        "notes": "jonesMarkovCoefficient is defined as the Wenzl Schur ratio; the identity is definitional",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y_lambda_closed_form_wenzl_bridge (y-lambda-closed-form-wenzl-bridge.lean:194) equates jonesMarkovCoefficient, defined (:184) as wenzlSchurElement lam q^2 q^4 / wenzlNormalization, with the same expression via wenzlX_eq_pow_four; the Lean 'y_lambda' is never the Markov-trace weight, so the .md closed form is not proved about y_lambda."
       }
     ],
     "da-citation-misuse": [

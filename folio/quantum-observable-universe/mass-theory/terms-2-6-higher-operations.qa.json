@@ -125,6 +125,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f90756ba9668",
+          "ts": "927edf2aadba",
+          "lean": "67b32bbc5eb8",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/terms_2_6_higher_operations.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class takes IsLevelLimit, IsCyclotomicResidue, IsSeriesSum as free Prop parameters; trivially inhabited with all predicates True.",
+        "reviewed_at": "2026-12-11T16:42:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class Terms26HigherOperations (lean/BraidKnotOctonion/terms_2_6_higher_operations.lean:56) is parametrised by arbitrary predicates IsLevelLimit : (ℕ → R) → R → Prop, IsCyclotomicResidue, IsSeriesSum and free term2, levelTrace, integrand, residue, term6; its fields only apply those predicates, so instantiating them as fun _ _ => True inhabits it. The .md readings (Φ_q is the k → ∞ Jones-Wenzl trace limit / Habiro cyclotomic basis; Term 6 is the residue sum of Φ_q·tr_{M,ℓ}(T_w)) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

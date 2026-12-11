@@ -1744,6 +1744,50 @@
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. The Scope note (.md:9-19) names exactly the two machine-checked steps. (1) gate_forces_complex_of_dim_three (:196) in the Frobenius-Schur singlet-count model (:126 sym2Singlets, docstring 'the count is the model', cited), with QuaternionicEvenDim carried as a hypothesis, which the proof states as 'an irreducible symplectic representation has even dimension'. (2) colourTriple_not_selfConjugate and colourTriple_sym2_singlet_eq_zero (StandardModel/OctonionColourTripletComplexType.lean:241, :231). There su3 is the kernel of evaluation at e1 in Der(O) (Core/OctonionSU3Stabilizer.lean:78), and J6-co"
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "d81acd8156d1",
+          "ts": "596f70ab51fe",
+          "lean": "b199e1485ef4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/Sym2GateFSTrichotomy.lean"
+        },
+        "result": "warn",
+        "notes": "Lean genuinely proves the scoped Sym^2-gate step; the headline (PSL(2,7) from G_2 via the Fano plane) is not stated in Lean.",
+        "reviewed_at": "2026-12-11T16:26:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Sym2GateFSTrichotomy.lean:196 gate_forces_complex_of_dim_three (hgate : Passes S fs m dual) (hq : QuaternionicEvenDim S fs d) (hdim : dimOf S m d = 3) : exists i in S, fs i = .complex, derived via a parity argument (no projection). This matches the .md Scope's first machine-checked step ('a three-dimensional object that passes the Sym^2 gate contains a complex-type irreducible'); the statement's main sentence about PSL(2,7) arising from G_2 is declared outside Lean ('established by the arguments of the proof ... not in Lean')."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "d81acd8156d1",
+          "ts": "596f70ab51fe",
+          "lean": "b199e1485ef4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/Sym2GateFSTrichotomy.lean"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: L(B) covers one gate lemma of a multi-part statement whose headline is argued or cited.",
+        "reviewed_at": "2026-12-11T16:26:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is an abstract Frobenius-Schur parity lemma and says nothing about G_2, the Fano plane or PSL(2,7), so it proves something different from the headline. Partly rebutted: the .md Scope names exactly this lemma (and the colour-triple complex type) as the machine-checked content and lists the rest as proof arguments and exact computation."
+      }
     ]
   },
   "updated_at": "2026-12-08T00:03:08.074Z",

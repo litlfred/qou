@@ -1727,6 +1727,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "38594eaa7437",
+          "ts": "715133d6f37f",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "mu_- < mu_+ for every q > 0 at z = q^3/(q^2+1), as stated.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "mu_singlet_lt_mu_triplet (Nuclear/InterfaceScalar.lean:356) with hq : 0 < q and hz : z = q^3/(q^2+1) concludes (q - z)/(q + q^-1) < (z + q^-1)/(q + q^-1), exactly the boxed claim of the .md; the 2z - h closed form is two_z_sub_h_conventionD."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2044,6 +2064,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "38594eaa7437",
+          "ts": "715133d6f37f",
+          "lean": "8742f5e16906",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/InterfaceScalar.lean"
+        },
+        "result": "pass",
+        "notes": "mu_- < mu_+ for every q > 0 at z = q^3/(q^2+1), as stated.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "mu_singlet_lt_mu_triplet (Nuclear/InterfaceScalar.lean:356) with hq : 0 < q and hz : z = q^3/(q^2+1) concludes (q - z)/(q + q^-1) < (z + q^-1)/(q + q^-1), exactly the boxed claim of the .md; the 2z - h closed form is two_z_sub_h_conventionD."
       }
     ],
     "da-citation-misuse": [

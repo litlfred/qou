@@ -1618,7 +1618,7 @@
           "in_degree": 0,
           "cone_size": 156,
           "depth": 34,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/observations: conj:borromean-quark"
@@ -1649,7 +1649,7 @@
           "in_degree": 0,
           "cone_size": 161,
           "depth": 34,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/predicted-spectra: conj:borromean-quark"
@@ -2019,6 +2019,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1e5da4eed2b7",
+          "ts": "4f18a4f6f97e",
+          "lean": "5d789efcbdd3",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/DeuteronBindingDressing.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves E_0 net(p) Dtr = Q_beta Dtr / h from the Borromean-quark nets and Q-value ansatz the block is conditional on; it also needs 0 < h < 2, which the .md uses only in its proof",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_dressing_eq_qbeta_over_h (lean/QOU/MassTheory/DeuteronBindingDressing.lean:77) proves (m_e/(q(q-1))) * net_p * Dtr = Q_beta * Dtr / h under [BorromeanQuark], whose fields are h = q - q⁻¹, proton_net, neutron_net, qvalue_ansatz Q_beta = |net_n - net_p| E_0 and 0 < h < 2. This is the .md identity under its stated 'Conditional on' hypothesis; the regime 0 < h < 2 appears in the .md proof ('In the aether regime 0 < h < 2') but not its statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2415,6 +2435,26 @@
         },
         "reviewed_tree": "641505028c5d0ee255ab7e270422fc1ff1bb3e4d",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "1e5da4eed2b7",
+          "ts": "4f18a4f6f97e",
+          "lean": "5d789efcbdd3",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/DeuteronBindingDressing.lean"
+        },
+        "result": "warn",
+        "notes": "Lean proves E_0 net(p) Dtr = Q_beta Dtr / h from the Borromean-quark nets and Q-value ansatz the block is conditional on; it also needs 0 < h < 2, which the .md uses only in its proof",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_dressing_eq_qbeta_over_h (lean/QOU/MassTheory/DeuteronBindingDressing.lean:77) proves (m_e/(q(q-1))) * net_p * Dtr = Q_beta * Dtr / h under [BorromeanQuark], whose fields are h = q - q⁻¹, proton_net, neutron_net, qvalue_ansatz Q_beta = |net_n - net_p| E_0 and 0 < h < 2. This is the .md identity under its stated 'Conditional on' hypothesis; the regime 0 < h < 2 appears in the .md proof ('In the aether regime 0 < h < 2') but not its statement."
       }
     ],
     "da-citation-misuse": [

@@ -607,6 +607,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f1dfb56079e",
+          "ts": "e6e3b74e4e59",
+          "lean": "181af17dda5a"
+        },
+        "result": "pass",
+        "notes": "Lean proves (b) K = [δq₁,δq₂] = F_q for the germ connection under the .md's shift-fixing hypotheses, and (a) the structure equation and flat-section annihilation in sibling theorems; non-commutative S allowed; no carrier.",
+        "reviewed_at": "2026-12-11T16:53:32.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ObservationParallelogram.commutator_eq_qflat_curvature (germ-commutator-q-curvature.lean:206) proves curvature of the germ pair (A_i = 1 + δq_i) = δq₁δq₂ - δq₂δq₁ ∧ that = Fq = transport₁·transport₂ - transport₂·transport₁, given σ₁ δq₂ = δq₂ and σ₂ δq₁ = δq₁; QFlatPair.structure_equation and curvature_smul_flat carry part (a) with K = σ₂(A₁)A₂ - σ₁(A₂)A₁."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -913,6 +932,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f1dfb56079e",
+          "ts": "e6e3b74e4e59",
+          "lean": "181af17dda5a"
+        },
+        "result": "pass",
+        "notes": "Objection that the ref names only (b) is rebutted: (a) is proved in the same file with the same structure, and both are faithful to the .md's semilinear-shift hypotheses.",
+        "reviewed_at": "2026-12-11T16:53:32.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: commutator = transport defect is near-definitional; but the curvature K is defined via σ-twisted connection coefficients, and L(B) (germ-commutator-q-curvature.lean:206) genuinely computes it to [δq₁,δq₂] using the fixed-point hypotheses the .md states, so S(B) is carried."
       }
     ],
     "da-citation-misuse": [
@@ -1845,7 +1883,7 @@
           "in_degree": 1,
           "cone_size": 35,
           "depth": 15,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 5,
           "edge_span_mean": 3,
           "worst_target": "emits fwd-ref to quantum-observable-universe/q-geometric-langlands: def:q-flat-connection"

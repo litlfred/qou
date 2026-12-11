@@ -1349,6 +1349,50 @@
         "severity": "major",
         "evidence": "QOU.BraidKnot.PieceA.pieceA proves sum_c hook(c)^2 = sum_c content(c)^2 + |mu|^2 for every Young diagram mu (hook = arm+leg+1, content = j-i, over Z) via the pair-count argument of the proof; sorry-free, standard axioms only."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "50c4777b3050",
+          "ts": "00e145885502",
+          "lean": "698e9ca0b6fe",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PieceAGeneral.lean"
+        },
+        "result": "pass",
+        "notes": "pieceA states Σ hook² = Σ content² + n² for every Young diagram, sorry-free",
+        "reviewed_at": "2026-12-11T16:51:21.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "pieceA (lean/BraidKnotOctonion/PieceAGeneral.lean:492): '∑ c ∈ μ.cells, (hookZ μ c) ^ 2 = (∑ c ∈ μ.cells, (contentZ c) ^ 2) + (μ.cells.card : ℤ) ^ 2' for every μ : YoungDiagram, with hookZ = armZ + legZ + 1 and contentZ c = j − i. This is the .md's identity for every partition, unweakened; proved via pairCount_holds, no hypothesis class."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "50c4777b3050",
+          "ts": "00e145885502",
+          "lean": "698e9ca0b6fe",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PieceAGeneral.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: Lean is the general-n identity, not a finite check; same hook and content conventions",
+        "reviewed_at": "2026-12-11T16:51:21.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the identity might be checked only for small n or under an averaging hypothesis. pieceA (PieceAGeneral.lean:492) quantifies over every YoungDiagram and is unconditional (pieceA_of_pairCount μ (pairCount_holds μ)); hookZ and contentZ (lines 37, 40) match the .md's h = arm + leg + 1 and c = j − i."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:39:13.695Z"

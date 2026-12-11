@@ -1398,6 +1398,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "83eb74d85031",
+          "ts": "c3ece0fc3800",
+          "lean": "9c18ddbff6bd",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/fai_projector_coadjoint_orbit.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states both items: (2ρ-1)²=1 for any idempotent in any ring, and for a Hermitian idempotent trace-1 2×2 complex ρ, tr(2ρ-1)=0 and 2ρ-1 = u·diag(1,-1)·u* with u ∈ U(2); matches the .md (the ½-free form is the .md's stated equivalent).",
+        "reviewed_at": "2026-12-11T16:52:47.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fai_projector_involution_and_orbit (fai_projector_coadjoint_orbit.lean:289) proves (∀ R ring, ρ*ρ = ρ → (2ρ-1)^2 = 1) ∧ (∀ ρ : Matrix (Fin 2) (Fin 2) ℂ, ρ*ρ = ρ → ρᴴ = ρ → tr ρ = 1 → tr(2ρ-1) = 0 ∧ ∃ u ∈ unitaryGroup, 2ρ-1 = u * diagonal ![1,-1] * star u), via the spectral theorem. The .md's orbit-identification with G/T is deferred to a separate conjecture."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1669,6 +1689,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "83eb74d85031",
+          "ts": "c3ece0fc3800",
+          "lean": "9c18ddbff6bd",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/fai_projector_coadjoint_orbit.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that the categorical object V and Ad(A) are replaced by ℂ² matrices is rebutted: item 2 of the .md is explicitly stated after the fibre functor, on τ(V) = ℂ², which is what L(B) formalises.",
+        "reviewed_at": "2026-12-11T16:52:47.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) drops σ(ρ) = uσ₀u* in favour of 2ρ-1 = u diag(1,-1) u*; the .md gives these as equivalent, and the whole-orbit claim is routed to conj:fai-projector-coadjoint-orbit-conjecture, so L(B) (fai_projector_coadjoint_orbit.lean:289) carries S(B)."
       }
     ],
     "da-citation-misuse": [

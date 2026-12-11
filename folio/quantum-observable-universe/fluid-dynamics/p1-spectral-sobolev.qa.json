@@ -1207,6 +1207,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c1bd52640cd2",
+          "ts": "27d4df30b454",
+          "lean": "e80624f95636",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/p1_spectral_sobolev.lean"
+        },
+        "result": "fail",
+        "notes": "Items (b) and (c) are restated class fields with free q_int; (a) compact resolvent is not stated; the elementary [k]_q bounds are absent.",
+        "reviewed_at": "2026-12-11T16:30:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "p1_spectral_sobolev.lean:60 p1_spectral_sobolev [ctx : P1SpectralSobolevContext R] : (mu monotone and mu 0 >= 0) and (forall k, mu k = (q_int k)^2) and Linf_norm <= C_S * H1_norm, where conjuncts 2 and 3 are the fields eigenvalue_formula and sobolev_embedding, and q_int : N -> R is a free field (not [k]_q). The .md's (a) compact resolvent / discrete spectrum, the (b) bounds on [k]_q^2 it calls elementary for every q > 1, and C_q in (c) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1468,6 +1488,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c1bd52640cd2",
+          "ts": "27d4df30b454",
+          "lean": "e80624f95636",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/p1_spectral_sobolev.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) assumes the spectral formula and the Sobolev bound and derives only monotonicity, weaker than S(B).",
+        "reviewed_at": "2026-12-11T16:30:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with q_int, mu, norms all free, L(B) is satisfiable by arbitrary data and proves only that squares of a monotone nonnegative sequence are monotone. The .md says the (b) bounds hold elementarily, yet they are not formalised; (a) and (c) are assumed or absent."
       }
     ],
     "da-citation-misuse": [

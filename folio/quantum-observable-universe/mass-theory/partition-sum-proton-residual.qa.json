@@ -511,6 +511,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f642c24c0c44",
+          "ts": "33d14765fa95",
+          "lean": "fa88d2fdc280"
+        },
+        "result": "fail",
+        "notes": "lean.ref hard-codes measured/decimal masses (protonTowerResidualMeV = 1.2779, electronMass = 0.51099895, qSubstrate = 1.10998) and proves a 0.4% numeric tolerance; invDimPartitionSum is a stub := 0. Fake numeric wrapper with measured values.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem proton_tower_residual_frobenius (partition-sum-proton-residual.lean) : exists eps, |eps| <= electronMass*(4/1000) and protonTowerResidualMeV = electronMass*(2 + 1/qInt2) + eps, proved by norm_num on decimal defs. The .md conjecture Delta m_p = m_e sum_{lambda |- 3} 1/dim_q lambda, with Delta m_p from the pure-tower mass at q_0, is not stated; the tower mass is a literal and the partition sum def returns 0."
       }
     ],
     "da-non-sequitur": [
@@ -1342,6 +1361,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f642c24c0c44",
+          "ts": "33d14765fa95",
+          "lean": "fa88d2fdc280"
+        },
+        "result": "fail",
+        "notes": "lean.ref hard-codes measured/decimal masses (protonTowerResidualMeV = 1.2779, electronMass = 0.51099895, qSubstrate = 1.10998) and proves a 0.4% numeric tolerance; invDimPartitionSum is a stub := 0. Fake numeric wrapper with measured values.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem proton_tower_residual_frobenius (partition-sum-proton-residual.lean) : exists eps, |eps| <= electronMass*(4/1000) and protonTowerResidualMeV = electronMass*(2 + 1/qInt2) + eps, proved by norm_num on decimal defs. The .md conjecture Delta m_p = m_e sum_{lambda |- 3} 1/dim_q lambda, with Delta m_p from the pure-tower mass at q_0, is not stated; the tower mass is a literal and the partition sum def returns 0."
       }
     ],
     "proof-substantive": [

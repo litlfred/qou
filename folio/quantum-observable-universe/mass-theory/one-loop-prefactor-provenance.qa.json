@@ -1853,6 +1853,26 @@
         "reviewed_at": "2026-11-24T13:11:25.836Z",
         "reviewed_tree": "4f07a5d4d4e74ba72b2debf461688d529f049da5",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "476d76d9c9e5",
+          "ts": "be570c221165",
+          "lean": "85f677f4da94",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean"
+        },
+        "result": "pass",
+        "notes": "The Lean states the proposition's own (non-cited) claims: normalisation invariance of the two-point exponent and the equivalence of constant k with p = -1/2; the DGLZ form is cited, not formalised.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem k_const_iff_exponent_neg_half (lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean:87) : for positive t_i, c_i with log t1 != log t2, c1*sqrt t1 = c2*sqrt t2 <-> twoPointExponent t1 c1 t2 c2 = -1/2; exponent_normalisation_invariant (line 74) gives invariance under c -> A c. These match the .md's normalisation-invariance and p = -1/2 bullets unweakened; the literature bullets are citations."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2171,6 +2191,26 @@
         "reviewed_at": "2026-11-24T13:11:25.836Z",
         "reviewed_tree": "4f07a5d4d4e74ba72b2debf461688d529f049da5",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "476d76d9c9e5",
+          "ts": "be570c221165",
+          "lean": "85f677f4da94",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean"
+        },
+        "result": "pass",
+        "notes": "The Lean states the proposition's own (non-cited) claims: normalisation invariance of the two-point exponent and the equivalence of constant k with p = -1/2; the DGLZ form is cited, not formalised.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem k_const_iff_exponent_neg_half (lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean:87) : for positive t_i, c_i with log t1 != log t2, c1*sqrt t1 = c2*sqrt t2 <-> twoPointExponent t1 c1 t2 c2 = -1/2; exponent_normalisation_invariant (line 74) gives invariance under c -> A c. These match the .md's normalisation-invariance and p = -1/2 bullets unweakened; the literature bullets are citations."
       }
     ],
     "da-citation-misuse": [

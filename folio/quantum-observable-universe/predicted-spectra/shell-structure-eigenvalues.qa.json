@@ -1505,6 +1505,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec79540a8901",
+          "ts": "571d6d5e96e8",
+          "lean": "30d0ee5cf6c4"
+        },
+        "result": "pass",
+        "notes": "char poly, perfect-square discriminant, eigenvectors, powers, Chebyshev U and shell recurrence",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_structure_eigenvalues_statement (predicted-spectra/shell-structure-eigenvalues.lean:403) proves det(T − l) = (l − q)(l + q⁻¹), h² + 4 = [2]², eigenvectors for q and −q⁻¹, closed forms of Tⁿ entries, the Chebyshev-U identity, and the shell-volume recurrence and asymptotics. Matches the .md mathematics."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1830,6 +1849,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec79540a8901",
+          "ts": "571d6d5e96e8",
+          "lean": "30d0ee5cf6c4"
+        },
+        "result": "pass",
+        "notes": "all algebraic claims proved over a ring; physical shell reading is interpretation",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: \"shell energies\" is a physical identification not in the Lean. Rebutted: the .md states it as conditional modelling on def:borromean-quark, while the mathematical content (eigenvalues, recurrence) is fully proved."
       }
     ],
     "da-citation-misuse": [

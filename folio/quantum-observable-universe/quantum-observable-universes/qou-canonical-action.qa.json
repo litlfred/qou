@@ -1348,6 +1348,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "50a7c44ef027",
+          "ts": "a37a77c82230",
+          "lean": "cacad94e7800"
+        },
+        "result": "warn",
+        "notes": "Non-vacuous trace identity, but stated in the fibre-functor module model (finite free R-algebra), not in the rigid braided category C of the .md.",
+        "reviewed_at": "2026-12-11T17:00:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CanonicalAction.qou_canonical_action (qou-canonical-action.lean:140) proves action q a b X Y Rint f s v = q*tr(Rint) + (a^2 tr(X^2) + 2ab tr(XY) + b^2 tr(Y^2)) + f(s*v), with action := tr(twoTerm^2 + coupling) + q tr(Rint). This matches the .md display term by term, but over Module.Free/Module.Finite R A rather than the rigid braided category C the .md places everything in."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1637,6 +1656,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "50a7c44ef027",
+          "ts": "a37a77c82230",
+          "lean": "cacad94e7800"
+        },
+        "result": "warn",
+        "notes": "Objection partly survives: Lean proves the three-scalar expansion only for Module.End of a finite free R-module; the categorical setting is not stated and the .md does not say so.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CanonicalAction.qou_canonical_action (qou-canonical-action.lean:140) proves action q a b X Y Rint f s v = q*tr(Rint) + (a^2 tr(X^2) + 2ab tr(XY) + b^2 tr(Y^2)) + f(s*v), with action := tr(twoTerm^2 + coupling) + q tr(Rint). This matches the .md display term by term, but over Module.Free/Module.Finite R A rather than the rigid braided category C the .md places everything in."
       }
     ],
     "da-citation-misuse": [

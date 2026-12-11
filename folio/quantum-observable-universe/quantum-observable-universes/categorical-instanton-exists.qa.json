@@ -1346,6 +1346,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e6db3267c1a6",
+          "ts": "836f553f5a53",
+          "lean": "b0ae08cdd13f"
+        },
+        "result": "fail",
+        "notes": "Co-located Lean 'proves' instanton existence with connection := 0, curvature := 0 where curvature is a free field not tied to ∇², which is exactly the trivial self-duality the .md says is NOT the conjecture's content.",
+        "reviewed_at": "2026-12-11T16:49:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalInstanton.exists (categorical-instanton-exists.lean:39) builds a CategoricalInstanton with connection := 0 and curvature := 0; the structure (Core/Instanton.lean:100) has curvature as an independent field with no equation curvature = connection². The .md: 'The zero endomorphism is ⋆_q-self-dual for every q-Hodge involution ... the content of the conjecture is that it arises as the curvature of a connection.'"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1617,6 +1636,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e6db3267c1a6",
+          "ts": "836f553f5a53",
+          "lean": "b0ae08cdd13f"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) proves only that 0 is self-dual, which the .md explicitly sets aside as trivial; the curvature-of-a-connection content is absent, so the Lean is a fake version.",
+        "reviewed_at": "2026-12-11T16:49:11.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) asks for a categorical connection ∇ with ∇² ⋆_q-self-dual; L(B) (categorical-instanton-exists.lean:39) never relates curvature to connection, so its existential is satisfied by the zero morphism alone, which the .md itself says carries no content. The .ts drops the lean ref, but the sibling still presents this as 'Existence of categorical instantons'."
       }
     ],
     "da-citation-misuse": [

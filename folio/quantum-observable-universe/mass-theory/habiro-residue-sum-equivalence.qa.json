@@ -116,6 +116,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28f17b24d259",
+          "ts": "5a3f4e700fe1",
+          "lean": "b45ceb6c105c"
+        },
+        "result": "fail",
+        "notes": "Ref class assumes the archimedean agreement as a field and has a trivialZero instance; Mittag-Leffler and Habiro-membership content absent",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HabiroResidueSumEquivalence (sibling habiro-residue-sum-equivalence.lean:74) has free fields q_0, habiro_trace, gb_mass and archimedean_agreement : habiro_trace evaluated at √q_0 = gb_mass, with noncomputable instance trivialZero (:131). Nothing ties habiro_trace to the cleared numerator of tr_M(T_w), gb_mass to the partial-fraction value, or states that both equal f_w(u₀); the claim is assumed, not proved."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -377,6 +396,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28f17b24d259",
+          "ts": "5a3f4e700fe1",
+          "lean": "b45ceb6c105c"
+        },
+        "result": "fail",
+        "notes": "Ref class assumes the archimedean agreement as a field and has a trivialZero instance; Mittag-Leffler and Habiro-membership content absent",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HabiroResidueSumEquivalence (sibling habiro-residue-sum-equivalence.lean:74) has free fields q_0, habiro_trace, gb_mass and archimedean_agreement : habiro_trace evaluated at √q_0 = gb_mass, with noncomputable instance trivialZero (:131). Nothing ties habiro_trace to the cleared numerator of tr_M(T_w), gb_mass to the partial-fraction value, or states that both equal f_w(u₀); the claim is assumed, not proved."
       }
     ],
     "da-citation-misuse": [

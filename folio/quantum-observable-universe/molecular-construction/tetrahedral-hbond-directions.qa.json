@@ -802,7 +802,7 @@
           "in_degree": 1,
           "cone_size": 140,
           "depth": 47,
-          "pagerank": 0.000082,
+          "pagerank": 8.2e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1367,6 +1367,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3c9d0cae3321",
+          "ts": "997eb360777b",
+          "lean": "1d9dbd6ff7b2"
+        },
+        "result": "pass",
+        "notes": "Lean proves all four facts and a basis-free uniqueness of c = -1/3",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tetrahedral_hbond_directions (tetrahedral-hbond-directions.lean:124) proves the four (+-1,+-1,+-1) vectors sum to 0, have squared length 3, pairwise dot -1, cosine -1/3 and squared distance 8, plus that any four unit vectors summing to 0 with equal pairwise inner product c have c = -1/3; matches the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1684,6 +1703,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3c9d0cae3321",
+          "ts": "997eb360777b",
+          "lean": "1d9dbd6ff7b2"
+        },
+        "result": "pass",
+        "notes": "Lean proves all four facts and a basis-free uniqueness of c = -1/3",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tetrahedral_hbond_directions (tetrahedral-hbond-directions.lean:124) proves the four (+-1,+-1,+-1) vectors sum to 0, have squared length 3, pairwise dot -1, cosine -1/3 and squared distance 8, plus that any four unit vectors summing to 0 with equal pairwise inner product c have c = -1/3; matches the .md."
       }
     ],
     "da-citation-misuse": [

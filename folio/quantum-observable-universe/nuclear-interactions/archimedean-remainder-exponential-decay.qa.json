@@ -1013,6 +1013,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fcd377bd4622",
+          "ts": "9376e828a338",
+          "lean": "aa90cd347f10"
+        },
+        "result": "warn",
+        "notes": "Class honestly states the exponential bound as a predicate on a given sequence; the remainder R_N(K) is not built from the brane tower",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ArchimedeanRemainderExponentialDecay (archimedean-remainder-exponential-decay.lean:54) is a predicate on remainder : N -> R asserting exists C c > 0 with |remainder N| <= C exp(-cN); this is the .md bound, but the truncation remainder of the beta-decay Q-value and the geometric hbar_q ceiling are not defined in Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1334,6 +1353,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fcd377bd4622",
+          "ts": "9376e828a338",
+          "lean": "aa90cd347f10"
+        },
+        "result": "warn",
+        "notes": "Class honestly states the exponential bound as a predicate on a given sequence; the remainder R_N(K) is not built from the brane tower",
+        "reviewed_at": "2026-12-11T16:40:36.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ArchimedeanRemainderExponentialDecay (archimedean-remainder-exponential-decay.lean:54) is a predicate on remainder : N -> R asserting exists C c > 0 with |remainder N| <= C exp(-cN); this is the .md bound, but the truncation remainder of the beta-decay Q-value and the geometric hbar_q ceiling are not defined in Lean."
       }
     ],
     "da-citation-misuse": [

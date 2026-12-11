@@ -1375,6 +1375,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1a91f11cb909",
+          "ts": "7212d15a3927",
+          "lean": "672e8b0b0303"
+        },
+        "result": "fail",
+        "notes": "Conjecture class equates two free reals of a data structure; trivially inhabited, holonomy not modelled",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class H2SAngleS3HolonomyConjecture (h2s-angle-s3-braid-holonomy.lean:33) has field angle_eq_holonomy : d.angleOpeningDeg = d.s3BraidHolonomyDeg, where H2SChiralData holds two arbitrary reals; any d with equal entries inhabits it, and the .md's arg Res_{q=zeta_l}[Phi_q tr_{M,(2,1)}(beta_3pz)] is never defined."
       }
     ],
     "da-citation-misuse": [
@@ -1655,6 +1674,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1a91f11cb909",
+          "ts": "7212d15a3927",
+          "lean": "672e8b0b0303"
+        },
+        "result": "fail",
+        "notes": "Conjecture class equates two free reals of a data structure; trivially inhabited, holonomy not modelled",
+        "reviewed_at": "2026-12-11T16:40:34.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class H2SAngleS3HolonomyConjecture (h2s-angle-s3-braid-holonomy.lean:33) has field angle_eq_holonomy : d.angleOpeningDeg = d.s3BraidHolonomyDeg, where H2SChiralData holds two arbitrary reals; any d with equal entries inhabits it, and the .md's arg Res_{q=zeta_l}[Phi_q tr_{M,(2,1)}(beta_3pz)] is never defined."
       }
     ],
     "proof-no-self-assuming-projection": [

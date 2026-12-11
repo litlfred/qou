@@ -83,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3d8cd4fd965a",
+          "ts": "57f095366ee7",
+          "lean": "a82a9bffebfe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/VacuumEpsilon.lean"
+        },
+        "result": "fail",
+        "notes": "Trivially inhabited placeholder: residual : ℝ with residual = 0; docstring says so.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class VacuumEpsilon (lean/QOU/Observations/VacuumEpsilon.lean:26) has residual : ℝ and residual_eq_zero : residual = 0, and its docstring says \"The placeholder is trivially inhabited; the conjectural content is carried by the narrative block, not by this field.\" The .md conjectures every surreal QOU satisfies Geom(unknot) = ε for a positive infinitesimal ε; a real residual equal to 0 is the strict axiom, not its ε-relaxation."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -344,6 +364,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3d8cd4fd965a",
+          "ts": "57f095366ee7",
+          "lean": "a82a9bffebfe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/VacuumEpsilon.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the class is ⟨0, rfl⟩-inhabited and states the wrong (strict) axiom.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: ⟨0, rfl⟩ instantiates the class, and it states residual = 0 over ℝ rather than Geom(○) = ε in No; the file's own docstring concedes it. Objection survives."
       }
     ],
     "da-citation-misuse": [

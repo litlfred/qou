@@ -1291,6 +1291,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "88bccacf9e7b",
+          "ts": "196041195aa3",
+          "lean": "4fee02b380ee",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "pass",
+        "notes": "The .md is explicitly conditional (additive ε, D_q and flow rigidity); Lean states exactly those hypotheses and concludes e₁.e_q = e₂.e_q. Rigidity (D_q x = x ∧ ε x = 0 ⇒ x = 0) is not self-defeating since grouplikes have counit 1.",
+        "reviewed_at": "2026-12-11T16:57:01.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QExponential.unique_of_flow_rigid (QAnalysisUniqueness.lean:66) assumes equal counit and D_q, additivity hD_sub, hε_sub, and flow_rigid : ∀ x, D_q x = x → counit x = 0 → x = 0, and proves e₁.e_q = e₂.e_q by applying rigidity to the difference. This is the .md's 'Conditional on flow rigidity' statement verbatim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1563,6 +1584,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "88bccacf9e7b",
+          "ts": "196041195aa3",
+          "lean": "4fee02b380ee",
+          "lean_ref": "35b80d516633",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QAnalysisUniqueness.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that rigidity assumes the conclusion is rebutted: unlike the dilog case, the hypothesis excludes only counit-zero fixed points, which e_q (counit 1) is not, and it holds in R[[x]] by q-exponential-exists item 3.",
+        "reviewed_at": "2026-12-11T16:57:01.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a rigidity hypothesis can be vacuous; here flow_rigid in L(B) (QAnalysisUniqueness.lean:66) is consistent with a non-zero e_q and is exactly the hypothesis S(B) names, so L(B) matches the conditional S(B) without weakening."
       }
     ],
     "da-citation-misuse": [

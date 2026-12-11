@@ -1259,6 +1259,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28ceee9817c4",
+          "ts": "9cd1363ed84f",
+          "lean": "d8cc0031a465"
+        },
+        "result": "warn",
+        "notes": "Items 1-4 stated for degLex on words over ℕ (Hecke basis modelled as words, ℓ_n as a strictly monotone relabelling); the Hecke-basis identification and polynomial-level LM/termination are not encoded.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.ordering_jet_compatibility_items (ordering-jet-compatibility.lean:248) proves, for StrictMono φ on List ℕ: degLex preserved by map φ, two-sided concatenation compatibility, well-foundedness on words over {0..n-1}, and Acc from every such word. This is the .md's four items in a word model; the identification with the Hecke basis of A_n and LM/reduction on linear combinations in A_{<∞} are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1773,6 +1792,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28ceee9817c4",
+          "ts": "9cd1363ed84f",
+          "lean": "d8cc0031a465"
+        },
+        "result": "warn",
+        "notes": "Items 1-4 stated for degLex on words over ℕ (Hecke basis modelled as words, ℓ_n as a strictly monotone relabelling); the Hecke-basis identification and polynomial-level LM/termination are not encoded.",
+        "reviewed_at": "2026-12-11T16:41:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Torsion.ordering_jet_compatibility_items (ordering-jet-compatibility.lean:248) proves, for StrictMono φ on List ℕ: degLex preserved by map φ, two-sided concatenation compatibility, well-foundedness on words over {0..n-1}, and Acc from every such word. This is the .md's four items in a word model; the identification with the Hecke basis of A_n and LM/reduction on linear combinations in A_{<∞} are not stated."
       }
     ],
     "da-citation-misuse": [

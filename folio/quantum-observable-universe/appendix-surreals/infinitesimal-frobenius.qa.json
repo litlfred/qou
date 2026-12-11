@@ -1017,6 +1017,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e028dea754d0",
+          "ts": "26d3cc301a06",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Opaque carrier: the surreal QOU is a field element and the Frobenius pairing an opaque scalar.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class InfinitesimalFrobenius (lean/QOU/Observations/Conjectures.lean:140): ∃ SQ : QOU_Surreal K, QOU_FrobeniusPairing SQ ≠ 1 ∧ IsInfinitesimal (QOU_FrobeniusPairing SQ − 1), where QOU_Surreal K := K (:97) and QOU_FrobeniusPairing is opaque K → K (:100). The .md conjectures an ε-relaxed Frobenius axiom (∫_A ∘ μ) ∘ η = id + ε·δ for a Frobenius–Hopf object A, standard-part recovery and a non-gauge-trivial δ; none of these objects appear."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1278,6 +1298,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e028dea754d0",
+          "ts": "26d3cc301a06",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the conjecture is replaced by a statement about an opaque scalar.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: no Frobenius–Hopf object, δ or gauge equivalence appears; the class asks for an element of K at which an opaque function is infinitesimally off 1. Objection survives."
       }
     ],
     "da-citation-misuse": [

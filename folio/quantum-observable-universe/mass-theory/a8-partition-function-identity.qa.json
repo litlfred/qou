@@ -172,6 +172,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a18120d1d350",
+          "ts": "b682eb3c1865",
+          "lean": "182f4a657d46"
+        },
+        "result": "pass",
+        "notes": "Lean states a_8 = Σ_{n=1}^5 p(n) X^{5−n} with p = Mathlib's Fintype.card (Nat.Partition n); the bridge instance is proved by enumeration, not assumed",
+        "reviewed_at": "2026-12-11T16:34:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "a_8_eq_card_partition_sum (a8-partition-function-identity.lean:233) proves 'a_8_poly = ∑ n ∈ Finset.Icc 1 5, (Fintype.card (Nat.Partition n) : ℤ) • X ^ (5 - n)' with a_8_poly := X^4 + C 2*X^3 + C 3*X^2 + C 5*X + C 7 (line 105), and the PartitionCountBridge instance is discharged by partitionCount_eq_card_partition (interval_cases + decide). This is the .md's closed form with the genuine partition function; the Habiro-coefficient reading of a_8 is the .md's definition, not a claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -433,6 +452,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a18120d1d350",
+          "ts": "b682eb3c1865",
+          "lean": "182f4a657d46"
+        },
+        "result": "pass",
+        "notes": "Objection (finite table check, bridge class) rebutted: the identity IS a finite polynomial identity and the bridge is a proved instance",
+        "reviewed_at": "2026-12-11T16:34:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the partition values could be a hard-coded table carried by a class. Rebutted: the instance PartitionCountBridge is built from partitionCount_eq_card_partition, which checks p(1..5) against Mathlib's Nat.Partition by decide, and a_8_eq_card_partition_sum states the identity with Fintype.card (Nat.Partition n). The .md calls the shell interpretation an observation, not part of the claim."
       }
     ],
     "da-citation-misuse": [

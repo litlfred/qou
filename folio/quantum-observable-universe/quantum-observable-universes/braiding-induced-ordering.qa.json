@@ -129,6 +129,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28b34e652329",
+          "ts": "f954005b69bd",
+          "lean": "58d36b823784"
+        },
+        "result": "pass",
+        "notes": "Lean proves well-foundedness and two-sided concatenation compatibility of degree-lex on words over Fin n, exactly the .md's mathematical claim.",
+        "reviewed_at": "2026-12-11T16:44:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "braiding_induced_ordering_holds (braiding-induced-ordering.lean:232) proves (∀ n, WellFounded (DegLex (α := Fin n))) ∧ ∀ u v w w', DegLex w w' → DegLex (u++w++v) (u++w'++v), with DegLex (line 34) = length first, then List.Lex. The .md claims the same, explicitly with no braiding hypothesis used."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -454,6 +473,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28b34e652329",
+          "ts": "f954005b69bd",
+          "lean": "58d36b823784"
+        },
+        "result": "pass",
+        "notes": "Objection that the braiding plays no role is pre-empted by the .md, which says well-foundedness holds for any braiding and the arrow-of-time reading is an interpretation.",
+        "reviewed_at": "2026-12-11T16:44:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the title suggests a braiding-induced order, but L(B) is pure word combinatorics; the .md itself states the braiding only labels positive crossings and that c^2 ≠ id is not used on words, so S(B) and L(B) coincide."
       }
     ],
     "da-citation-misuse": [

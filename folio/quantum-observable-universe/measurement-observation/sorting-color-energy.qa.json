@@ -1290,6 +1290,26 @@
         "severity": "major",
         "evidence": "lean/QOU/BraidKnot/sorting_color_energy.lean carried claim_eigenvalues (item (1) verbatim) as a class field and sorting_color_energy was a def whose body was that field - AGENTS.md 3b-cond item 5. Separately, five of the eight data fields (V, V_sq, Sym2, Wedge2, sigma) never appear in the claim at all: claim_eigenvalues mentions only sym_eigenvalue, wedge_eigenvalue and q. So the class looked like it axiomatised a representation and in fact axiomatised two ring elements. Item (2) of the proposition (sorting as the projection from Wedge2 to Sym2) had no encoding whatever.",
         "notes": "Repaired to 1a disposition 3, and this file does NOT stop at naming. Item (1) is derivable and is now derived sorry-free: heckeRelation_q and heckeRelation_neg_qInv show q and -q^-1 are roots of the manuscripts own ground relation; eq_or_eq_of_heckeRelation shows they are the ONLY roots over a ring without zero divisors; sorting_color_energy_of_heckeRelation concludes the blocks claim from the relation plus the channel identification. The NoZeroDivisors hypothesis is justified by a witness rather than asserted (ZMod 8, x = 3 satisfies the relation and is neither root). Severity major rather than critical because the derivable half is now derived. Still unencoded: item (2) entirely, and the representation theory - nothing constructs V, the tensor square, the Sym2 + Wedge2 decomposition, sigma, or a proof that sigma satisfies the Hecke relation and acts by a scalar on each summand. Side fix: six .md paths named braids-and-knots/, which does not hold this block - it is in measurement-observation/. Third wrong chapter found this session. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "d86e6db40169",
+          "ts": "36d6207d8f29",
+          "lean": "17850ac7c729",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/sorting_color_energy.lean"
+        },
+        "result": "fail",
+        "notes": "Lean ref only identifies which root of the Hecke quadratic is which, given it is not the other root; no V(x)V decomposition or sorting energy",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "sorting_color_energy_of_heckeRelation (lean/BraidKnotOctonion/sorting_color_energy.lean:84) concludes sym = q and wedge = -q^-1 from both being roots and hypotheses sym != -q^-1, wedge != q; the .md's Sym2/Wedge2 decomposition of V(x)V, the channel-transition claim and E = inv(pi)(q+q^-1) are not stated (projectors in the file act on scalars sigma in a field)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1983,6 +2003,26 @@
         "reviewed_at": "2026-11-24T10:23:08.358Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "d86e6db40169",
+          "ts": "36d6207d8f29",
+          "lean": "17850ac7c729",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/sorting_color_energy.lean"
+        },
+        "result": "fail",
+        "notes": "Lean ref only identifies which root of the Hecke quadratic is which, given it is not the other root; no V(x)V decomposition or sorting energy",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "sorting_color_energy_of_heckeRelation (lean/BraidKnotOctonion/sorting_color_energy.lean:84) concludes sym = q and wedge = -q^-1 from both being roots and hypotheses sym != -q^-1, wedge != q; the .md's Sym2/Wedge2 decomposition of V(x)V, the channel-transition claim and E = inv(pi)(q+q^-1) are not stated (projectors in the file act on scalars sigma in a field)."
       }
     ],
     "da-citation-misuse": [

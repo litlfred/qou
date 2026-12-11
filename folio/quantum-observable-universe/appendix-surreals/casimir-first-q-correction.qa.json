@@ -83,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "95abf9000168",
+          "ts": "646cc908e0ee",
+          "lean": "8b1e67a1daaf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/FigureEightCasimirWeight.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous conjecture class: weight is a free field equal to jones41, instantiable by rfl.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class FirstInteractingCasimirCorrection { weight : ℝ → ℝ; weight_eq_jones41 : ∀ q, weight q = jones41 q } (lean/QOU/Observations/FigureEightCasimirWeight.lean:132) is satisfied by weight := jones41. The jones41 Taylor identity (:88) is real and matches the .md, but the conjecture (the first q-dependent Casimir correction carries weight J_{4_1}) has no mode-sum in the Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -344,6 +364,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "95abf9000168",
+          "ts": "646cc908e0ee",
+          "lean": "8b1e67a1daaf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/FigureEightCasimirWeight.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the class is trivially inhabited and says nothing about the Casimir correction.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: ⟨jones41, fun _ => rfl⟩ instantiates the class, so it does not state the conjecture; the docstring concedes constructing the interacting mode-sum is the open content. Objection survives."
       }
     ],
     "da-citation-misuse": [

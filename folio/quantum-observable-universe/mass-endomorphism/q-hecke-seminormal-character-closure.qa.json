@@ -150,6 +150,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "092b3a3a2af4",
+          "ts": "12a34d820e0d",
+          "lean": "01707f3bcda9"
+        },
+        "result": "pass",
+        "notes": "Lean proves the partition-sum = reducer identity exactly for generic q (stronger than 'numerical precision at q0'), with seminormal q-characters; non-vacuous",
+        "reviewed_at": "2026-12-11T16:51:21.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_hecke_seminormal_character_closure (q-hecke-seminormal-character-closure.lean:97) proves, under NotRootOfUnity q and q²+1 ≠ 0, that towerTr (q^3/(q^2+1)) (q − q⁻¹) (toTw x) = Σ_ν schurPrincipal 2 (q²) ν/(q²+1)^(n+1) · (seminormalRep … x).trace for every n and x, the same for every MarkovTraceFamily at z_D, and that the weight vanishes on shapes with ≥3 rows. The .md claims the partition-sum form with q-Hecke (Hoefsmit seminormal) characters equals the canonical reducer at q = q0 and that the sum is over at most two rows; the Lean is an exact, unweakened (indeed stronger) version."
       }
     ],
     "proof-no-self-assuming-projection": [

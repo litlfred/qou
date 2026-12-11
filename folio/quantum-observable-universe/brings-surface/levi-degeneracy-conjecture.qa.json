@@ -1259,6 +1259,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "694aeac55d12",
+          "ts": "1266f546df73",
+          "lean": "eec14e2a100f"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: no fake proof; the only derived theorem is the disclosed contrapositive",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The strongest objection, that the class is inhabited at IsSolution = ⊥, does not survive as a divergence: at the intended predicate the field is exactly branch (B), no instance exists (:54), and levi_nondegenerate_somewhere_of_blowup (:249) is labelled as adding nothing; branch (A)'s withdrawal is backed by beltrami_levi_scalar (:82)."
       }
     ],
     "da-citation-misuse": [
@@ -1533,6 +1552,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "694aeac55d12",
+          "ts": "1266f546df73",
+          "lean": "eec14e2a100f"
+        },
+        "result": "warn",
+        "notes": "Branch (B) stated honestly as a class with no instance; NS solution-hood delegated to a caller predicate IsSolution",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LeviDegeneracy (levi-degeneracy-conjecture.lean:240) states ∀ s, IsSolution s → IsVorticityDirection → LeviDegenerateOnHighVort (∃ Ω > 0, ξ·curl ξ = 0 on H_Ω(t) for t < T*, :185) → VorticityBounded — the conjecture's shape. IsSolution and the curl relation of curlDir are not defined in Lean, so the class is satisfiable at a degenerate predicate; no instance is given and the Beltrami counterexample to branch (A) (:76-86) is proved."
       }
     ],
     "proof-no-self-assuming-projection": [

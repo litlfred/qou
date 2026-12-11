@@ -935,7 +935,7 @@
           "in_degree": 0,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1567,6 +1567,50 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New dt_spectrum_bar_eigenspace: for every pair the swap is an involution fixing a+b, negating a-b, with 2a=even+odd, 2b=even-odd; on the cited 5_2 pair (4,3) the grading is (7,1), the pair is moved by tau, and every tau-symmetric g agrees on it and its mirror; on the 4_1 pair (3,3) the odd part is 0. Input constants are cited, as in the narrative."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "2a58cbcd2ed7",
+          "ts": "3fb93e5ac481",
+          "lean": "d169b15c09ef",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/DtSpectrumBarEigenspace.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the Z/2 grading for every ordered pair, the (7,1) values and chirality of the cited 5_2 pair, blindness of every symmetric scalar, and the vanishing odd part for 4_1.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "dt_spectrum_bar_eigenspace (lean/QOU/MassTheory/Backing/DtSpectrumBarEigenspace.lean:21) proves barSwap involutive, even part fixed, odd part negated, 2a = even+odd, 2b = even−odd for all p : ℤ×ℤ; dtPair52 = (4,3) with grading (7,1) and barSwap ≠ id; every symmetric g agrees on the pair and its mirror; the 4_1 pair has odd part 0. The Stokes constants themselves are cited inputs, as in the .md."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "2a58cbcd2ed7",
+          "ts": "3fb93e5ac481",
+          "lean": "d169b15c09ef",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/DtSpectrumBarEigenspace.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the Z/2 grading for every ordered pair, the (7,1) values and chirality of the cited 5_2 pair, blindness of every symmetric scalar, and the vanishing odd part for 4_1.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "dt_spectrum_bar_eigenspace (lean/QOU/MassTheory/Backing/DtSpectrumBarEigenspace.lean:21) proves barSwap involutive, even part fixed, odd part negated, 2a = even+odd, 2b = even−odd for all p : ℤ×ℤ; dtPair52 = (4,3) with grading (7,1) and barSwap ≠ id; every symmetric g agrees on the pair and its mirror; the 4_1 pair has odd part 0. The Stokes constants themselves are cited inputs, as in the .md."
       }
     ]
   },

@@ -118,6 +118,26 @@
         "severity": "critical",
         "evidence": "lean/QOU/BraidKnot/six_term_mass_formula_complete.lean does not establish the .md claim. Before this branch: SixTermMassFormulaContext carried cat_mass and term1..term6 as opaque fields plus a field claim_six_term_sum asserting the sum, and six_term_mass_formula_complete returned that field (AGENTS.md 3b-cond item 5). Now the file declares six_term_mass_formula_complete as a Prop-valued def over caller-supplied data and proves nothing about it. None of the six terms the .md names (|tr_M(T_w)|, the Phi_q vertex sums, m_e*tau(C_dim_q), a_K*C_K, the cyclotomic residue sum) is encoded anywhere in the file.",
         "notes": "Repaired on this branch to AGENTS.md 1a disposition 3 (name the claim, assert nothing). A sorry (disposition 2) would have been WRONG here and that is proved in-file rather than argued: not_sixTermSplit_of_independent refutes the schema at free data (1 != 0+...+0), so a sorry would read as \"true, not yet proved\" over a refutable statement; sixTermSplit_sum shows the schema constrains nothing about the terms. Verdict stays fail because the block kind is theorem and the .md claim is still unencoded - the repair made the gap visible, it did not close it. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "d97bdd56b691",
+          "ts": "4a1e8165306b",
+          "lean": "2a357ddc9f53",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/six_term_mass_formula_complete.lean"
+        },
+        "result": "fail",
+        "notes": "Referenced decl is an opaque six-way additive split schema; none of the six terms is encoded (the file says so).",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "six_term_mass_formula_complete (lean/BraidKnotOctonion/six_term_mass_formula_complete.lean:115) is a def Prop := sixTermSplit cat_mass term1 ... term6, i.e. m = t1 + ... + t6 over opaque elements; sixTermSplit_sum (:~88) shows it holds for any terms by taking the sum. The .md's terms |tr_M(T_w)|, Σ Φ_q(|V̂_i|), z^2 Σ Φ_q(|V̂_i V̂_j|), m_e τ(C_dimq), a_K C_K and the residue sum are not encoded; the module docstring states 'None of the six terms is encoded'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -491,6 +511,26 @@
         "reviewed_at": "2026-11-24T10:19:50.754Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "d97bdd56b691",
+          "ts": "4a1e8165306b",
+          "lean": "2a357ddc9f53",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/six_term_mass_formula_complete.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is the generic shape of any six-term sum, not the formula; not disclosed in the .md.",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) says nothing about the six named terms. It survives: lean/BraidKnotOctonion/six_term_mass_formula_complete.lean:115-117 names sixTermSplit over caller-supplied opaque values, which constrains only cat_mass to be their sum; the .md carries no scope note on this."
       }
     ],
     "da-citation-misuse": [

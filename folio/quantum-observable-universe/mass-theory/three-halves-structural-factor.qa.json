@@ -115,6 +115,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce3fe838c21c",
+          "ts": "be268614ed18",
+          "lean": "c2d7b82bec4a"
+        },
+        "result": "pass",
+        "notes": "All five identities proved over a CommRing with q a unit; the referenced decl is the field quotient presentation, also in the .md.",
+        "reviewed_at": "2026-12-11T16:43:42.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The file proves the five .md identities over [CommRing R] with q : Rˣ: three_plus_h_sq_eq_bracket3 (three-halves-structural-factor.lean:99), two_plus_h_sq_times_bracket2_eq_bracket4 (:106), three_halves_factor_cross_mul (:123), bracket6_eq_bracket2_bracket3_times_one_plus_h_sq (:147), bracket5_bracket3_cross_mul (:164), with brackets defined as the symmetric q-integers; the referenced three_halves_factor_eq_q_brackets (:194) and bracket5_bracket3_div_bracket6 (:204) give the two quotient presentations over a field with nonzero denominators, as stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -376,6 +395,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ce3fe838c21c",
+          "ts": "be268614ed18",
+          "lean": "c2d7b82bec4a"
+        },
+        "result": "pass",
+        "notes": "Objection that the ref covers only one quotient form is rebutted by the sibling theorems covering all five ring identities.",
+        "reviewed_at": "2026-12-11T16:43:42.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: lean.ref points to the field quotient corollary, weaker than the ring-level claim. Rebutted: the same file proves all five identities ring-first (three-halves-structural-factor.lean:99-170) and derives both quotient forms from the cross-multiplied ones (:194, :204), exactly the structure of the .md statement."
       }
     ],
     "da-citation-misuse": [

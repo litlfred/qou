@@ -136,6 +136,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0b0da11aaf9a",
+          "ts": "f837fcfb1273",
+          "lean": "310dae313d86"
+        },
+        "result": "warn",
+        "notes": "Definition matches the .md term by term, but alpha, Hq22, [3]_q, H_A and Phi_1..3 are free reals, so the 'no fitted parameter, each term from an earlier block' qualifier is not enforced",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "derivedLightIsotopeFormula (derived-mass-formula-light-isotopes.lean:62) is Z m_p + N m_n + Z m_e + alpha (Phi1 - 2 q3_q Phi2 + H_A^2 Phi3) + deltaWigner + deltaT1 with deltaWigner = -m_e Hq22 min(Z,N)/A and n_pp = Z.choose 2, matching the .md formula. DerivedFormulaParams (:31) and ThreeFunctionals carry alpha, Hq22, q3_q, H_A, Phi_i as unconstrained reals rather than m_e 8G, q - q⁻¹ and the transfer-matrix functionals the .md specifies."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -397,6 +416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0b0da11aaf9a",
+          "ts": "f837fcfb1273",
+          "lean": "310dae313d86"
+        },
+        "result": "warn",
+        "notes": "Definition matches the .md term by term, but alpha, Hq22, [3]_q, H_A and Phi_1..3 are free reals, so the 'no fitted parameter, each term from an earlier block' qualifier is not enforced",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "derivedLightIsotopeFormula (derived-mass-formula-light-isotopes.lean:62) is Z m_p + N m_n + Z m_e + alpha (Phi1 - 2 q3_q Phi2 + H_A^2 Phi3) + deltaWigner + deltaT1 with deltaWigner = -m_e Hq22 min(Z,N)/A and n_pp = Z.choose 2, matching the .md formula. DerivedFormulaParams (:31) and ThreeFunctionals carry alpha, Hq22, q3_q, H_A, Phi_i as unconstrained reals rather than m_e 8G, q - q⁻¹ and the transfer-matrix functionals the .md specifies."
       }
     ],
     "da-citation-misuse": [

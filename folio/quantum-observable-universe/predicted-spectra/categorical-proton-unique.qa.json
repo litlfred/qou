@@ -1349,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "56f1d8731483",
+          "ts": "751546fea15a",
+          "lean": "fa31b8c1f897"
+        },
+        "result": "pass",
+        "notes": "uniqueness of NF coordinates for the Borromean word; position dependence (L1 ≠ L2) included",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalProton.unique_normal_form (predicted-spectra/categorical-proton-unique.lean:83) proves any coordinate vector evaluating to (s1(s2 − c))³ in all Hecke-type algebras equals borromeanPow c 3, plus L1 c ≠ L2 c. Matches the .md normal-form uniqueness and position dependence."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1667,6 +1686,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "56f1d8731483",
+          "ts": "751546fea15a",
+          "lean": "fa31b8c1f897"
+        },
+        "result": "warn",
+        "notes": "labels and the S₃ closure-isotopy claim are not encoded; Lean identical to the neutron one",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) carries no quark labels and no closure-isotopy statement, and is the same as the neutron declaration. Partially rebutted: normal-form uniqueness is faithful; the isotopy sentence is unformalised and undisclosed."
       }
     ],
     "da-citation-misuse": [

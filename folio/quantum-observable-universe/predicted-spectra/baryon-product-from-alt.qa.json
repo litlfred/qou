@@ -131,6 +131,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ae9517061bf4",
+          "ts": "5dc8fba55e5d",
+          "lean": "afe345f6db59"
+        },
+        "result": "fail",
+        "notes": "Lean is a ring identity (expanded Vandermonde); conjecture content not stated",
+        "reviewed_at": "2026-12-11T16:42:55.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "baryonProductFromAlt (predicted-spectra/baryon-product-from-alt.lean:81) proves (bc² − cb²) − a(c² − b²) + a²(c − b) = (b − a)(c − a)(c − b) by ring. The .md conjectures that λ_baryon spans the lowest sign isotype, is R-rational up to √Δ, and that the monodromy is full S₃; none of this is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1538,6 +1557,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ae9517061bf4",
+          "ts": "5dc8fba55e5d",
+          "lean": "afe345f6db59"
+        },
+        "result": "fail",
+        "notes": "Lean proves only a polynomial expansion; the isotype/monodromy claims are absent",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is a three-variable ring identity with no S₃ action, isotype, colour-tube cubic or discriminant. The objection that the Lean is different from and far weaker than S(B) survives; no disclosure in the block."
       }
     ],
     "da-citation-misuse": [

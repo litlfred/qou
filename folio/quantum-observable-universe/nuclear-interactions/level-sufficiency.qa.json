@@ -1379,6 +1379,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e1113ad5a6a",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226"
+        },
+        "result": "pass",
+        "notes": "Markov trace preserved by iterated Hecke inclusion, independent of the trace family.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markovTrace_unfold_eq_of_unique (level-sufficiency.lean:48) states S.tr n1 (heckeInclLE n0 n1 h x) = T.tr n0 x for any two Markov trace families with the same z and n0 <= n1, over a generic CommRing: the .md's tr_M(T_w^down) = tr_M(T_w^up); trace-class invariants follow as functions of the trace."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1808,6 +1827,25 @@
         "reviewed_at": "2026-11-24T10:24:31.542Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "4e1113ad5a6a",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226"
+        },
+        "result": "pass",
+        "notes": "Markov trace preserved by iterated Hecke inclusion, independent of the trace family.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markovTrace_unfold_eq_of_unique (level-sufficiency.lean:48) states S.tr n1 (heckeInclLE n0 n1 h x) = T.tr n0 x for any two Markov trace families with the same z and n0 <= n1, over a generic CommRing: the .md's tr_M(T_w^down) = tr_M(T_w^up); trace-class invariants follow as functions of the trace."
       }
     ],
     "da-citation-misuse": [

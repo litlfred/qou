@@ -1403,6 +1403,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c8bfe7797cd",
+          "ts": "b10be11f9a5c",
+          "lean": "c7ef788222df",
+          "lean_ref": "895a744595f3",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QFaithfulObservableUniverseWitness.lean"
+        },
+        "result": "pass",
+        "notes": "Nonempty (QuantumObservableUniverse R) under exactly the .md hypotheses on q; the structure has content-bearing fields.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Core.QuantumObservableUniverse.exists_instance (QFaithfulObservableUniverseWitness.lean:2505) takes q qinv with q*qinv = 1, IsUnit (q - qinv), IsUnit 6 and q^k ≠ 1 for 2 ≤ k, and proves Nonempty (QuantumObservableUniverse R) via nonempty_qFaithfulQOU, the finite weight-graded witness the .md describes."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1723,6 +1744,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8c8bfe7797cd",
+          "ts": "b10be11f9a5c",
+          "lean": "c7ef788222df",
+          "lean_ref": "895a744595f3",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QFaithfulObservableUniverseWitness.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the hypotheses (q unit, q-q^{-1} and 6 units, q^k ≠ 1 for k ≥ 2) match, and QuantumObservableUniverse carries rigidity, adjoint vanishing on a nonzero augmented subobject and volumeIso : Λ²V ≅ 𝟙, so it is not trivially inhabited.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.Core.QuantumObservableUniverse.exists_instance (QFaithfulObservableUniverseWitness.lean:2505) takes q qinv with q*qinv = 1, IsUnit (q - qinv), IsUnit 6 and q^k ≠ 1 for 2 ≤ k, and proves Nonempty (QuantumObservableUniverse R) via nonempty_qFaithfulQOU, the finite weight-graded witness the .md describes."
       }
     ],
     "da-citation-misuse": [

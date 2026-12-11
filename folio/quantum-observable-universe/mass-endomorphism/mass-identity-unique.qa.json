@@ -1353,6 +1353,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11f81a545b29",
+          "ts": "eaf3359c5e25",
+          "lean": "a90ec961a1b4"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md scaling law unweakened: induced comultiplication, unit c, m_{cε}(ϱ) = c·m_ε(ϱ); non-vacuous",
+        "reviewed_at": "2026-12-11T16:21:23.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "scaling_of_induced_comultiplication (mass-identity-unique.lean:100) proves, for ε with dual families e,d (IsDualFor) and non-degenerate against e, that massIntegrand (c•ε) e d' = massIntegrand ε e d and mass (c•ε) e d' ϱ = c * mass ε e d ϱ, with mass ε e d ϱ := ε(Σ ε(ϱ e_i) d_i), i.e. ∫_A∘(∫_A⊗id)∘Δ∘ϱ in coordinates. This is the .md's 'if ∫^{(1)} = c ∫^{(2)} with c a unit and Δ induced by the Frobenius form, then m_(1)(ϱ) = c·m_(2)(ϱ)'; no class, no sorry."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1663,6 +1682,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11f81a545b29",
+          "ts": "eaf3359c5e25",
+          "lean": "a90ec961a1b4"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean only rescales a linear form) rebutted: the ref sees that Δ is induced by ε via dual_smul",
+        "reviewed_at": "2026-12-11T16:21:23.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the older MassIdentity.unique (line ~34) only says (c•f)x = c*f x and ignores that Δ depends on ε. Rebutted: the .ts ref is scaling_of_induced_comultiplication (line 100), which derives d' = c⁻¹d (dual_smul) and hence Ψ unchanged and mass scaled by c. Residual: the appeal to prop:frobenius-pairing-unique is cited, not reproved, as in the .md."
       }
     ],
     "da-citation-misuse": [

@@ -1431,6 +1431,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar bound proved; the operator L2 / graph-norm statement is not assembled.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "resolventMode_sub_le (Transcendental/Observations/BraneTowerResolvent.lean:16) proves |x/(1+x) - x| <= x^2 for x >= 0, with alternatingTower_hasSum and plusTower_not_summable for item 3. The .md's boxed bound ||T(rho) - hbar^2 Delta rho||_L2 <= hbar^4 ||Delta^2 rho|| over the eigenmode expansion of Delta_q is not stated; only its scalar per-mode reduction is."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1651,6 +1671,26 @@
         "notes": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence.",
         "severity": "minor",
         "evidence": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar bound proved; the operator L2 / graph-norm statement is not assembled.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "resolventMode_sub_le (Transcendental/Observations/BraneTowerResolvent.lean:16) proves |x/(1+x) - x| <= x^2 for x >= 0, with alternatingTower_hasSum and plusTower_not_summable for item 3. The .md's boxed bound ||T(rho) - hbar^2 Delta rho||_L2 <= hbar^4 ||Delta^2 rho|| over the eigenmode expansion of Delta_q is not stated; only its scalar per-mode reduction is."
       }
     ],
     "da-citation-misuse": [

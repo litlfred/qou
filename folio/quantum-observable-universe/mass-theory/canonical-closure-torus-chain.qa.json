@@ -671,6 +671,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "2c10dab1c526",
+          "ts": "15f4be5a8726",
+          "lean": "470d54d4d17a",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TorusKnotPages.lean"
+        },
+        "result": "fail",
+        "notes": "Referenced Lean is an omega inequality 2A+1 <= b from assumed mu, knotted, b; the chain form, closure and curvature equality are not stated",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "curvature_floor (lean/BraidKnotOctonion/TorusKnotPages.lean:82) takes mu = A+1, knotted = A and mu + knotted <= b as hypotheses and proves 2*A+1 <= b by omega. The .md claims the reduced canonical word has the chain form W_A, its closure is a linear connected sum of T(2,a_k), and mu = A+1, b(L) = 2A+1, inf int kappa ds = 2 pi (2A+1); the inputs are assumed and only a lower bound on a free natural number is proved."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1685,6 +1705,26 @@
         "reviewed_at": "2026-11-24T10:12:35.294Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "2c10dab1c526",
+          "ts": "15f4be5a8726",
+          "lean": "470d54d4d17a",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TorusKnotPages.lean"
+        },
+        "result": "fail",
+        "notes": "Referenced Lean is an omega inequality 2A+1 <= b from assumed mu, knotted, b; the chain form, closure and curvature equality are not stated",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "curvature_floor (lean/BraidKnotOctonion/TorusKnotPages.lean:82) takes mu = A+1, knotted = A and mu + knotted <= b as hypotheses and proves 2*A+1 <= b by omega. The .md claims the reduced canonical word has the chain form W_A, its closure is a linear connected sum of T(2,a_k), and mu = A+1, b(L) = 2A+1, inf int kappa ds = 2 pi (2A+1); the inputs are assumed and only a lower bound on a free natural number is proved."
       }
     ],
     "da-citation-misuse": [

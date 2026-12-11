@@ -102,6 +102,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b8f01185ce7",
+          "ts": "15648fc289c5",
+          "lean": "d0678397d468",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean"
+        },
+        "result": "fail",
+        "notes": "Class has no J^ℓ and is trivially inhabited with levelBound = 0; docstring concedes it is weaker than the conjecture",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class GradedMarkovTraceExistence (lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean:125) has levelBound, gradedTrace : Fin levelBound → H_n → R with additivity, cyclicity and gradedTrace_zero (level 0 = markovTrace, guarded by 0 < levelBound). With levelBound = 0 every field is vacuous, so the class is trivially inhabited; no filtration J^ℓ/J^{ℓ+1}, descent, or GS-normal-form dependence is stated, as its own docstring says ('deliberately weaker than the full conjecture')."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -363,6 +383,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b8f01185ce7",
+          "ts": "15648fc289c5",
+          "lean": "d0678397d468",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean"
+        },
+        "result": "fail",
+        "notes": "Class has no J^ℓ and is trivially inhabited with levelBound = 0; docstring concedes it is weaker than the conjecture",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class GradedMarkovTraceExistence (lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean:125) has levelBound, gradedTrace : Fin levelBound → H_n → R with additivity, cyclicity and gradedTrace_zero (level 0 = markovTrace, guarded by 0 < levelBound). With levelBound = 0 every field is vacuous, so the class is trivially inhabited; no filtration J^ℓ/J^{ℓ+1}, descent, or GS-normal-form dependence is stated, as its own docstring says ('deliberately weaker than the full conjecture')."
       }
     ],
     "da-citation-misuse": [

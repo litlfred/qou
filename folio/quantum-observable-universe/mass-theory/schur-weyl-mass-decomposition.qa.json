@@ -1424,6 +1424,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f52c578df5de",
+          "ts": "610a88ebf124",
+          "lean": "a388cba9bba4"
+        },
+        "result": "fail",
+        "notes": "Referenced class has free weight and character and is inhabited by defining the trace as the sum; the w_lambda formula and the >=3-row vanishing are not stated (result is provedIn-cited to Wenzl).",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SchurWeylMassDecomposition (schur-weyl-mass-decomposition.lean:76) takes trace : ℝ and weight, character : Nat.Partition (3A) → ℝ as parameters with decomposition : trace = Σ weight λ * character λ; schurWeylMassDecomposition_of_sum (:82) inhabits it with trace := the sum. The .md claim w_λ = s_λ(q,q⁻¹)/[2]_q^{3A} with hook-content form and w_λ = 0 for ≥3 rows is not stated; the block's provedIn cites wenzl1988, but the Lean it references does not state the claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1735,6 +1754,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f52c578df5de",
+          "ts": "610a88ebf124",
+          "lean": "a388cba9bba4"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) says only that some weights decompose some trace; the cited theorem's content is absent.",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is satisfiable for any weights by setting trace to the sum (schurWeylMassDecomposition_of_sum, schur-weyl-mass-decomposition.lean:82), and the file's Specht placeholder forces trace = 0 (:97). It survives: the specific Schur/hook-content weights and their vanishing on ≥3-row partitions, which are S(B), do not appear; the proved side facts (card_partitions_three, exists_partition_with_long_row) concern the physical-reading paragraphs."
       }
     ],
     "da-citation-misuse": [

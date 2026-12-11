@@ -1369,6 +1369,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96a28d389a57",
+          "ts": "4bc99ead6d6a",
+          "lean": "b4b7e3012d2a"
+        },
+        "result": "pass",
+        "notes": "Lean proves d_q² = q⁻¹(1-q⁻¹)·w·L in any R-algebra with exactly the .md's five relations, plus the q=1, Reeb-invariant and converse clauses under the .md's hypotheses; unweakened.",
+        "reviewed_at": "2026-12-11T16:52:19.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "dq_squared_operator (dq-squared.lean:168) proves c.dq q⁻¹ (1-q⁻¹) * c.dq q⁻¹ (1-q⁻¹) = (q⁻¹(1-q⁻¹)) • (w * L) for ContactOperators (line 136: d²=0, e²=0, dL=Ld, eL=Le, de+ed=w); dq_squared_operator_classical, _reeb_invariant and _converse (domain, torsion-free, q≠1, injectivity) carry the remaining clauses."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1640,6 +1659,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96a28d389a57",
+          "ts": "4bc99ead6d6a",
+          "lean": "b4b7e3012d2a"
+        },
+        "result": "pass",
+        "notes": "Objection that the identities are assumed as structure fields is rebutted: they are exactly the hypotheses listed in the .md, and the formula is derived from them, not assumed.",
+        "reviewed_at": "2026-12-11T16:52:19.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: ContactOperators could be a self-assuming carrier; but its fields are the .md's stated relations and the conclusion d_q² = q⁻¹(1-q⁻¹) dΘ∧𝓛_ξ is proved by ring manipulation in dq_sq (dq-squared.lean:155), so L(B) = S(B)."
       }
     ],
     "da-citation-misuse": [

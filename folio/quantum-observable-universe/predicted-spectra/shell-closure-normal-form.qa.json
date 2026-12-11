@@ -1207,6 +1207,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0e9cf328fd3",
+          "ts": "274bfa66b667",
+          "lean": "ce23c9e636b3"
+        },
+        "result": "fail",
+        "notes": "vacuous existential: ∃ nf, IsNormalForm (nf.map fst), witnessed by the empty list",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "sequential_build_always_normal_form (predicted-spectra/shell-closure-normal-form.lean:126) concludes ∀ A ≥ 1, ∃ nf : List (List ℕ × ℝ), IsNormalForm (nf.map Prod.fst), proved by division_terminates_unique A q hq [] on the empty list. It never mentions N(p, n), the sequential build or the A! bound (hecke_basis_size is also witnessed by ∅)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1528,6 +1547,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0e9cf328fd3",
+          "ts": "274bfa66b667",
+          "lean": "ce23c9e636b3"
+        },
+        "result": "fail",
+        "notes": "Lean is satisfied by the empty normal form; says nothing about the nuclear braid",
+        "reviewed_at": "2026-12-11T16:43:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the existential is trivially inhabited and unconnected to N(p,n); the A! bound companion is proved by ∅ too, and the palindrome item (ii) is not in the ref. The objection survives."
       }
     ],
     "da-citation-misuse": [

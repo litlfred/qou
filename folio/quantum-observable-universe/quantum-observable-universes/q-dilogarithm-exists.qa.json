@@ -1370,6 +1370,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3be7eb30482d",
+          "ts": "ea77f0214ad8",
+          "lean": "8022d2b0b9a9"
+        },
+        "result": "pass",
+        "notes": "The .md claims only inhabitation of the q-dilogarithm structure over a carrier with a zero (explicitly via the zero evaluation map); Lean proves Nonempty (QDilogarithm H) for AddZeroClass H, exactly that, with no axiom.",
+        "reviewed_at": "2026-12-11T16:55:54.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QDilogarithm.exists_of_addZeroClass (q-dilogarithm-exists.lean:60) proves Nonempty (QDilogarithm H) for every AddZeroClass H, via nonempty_of_addZeroClass (all-zero record). The .md: 'The statement is inhabitation, not construction. The witness takes the evaluation map identically zero'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1690,6 +1709,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3be7eb30482d",
+          "ts": "ea77f0214ad8",
+          "lean": "8022d2b0b9a9"
+        },
+        "result": "pass",
+        "notes": "Objection that the zero witness is a fake Li₂^q is pre-empted by the .md, which states the claim is inhabitation only and that the zero solution is not the intended one.",
+        "reviewed_at": "2026-12-11T16:55:54.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) satisfies the pentagon with Li2_eval ≡ 0, which says nothing about Li₂^q; but S(B) claims exactly inhabitation and says so, and also explains why a zero is needed, matching L(B) (q-dilogarithm-exists.lean:60) and the refuted Add-only form."
       }
     ],
     "da-citation-misuse": [

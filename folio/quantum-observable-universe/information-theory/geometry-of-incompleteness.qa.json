@@ -1673,6 +1673,50 @@
         },
         "evidence": "The theorem asserts a non-empty horizon follows from Turing-completeness of the physical Reeb flow together with vanishing degree-zero sections. Lean: horizon_nonempty_of_physical (GeometryOfIncompleteness.lean:135) concludes non-emptiness for a Datum the caller supplies. The Turing-completeness input and the section-vanishing hypothesis are not formalised, so the Lean covers only the final step of the narrative argument."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "bcf189c8d054",
+          "ts": "5a0f5d33e458",
+          "lean": "029473912875",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/GeometryOfIncompleteness.lean"
+        },
+        "result": "warn",
+        "notes": "Genuine sorry-free lemma, but horizon is a proxy (Inaccessible disjunction) and the Turing-complete hypothesis and Gamma(H,A_0)=0 are not stated.",
+        "reviewed_at": "2026-12-11T16:31:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "horizon_nonempty_of_physical (GeometryOfIncompleteness.lean:135) proves exists d, Inaccessible FormallyProvable d from a bandwidth-bounded extractor hypothesis hphysical, via qou_physical_intractability_unconditional. Inaccessible (line 67) is defined as unprovable-or-superpolynomial; the .md's jet horizon V(h) and the equivalent Gamma(H, A_0) = 0 are not formalised, and the Turing-completeness hypothesis of the .md is not a binder."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "bcf189c8d054",
+          "ts": "5a0f5d33e458",
+          "lean": "029473912875",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/GeometryOfIncompleteness.lean"
+        },
+        "result": "warn",
+        "notes": "Lean honest and non-vacuous but covers only the physical witness under a proxy definition of the horizon.",
+        "reviewed_at": "2026-12-11T16:31:34.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the Lean proves non-emptiness of a set defined as a disjunction, not the geometric jet horizon, and drops the Turing-complete-aether hypothesis. Rebuttal: the .md itself defines inaccessibility as the same two routes and calls them witnesses of one phenomenon, and the physical route is genuinely derived (no projection). The geometric equivalence Gamma(H,A_0)=0 stays unformalised, so partial."
+      }
     ]
   },
   "source_hashes": {

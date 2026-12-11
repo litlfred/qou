@@ -2513,6 +2513,26 @@
         "reviewed_at": "2026-11-21T20:15:00.000Z",
         "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
         "evidence": "Re-read at 85c994b (.md unchanged). The 2026-11-21 status note now says the two moved claims went to rem:lp-dual-stability-confinement-reading, 'which records that neither is currently checked'. The 2026-08-08 §7c note is rewritten for the current Lean (LP over R, order x >= 0, in-repo LP duality over R) and says the t_norm / kappa_G record is gone. The Lean module docstring now opens 'Until 2026-11-21 the block claimed four things'. lean-direct -DautoImplicit=false -s 65536 on lp_dual_stability.lean: exit 0; #print axioms for lp_dual_stability, stable_of_feasible, count_of_feasible, primalObj_opSelCost, dualObj_opSelRhs: propext, Classical.choice, Quot.sound. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "1a83ce37bd82",
+          "ts": "682e3852a5d3",
+          "lean": "61496f60ec99",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/lp_dual_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Primal feasibility G x >= 0, count constraint and strong duality y0*n = t^T x stated for general G, t.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lp_dual_stability (Confinement/lp_dual_stability.lean:126): for a PrimalOptimal z of the standard-form operator-selection LP, all channels 0 <= sum G i j x j, sum x = n, and there is a DualOptimal l with t^T x = n * l(last); lpStable_radical_invariant gives the ker G invariance of item 1. Matches the .md for every G and t."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3253,6 +3273,26 @@
         "reviewed_at": "2026-11-24T10:24:44.907Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "1a83ce37bd82",
+          "ts": "682e3852a5d3",
+          "lean": "61496f60ec99",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/lp_dual_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Primal feasibility G x >= 0, count constraint and strong duality y0*n = t^T x stated for general G, t.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lp_dual_stability (Confinement/lp_dual_stability.lean:126): for a PrimalOptimal z of the standard-form operator-selection LP, all channels 0 <= sum G i j x j, sum x = n, and there is a DualOptimal l with t^T x = n * l(last); lpStable_radical_invariant gives the ker G invariance of item 1. Matches the .md for every G and t."
       }
     ],
     "da-citation-misuse": [

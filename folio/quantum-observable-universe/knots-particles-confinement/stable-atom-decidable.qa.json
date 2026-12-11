@@ -1366,6 +1366,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bbf826ed49cd",
+          "ts": "a6e16034d4a0",
+          "lean": "1adf93b7c5bb"
+        },
+        "result": "pass",
+        "notes": "Decision procedure proved correct against the stability predicate.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "StabilityDatum.decideStable_iff (stable-atom-decidable.lean:200) proves D.decideStable = true iff D.Stable, where Stable (line 146) is: least level, coefficients in N on J^ell, and G x >= 0 there; decideStable is computable. Matches the .md's 'there is an algorithm that returns True iff K is stable', with data supplied in R as the .md says."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1685,6 +1704,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bbf826ed49cd",
+          "ts": "a6e16034d4a0",
+          "lean": "1adf93b7c5bb"
+        },
+        "result": "pass",
+        "notes": "No divergence; computation of the data is disclosed as outside.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The objection that the data are inputs is answered by the .md, which says computing them from H_n(q) is not part of the proposition."
       }
     ],
     "da-citation-misuse": [

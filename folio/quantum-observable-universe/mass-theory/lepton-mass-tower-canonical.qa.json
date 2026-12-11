@@ -101,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "149e58896d92",
+          "ts": "5ade2f5782c1",
+          "lean": "9fe72083e42a"
+        },
+        "result": "fail",
+        "notes": "Class LeptonMassRatioConjecture has only free fields muon_ratio, tau_ratio (any values inhabit it); lean.ref reads them back, and a ': True' def is present; xi_l and Vol_q^tower never appear.",
+        "reviewed_at": "2026-12-11T16:38:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LeptonMassRatioConjecture (lepton-mass-tower-canonical.lean) : fields muon_ratio tau_ratio : R with no property; def lepton_mass_ratio returns them; def lepton_mass_ratio_im_q_invariance_at_LO ... : True := by trivial. The .md formula m(K_l) = m_e xi_l(q) Vol_q^tower(K_l) is not stated; vacuous encoding."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -362,6 +381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "149e58896d92",
+          "ts": "5ade2f5782c1",
+          "lean": "9fe72083e42a"
+        },
+        "result": "fail",
+        "notes": "Class LeptonMassRatioConjecture has only free fields muon_ratio, tau_ratio (any values inhabit it); lean.ref reads them back, and a ': True' def is present; xi_l and Vol_q^tower never appear.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LeptonMassRatioConjecture (lepton-mass-tower-canonical.lean) : fields muon_ratio tau_ratio : R with no property; def lepton_mass_ratio returns them; def lepton_mass_ratio_im_q_invariance_at_LO ... : True := by trivial. The .md formula m(K_l) = m_e xi_l(q) Vol_q^tower(K_l) is not stated; vacuous encoding."
       }
     ],
     "da-citation-misuse": [

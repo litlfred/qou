@@ -2021,6 +2021,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6a6ccf3c7a4",
+          "ts": "9984e5d20fcc",
+          "lean": "9e350886c91c"
+        },
+        "result": "pass",
+        "notes": "Objection (ts-ref is a generic hypothesis class) rebutted: the same file instantiates it with the QOU q-dimensions and Casimirs and proves the critical point for every q > 1.",
+        "reviewed_at": "2026-12-11T16:33:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class could be inhabited by convenient qdim/casimir and so say nothing about SU_q(2) punctures, and 'simple pole' / gamma(q) = s*/2pi are not formalised. Rebutted for the core: qouPunctureQDim and qouCasimir are the .md's [2j+1]_q and C_q(V_j), and existence and uniqueness of s* is proved; the Immirzi matching (item 3) is a definition by agreement, as the .md's citation says."
       }
     ],
     "da-citation-misuse": [
@@ -2294,6 +2313,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6a6ccf3c7a4",
+          "ts": "9984e5d20fcc",
+          "lean": "9e350886c91c"
+        },
+        "result": "pass",
+        "notes": "Conjecture honestly encoded: the class carries IVT/monotonicity hypotheses (not trivially inhabited) and the file proves the QOU instance; no fake proof.",
+        "reviewed_at": "2026-12-11T16:33:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "lqg-entropy-qdim-partition-pole.lean:56 class LQGEntropyQDimPartitionPole (qdim casimir) (lo hi) : Prop requires continuity and strict decrease of Z1 = sum' qdim n * exp(-s casimir n) on [lo, hi] with Z1 lo > 1 > Z1 hi; :630 qou_exists_unique_positive_critical (hq : 1 < q) : exists! s, 0 < s and Z1 (qouPunctureQDim q) (qouCasimir q) s = 1 discharges it with the genuine [2j+1]_q and [j]_q[j+1]_q (:265, :270). This states item 1's unique critical s*; :240 u1_gauss_constraint_iff_sum_zero states item 2. No sorry or axiom."
       }
     ],
     "proof-no-self-assuming-projection": [

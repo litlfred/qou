@@ -1338,6 +1338,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "14b6f6f8315d",
+          "ts": "7bcc42419ed7",
+          "lean": "a7c028f7b140"
+        },
+        "result": "warn",
+        "notes": "Non-vacuous concrete specialisation at complex |q|>1, but only for the 2-strand algebra (plus H2->H3 trace); general sigma_i schema not stated.",
+        "reviewed_at": "2026-12-11T16:35:07.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_zero_complex_extension (q-zero-complex-extension.lean:91) proves, for q : ℂ with 1 < ‖q‖, that q and q^2+1 are units, sigmaC^2 = (q - q⁻¹) sigmaC + 1 in H2A, the bar hom sends sigma to the inverse generator and is involutive, the Frobenius pairing is symmetric and the Markov trace stabilises along H2A → H3A. The .md asserts every aether identity for all sigma_i transfers verbatim; Lean covers the n=2 Hecke quadratic and H2/H3 instances only."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1649,6 +1668,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "14b6f6f8315d",
+          "ts": "7bcc42419ed7",
+          "lean": "a7c028f7b140"
+        },
+        "result": "warn",
+        "notes": "Partial: honest concrete instances, narrower than the .md's all-identities schema.",
+        "reviewed_at": "2026-12-11T16:35:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md is a meta-claim about every polymorphic identity, while q_zero_complex_extension (q-zero-complex-extension.lean:91) checks a handful of identities in H2A ℂ (q - q⁻¹) (and trace stabilisation into H3A). Partly rebutted: the defs are polymorphic over CommRing so the specialisation is genuine and non-vacuous, but higher-strand sigma_i and the general Markov trace are not covered."
       }
     ],
     "da-citation-misuse": [

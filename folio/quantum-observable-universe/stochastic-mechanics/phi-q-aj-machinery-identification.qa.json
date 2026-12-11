@@ -2888,6 +2888,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ebf371b11eb4",
+          "ts": "25d3a60ab2a2",
+          "lean": "30de3dee81df"
+        },
+        "result": "fail",
+        "notes": "The referenced declaration only proves that a real q in (0,1) is not an N-th root of unity; it does not state the AJ identification.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj (phi-q-aj-machinery-identification.lean:247) proves ¬ (q^N = 1 ∧ q ≠ 1) for 0 < q < 1, N ≥ 2. The .md conjectures that Φ_q and Li_2^q are the root-of-unity and real saddles of the AJ recursion Â_K J_N(K;q) = 0."
       }
     ],
     "proof-no-trivial-true": [
@@ -3323,6 +3342,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ebf371b11eb4",
+          "ts": "25d3a60ab2a2",
+          "lean": "30de3dee81df"
+        },
+        "result": "fail",
+        "notes": "Objection survives: phi_q_li2_q_unified_via_aj is unrelated to Â_K J_N = 0 or the saddle identification; the conditional theorems elsewhere in the file are not the ref.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj (phi-q-aj-machinery-identification.lean:247) proves ¬ (q^N = 1 ∧ q ≠ 1) for 0 < q < 1, N ≥ 2. The .md conjectures that Φ_q and Li_2^q are the root-of-unity and real saddles of the AJ recursion Â_K J_N(K;q) = 0."
       }
     ],
     "da-citation-misuse": [

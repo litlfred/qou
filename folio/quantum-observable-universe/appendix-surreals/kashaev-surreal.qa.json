@@ -118,6 +118,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb52ef9a5fbb",
+          "ts": "5742ac32e237",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Right shape (st(2π·L_k/ω) = vol k) but log|J_K(ζ_ω, ω)|, Vol and π are caller-supplied parameters.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class KashaevSurreal piSym KnotType kashaevLogModulus vol (lean/QOU/Observations/Conjectures.lean:776) has st_volume_eq_asymptotic : ∀ k, standardPart (2·ofReal piSym·kashaevLogModulus k / ω) = vol k, the .md's Vol(S³∖K) = st(2π·log|J_K(ζ_ω, ω)|/ω) once the parameters are instantiated; neither the surreal Jones evaluation nor hyperbolic volume is defined, and π is a free real."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -484,6 +504,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "eb52ef9a5fbb",
+          "ts": "5742ac32e237",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Honest parametric encoding; the key objects are free parameters.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with kashaevLogModulus and vol free, the class is satisfiable by choosing kashaevLogModulus := ω·vol/(2π). At the intended parameters it is the conjecture, but nothing in the Lean builds them. Partial."
       }
     ],
     "da-citation-misuse": [

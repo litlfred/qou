@@ -1335,6 +1335,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b68c14858422",
+          "ts": "a8fb0f18f569",
+          "lean": "103a2bcf918e"
+        },
+        "result": "fail",
+        "notes": "Circular: the hypothesis phi1 = mass_alg * hbar^2 is the conclusion multiplied through; Phi1 = ln|Vol_q0|, tr_M and the Z[q^±1][(q^2+1)^-1] membership are not encoded.",
+        "reviewed_at": "2026-12-11T16:44:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "AlgebraicMassFormula (topological-mass-formula-algebraic.lean:60) takes AlgebraicMassData (four free ring elements vol_q, hbar_sq, phi1, mass_alg, :35) with h_phi1 : phi1 = mass_alg * hbar_sq and a unit u = hbar_sq, and concludes mass_alg = phi1 * u⁻¹, which is h_phi1 divided by the unit. The .md content (m_alg(β) = Φ1(β)/ħ_q^2 with Φ1 = ln|Vol_q0(β)|, Vol_q = tr_M(β) ∈ Z[q^±1][(q^2+1)^-1]) is not stated; vol_q is unused."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1700,6 +1719,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b68c14858422",
+          "ts": "a8fb0f18f569",
+          "lean": "103a2bcf918e"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a rearrangement of its own hypothesis over free data.",
+        "reviewed_at": "2026-12-11T16:44:37.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) assumes S(B) in h_phi1 and proves it back by cancelling a unit (topological-mass-formula-algebraic.lean:64-65). It survives: no Markov trace, logarithm or archimedean specialisation appears, so the Lean neither states nor supports the closed form beyond its definition."
       }
     ],
     "da-citation-misuse": [

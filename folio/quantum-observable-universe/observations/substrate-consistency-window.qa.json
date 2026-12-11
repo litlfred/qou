@@ -1363,6 +1363,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b493000474d5",
+          "ts": "82f86a3a308d"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1674,6 +1692,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b493000474d5",
+          "ts": "82f86a3a308d"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "da-citation-misuse": [

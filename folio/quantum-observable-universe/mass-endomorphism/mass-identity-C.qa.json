@@ -1357,6 +1357,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e6673701f8ba",
+          "ts": "12074761126e",
+          "lean": "adbd3de4c320"
+        },
+        "result": "warn",
+        "notes": "Block is now def:mass-identity-C (definition + cited Stokes step); Lean is a data record, not the multiplicative integral; no fake proof",
+        "reviewed_at": "2026-12-11T16:21:39.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref QOU.Torsion.MassIdentityC (lean/QOU/LiftingDescent/ArchimedeanMassIdentity.lean:65) is a structure extending ArchimedeanMassIdentity with cqou, base_eq, cycle_dim and mass_nonneg fields, docstring 'Corollary (ℂ mass identity)'; it does not define m(ϱ) := ‖MI∫_Σ(∇_A q, L∧F⁺)‖. The sibling mass-identity-C.lean:38 ArchimedeanMassData has three free norms and not_nonabelian_stokes / not_mass_is_holonomy (88-102) refute the naive equalities; the Stokes reduction is cited to yekutieli2015 in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1667,6 +1686,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e6673701f8ba",
+          "ts": "12074761126e",
+          "lean": "adbd3de4c320"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean honest (refutes naive equalities, no fake Stokes) but does not formalise the defined integral; disclosed in .ts caveat",
+        "reviewed_at": "2026-12-11T16:21:39.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the Lean called 'Corollary' carries only a non-negativity field and never states m = ‖MI∫‖ or the Stokes holonomy identity. Partly rebutted: the block is a definition whose Stokes step is cited (yekutieli2015), and the .ts caveat of 2026-11-29 discloses that the identification 'is not formalised'; the objection that the Lean models nothing of the definition survives."
       }
     ],
     "da-citation-misuse": [

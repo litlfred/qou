@@ -1340,6 +1340,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a83bb0beed7d",
+          "ts": "be9f558b03bd",
+          "lean": "f437184474fe"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1601,6 +1620,25 @@
         "reviewed_at": "2026-08-23T12:26:28.879671+00:00",
         "reviewed_sha": "3b295c8270f3fc7f674a71605bda83bdf0feca0a",
         "notes": "Invalidated: the prior 'fail' verdict is grounded on 'strangelet-double-beta.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. The prior entry is from the 2026-07-07 qa-agent-drain batch, which recorded missing-olean and statement-extractor parse errors as compile failures. A false ground leaves this criterion unsupported rather than disproven, so this is n/a pending re-review, not pass. Recurrence of the batch drained in PR #2775 on the proof-* axis; see bean qou-zkia."
+      },
+      {
+        "field_hash": {
+          "md": "a83bb0beed7d",
+          "ts": "be9f558b03bd",
+          "lean": "f437184474fe"
+        },
+        "result": "n/a",
+        "notes": "block is now a remark; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is remark, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "da-citation-misuse": [

@@ -118,6 +118,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f652c573007",
+          "ts": "2a076ca22257",
+          "lean": "a67a5a180a76",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/BorelPartialResolution.lean"
+        },
+        "result": "pass",
+        "notes": "borel_partial_resolution_table proves the signatures, irreducibility, degree and the Borel-formula ranks; Borel is cited.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "borel_partial_resolution_table (lean/QOU/Observations/BorelPartialResolution.lean:251): signatures (0,1), (0,2), (0,1) of Q(ζ3), Q(ζ5), Q(ζ4) via nrRealPlaces/nrComplexPlaces, Irreducible bringQ, finrank 5 and signature (3,1) of BringField, and borelRankPredicted values 1,1 / 2,2 / 1,1 / 1,4. The .md states Borel's theorem as a citation and items 1-3 as these computations; the depth reading is deferred to a remark."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +399,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f652c573007",
+          "ts": "2a076ca22257",
+          "lean": "a67a5a180a76",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/BorelPartialResolution.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (K-groups not formalised) rebutted: Borel's rank formula is a cited theorem and the .md items are its evaluation.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: borelRankPredicted is the formula, not dim K_{2n−1}. The .md presents Borel's theorem as cited \\cite{borel1974} and claims only the signatures and the resulting ranks, which the Lean proves from Mathlib number-field data. Rebutted."
       }
     ],
     "da-citation-misuse": [

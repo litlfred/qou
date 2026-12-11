@@ -1199,6 +1199,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e8073a99ddae",
+          "ts": "94f353fa6c74",
+          "lean": "68b8d14e6beb"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: class ThreeFoldMarkovHopfExtraction has a free field c_3 with field c_3_eq_neg_two : c_3 = -2, so the theorem is a rewrite; the third-order tr_M coefficient of the typed B_3 braid is never mentioned.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem q_beta_c3_hopf_three_fold_markov (q-beta-c3-hopf-three-fold-markov.lean) : h.c_3 = jonesHopf 1 := by rw [h.c_3_eq_neg_two, jones_hopf_at_q_eq_one_eq_neg_two]. Only jonesHopf 1 = -2 is genuine; the .md's claim that c_3 of the tr_M expansion around q = 1 factors through 2-strand Hopf closures (which it says 'this proposition proves') is assumed as a field, trivially inhabited by c_3 := -2."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1460,6 +1479,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e8073a99ddae",
+          "ts": "94f353fa6c74",
+          "lean": "68b8d14e6beb"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: class ThreeFoldMarkovHopfExtraction has a free field c_3 with field c_3_eq_neg_two : c_3 = -2, so the theorem is a rewrite; the third-order tr_M coefficient of the typed B_3 braid is never mentioned.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem q_beta_c3_hopf_three_fold_markov (q-beta-c3-hopf-three-fold-markov.lean) : h.c_3 = jonesHopf 1 := by rw [h.c_3_eq_neg_two, jones_hopf_at_q_eq_one_eq_neg_two]. Only jonesHopf 1 = -2 is genuine; the .md's claim that c_3 of the tr_M expansion around q = 1 factors through 2-strand Hopf closures (which it says 'this proposition proves') is assumed as a field, trivially inhabited by c_3 := -2."
       }
     ],
     "da-citation-misuse": [

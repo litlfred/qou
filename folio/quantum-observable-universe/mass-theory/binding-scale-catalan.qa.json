@@ -130,6 +130,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dcc147dcdbd8",
+          "ts": "2ffa1cea3483",
+          "lean": "b8d23007a014"
+        },
+        "result": "fail",
+        "notes": "Conjecture unencoded; the ref is a definitional unfolding over a decimal-literal 'catalanConstant' (fake numeric wrapper), and Vol(B3) = 8G is a definition, not a theorem",
+        "reviewed_at": "2026-12-11T16:47:02.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "bindingScale_value (binding-scale-catalan.lean:~38) proves 'bindingScale m_e = 8 * catalanConstant * m_e' by unfold + ring, where 'catalanConstant : ℝ := 0.9159655941772190', 'volBorromean : ℝ := 8 * catalanConstant', 'bindingScale (m_e) := m_e * volBorromean'. The .md conjectures α_q = m_e·Vol_q(B_3) ∈ Z[q^{1/2}, q^{−1/2}] with Vol_q the product of V̂_i and |α_{q0}| = m_e·Vol(B_3) = m_e·8G; neither Vol_q, the Borromean braid, nor G as Σ(−1)^k/(2k+1)² appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -391,6 +410,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dcc147dcdbd8",
+          "ts": "2ffa1cea3483",
+          "lean": "b8d23007a014"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is true by definition and its docstring claims to prove the Vol(B3) = 8G factorisation, which is itself only a definition with a truncated decimal",
+        "reviewed_at": "2026-12-11T16:47:02.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: bindingScale_value's docstring says it 'proves the Vol(B₃) = 8G factorisation', but volBorromean is defined as 8 * catalanConstant, so nothing about the Borromean complement is proved, and catalanConstant is a 16-digit literal rather than Catalan's constant. The docstring does disclaim the identification with the binding correction as the conjecture, but the Lean states neither that nor the algebraic α_q."
       }
     ],
     "da-citation-misuse": [

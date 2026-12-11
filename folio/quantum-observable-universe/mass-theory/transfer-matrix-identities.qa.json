@@ -1406,6 +1406,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c5c14ea0f801",
+          "ts": "bb61dd6aab20",
+          "lean": "09d0243bfa1e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/transfer_matrix_identities.lean"
+        },
+        "result": "pass",
+        "notes": "Both identities stated for the typed transfer matrices over a field with q != 0, 2 != 0; genuine matrix proofs.",
+        "reviewed_at": "2026-12-11T16:45:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "transfer_matrix_identities (lean/QOU/Confinement/transfer_matrix_identities.lean:144) proves T_pp T_nn = 1, T_nn T_pp = 1 and T_pn T_pn = ((q + q⁻¹)^2/4) • 1, with T_pp = T(1,0), T_nn = T(1, -(q - q⁻¹)), T_pn = T(1, -(q - q⁻¹)/2) (:55-68); this is (i) and (ii) of the .md. The .md's ambient ring M_2(Z[q^±1]) does not contain T_pn's 1/2 entry, so Lean's field with 2 ≠ 0 is the accurate setting."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2079,6 +2099,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c5c14ea0f801",
+          "ts": "bb61dd6aab20",
+          "lean": "09d0243bfa1e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/transfer_matrix_identities.lean"
+        },
+        "result": "pass",
+        "notes": "Objection about the base ring is a wording issue in the .md, not a Lean weakening; both identities proved.",
+        "reviewed_at": "2026-12-11T16:45:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: Lean works over a field with 2 invertible, not M_2(Z[q^±1]). Rebutted: T_pn's entry -(q - q⁻¹)/2 already requires 1/2, so the .md's ring is imprecise rather than the Lean weak; transfer_matrix_identities (lean/QOU/Confinement/transfer_matrix_identities.lean:144-147) proves (i) and (ii) from T_pp_mul_T_nn, T_nn_mul_T_pp, T_pn_sq."
       }
     ],
     "milnor-amalgamated-flow": [

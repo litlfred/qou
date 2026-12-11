@@ -1560,6 +1560,50 @@
         "severity": "major",
         "evidence": "Lean (old ref K61.edge_0 is one edge identity; partial Backing file HyperbolicKnotShapeFields proves all edge equations of 4_1, 5_2, 6_1, 7_2 at every root and both 4_1 cusp equations in product form) does not prove that the tabulated polynomials are irreducible over Q (the minimal-polynomial / field-degree column) nor the discriminants."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "e9c819c529e6",
+          "lean": "eecf25b36f99",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GeneratedGluing.lean"
+        },
+        "result": "warn",
+        "notes": "Ref K61.edge_0 is a single edge identity; the Backing theorem covers all edge equations and the 4₁ cusp, but not the minimal-polynomial/discriminant columns",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref QOU.Knot.GeneratedGluing.K61.edge_0 (lean/BraidKnotOctonion/GeneratedGluing.lean, namespace K61 at :209) is one edge equation of 6₁, weaker than the claim. hyperbolic_knot_shape_fields_edges (lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:43) proves every edge equation of 4₁, 5₂, 6₁, 7₂ at every complex root of the tabulated polynomial, and fig8_cusp (:20) both 4₁ cusp equations; its header says irreducibility over ℚ and the discriminants are not proved."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "e9c819c529e6",
+          "lean": "eecf25b36f99",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GeneratedGluing.lean"
+        },
+        "result": "warn",
+        "notes": "Ref K61.edge_0 is a single edge identity; the Backing theorem covers all edge equations and the 4₁ cusp, but not the minimal-polynomial/discriminant columns",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref QOU.Knot.GeneratedGluing.K61.edge_0 (lean/BraidKnotOctonion/GeneratedGluing.lean, namespace K61 at :209) is one edge equation of 6₁, weaker than the claim. hyperbolic_knot_shape_fields_edges (lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean:43) proves every edge equation of 4₁, 5₂, 6₁, 7₂ at every complex root of the tabulated polynomial, and fig8_cusp (:20) both 4₁ cusp equations; its header says irreducibility over ℚ and the discriminants are not proved."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:13:01.188Z",

@@ -211,6 +211,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "42eae61a16a5",
+          "ts": "985c6f55658d",
+          "lean": "0cd22faa511e",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistPresentation.lean"
+        },
+        "result": "fail",
+        "notes": "Related statement only: free algebra, and the equivalence is GS-basis ⇔ normal-form basis, not Gröbner basis ⇔ zero S-polynomial remainders for general A.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Leitner2005.DistPresentation.compositionDiamond_of_unit_lc (Thesis/DistPresentation.lean:214) proves CompositionDiamond ord sys (IsGrobnerShirshovBasis ⇔ NormalFormBasis) for k⟨G⟩ with unit leading coefficients. The .md: for any R-free algebra with admissible system, a unital set is a Gröbner basis iff all S-polynomials have zero remainder."
       }
     ],
     "voice-status-leak": [
@@ -1529,6 +1549,28 @@
         "reviewed_at": "2026-08-15T10:31:01.659Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "42eae61a16a5",
+          "ts": "985c6f55658d",
+          "lean": "0cd22faa511e",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistPresentation.lean"
+        },
+        "result": "warn",
+        "notes": "Disclosed as a 'related statement' in the block note; the Lean is honest but not the Buchberger criterion as stated.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Leitner2005.DistPresentation.compositionDiamond_of_unit_lc (Thesis/DistPresentation.lean:214) proves CompositionDiamond ord sys (IsGrobnerShirshovBasis ⇔ NormalFormBasis) for k⟨G⟩ with unit leading coefficients. The .md: for any R-free algebra with admissible system, a unital set is a Gröbner basis iff all S-polynomials have zero remainder."
       }
     ]
   },

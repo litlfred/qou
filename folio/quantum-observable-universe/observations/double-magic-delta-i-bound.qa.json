@@ -1157,6 +1157,26 @@
         "notes": "Conjectured block 'Conjecture: Empirical double-magic isotopes satisfy $|\\\\Delta i| \\\\leq 1$ across Bring shell indices' has no Lean sibling, representing a minor structural gap.",
         "severity": "minor",
         "evidence": "Conjectured block 'Conjecture: Empirical double-magic isotopes satisfy $|\\\\Delta i| \\\\leq 1$ across Bring shell indices' has no Lean sibling, representing a minor structural gap."
+      },
+      {
+        "field_hash": {
+          "md": "106703164ca5",
+          "ts": "93c479942284",
+          "lean": "f3c1dc58083b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/DoubleMagicDeltaI.lean"
+        },
+        "result": "fail",
+        "notes": "IsLRCompatible is a free Prop field, so the conjecture class is trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DeltaIBoundConjecture (Confinement/DoubleMagicDeltaI.lean:98) has a free predicate IsLRCompatible with compatible_iff_deltaI_le_one, inhabited by defining IsLRCompatible as |di| <= 1; it does not state that no isotope with di >= 2 is doubly magic. empirical_deltaI_in_zero_one only checks the nine tabulated isotopes."
       }
     ],
     "da-citation-misuse": [
@@ -1353,6 +1373,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "106703164ca5",
+          "ts": "93c479942284",
+          "lean": "f3c1dc58083b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/DoubleMagicDeltaI.lean"
+        },
+        "result": "fail",
+        "notes": "IsLRCompatible is a free Prop field, so the conjecture class is trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DeltaIBoundConjecture (Confinement/DoubleMagicDeltaI.lean:98) has a free predicate IsLRCompatible with compatible_iff_deltaI_le_one, inhabited by defining IsLRCompatible as |di| <= 1; it does not state that no isotope with di >= 2 is doubly magic. empirical_deltaI_in_zero_one only checks the nine tabulated isotopes."
       }
     ],
     "proof-no-self-assuming-projection": [

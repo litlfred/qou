@@ -1460,6 +1460,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ca6c3c9f611f",
+          "ts": "550f93ffe540",
+          "lean": "ea4f0f48f77f"
+        },
+        "result": "warn",
+        "notes": "Operator recurrence proved, but det B = 1 is assumed via B^2 = τB - 1 rather than derived from the polarisation, and the period values phi(B^n v0) are not stated.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "sl2_prolongation_recurrence (sl2-prolongation-recurrence.lean:32) proves B^(n+2) = τ • B^(n+1) - B^n for B : Module.End R V given hCH : B^2 = τ • B - 1. The .md's central step (Gauss-Manin preserves the cup-product polarisation, so B ∈ Sp(2) and det B = 1, giving R = x^2 - τx + 1) is a hypothesis in Lean, and the conclusion on a_D^(n) = φ(B^n v_0) is left to applying φ, not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1764,6 +1783,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ca6c3c9f611f",
+          "ts": "550f93ffe540",
+          "lean": "ea4f0f48f77f"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean covers the formal consequence of det B = 1 only; the symplectic derivation is unformalised.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) assumes the Cayley-Hamilton form with determinant 1, which is the .md's main claim. Partly rebutted: given (P) and det B = 1 the .md's recurrence is what sl2_prolongation_recurrence (sl2-prolongation-recurrence.lean:32-35) proves, honestly and non-vacuously; the Sp(2) argument for det B = 1 has no Lean counterpart."
       }
     ],
     "da-citation-misuse": [

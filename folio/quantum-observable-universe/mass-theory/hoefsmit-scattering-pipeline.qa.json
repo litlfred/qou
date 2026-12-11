@@ -1361,6 +1361,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a365ec8ad5c9",
+          "ts": "2f5b5ad98216",
+          "lean": "15e509bbb875"
+        },
+        "result": "fail",
+        "notes": "Ref proves full − truncated = tail from full = truncated + tail (ring); the pipeline is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_pipeline_conditional (sibling hoefsmit-scattering-pipeline.lean:108) under [SingleVolumeIrrational] [PLCorrectnessHypotheses] takes h_split : full = truncated + tail and concludes full − truncated = tail (via pipeline_truncation_well_defined, rw; ring); pipeline_functoriality is distributivity. The Hoefsmit amplitudes a_ρ, b_ρ, the trace J_K(q) = Σ w_λ χ_λ(β)/dim λ and the map to Geom(K)·m_e are not stated."
       }
     ],
     "da-citation-misuse": [
@@ -1641,6 +1660,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a365ec8ad5c9",
+          "ts": "2f5b5ad98216",
+          "lean": "15e509bbb875"
+        },
+        "result": "fail",
+        "notes": "Ref proves full − truncated = tail from full = truncated + tail (ring); the pipeline is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "hoefsmit_pipeline_conditional (sibling hoefsmit-scattering-pipeline.lean:108) under [SingleVolumeIrrational] [PLCorrectnessHypotheses] takes h_split : full = truncated + tail and concludes full − truncated = tail (via pipeline_truncation_well_defined, rw; ring); pipeline_functoriality is distributivity. The Hoefsmit amplitudes a_ρ, b_ρ, the trace J_K(q) = Σ w_λ χ_λ(β)/dim λ and the map to Geom(K)·m_e are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -1569,6 +1569,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e210a088e7f5",
+          "ts": "17598cf2a469",
+          "lean": "e19f60c98017"
+        },
+        "result": "warn",
+        "notes": "Lean proves only the linear-algebra core (for ∂=id: F⁻=0 iff a unique simple B with F=B), which is nearly tautological; the .md's G_q ≅ SU_q(2) under the volume constraint and the 2-group/Baez–Schreiber structure are not formalised.",
+        "reviewed_at": "2026-12-11T16:52:33.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "emergence_to_quantum_flat (emergence-to-quantum-flat.lean:44) proves pm F = 0 ↔ ∃! B : Ω, F = B ∧ pm B = 0 for a linear projection pm on an R-module Ω; instanton_of_flat_simple and existsUnique_flat_simple generalise to an isomorphism ∂. The .md's first sentence 'For a QOU meeting the categorical volume constraint, G_q ≅ SU_q(2)' has no Lean counterpart."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1840,6 +1859,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e210a088e7f5",
+          "ts": "17598cf2a469",
+          "lean": "e19f60c98017"
+        },
+        "result": "warn",
+        "notes": "Partial: L(B) is honest and non-vacuous but carries only the F = ∂B, simplicity ⇒ F⁻ = 0 step; the SU_q(2) identification and the INN(G_q) crossed-module setting are absent.",
+        "reviewed_at": "2026-12-11T16:52:33.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with ∂ = id the theorem reduces to B := F, so L(B) proves little beyond S(B)'s last clause; S(B)'s claims about G_q and INN(G_q) are not represented. Not vacuous (the iff and uniqueness are real), but covers part of S(B)."
       }
     ],
     "da-citation-misuse": [

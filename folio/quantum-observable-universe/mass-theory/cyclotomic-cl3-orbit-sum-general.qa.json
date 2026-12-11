@@ -125,6 +125,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "472ed72885e1",
+          "lean": "ce8b4d14b220",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean"
+        },
+        "result": "warn",
+        "notes": "Ref decl is the truncated algebraic identity in a char-0 field, not the analytic Cl_3/zeta(3) identity; the analytic version exists as cl3_orbit_sum_real but is not the ref",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_orbit_sum (lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean:175) proves, for a primitive N-th root zeta in a char-0 field, sum_{k=1}^{N-1} cl3Trunc (zeta^k) (N M) + (zeta3Trunc (N M) - zeta3Trunc M) = -((N^2-1)/N^2) * zeta3Trunc M, finite sums with algCos z = (z + z⁻¹)/2. The .md's sum Cl_3(2 pi k/N) = -((N^2-1)/N^2) zeta(3) is proved as cl3_orbit_sum_real (lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85), which the block does not reference."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -639,6 +659,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "89e361e4a598",
+          "ts": "472ed72885e1",
+          "lean": "ce8b4d14b220",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean"
+        },
+        "result": "warn",
+        "notes": "Ref decl is the truncated algebraic identity in a char-0 field, not the analytic Cl_3/zeta(3) identity; the analytic version exists as cl3_orbit_sum_real but is not the ref",
+        "reviewed_at": "2026-12-11T16:40:28.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cl3_orbit_sum (lean/BraidKnotOctonion/CyclotomicCl3OrbitSum.lean:175) proves, for a primitive N-th root zeta in a char-0 field, sum_{k=1}^{N-1} cl3Trunc (zeta^k) (N M) + (zeta3Trunc (N M) - zeta3Trunc M) = -((N^2-1)/N^2) * zeta3Trunc M, finite sums with algCos z = (z + z⁻¹)/2. The .md's sum Cl_3(2 pi k/N) = -((N^2-1)/N^2) zeta(3) is proved as cl3_orbit_sum_real (lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean:85), which the block does not reference."
       }
     ],
     "da-citation-misuse": [

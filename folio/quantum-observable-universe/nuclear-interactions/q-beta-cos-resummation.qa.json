@@ -1387,6 +1387,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9647b9617005",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19"
+        },
+        "result": "warn",
+        "notes": "Headline is a one-step rewrite of the posited class field; contraction is a genuine consequence.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_beta_cos_resummation (q-beta-cos-resummation.lean:513) concludes formA*(M.trace/2) = formA*cos(eigenphase q) from class TransferMatrixEigenphase whose field trace_eq is M.trace = 2 cos(eigenphase q), so the main identity restates the posited spectrum (which the .md also posits); cos_resummation_contracts derives |tr/2| <= 1. The cos factor itself is a definition in the .md, so the Lean is honest but thin."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1714,6 +1733,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9647b9617005",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19"
+        },
+        "result": "warn",
+        "notes": "Headline is a one-step rewrite of the posited class field; contraction is a genuine consequence.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_beta_cos_resummation (q-beta-cos-resummation.lean:513) concludes formA*(M.trace/2) = formA*cos(eigenphase q) from class TransferMatrixEigenphase whose field trace_eq is M.trace = 2 cos(eigenphase q), so the main identity restates the posited spectrum (which the .md also posits); cos_resummation_contracts derives |tr/2| <= 1. The cos factor itself is a definition in the .md, so the Lean is honest but thin."
       }
     ],
     "da-citation-misuse": [

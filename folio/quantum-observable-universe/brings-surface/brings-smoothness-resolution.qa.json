@@ -1451,6 +1451,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35f1af1a081",
+          "ts": "3376a8abcc92",
+          "lean": "27c82fe78b6c"
+        },
+        "result": "fail",
+        "notes": "Item 1 genuinely proved; item 2 replaced by a ring identity and sub_eq_zero",
+        "reviewed_at": "2026-12-11T16:26:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "brings_smoothness_resolution (brings-smoothness-resolution.lean:267) conjoins BringTransverseInP4 (:183, a real Jacobian-minor transversality on the locus) with BringIntrinsicResolution (:216), which is only x_i^2 + x_j^2 - 2((x_i+x_j)/2)^2 = (x_i - x_j)^2/2 and x_i - x_j = 0 ↔ x_i = x_j; the .md's z - z_c ~ δ^2 at branch points and the embedded exceptional divisor are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1760,6 +1779,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35f1af1a081",
+          "ts": "3376a8abcc92",
+          "lean": "27c82fe78b6c"
+        },
+        "result": "fail",
+        "notes": "Objection on item 2 survives; not disclosed",
+        "reviewed_at": "2026-12-11T16:26:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: item 2 of S(B) (intrinsic resolution at branch points) is encoded by a polynomial identity true for any complex numbers, so L(B) does not touch the color projection or blow-up; the only caveat concerns old free-Prop fields, not this. Item 1 is a genuine transversality proof."
       }
     ],
     "da-citation-misuse": [

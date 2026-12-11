@@ -103,6 +103,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9fe3d5f59526",
+          "ts": "6029e14d1d30",
+          "lean": "12aa8112af87"
+        },
+        "result": "fail",
+        "notes": "Free Prop carrier recoversBinding plus a global instance setting it to True, so typeclass search discharges the conjecture everywhere; no Cauchy/z-Habiro convergence statement; AME values enter formal statements",
+        "reviewed_at": "2026-12-11T16:50:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BraneTowerZHabiro (brane-tower-z-habiro.lean:44) has 'recoversBinding (ell k : ℕ) (B_target eps : ℝ) : Prop' and recovery_holds; 'instance canonical (n₀ : ℕ) (q : ℝ) : BraneTowerZHabiro n₀ q' sets 'recoversBinding := fun _ _ _ _ => True' and 'recovery_holds := fun _ _ _ _ _ => trivial'. Lines 447-449 define ameDeuteronMeV := 2.224566, ameTritiumMeV, ameHelium3MeV used in later theorems. The .md conjectures Cauchy convergence of the brane-tower partial sums in the z-Habiro topology and a canonical n⋆; neither is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -481,6 +500,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9fe3d5f59526",
+          "ts": "6029e14d1d30",
+          "lean": "12aa8112af87"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the conjecture is vacuously discharged by a True-valued instance, and measured values enter Lean statements",
+        "reviewed_at": "2026-12-11T16:50:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the 'Tautological-recovery skeleton instance' (line ~62) makes BraneTowerZHabiro hold for every n₀ and q with recoversBinding ≡ True, so any theorem taking it as hypothesis is unconditional and contentless; its own docstring says it 'Encodes none of the conjectural recovery content'. The AME constants (lines 447-449) put measured data into formal statements. Nothing in the .md rebuts this."
       }
     ],
     "da-citation-misuse": [

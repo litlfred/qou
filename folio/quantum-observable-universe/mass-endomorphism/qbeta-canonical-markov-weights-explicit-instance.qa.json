@@ -169,6 +169,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b43fd879d47e",
+          "ts": "45785e27320b",
+          "lean": "0e873ca222a0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md claim (explicit weights inhabit CanonicalMarkovWeightsH3) exactly; the claim is weak by design (class has only the normalisation field), and the .md says so",
+        "reviewed_at": "2026-12-11T16:51:21.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "canonicalMarkovWeightsH3_explicitInstance_spec (lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean:32) gives y3 = y111 = √q/(1+q), y21 = 1/2 − √q/(1+q), y3 + 2·y21 + y111 = 1 for q > 0, √q/(1+q) = 1/(√q + 1/√q), and Nonempty CanonicalMarkovWeightsH3. The class (QBetaPerBlockChiClosedForms.lean:401) has the single field sum_dim_normalised, matching the .md's 'it witnesses that the normalisation condition is non-empty'; no claim is weakened."
       }
     ],
     "proof-no-self-assuming-projection": [

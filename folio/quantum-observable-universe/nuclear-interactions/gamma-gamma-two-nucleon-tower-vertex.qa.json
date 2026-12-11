@@ -1618,6 +1618,48 @@
         "evidence": "gamma-gamma-two-nucleon-tower-vertex.lean gamma_gamma_two_nucleon_tower_vertex_complete matches Items 1-4 of statement and proof including word-level writhe homomorphism, C(N+1,2) component-pair sum, cabled word Sigma_1^c writhe bounds, staircase telescoping, tr_{H_3}(V) = z^2 - hz, and both H_12->H_6 and H_12->H_3 Ocneanu factorisations (0 sorry).",
         "notes": "Bundled Items 1-4 into gamma_gamma_two_nucleon_tower_vertex_complete, aligned .md:32 with proof/Lean hypotheses, and repointed lean.ref."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "64a796e83dc6",
+          "ts": "87025536ab5e",
+          "lean": "3f3bce098a3d"
+        },
+        "result": "pass",
+        "notes": "Package states all four items with the four-term photon and explicit Ocneanu-step hypotheses",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gamma_gamma_two_nucleon_tower_vertex_complete (gamma-gamma-two-nucleon-tower-vertex.lean:643) proves writhe additivity, the C(N+1,2) pair count, writhe = single-crossing count, writhe-0 monomials use only 1 or the chiral vertex, cabled writhe in [4c,4c+2], staircase telescoping g0 gk^-1, tr_H3(V) = z^2 - hz, and the iterated H12 to H6 to H3 factorisation; matches .md items 1-4."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "64a796e83dc6",
+          "ts": "87025536ab5e",
+          "lean": "3f3bce098a3d"
+        },
+        "result": "pass",
+        "notes": "Package states all four items with the four-term photon and explicit Ocneanu-step hypotheses",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gamma_gamma_two_nucleon_tower_vertex_complete (gamma-gamma-two-nucleon-tower-vertex.lean:643) proves writhe additivity, the C(N+1,2) pair count, writhe = single-crossing count, writhe-0 monomials use only 1 or the chiral vertex, cabled writhe in [4c,4c+2], staircase telescoping g0 gk^-1, tr_H3(V) = z^2 - hz, and the iterated H12 to H6 to H3 factorisation; matches .md items 1-4."
+      }
     ]
   },
   "updated_at": "2026-12-10T06:01:03.051Z"

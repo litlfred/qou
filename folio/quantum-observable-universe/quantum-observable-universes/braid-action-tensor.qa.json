@@ -1365,6 +1365,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd"
+        },
+        "result": "pass",
+        "notes": "Genuine homomorphism B_{m+1} →* Aut(V^{⊗(m+1)}) from the Artin presentation, generators = braiding on factors i,i+1; no sorry, no free Prop.",
+        "reviewed_at": "2026-12-11T16:43:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def braid_action_tensor (braid-action-tensor.lean:403) is PresentedGroup.toGroup (gen_relators V m) : BraidGroup m →* Aut (tensorPow V (m+1)) in any braided monoidal C, with braid_action_tensor_σ (line 408) sending σ_i to the braiding on factors i,i+1 (def gen, line 273); far_comm and braid_rel are proved from the braiding. This is the .md's ρ_n for every n≥2, unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1676,6 +1695,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd"
+        },
+        "result": "pass",
+        "notes": "Objection that the action is merely posited is rebutted: the relators are discharged from the hexagon/Yang–Baxter (yang_baxter_braiding), so L(B) constructs ρ_n.",
+        "reviewed_at": "2026-12-11T16:43:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a def could smuggle the braid relation as data; here gen_relators (line 385) proves every Artin relator from far_comm and braid_rel, and yang_baxter_braiding (line 196) gives the YBE link the .md mentions. L(B) matches S(B)."
       }
     ],
     "da-citation-misuse": [

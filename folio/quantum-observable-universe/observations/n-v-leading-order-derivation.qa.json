@@ -1180,6 +1180,25 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Lean and narrative statements for 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are structurally aligned.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "bc7d2946eef6",
+          "ts": "296610992ca9",
+          "lean": "870bda8effef"
+        },
+        "result": "fail",
+        "notes": "Ref theorem is a numeric fit of decimal literals; the conditional derivation from the two conjectures is not encoded.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "n_v_leading_order (n-v-leading-order-derivation.lean:153) proves exists eps, |eps| <= 0.006 and N_v = 120 q_0^90 (1+eps) by norm_num on decimal literals q_0_real, m_e_real, v_ew_real (measured values inside the proof). It does not take NVBringAction or the depth-90 conjecture as hypotheses, so the .md's conditional derivation is not stated."
       }
     ],
     "da-citation-misuse": [
@@ -1397,6 +1416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc7d2946eef6",
+          "ts": "296610992ca9",
+          "lean": "870bda8effef"
+        },
+        "result": "fail",
+        "notes": "Ref theorem is a numeric fit of decimal literals; the conditional derivation from the two conjectures is not encoded.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "n_v_leading_order (n-v-leading-order-derivation.lean:153) proves exists eps, |eps| <= 0.006 and N_v = 120 q_0^90 (1+eps) by norm_num on decimal literals q_0_real, m_e_real, v_ew_real (measured values inside the proof). It does not take NVBringAction or the depth-90 conjecture as hypotheses, so the .md's conditional derivation is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

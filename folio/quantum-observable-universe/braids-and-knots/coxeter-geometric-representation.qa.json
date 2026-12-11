@@ -996,7 +996,7 @@
           "in_degree": 0,
           "cone_size": 5,
           "depth": 4,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 2,
           "edge_span_mean": 1.5,
           "worst_target": ""
@@ -1672,6 +1672,50 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.Machinery.CoxeterParabolic.simple_injective (HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:286), 'Function.Injective cs.simple' for every CoxeterSystem, sorry-free, matches the narrative's 's_i ≠ s_j with no hypothesis'. But the narrative states the representation as 'the free module ⊕ ℝ α_i ... ⟨α_i, α_j⟩ = -cos(π/m_ij)' and asserts those f_i satisfy (f_i f_j)^m = 1. The Lean (reflEnd_isLiftable, reflEnd_pair_pow_eq_one) works over GeomField = AlgebraicClosure ℚ with 'bilinCoeff = -(primRootTwoMul m + (primRootTwoMul m)⁻¹) / 2', primRootTwoMul being a Classical.choose primitive 2m-th root, i.e. some Galois conjugate -cos(kπ/m), not -cos(π/m) over ℝ. The real-form relation the narrative states is not proved anywhere in the cone; the .ts author note ('bilinCoeff = -Real.cos (Real.pi / m)', 'root space is B →₀ ℝ') is stale and false of the current Lean.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "defbbcd91b2a",
+          "ts": "a3b69e488172",
+          "lean": "55fac2a1725b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "pass",
+        "notes": "simple_injective states s_i ≠ s_j for every Coxeter system with no hypothesis; Coxeter relations proved over Q-bar.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "simple_injective (cs : CoxeterSystem M W) : Function.Injective cs.simple (lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:286), via geomRepFull built from reflEnd_isLiftable (:256) and reflEnd_pair_pow_eq_one (:122, (f_i f_j)^m = 1 for m ≥ 3). This is the .md conclusion \"s_i ≠ s_j with no hypothesis\", unweakened."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "defbbcd91b2a",
+          "ts": "a3b69e488172",
+          "lean": "55fac2a1725b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "warn",
+        "notes": "Representation is over AlgebraicClosure Q with a chosen primitive root, not R with −cos(π/m) as the .md states.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md defines the pairing over R with −cos(π/m_ij); the Lean uses −(ζ + ζ⁻¹)/2 for a Classical.choose primitive 2m-th root ζ in AlgebraicClosure ℚ, which equals −cos(kπ/m) for some unit k, not necessarily k = 1. The Coxeter relations and s_i ≠ s_j still follow, so the headline holds, but the representation stated is not exactly the one proved. Partial."
       }
     ]
   },

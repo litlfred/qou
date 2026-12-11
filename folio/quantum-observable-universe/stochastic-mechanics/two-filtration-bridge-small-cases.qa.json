@@ -1210,6 +1210,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e73aca876d34",
+          "ts": "25d885f958c8",
+          "lean": "574dc95bfdf4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark; statement-integrity does not apply.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts is remark({...}) with lean.ref QOU.AlgebraicSubstrate.TwoFiltrationBridgeSmallCases.bridge_small_cases (TwoFiltrationBridgeSmallCases.lean:38); a remark is not a result block, so the criterion is n/a."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1531,6 +1551,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e73aca876d34",
+          "ts": "25d885f958c8",
+          "lean": "574dc95bfdf4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark; the Lean/narrative divergence lens for result blocks does not apply.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts is remark({...}) with lean.ref QOU.AlgebraicSubstrate.TwoFiltrationBridgeSmallCases.bridge_small_cases (TwoFiltrationBridgeSmallCases.lean:38); a remark is not a result block, so the criterion is n/a."
       }
     ],
     "da-citation-misuse": [

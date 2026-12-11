@@ -187,6 +187,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "3010433f709f",
+          "lean": "1ced2de52bd2"
+        },
+        "result": "fail",
+        "notes": "Restriction multiplicities read off a hand-written lookup table; decoupling conjunct is generic.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "standard_restricts_to_both_leptons (frobenius-lepton-meson-bridge.lean:501) is (branchingH3H2 1 0 = 1 ∧ branchingH3H2 1 1 = 1) ∧ (∀ a b c : ℤ, σ₂-invariance of both lepton submodules under mesonSigma2Lin a b c ↔ b = 0), proved by ⟨⟨rfl, rfl⟩, …⟩; branchingH3H2 (:487) is a typed table of multiplicities. The .md claims Res V_(2,1) = V_(2) ⊕ V_(1,1) with multiplicity 1 by Frobenius reciprocity; the Lean states table lookups, and the decoupling is for a generic integer matrix, not the Hoefsmit b = sqrt(a_ρ a_−ρ + 1)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -448,6 +467,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80689ba1cb56",
+          "ts": "3010433f709f",
+          "lean": "1ced2de52bd2"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the multiplicity claim is a fake numeric wrapper.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: branchingH3H2 1 0 = 1 is rfl on a hand-written table, so the restriction/multiplicity statement is laundered, and the b = 0 equivalence is about an arbitrary symmetric integer block. Objection survives."
       }
     ],
     "da-citation-misuse": [

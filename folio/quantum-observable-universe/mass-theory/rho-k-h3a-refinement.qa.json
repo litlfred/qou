@@ -187,6 +187,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "806fe313da00",
+          "ts": "c13006852266",
+          "lean": "c215b5f0e7c5"
+        },
+        "result": "pass",
+        "notes": "Conditional .md (Suppose balance ...) matched: quotient form, collapse and degenerate case derived from the division-free balance.",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "rho_k_h3a_refinement (rho-k-h3a-refinement.lean:176) proves rho_K - rho_K_LO = blockCorrectionSum / abs_tr_M from the class field consistent : (rho_K - rho_K_LO) * abs_tr_M = Σ y_chi_term λ * Δ λ when 0 < abs_tr_M; rho_k_eq_LO_of_isLeadingOrder (:184) gives the Δ ≡ 0 collapse and rho_k_refinement_degenerate (:195) the vanishing of the sum at abs_tr_M = 0. The .md states exactly this, with the balance as hypothesis."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -465,6 +484,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "806fe313da00",
+          "ts": "c13006852266",
+          "lean": "c215b5f0e7c5"
+        },
+        "result": "pass",
+        "notes": "Objection that the class carries its own free data is rebutted: the .md is a conditional on the balance for given data.",
+        "reviewed_at": "2026-12-11T16:37:46.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: RhoKH3ARefinement bundles free atomData/blocks/partitions, so it is trivially inhabited. Rebutted: the .md is explicitly 'Suppose the categorical density satisfies the division-free refinement balance ... Then', and the Lean theorems (rho-k-h3a-refinement.lean:176, 184, 195) derive each conclusion from that balance (consistent) by real algebra, not by projecting the conclusion."
       }
     ],
     "da-citation-misuse": [

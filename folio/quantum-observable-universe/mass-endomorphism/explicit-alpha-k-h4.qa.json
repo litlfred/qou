@@ -120,6 +120,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3ed0fd2d2de8",
+          "ts": "d6e107664e07",
+          "lean": "08681e95f2d7"
+        },
+        "result": "pass",
+        "notes": "The denominator-cleared table is proved a dual basis to the H₄ characters (derived from five explicit representations), with κ_λ factorisation and tr(r_λ) = y_λκ_λ, over any CommRing.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.explicit_alpha_k_h4 (explicit-alpha-k-h4.lean:115) proves pairH4 q λ μ = if λ = μ then kappaNumH4 q λ else 0; kappa_factor (:122) gives the cyclotomic factorisation; markov_pairing_rep (:132) gives Σ y_μ pair = y_λ K_λ; charTableH4_derived (:241) derives the character table from refl31/refl211/refl22/triv/sign checked against the Hecke and braid relations. Matches the .md (which is a proved result despite the conj: label)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -381,6 +400,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3ed0fd2d2de8",
+          "ts": "d6e107664e07",
+          "lean": "08681e95f2d7"
+        },
+        "result": "pass",
+        "notes": "The denominator-cleared table is proved a dual basis to the H₄ characters (derived from five explicit representations), with κ_λ factorisation and tr(r_λ) = y_λκ_λ, over any CommRing.",
+        "reviewed_at": "2026-12-11T16:41:05.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.explicit_alpha_k_h4 (explicit-alpha-k-h4.lean:115) proves pairH4 q λ μ = if λ = μ then kappaNumH4 q λ else 0; kappa_factor (:122) gives the cyclotomic factorisation; markov_pairing_rep (:132) gives Σ y_μ pair = y_λ K_λ; charTableH4_derived (:241) derives the character table from refl31/refl211/refl22/triv/sign checked against the Hecke and braid relations. Matches the .md (which is a proved result despite the conj: label)."
       }
     ],
     "da-citation-misuse": [

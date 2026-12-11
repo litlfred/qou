@@ -1338,6 +1338,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "363b55827aee",
+          "ts": "b49f090ada39",
+          "lean": "2de391e6e1b6"
+        },
+        "result": "warn",
+        "notes": "Lean proves the Bogomolny bound and equality iff F⁻=0 honestly, but over an abstract positive-definite form on an ordered ring with F given pre-split into ⋆-eigenparts; these positivity/splitting hypotheses are not in the .md statement, and the categorical ∫_A, Ω²(A)/exact and 'critical points need not be self-dual' are not formalised.",
+        "reviewed_at": "2026-12-11T16:51:35.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Bogomolny.categorical_self_duality (categorical-self-duality.lean:50) proves topological (Fp+Fm) ≤ action (Fp+Fm) ∧ (action = topological ↔ Fm = 0), with action F = B F F, topological F = B F (⋆F), given hp : ⋆Fp = Fp, hm : ⋆Fm = -Fm, and a structure (line 11) assuming B symmetric, ⋆-isometric, nonnegative and definite over a strictly ordered ring."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1658,6 +1677,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "363b55827aee",
+          "ts": "b49f090ada39",
+          "lean": "2de391e6e1b6"
+        },
+        "result": "warn",
+        "notes": "Partial: L(B) is the honest algebraic core of the Bogomolny argument, but the positivity of ∫_A on a QOU and the existence of the SD/ASD splitting are assumed rather than derived, and the last sentence of S(B) is not formalised.",
+        "reviewed_at": "2026-12-11T16:51:35.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: S(B) is stated for any quantum observable universe, where ∫_A takes values in a ring with no order; L(B) imports an ordered ring and a positive-definite B as hypotheses, so it proves the bound only where positivity is supplied. The .md's proof uses the same decomposition, so the Lean is honest but covers part of the claim."
       }
     ],
     "da-citation-misuse": [

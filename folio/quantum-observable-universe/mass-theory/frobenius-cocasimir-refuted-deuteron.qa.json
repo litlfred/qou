@@ -127,6 +127,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "19a2a3b459c4",
+          "ts": "c27dd9953b43",
+          "lean": "7cf4ff16775c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on hard-coded ℚ literals, one of them an empirical target",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -641,6 +661,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "19a2a3b459c4",
+          "ts": "c27dd9953b43",
+          "lean": "7cf4ff16775c",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: norm_num on hard-coded ℚ literals, one of them an empirical target",
+        "reviewed_at": "2026-12-11T16:29:21.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
       }
     ],
     "da-citation-misuse": [

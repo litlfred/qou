@@ -172,6 +172,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "4d2431581126",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the .md identity (B_pred − B)/B = −δ·M_bound/B given B = M_free − M_bound; holds for all reals, no measured value in the ref",
+        "reviewed_at": "2026-12-11T16:45:54.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_rel_error (binding-error-amplification.lean:33) with '(hB : B = M_free - M_atom)' concludes '(M_free - M_atom * (1 + δ) - B) / B = -δ * (M_atom / B)' by rw + ring; M_atom is the .md's M_bound and M_atom*(1+δ) is M_bound^pred. The hypothesis 0 < B ≪ M_bound is not needed for the identity, so nothing is weakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -705,6 +724,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "4d2431581126",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean is ring algebra) rebutted: the .md's claim is exactly this algebraic identity; the ⁴He numeric check is a separate theorem not used by the ref",
+        "reviewed_at": "2026-12-11T16:45:54.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: binding_rel_error (line 33) is a one-line ring identity and the 'amplification' is only a reading. Rebutted: the .md states precisely this identity and names the factor M_bound/B; the measured ⁴He comparison lives in helium4_amplification_gt_130, which is not the ref and not used in its proof."
       }
     ],
     "da-citation-misuse": [

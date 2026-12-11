@@ -1351,6 +1351,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d0fb16a25ef9",
+          "ts": "8636218b030d",
+          "lean": "349f2951d83e"
+        },
+        "result": "fail",
+        "notes": "Co-located Lean 'proves' existence of a CategoricalFourier built from a CategoricalLaplace whose monoidal law quantifies over every q_conv, which forces the transform to be constant (=id); the existence is vacuous and does not state the conjecture.",
+        "reviewed_at": "2026-12-11T16:47:08.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "CategoricalFourier.exists (categorical-fourier-transform-exists.lean:42) builds project j f := L.transform f (s j) and inherits monoidal from L.monoidal_mul; in QIntegralTransforms.lean:46-56 monoidal_mul ranges over all q_conv and monoidal_unit pins transform id s = id, so every L.transform f s = id (cf. CategoricalFourier.project_const). The .md conjecture (Wick rotation over R[i,q^±1] equals tr_M(exp_q(iξ·)·f), convolution theorem) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1623,6 +1642,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d0fb16a25ef9",
+          "ts": "8636218b030d",
+          "lean": "349f2951d83e"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the sibling Lean presents a vacuous existence (degenerate structure) as 'existence of the categorical Fourier transform', while the conjecture's actual content has no Lean statement.",
+        "reviewed_at": "2026-12-11T16:47:09.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is an open conjecture about the Wick rotation F[f](ξ)=L[f](-iξ) and a convolution theorem; L(B) (categorical-fourier-transform-exists.lean:42) gives an existential over structures that, by the all-q_conv monoidal law, collapse to constant projections, so it is vacuously satisfied and proves a fake version. The .ts drops the lean ref but the sibling docstring still claims existence."
       }
     ],
     "da-citation-misuse": [

@@ -1316,6 +1316,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "903534902db3",
+          "ts": "f6578a58e5f5",
+          "lean": "e4af19ffe7ec"
+        },
+        "result": "fail",
+        "notes": "Only n=2, and exists y, y*D = P is trivially true when D != 0; y_lambda never appears",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y_lambda_cyclotomic_factorization (y-lambda-cyclotomic-factorization.lean:83) proves D_2(t) != 0 and exists y with y*D_2 = P for two numerators, witnessed by y := P/D; it does not mention the Jones-Markov y_lambda and covers n=2 only, while the .md claims the factorisation for n in {2,3,4}."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1577,6 +1596,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "903534902db3",
+          "ts": "f6578a58e5f5",
+          "lean": "e4af19ffe7ec"
+        },
+        "result": "fail",
+        "notes": "Only n=2, and exists y, y*D = P is trivially true when D != 0; y_lambda never appears",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y_lambda_cyclotomic_factorization (y-lambda-cyclotomic-factorization.lean:83) proves D_2(t) != 0 and exists y with y*D_2 = P for two numerators, witnessed by y := P/D; it does not mention the Jones-Markov y_lambda and covers n=2 only, while the .md claims the factorisation for n in {2,3,4}."
       }
     ],
     "da-citation-misuse": [

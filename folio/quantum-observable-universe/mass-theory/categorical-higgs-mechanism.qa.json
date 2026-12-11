@@ -139,6 +139,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance conjecture class, not used to fake a proof, but lk, e, beta, m are free parameters unconnected to braid/Goldstone data, so it captures only the shape of the claim",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CategoricalHiggsMechanism (categorical-higgs-mechanism.lean:207) takes lk : EWBoson -> ℤ, e beta : EWBoson -> A, scale, m as free parameters with fields q_generic, MassEigenstateCountThree lk, CategoricalMassFormula (m X = scale * trM (e X * beta X * e X)) and photon_massless; no instance. The .md's 'Goldstone consumption corresponds exactly to topological linking of closed braids' is not encoded since beta and lk are not built from any braid closure; honest but partial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -517,6 +536,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0dfde7380551",
+          "ts": "144b79c24275",
+          "lean": "582905ae51dc"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance conjecture class, not used to fake a proof, but lk, e, beta, m are free parameters unconnected to braid/Goldstone data, so it captures only the shape of the claim",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CategoricalHiggsMechanism (categorical-higgs-mechanism.lean:207) takes lk : EWBoson -> ℤ, e beta : EWBoson -> A, scale, m as free parameters with fields q_generic, MassEigenstateCountThree lk, CategoricalMassFormula (m X = scale * trM (e X * beta X * e X)) and photon_massless; no instance. The .md's 'Goldstone consumption corresponds exactly to topological linking of closed braids' is not encoded since beta and lk are not built from any braid closure; honest but partial."
       }
     ],
     "da-citation-misuse": [

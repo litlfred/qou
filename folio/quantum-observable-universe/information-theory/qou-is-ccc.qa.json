@@ -145,6 +145,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "1e283666b9f8",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Conclusion is three projections of the JetHorizon structure fields; CCC-1 rescaling invariance absent.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qou_is_ccc (JetHorizon.lean:306) concludes (forall s, s = zero 0) and (exists s, s != zero 1) and (exists s, s != zero 2) := <H.degree_zero_vanishes, H.degree_one_leaks, H.degree_two_leaks>, exactly the structure fields (lines 57-65). The .md CCC-1 asserts invariance of (A_1/A_0, A_2/A_0)|_{S_b} under rescaling of A_0; no rescaling appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -541,6 +561,26 @@
         },
         "reviewed_tree": "c0a3ce30c472a27b149885d27f2db062606398bc",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "1e283666b9f8",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: self-assuming and different from CCC-1.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) assumes CCC-3 as structure data and replaces CCC-1 by degree-0 vanishing; the block text does not rebut this."
       }
     ],
     "da-citation-misuse": [

@@ -1348,6 +1348,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b5cd062557f9",
+          "ts": "d8d32ccf3369",
+          "lean": "45d16ab5efff",
+          "lean_ref": "cca0e1f953b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QExtDerivUniversal.lean"
+        },
+        "result": "pass",
+        "notes": "Lean proves ∃! D with the two component conditions, and that it is dq; exactly the .md's uniqueness claim for idempotent π_V.",
+        "reviewed_at": "2026-12-11T16:50:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QExtDeriv.existsUnique_dq (QExtDerivUniversal.lean:163) proves ∃! D : X ⟶ Y, D ≫ horiz πV = qinv • (d ≫ horiz πV) ∧ D ≫ πV = d ≫ πV, witnessed by dq qinv d πV (via dq_universal, line 151), from πV ≫ πV = πV. This is the .md statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1619,6 +1640,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b5cd062557f9",
+          "ts": "d8d32ccf3369",
+          "lean": "45d16ab5efff",
+          "lean_ref": "cca0e1f953b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/QExtDerivUniversal.lean"
+        },
+        "result": "pass",
+        "notes": "Objection of a trivial uniqueness is rebutted: eq_dq_of derives D = d_q from π_H + π_V = 𝟙, a genuine decomposition argument, and existence uses idempotence.",
+        "reviewed_at": "2026-12-11T16:50:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: uniqueness could be smuggled via a structure field; here existsUnique_dq (QExtDerivUniversal.lean:163) quantifies over every morphism D and proves it equals dq, matching S(B) with no extra hypotheses."
       }
     ],
     "da-citation-misuse": [

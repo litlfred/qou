@@ -1369,6 +1369,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f89be067b41a",
+          "ts": "02870186415d",
+          "lean": "780c4a0a2bb4"
+        },
+        "result": "pass",
+        "notes": "Lean proves the exact d_q^2 α formula over any commutative ring with d^2=0, q a unit and arbitrary π_V, matching the .md's hypotheses; vanishing cases in a sibling theorem.",
+        "reviewed_at": "2026-12-11T16:45:34.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CategoricalDqSquared.categorical_dq_squared (categorical-dq-squared.lean:23) proves dq(dq α) = (1-q⁻¹)•(q⁻¹•d(πV(dα)) + (1-q⁻¹)•πV(d(πV(dα)))) with dq d πV p = p•d + (1-p)•(πV*d), i.e. the .md formula with β = π_V dα; categorical_dq_squared_vanishes covers q=1 or π_V dα=0."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1640,6 +1659,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f89be067b41a",
+          "ts": "02870186415d",
+          "lean": "780c4a0a2bb4"
+        },
+        "result": "pass",
+        "notes": "Objection that the contact-projection case is not formalised is rebutted: the .md states the result for arbitrary π_V and calls Ω^•(A) only 'the case of interest'.",
+        "reviewed_at": "2026-12-11T16:45:34.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) never mentions Θ_A ∧ ι_ξ or Ω^•(A); but S(B) quantifies over any R-module and any π_V, which is exactly the generality of categorical_dq_squared (categorical-dq-squared.lean:23); the Lie-derivative and curvature readings are separate conjectures."
       }
     ],
     "da-citation-misuse": [

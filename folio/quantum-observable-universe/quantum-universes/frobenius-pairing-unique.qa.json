@@ -1329,6 +1329,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "d3ebdb2a4ee2",
+          "lean": "44542ec64a6d"
+        },
+        "result": "fail",
+        "notes": "Different hypotheses: Lean needs A simple (so a nonzero form makes A ≅ 𝟙), not the .md's central f.g. projective τ(A) with symmetric forms.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur (frobenius-pairing-unique.lean:75) assumes Preadditive C, HasKernels, Simple (𝟙_ C) and Simple fh₁.obj, and proves ∃ c : End (𝟙_ C), IsIso c ∧ fh₁.frobeniusForm = (eqToHom ≫ fh₂.frobeniusForm) ≫ c. The .md assumes τ(A) f.g. projective and central with symmetric forms."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1649,6 +1668,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "d3ebdb2a4ee2",
+          "lean": "44542ec64a6d"
+        },
+        "result": "warn",
+        "notes": "Disclosed in the block note: the Lean covers the degenerate simple-object case, which excludes the stated central case (e.g. M_n(R)).",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur (frobenius-pairing-unique.lean:75) assumes Preadditive C, HasKernels, Simple (𝟙_ C) and Simple fh₁.obj, and proves ∃ c : End (𝟙_ C), IsIso c ∧ fh₁.frobeniusForm = (eqToHom ≫ fh₂.frobeniusForm) ≫ c. The .md assumes τ(A) f.g. projective and central with symmetric forms."
       }
     ],
     "da-citation-misuse": [

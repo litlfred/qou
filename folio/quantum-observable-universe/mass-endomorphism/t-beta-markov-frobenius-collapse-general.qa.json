@@ -166,6 +166,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c75b9b04e195",
+          "ts": "54fc6e9c0a34",
+          "lean": "71c85142e73c"
+        },
+        "result": "pass",
+        "notes": "Same binders and hypotheses as the .md (normalised trace, anti-multiplicative twist, PSD class, non-degeneracy as an explicit implication); conclusions S² ≤ τ(XX†) and the iff; non-vacuous",
+        "reviewed_at": "2026-12-11T16:28:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "t_beta_markov_frobenius_collapse_general (t-beta-markov-frobenius-collapse-general.lean:372) over a strict-ordered field R and unital R-algebra A, with τ : NormalizedTrace, t : TraceTwist (dag_one, dag_mul, tau_dag) and [TwistedPSDTrace] (psd : 0 ≤ τ(x·x†)), concludes 'S * S ≤ τ.tau (X * t.dag X) ∧ (TwistedNonDegTrace R A τ t → (τ.tau (X * t.dag X) = S * S ↔ X = S • 1))'. The classes are exactly the .md's assumptions and are not used to assume the conclusions, which come from completing_the_square_twisted (line 317)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -571,6 +590,25 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "c75b9b04e195",
+          "ts": "54fc6e9c0a34",
+          "lean": "71c85142e73c"
+        },
+        "result": "pass",
+        "notes": "Objection (PSD class assumes the result) rebutted: psd is the .md's own hypothesis, and the bound is derived by completing the square",
+        "reviewed_at": "2026-12-11T16:28:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: TwistedPSDTrace might be a self-assuming carrier. Rebutted: its single field 'psd : ∀ x, 0 ≤ τ.tau (x * t.dag x)' is the .md's 'Assume the twisted form is positive-semi-definite', and the conclusion S² ≤ τ(XX†) follows from completing_the_square_twisted (line 317) plus psd applied to X − S·1; non-degeneracy enters only as the hypothesis of the iff, as in the .md."
       }
     ],
     "da-citation-misuse": [

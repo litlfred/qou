@@ -139,6 +139,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "98daf1efbb59",
+          "ts": "5dc96ecb45fd",
+          "lean": "710f811a8926",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/confined_knot_binding.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the symmetric-crossing cancellation to W_std (z - h_A/2) under W_sym = W_alt and the iff showing it fails otherwise, matching the .md",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confined_knot_binding (lean/BraidKnotOctonion/confined_knot_binding.lean:127) proves (Wsym = Walt -> crossingVolume q z Wsym Wstd Walt 1 (-h_A/2) = Wstd * (z - h_A/2)) and, when ((q^2+1)/2) q⁻¹ is a unit, Wsym*chiSym + Walt*chiAlt = 0 iff Wsym = Walt. This is the .md's V_pn = W_std (z - h_A/2) with the stated dependence on W_sym = W_alt (and its failure for unequal weights such as the Markov ones)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -797,6 +817,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "98daf1efbb59",
+          "ts": "5dc96ecb45fd",
+          "lean": "710f811a8926",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/confined_knot_binding.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the symmetric-crossing cancellation to W_std (z - h_A/2) under W_sym = W_alt and the iff showing it fails otherwise, matching the .md",
+        "reviewed_at": "2026-12-11T16:40:24.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confined_knot_binding (lean/BraidKnotOctonion/confined_knot_binding.lean:127) proves (Wsym = Walt -> crossingVolume q z Wsym Wstd Walt 1 (-h_A/2) = Wstd * (z - h_A/2)) and, when ((q^2+1)/2) q⁻¹ is a unit, Wsym*chiSym + Walt*chiAlt = 0 iff Wsym = Walt. This is the .md's V_pn = W_std (z - h_A/2) with the stated dependence on W_sym = W_alt (and its failure for unequal weights such as the Markov ones)."
       }
     ],
     "da-citation-misuse": [

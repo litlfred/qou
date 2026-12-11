@@ -166,6 +166,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "Main claim stated faithfully; the endpoint and outside-window clauses of the statement are not in Lean (disclosed in a caveat).",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "figureEightOp_eigenvalue_unit_modulus (figure-eight-reeb-rotation.lean:298): for 0 < q, BindingSq q b (b² = (q² + 1 + q⁻²)/(q + q⁻¹)², the Hoefsmit coupling), q² < q + 1 and 1 < q² + q (i.e. φ⁻¹ < q < φ), every λ with det(M_{4₁} − λ) = 0 has ‖λ‖ = 1, M_{4₁} = (σ₁σ₂⁻¹)² from explicit seminormal matrices. The .md also states eigenvalue 1 at q ∈ {φ⁻¹, φ} and real non-unit eigenvalues outside; the 2026-12-07 caveat says these are proved in the narrative only."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -427,6 +446,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b904b2a968c8",
+          "ts": "c6cacbc0a25b",
+          "lean": "b9e2afec9775"
+        },
+        "result": "warn",
+        "notes": "Lean honest for the main clause; the remaining two clauses are disclosed as narrative-only.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: two of the three asserted clauses (endpoint eigenvalue 1; real, non-unit eigenvalues for q > φ or q < φ⁻¹) have no Lean. The .ts caveat says \"The real non-unit eigenvalues outside the window are proved in the narrative only\". Partial, disclosed."
       }
     ],
     "da-citation-misuse": [

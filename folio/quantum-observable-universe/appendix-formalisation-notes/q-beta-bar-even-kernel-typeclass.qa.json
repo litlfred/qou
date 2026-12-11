@@ -189,6 +189,25 @@
         "reviewed_at": "2026-09-07T18:10:00.000Z",
         "reviewed_sha": "e14d064a258443cd14dede248171c520e6b22cce",
         "notes": "Re-verified after adding barEvenKernelAtIntendedPoint + barEvenKernel_nonempty. The 2026-08-31 pass STANDS and this entry does not revise it: its finding -- that the block claims an EQUIVALENCE, that the three lifting lemmas are the accessor idiom giving one direction, and that barEvenKernel_iff supplies the other -- is still exactly what the Lean says. Re-adjudicated only because the .lean hash drifted (b4470b4cb092 -> aef8d4c64cbc); nothing in the prior verdict is withdrawn. What this change adds is orthogonal to the equivalence and to proof-statement-integrity: an ACCEPTANCE witness. The file proved the gate can reject (bar_even_kernel_reject_wrong_c2_shadow) and never that it can accept, and those are not the same evidence. Under the qou-z9ws inhabitation discriminator a projection is the legitimate accessor idiom ONLY when something builds the bundle; the witness existed but lived in docs/audits/2026-08-30-gate-classes-admit-zero.lean, which has no imports and is imported by nothing (these classes are content-block siblings, not library modules), so it was unreachable from the class it certifies. Reproduced at the class as a def, not an instance. Verified lean-direct exit 0 with -DautoImplicit=false -s 65536. NOT claimed: the three projections are still projections and the detector still flags them -- correctly; what changed is that their legitimacy is now checkable from this file rather than from an unimported probe."
+      },
+      {
+        "field_hash": {
+          "md": "e2b23ce43bb5",
+          "ts": "30a7c264f3be",
+          "lean": "8be1ef69e520"
+        },
+        "result": "pass",
+        "notes": "BarEvenKernel has the three concrete gate fields; barEvenKernel_iff proves the stated equivalence.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BarEvenKernel (pole c2 c3 magnitude) (q-beta-bar-even-kernel-typeclass.lean:87) has fields |pole − uSubstrate| ≤ radiusTolerance, c2 1 = −1, c3 1 = jonesHopfAtQOne, |magnitude − directionTarget| ≤ threshold·target, matching the .md's three gates with bar-evenness excluded; the .md's \"equivalent to clearing these three gates\" is the theorem barEvenKernel_iff in the same file."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -450,6 +469,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e2b23ce43bb5",
+          "ts": "30a7c264f3be",
+          "lean": "8be1ef69e520"
+        },
+        "result": "pass",
+        "notes": "Objection (fields are assumed, lifting lemmas are projections) rebutted: the .md is a definition and says the class defines the checklist and does not assert the radius conjecture.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: bar_even_kernel_implies_radius_of_convergence just returns hK.pole_at_u_substrate. The .md claims only that BarEvenKernel bundles the gates and does not assert the conjecture; the Lean docstring says the same, and the iff is proved. Rebutted."
       }
     ],
     "da-citation-misuse": [

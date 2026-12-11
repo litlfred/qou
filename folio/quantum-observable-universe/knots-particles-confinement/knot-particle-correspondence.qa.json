@@ -1349,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f7b985ce9ea9",
+          "ts": "5a17c762257c",
+          "lean": "5b0992419cf9"
+        },
+        "result": "pass",
+        "notes": "Narrowed statement (count of two-row partitions; no surjection onto an infinite set) stated and proved.",
+        "reviewed_at": "2026-12-11T16:31:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "knot_particle_correspondence (knot-particle-correspondence.lean:88) proves (twoRowPartitions n).card = n/2 + 1 and no map from them to an Infinite type is surjective. The .md grants Schur-Weyl labelling and infinitude of link types as cited inputs, matching the Lean's reading."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1666,6 +1685,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f7b985ce9ea9",
+          "ts": "5a17c762257c",
+          "lean": "5b0992419cf9"
+        },
+        "result": "pass",
+        "notes": "No divergence; cited inputs are disclosed.",
+        "reviewed_at": "2026-12-11T16:31:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The objection that link types are not formalised is answered by the .md, which marks both inputs as cited and not proved."
       }
     ],
     "da-citation-misuse": [

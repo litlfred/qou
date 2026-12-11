@@ -1440,6 +1440,25 @@
         "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
         "severity": "minor",
         "evidence": "QA of #8917 at d18147eb9d. Lean carrier QOU.ParticleInteractions.BorromeanQuark is partial by its own authorNote (net-coefficient sub-aspect only); the md edit does not touch that scope. Unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f086e774d5d9",
+          "ts": "976b4a0a4fd4",
+          "lean": "36ff683edeaf"
+        },
+        "result": "n/a",
+        "notes": "block is now a definition; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is definition, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "da-citation-misuse": [
@@ -1838,6 +1857,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f086e774d5d9",
+          "ts": "976b4a0a4fd4",
+          "lean": "36ff683edeaf"
+        },
+        "result": "n/a",
+        "notes": "block is now a definition; no result-block Lean statement to judge",
+        "reviewed_at": "2026-12-11T16:42:56.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Current .ts kind is definition, so the statement-integrity and Lean/narrative divergence criteria do not apply."
       }
     ],
     "proof-no-self-assuming-projection": [

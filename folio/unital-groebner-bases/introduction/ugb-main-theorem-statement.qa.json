@@ -1095,6 +1095,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "06a53054644e",
+          "ts": "a40b6e6beaa6",
+          "lean": "2b729af17295",
+          "lean_path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/MainTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Weaker: only A = k⟨G⟩ (free algebra) with the Gröbner–Shirshov composition condition; arbitrary free A with an admissible system is not covered.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "UGB.UnitalGroebner.MainTheorem.theorem2_free (UGB/UnitalGroebner/MainTheorem.lean:80) assumes IsGrobnerShirshovBasis G k ord sys and unit leading coefficients, and proves linear independence of normal-form monomials, Nonempty (QuotAlg sys ≃ₗ remainderModule) and IsCompl (systemIdeal sys) (remainderModule). The .md is for any R-free algebra A without quasi-zeros with an admissible system."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1433,6 +1453,28 @@
         "reviewed_at": "2026-08-15T10:31:01.679Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "06a53054644e",
+          "ts": "a40b6e6beaa6",
+          "lean": "2b729af17295",
+          "lean_path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/MainTheorem.lean"
+        },
+        "result": "warn",
+        "notes": "Disclosed in the block's 2026-12-04 note ('proved for the free algebra'); conclusions (1), (2) are stated faithfully for that case.",
+        "reviewed_at": "2026-12-11T17:00:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "UGB.UnitalGroebner.MainTheorem.theorem2_free (UGB/UnitalGroebner/MainTheorem.lean:80) assumes IsGrobnerShirshovBasis G k ord sys and unit leading coefficients, and proves linear independence of normal-form monomials, Nonempty (QuotAlg sys ≃ₗ remainderModule) and IsCompl (systemIdeal sys) (remainderModule). The .md is for any R-free algebra A without quasi-zeros with an admissible system."
       }
     ]
   },

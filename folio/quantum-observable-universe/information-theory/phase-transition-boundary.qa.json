@@ -1379,6 +1379,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90e97a7bbe83",
+          "ts": "fc7990820d0c",
+          "lean": "be9021a48b81"
+        },
+        "result": "n/a",
+        "notes": "Block is now def:phase-transition-boundary (definition), not a result block.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts now exports definition() with label def:phase-transition-boundary; the referenced gasLiquidCriticalTemp (phase-transition-boundary.lean) is a def. Statement integrity applies to result blocks. For the record, s3BoundaryAction is defined as eta*hbar, not the Stokes integral the .md writes."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1691,6 +1710,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90e97a7bbe83",
+          "ts": "fc7990820d0c",
+          "lean": "be9021a48b81"
+        },
+        "result": "n/a",
+        "notes": "Definition block; Lean-narrative divergence of a result claim does not apply.",
+        "reviewed_at": "2026-12-11T16:31:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def:phase-transition-boundary is a definition; the Lean defines the critical temperatures (lines 45-63) and proves positivity/ordering lemmas. Note: s3BoundaryAction is eta*hbar rather than the .md's Stokes surface integral, worth an author look but not a result-claim divergence."
       }
     ],
     "da-citation-misuse": [

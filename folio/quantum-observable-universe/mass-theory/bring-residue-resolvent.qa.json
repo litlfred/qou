@@ -1492,6 +1492,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a552eba60e6f",
+          "ts": "18190d95a929",
+          "lean": "5df2a581008d"
+        },
+        "result": "fail",
+        "notes": "Lean only restates the definition of the resolvent; the residue/Schwarz-integral evaluation the block claims is not stated",
+        "reviewed_at": "2026-12-11T16:40:20.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.bring_residue_equation (bring-residue-resolvent.lean:122) proves (1 - hShift q * q^n) * canonicalResolvent n q = 1 where canonicalResolvent is defined as (1 - hShift q * q^n)⁻¹ and the class BringResidueAtOrder only carries pole_nonzero. The .md claim that the residue / Schwarz integral on Bring's surface yields F_n(q) has no Lean counterpart; the theorem is a definitional inverse identity."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1684,6 +1703,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a552eba60e6f",
+          "ts": "18190d95a929",
+          "lean": "5df2a581008d"
+        },
+        "result": "fail",
+        "notes": "Lean only restates the definition of the resolvent; the residue/Schwarz-integral evaluation the block claims is not stated",
+        "reviewed_at": "2026-12-11T16:40:20.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.bring_residue_equation (bring-residue-resolvent.lean:122) proves (1 - hShift q * q^n) * canonicalResolvent n q = 1 where canonicalResolvent is defined as (1 - hShift q * q^n)⁻¹ and the class BringResidueAtOrder only carries pole_nonzero. The .md claim that the residue / Schwarz integral on Bring's surface yields F_n(q) has no Lean counterpart; the theorem is a definitional inverse identity."
       }
     ],
     "da-reproducibility": [

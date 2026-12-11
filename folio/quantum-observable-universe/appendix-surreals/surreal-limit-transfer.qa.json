@@ -1464,6 +1464,50 @@
         },
         "evidence": "The .md: ev_ω constant → ofReal, additive, multiplicative, eventual domination → surreal order, a_n → L ⇒ ev_ω(a) − L ∈ m; consequences \"derived, fully proved, from the hypotheses of the conjecture\": (1) limits = st ∘ ev_ω, (2) limit comparison \"transferred to a single surreal inequality at ω and ... recovered by the proved monotonicity of st\". lean/QOU/Observations/SurrealLimitTransfer.lean:74, class SurrealLimitTransfer K has exactly evalOmega, evalOmega_const, evalOmega_add, evalOmega_mul, evalOmega_le_of_eventuallyLE, evalOmega_isClose_of_tendstoReal; standardPart_evalOmega_of_tendstoReal (:112) derives (1) from the class. tendstoReal_le_of_eventuallyLE (:168) proves (2) as (convergesTo_of_tendstoReal ha).le_of_eventuallyLE ..., a classical CutLimit argument with no surreal evaluation, so the narrative mechanism for (2) is not the Lean one."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "pass",
+        "notes": "Class matches the .md hypotheses field-for-field; honest primary conjecture.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SurrealLimitTransfer K (lean/QOU/Observations/SurrealLimitTransfer.lean:74) has evalOmega with evalOmega_const (= ofReal), evalOmega_add, evalOmega_mul, evalOmega_le_of_eventuallyLE and evalOmega_isClose_of_tendstoReal, exactly the .md conjecture (constants, additivity, multiplicativity, eventual domination to order, a_n → L ⇒ ev_ω(a) − L ∈ m); no instance, not trivially inhabited. Consequence 1 is standardPart_evalOmega_of_tendstoReal (:112)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (consequence 2 not derived from the class) rebutted: tendstoReal_le_of_eventuallyLE proves it unconditionally.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the .md says limit comparison is derived by transfer to a surreal inequality at ω, but no theorem derives it from the class. It is proved unconditionally as tendstoReal_le_of_eventuallyLE (SurrealLimitTransfer.lean:168) via located cuts, a stronger statement; the different route is a proof-narrative matter, not a statement divergence. The class itself is faithful. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-11-28T22:55:41.713Z",

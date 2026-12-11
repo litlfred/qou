@@ -84,6 +84,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "69fbfade5909",
+          "ts": "85b0828c6114",
+          "lean": "f447fa05a214"
+        },
+        "result": "fail",
+        "notes": "Conjecture unencoded: the ref class carries only the classical r₂([i]) = G; no higher regulator r₂^(2) or Markov-trace expansion exists, and h4Shadow is arithmetic from the hypothesis h4 = −3/4",
+        "reviewed_at": "2026-12-11T16:49:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BorromeanBlochGroupElement (r2 : B →+ ℝ) (blochI : B) (borromean-bloch-group-element.lean:~78) has the single field 'regulator_bloch_i : r2 blochI = catalan_G'; regulator_borromean derives r2(8·[i]) = vol_B3 = 8G, and h4Shadow proves 'r2 (borromeanClass blochI) * h4 = -6 * catalan_G' from 'hh4 : h4 = -3 / 4' by ring. The .md's conjecture is that the h⁴ coefficient of tr_M(B_3, q) 'arises as the next-order regulator shadow', r₂^{(2)}[B_3] = r₂[B_3]·(−3/4); r₂^{(2)} and tr_M do not appear, so only the trivial arithmetic side is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -345,6 +364,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "69fbfade5909",
+          "ts": "85b0828c6114",
+          "lean": "f447fa05a214"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean is honest and non-vacuous for the classical part (field discriminates; witness is a theorem, not an instance) and discloses that h4 is a hypothesis, but the conjectured identification is absent",
+        "reviewed_at": "2026-12-11T16:49:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: h4Shadow is 8G·(−3/4) = −6G and says nothing about a 'next-order regulator'. Partly rebutted: the docstrings state 'h4 is a parameter and its value is a hypothesis — sourced to the Markov trace … not re-derived here', not_borromeanBloch_of_regulator_zero shows the class constrains its data, and the headline r₂[B_3] = 8G is genuinely derived from r₂([i]) = G. The conjectural r₂^{(2)} remains unencoded."
       }
     ],
     "da-citation-misuse": [

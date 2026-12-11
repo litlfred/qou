@@ -139,6 +139,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63ffd4d77cea",
+          "ts": "8eb5017ddb82",
+          "lean": "4de2a6cae6c6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBSpectralSequence.lean"
+        },
+        "result": "fail",
+        "notes": "Ref returns the d_squared_zero field of an abstract class with free graded pieces; no Hecke algebra, length filtration or Hochschild complex appears, so items 1-3 are not stated.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.gb_spectral_sequence (lean/QOU/BraidsAndKnots/GBSpectralSequence.lean:85) is `s.differential ℓ (s.differential ℓ x) = 0 := s.d_squared_zero ℓ` for [s : GBSpectralSequence R], a self-assuming projection. Multiplicativity of L_a, E_1 = weight-p HH of the nil-Coxeter algebra, and convergence for r > (k+2)N to gr HH^k(H_n) are absent."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -653,6 +673,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63ffd4d77cea",
+          "ts": "8eb5017ddb82",
+          "lean": "4de2a6cae6c6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBSpectralSequence.lean"
+        },
+        "result": "fail",
+        "notes": "Ref returns the d_squared_zero field of an abstract class with free graded pieces; no Hecke algebra, length filtration or Hochschild complex appears, so items 1-3 are not stated.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.gb_spectral_sequence (lean/QOU/BraidsAndKnots/GBSpectralSequence.lean:85) is `s.differential ℓ (s.differential ℓ x) = 0 := s.d_squared_zero ℓ` for [s : GBSpectralSequence R], a self-assuming projection. Multiplicativity of L_a, E_1 = weight-p HH of the nil-Coxeter algebra, and convergence for r > (k+2)N to gr HH^k(H_n) are absent."
       }
     ],
     "da-citation-misuse": [

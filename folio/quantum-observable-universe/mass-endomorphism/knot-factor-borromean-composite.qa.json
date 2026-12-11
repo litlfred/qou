@@ -1428,6 +1428,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9434d98cc421",
+          "ts": "9ee0848c732e",
+          "lean": "13af9a19a364"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's conditional claim exactly: decoupling plus uniform components a_i = 1 − h² give composite = (1 − h²)^k; the general a^k form is also proved.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.knot_factor_borromean (knot-factor-borromean-composite.lean:84) takes huniform : ∀ i, component i = 1 − h² and decouple : BrunnianDecoupling k component composite (composite = ∏ component) and proves composite = (1 − h²)^k; knot_factor_borromean_of_uniform (:68) gives a^k. The .md states both decoupling and the per-component value as hypotheses, so the Lean is unweakened."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1858,6 +1877,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9434d98cc421",
+          "ts": "9ee0848c732e",
+          "lean": "13af9a19a364"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md's conditional claim exactly: decoupling plus uniform components a_i = 1 − h² give composite = (1 − h²)^k; the general a^k form is also proved.",
+        "reviewed_at": "2026-12-11T16:41:07.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.knot_factor_borromean (knot-factor-borromean-composite.lean:84) takes huniform : ∀ i, component i = 1 − h² and decouple : BrunnianDecoupling k component composite (composite = ∏ component) and proves composite = (1 − h²)^k; knot_factor_borromean_of_uniform (:68) gives a^k. The .md states both decoupling and the per-component value as hypotheses, so the Lean is unweakened."
       }
     ],
     "da-citation-misuse": [

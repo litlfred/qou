@@ -1681,6 +1681,50 @@
         "evidence": "QOU.Machinery.CoxeterParabolic.strong_exchange (lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean:467): for any word ω : List B and t with cs.IsRightInversion (π ω) t (= t a reflection and ℓ(π ω · t) < ℓ(π ω)), ∃ j < ω.length, π ω * t = π (ω.eraseIdx j). Same hypotheses (no reducedness), same conclusion as the narrative. Proof via eta_eq_one_of_isRightInversion and exists_eraseIdx_of_eta_eq_one (reflection cocycle, eta_mul, eta_isReflection_self) matching the prf: Steps 1-3; file sorry-free, no axioms or classes.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "019ef1ae8dc8",
+          "ts": "01584d2f764c",
+          "lean": "bd8a5af0c9e0",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean"
+        },
+        "result": "pass",
+        "notes": "strong_exchange: any word, any right-inversion reflection t, ∃ j < length with π ω · t = π (ω.eraseIdx j).",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "strong_exchange (ω : List B) (h : cs.IsRightInversion (π ω) t) : ∃ j < ω.length, π ω * t = π (ω.eraseIdx j) (lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean:467). IsRightInversion is t a reflection with ℓ(π ω · t) < ℓ(π ω); no reducedness, exactly the .md statement."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "019ef1ae8dc8",
+          "ts": "01584d2f764c",
+          "lean": "bd8a5af0c9e0",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: hypotheses and conclusion coincide with the .md.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: IsRightInversion might pack in a reducedness assumption. It is \"t is a reflection and ℓ(wt) < ℓ(w)\", and ω is an arbitrary list, matching the .md \"not necessarily reduced\". Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:52:30.879Z",

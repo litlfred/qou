@@ -1406,6 +1406,26 @@
           "agent_model": "claude-opus-4-8",
           "agent_date": "2026-07-11"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ee12fb0f5a88",
+          "ts": "6761d1de6ca8",
+          "lean": "d3d2afcf6b8f",
+          "lean_path": "folio/quantum-observable-universe/lean/CompactQuantumMetrics/AlgebraicGnsEmbedding.lean"
+        },
+        "result": "warn",
+        "notes": "Generic algebraic GNS proved for any positive tracial hermitian functional; Markov-trace positivity and Hilbert completion not proved (disclosed).",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "algebraic_gns_construction (CompactQuantumMetrics/AlgebraicGnsEmbedding.lean:219) assumes positivity, cyclicity and hermiticity of tr and proves the null set is a two-sided ideal, the form is well defined and definite on A/N, and left multiplication is a faithful *-action. The .md's positivity of tr_M on H_inf(q) at z = q^3/(q^2+1), the separable Hilbert space and the TL quotient are not proved; the docstring says so."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1761,6 +1781,26 @@
         "reviewed_at": "2026-11-24T09:18:02.135Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ee12fb0f5a88",
+          "ts": "6761d1de6ca8",
+          "lean": "d3d2afcf6b8f",
+          "lean_path": "folio/quantum-observable-universe/lean/CompactQuantumMetrics/AlgebraicGnsEmbedding.lean"
+        },
+        "result": "warn",
+        "notes": "Generic algebraic GNS proved for any positive tracial hermitian functional; Markov-trace positivity and Hilbert completion not proved (disclosed).",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "algebraic_gns_construction (CompactQuantumMetrics/AlgebraicGnsEmbedding.lean:219) assumes positivity, cyclicity and hermiticity of tr and proves the null set is a two-sided ideal, the form is well defined and definite on A/N, and left multiplication is a faithful *-action. The .md's positivity of tr_M on H_inf(q) at z = q^3/(q^2+1), the separable Hilbert space and the TL quotient are not proved; the docstring says so."
       }
     ],
     "da-citation-misuse": [

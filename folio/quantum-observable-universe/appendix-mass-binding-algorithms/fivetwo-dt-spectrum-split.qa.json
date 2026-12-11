@@ -1418,6 +1418,50 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean fiveTwo_dt_spectrum_split: for symmetric g, g(dt+,dt-)=g(swap) and dt+-dt- != 0, and no decoder h with h(g p)=p; matches statement and Steps 1-4. Matrices identical to the proof's. Minor: readings_all_distinct checks 4 of the 6 pairwise inequalities of Step 5 (Step 5 is not part of the bundled statement). Axioms: propext only."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "b2c8575decdb",
+          "ts": "997fb6fd91c9",
+          "lean": "9de10e0e7b41",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean"
+        },
+        "result": "pass",
+        "notes": "fiveTwo_dt_spectrum_split states the universal exclusion over symmetric g with dt pair read from the matrices.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fiveTwo_dt_spectrum_split (lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean:277): for every g : Int → Int → Int with g a b = g b a, g(dt⁺,dt⁻) = g of the swap, barOddPair dtPair52 ≠ 0, and no h recovers the ordered pair; dtPair52 := (Splus0 0 1, Sminus0 0 2) (:237) is read off the explicit 3×3 leading matrices. Same quantifier and conclusion as the .md."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "b2c8575decdb",
+          "ts": "997fb6fd91c9",
+          "lean": "9de10e0e7b41",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Stokes matrices are hard-coded) rebutted: the .md Scope says every assertion is a finite identity about these concrete leading matrices.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: Splus0/Sminus0 are typed-in data, so the Lean says nothing about Stokes phenomena. The .md Scope section states the claim is a finite decidable identity about the q→0 coefficient matrices and that no full q-series statement is made. Rebutted."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:42:51.682Z"

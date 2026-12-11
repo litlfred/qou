@@ -1437,6 +1437,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "0e29b386d926",
+          "lean": "dd8968314d1d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PairSkeinMassFormula.lean"
+        },
+        "result": "pass",
+        "notes": "Library Lean defines S_ab as the genuine H_2 Markov trace of mu_a sigma + mu_b sigma^-1 at z = q^3/(q^2+1) and proves the closed form, the swap difference (q - q^-1)(mu_a - mu_b) and the q = 1 mean.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pair_skein_mass_formula (lean/QOU/MassTheory/Backing/PairSkeinMassFormula.lean) : for units q and q^2+1, sig * sigInv = 1, pairSkein q mu_a mu_b = (q^3 mu_a + q^-1 mu_b)(q^2+1)^-1, pairSkein mu_a mu_b - pairSkein mu_b mu_a = (q - q^-1)(mu_a - mu_b), and at q = 1 the mean (mu_a + mu_b)/2; pairSkein is H2A.trace_2 (zP q) (mu_a sig + mu_b sigInv). Matches every claim of the .md; m_N is a definition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1911,6 +1931,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "0e29b386d926",
+          "lean": "dd8968314d1d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PairSkeinMassFormula.lean"
+        },
+        "result": "pass",
+        "notes": "Library Lean defines S_ab as the genuine H_2 Markov trace of mu_a sigma + mu_b sigma^-1 at z = q^3/(q^2+1) and proves the closed form, the swap difference (q - q^-1)(mu_a - mu_b) and the q = 1 mean.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem pair_skein_mass_formula (lean/QOU/MassTheory/Backing/PairSkeinMassFormula.lean) : for units q and q^2+1, sig * sigInv = 1, pairSkein q mu_a mu_b = (q^3 mu_a + q^-1 mu_b)(q^2+1)^-1, pairSkein mu_a mu_b - pairSkein mu_b mu_a = (q - q^-1)(mu_a - mu_b), and at q = 1 the mean (mu_a + mu_b)/2; pairSkein is H2A.trace_2 (zP q) (mu_a sig + mu_b sigInv). Matches every claim of the .md; m_N is a definition."
       }
     ],
     "da-citation-misuse": [

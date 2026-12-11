@@ -1400,6 +1400,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "916a159f60be",
+          "ts": "e667f360a6e8",
+          "lean": "38b7f65a987b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/branching_qvalue_factorization.lean"
+        },
+        "result": "pass",
+        "notes": "Concrete 4^A config sum; factorisation derived",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "branching_qvalue_factorization (lean/HeckeTemperleyLieb/branching_qvalue_factorization.lean:97) proves totalDeltaM = a^Z b^(N-1) (a-b) for N > 0, where totalDeltaM is a difference of concrete sums over all Fin 4 channel assignments and configSum_eq reduces each to a power of the per-nucleon channel sum; matches the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1756,6 +1776,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "916a159f60be",
+          "ts": "e667f360a6e8",
+          "lean": "38b7f65a987b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/branching_qvalue_factorization.lean"
+        },
+        "result": "pass",
+        "notes": "Concrete 4^A config sum; factorisation derived",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "branching_qvalue_factorization (lean/HeckeTemperleyLieb/branching_qvalue_factorization.lean:97) proves totalDeltaM = a^Z b^(N-1) (a-b) for N > 0, where totalDeltaM is a difference of concrete sums over all Fin 4 channel assignments and configSum_eq reduces each to a power of the per-nucleon channel sum; matches the .md."
       }
     ],
     "da-citation-misuse": [

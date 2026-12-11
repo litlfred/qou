@@ -1465,6 +1465,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63cdec39fea6",
+          "ts": "090ad0376c65",
+          "lean": "9a6a5378d8a2"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn murasugi1996); Lean evaluates the cited closed forms, disclosed in caveat",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "photon_neutrino_requires_T35 (box-braid-irreducibility.lean:102) proves T35.crossingNumber = 10, torusBraidWordLength 3 5 = 10, T35.braidIndex = 3, where crossingNumber and braidIndex are defined as min((m-1)n,(n-1)m) and min(m,n); that these formulas are the crossing number and braid index is cited, not proved, as the authorNotes caveat says."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1802,6 +1821,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63cdec39fea6",
+          "ts": "090ad0376c65",
+          "lean": "9a6a5378d8a2"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn murasugi1996); Lean evaluates the cited closed forms, disclosed in caveat",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "photon_neutrino_requires_T35 (box-braid-irreducibility.lean:102) proves T35.crossingNumber = 10, torusBraidWordLength 3 5 = 10, T35.braidIndex = 3, where crossingNumber and braidIndex are defined as min((m-1)n,(n-1)m) and min(m,n); that these formulas are the crossing number and braid index is cited, not proved, as the authorNotes caveat says."
       }
     ],
     "da-citation-misuse": [

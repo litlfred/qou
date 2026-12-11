@@ -157,6 +157,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07T23:33:29.067070+00:00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "569bdddc11af",
+          "ts": "2c53acf2b78b",
+          "lean": "4f5077789678",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean"
+        },
+        "result": "pass",
+        "notes": "saturating (genus 4) torus knots are exactly T(2,9), T(3,5); rank 2g = 8",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53) proves ∀ K : TorusKnot, IsBringSaturating K ↔ (2,9) ∨ (3,5), both exist, and saturating ⇒ 2·genus = 8. This is the .md genus-4 classification."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -671,6 +691,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "569bdddc11af",
+          "ts": "2c53acf2b78b",
+          "lean": "4f5077789678",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean"
+        },
+        "result": "pass",
+        "notes": "classification is proved over all torus knots, not assumed",
+        "reviewed_at": "2026-12-11T16:42:58.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: saturation could be defined to pick the answer. Rebutted: IsBringSaturating is genus = 4 and the iff is proved in both directions."
       }
     ],
     "da-citation-misuse": [

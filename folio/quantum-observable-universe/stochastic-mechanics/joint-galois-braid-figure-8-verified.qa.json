@@ -1183,6 +1183,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dab6fdce3780",
+          "ts": "33dc867ee49d",
+          "lean": "8882994cfbb7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/JointGaloisBraidFigure8.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture: the class Figure8SelfConjugateCell is free data with the commutation assumed generator-wise, inhabited by a toy R×R model; it fakes a verified version.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.JointGaloisBraidFigure8.Figure8SelfConjugateCell.figure_8_joint_action (JointGaloisBraidFigure8.lean:62) proves bar (braidAction w x) = braidAction w (bar x) from fields bar_intertwines and self_conjugate_cell; canonicalFigure8SelfConjugateCell inhabits the class on R × R with Fin 3 generators."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1504,6 +1524,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dab6fdce3780",
+          "ts": "33dc867ee49d",
+          "lean": "8882994cfbb7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/JointGaloisBraidFigure8.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Cell, rho, bar are untied to H_q^(2,4_1) or H_4(q), and Hypotheses A+B are the generator-level conclusion, so figure_8_joint_action is the induction of an assumption.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.JointGaloisBraidFigure8.Figure8SelfConjugateCell.figure_8_joint_action (JointGaloisBraidFigure8.lean:62) proves bar (braidAction w x) = braidAction w (bar x) from fields bar_intertwines and self_conjugate_cell; canonicalFigure8SelfConjugateCell inhabits the class on R × R with Fin 3 generators."
       }
     ],
     "da-citation-misuse": [

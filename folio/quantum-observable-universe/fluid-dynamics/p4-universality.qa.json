@@ -1178,6 +1178,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dbc051f82d49",
+          "ts": "419ec7355960",
+          "lean": "5c21125679ef",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/p4_universality.lean"
+        },
+        "result": "fail",
+        "notes": "Conclusion is a restatement of the class field alpha_factors_through_invariants over free carrier types; chi(A), d, gauge rank never appear.",
+        "reviewed_at": "2026-12-11T16:30:48.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "p4_universality.lean p4_universality [ctx : P4UniversalityContext] (v0 v0') : ctx.alpha v0 = ctx.alpha v0' from field alpha_factors_through_invariants : exists f, forall v0, alpha v0 = f invariants, which already says alpha is constant in v0. InitialData, Invariants, Exponent are free Types, so the .md claim that alpha depends only on chi(A), d = 3 and the gauge rank (and not on v0, E0 or geometry) is assumed, not stated about the q-NS exponent."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1439,6 +1459,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dbc051f82d49",
+          "ts": "419ec7355960",
+          "lean": "5c21125679ef",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/p4_universality.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is self-assuming (constancy assumed in the hypothesis) and omits which invariants alpha depends on.",
+        "reviewed_at": "2026-12-11T16:30:49.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the field asserting alpha factors through a single fixed invariants value is equivalent to the conclusion, so L(B) proves nothing; and the positive half of S(B), dependence on chi(A), d and gauge rank, is not expressed since Invariants is an opaque type."
       }
     ],
     "da-citation-misuse": [

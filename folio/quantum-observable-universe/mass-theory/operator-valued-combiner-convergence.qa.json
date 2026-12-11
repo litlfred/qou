@@ -127,6 +127,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28579c4d52fb",
+          "ts": "8e74aaadf514",
+          "lean": "b757797dd583",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/OperatorValuedCombiner.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: the boxed recursion cv(A+1) = w(A) cv(A) is the class field branching_recursion over free combinerValue / lrWeight; the theorem only iterates that field. Neither function is tied to chi^lambda or an LR weight.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WenzlAOperator (lean/QOU/BraidsAndKnots/OperatorValuedCombiner.lean) has combinerValue, lrWeight : N -> R and branching_recursion : 2 <= A -> combinerValue (A+1) = lrWeight A * combinerValue A; operator_valued_combiner_convergence (line 117) proves combinerValue (n+2) = iteratedCombinerValue W n by induction on it. Zero functions inhabit the class, so the proposition's claim about chi^lambda(beta_atom) and LR weights is assumed, not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -641,6 +661,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "28579c4d52fb",
+          "ts": "8e74aaadf514",
+          "lean": "b757797dd583",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/OperatorValuedCombiner.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: the boxed recursion cv(A+1) = w(A) cv(A) is the class field branching_recursion over free combinerValue / lrWeight; the theorem only iterates that field. Neither function is tied to chi^lambda or an LR weight.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class WenzlAOperator (lean/QOU/BraidsAndKnots/OperatorValuedCombiner.lean) has combinerValue, lrWeight : N -> R and branching_recursion : 2 <= A -> combinerValue (A+1) = lrWeight A * combinerValue A; operator_valued_combiner_convergence (line 117) proves combinerValue (n+2) = iteratedCombinerValue W n by induction on it. Zero functions inhabit the class, so the proposition's claim about chi^lambda(beta_atom) and LR weights is assumed, not stated."
       }
     ],
     "da-citation-misuse": [

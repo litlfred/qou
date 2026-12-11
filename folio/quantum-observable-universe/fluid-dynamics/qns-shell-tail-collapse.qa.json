@@ -514,6 +514,50 @@
         "reviewed_sha": "2d50af4328e1522ac14885a297bcc7477cf6fda9",
         "evidence": "Read statement, prf:qns-shell-tail-collapse and QOU/FluidDynamics/physical_layer_leray.lean. (1) = rung_equilibrium_forced (same hypotheses δ≥0, ν>0, k>0, F≥0, δνk²≤1, u0=0, step inequality; bound F/(νk)). (2) = trajectory_ladder_bounds with rungBound B0=P, B(n+1)=B(n)²/(νk(n+1)). (3) = trajectory_tail_collapse, bound θⁿP (Lean needs only θ≥0; the statement's θ≤1 is extra). (4) = rung_equilibrium_two_source, two_source_ladder_collapse (pairwise maxima decay θ per pair under (1+γ)max≤θνk), trajectory_two_source_bounds, multi_source_ladder_uniform (weights λ^(n−1−m), β n ≤ θB for n≥1 under B ≤ θ(1−λ)νk). Narrative steps match the Lean proofs."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "9451e325ef1a",
+          "ts": "78da5ac4a57c",
+          "lean": "aaf4775e181e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/physical_layer_leray.lean"
+        },
+        "result": "pass",
+        "notes": "Genuine ordered-field inequalities with the .md's hypotheses; conclusion u_n(t) <= theta^n P derived, not assumed.",
+        "reviewed_at": "2026-12-11T16:32:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "physical_layer_leray.lean:914 trajectory_tail_collapse (hdelta : 0 <= delta) (hnu : 0 < nu) (hk : 0 < k n) (htheta : 0 <= theta) (hP0 : 0 <= P) (hnn : 0 <= u n t) (hdeltaD : delta nu k_{n+1}^2 <= 1) (h0 : u (n+1) 0 = 0) (hP : u 0 t <= P) (hstep : rung forced by u n t ^ 2) (hsub : rungBound nu P k n <= theta nu k (n+1)) : forall n t, u n t <= theta^n * P, item 3 of the .md over a linearly ordered field (theta <= 1 not even needed; P >= 0 follows from u >= 0 and hP). Items 1, 2 and 4 are the sibling theorems rung_equilibrium_forced, trajectory_ladder_bounds and the two-source/multi-source lemmas in the same file."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "9451e325ef1a",
+          "ts": "78da5ac4a57c",
+          "lean": "aaf4775e181e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/physical_layer_leray.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean drops theta <= 1 or adds P >= 0) does not survive: both only make L(B) at least as strong as S(B).",
+        "reviewed_at": "2026-12-11T16:32:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B)'s hypotheses differ from S(B)'s (no theta <= 1, explicit 0 <= P), so it might prove a different statement. Rebutted: dropping theta <= 1 strengthens the result, and P >= 0 is implied by u_0(t) >= 0 and sup_t u_0(t) <= P; the recurrence, forcing by the square of the rung below and the collapse bound are exactly S(B)'s."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:48:57.067Z",

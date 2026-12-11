@@ -1263,6 +1263,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "14cf73cf9ad0",
+          "lean": "df9c53cd71e5"
+        },
+        "result": "fail",
+        "notes": "ts lean.ref states only zeta5^4 = zeta5^-1; the equivariant span isomorphism is not stated anywhere.",
+        "reviewed_at": "2026-12-11T16:21:12.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ts lean.ref QOU.HyperellipticQuintic.bring_weight_match (x5-bring-weight-identification.lean:62) : zeta5 ^ 4 = zeta5^-1, a root-of-unity identity. The .md claims x^k -> w_1^k defines a Z5-equivariant linear isomorphism span{x^k} ~ span{w_1^k}; siblings x5CoordPullback_monomial (:83) and lagrangeResolvent_shift_eigenvalue (:113) prove the two eigenvector facts, but no declaration states the map, its linearity, bijectivity or equivariance."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1524,6 +1543,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "14cf73cf9ad0",
+          "lean": "df9c53cd71e5"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is strictly weaker (eigenvalue identity) than the isomorphism claim, undisclosed.",
+        "reviewed_at": "2026-12-11T16:21:12.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) = bring_weight_match proves zeta5^4 = zeta5^-1, which is implied by zeta5^5 = 1 and says nothing about S(B)'s Z5-equivariant isomorphism of spans. The file's eigenvector lemmas cover the hypotheses of S(B) but not its conclusion, and the .md does not disclose the gap."
       }
     ],
     "da-citation-misuse": [

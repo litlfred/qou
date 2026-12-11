@@ -1354,6 +1354,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "df98aa86ad0e",
+          "ts": "34fb18171da1",
+          "lean": "9c30ddc1df51"
+        },
+        "result": "warn",
+        "notes": "Lean states the group-level reduction (lift exists iff obstruction class trivial) and conditional persistence faithfully; the gerbe-level lifting condition is cited (Yekutieli Thm 4.17) and the H²(M,O^×)=0 surface claim is not formalised.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.YekutieliLifting.lift_iff (yekutieli-lifting.lean:57) proves obstructionClass = 1 ↔ ∃ ψ : H n →* E n lifting φ n, for a tower of central group extensions; perpetual_obstruction / no_lift_of_persistent (:69, :78) take persistence as a hypothesis, as the .md says. The main gerbe-level claim over T(A) and the archimedean band vanishing on closed surfaces have no Lean counterpart."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1665,6 +1684,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "df98aa86ad0e",
+          "ts": "34fb18171da1",
+          "lean": "9c30ddc1df51"
+        },
+        "result": "warn",
+        "notes": "Lean states the group-level reduction (lift exists iff obstruction class trivial) and conditional persistence faithfully; the gerbe-level lifting condition is cited (Yekutieli Thm 4.17) and the H²(M,O^×)=0 surface claim is not formalised.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.YekutieliLifting.lift_iff (yekutieli-lifting.lean:57) proves obstructionClass = 1 ↔ ∃ ψ : H n →* E n lifting φ n, for a tower of central group extensions; perpetual_obstruction / no_lift_of_persistent (:69, :78) take persistence as a hypothesis, as the .md says. The main gerbe-level claim over T(A) and the archimedean band vanishing on closed surfaces have no Lean counterpart."
       }
     ],
     "da-citation-misuse": [

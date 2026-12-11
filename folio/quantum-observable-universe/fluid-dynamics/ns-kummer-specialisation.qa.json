@@ -1365,6 +1365,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dd15fdf8a00f",
+          "ts": "c7570a5b3886",
+          "lean": "06cc0f2f3a72",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_kummer_specialisation.lean"
+        },
+        "result": "fail",
+        "notes": "The Kummer computation (kappa_0 mod n = 0 iff n | chi) is a class field over a free Prop carrier kappa_vanishes; item (iii) is its projection.",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ns_kummer_specialisation.lean:55 ns_kummer_specialisation [ctx : NsKummerSpecialisationContext] proves (i) non-divisor levels have kappa nonvanishing and (ii) infinitely many non-divisors from chi_A != 0 (genuine), but both rest on the field kappa_iff_dvd : forall n >= 1, kappa_vanishes n <-> (n : Z) | chi_A with kappa_vanishes : N -> Prop free, and conjunct (iii) is ctx.kappa_iff_dvd itself. The .md's cohomological content (Kummer sequence, H^2(S, mu_n) = Z/n, the class nonzero iff n does not divide kappa_0) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1669,6 +1689,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dd15fdf8a00f",
+          "ts": "c7570a5b3886",
+          "lean": "06cc0f2f3a72",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_kummer_specialisation.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: given the assumed iff, items 1-2 are honestly derived; the cohomology that makes the iff true is narrative only.",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: since kappa_vanishes is any predicate satisfying the iff, L(B) is the divisor arithmetic of chi_A, which the .md itself calls 'elementary arithmetic' (only 1, 2, 3, 6 divide -6), and says nothing about H^2(S, mu_n). Partly rebutted: the Lean docstring states that only the divisibility characterisation is assumed and (i), (ii) are proved, which is the arithmetic the .md items 1-3 add on top of the prose computation."
       }
     ],
     "da-citation-misuse": [

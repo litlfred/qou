@@ -1496,6 +1496,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d2f47e166387",
+          "ts": "888b2734874b",
+          "lean": "f7da4146ac64"
+        },
+        "result": "warn",
+        "notes": "provedIn-cited result (Bożejko–Speicher); Lean proves only that a real sequence bounded below by q^{m(m-1)/2} with q > 1 is unbounded. The crossing-moment lower bound is a hypothesis, 'super-exponential' is not proved, and the Hankel positivity / Fock non-existence are cited; all disclosed in the .ts caveat.",
+        "reviewed_at": "2026-12-11T16:57:15.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qGaussianObstructionAtQ0 (q-gaussian-obstruction-at-q0.lean:26) assumes 1 < q and hT : ∀ m, q^(m(m-1)/2) ≤ T m for an arbitrary T : ℕ → ℝ and concludes ∀ N, ∃ m, N < T m. T is not tied to Σ_π q^cr(π), and the .md's non-existence of the q-Fock construction, positivity of [k]_q-Hankel determinants and infinite MGF are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1919,6 +1938,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d2f47e166387",
+          "ts": "888b2734874b",
+          "lean": "f7da4146ac64"
+        },
+        "result": "warn",
+        "notes": "Partial and disclosed: L(B) is honest but covers only the divergence step under an assumed lower bound; the substantive obstruction is carried by the provedIn citation.",
+        "reviewed_at": "2026-12-11T16:57:15.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is a generic fact about sequences dominating q^{m(m-1)/2}, weaker than S(B)'s super-exponential divergence of the Touchard moments and the q-Fock non-existence. The .ts caveat states 'the lower bound on the crossing moments, the positivity of the Hankel determinants and the non-existence of the q-Fock construction are not formalised', so the gap is disclosed."
       }
     ],
     "da-citation-misuse": [

@@ -1030,6 +1030,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "47270a21a576",
+          "ts": "4a77d3f595e3",
+          "lean": "518910e479f9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SpectralNormalForm.lean"
+        },
+        "result": "warn",
+        "notes": "Parts 1 and 3 stated as valuation facts; parts 2 and 4 absent; no OmegaOrder instance exists.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SpectralNormalForm K Γ [OmegaOrder K ℝ Γ] (lean/QOU/Observations/SpectralNormalForm.lean:112) has infinitesimal_iff_Ow_neg (x ≠ 0 → (IsInfinitesimal x ↔ Ow x < 0)) and not_finite_iff_Ow_pos, i.e. .md parts 1 and 3 generalised to every non-zero x (covering Δ and λ_i). The .md parts 2 (closure-rate classification by ordw(Δ)) and 4 (rational vs transfinite exponent ⇔ algebraic vs transcendental) are not stated, and the file notes no OmegaOrder instance exists."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1340,6 +1360,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "47270a21a576",
+          "ts": "4a77d3f595e3",
+          "lean": "518910e479f9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SpectralNormalForm.lean"
+        },
+        "result": "warn",
+        "notes": "Honest but partial: two of four parts.",
+        "reviewed_at": "2026-12-11T16:34:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class is two general valuation facts about the carrier, not a statement about eigenvalues of O_q; parts 2 and 4, the substantive classification, are missing. Not vacuous, but covers half. Partial."
       }
     ],
     "da-citation-misuse": [

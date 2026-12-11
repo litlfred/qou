@@ -706,6 +706,26 @@
         "reviewed_at": "2026-11-15T08:44:35.808Z",
         "reviewed_sha": "63d217cb5e08a08c6dd6a2a354d98f24ba7131a2",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "61d9ec7d02ac",
+          "ts": "1dc2046bb21a",
+          "lean": "87e5fb215ff5",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SlNFramingColourFactor.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly the exponent arithmetic and the forcing lemma the .md Scope says are proved; non-vacuous.",
+        "reviewed_at": "2026-12-11T16:27:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "SlNFramingColourFactor.lean:136 forced_framing_eq_inv (hn : n != 0) (hc : 0 < c) (hx : 0 < x) (h : c^(2n) * (x^n)^2 = 1) : c = x^-1, i.e. with x = q^(1/N), c^(2N) q^2 = 1 and c > 0 force c = q^(-1/N) (item 4); slExp_sym_eq / slExp_anti_eq / glExp_*_eq (:57-77) and sl_ratio_eq_two_iff (:91) state the item 1-3 exponent identities and the ratio criterion. The .md Scope declares the eigenvalue identification and the monodromy q^2 cited (kassel1995), matching what Lean leaves out."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1735,6 +1755,26 @@
         "reviewed_at": "2026-11-15T08:44:35.808Z",
         "reviewed_sha": "63d217cb5e08a08c6dd6a2a354d98f24ba7131a2",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "61d9ec7d02ac",
+          "ts": "1dc2046bb21a",
+          "lean": "87e5fb215ff5",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SlNFramingColourFactor.lean"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: eigenvalue identification of the Jimbo braiding and the full-twist monodromy are cited; Lean proves the arithmetic around them.",
+        "reviewed_at": "2026-12-11T16:27:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) never touches U_q(gl_N), V^(x)n or Lambda^N V, so items 1, 2 and 4 as eigenvalue/monodromy statements are not formalised. Partly rebutted: S(B)'s Scope says the proved part is the exponent arithmetic and the forcing c^(2N) q^2 = 1 => c = q^(-1/N), with the representation-theoretic inputs cited."
       }
     ],
     "da-citation-misuse": [

@@ -157,6 +157,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aec8f47a52ba",
+          "ts": "7a54129d39a6",
+          "lean": "2178a9f9fb58",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/operator_selection_lp.lean"
+        },
+        "result": "warn",
+        "notes": "Optimality of x* is genuinely derived from a dual certificate (weak duality), but primal feasibility and zero gap are class fields projected back, the boundedness box is dropped (disclosed), and t, G are free data not tied to tr_M.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem operator_selection_lp [OperatorSelectionLpContext R] (lean/QOU/Confinement/operator_selection_lp.lean:734) returns ctx.x_star_feasible, a derived optimality bound via dual_bound_le_objective, and ctx.zero_gap. The class has an ofCertificate constructor deriving zero_gap and a concrete H_2 instance, so it is non-vacuous; the .md's degeneracy claims are partly covered by y_0_eq_zero_of_* lemmas. Honest but only partly matches the .md program (box constraint, t_i = tr_M(b_i), G_ij = tr_M(b_i b_j))."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -671,6 +691,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aec8f47a52ba",
+          "ts": "7a54129d39a6",
+          "lean": "2178a9f9fb58",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/operator_selection_lp.lean"
+        },
+        "result": "warn",
+        "notes": "Optimality of x* is genuinely derived from a dual certificate (weak duality), but primal feasibility and zero gap are class fields projected back, the boundedness box is dropped (disclosed), and t, G are free data not tied to tr_M.",
+        "reviewed_at": "2026-12-11T16:38:33.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem operator_selection_lp [OperatorSelectionLpContext R] (lean/QOU/Confinement/operator_selection_lp.lean:734) returns ctx.x_star_feasible, a derived optimality bound via dual_bound_le_objective, and ctx.zero_gap. The class has an ofCertificate constructor deriving zero_gap and a concrete H_2 instance, so it is non-vacuous; the .md's degeneracy claims are partly covered by y_0_eq_zero_of_* lemmas. Honest but only partly matches the .md program (box constraint, t_i = tr_M(b_i), G_ij = tr_M(b_i b_j))."
       }
     ],
     "da-citation-misuse": [

@@ -1545,6 +1545,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11b4b2b98c12",
+          "ts": "1289f150e3ee",
+          "lean": "403b8d2d1012",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/inductiveGBReduction.lean"
+        },
+        "result": "warn",
+        "notes": "Bound proved honestly but the separation-of-supports hypothesis is replaced by its consequence hstep.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "inductive_gb_reduction_bound (inductiveGBReduction.lean:142) proves |supp k| <= min(6*12^(k-1), n!) for k >= 1, assuming hstep (next support lies in the image of supp x |C|<=2 x |N|<=6). The .md derives that containment from separated supports in H_n(q); the Lean takes it as a hypothesis (disclosed in the module docstring) without a Hecke-algebra model."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2167,6 +2187,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11b4b2b98c12",
+          "ts": "1289f150e3ee",
+          "lean": "403b8d2d1012",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/inductiveGBReduction.lean"
+        },
+        "result": "warn",
+        "notes": "Bound proved honestly but the separation-of-supports hypothesis is replaced by its consequence hstep.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "inductive_gb_reduction_bound (inductiveGBReduction.lean:142) proves |supp k| <= min(6*12^(k-1), n!) for k >= 1, assuming hstep (next support lies in the image of supp x |C|<=2 x |N|<=6). The .md derives that containment from separated supports in H_n(q); the Lean takes it as a hypothesis (disclosed in the module docstring) without a Hecke-algebra model."
       }
     ],
     "da-citation-misuse": [

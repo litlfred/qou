@@ -1225,6 +1225,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7188b333f57f",
+          "ts": "843ba00bb966"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/borromean-hopf-energy-crossover.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1739,6 +1757,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7188b333f57f",
+          "ts": "843ba00bb966"
+        },
+        "result": "n/a",
+        "notes": "Block is now a remark, not a result block; criterion not applicable.",
+        "reviewed_at": "2026-12-11T16:45:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/observations/borromean-hopf-energy-crossover.ts uses the remark() builder, so no Lean statement-vs-claim comparison applies."
       }
     ],
     "da-citation-misuse": [

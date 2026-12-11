@@ -175,6 +175,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8d1c92512e6",
+          "ts": "024aedef62c8",
+          "lean": "8eac77b2b1b2"
+        },
+        "result": "pass",
+        "notes": "Conditional on the .md's own hypothesis (CanonicalMarkovWeightsH3 = normalised weights); factorisation and q=1 vanishing stated, witness is the explicit cofactor sum; non-vacuous",
+        "reviewed_at": "2026-12-11T16:51:35.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "delta_tau_M_canonical_has_q2_minus_1_factor [CanonicalMarkovWeightsH3] (q) (hq : 0 < q) (sibling .lean:58) concludes '∃ P : ℝ, delta_tau_M_canonical q = (q^2 - 1) * P', proved with P := y3·P3 + y21·P21 + y111·P111 from chi_blocks_have_q2_minus_1_factor (explicit rational cofactors); delta_tau_M_canonical_vanish_at_one_via_factor gives Δ(1) = 0. The class carries exactly the .md's assumption 'y_(3) + 2y_(2,1) + y_(1,1,1) = 1 for q > 0' and is not used to assume the conclusion."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -689,6 +708,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8d1c92512e6",
+          "ts": "024aedef62c8",
+          "lean": "8eac77b2b1b2"
+        },
+        "result": "warn",
+        "notes": "Partial: the pointwise '∃ P : ℝ' is trivial for q ≠ 1, so the typed statement carries only Δ(1)=0; the named P^can = Σ y_λ P_λ appears only in the proof term",
+        "reviewed_at": "2026-12-11T16:51:35.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: for fixed q ≠ ±1 any real equals (q²−1)·P, so the conclusion of delta_tau_M_canonical_has_q2_minus_1_factor (.lean:58) has content only at q = 1. Partly rebutted: the .md defines P_λ only through χ_λ = (q²−1)P_λ, so its factorisation has the same content, and the proof supplies the explicit P^can; but the statement does not expose P^can or its regularity, so the 'factors as (q²−1)P^can(q)' wording is stronger than what the Lean type says."
       }
     ],
     "da-citation-misuse": [

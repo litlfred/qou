@@ -955,7 +955,7 @@
           "in_degree": 1,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000097,
+          "pagerank": 9.7e-05,
           "edge_span_max": 4,
           "edge_span_mean": 4,
           "worst_target": ""
@@ -1417,6 +1417,50 @@
         "reviewed_at": "2026-12-07T23:42:57.477Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean level_seven_ladder over any CommRing with abstract L: the four reflection hypotheses and hA, hB, hC give 7T1=17L1, 7T2=5L1, 7T3=-L1 and 7(T1+T2+T3)=21L1. Certificate rows and the solved system rechecked with sympy; hA-4hB+2hC = -3L1-7Lq+14Lw, so char 7 forces 3L1=0 as stated. Minor: the statement block names T_k and hA-hC only in the proof. Axioms standard."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "4318b09d8130",
+          "ts": "b3369808e7f5",
+          "lean": "81a1afd3afc1",
+          "lean_path": "folio/quantum-observable-universe/lean/MathlibExt/FiveTwoLevelSevenLadder.lean"
+        },
+        "result": "pass",
+        "notes": "level_seven_ladder: abstract L over CommRing, 4 reflection + 3 five-term hypotheses ⇒ cleared numerators.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "level_seven_ladder (lean/MathlibExt/FiveTwoLevelSevenLadder.lean:175): for L : R → R and L1 w2 q r s, the four reflection hypotheses L(1−x) = L1 − L x and three five-term instances hA hB hC give 7·T₁ = 17 L1, 7·T₂ = 5 L1, 7·T₃ = −L1 and 7(T₁+T₂+T₃) = 21 L1. Same binders and hypotheses as the .md, conclusion in cleared form as stated."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "4318b09d8130",
+          "ts": "b3369808e7f5",
+          "lean": "81a1afd3afc1",
+          "lean_path": "folio/quantum-observable-universe/lean/MathlibExt/FiveTwoLevelSevenLadder.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (five-term instances stated in reduced form) rebutted: the .md names them only as hypotheses h_A, h_B, h_C and says they remain inputs.",
+        "reviewed_at": "2026-12-11T16:34:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: hA/hB/hC are written as already-reflected linear relations, not literal five-term relations. The .md never displays them, calls them three five-term instances taken as hypotheses, and its Scope says the five-term relation itself is not proved. Rebutted."
       }
     ]
   },

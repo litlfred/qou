@@ -1349,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ed02682ee5d9",
+          "ts": "ebf681200af0",
+          "lean": "c4579f9cc077"
+        },
+        "result": "fail",
+        "notes": "Co-located Lean proves a weakened existence: the zero tuple (ξ=θ=d=ι_ξ=0) satisfies the CategoricalReeb fields, and normalisation is ξ≫θ = θ rather than Θ_A(ξ) = id_1, so the conjecture is not stated.",
+        "reviewed_at": "2026-12-11T16:51:03.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_reeb_exists (categorical-reeb-exists.lean:178) proves ∃ reeb : CategoricalReeb C with reeb.forms = wd.forms, witnessed by xi := 0, theta := 0, d := 0, contract_xi := 0; the structure (line 94) has normalisation : xi ≫ theta = theta and vertical_generator : d ≫ proj_V ≫ contract_xi = xi. Its own docstring: 'only because the statement is weak. The fields do not exclude ξ = θ = d = ι_ξ = 0'."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1669,6 +1688,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ed02682ee5d9",
+          "ts": "ebf681200af0",
+          "lean": "c4579f9cc077"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean existential is satisfied by the zero structure, which the .md's normalisation Θ_A(ξ) = id_1 would exclude; it is a fake version of the conjecture.",
+        "reviewed_at": "2026-12-11T16:51:03.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) requires Θ_A(ξ) = id_1 and wt_{≠0}∘d = ι_ξ dΘ_A; L(B) (categorical-reeb-exists.lean:178) replaces normalisation by ξ ≫ θ = θ and is inhabited by zeros, so it carries none of the conjecture's content. The .ts drops the lean ref, but the sibling still presents this as existence."
       }
     ],
     "da-citation-misuse": [

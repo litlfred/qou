@@ -166,6 +166,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a80be30326c3",
+          "ts": "e41cbbe656c4",
+          "lean": "a3b0d9bcb8d9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BlockMultiplicativityVFree.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (ascending-word restriction, interleaved words) rebutted: the .md itself scopes the product formula to ascending block words, which is what the Lean encodes",
+        "reviewed_at": "2026-12-11T16:49:01.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: for interleaved block words tr(w_p) ≠ V̂_0 V̂_1, so a general product law would be false. Rebutted by the block's Scope paragraph, which restricts the formula to the ascending word W_{3k}W_{3k+1}; block_multiplicativity_v_free (line 116) takes exactly the ascending two-letter words, and its proof (tr_blockProd_pn, tr_block_word) uses no hypothesis that carries the conclusion."
       }
     ],
     "da-citation-misuse": [
@@ -1760,6 +1780,28 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: for ascending block words on disjoint 3-strand windows, tr(vacuum) = v_p^Z v_n^N with v = (β₀+α₀z)(β₁+α₁z), over a generic commutative ring from the trace axioms and the three Hecke relations. Lean block_multiplicativity_v_free [BraidedTower T] (quadratic, far-commutation, braid relations only; class at HeckeSandwichReduces.lean:128) proves tr(blockProd …) = blockFactorProduct((p₀.1+p₀.2 z)(p₁.1+p₁.2 z), (n₀…)(n₁…), #P, #N), the same per-generator value, ascending-word and counting form. The narrative's four steps (tr σ_g = z, Markov absorption in an ascending word, shift invariance, disjoint-block law) are the steps of tr_block_word and tr_blockProd_pn.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "a80be30326c3",
+          "ts": "e41cbbe656c4",
+          "lean": "a3b0d9bcb8d9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BlockMultiplicativityVFree.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states tr(vacuum) = v_p^Z v_n^N with v = (β0+α0 z)(β1+α1 z) for every arrangement and every A, from the trace tower plus the three Hecke relations only ([BraidedTower]); matches the .md, non-vacuous",
+        "reviewed_at": "2026-12-11T16:49:01.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "block_multiplicativity_v_free [BraidedTower T] (lean/QOU/BraidsAndKnots/BlockMultiplicativityVFree.lean:116) proves 'T.tr (blockProd … n) = blockFactorProduct ((p₀.1 + p₀.2 * T.z) * (p₁.1 + p₁.2 * T.z)) ((n₀.1 + n₀.2 * T.z) * (n₁.1 + n₁.2 * T.z)) #P #N' for any predicate isP selecting proton blocks, with blockFactorProduct v_p v_n Z N := v_p^Z * v_n^N. BraidedTower (HeckeTemperleyLieb/HeckeSandwichReduces.lean:128) carries only quad, far, braid — the .md's 'trace axioms and the three Hecke relations, over a generic commutative ring'."
       }
     ]
   },

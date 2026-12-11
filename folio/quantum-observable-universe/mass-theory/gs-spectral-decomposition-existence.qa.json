@@ -99,6 +99,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d34be4edcadb",
+          "ts": "72eed1dd6dbb",
+          "lean": "708a06f3b586",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean"
+        },
+        "result": "fail",
+        "notes": "Ref is a free-field class field mass = |descended| + Σ residue, inhabited by choosing mass as that sum",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Ref QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition (lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean:67) is the field mass = |descended| + Σ ℓ, residue ℓ of a class whose descended, gradedTrace, residue and mass are free data; fromCrystalData sets mass to that sum so the field holds by rfl. Nothing ties mass to 𝔪(K, q₀), descended to tr_M^(0), or residue to Res_{q→ζ_ℓ}[Φ_q tr_{M,ℓ}], so the conjecture is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

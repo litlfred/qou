@@ -2118,6 +2118,25 @@
         "reviewed_at": "2026-11-21T15:45:51.000Z",
         "reviewed_sha": "a5b6a61db09f7c8c21533bc71258f15761f886db",
         "evidence": "Full read of the proposition as restated in #8888 (head a5b6a61d) against decay_channel in the sibling .lean. The statement now encodes exactly the Lean: hypotheses hsel (LP-duality selection off the boundary variety) and hoff, conclusion (1) any two minimisers coincide, (2) IVT crossing for E continuous on [q1,q2] with E(q1) <= 0 <= E(q2). Existence of lambda* is explicitly disclaimed. OnBoundary is opaque in Lean and the .md only names it, so nothing is claimed that the Lean lacks."
+      },
+      {
+        "field_hash": {
+          "md": "0f9fc90dfa33",
+          "ts": "6f3edb125a8f",
+          "lean": "82458b96ae28"
+        },
+        "result": "pass",
+        "notes": "Selection hypothesis, off-boundary condition, uniqueness and intermediate-value conclusion stated exactly as in the .md.",
+        "reviewed_at": "2026-12-11T16:46:48.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "decay_channel (unstable-atom-decay-channel.lean:121) assumes hsel (off the boundary every minimiser equals lamStar), hoff, q1 ≤ q2, E continuous on [q1,q2], E q1 ≤ 0 ≤ E q2, and concludes that any two minimisers coincide and ∃ q* ∈ [q1,q2], E q* = 0. The .md's (1) and (2) under the LP-duality selection input are exactly this, and it disclaims existence of λ*, which Lean also does not assert."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2455,6 +2474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f9fc90dfa33",
+          "ts": "6f3edb125a8f",
+          "lean": "82458b96ae28"
+        },
+        "result": "pass",
+        "notes": "Objection that the content is assumed is rebutted: the .md is explicitly conditional on the selection input, and (2) is a genuine IVT application.",
+        "reviewed_at": "2026-12-11T16:46:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: uniqueness is immediate from the selection hypothesis and IsMinimiser, E are abstract. Rebutted: the .md states the selection input as an assumption and says existence of λ* is not part of the statement; decay_channel (unstable-atom-decay-channel.lean:121-133) derives uniqueness from it and the zero crossing by the intermediate value theorem (phase_boundary_crossing)."
       }
     ],
     "da-citation-misuse": [

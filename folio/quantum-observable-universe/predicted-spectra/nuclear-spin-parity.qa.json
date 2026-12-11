@@ -1225,6 +1225,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "71140e9d63ab",
+          "ts": "785a6aaac4cb",
+          "lean": "e69ed0231f3f"
+        },
+        "result": "pass",
+        "notes": "2J parity equals A parity for every CG-allowed 2J; ±1 weight sums likewise",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "nuclear_spin_parity_clebsch_gordan_complete (predicted-spectra/nuclear-spin-parity.lean:138) proves Even(∑ε_i) ↔ Even(Z+N) for ±1 weights, that Z+N is an allowed 2J, and that every allowed 2J has the parity of Z+N, so J ∈ ℤ ⟺ A even and J ∈ ℤ+½ ⟺ A odd."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1546,6 +1565,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "71140e9d63ab",
+          "ts": "785a6aaac4cb",
+          "lean": "e69ed0231f3f"
+        },
+        "result": "pass",
+        "notes": "claim reduces to CG parity, which is proved over the full allowed set",
+        "reviewed_at": "2026-12-11T16:43:01.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the Lean might only show one allowed J. Rebutted: the ∀ twoJ ∈ su2ClebschGordanTwoJ conjunct covers every allowed value."
       }
     ],
     "da-citation-misuse": [

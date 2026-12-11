@@ -1319,6 +1319,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "warn",
+        "notes": "Fold additivity proved; non-commutation shown only for a squaring stand-in, not the Li2^q tower tau",
+        "reviewed_at": "2026-12-11T16:40:40.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fold_commutes_sub (lean/QOU/Confinement/delta_pre_archimedean.lean:68) proves f(xn - xp) = f xn - f xp for an additive FibreFold; the .md's second claim about the archimedean realisation tau is covered only by archimedean_does_not_commute_sub, a witness with tau = squaring on Z, which the docstring says stands in for the real tau."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1636,6 +1655,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "912947f00635",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "warn",
+        "notes": "Fold additivity proved; non-commutation shown only for a squaring stand-in, not the Li2^q tower tau",
+        "reviewed_at": "2026-12-11T16:40:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "fold_commutes_sub (lean/QOU/Confinement/delta_pre_archimedean.lean:68) proves f(xn - xp) = f xn - f xp for an additive FibreFold; the .md's second claim about the archimedean realisation tau is covered only by archimedean_does_not_commute_sub, a witness with tau = squaring on Z, which the docstring says stands in for the real tau."
       }
     ],
     "da-citation-misuse": [

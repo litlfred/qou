@@ -1347,6 +1347,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "b8fdff3401d5",
+          "lean": "0d5a153fa10b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "warn",
+        "notes": "Multipliable proved genuinely, but the .md's 'non-zero' limit is not in the Lean conclusion.",
+        "reviewed_at": "2026-12-11T16:36:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "quantumDilog_multipliable (lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean:25) proves Multipliable (fun k => (1 - q^(-(k+1)) z)⁻¹) for 1 < q, |z| < q, matching the .md hypotheses and product. The .md also asserts the product converges to a non-zero real; Mathlib's Multipliable does not include that, and no tprod ≠ 0 lemma is stated (the docstring asserts it only in prose)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1866,6 +1886,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "b8fdff3401d5",
+          "lean": "0d5a153fa10b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: convergence formalised, non-vanishing of the limit not.",
+        "reviewed_at": "2026-12-11T16:36:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: Mathlib Multipliable admits a zero limit, so L(B) is weaker than 'converges to a well-defined, non-zero real number'. Partly rebutted: the proof at QuantumDilogMultipliable.lean:25-82 bounds each factor's denominator below by c = 1 - |z|/q > 0 and gets summability of the deviations, which does imply a nonzero limit mathematically, but that conclusion is not stated in Lean."
       }
     ],
     "milnor-amalgamated-flow": [

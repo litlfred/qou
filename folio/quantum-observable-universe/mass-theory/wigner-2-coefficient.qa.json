@@ -1194,6 +1194,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bd49e3e58f20",
+          "ts": "4cdc516e75c1",
+          "lean": "8c82d083ffcb"
+        },
+        "result": "pass",
+        "notes": "Lean proves the self-conjugate trace ratio = h/2; C_lambda is a definitional consequence",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "wigner_2_coefficient (lean/QOU/MassTheory/Backing/Wigner2Coefficient.lean:83) proves for mu.transpose = mu that trace(seminormalRep sigma_i)/#SYT(mu) = (q-q^-1)/2 under q generic and 2 != 0, and w * ratio = w * h/2; matches the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1455,6 +1474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bd49e3e58f20",
+          "ts": "4cdc516e75c1",
+          "lean": "8c82d083ffcb"
+        },
+        "result": "pass",
+        "notes": "Lean proves the self-conjugate trace ratio = h/2; C_lambda is a definitional consequence",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "wigner_2_coefficient (lean/QOU/MassTheory/Backing/Wigner2Coefficient.lean:83) proves for mu.transpose = mu that trace(seminormalRep sigma_i)/#SYT(mu) = (q-q^-1)/2 under q generic and 2 != 0, and w * ratio = w * h/2; matches the .md."
       }
     ],
     "da-citation-misuse": [

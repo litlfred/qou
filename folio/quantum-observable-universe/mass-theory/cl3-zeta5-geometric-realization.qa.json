@@ -93,6 +93,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1de88062d2fe",
+          "ts": "523d9207ba02",
+          "lean": "fc19bc30c258",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Cl3Zeta5GeometricRealization.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class is trivially inhabited (GeomInvariant := ℝ, realize := id); nothing restricts the invariant to a volume, CS or M_{0,5} period",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class Cl3Zeta5GeometricRealization (lean/BraidKnotOctonion/Cl3Zeta5GeometricRealization.lean:47) has fields GeomInvariant : Type, realize : GeomInvariant -> ℝ, g_2pi5, g_4pi5 and realize_2pi5 : realize g_2pi5 = W.cl3_2pi5; taking GeomInvariant = ℝ and realize = id inhabits it for any witness. The .md's question of which geometric or topological invariant realises Cl_3(2pi/5) is not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [

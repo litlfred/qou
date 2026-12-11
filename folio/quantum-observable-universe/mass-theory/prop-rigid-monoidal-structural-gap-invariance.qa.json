@@ -137,6 +137,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f5bb394835c",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "notes": "Library Lean proves that two operator-volume conventions satisfying the Markov axioms with the same z give the same trace, hence any function Phi of the trace (so F - G(|tau|)) is convention-invariant.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem RigidMonoidalStructuralGapInvariance (lean/QOU/BraidsAndKnots/RigidMonoidalStructuralGapInvariance.lean) : for a generating HeckeFamily and conventions c1, c2 (trace_one, trace_cyclic, trace_markov at z), c1.AgreeOnTrace c2 and Phi(c1.markovTrace beta) = Phi(c2.markovTrace beta) for all beta, via markov_unique_of_adjoin_eq_top. exists_distinct_regularizers_same_tower_trace shows regularizers can differ while traces agree. Matches the .md claim that Delta_{F,G} depends on the convention only through tau."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -398,6 +417,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f5bb394835c",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "notes": "Library Lean proves that two operator-volume conventions satisfying the Markov axioms with the same z give the same trace, hence any function Phi of the trace (so F - G(|tau|)) is convention-invariant.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem RigidMonoidalStructuralGapInvariance (lean/QOU/BraidsAndKnots/RigidMonoidalStructuralGapInvariance.lean) : for a generating HeckeFamily and conventions c1, c2 (trace_one, trace_cyclic, trace_markov at z), c1.AgreeOnTrace c2 and Phi(c1.markovTrace beta) = Phi(c2.markovTrace beta) for all beta, via markov_unique_of_adjoin_eq_top. exists_distinct_regularizers_same_tower_trace shows regularizers can differ while traces agree. Matches the .md claim that Delta_{F,G} depends on the convention only through tau."
       }
     ],
     "da-citation-misuse": [

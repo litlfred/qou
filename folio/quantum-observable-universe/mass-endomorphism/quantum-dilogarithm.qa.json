@@ -1381,6 +1381,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a165212f299d",
+          "ts": "8cde2995feda",
+          "lean": "dce6aa3b98cb"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection over free functions: quantum_dilogarithm := ctx.claim_tr_trans_eq_Phi_q with trTransient and Phi_q free ℝ-functions",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The ref theorem quantum_dilogarithm (lean/QOU/LiftingDescent/quantum_dilogarithm.lean:60) is ':= ctx.claim_tr_trans_eq_Phi_q ϱ p' from class QuantumDilogarithmContext (line 40), whose fields 'trTransient : ℝ → ℝ → ℝ', 'Phi_q : ℝ → ℝ', 'spectralCoord : ℝ → ℝ' are free; Phi_q is not tied to Σ (−1)^{n+1} z^n/(n[n]_q) (the sibling's qDilogPartialSum is never linked). The .md conjectures tr_trans(ϱ, p_i) = Φ_q(z_i) for that series; the class is inhabited by any Phi_q := trTransient-shaped choice, so the conjecture is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1693,6 +1712,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a165212f299d",
+          "ts": "8cde2995feda",
+          "lean": "dce6aa3b98cb"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the 'theorem' is the hypothesis projected back, over free carriers, and is documented as an identification",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "quantum_dilogarithm (quantum_dilogarithm.lean:60) is documented '**Quantum-dilogarithm identification**' yet returns the class field claim_tr_trans_eq_Phi_q; trTransient and Phi_q are free, so L(B) is vacuously satisfiable and differs from S(B), which fixes Φ_q as the q-dilogarithm series and tr_trans as the transient trace of prop:topological-mass-upper-bound. The .md calls it a conjecture, but the Lean presents it as a theorem."
       }
     ],
     "da-citation-misuse": [

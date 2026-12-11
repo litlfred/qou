@@ -117,6 +117,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5c3b41f86d9",
+          "ts": "b0c698f2647e",
+          "lean": "f400fe7230b8"
+        },
+        "result": "fail",
+        "notes": "Free-carrier structure: pairing values are free R-elements and the truncation content is the field vanish_above_kstar; the stratified expansion is not stated",
+        "reviewed_at": "2026-12-11T16:27:27.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "phi_q_frobenius_truncation (quantum-dilogarithm-stratified.lean:55) proves truncatedPairing M N = truncatedPairing M M.k_star for N ≥ k_star from structure DepthGradedFrobeniusModule (line 30), whose 'pairing : ℕ → R' is free and whose field 'vanish_above_kstar : ∀ k, k > k_star → pairing k = 0' assumes the truncation. No Hecke algebra, centre Z(A), GB-depth or Φ_q appears, so the .md's conjectured expansion tr_M(Φ_q(z_i)·T_w) = Σ_k ⟨φ_q^{(k)}(z_i), T_w⟩ is not encoded; any sequence with finite support inhabits the structure."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -378,6 +397,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5c3b41f86d9",
+          "ts": "b0c698f2647e",
+          "lean": "f400fe7230b8"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the 'Frobenius truncation theorem' is a finite-sum split of a sequence assumed to vanish, vacuously implied by its hypothesis",
+        "reviewed_at": "2026-12-11T16:27:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: given vanish_above_kstar, phi_q_frobenius_truncation (line 55) is Finset.sum_sdiff plus zero terms, true of any eventually-zero sequence in any ring; it neither states the conjecture nor the .md's 'Consequence (truncation)' about tr_M(Φ_q^{[≤k★]}(z_i)·T_w), because pairing is not tied to tr_M or Φ_q. The .md's admission that 'What is proved is weaker' (orthogonality of strata) is not what this Lean proves either."
       }
     ],
     "da-citation-misuse": [

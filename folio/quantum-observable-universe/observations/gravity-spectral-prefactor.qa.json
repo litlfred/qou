@@ -2328,6 +2328,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "deb74213b7a2",
+          "ts": "298ef4448190",
+          "lean": "70343dc77bba"
+        },
+        "result": "fail",
+        "notes": "Ref theorem is a definitional unfolding; the limit-ratio definition of G_q and 8G = Vol(B3) are absent. Disclosed.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gravity_spectral_prefactor (gravity-spectral-prefactor.lean:69) proves alpha = m_e * 8 * (alpha / (8 m_e)), the unfolding of tailSpectralRatio; tailSpectralRatio_eq_of_borromean gives the .md's conditional G_q = G when alpha = m_e*8*c. G_q as the limit of the deep-tower ratio is not defined and the octahedral volume is not encoded; the docstring discloses that nothing is derived."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2670,6 +2689,25 @@
         "reviewed_at": "2026-07-07T14:26:56.580100Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Reviewed and passes basic QA."
+      },
+      {
+        "field_hash": {
+          "md": "deb74213b7a2",
+          "ts": "298ef4448190",
+          "lean": "70343dc77bba"
+        },
+        "result": "warn",
+        "notes": "Ref theorem is a definitional unfolding; the limit-ratio definition of G_q and 8G = Vol(B3) are absent. Disclosed.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gravity_spectral_prefactor (gravity-spectral-prefactor.lean:69) proves alpha = m_e * 8 * (alpha / (8 m_e)), the unfolding of tailSpectralRatio; tailSpectralRatio_eq_of_borromean gives the .md's conditional G_q = G when alpha = m_e*8*c. G_q as the limit of the deep-tower ratio is not defined and the octahedral volume is not encoded; the docstring discloses that nothing is derived."
       }
     ],
     "da-citation-misuse": [

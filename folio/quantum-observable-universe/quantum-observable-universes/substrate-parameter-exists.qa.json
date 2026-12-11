@@ -1346,6 +1346,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "91bf6d97b087",
+          "ts": "f5c26eb60b22",
+          "lean": "f1e531bdd696"
+        },
+        "result": "pass",
+        "notes": "Hecke relation, q^2 ≠ 1, inverse Hecke relation, and the ordered-field clauses are all stated under the .md hypotheses.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AetherParameterAlgebra.aether_parameter_exists_statement (substrate-parameter-exists.lean:55) proves (T - q)(T + q⁻¹) = 0, q^2 ≠ 1 and the q⁻¹ Hecke relation for T⁻¹, and for any injective φ into an ordered field with 0 < φ q: q^k ≠ 1 for k ≠ 0 and exactly one of φ q, (φ q)⁻¹ exceeds 1, matching the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1617,6 +1636,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "91bf6d97b087",
+          "ts": "f5c26eb60b22",
+          "lean": "f1e531bdd696"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the quadratic relation, λ₊λ₋ = -1, λ₊ unit and c² ≠ id are hypotheses; conclusions include the archimedean clauses through an injective φ : R →+* K with φ q > 0.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.AetherParameterAlgebra.aether_parameter_exists_statement (substrate-parameter-exists.lean:55) proves (T - q)(T + q⁻¹) = 0, q^2 ≠ 1 and the q⁻¹ Hecke relation for T⁻¹, and for any injective φ into an ordered field with 0 < φ q: q^k ≠ 1 for k ≠ 0 and exactly one of φ q, (φ q)⁻¹ exceeds 1, matching the .md."
       }
     ],
     "da-citation-misuse": [

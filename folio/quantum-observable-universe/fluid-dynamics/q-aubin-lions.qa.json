@@ -1337,6 +1337,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8595bd075de4",
+          "ts": "42e0f2a23c7a",
+          "lean": "19ce3ad36b04"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a property of real sequences, not the compactness conjecture, and the class docstring still names Navier-Stokes where the .md now says Euler.",
+        "reviewed_at": "2026-12-11T16:31:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: any sequence q_n -> 1+ with gap 0 inhabits the class, so it encodes neither the solution family nor the limit equation; the drift between the Lean docstring (Navier-Stokes weak solution) and the .md (Euler, NS only for the Step 6 family) confirms the Lean does not track S(B)."
       }
     ],
     "da-citation-misuse": [
@@ -1611,6 +1630,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8595bd075de4",
+          "ts": "42e0f2a23c7a",
+          "lean": "19ce3ad36b04"
+        },
+        "result": "fail",
+        "notes": "Class constrains only scalar sequences (qSeq -> 1, a gap -> 0, two numbers); no field says a limit v* exists or solves any equation.",
+        "reviewed_at": "2026-12-11T16:31:03.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q-aubin-lions.lean class QAubinLions (qSeq) (convergenceGap) (energyLimit energyInitial singularDim) : Prop has fields qSeq_gt_one, qSeq_tendsto_one, converges (gap -> 0), energy_inequality, singularDim_le_one, all on free parameters, and the file's own example inhabits it with gap 0. The .md conjecture that {v_q} has a subsequence converging strongly in L^2(0,T; H) to a distributional solution of the Euler equation is not stated: nothing ties convergenceGap to v_q or the limit to Euler. Refutation examples show it is not vacuously unsatisfiable, but it is trivially satisfiable."
       }
     ],
     "proof-no-self-assuming-projection": [

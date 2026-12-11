@@ -93,6 +93,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "57854226e166",
+          "ts": "f2bf506934ee",
+          "lean": "f4c41f281fe3",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BorromeanMarkovTrace.lean"
+        },
+        "result": "fail",
+        "notes": "Ref decl rewrites its own definition: trM_borromean is defined as (4+h²−3h⁴−h⁶)/(h²+4), so tr_M(β_Bor) never appears; the braid-to-Jones step is cited (provedIn), only the downstream polynomial algebra is checked.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "borromean_markov_trace_closed_form (lean/BraidKnotOctonion/BorromeanMarkovTrace.lean:224) proves trM_borromean h = 1 + (−3h⁴−h⁶)/trM_borromean_den h, where trM_borromean h := trM_borromean_num h / trM_borromean_den h (:192) is the boxed formula by definition. The Markov trace of (σ₁⁻¹σ₂)³ on H_3(q) is not in the Lean; jones_to_trM_num checks the substitution from the cited Jones polynomial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -354,6 +374,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "57854226e166",
+          "ts": "f2bf506934ee",
+          "lean": "f4c41f281fe3",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BorromeanMarkovTrace.lean"
+        },
+        "result": "warn",
+        "notes": "Ref decl rewrites its own definition: trM_borromean is defined as (4+h²−3h⁴−h⁶)/(h²+4), so tr_M(β_Bor) never appears; the braid-to-Jones step is cited (provedIn), only the downstream polynomial algebra is checked.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "borromean_markov_trace_closed_form (lean/BraidKnotOctonion/BorromeanMarkovTrace.lean:224) proves trM_borromean h = 1 + (−3h⁴−h⁶)/trM_borromean_den h, where trM_borromean h := trM_borromean_num h / trM_borromean_den h (:192) is the boxed formula by definition. The Markov trace of (σ₁⁻¹σ₂)³ on H_3(q) is not in the Lean; jones_to_trM_num checks the substitution from the cited Jones polynomial."
       }
     ],
     "da-citation-misuse": [

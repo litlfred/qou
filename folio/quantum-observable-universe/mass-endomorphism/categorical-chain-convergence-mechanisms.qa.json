@@ -175,6 +175,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d004d4b4d009",
+          "ts": "7868b413e62b",
+          "lean": "ff48574414e9"
+        },
+        "result": "fail",
+        "notes": "Mechanism 1 Lean proves only the recursion of the bound, not |R_N| ≤ bound; Mechanism 2 uses a trivially inhabited class of real maps stab t = t·z, not trace factorisation for split pairs.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.categorical_chain_convergence_mechanisms (categorical-chain-convergence-mechanisms.lean:167) proves cKBound q (N+1) = ħ_q²·cKBound q N and stabIter q k (t₁t₂) = t₁t₂·z^k, where MarkovDisjointStabilisation (:105) is a class with free stab : ℝ → ℝ and stab_spec stab t = t·markovZ q. Neither the residual bound |R_N| ≤ ħ^{2(N+1)}/(1−ħ²) nor tr_M(K₁ ⊔ K₂) = tr_M(K₁)·tr_M(K₂) for split pairs is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -689,6 +708,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d004d4b4d009",
+          "ts": "7868b413e62b",
+          "lean": "ff48574414e9"
+        },
+        "result": "fail",
+        "notes": "Mechanism 1 Lean proves only the recursion of the bound, not |R_N| ≤ bound; Mechanism 2 uses a trivially inhabited class of real maps stab t = t·z, not trace factorisation for split pairs.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.categorical_chain_convergence_mechanisms (categorical-chain-convergence-mechanisms.lean:167) proves cKBound q (N+1) = ħ_q²·cKBound q N and stabIter q k (t₁t₂) = t₁t₂·z^k, where MarkovDisjointStabilisation (:105) is a class with free stab : ℝ → ℝ and stab_spec stab t = t·markovZ q. Neither the residual bound |R_N| ≤ ħ^{2(N+1)}/(1−ħ²) nor tr_M(K₁ ⊔ K₂) = tr_M(K₁)·tr_M(K₂) for split pairs is stated."
       }
     ],
     "da-citation-misuse": [

@@ -1348,6 +1348,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6e6d565451e5",
+          "ts": "3119629ba5a3",
+          "lean": "1a2a3e6e6dce"
+        },
+        "result": "warn",
+        "notes": "Module model: given Y ≃ Dual X, every pairing g is represented by star with e(star β) α = g α β; the categorical snake-duality form is not stated.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CategoricalHodgeStar.exists_of_duality (categorical-hodge-star-exists.lean:51) takes e : Y ≃ₗ[R] Module.Dual R X and g : X →ₗ X →ₗ R and proves ∃ star : X →ₗ Y, ∀ α β, e (star β) α = g α β. The .md asks for ⋆ : Ω^k → Ω^{n-k} as a morphism of C from a coevaluation satisfying the snake identities."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1668,6 +1687,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6e6d565451e5",
+          "ts": "3119629ba5a3",
+          "lean": "1a2a3e6e6dce"
+        },
+        "result": "warn",
+        "notes": "Partial: the Lean is the R-module reading of hypotheses 1–2 (duality as Y ≃ X^∨), not a morphism in C; the block's notes describe an older declaration.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CategoricalHodgeStar.exists_of_duality (categorical-hodge-star-exists.lean:51) takes e : Y ≃ₗ[R] Module.Dual R X and g : X →ₗ X →ₗ R and proves ∃ star : X →ₗ Y, ∀ α β, e (star β) α = g α β. The .md asks for ⋆ : Ω^k → Ω^{n-k} as a morphism of C from a coevaluation satisfying the snake identities."
       }
     ],
     "da-citation-misuse": [

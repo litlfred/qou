@@ -1351,6 +1351,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d9d83a7eba9b",
+          "ts": "7d1b6b6fb618",
+          "lean": "2af107fc5883"
+        },
+        "result": "pass",
+        "notes": "Lean states all three conclusions under the .md's faithfulness hypothesis.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_holds (qou-exists-axiom-1.lean:52) assumes hf : h(a * star a) = 0 → a = 0 and concludes trivial left radical, (truncPairing h W).Nondegenerate for star-closed W, and an equivalence e : W ≃ₗ Module.Dual K W with e a b = h(a*b) for finite-dimensional star-closed W, exactly the .md statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1671,6 +1690,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d9d83a7eba9b",
+          "ts": "7d1b6b6fb618",
+          "lean": "2af107fc5883"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: trivial left radical, nondegeneracy on *-closed W, and W ≃ W^* with e a b = h(ab) on finite-dimensional *-closed W are all stated.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_holds (qou-exists-axiom-1.lean:52) assumes hf : h(a * star a) = 0 → a = 0 and concludes trivial left radical, (truncPairing h W).Nondegenerate for star-closed W, and an equivalence e : W ≃ₗ Module.Dual K W with e a b = h(a*b) for finite-dimensional star-closed W, exactly the .md statement."
       }
     ],
     "da-citation-misuse": [

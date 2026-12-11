@@ -1316,6 +1316,25 @@
         "reviewed_at": "2026-07-07T14:26:56.496760Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Reviewed and passes basic QA."
+      },
+      {
+        "field_hash": {
+          "md": "22df4bb2535a",
+          "ts": "d11538a5f6ea",
+          "lean": "cd64102bb4a0"
+        },
+        "result": "fail",
+        "notes": "Depth is free class data; the conjecture class is inhabited by any tower with depth 90.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tower_depth_m_e_to_v_is_ninety (n-v-tower-depth-ninety.lean:32) projects TowerDepthNinetyConjecture.is_ninety over a BraneTower whose depth : C -> C -> N is free; the bridge version (NVTowerDepthNinetyBridge.lean:124) assumes a 5-step chain of depth 18 per step. No operational brane-tower depth is defined, so the .md's 90 is assumed rather than stated about a defined object."
       }
     ],
     "da-citation-misuse": [
@@ -1616,6 +1635,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22df4bb2535a",
+          "ts": "d11538a5f6ea",
+          "lean": "cd64102bb4a0"
+        },
+        "result": "fail",
+        "notes": "Depth is free class data; the conjecture class is inhabited by any tower with depth 90.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "tower_depth_m_e_to_v_is_ninety (n-v-tower-depth-ninety.lean:32) projects TowerDepthNinetyConjecture.is_ninety over a BraneTower whose depth : C -> C -> N is free; the bridge version (NVTowerDepthNinetyBridge.lean:124) assumes a 5-step chain of depth 18 per step. No operational brane-tower depth is defined, so the .md's 90 is assumed rather than stated about a defined object."
       }
     ],
     "proof-no-self-assuming-projection": [

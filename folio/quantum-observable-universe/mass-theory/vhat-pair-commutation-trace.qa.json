@@ -1380,6 +1380,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01c5ba378913",
+          "ts": "191e986303e0",
+          "lean": "f11829d71b5b"
+        },
+        "result": "pass",
+        "notes": "Commutation and trace identities stated for V = z a + b in a commutative ring with a normalised linear trace; the claim is elementary and Lean matches it.",
+        "reviewed_at": "2026-12-11T16:46:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref resolves to vhat_pair_commutation_trace (lean/QOU/MassTheory/Backing/VhatPairCommutationTrace.lean:23): for any R-linear tr : H → R with tr 1 = 1 and V_i = z a_i + b_i, V_j = z a_j + b_j, V_i V_j = V_j V_i, tr((V_i V_j)•1) = V_i V_j, and tr((V_i V_j)•1) = tr((V_j V_i)•1). The .md lemma is exactly this; the sibling .lean holds a weaker mul_comm version under a different name."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1795,6 +1814,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01c5ba378913",
+          "ts": "191e986303e0",
+          "lean": "f11829d71b5b"
+        },
+        "result": "pass",
+        "notes": "Objection that the lemma is trivial applies equally to the .md; Lean states what the .md says.",
+        "reviewed_at": "2026-12-11T16:46:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is mul_comm plus linearity. Rebutted: the .md claims precisely that scalar traced volumes commute and that tr_M of the scalar is the scalar, and the referenced decl (lean/QOU/MassTheory/Backing/VhatPairCommutationTrace.lean:23-34) proves both; triviality of the claim is not a divergence."
       }
     ],
     "da-citation-misuse": [

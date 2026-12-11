@@ -1349,6 +1349,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61ea419e46f5",
+          "ts": "361472209d71",
+          "lean": "467cd27448b6"
+        },
+        "result": "fail",
+        "notes": "Lean ref still names QHeatEquation.exists_solution, which inhabits a record with free dt_u, dq_u fields by the all-zero triple; no Δ_q, no initial datum u_0, no power series. It is a fake version of the existence claim.",
+        "reviewed_at": "2026-12-11T16:57:56.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QHeatEquation.exists_solution (q-heat-equation-exists.lean:24) proves Nonempty (QHeatEquation S) with u, dt_u, dq_u := 0; QHeatEquation (Core/QAnalysis.lean:45) has dt_u and dq_u as free fields tied only by evolves : dt_u = -dq_u. The .md claims u(t) = Σ (-t)^n/n! Δ_q^n u_0 satisfies u(0) = u_0 and ∂_t u = -Δ_q u for every u_0."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1620,6 +1639,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61ea419e46f5",
+          "ts": "361472209d71",
+          "lean": "467cd27448b6"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is vacuous (zero witness of an unconstrained record) and remains the lean ref, while S(B)'s formal-exponential solution for arbitrary u_0 has no Lean statement.",
+        "reviewed_at": "2026-12-11T16:57:56.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) is the classical formal solution exp(-tΔ_q)u_0; L(B) (q-heat-equation-exists.lean:24) never mentions Δ_q or u_0 and is satisfied by zeros. The .ts status note itself calls the Lean vacuous yet keeps it as lean.ref, so the encoding fakes the claim rather than stating it."
       }
     ],
     "da-citation-misuse": [

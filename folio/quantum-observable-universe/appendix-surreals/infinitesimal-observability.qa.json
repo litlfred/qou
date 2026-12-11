@@ -83,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b6045093b82",
+          "ts": "847f0f7225f6",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Opaque carrier: observability is an opaque scalar on K; no Hom(1, Ad(A)) or lifting.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class InfinitesimalObservability (lean/QOU/Observations/Conjectures.lean:147): ∃ SQ : QOU_Surreal K (= K), QOU_ObservabilityNorm SQ ≠ 0 ∧ IsInfinitesimal (QOU_ObservabilityNorm SQ), QOU_ObservabilityNorm opaque (:104). The .md conjectures dim_No Hom(1, Ad(A)) ≤ ε, St(ξ) = 0 and a lift over a given archimedean QOU with non-trivial ξ."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -344,6 +364,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b6045093b82",
+          "ts": "847f0f7225f6",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean statement is about an opaque scalar, not observability of A.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: nothing about A, Ad(A), hom-spaces or a lift over an archimedean QOU appears in the class; the content is carried by an opaque function. Objection survives."
       }
     ],
     "da-citation-misuse": [

@@ -1416,6 +1416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a67dff4728b",
+          "ts": "b64f556b9745",
+          "lean": "bb936c3dbbec"
+        },
+        "result": "pass",
+        "notes": "Library Lean derives the fixed-depth recurrence from Mathlib's Cayley-Hamilton for any endomorphism of a free finite module and any linear functional, with n-independent kernel and depth = rank, as the .md states.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem prolonged_periods_fixed_depth (lean/QOU/MassTheory/Backing/ProlongedPeriodsFixedDepth.lean) : for M : End R V, V free and finite, phi : V ->l R, v0, phi(M^(n + finrank) v0) = sum_{j < finrank} kernel M j * phi(M^(n+j) v0), with exists_fixed_depth proved from LinearMap.aeval_self_charpoly. This is the .md's existence half unweakened (d = rank V); the identification half is explicitly left open by the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1712,6 +1731,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a67dff4728b",
+          "ts": "b64f556b9745",
+          "lean": "bb936c3dbbec"
+        },
+        "result": "pass",
+        "notes": "Library Lean derives the fixed-depth recurrence from Mathlib's Cayley-Hamilton for any endomorphism of a free finite module and any linear functional, with n-independent kernel and depth = rank, as the .md states.",
+        "reviewed_at": "2026-12-11T16:38:35.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem prolonged_periods_fixed_depth (lean/QOU/MassTheory/Backing/ProlongedPeriodsFixedDepth.lean) : for M : End R V, V free and finite, phi : V ->l R, v0, phi(M^(n + finrank) v0) = sum_{j < finrank} kernel M j * phi(M^(n+j) v0), with exists_fixed_depth proved from LinearMap.aeval_self_charpoly. This is the .md's existence half unweakened (d = rank V); the identification half is explicitly left open by the .md."
       }
     ],
     "da-citation-misuse": [

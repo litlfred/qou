@@ -175,6 +175,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d036671c06fe",
+          "ts": "36497789c14c",
+          "lean": "765ca2ecba65"
+        },
+        "result": "pass",
+        "notes": "Lean derives the block trace decomposition from the cited branching rule (block-diagonal action of β₁, β₂) supplied as hypotheses; LR multiplicities and the corollary's Frobenius-norm identity are not formalised.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassEndomorphism.branch_trace_of_branching (hecke-branching-trace-decomposition.lean:194) assumes M₁ = ⊕ ρ_μ⊗1 and M₂ = ⊕ 1⊗ρ_ν in the branched basis and proves tr(M₁ M_I M₂) = Σ_p tr(blockDiag' M_I p · (ρ_μ p ⊗ ρ_ν p)), the .md's displayed decomposition with A(I) the diagonal blocks. The branching rule itself (halverson_ram_1998 Thm 2.4) is cited, not proved."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -689,6 +708,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d036671c06fe",
+          "ts": "36497789c14c",
+          "lean": "765ca2ecba65"
+        },
+        "result": "warn",
+        "notes": "Lean derives the block trace decomposition from the cited branching rule (block-diagonal action of β₁, β₂) supplied as hypotheses; LR multiplicities and the corollary's Frobenius-norm identity are not formalised.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassEndomorphism.branch_trace_of_branching (hecke-branching-trace-decomposition.lean:194) assumes M₁ = ⊕ ρ_μ⊗1 and M₂ = ⊕ 1⊗ρ_ν in the branched basis and proves tr(M₁ M_I M₂) = Σ_p tr(blockDiag' M_I p · (ρ_μ p ⊗ ρ_ν p)), the .md's displayed decomposition with A(I) the diagonal blocks. The branching rule itself (halverson_ram_1998 Thm 2.4) is cited, not proved."
       }
     ],
     "da-citation-misuse": [

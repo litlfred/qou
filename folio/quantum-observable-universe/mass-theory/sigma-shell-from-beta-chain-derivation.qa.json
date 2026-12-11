@@ -103,6 +103,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c8b8f11f720",
+          "ts": "c3f293e636f9",
+          "lean": "19b943fe59a6"
+        },
+        "result": "fail",
+        "notes": "Conjecture class quantifies the identity over every free data tuple, so it is uninhabitable (y_target=1, rest 0 gives 1=0); staircase/Hecke link not encoded.",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SigmaShellFromBetaChainDerivation K (sigma-shell-from-beta-chain-derivation.lean:75) has identity : ∀ data : SigmaShellAtMagic K, data.y_target = data.C_lambda * data.y_lambda * data.abs_chi / data.abs_tr_M, where SigmaShellAtMagic (:~48) is a structure of six free fields, so the class is false over every field. The .md conjecture about the staircase partition of 3·A_magic and the Hecke word B_K is not encoded; the genuine theorem sigma_shell_staircase_vanishes_conventionD (:89) concerns the A_magic=2 vanishing remark."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -364,6 +383,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c8b8f11f720",
+          "ts": "c3f293e636f9",
+          "lean": "19b943fe59a6"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the carrier is empty, so it states no conjecture; only the vanishing side-remark is formalised.",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is an uninhabitable class (identity over all free tuples, sigma-shell-from-beta-chain-derivation.lean:75-78), so every consequence is vacuous and it does not express the closed form for the specific λ_shell and B_K. It survives; the Ocneanu-weight vanishing theorem (:89) supports the .md's 'evaluates to zero at A_magic = 2' remark but not the conjecture."
       }
     ],
     "da-citation-misuse": [

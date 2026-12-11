@@ -169,6 +169,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3d33d6182ce",
+          "ts": "f190e833c504",
+          "lean": "5b3b548fdaf8"
+        },
+        "result": "pass",
+        "notes": "H1 and H2 are hypotheses of the .md and of the Lean; the conclusion is the subgroup equality.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.ChartSwap.eqReeb (reeb-u1-chart-swap.lean:70) takes d : ChartSwapReebData G with fields chartSwap = torusT (H1) and reebFlow = torusT (H2) and proves d.chartSwap = d.reebFlow, exactly the .md implication."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1566,6 +1585,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c3d33d6182ce",
+          "ts": "f190e833c504",
+          "lean": "5b3b548fdaf8"
+        },
+        "result": "pass",
+        "notes": "Objection (hypotheses packed in a structure) rebutted: the .md itself assumes (H1) and (H2) and concludes the equality by transitivity; the fields are the .md hypotheses, not the conclusion.",
+        "reviewed_at": "2026-12-11T17:00:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.ChartSwap.eqReeb (reeb-u1-chart-swap.lean:70) takes d : ChartSwapReebData G with fields chartSwap = torusT (H1) and reebFlow = torusT (H2) and proves d.chartSwap = d.reebFlow, exactly the .md implication."
       }
     ],
     "da-citation-misuse": [

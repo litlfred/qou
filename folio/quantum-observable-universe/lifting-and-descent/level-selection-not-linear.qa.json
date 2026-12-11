@@ -944,7 +944,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1719,6 +1719,50 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New Backing theorem: for any w with (1/30) sqrt2^k <= w k for k >= 3 (the statement's hypothesis, proved for w_std in the tower-geometric-lower-bound block), extensive binding for A >= 1 is contradictory, the bond-count rule likewise, and any selected level k >= 3 with w k <= M A has k <= log_sqrt2((M/c) A). Old ref took the tower bound as a Prop class."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "b4b0650e9bcb",
+          "ts": "39d9b0d4c3f9",
+          "lean": "369db41ebe01",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/Backing/LevelSelectionNotLinear.lean"
+        },
+        "result": "pass",
+        "notes": "Lean takes the tower bound c r^k ≤ w(k) as an explicit hypothesis (as the .md does) and proves the contradiction, bond-count case and logarithmic bound.",
+        "reviewed_at": "2026-12-11T16:41:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "level_selection_not_linear_sqrt2 (lean/QOU/Transcendental/MassTheory/Backing/LevelSelectionNotLinear.lean:23) assumes (1/30)·√2^k ≤ w k for k ≥ 3 and proves: extensive binding w A ≤ M·A for all A ≥ 1 gives False, the bond-count rule likewise, and k ≤ log_√2((M/c)A). This is the .md statement with the same constants; no Prop class carrier."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "b4b0650e9bcb",
+          "ts": "39d9b0d4c3f9",
+          "lean": "369db41ebe01",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/Backing/LevelSelectionNotLinear.lean"
+        },
+        "result": "pass",
+        "notes": "Lean takes the tower bound c r^k ≤ w(k) as an explicit hypothesis (as the .md does) and proves the contradiction, bond-count case and logarithmic bound.",
+        "reviewed_at": "2026-12-11T16:41:00.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "level_selection_not_linear_sqrt2 (lean/QOU/Transcendental/MassTheory/Backing/LevelSelectionNotLinear.lean:23) assumes (1/30)·√2^k ≤ w k for k ≥ 3 and proves: extensive binding w A ≤ M·A for all A ≥ 1 gives False, the bond-count rule likewise, and k ≤ log_√2((M/c)A). This is the .md statement with the same constants; no Prop class carrier."
       }
     ]
   },

@@ -634,6 +634,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63142b8d104a",
+          "ts": "22ae8ded8568",
+          "lean": "ba22696f4b42"
+        },
+        "result": "pass",
+        "notes": "Boxed first integral H_{n+1} = H_n and H_n = H_0 stated over any CommRing under the depth-2 recurrence; fork consequence also formalised.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "sl2Invariant (sl2-period-conserved-quantity.lean:44) is a(n+1)^2 - τ a(n+1) a(n) + a(n)^2; sl2Invariant_succ (:51) proves H_{n+1} = H_n from a(n+2) = τ a(n+1) - a(n) and sl2Invariant_eq_zeroth (:63) proves H_n = H_0, exactly the boxed claim; sl2_geometric_growth_bound and no_sl2_recurrence_of_supergeometric cover the conditional fork consequence."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1023,6 +1042,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63142b8d104a",
+          "ts": "22ae8ded8568",
+          "lean": "ba22696f4b42"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: the invariant is computed from the recurrence, and the growth fork is proved, not asserted.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: Lean never mentions SW periods or det B = 1. Rebutted: the .md's boxed claim is about any sequence satisfying the recurrence, which sl2Invariant_eq_zeroth (sl2-period-conserved-quantity.lean:63) proves by induction; the factorial-growth consequence is the theorem no_sl2_recurrence_of_supergeometric, conditional on super-geometric growth as in the .md."
       }
     ],
     "da-citation-misuse": [

@@ -1669,6 +1669,50 @@
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.AlphaClusterActivationGate.alpha_cluster_activation_gate bundles all four parts: unit linking gives Delta = 1 and ZMod Delta subsingleton; Delta = 0 iff all linkings vanish, then ZMod Delta = Z; over any commutative ring without 2-torsion both equivariant maps sign -> R^3 and R^3 -> sign are zero; m*0*q = 0. Milnor's well-definedness mod Delta is cited, as in the proof. The old ref covered part (2) only."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "f99829dbdc80",
+          "ts": "bb524063a937",
+          "lean": "37d334e20752",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/AlphaClusterActivationGate.lean"
+        },
+        "result": "pass",
+        "notes": "All four parts stated as in the .md (gcd indeterminacy, Subsingleton ZMod 1, Δ=0 iff all linkings vanish, both sign-rep obstructions over 2-torsion-free rings, m·0·q = 0); Milnor well-definedness cited as in the .md",
+        "reviewed_at": "2026-12-11T16:36:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_cluster_activation_gate (lean/QOU/MassTheory/Backing/AlphaClusterActivationGate.lean:67) conjoins (1) a unit |ℓ_ij| gives indeterminacy = 1 and Subsingleton (ZMod 1); (2) 'indeterminacy l12 l13 l23 = 0 ↔ l12 = 0 ∧ l13 = 0 ∧ l23 = 0' and ZMod 0 = ℤ; (3) for every CommRing S with x + x = 0 → x = 0, every Σ_3-equivariant S-linear map sign → S^3 and S^3 → sign is 0; (4) '∀ (S) [CommRing S] (m q : S), m * 0 * q = 0'. indeterminacy is the gcd (MilnorIndeterminacyGate.lean:56). Part (4) is trivial, but so is the .md's part (4)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "f99829dbdc80",
+          "ts": "bb524063a937",
+          "lean": "37d334e20752",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/AlphaClusterActivationGate.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (part 4 is m·0·q = 0, vacuous) rebutted: the .md's part (4) is exactly that annihilation; parts (1)-(3) are genuine and the selection-rule reading is prose",
+        "reviewed_at": "2026-12-11T16:36:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: part (4) of the ref is ring arithmetic and the 'topological selection rule' is not formalised. Rebutted by the block's text: (4) says only that m_e·Vol·q vanishes when Vol = 0, and the CAL-3 companion is declared 'a conditional result … not part of this proposition's proved content'; parts (1)-(3) are proved from the gcd and Σ_3-equivariance (equivariant_linearMap_eq_zero, equivariant_to_sign_eq_zero)."
+      }
     ]
   },
   "source_hashes": {

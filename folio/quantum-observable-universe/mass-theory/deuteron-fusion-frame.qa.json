@@ -1796,6 +1796,48 @@
         "severity": "major",
         "evidence": "New deuteron_fusion_frame over any CommRing with v*w=1 (w=v^-1) and z*[2]_v=1: proves [2]^2=[3]+1, 1+[2]^2=5+(v-w)^2, g^2(1+z^2)=z^2 -> g^2(1+[2]^2)=1, and det(1+gM)=0 <-> g^2(1+[2]^2)=1. Old ref covered item 1 only."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "78c2e267a48f",
+          "ts": "7db848de97e0",
+          "lean": "2daa18af475e"
+        },
+        "result": "pass",
+        "notes": "Lean proves the fusion identity, the classical-5 identity, criticality and the det(1 + gM) = 0 equivalence ring-first with w = v⁻¹ and z [2]_v = 1",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "deuteron_fusion_frame (lean/QOU/MassTheory/Backing/DeuteronFusionFrame.lean:25) proves, over any CommRing with v w = 1 and z (v + w) = 1: (v+w)^2 = (v^2+1+w^2) + 1, 1 + (v+w)^2 = 5 + (v-w)^2, g^2(1+z^2) = z^2 -> g^2(1+(v+w)^2) = 1, and det(1 + g [[1, v+w],[v+w, -1]]) = 0 iff g^2(1+(v+w)^2) = 1. These are the .md's three identities with [2]_v = v + v⁻¹ and z = [2]_v⁻¹, unweakened."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "78c2e267a48f",
+          "ts": "7db848de97e0",
+          "lean": "2daa18af475e"
+        },
+        "result": "pass",
+        "notes": "Lean proves the fusion identity, the classical-5 identity, criticality and the det(1 + gM) = 0 equivalence ring-first with w = v⁻¹ and z [2]_v = 1",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "deuteron_fusion_frame (lean/QOU/MassTheory/Backing/DeuteronFusionFrame.lean:25) proves, over any CommRing with v w = 1 and z (v + w) = 1: (v+w)^2 = (v^2+1+w^2) + 1, 1 + (v+w)^2 = 5 + (v-w)^2, g^2(1+z^2) = z^2 -> g^2(1+(v+w)^2) = 1, and det(1 + g [[1, v+w],[v+w, -1]]) = 0 iff g^2(1+(v+w)^2) = 1. These are the .md's three identities with [2]_v = v + v⁻¹ and z = [2]_v⁻¹, unweakened."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:06:36.967Z",

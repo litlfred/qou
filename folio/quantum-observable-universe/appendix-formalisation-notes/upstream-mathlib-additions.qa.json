@@ -1330,6 +1330,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36465ff4f814",
+          "ts": "5d4cea8a84f2",
+          "lean": "676d3dbd23e0"
+        },
+        "result": "pass",
+        "notes": "Lean bundles the three unconditional additions over concrete tsum definitions.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "upstream_mathlib_additions (upstream-mathlib-additions.lean:383), no hypotheses: complexLiTwo 0 = 0 and summability on ‖z‖ ≤ 1 (complexLiTwo is the tsum Σ z^(k+1)/(k+1)^2, :47), blochWigner 0 = 0 and D(e^{iθ}) = Cl_2 θ, Cl_2(−θ) = −Cl_2 θ, plus periodicity/reflection. Matches (A)-(C) of the .md, which also says (C) is unconditional."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1655,6 +1674,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36465ff4f814",
+          "ts": "5d4cea8a84f2",
+          "lean": "676d3dbd23e0"
+        },
+        "result": "pass",
+        "notes": "Objection (definitions are stand-ins) rebutted: complexLiTwo and blochWigner are concrete Mathlib-built definitions, and the theorem has no hypotheses.",
+        "reviewed_at": "2026-12-11T16:34:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: complexLiTwo might be a placeholder. It is the explicit tsum (upstream-mathlib-additions.lean:47) and blochWigner is built from it with Complex.log/arg (:65); upstream_mathlib_additions (:383) proves the .md items with no hypotheses. Rebutted."
       }
     ],
     "da-citation-misuse": [

@@ -791,7 +791,7 @@
           "in_degree": 0,
           "cone_size": 13,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 730,
           "edge_span_mean": 730,
           "worst_target": ""
@@ -1380,6 +1380,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "9ae732e6c325",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Only the four self-conjugate rows are proved; the all-partitions n<=7 claim is absent and the [3,1,1] pair/triple characters are defined as their claimed values.",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "symbolic_character_table (lean/BraidKnotOctonion/symbolic_character_table.lean:95) proves sigmaOneCharacter (shapeOf λ) q h = c_λ h for λ in the four-element SelfConjugatePartition type with c = 1, 3, 8, 10, a genuine seminormal computation. The .md's main claim (for every λ ⊢ n ≤ 7, χ_λ(σ) = c_λ h with c_λ ∈ Q(q^2)) is not stated, and chi311_adjacentPair, chi311_farPair, chi311_triple (:121-129) are defs equal to h^2, h^2-2, -h, not computed characters."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1843,6 +1863,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "9ae732e6c325",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean covers four table rows; the general statement and pair characters are not formalised, undisclosed in the .md.",
+        "reviewed_at": "2026-12-11T16:41:41.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is much narrower than S(B) and fakes the pair characters. It survives: only the self-conjugate σ1 factorisation is proved (symbolic_character_table.lean:95); the pair/triple values are definitions whose only theorems (:131-145) relate the defs to each other."
       }
     ],
     "expo-milnor-clarity": [

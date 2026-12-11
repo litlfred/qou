@@ -1156,6 +1156,26 @@
         "notes": "Conjectured block 'Type-B folding forces matter/antimatter to be created in conjugate-operator pairs' has no Lean sibling, representing a minor structural gap.",
         "severity": "minor",
         "evidence": "Conjectured block 'Type-B folding forces matter/antimatter to be created in conjugate-operator pairs' has no Lean sibling, representing a minor structural gap."
+      },
+      {
+        "field_hash": {
+          "md": "b0310b994654",
+          "ts": "040ce050d8b1",
+          "lean": "df1776b76e79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/SymmetricCrystalPairProduction.lean"
+        },
+        "result": "fail",
+        "notes": "Class inhabited by barInvolution := id; Type-B folding and pair production not stated.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SymmetricCrystalPairProduction (SymmetricCrystalPairProduction.lean:39) has a free barInvolution with bar_involutive and bar_invariant; def canonical sets barInvolution T := T and discharges both by rfl. Nothing sends q -> q^-1, and the .md's paired-operator transition v0 -> v_- u v_+ with bar-conjugate descendants is stated by no field."
       }
     ],
     "da-citation-misuse": [
@@ -1352,6 +1372,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b0310b994654",
+          "ts": "040ce050d8b1",
+          "lean": "df1776b76e79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/SymmetricCrystalPairProduction.lean"
+        },
+        "result": "fail",
+        "notes": "Class inhabited by barInvolution := id; Type-B folding and pair production not stated.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SymmetricCrystalPairProduction (SymmetricCrystalPairProduction.lean:39) has a free barInvolution with bar_involutive and bar_invariant; def canonical sets barInvolution T := T and discharges both by rfl. Nothing sends q -> q^-1, and the .md's paired-operator transition v0 -> v_- u v_+ with bar-conjugate descendants is stated by no field."
       }
     ],
     "proof-no-self-assuming-projection": [

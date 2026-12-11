@@ -1310,6 +1310,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "900918863bde",
+          "ts": "441ba61a6754",
+          "lean": "49e84146e3ea"
+        },
+        "result": "warn",
+        "notes": "Honest conditional: (C) and (B) are the class fields and the conclusion is derived (not projected); but all objects are uninterpreted reals, so it is a generic factor-out lemma; the residue form is cited, not encoded",
+        "reviewed_at": "2026-12-11T16:45:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_closure_conditional (binding-closure-conditional.lean:61) proves 'H.total = H.m_e * ∑ n ∈ Finset.range H.maxOrder, H.swPeriod n' from class BindingClosureInput (line 41) fields 'body_is_series : total = ∑ bodyTerm n' (C) and 'term_id : ∀ n, bodyTerm n = m_e * swPeriod n' (B). This matches the .md's first equality under (C),(B); but total, bodyTerm, swPeriod are free ℝ-values not tied to B(K) of a braid or to a_D^{(n)}, and the second equality (2πi Σ Res_p λ_SW^{(n)}) is only cited to prop:sw-period-residue-sum."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1620,6 +1639,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "900918863bde",
+          "ts": "441ba61a6754",
+          "lean": "49e84146e3ea"
+        },
+        "result": "warn",
+        "notes": "Partial: conditional derivation is genuine and matches the narrative, but with uninterpreted carriers it holds for any numbers; disclosed as conditional",
+        "reviewed_at": "2026-12-11T16:45:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: since BindingClosureInput is inhabited by any reals satisfying two linear equations, L(B) is the identity Σ m_e x_n = m_e Σ x_n, not a statement about binding. Partly rebutted: the .md is explicitly 'Conditional on the inputs (C) and (B)', and its conclusion is exactly substitution and factoring, which is what the Lean derives (rw body_is_series, Finset.mul_sum). The surviving gap is that the objects are not the braid binding or the SW periods."
       }
     ],
     "da-citation-misuse": [

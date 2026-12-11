@@ -1228,6 +1228,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8cd4389ce89",
+          "ts": "7eab2387c11f",
+          "lean": "40dc5640c1e9"
+        },
+        "result": "fail",
+        "notes": "Conclusion ∃ ce, ce.genus = 4 is closed by choosing genus := 4; 'genus 4 is forced' and 'exactly these six' not stated",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cohomological_embedding (cohomological-embedding.lean:109) states only ∃ ce : CohomologicalEmbedding, ce.genus = 4, proved by building ce with genus := 4, genus_eq := rfl. Item (iv) (T_{2,3}, T_{2,9} embeddable and T_{2,11} not ⇒ g = 4, exactly six knots) is not derived; only rank ≤ 4 (iii) via TorusEvaluationBlockRank and t211_not_embeddable (:132) carry content."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1489,6 +1508,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8cd4389ce89",
+          "ts": "7eab2387c11f",
+          "lean": "40dc5640c1e9"
+        },
+        "result": "fail",
+        "notes": "Objection survives: (iv) forcing is a self-chosen witness; undisclosed",
+        "reviewed_at": "2026-12-11T16:27:10.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the existential in cohomological_embedding (:109) is satisfied by picking the answer, and no theorem takes the three embeddability hypotheses of (iv) to g = 4 or proves exhaustiveness of the six knots. The authorNotes discuss only the corrected item (iii)."
       }
     ],
     "da-citation-misuse": [

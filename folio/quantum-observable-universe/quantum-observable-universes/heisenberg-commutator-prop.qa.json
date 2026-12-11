@@ -1389,6 +1389,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a280aa62f05",
+          "ts": "217f33f76bf9",
+          "lean": "2cb9d99a4b71"
+        },
+        "result": "pass",
+        "notes": "Lean proves P̂X̂ - q⁻¹X̂P̂ = Jħ_q·Id as R-linear operators on R[x] with X̂ = x·, P̂ = J·D_u (exact divided u-difference), plus the u-form and both endpoint corollaries; matches the .md.",
+        "reviewed_at": "2026-12-11T16:53:46.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qHeisenberg_relation (heisenberg-commutator-prop.lean:176) proves momOp J q⁻¹ ∘ₗ posOp - q⁻¹ • (posOp ∘ₗ momOp J q⁻¹) = (J * hbarQ q) • id, via qHeisenberg_relation_inv for every u ∈ R; jacksonStep is the divided difference with X * D_u f = f - f(ux) (X_mul_jacksonStep). qHeisenberg_classical and qHeisenberg_maximal give items 1-2."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1660,6 +1679,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a280aa62f05",
+          "ts": "217f33f76bf9",
+          "lean": "2cb9d99a4b71"
+        },
+        "result": "pass",
+        "notes": "Objection that ℙ¹(ℂ) is replaced by R[x] is pre-empted: the .md explicitly models the fibre coordinate ring by R[x], which is what L(B) uses.",
+        "reviewed_at": "2026-12-11T16:53:46.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: a q-commutator identity could be proved for a fake operator; here D_u is defined as polynomial division by X of f - f(ux) and shown exact, so L(B) (heisenberg-commutator-prop.lean:176) is the .md's operator identity with no extra hypotheses."
       }
     ],
     "da-citation-misuse": [

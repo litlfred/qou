@@ -1279,6 +1279,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22f259f46d9a",
+          "ts": "4c8e44134a19",
+          "lean": "74a3ca3fb1f1"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: tabulated, q-independent Phi_signal with the magic set as input.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "magic_numbers_from_q (MassTheory/MagicNumbersFromQ.lean:230) proves delta2_Phi 10 Z q_zero > 0 for Z in {8,20,28} from a tabulated Phi_signal that ignores q and is non-zero only at those Z, as the file's own scope section proves. The Hoefsmit-character construction of Phi(Z) in the .md is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1613,6 +1632,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22f259f46d9a",
+          "ts": "4c8e44134a19",
+          "lean": "74a3ca3fb1f1"
+        },
+        "result": "fail",
+        "notes": "Fake numeric wrapper: tabulated, q-independent Phi_signal with the magic set as input.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "magic_numbers_from_q (MassTheory/MagicNumbersFromQ.lean:230) proves delta2_Phi 10 Z q_zero > 0 for Z in {8,20,28} from a tabulated Phi_signal that ignores q and is non-zero only at those Z, as the file's own scope section proves. The Hoefsmit-character construction of Phi(Z) in the .md is not formalised."
       }
     ],
     "da-citation-misuse": [

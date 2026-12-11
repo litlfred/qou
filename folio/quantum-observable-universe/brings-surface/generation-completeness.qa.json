@@ -131,6 +131,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0c200f1a6bf",
+          "ts": "3ecbfc1dd567",
+          "lean": "8805243360d2"
+        },
+        "result": "fail",
+        "notes": "Reachability derived from a GenerationScheme field crossing_descent that assumes the needed descent",
+        "reviewed_at": "2026-12-11T16:28:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "generation_completeness (generation-completeness.lean:178) proves Reachable S k for isEmbeddable S k over an abstract GenerationScheme whose field crossing_descent posits that every nontrivial embeddable k has a complexity-decreasing crossing change; the model instance (:198) is ℕ. The .md claim about actual knots and Skein crossing changes is assumed through that field, not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -392,6 +411,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0c200f1a6bf",
+          "ts": "3ecbfc1dd567",
+          "lean": "8805243360d2"
+        },
+        "result": "warn",
+        "notes": "Objection survives (descent assumed) but the caveat discloses it",
+        "reviewed_at": "2026-12-11T16:28:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) (:178) is an induction on an assumed descent property; the caveat states that the descent of Skein crossing changes on actual knots is not formalised."
       }
     ],
     "da-citation-misuse": [

@@ -1225,6 +1225,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "26cfe349bfd4",
+          "ts": "50666c9a8b76",
+          "lean": "eafda7622365"
+        },
+        "result": "warn",
+        "notes": "Genuine iff, non-vacuous, but 'embeds in Sigma_4' is replaced by the definition genus <= 4.",
+        "reviewed_at": "2026-12-11T16:20:47.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "torus-embeddable-complete.lean:93 theorem torus_embeddable_iff (hm : 2 <= m) (hmn : m < n) (hcop : Nat.Coprime m n) : torusKnotEmbeddable m n <-> (m, n) in embeddablePairs, proved by interval_cases; binders match the .md (gcd=1, 1<m<n). But torusKnotEmbeddable (:31) is defined as torusKnotGenus m n <= bringsGenus, so the geometric 'embeds in Sigma_4' of the .md is a definitional stand-in, not disclosed in the statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1486,6 +1505,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "26cfe349bfd4",
+          "ts": "50666c9a8b76",
+          "lean": "eafda7622365"
+        },
+        "result": "warn",
+        "notes": "Partial: the enumeration is proved; the embedding semantics is a definition the .md does not state.",
+        "reviewed_at": "2026-12-11T16:20:47.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) proves a finite arithmetic enumeration of (m-1)(n-1)/2 <= 4, while S(B) claims geometric embeddability in the genus-4 fibre; sibling prop:torus-knot-generators gives the genus bound only as a necessary ('only if') condition, so the 'if' direction rests on a definition. The arithmetic core is rebutted (honest iff); the geometric reading survives."
       }
     ],
     "da-citation-misuse": [

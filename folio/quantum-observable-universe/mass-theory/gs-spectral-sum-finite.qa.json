@@ -1458,6 +1458,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c88775827f25",
+          "ts": "3ea0ac90ccfb",
+          "lean": "708a06f3b586",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean"
+        },
+        "result": "fail",
+        "notes": "Lean proves card (univ : Finset (Fin levelBound)) = levelBound; residue vanishing for ℓ ≥ N not stated",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "spectral_sum_finite (lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean:135) concludes (Finset.univ : Finset (Fin S.levelBound)).card = S.levelBound by simp, a cardinality tautology. The .md conjecture ∀ ℓ ≥ N, Res_{q→ζ_ℓ}[Φ_q·tr_{M,ℓ}(T_w)] = 0 with N = ℓ(K, q₀) is not stated; the docstring says the substantive claim 'is the conjectural part and is not formalised here'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1526,6 +1546,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c88775827f25",
+          "ts": "3ea0ac90ccfb",
+          "lean": "708a06f3b586",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean"
+        },
+        "result": "fail",
+        "notes": "Lean proves card (univ : Finset (Fin levelBound)) = levelBound; residue vanishing for ℓ ≥ N not stated",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "spectral_sum_finite (lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean:135) concludes (Finset.univ : Finset (Fin S.levelBound)).card = S.levelBound by simp, a cardinality tautology. The .md conjecture ∀ ℓ ≥ N, Res_{q→ζ_ℓ}[Φ_q·tr_{M,ℓ}(T_w)] = 0 with N = ℓ(K, q₀) is not stated; the docstring says the substantive claim 'is the conjectural part and is not formalised here'."
       }
     ],
     "proof-no-self-assuming-projection": [

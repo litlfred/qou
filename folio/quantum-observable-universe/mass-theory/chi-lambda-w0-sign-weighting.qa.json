@@ -1194,6 +1194,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f3d2a0c6cf01",
+          "ts": "c367d628f05c",
+          "lean": "db5754d39d41"
+        },
+        "result": "pass",
+        "notes": "Library Lean proves S_k = c_k^(3) - c_k^(111), the k>=3 binomial closed form and S_k < 0 for all k>=1 from the cited per-irrep Laurent polynomials",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.ChiLambdaW0SignWeighting.chi_lambda_w0_sign_weighting (lean/QOU/MassTheory/Backing/ChiLambdaW0SignWeighting.lean:113) proves (forall k, S k = ck d3 k - ck d111 k), (forall k >= 3, S k = (2 - C(2k+2,2) - C(2k+4,4))/4) and (forall k >= 1, S k < 0), where ck is the eps^(2k) coefficient of the expansion at q = 1+eps of the character differences d3, d21, d111 taken from the cited closed forms. This is the .md statement unweakened (the sibling .lean holds only the older k=5,6 version)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1455,6 +1474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f3d2a0c6cf01",
+          "ts": "c367d628f05c",
+          "lean": "db5754d39d41"
+        },
+        "result": "pass",
+        "notes": "Library Lean proves S_k = c_k^(3) - c_k^(111), the k>=3 binomial closed form and S_k < 0 for all k>=1 from the cited per-irrep Laurent polynomials",
+        "reviewed_at": "2026-12-11T16:40:23.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.ChiLambdaW0SignWeighting.chi_lambda_w0_sign_weighting (lean/QOU/MassTheory/Backing/ChiLambdaW0SignWeighting.lean:113) proves (forall k, S k = ck d3 k - ck d111 k), (forall k >= 3, S k = (2 - C(2k+2,2) - C(2k+4,4))/4) and (forall k >= 1, S k < 0), where ck is the eps^(2k) coefficient of the expansion at q = 1+eps of the character differences d3, d21, d111 taken from the cited closed forms. This is the .md statement unweakened (the sibling .lean holds only the older k=5,6 version)."
       }
     ],
     "da-citation-misuse": [

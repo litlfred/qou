@@ -101,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cc7a1780129c",
+          "ts": "94c05735d2c4",
+          "lean": "7d0ca989c7db",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/LocalInfinitesimalField.lean"
+        },
+        "result": "warn",
+        "notes": "Parts 1-3 encoded clause-by-clause on a bare index type; the scheme of QOUs and Γ(X, m_X) are not.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LocalInfinitesimalField X K ε leadingCoeff q₀ (lean/QOU/Observations/LocalInfinitesimalField.lean:102): ∀ x, IsInfinitesimal (ε x); ∃ x y, ε x ≠ ε y; ∀ x, leadingCoeff (ε x) = q₀ − 1 — the .md's local variation, st(ε(x)) = 0 and constant ω⁻¹ coefficient. X is a bare type and ε, leadingCoeff are caller data, so the .md's ε ∈ Γ(X, m_X) on the scheme of QOUs is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -362,6 +382,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cc7a1780129c",
+          "ts": "94c05735d2c4",
+          "lean": "7d0ca989c7db",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/LocalInfinitesimalField.lean"
+        },
+        "result": "warn",
+        "notes": "Faithful parts 1-3 on supplied data; the geometric carrier of the conjecture is absent.",
+        "reviewed_at": "2026-12-11T16:34:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: with ε and leadingCoeff supplied, an instance can be built from any two distinct infinitesimals with a chosen leadingCoeff. The clauses are honest, but the section of the sheaf of infinitesimals on the scheme of QOUs, which is what the .md conjectures exists, is not in Lean. Partial."
       }
     ],
     "da-citation-misuse": [

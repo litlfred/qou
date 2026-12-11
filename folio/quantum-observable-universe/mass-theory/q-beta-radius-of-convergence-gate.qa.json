@@ -121,6 +121,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17ce1cf08898",
+          "ts": "e1979d987119",
+          "lean": "a80b6e23c079"
+        },
+        "result": "fail",
+        "notes": "Conjecture class is trivially inhabited: free pole-location field equated to a numeric literal; g and its singularity never encoded.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "RadiusOfConvergenceGateClass (q-beta-radius-of-convergence-gate.lean:~90) has the single field pole_location_is_u_substrate : F.qBetaCandidatePoleLocation = u_substrate, where qBetaCandidatePoleLocation is a free structure field never linked to qBetaLadderCoefficients and u_substrate := 0.008517234550156142 is a numeric literal, not b hbar_q^2; qbeta_g_simple_pole_at_u_substrate (:103) is the field projection. The .md claim (g = sum c_k u^k has a unique dominant singularity, a simple pole at u = b hbar_q^2) is not stated, and the class is inhabited by any F whose field equals the literal."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -382,6 +401,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17ce1cf08898",
+          "ts": "e1979d987119",
+          "lean": "a80b6e23c079"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean says nothing about g's singularity, only a free field = literal.",
+        "reviewed_at": "2026-12-11T16:34:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean conjecture is vacuously satisfiable and states something different from S(B). It survives: qbeta_g_simple_pole_at_u_substrate (q-beta-radius-of-convergence-gate.lean:103) returns hC.pole_location_is_u_substrate, an equation between an unconstrained field and a decimal literal; no generating function, no pole order, no uniqueness of the dominant singularity appear."
       }
     ],
     "da-citation-misuse": [

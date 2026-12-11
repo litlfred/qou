@@ -120,6 +120,25 @@
         "severity": "minor",
         "evidence": "The block asserted an epistemic status it did not have, and I verified the counterexample by compiling it. Both the .lean and the .md's Discussion said the class 'deliberately has no instance: the conjecture's open state is visible in the type system', and explained that requiring Im z > 0 made 'any real-constant witness impossible'. The field concluded 'exists z : C, GeometricShape z' -- an existential unlinked to the root index k -- which is provable outright at z = i. Measured 2026-08-31, lean-direct exit 0: 'example (q x : R) (n : N) : SharedDenominatorCuspHolonomy q x n where cusp_complete_of_root := fun _ _ => <Complex.I, ...>' inhabits the class for EVERY q, x, n. Excluding real constants excluded the wrong constant. Still open after the repair: the Thurston gluing equations themselves -- GeometricShape carries only non-degeneracy and upper-half-plane, not Hol_mu = Hol_lambda = 1 -- and the md's biconditional, of which only the forward direction is encoded.",
         "notes": "Repair: shape : Fin n -> C is now a class PARAMETER, so the matched shape is caller-supplied and no constant discharges the class; it genuinely has no instance. Two projections removed. shared_denominator_cusp_holonomy was ':= h.cusp_complete_of_root' and now derives the three consequences of a geometric matched shape, none of which is the field. newton_seed_completeness was STATEMENT-IDENTICAL to it -- same binders, same conclusion, character for character -- while its docstring claimed 'the algebraic denominator zeros are valid Newton-Raphson seed values', a property with no seed, no iteration and no convergence anywhere in its type; removed, and the seeding claim stays in the .md with its two witnesses. New derived theorem seed_is_not_the_cusp_shape proves the md's own bounding finding: at a root index the matched shape is not real, so the bare seed q^-k is not the cusp shape -- which snappy-cusp-seeding.witness.json reaches by measuring 0.4-0.9 distance for m004, m003, L6a4. exists_geometricShape is kept as the regression guard for the trivialisation. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "209e40b694bc",
+          "ts": "a637a4114b1f",
+          "lean": "114ba67992a5"
+        },
+        "result": "fail",
+        "notes": "Class encodes only root => shape nondegenerate with Im>0; the holonomy = 1 conditions and the converse direction of the iff are absent.",
+        "reviewed_at": "2026-12-11T16:39:00.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SharedDenominatorCuspHolonomy q x n shape (shared-denominator-cusp-holonomy.lean:~140) has cusp_complete_of_root : ∀ k, 1 - x q^k = 0 → GeometricShape (shape k), where GeometricShape is z ≠ 0 ∧ z ≠ 1 ∧ 0 < Im z (:93, its own docstrings say the Hol_μ, Hol_λ = 1 equations 'remain open'); shared_denominator_cusp_holonomy (:154) derives those three facts. The .md conjecture is (x; q_0)_n = 0 ⟺ Hol_μk(z_k) = 1 and Hol_λk(z_k) = 1; neither the holonomy equations nor the reverse implication are stated, and the class holds for shape ≡ i."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -381,6 +400,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "209e40b694bc",
+          "ts": "a637a4114b1f",
+          "lean": "114ba67992a5"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a much weaker one-directional nondegeneracy claim, undisclosed in the .md.",
+        "reviewed_at": "2026-12-11T16:39:00.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) states only that root-matched shapes are nondegenerate upper-half-plane points, which any constant shape i satisfies (exists_geometricShape, shared-denominator-cusp-holonomy.lean:~108), not that the denominator zeros coincide with cusp completeness. It survives: no holonomy map or iff appears in the Lean, and the .md gives no scope note on this."
       }
     ],
     "da-citation-misuse": [

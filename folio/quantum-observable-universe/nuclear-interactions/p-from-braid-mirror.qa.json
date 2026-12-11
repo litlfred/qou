@@ -82,6 +82,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "357e94af70cb",
+          "ts": "a8d44d1de2b6",
+          "lean": "bddd1052c693"
+        },
+        "result": "warn",
+        "notes": "Structural properties (involution, writhe negation, q fixed) honestly encoded and proved; the parity identification itself is not formalisable here.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PFromBraidMirror (p-from-braid-mirror.lean:116) requires involutive, writhe_neg and fixes_q for caller-supplied P, w, qOf, is refutable (pFromBraidMirror_refutable), and is instantiated by the genuine mirror on signed braid words (pFromBraidMirror_mirrorWord). It encodes the mathematical half of the .md; the identification of the mirror with physical parity P and the Klein-four relation with word reversal are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -343,6 +362,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "357e94af70cb",
+          "ts": "a8d44d1de2b6",
+          "lean": "bddd1052c693"
+        },
+        "result": "warn",
+        "notes": "Structural properties (involution, writhe negation, q fixed) honestly encoded and proved; the parity identification itself is not formalisable here.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class PFromBraidMirror (p-from-braid-mirror.lean:116) requires involutive, writhe_neg and fixes_q for caller-supplied P, w, qOf, is refutable (pFromBraidMirror_refutable), and is instantiated by the genuine mirror on signed braid words (pFromBraidMirror_mirrorWord). It encodes the mathematical half of the .md; the identification of the mirror with physical parity P and the Klein-four relation with word reversal are not stated."
       }
     ],
     "da-citation-misuse": [

@@ -1247,6 +1247,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "dfbacae7c553",
+          "lean": "3ebcfee827ee",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean"
+        },
+        "result": "warn",
+        "notes": "Cited (provedIn wenzl1988); Lean assumes the normalisation as a class field and proves only a corollary, disclosed in caveat",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "plancherel_via_recipe (lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean:96) concludes exists i, d i * y i != 0 from the class field normalization : sum d i * y i = 1, i.e. the .md identity is assumed, not stated as a conclusion; the authorNotes caveat discloses this and the result is cited to Wenzl Thm 3.4."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1652,6 +1672,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "dfbacae7c553",
+          "lean": "3ebcfee827ee",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean"
+        },
+        "result": "warn",
+        "notes": "Cited (provedIn wenzl1988); Lean assumes the normalisation as a class field and proves only a corollary, disclosed in caveat",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "plancherel_via_recipe (lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean:96) concludes exists i, d i * y i != 0 from the class field normalization : sum d i * y i = 1, i.e. the .md identity is assumed, not stated as a conclusion; the authorNotes caveat discloses this and the result is cited to Wenzl Thm 3.4."
       }
     ],
     "da-citation-misuse": [

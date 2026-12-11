@@ -102,6 +102,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f22aa712df5e",
+          "ts": "c371218b9ec9",
+          "lean": "57fd6f15454e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1SoftSharpnessTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Different, self-assumed conclusion: depth_Mikusinski ≤ depth_Goncharov from two context fields.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "b1_soft_sharpness [ctx : B1SoftSharpnessContext R] : ctx.depth_Mikusinski ≤ ctx.depth_Goncharov := ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing (lean/QOU/Observations/B1SoftSharpnessTheorem.lean), applying one assumed field to another over free naturals. The .md claims dim K_{2n−1}^ind(F) ⊗ Q ≥ 1 for n ≥ 2 and D(z_K) ≠ 0; neither is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -363,6 +383,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f22aa712df5e",
+          "ts": "c371218b9ec9",
+          "lean": "57fd6f15454e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1SoftSharpnessTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean proves a different statement by projecting its hypotheses.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) concludes an inequality between two free context naturals via ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing; the K-theory rank bound and Bloch–Wigner non-vanishing of the .md are absent. Objection survives."
       }
     ],
     "da-citation-misuse": [

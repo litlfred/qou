@@ -1363,6 +1363,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c4e7139e90",
+          "ts": "536b4b766688",
+          "lean": "8d34c972797e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean"
+        },
+        "result": "fail",
+        "notes": "Existence/uniqueness and smoothness are class fields over an opaque IsSolution predicate; the q-NS equations never appear.",
+        "reviewed_at": "2026-12-11T16:31:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_ns_wellposedness.lean:247 q_ns_wellposedness [ctx : QNsWellposednessContext] : (exists! sol, ctx.IsSolution sol) and (each solution Smooth and satisfies the energy inequality), with the first two conjuncts the fields existence_uniqueness (:125, marked 'OPEN INPUT') and smooth_of_isSolution. IsSolution is opaque data; canonicalQNsWellposednessContext sets Velocity := Unit and IsSolution := (sol = const), so the .md's unique global solution of the q-deformed Navier-Stokes system is not stated. Only the energy inequality is derived (from energy_balance fields)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1667,6 +1687,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c4e7139e90",
+          "ts": "536b4b766688",
+          "lean": "8d34c972797e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) assumes the theorem's main conclusion as a field and is inhabited by a Unit model.",
+        "reviewed_at": "2026-12-11T16:31:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the class is satisfied by a one-point velocity space with a constant 'solution', so L(B) is compatible with any equation and says nothing about q-NS well-posedness; the .md presents the result as a theorem while the Lean records existence-uniqueness as an open input."
       }
     ],
     "da-citation-misuse": [

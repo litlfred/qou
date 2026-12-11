@@ -146,6 +146,24 @@
         "severity": "major",
         "evidence": "This file declared a SECOND class named MassVolumeFactorization - QOU.BraidsKnots.MassVolumeFactorization - with three fields markov_trace : R, jsj_volume_sum : R and factorization_identity : markov_trace = jsj_volume_sum, and ReebBundleComplementEqualsVolume returned that field. It cited AGENTS.md 3b-cond for the pattern while being the case item 5 forbids: both reals are chosen by the instance, so the conditional theorem derives nothing. The conjecture already had a carrier with the shape 3b-cond describes - QOU.ParticleInteractions.MassVolumeFactorization, parameterised over the link configuration K and strand count n, with density/volume/mass as FUNCTIONS on K and factorization quantified over K, so its binder constrains caller data. The two share only a name and different namespaces; measured, nothing imports the BraidsKnots one and mass-volume-factorization.lean imports only Mathlib. Worse, collapsing sum over hyperbolic P_i of rho_F(P_i)*V_hyp(P_i) into one opaque jsj_volume_sum ERASED the JSJ grading, which is what makes this a distinct proposition rather than a restatement of the conjecture.",
         "notes": "Repaired to 1a disposition 3 with the sum explicit. Two consequences the .md asserts in prose are now theorems rather than assertions: markovTrace_eq_zero_of_no_hyperbolic_pieces (empty piece set, the Seifert-fibered / pure-rotation case) and markovTrace_eq_zero_of_volumes_vanish (pieces present but all volume zero). Stated separately because an empty piece set and a set of volume-zero pieces are different geometric situations sharing a conclusion. So the JSJ grading now does work instead of being a name. Verdict major not critical: the identity remains conditional on the conjecture, which is correct and banner-declared, and the derivable consequences are derived. Still open: the conjecture, plus everything geometric - the Reeb bundle, the colour-tube closure K_beta, the JSJ decomposition, the Thurston volume, rho_F and the Markov trace are a finite index set and two functions the caller supplies. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "15e09314abb6",
+          "ts": "b2dade97d348"
+        },
+        "result": "fail",
+        "notes": "Identity named as a Prop over free pieces, densities, volumes and trace; not tied to tr_M or JSJ",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "def ReebBundleComplementEqualsVolume (lean/QOU/BraidsAndKnots/ReebBundleComplementEqualsVolume.lean:89) is markovTrace = Σ_{p ∈ hyperbolicPieces} rhoF p · volHyp p for arbitrary P, Finset, rhoF, volHyp, markovTrace. No Markov trace of ρ(β), knot complement, JSJ decomposition or Thurston volume is defined, so the conjecture is not stated; the two derived corollaries (:100, :114) are trivial sum facts."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -677,6 +695,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "15e09314abb6",
+          "ts": "b2dade97d348"
+        },
+        "result": "warn",
+        "notes": "Encoding is a free-data predicate, but the status note discloses it and the block is a conjecture",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives that L(B) (:89) is satisfiable by choosing markovTrace equal to the sum; mitigated because the status note says the Lean is 'the identity as a predicate, not a theorem', nothing is faked, and the premise conj:mass-volume-factorization has been retired (status note 2026-12-07)."
       }
     ],
     "da-citation-misuse": [

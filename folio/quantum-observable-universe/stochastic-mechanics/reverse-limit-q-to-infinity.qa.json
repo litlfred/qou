@@ -1025,6 +1025,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b33a1b3e96a0",
+          "ts": "6461d6c030f4",
+          "lean": "49fecd622a11",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeReverseLimitZeroHeckeDuality.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture: the Lean proves an honest algebra-level intertwining of the q → 0 and q⁻¹ → 0 specialisations, not the crystal-level duality.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv (HeckeReverseLimitZeroHeckeDuality.lean:608) proves evalAtInftyHom ∘ polyToInvPolyEquiv = zeroHeckeNegEquiv ∘ evalAtZeroHom for all n over any CommRing. The .md conjectures a reverse crystal at q → ∞ that is the bar-image of the Kashiwara crystal."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1346,6 +1366,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b33a1b3e96a0",
+          "ts": "6461d6c030f4",
+          "lean": "49fecd622a11",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeReverseLimitZeroHeckeDuality.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: nothing is faked, but crystal nodes and arrows of weight i ↔ -i are not stated; only the Hecke-algebra boundary isomorphism is.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv (HeckeReverseLimitZeroHeckeDuality.lean:608) proves evalAtInftyHom ∘ polyToInvPolyEquiv = zeroHeckeNegEquiv ∘ evalAtZeroHom for all n over any CommRing. The .md conjectures a reverse crystal at q → ∞ that is the bar-image of the Kashiwara crystal."
       }
     ],
     "da-citation-misuse": [

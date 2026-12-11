@@ -2628,6 +2628,26 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b0e5b326283e",
+          "ts": "15fbec746127",
+          "lean": "cb08ea74f3a2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/DilogPentagonAssociator.lean"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no lean ref and no sibling .lean; the former pointer pentagon_iff_isDilog was dropped because it holds by definition of QDilogData. No Lean states the categorical-to-scalar descent.",
+        "reviewed_at": "2026-12-11T16:51:53.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts has no lean ref and no categorical-dilog sibling exists; its authorNotes record that DilogPentagonAssociator.pentagon_iff_isDilog (Core/DilogPentagonAssociator.lean) 'proves only that FiveTerm A f holds iff some QDilogData record has that field'. The .md's conjectured descent from the Mac Lane pentagon to the five-term relation has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2958,6 +2978,26 @@
         "reviewed_at": "2026-11-24T09:44:50.254Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b0e5b326283e",
+          "ts": "15fbec746127",
+          "lean": "cb08ea74f3a2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/DilogPentagonAssociator.lean"
+        },
+        "result": "n/a",
+        "notes": "No Lean is attached to this conjecture; the earlier definitional biconditional was unlinked and is disclosed as contentless in the .ts caveat.",
+        "reviewed_at": "2026-12-11T16:51:53.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "With no L(B) there is nothing to diverge; the .md itself says the scalar correspondence 'is a matter of definition' and that 'the content of the conjecture is the descent', which no Lean declaration states."
       }
     ],
     "da-citation-misuse": [

@@ -944,7 +944,7 @@
           "in_degree": 0,
           "cone_size": 18,
           "depth": 10,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 8,
           "edge_span_mean": 8,
           "worst_target": ""
@@ -1710,6 +1710,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "08769af78e0c",
+          "ts": "9040187ab0c8",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean encodes the Markov trace by its weights and proves both branching sums and the convention-D vanishing",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "branching_identity_isospin_weights_package (lean/QOU/Nuclear/GramSignature.lean:609) assumes y3 + 2y21 + y13 = 1 and q y3 + (q-q^-1) y21 - q^-1 y13 = z (tr 1 and tr sigma in the Wedderburn basis) and proves mu_+ = y3 + y21, mu_- = y21 + y13, and y13 = 0 under the e^- trace condition and z(q^2+1) = q^3; matches the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2027,6 +2047,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "08769af78e0c",
+          "ts": "9040187ab0c8",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean encodes the Markov trace by its weights and proves both branching sums and the convention-D vanishing",
+        "reviewed_at": "2026-12-11T16:40:38.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "branching_identity_isospin_weights_package (lean/QOU/Nuclear/GramSignature.lean:609) assumes y3 + 2y21 + y13 = 1 and q y3 + (q-q^-1) y21 - q^-1 y13 = z (tr 1 and tr sigma in the Wedderburn basis) and proves mu_+ = y3 + y21, mu_- = y21 + y13, and y13 = 0 under the e^- trace condition and z(q^2+1) = q^3; matches the .md."
       }
     ],
     "da-citation-misuse": [

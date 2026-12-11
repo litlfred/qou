@@ -1371,6 +1371,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "cc799ad1e217",
+          "lean": "3af83391a0a6"
+        },
+        "result": "pass",
+        "notes": "hypothesis bundles exactly what the .md assumes; the derived step is proved",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the class carries the fixed-point equation. Rebutted: the .md assumes that equation too (\"Consequently α solves...\"), and the claimed consequence, P(α) = 0, is derived by fixedPoint_iff_cubic, not projected."
       }
     ],
     "da-citation-misuse": [
@@ -1997,6 +2016,27 @@
         },
         "reviewed_at": "2026-08-22T12:14:42.485Z",
         "reviewed_sha": "ae3fd8489cb9fe87abfd10b28ca5390bc27ba5af"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "cc799ad1e217",
+          "lean": "3af83391a0a6"
+        },
+        "result": "pass",
+        "notes": "conditional: from the fixed-point hypothesis and α > 0, the cubic vanishes (genuine algebra)",
+        "reviewed_at": "2026-12-11T16:42:57.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_em_is_fixed_point_root (predicted-spectra/em-coupling-fixed-point.lean:171) takes AlphaEmFixedPointNormalization q α (α > 0 and IsAlphaEmFixedPoint) and proves alphaCubic q α = 0 via fixedPoint_iff_cubic. The .md is likewise conditional on the normalization hypothesis and derives the cubic from the fixed point."
       }
     ]
   },

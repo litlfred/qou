@@ -2271,6 +2271,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "305f18a10663",
+          "ts": "797e41f50237",
+          "lean": "59bcaebde730"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly Phi_8 = Phi_4 ∘ X^2 over ℤ",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cyclotomic_8_eq_cyclotomic_4_comp_X_sq (cyclotomic-strand-doubling.lean:78) proves cyclotomic 8 ℤ = (cyclotomic 4 ℤ).comp (X ^ 2), which is the .md's Phi_8(X) = Phi_4(X^2) over Z[X], with Mathlib's cyclotomic polynomials. The Habiro observation is a separate remark and not part of the claim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2568,6 +2587,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "305f18a10663",
+          "ts": "797e41f50237",
+          "lean": "59bcaebde730"
+        },
+        "result": "pass",
+        "notes": "Lean states exactly Phi_8 = Phi_4 ∘ X^2 over ℤ",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cyclotomic_8_eq_cyclotomic_4_comp_X_sq (cyclotomic-strand-doubling.lean:78) proves cyclotomic 8 ℤ = (cyclotomic 4 ℤ).comp (X ^ 2), which is the .md's Phi_8(X) = Phi_4(X^2) over Z[X], with Mathlib's cyclotomic polynomials. The Habiro observation is a separate remark and not part of the claim."
       }
     ],
     "da-citation-misuse": [

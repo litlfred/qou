@@ -176,6 +176,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "Ref states the displayed third-moment formula faithfully, but not the headline claim (Blitvić hypotheses fail).",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "markovTrace_centred_cube_ne_zero_of_pos (lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180): for q > 0 in an ordered field and any MarkovTraceFamily at z = q³/(q² + 1), tr(σ̃³) ≠ 0 — the .md's third-moment display, non-vacuous. The headline (\"do not satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem … for two independent reasons\") is not a Lean statement: Condition 2(1) is only the positivity of hz + 1 − z² in a separate lemma, and the failure of the scalar commutation relation (10) is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -614,6 +634,26 @@
         "reviewed_at": "2026-11-24T08:46:54.965Z",
         "reviewed_tree": "f7831fc66d8715f3ffecd5f3d3c9b33ac7daec6c",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the referenced Lean proves the fact the .md Remark says is not an obstruction, not the stated non-satisfaction.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is tr(σ̃³) ≠ 0, which the .md Remark says \"is not itself an obstruction\"; the two reasons that make up the claim (Condition 2(1), relation (10)) are not stated in Lean as a failure of Blitvić's hypotheses. Objection survives."
       }
     ],
     "da-citation-misuse": [

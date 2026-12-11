@@ -1271,6 +1271,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c20c0e5cdc79",
+          "ts": "e0f7a7b3f202",
+          "lean": "c0b486b826e4"
+        },
+        "result": "warn",
+        "notes": "Partial: the decategorification is reduced to bijectivity of an abstract klMap from the upstream class; the Lean docstring discloses what is not formalised, the .md does not.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1 (lusztig-canonical-basis-q-eq-1.lean:96) is a Prop class over [KazhdanLusztigClassicalLimit R q] and a parameter mult with fields q = 1 → Bijective K.klMap, q = 1 → 0 ≤ mult y w, q = 1 → mult w w = 1. No instance is given; P_{y,w}, Bruhat order and the crystal are absent."
       }
     ],
     "da-citation-misuse": [
@@ -1551,6 +1570,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c20c0e5cdc79",
+          "ts": "e0f7a7b3f202",
+          "lean": "c0b486b826e4"
+        },
+        "result": "warn",
+        "notes": "Conjecture stated honestly as a parametrised Prop class (bijective klMap, KL positivity, unit diagonal at q = 1), but over abstract carriers; KL polynomials, crystals and Z[S_n] are not stated.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1 (lusztig-canonical-basis-q-eq-1.lean:96) is a Prop class over [KazhdanLusztigClassicalLimit R q] and a parameter mult with fields q = 1 → Bijective K.klMap, q = 1 → 0 ≤ mult y w, q = 1 → mult w w = 1. No instance is given; P_{y,w}, Bruhat order and the crystal are absent."
       }
     ],
     "proof-no-self-assuming-projection": [

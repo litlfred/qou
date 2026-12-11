@@ -1337,6 +1337,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f658421b01d",
+          "ts": "bed1a1d5e21e",
+          "lean": "8507802b05b7"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) states divergence of an arbitrary function, weaker than and different from the power-law conjecture about q-NS enstrophy.",
+        "reviewed_at": "2026-12-11T16:30:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: since enstrophy is not the q-NS enstrophy supremum and alpha is free, L(B) is inhabited by functions unrelated to the model and omits the rate (q-1)^(-alpha) that is the conjecture's content; the Lean docstring admits the rate is missing, but the .md does not."
       }
     ],
     "da-citation-misuse": [
@@ -1611,6 +1630,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f658421b01d",
+          "ts": "bed1a1d5e21e",
+          "lean": "8507802b05b7"
+        },
+        "result": "fail",
+        "notes": "Conjecture class is trivially inhabited: enstrophy is a free function, rate alpha unconstrained, no link to q-NS.",
+        "reviewed_at": "2026-12-11T16:30:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "p2-critical-exponent.lean class CriticalExponent has enstrophy : R -> R free, criticalExponent > 0 constrained by no field, and enstrophy_diverges (unbounded on every right-neighbourhood of 1); any function such as 1/(q-1) inhabits it, and its docstring says 'the divergence rate is not encoded'. The .md conjecture Omega_max(q) ~ (q-1)^(-alpha) for the q-NS enstrophy supremum is therefore not stated. No fake proof is built on it."
       }
     ],
     "proof-no-self-assuming-projection": [

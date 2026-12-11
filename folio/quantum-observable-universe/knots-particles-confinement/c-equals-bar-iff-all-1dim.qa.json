@@ -3187,6 +3187,25 @@
         "reviewed_at": "2026-11-21T13:18:37.000Z",
         "reviewed_sha": "9c43cdd0c038721f7a2df71ff6deeac806917dd9",
         "evidence": "Full re-read of the proposition at 9c43cdd0 (scoped to H_3(q) on (2,1) by the fix). The statement is exactly what is proved: the (2,1) clause by the intertwiner (and Lean), the one-dimensional clause by the two-line eigenvalue check; 'every irreducible character of H_3(q)' follows since H_3 has irreps (3), (2,1), (1,1,1) at generic q."
+      },
+      {
+        "field_hash": {
+          "md": "6a852a76fd28",
+          "ts": "159891993346",
+          "lean": "75a92352eba0"
+        },
+        "result": "pass",
+        "notes": "C = bar on the (2,1) character and both 1-dim characters for every word, with Hecke relations verified.",
+        "reviewed_at": "2026-12-11T16:31:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "c_equals_bar_H3 (c-equals-bar-iff-all-1dim.lean:172) over a CommRing with q*qi = 1 proves the (2,1) matrices satisfy the quadratic, braid and inverse relations, and for every Word, trace(eval q qi (conj w)) = trace(eval qi q w) plus the two char1 identities. Exactly the .md's statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -3551,6 +3570,25 @@
         "reviewed_at": "2026-11-21T13:18:37.000Z",
         "reviewed_sha": "9c43cdd0c038721f7a2df71ff6deeac806917dd9",
         "evidence": "Full re-read of the proposition at 9c43cdd0 (scoped to H_3(q) on (2,1) by the fix). Statement and Lean agree on scope (n = 3, lambda = (2,1), every word). See proof-narrative-lean-equiv for the narrative-only one-dimensional clause."
+      },
+      {
+        "field_hash": {
+          "md": "6a852a76fd28",
+          "ts": "159891993346",
+          "lean": "75a92352eba0"
+        },
+        "result": "pass",
+        "notes": "No divergence found.",
+        "reviewed_at": "2026-12-11T16:31:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The strongest objection (gen not the (2,1) irrep) is answered by the proved Hecke relations on the 2x2 generators; conclusion matches the displayed identity for all braid words."
       }
     ],
     "da-citation-misuse": [

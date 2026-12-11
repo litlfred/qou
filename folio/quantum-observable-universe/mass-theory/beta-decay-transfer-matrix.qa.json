@@ -1418,6 +1418,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4ba43303588a",
+          "ts": "bf14def4df15",
+          "lean": "837927149440",
+          "lean_ref": "ef87683f512a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/beta_decay_transfer_matrix.lean"
+        },
+        "result": "pass",
+        "notes": "Lean states the boxed claims (Δ^{nn→mix} = Δ^{mix→pp}, 2Δ = (q − q⁻¹)I) plus traces and det = −1, from explicit matrices T(c,d); non-vacuous",
+        "reviewed_at": "2026-12-11T16:44:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "beta_decay_transfer_matrix (lean/QOU/MassTheory/beta_decay_transfer_matrix.lean:116) proves, for T_pp = T(1,0), T_nn = T(1,−(q−q⁻¹)), T_mix = T(1,−½(q−q⁻¹)) (lines 49-57), the traces, '(T_pp q).det = -1 ∧ (T_nn q).det = -1', 'T_mix q - T_nn q = T_pp q - T_mix q' and '(2 : ℝ) • (T_pp q - T_mix q) = (q - q⁻¹) • 1'. This is the .md's italic statement (single universal Δ_β = ½(q − q⁻¹)I) unweakened; it is stated over ℝ, not Z[1/2][q^{±1}], which does not weaken the identity."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1833,6 +1854,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4ba43303588a",
+          "ts": "bf14def4df15",
+          "lean": "837927149440",
+          "lean_ref": "ef87683f512a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/beta_decay_transfer_matrix.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (physics reading — T_{3,5} mediation, 'every nucleus' — unformalised) rebutted: the italic claims are matrix identities and the Lean proves them all",
+        "reviewed_at": "2026-12-11T16:44:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean says nothing about T_{3,5}, the 10-crossing weak vertex or universality across nuclei. Rebutted by the block's own scoping: the italic statement is the identity of the two elementary decay matrices and Δ_β = ½(q − q⁻¹)I for the given T(c,d), which beta_decay_transfer_matrix (line 116) derives from the explicit entries; the knot-theoretic mediation is framing prose."
       }
     ],
     "da-citation-misuse": [

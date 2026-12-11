@@ -131,6 +131,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ead346b3513b",
+          "ts": "1134a9677d71",
+          "lean": "e5ee999fb27e"
+        },
+        "result": "warn",
+        "notes": "Genuine real-q summability; the .md's statement (grouplike exp_q over a ring with invertible Jackson factorials) is not stated.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem qExponentialTaylor (q-exponential-taylor.lean:89) proves Summable (qExpSeries q x) for real q > 1, with qExpSeries_classical_limit (line 128). The .md statement is over a characteristic-zero commutative ring R with invertible [n]_q! and asserts the series represents the grouplike exp_q in G(H_q); neither the ring setting nor the grouplike property appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -392,6 +411,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ead346b3513b",
+          "ts": "1134a9677d71",
+          "lean": "e5ee999fb27e"
+        },
+        "result": "warn",
+        "notes": "Lean honest but covers only the archimedean convergence, not the grouplike claim.",
+        "reviewed_at": "2026-12-11T16:31:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) proves convergence over R for q > 1, a different statement from 'represents the abstract grouplike exp_q'. Partly rebutted: the convergence is real content the .md presupposes ('convergent power series'), and nothing is faked; the grouplike identification is unformalised."
       }
     ],
     "da-citation-misuse": [

@@ -1348,6 +1348,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bb09647198be",
+          "ts": "c834217e2c5b",
+          "lean": "4d8672b52990"
+        },
+        "result": "pass",
+        "notes": "Lean proves ev∘swap∘(Φ⊗id)∘coev (coev built from a finite basis) equals LinearMap.trace Φ over any commutative ring; unweakened.",
+        "reviewed_at": "2026-12-11T16:44:22.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical_action_exists (categorical-action-exists.lean:21) proves action b Φ = LinearMap.trace R M Φ, where action = contractLeft ∘ TensorProduct.comm ∘ map Φ id applied to coev b = Σ b i ⊗ b.coord i. This is the .md's 𝔖_Φ = tr_R(Φ); basis-independence follows since the right side has no b."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1619,6 +1638,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bb09647198be",
+          "ts": "c834217e2c5b",
+          "lean": "4d8672b52990"
+        },
+        "result": "pass",
+        "notes": "Objection that basis independence is unproved is rebutted: the conclusion's RHS LinearMap.trace R M Φ is basis-free, so independence is a corollary of the stated equality.",
+        "reviewed_at": "2026-12-11T16:44:22.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) might hide a basis-dependence; but categorical_action_exists (categorical-action-exists.lean:21) equates the basis-built composite with Mathlib's intrinsic trace, which carries S(B) including the 'in particular' clause."
       }
     ],
     "da-citation-misuse": [

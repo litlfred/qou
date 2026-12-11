@@ -1328,7 +1328,7 @@
           "in_degree": 0,
           "cone_size": 29,
           "depth": 18,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 6,
           "edge_span_mean": 6,
           "worst_target": ""
@@ -1359,7 +1359,7 @@
           "in_degree": 0,
           "cone_size": 10,
           "depth": 9,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 6,
           "edge_span_mean": 6,
           "worst_target": ""
@@ -2229,6 +2229,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "789d22236384",
+          "ts": "79b6c4094e31",
+          "lean": "4ae0fdb98a6e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/QPlancherelAsymptoticSkeleton.lean"
+        },
+        "result": "fail",
+        "notes": "Free char_variance sequence with an unsourced majorant; clause 3 (the conjecture) not stated.",
+        "reviewed_at": "2026-12-11T16:45:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QPlancherelAsymptoticSkeleton (Observations/QPlancherelAsymptoticSkeleton.lean:114) derives ConvergesTo char_variance 0 by a squeeze from context fields char_variance (free), nonnegativity and an assumed majorant v_n^2 (n-3) <= 1; char_variance is not tied to M_{n,q}. The .md's weak convergence of mu_n^(q) and its identification on pi_GNS(H_inf(q)) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2568,6 +2588,26 @@
         },
         "reviewed_tree": "0d5f9be636be85fc1a25d241f0038c4374d2a452",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "789d22236384",
+          "ts": "79b6c4094e31",
+          "lean": "4ae0fdb98a6e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/QPlancherelAsymptoticSkeleton.lean"
+        },
+        "result": "fail",
+        "notes": "Free char_variance sequence with an unsourced majorant; clause 3 (the conjecture) not stated.",
+        "reviewed_at": "2026-12-11T16:45:31.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QPlancherelAsymptoticSkeleton (Observations/QPlancherelAsymptoticSkeleton.lean:114) derives ConvergesTo char_variance 0 by a squeeze from context fields char_variance (free), nonnegativity and an assumed majorant v_n^2 (n-3) <= 1; char_variance is not tied to M_{n,q}. The .md's weak convergence of mu_n^(q) and its identification on pi_GNS(H_inf(q)) are not stated."
       }
     ],
     "da-citation-misuse": [

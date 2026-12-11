@@ -1428,6 +1428,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d8d8e1dcb06d",
+          "ts": "c4e072d63d44",
+          "lean": "6f2d945eda28",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/reeb_operations_per_planck.lean"
+        },
+        "result": "warn",
+        "notes": "Lean derives n = 1/hbar_q from the hypothesis n*hbar_q = 1; the per-iteration phase advance and the f_q iteration are not formalised.",
+        "reviewed_at": "2026-12-11T16:31:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "reeb_operations_per_planck_count (reeb_operations_per_planck.lean:127) over a CommRing assumes hn : n * ((q - 1) * qinv) = 1 and concludes n = q * inverse(q-1) = inverse(hbar_q); its docstring says n*hbar_q = 1 is the definition of the count. The .md also claims each f_q iteration advances the phase by exactly hbar_q; that premise is assumed, not stated about f_q."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1830,6 +1850,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d8d8e1dcb06d",
+          "ts": "c4e072d63d44",
+          "lean": "6f2d945eda28",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/reeb_operations_per_planck.lean"
+        },
+        "result": "warn",
+        "notes": "Objection that the conclusion is equivalent to the hypothesis largely survives; disclosed in the Lean docstring.",
+        "reviewed_at": "2026-12-11T16:31:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: n*hbar_q = 1 and n = hbar_q^-1 are the same statement once hbar_q is a unit, so L(B) adds only the unit algebra. Rebuttal: the .md presents the count as following from the per-iteration advance, and the Lean honestly takes that as its input; the f_q-iteration content is unformalised."
       }
     ],
     "da-citation-misuse": [

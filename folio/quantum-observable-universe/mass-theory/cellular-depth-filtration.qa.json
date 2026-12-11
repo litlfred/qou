@@ -1706,6 +1706,48 @@
         "reviewed_at": "2026-11-24T09:25:19.282Z",
         "reviewed_tree": "729a709e7cd0596513a84d479f9325d430d12344"
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "1810cd1592f2",
+          "ts": "d50052ab442b",
+          "lean": "9ff572738802"
+        },
+        "result": "pass",
+        "notes": "Lean states items 1-4 over orthogonal central idempotents, with # e_lambda = e_lambda' as a hypothesis the .md itself cites; the ref map_mem_F_comp is item 2's transport",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "map_mem_F_comp (cellular-depth-filtration.lean:175) proves phi x in F (delta ∘ tau) k for phi permuting the idempotents by an involution tau, with map_F_eq (:189) the equality #(F^delta_k) = F^(delta∘t)_k; F_mono, mul_mem_F, one_mem_F_iff, map_F_stable_iff, hash_eigen_decomposition, aDepth_transpose (:361) and the hmatch/hpar transfer lemmas cover items 1-4. The .md's own framing (split semisimple centre, cited Goldman-involution action) matches these hypotheses; nothing is weakened or vacuous."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "1810cd1592f2",
+          "ts": "d50052ab442b",
+          "lean": "9ff572738802"
+        },
+        "result": "pass",
+        "notes": "Lean states items 1-4 over orthogonal central idempotents, with # e_lambda = e_lambda' as a hypothesis the .md itself cites; the ref map_mem_F_comp is item 2's transport",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "map_mem_F_comp (cellular-depth-filtration.lean:175) proves phi x in F (delta ∘ tau) k for phi permuting the idempotents by an involution tau, with map_F_eq (:189) the equality #(F^delta_k) = F^(delta∘t)_k; F_mono, mul_mem_F, one_mem_F_iff, map_F_stable_iff, hash_eigen_decomposition, aDepth_transpose (:361) and the hmatch/hpar transfer lemmas cover items 1-4. The .md's own framing (split semisimple centre, cited Goldman-involution action) matches these hypotheses; nothing is weakened or vacuous."
+      }
     ]
   },
   "updated_at": "2026-12-08T14:29:18.969Z",

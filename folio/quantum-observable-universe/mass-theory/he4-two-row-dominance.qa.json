@@ -983,7 +983,7 @@
           "in_degree": 1,
           "cone_size": 29,
           "depth": 18,
-          "pagerank": 0.000096,
+          "pagerank": 9.6e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1221,6 +1221,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cce0c0d71821",
+          "ts": "1cc5e59490a8",
+          "lean": "b9cad94b84a5"
+        },
+        "result": "pass",
+        "notes": "General theorem: with Wenzl weights and Q not a root of unity, the two-row share of any nonzero trace sum is exactly 1 (≥ 0.80)",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "he4_twoRow_share_eq_one_of_wenzl (sibling he4-two-row-dominance.lean:56), over a field with Q ≠ 0, Q^k ≠ 1 for k ≠ 0, Z ≠ 0 and the nonzero-sum hypothesis (the .md's conditional), proves (Σ over ≤2-row μ of (schurPrincipal 2 Q μ/Z)χμ)/(Σ over all μ) = 1 for arbitrary characters χ, so the ⁴He ratio is 1 ≥ 0.80. The Wenzl identification of y_λ is a cited input, as in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1482,6 +1501,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cce0c0d71821",
+          "ts": "1cc5e59490a8",
+          "lean": "b9cad94b84a5"
+        },
+        "result": "pass",
+        "notes": "General theorem: with Wenzl weights and Q not a root of unity, the two-row share of any nonzero trace sum is exactly 1 (≥ 0.80)",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "he4_twoRow_share_eq_one_of_wenzl (sibling he4-two-row-dominance.lean:56), over a field with Q ≠ 0, Q^k ≠ 1 for k ≠ 0, Z ≠ 0 and the nonzero-sum hypothesis (the .md's conditional), proves (Σ over ≤2-row μ of (schurPrincipal 2 Q μ/Z)χμ)/(Σ over all μ) = 1 for arbitrary characters χ, so the ⁴He ratio is 1 ≥ 0.80. The Wenzl identification of y_λ is a cited input, as in the .md."
       }
     ],
     "da-citation-misuse": [

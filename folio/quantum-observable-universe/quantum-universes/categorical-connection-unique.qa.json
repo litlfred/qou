@@ -1329,6 +1329,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "592a17278d37",
+          "ts": "36ee4c422fef",
+          "lean": "7319df1a0dd9"
+        },
+        "result": "fail",
+        "notes": "Connections are modelled as derivations of a commutative algebra; the noncommutative QU case and A ⊗ Ω¹(A) target are not stated.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CategoricalConnection.unique_up_to_derivation (categorical-connection-unique.lean:71) takes [CommRing A] and c₁ c₂ : Derivation R A M and proves ∃! ω, c₂ = c₁ + ω. The .md claims two categorical connections on any QU differ by an element of Der(A, A ⊗ Ω¹(A))."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1649,6 +1668,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "592a17278d37",
+          "ts": "36ee4c422fef",
+          "lean": "7319df1a0dd9"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean proves that two derivations differ by a unique derivation, for CommRing A only; the block's note describes a different declaration and does not disclose this.",
+        "reviewed_at": "2026-12-11T17:00:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.CategoricalConnection.unique_up_to_derivation (categorical-connection-unique.lean:71) takes [CommRing A] and c₁ c₂ : Derivation R A M and proves ∃! ω, c₂ = c₁ + ω. The .md claims two categorical connections on any QU differ by an element of Der(A, A ⊗ Ω¹(A))."
       }
     ],
     "da-citation-misuse": [

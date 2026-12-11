@@ -125,6 +125,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "e8aa3083f2bd",
+          "lean": "7d2714336bf2",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean"
+        },
+        "result": "fail",
+        "notes": "Boundary permutations are a hand-entered table; no braid word, B3 → S3 map or trajectory",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "boundary_perm_realises_S3 (lean/QOU/Core/SixCanonicalKnotOperators.lean:164) states that CanonicalBraid.boundaryPerm is injective, each value bijective, and the six constructors are distinct; boundaryPerm is defined case by case (:45-61) on a six-constructor inductive, not computed as the image of β_w ∈ B3 under B3 → S3 or from concatenated letter trajectories as the .md asserts."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -639,6 +659,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "e8aa3083f2bd"
+        },
+        "result": "fail",
+        "notes": "Objection survives: footprint = image of β_w is posited by table; undisclosed",
+        "reviewed_at": "2026-12-11T16:31:55.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: the .md's claim that each footprint is the image of β_w under B3 → S3 is exactly what a lookup table cannot establish; :164 proves only that six hand-entered permutations are distinct bijections, and no authorNote discloses this."
       }
     ],
     "da-citation-misuse": [

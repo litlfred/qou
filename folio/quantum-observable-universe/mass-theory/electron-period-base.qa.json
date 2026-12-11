@@ -1367,6 +1367,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6be062efd681",
+          "ts": "7a01bfa7537c",
+          "lean": "1dee20a21d42"
+        },
+        "result": "pass",
+        "notes": "Lean derives a_D^(2) = tau a_D^(1) - m_e from the recurrence and the base condition a_0 = m_e, which the .md says is the CAL-1 definition, not a result",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "second_period_contains_me (electron-period-base.lean:46) proves T.a 2 = T.tau * T.a 1 - T.m_e for any ElectronBaseTower T (:24), using the recurrence field at n = 0 and base0 : a 0 = m_e; electron_period_is_base (:41) gives a 0 = m_e. The .md states exactly this derivation and explicitly classes the base condition as part of the tower's definition, so nothing is weakened or assumed beyond what the block declares."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1677,6 +1696,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6be062efd681",
+          "ts": "7a01bfa7537c",
+          "lean": "1dee20a21d42"
+        },
+        "result": "pass",
+        "notes": "Lean derives a_D^(2) = tau a_D^(1) - m_e from the recurrence and the base condition a_0 = m_e, which the .md says is the CAL-1 definition, not a result",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "second_period_contains_me (electron-period-base.lean:46) proves T.a 2 = T.tau * T.a 1 - T.m_e for any ElectronBaseTower T (:24), using the recurrence field at n = 0 and base0 : a 0 = m_e; electron_period_is_base (:41) gives a 0 = m_e. The .md states exactly this derivation and explicitly classes the base condition as part of the tower's definition, so nothing is weakened or assumed beyond what the block declares."
       }
     ],
     "da-citation-misuse": [

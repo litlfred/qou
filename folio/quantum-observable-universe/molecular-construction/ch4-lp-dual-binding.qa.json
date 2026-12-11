@@ -1361,6 +1361,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "48750a269ce3",
+          "ts": "379305c71eb6",
+          "lean": "127a04398f6b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/ch4_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Lean proves only the unconditional total = 4*E_CH; the S4-minimiser and y_sym>0 conjecture is absent",
+        "reviewed_at": "2026-12-11T16:40:32.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ch4_lp_dual_binding (lean/QOU/Observations/ch4_lp_dual_binding.lean:73) proves E_bind_total = 4*E_bind_CH from free fields and Ch4BondSymmetry (each per-bond energy equals E_bind_CH); the .md conjecture (S4-symmetric ordering minimises Phi1 over S_26, y_sym > 0) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1672,6 +1692,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "48750a269ce3",
+          "ts": "379305c71eb6",
+          "lean": "127a04398f6b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/ch4_lp_dual_binding.lean"
+        },
+        "result": "fail",
+        "notes": "Lean proves only the unconditional total = 4*E_CH; the S4-minimiser and y_sym>0 conjecture is absent",
+        "reviewed_at": "2026-12-11T16:40:33.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "ch4_lp_dual_binding (lean/QOU/Observations/ch4_lp_dual_binding.lean:73) proves E_bind_total = 4*E_bind_CH from free fields and Ch4BondSymmetry (each per-bond energy equals E_bind_CH); the .md conjecture (S4-symmetric ordering minimises Phi1 over S_26, y_sym > 0) is not stated."
       }
     ],
     "da-citation-misuse": [

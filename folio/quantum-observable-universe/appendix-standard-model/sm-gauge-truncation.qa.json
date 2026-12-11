@@ -1450,6 +1450,48 @@
         },
         "evidence": "The .md conjectures 'there is a group G_arch receiving the truncation together with an injective group homomorphism SU(3) × SU(2) × U(1) ↪ G_arch', the truncation being 'the image of the gauge action groupoid's symmetries at observable scales under the fibre functor τ'. The sibling .lean class StandardModelTruncation (G : Type*) [Group G] has the single field sm_embeds : ∃ φ : (specialUnitaryGroup (Fin 3) ℂ × specialUnitaryGroup (Fin 2) ℂ × unitary ℂ) →* G, Function.Injective φ; G is not constrained to be the τ-image, and G_arch is defined nowhere. The containment shape and the 'containment, not isomorphism' choice match the .md, and not_standardModelTruncation_of_subsingleton shows non-triviality, so the encoding is honest but does not carry the 'receiving the truncation' half of the statement."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "de76d4f7dd99",
+          "ts": "2e2065e21a75",
+          "lean": "a6281e850205"
+        },
+        "result": "warn",
+        "notes": "Honest uninstantiated class, but the target G is a free parameter not tied to the τ-image truncation.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class StandardModelTruncation (G : Type*) [Group G] (sm-gauge-truncation.lean:44) has sm_embeds : ∃ φ : SU(3) × SU(2) × U(1) →* G, Function.Injective φ, with a subsingleton refutation. The .md conjectures a group G_arch \"receiving the truncation\" (the image of the gauge groupoid symmetries under τ) with such an embedding; in Lean G is unconstrained, so the containment is stated but the link to the truncation is not."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "de76d4f7dd99",
+          "ts": "2e2065e21a75",
+          "lean": "a6281e850205"
+        },
+        "result": "warn",
+        "notes": "Containment shape is faithful; the defining property of G_arch is absent from the Lean.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: read existentially in G, the class is trivially true (G = the product itself). As a parametric class it is honest and refutable, but nothing in sm-gauge-truncation.lean:44 pins G to the τ-image of the gauge groupoid, which the .md makes the substance of G_arch. Partial."
+      }
     ]
   },
   "updated_at": "2026-08-15T21:15:41.696Z",

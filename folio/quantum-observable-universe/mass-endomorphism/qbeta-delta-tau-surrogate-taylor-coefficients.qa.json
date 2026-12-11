@@ -136,6 +136,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b13344e62794",
+          "ts": "25edc38535bb",
+          "lean": "0d62852f18d4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaDeltaTauSurrogateTaylorSeries.lean"
+        },
+        "result": "pass",
+        "notes": "Division identity N(1+w) = D(1+w)·Σc_k w^k + w^8 Q with the catalogue c_k and D(1)=12 a unit fixes c_0..c_7; remainder form also proved for the real surrogate",
+        "reviewed_at": "2026-12-11T16:51:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "surrogate_taylor_division (QBetaDeltaTauSurrogateTaylorSeries.lean:95) proves '324 * numer (1 + w) = denom (1 + w) * taylor7Cleared w + 4 * w ^ 8 * remQCleared w' over any CommRing, with numer/denom the .md's N(q) and 4q^8(q²+q+1) and taylorCoeffCleared k = 324·c_k (checked against the catalogue by taylorCoeffCleared_eq_catalogue); delta_tau_M_surrogate_taylor_remainder (line 142) gives Δ^surr(1+w) = taylor7 w + w^8·remQ w/denom(1+w) over ℝ. Since D(1) = 12 ≠ 0 this is the .md's Taylor-coefficient claim; only the 'hence unique' power-series step is left to the docstring."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -650,6 +670,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b13344e62794",
+          "ts": "25edc38535bb",
+          "lean": "0d62852f18d4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaDeltaTauSurrogateTaylorSeries.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean is a catalogue table) rebutted: the ref is a polynomial division identity with an explicit remainder, which determines c_0..c_7",
+        "reviewed_at": "2026-12-11T16:51:36.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an older ref, delta_tau_M_surrogate_taylor_witness, is only a table (QBetaDeltaTauSurrogateTaylorCoefficients.lean:42). Rebutted: the .ts ref surrogate_taylor_division (QBetaDeltaTauSurrogateTaylorSeries.lean:95) and delta_tau_M_surrogate_taylor_remainder (line 142) prove f(1+w) = Σ_{k<8} c_k w^k + w^8·(smooth near 0), which forces the eight coefficients; the grouped-frame values of the .md are surrogate_taylor_division_grouped."
       }
     ],
     "da-citation-misuse": [

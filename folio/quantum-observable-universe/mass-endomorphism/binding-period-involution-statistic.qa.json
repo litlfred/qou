@@ -1952,6 +1952,48 @@
         "severity": "major",
         "evidence": "Lean proves only n=3,4,5 instances (kernel-decided involution statistic vs expanded balanced sum). General n rests on Stanley's q-hook-maj formula and RSK/Schutzenberger descent preservation; degree and H_min closed form are not formalised."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "4e77f7533d28",
+          "ts": "fe2d6023323a",
+          "lean": "893fe565b0fc"
+        },
+        "result": "fail",
+        "notes": "Lean proves only the n=3,4,5 instances; the general-n identity, the degree n²−H_min(n) and the H_min closed form are not stated.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_period_involution_statistic_four (binding-period-involution-statistic.lean:151), with _three (:133) and _five (:175), checks S^bal(n)·q^{n(n-1)/2} against kernel-decided statExponents n for n = 3,4,5 only. The .md claims the identity for every n ≥ 1 plus the degree formula and H_min closed form; the general case rests on Stanley's fake-degree formula and Schützenberger, cited in the proof, with no general Lean statement."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "4e77f7533d28",
+          "ts": "fe2d6023323a",
+          "lean": "893fe565b0fc"
+        },
+        "result": "warn",
+        "notes": "Lean proves only the n=3,4,5 instances; the general-n identity, the degree n²−H_min(n) and the H_min closed form are not stated.",
+        "reviewed_at": "2026-12-11T16:41:02.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_period_involution_statistic_four (binding-period-involution-statistic.lean:151), with _three (:133) and _five (:175), checks S^bal(n)·q^{n(n-1)/2} against kernel-decided statExponents n for n = 3,4,5 only. The .md claims the identity for every n ≥ 1 plus the degree formula and H_min closed form; the general case rests on Stanley's fake-degree formula and Schützenberger, cited in the proof, with no general Lean statement."
+      }
     ]
   },
   "updated_at": "2026-12-07T18:59:48.434Z",

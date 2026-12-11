@@ -161,6 +161,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e69bfaa24a2",
+          "ts": "47d509e081dd",
+          "lean": "c2198dbf3f34"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free conjecture class encoding the boxed formula's shape (z = q^3/(q^2+1), all-pairs z^2 term, signs), but li2q and V are caller-supplied, so Li2^q's series and the braid-derived V_i^full are not pinned.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassEndomorphismTowerConj (mass-endomorphism-tower.lean) has the single field mass_eq : mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v), where massPoly = norm(prod V i) - sum li2q(-norm V i) - markovZD(q)^2 * pairSum over p.1 < p.2. No instance, no fake proof; positivity lemmas are genuine and conditional. The .md's specific Li2^q(z) = sum z^n/(n [n]_q) and V_i^full from beta are parameters, so the encoding is partial."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -422,6 +441,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e69bfaa24a2",
+          "ts": "47d509e081dd",
+          "lean": "c2198dbf3f34"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free conjecture class encoding the boxed formula's shape (z = q^3/(q^2+1), all-pairs z^2 term, signs), but li2q and V are caller-supplied, so Li2^q's series and the braid-derived V_i^full are not pinned.",
+        "reviewed_at": "2026-12-11T16:38:31.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassEndomorphismTowerConj (mass-endomorphism-tower.lean) has the single field mass_eq : mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v), where massPoly = norm(prod V i) - sum li2q(-norm V i) - markovZD(q)^2 * pairSum over p.1 < p.2. No instance, no fake proof; positivity lemmas are genuine and conditional. The .md's specific Li2^q(z) = sum z^n/(n [n]_q) and V_i^full from beta are parameters, so the encoding is partial."
       }
     ],
     "da-citation-misuse": [

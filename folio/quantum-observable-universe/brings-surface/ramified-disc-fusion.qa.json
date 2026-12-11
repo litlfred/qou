@@ -1417,6 +1417,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9e3999edd85",
+          "ts": "8137b7763926",
+          "lean": "ca6899c1e861",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/RamifiedDiscFusion.lean"
+        },
+        "result": "fail",
+        "notes": "Lean is one fixed vector shifted by a single ζ^-1; not the resolvent action w_k ↦ ζ^-k w_k; transpositions absent",
+        "reviewed_at": "2026-12-11T16:31:17.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "resolvent_agreement (lean/BraidKnotOctonion/RamifiedDiscFusion.lean:51) states resolvent ζ ∘ cyclic_perm = ζ^-1 • resolvent ζ, where resolvent ζ i is the fixed vector (1, ζ^-1, ζ^-2) (:40), not w_k = (1/√3) Σ_j ζ^{kj} c_j of amplitudes c_j. The .md's k-dependent phase ζ^-k and the transposition action (fix w_0, swap w_1, w_2 up to phase) are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1939,6 +1959,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9e3999edd85",
+          "ts": "8137b7763926"
+        },
+        "result": "fail",
+        "notes": "Objection survives: Lean states a different, weaker eigenvector fact; undisclosed",
+        "reviewed_at": "2026-12-11T16:31:18.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: :51 shows only that the single character vector (ζ^-i) is a ζ^-1-eigenvector of the cyclic shift, which neither involves the amplitudes c_j nor gives w_k ↦ ζ^-k w_k for each k; nothing about transpositions is formalised, and the .ts has no caveat."
       }
     ],
     "milnor-amalgamated-flow": [

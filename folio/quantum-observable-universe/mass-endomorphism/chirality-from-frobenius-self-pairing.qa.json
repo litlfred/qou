@@ -101,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "687320203d4d",
+          "ts": "855303ebd0af",
+          "lean": "359d3e8ba6f7",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean"
+        },
+        "result": "fail",
+        "notes": "Ref proves only the ring identity 1 − h² = 4 − [3]_q; a_K, items 1 and 3 and the O(h⁴) expansion in item 2 are not stated.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3 (lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean:94) proves 1 - heckeH q ^ 2 = 4 - qInt3 q by linear_combination. The self-pairing a_K, the chiral expansion 1 + w(K)h + O(h²), the amphichiral 1 − c_K h² + O(h⁴) and the Borromean product formula do not appear."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -362,6 +382,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "687320203d4d",
+          "ts": "855303ebd0af",
+          "lean": "359d3e8ba6f7",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean"
+        },
+        "result": "fail",
+        "notes": "Ref proves only the ring identity 1 − h² = 4 − [3]_q; a_K, items 1 and 3 and the O(h⁴) expansion in item 2 are not stated.",
+        "reviewed_at": "2026-12-11T16:41:03.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3 (lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean:94) proves 1 - heckeH q ^ 2 = 4 - qInt3 q by linear_combination. The self-pairing a_K, the chiral expansion 1 + w(K)h + O(h²), the amphichiral 1 − c_K h² + O(h⁴) and the Borromean product formula do not appear."
       }
     ],
     "da-citation-misuse": [

@@ -119,6 +119,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "MassIdentity is just B_pred ≥ 0; massInvariant is a free function (no tr_M, tower, Casimir); per-atom 'proofs' are norm_num on recorded predictions; a fake/weak version of the conjecture",
+        "reviewed_at": "2026-12-11T16:43:46.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atom_knot_mass_derivation (atom-knot-mass-derivation.lean:277) concludes 'MassIdentity cert', unfolded by 'show cert.B_pred_MeV ≥ 0', from class AtomKnotMassDerivationConjecture (line 247), whose 'massInvariant : MassDerivationCertificate → ℝ' and 'IsPipelineDerived' are free, and whose Yekutieli hypothesis is Nonempty T_w (yekutieli_of_inhabited). The .md conjectures M(𝔥) = ν_SDP·[tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})] and B = m_e·M(𝔥)|_{q=q0}; none of these terms is defined, so the Lean proves a non-negativity statement, not the identity."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -380,6 +399,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "Objection survives: 'mass identity' in Lean means B_pred ≥ 0, and the .md's 'ten AME-validated atoms are proved to satisfy the identity' rests on norm_num of recorded values",
+        "reviewed_at": "2026-12-11T16:43:46.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: MassIdentity cert reduces to cert.B_pred_MeV ≥ 0, so atom_knot_mass_derivation and the per-atom mass_identity_* theorems (after line 300, closed by norm_num on recorded B_pred) establish only that recorded predictions are non-negative. The .md's identity with Markov trace, tower and Casimir terms is different and stronger; the block's 'taken as a hypothesis' caveat concerns pipeline provenance, not this gap."
       }
     ],
     "da-citation-misuse": [

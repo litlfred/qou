@@ -1353,6 +1353,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3fdb830b0dc7",
+          "ts": "536d57262187",
+          "lean": "8b567f9ff0fc",
+          "lean_ref": "ef25a14f4391",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/substrate_radial_coordinate.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: aether_radial_coordinate returns the class field ctx.claim_reeb_rotation; the limit claims are not stated.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.aether_radial_coordinate (Core/substrate_radial_coordinate.lean:60) proves ctx.lieXi Z = ctx.J (ctx.smul (quantumPlanck ctx.q) Z) by := ctx.claim_reeb_rotation Z, a field of SubstrateRadialContext. The .md's proved content (the chart behaviour and the q-limits) is absent; the sibling .lean holds only ℏ_q facts and no aether_radial_coordinate."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1673,6 +1694,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3fdb830b0dc7",
+          "ts": "536d57262187",
+          "lean": "8b567f9ff0fc",
+          "lean_ref": "ef25a14f4391",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/substrate_radial_coordinate.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean only hands back the assumed rotation law and states nothing about Z = 0 at the vertical state, Z → 0 as q → ∞, Z → ∞ as q → 1, or the rotation stopping at q → 1.",
+        "reviewed_at": "2026-12-11T17:00:28.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.aether_radial_coordinate (Core/substrate_radial_coordinate.lean:60) proves ctx.lieXi Z = ctx.J (ctx.smul (quantumPlanck ctx.q) Z) by := ctx.claim_reeb_rotation Z, a field of SubstrateRadialContext. The .md's proved content (the chart behaviour and the q-limits) is absent; the sibling .lean holds only ℏ_q facts and no aether_radial_coordinate."
       }
     ],
     "da-citation-misuse": [

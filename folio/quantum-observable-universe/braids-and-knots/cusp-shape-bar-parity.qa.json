@@ -4319,6 +4319,26 @@
         },
         "reviewed_tree": "0d5f9be636be85fc1a25d241f0038c4374d2a452",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "4480d6b6b67a",
+          "ts": "498e8016f31c",
+          "lean": "4864886c2013",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CuspShapeBarParity.lean"
+        },
+        "result": "pass",
+        "notes": "cusp_barParity_split: any root of Φ6 in any field has barEven = 1, barOdd² = −3.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "cusp_barParity_split {ω : R} [Field R] (hω : ω^2 − ω + 1 = 0) : barEven ω = 1 ∧ barOdd ω ^ 2 = −3 (lean/BraidKnotOctonion/CuspShapeBarParity.lean:86), with barEven x = x + x⁻¹, barOdd x = x − x⁻¹. This is the .md display at the generality the .md proof states (any field with a root of Φ6)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -4600,6 +4620,26 @@
         },
         "reviewed_tree": "0d5f9be636be85fc1a25d241f0038c4374d2a452",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "4480d6b6b67a",
+          "ts": "498e8016f31c",
+          "lean": "4864886c2013",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CuspShapeBarParity.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (Vol/CS reading unproved) rebutted: the reading is interpretive; the stated identities are proved.",
+        "reviewed_at": "2026-12-11T16:34:43.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the \"two faces of Vol + iCS\" is not in Lean. The .md claim is the pair of identities, which the Lean proves; the complex-volume reading is explanatory text. Rebutted."
       }
     ],
     "da-citation-misuse": [

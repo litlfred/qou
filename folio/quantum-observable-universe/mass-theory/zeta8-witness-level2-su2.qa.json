@@ -636,6 +636,25 @@
         "reviewed_at": "2026-12-07T15:46:52.000Z",
         "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
         "evidence": "re-stamped after removing construction-history notes"
+      },
+      {
+        "field_hash": {
+          "md": "bc665e77f33f",
+          "ts": "d19630a95706",
+          "lean": "5af19aa41752"
+        },
+        "result": "pass",
+        "notes": "Lean states all three items exactly",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "zeta8_witness (zeta8-witness-level2-su2.lean:275) proves for IsPrimitiveRoot zeta 8: qPoch zeta 7 = 8, zeta^k != 1 for 1<=k<=7, orderOf sigma = 8 for any Hecke-quadratic sigma with an algebra hom phi sigma = zeta, and [4]_zeta = 0; matches the .md items 1-3."
       }
     ],
     "da-non-sequitur": [
@@ -1705,6 +1724,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc665e77f33f",
+          "ts": "d19630a95706",
+          "lean": "5af19aa41752"
+        },
+        "result": "pass",
+        "notes": "Lean states all three items exactly",
+        "reviewed_at": "2026-12-11T16:40:31.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "zeta8_witness (zeta8-witness-level2-su2.lean:275) proves for IsPrimitiveRoot zeta 8: qPoch zeta 7 = 8, zeta^k != 1 for 1<=k<=7, orderOf sigma = 8 for any Hecke-quadratic sigma with an algebra hom phi sigma = zeta, and [4]_zeta = 0; matches the .md items 1-3."
       }
     ],
     "proof-substantive": [

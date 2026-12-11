@@ -955,6 +955,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e8feabe7bf63",
+          "ts": "b9510013090b",
+          "lean": "17c6239ef8cd",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ShellClosureStability.lean"
+        },
+        "result": "fail",
+        "notes": "sigma_F is free class data, monotonicity is assumed via u0Prev <= u0Next, mu >= 2 is projected, tight blocks unencoded.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_closure_terminality (BraidsAndKnots/ShellClosureStability.lean:248) returns shell_closure_monotone (from ShellClosureMonotone's dual_lift_shadow_le with free sigma = nTarget*u0), NobleGasMultiOperator.multi (a projection of mu >= 2) and a strand count. sigma_F is not tied to any SDP, and claim 3 of the .md (any outgoing arrow leaves a dual optimum with >= mu tight blocks) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1714,6 +1734,26 @@
         "reviewed_at": "2026-11-24T10:25:25.005Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "e8feabe7bf63",
+          "ts": "b9510013090b",
+          "lean": "17c6239ef8cd",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ShellClosureStability.lean"
+        },
+        "result": "fail",
+        "notes": "sigma_F is free class data, monotonicity is assumed via u0Prev <= u0Next, mu >= 2 is projected, tight blocks unencoded.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shell_closure_terminality (BraidsAndKnots/ShellClosureStability.lean:248) returns shell_closure_monotone (from ShellClosureMonotone's dual_lift_shadow_le with free sigma = nTarget*u0), NobleGasMultiOperator.multi (a projection of mu >= 2) and a strand count. sigma_F is not tied to any SDP, and claim 3 of the .md (any outgoing arrow leaves a dual optimum with >= mu tight blocks) is not stated."
       }
     ],
     "da-citation-misuse": [

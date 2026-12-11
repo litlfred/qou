@@ -1386,6 +1386,26 @@
         "severity": "critical",
         "evidence": "AtomicNfWitnessContext carried FOURTEEN data fields (Z, N, A, Braid, Phi_1, pi_star, Phi_1_electron, electron_pos_star, gb_converges, W_max, NF_no_strip, F_Pauli, trAlt, net) and, as atomic_nf_witness_field, the theorems ENTIRE conclusion verbatim - all five sub-claims of the .md conjoined - which atomic_nf_witness returned. AGENTS.md 3b-cond item 5, and the largest carrier in this drain. The fields own docstring was candid (\"External theorem / missing input\") and correct that these are inputs; the defect is that the inputs were FIELDS, so the instance chose Phi_1, pi_star, F_Pauli, trAlt, net and the rest and then asserted five claims about its own choices. Two fields, Braid : Type and W_max : N -> N, appear in no sub-claim; W_max is the word cap for the A > 9 stripping regime, which is exactly the half of claim 4 NOT encoded, so the field that would carry the missing case was present and unused.",
         "notes": "Repaired to 1a disposition 3 over parameters. Two consequences derived rather than assumed: fPauli_nonneg (F_Pauli = |tr_alt/net| forces 0 <= F_Pauli - a Pauli character magnitude cannot be negative, and nothing previously checked it) and groundState_value_unique (sub-claim 1 says pi_star is a GLOBAL minimum, so any two minimisers agree in value - the content of \"global minimum\" as against \"a minimum found by descent\", which is the distinction the .md draws between the exact regime and the steepest-descent fallback). Verdict stays critical: claims 1-4 are named but unproved - nothing constructs H_(A+Z)(q), the atomic braid, Phi_1, the GS reduction or the Diamond-Lemma convergence claim 3 cites, and the A > 9 stripping branch is absent. Recorded in-file: claim 5 (\"Certificates (JSON) are committed to the repository\") is NOT a mathematical statement - it is a fact about this repository, unencodable in Lean by nature rather than by missing infrastructure, and it should never appear as a conjunct a future instance is expected to discharge. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "8bf0a68b0f6c",
+          "ts": "2adf76c322fe",
+          "lean": "2e50c77c54aa",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/atomic_nf_witness.lean"
+        },
+        "result": "fail",
+        "notes": "Lean ref is a def returning a Prop over free data (a carrier), not a theorem; nothing verified for Z = 1..20",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atomic_nf_witness (lean/QOU/Confinement/atomic_nf_witness.lean:92) is a def : Prop conjoining minimality of free Phi_1 functions, free predicates gb_converges and NF_no_strip, and F_Pauli = |trAlt/net|; it asserts nothing about the atomic braids or their Groebner-Shirshov normal form claimed in the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1714,6 +1734,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8bf0a68b0f6c",
+          "ts": "2adf76c322fe",
+          "lean": "2e50c77c54aa",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/atomic_nf_witness.lean"
+        },
+        "result": "fail",
+        "notes": "Lean ref is a def returning a Prop over free data (a carrier), not a theorem; nothing verified for Z = 1..20",
+        "reviewed_at": "2026-12-11T16:40:37.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "atomic_nf_witness (lean/QOU/Confinement/atomic_nf_witness.lean:92) is a def : Prop conjoining minimality of free Phi_1 functions, free predicates gb_converges and NF_no_strip, and F_Pauli = |trAlt/net|; it asserts nothing about the atomic braids or their Groebner-Shirshov normal form claimed in the .md."
       }
     ],
     "da-citation-misuse": [

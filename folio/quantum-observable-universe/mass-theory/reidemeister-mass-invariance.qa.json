@@ -1366,6 +1366,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36ccc04bfec1",
+          "ts": "38a1a3a8715b",
+          "lean": "21403a857969"
+        },
+        "result": "warn",
+        "notes": "Partial: Lean states invariance properties of arbitrary functionals on a toy carrier, not of the topological mass.",
+        "reviewed_at": "2026-12-11T16:36:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is about generic functionals on (writhe, crossingNumber) pairs, a carrier on which 'knot invariant' collapses to parity (bareMass_eq_of_parity, reidemeister-mass-invariance.lean:~200), so it cannot express invariance of Vol/hbar_q^2 or the def:borromean-quark condition (docstring: 'Not encoded'). Partly rebutted: the encoding is an honest, refutable hypothesis matching the R-I/R-II/R-III pattern of the .md, not a self-satisfying carrier."
       }
     ],
     "da-citation-misuse": [
@@ -1640,6 +1659,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36ccc04bfec1",
+          "ts": "38a1a3a8715b",
+          "lean": "21403a857969"
+        },
+        "result": "warn",
+        "notes": "Honest, refutable hypothesis class on caller-supplied functionals, but the toy (writhe, crossing) carrier cannot carry Vol/hbar^2; Borromean dependency not encoded; disclosed only in the Lean.",
+        "reviewed_at": "2026-12-11T16:36:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ReidemeisterMassInvariance (reidemeister-mass-invariance.lean:~108) takes bareMass, bindingEnergy : KnotDiagram → R_q as parameters with R-I/R-II invariance of bareMass, R-II invariance and R-I change of bindingEnergy; it is consistent and refutable (reidemeisterMassInvariance_writhe, not_reidemeisterMassInvariance_const). The referenced identity_preserved_by_shell_transition (:253) projects bareMass_R1_invariant. KnotDiagram records only (writhe, crossingNumber), so per bareMass_eq_of_parity bare mass takes at most two values and the .md's m_top = Vol(S^3∖K)/hbar_q^2 cannot be expressed; the .md does not disclose this."
       }
     ],
     "proof-no-self-assuming-projection": [

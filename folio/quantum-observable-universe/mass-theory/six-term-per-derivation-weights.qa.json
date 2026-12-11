@@ -152,6 +152,26 @@
         "severity": "major",
         "evidence": "Two declarations shared the fully-qualified name QOU.BraidKnot.SixTermPerDerivationWeights.binding_assembly, in the same namespace, in two files. The one the lean.ref actually resolves to (measured with resolveCanonicalLean, the resolver the QA sweep uses) was SixTermPerDerivationWeights.lean, holding \"opaque binding_assembly (Z N : Nat) : Float\" - an opaque constant asserting nothing, with a Float standing for a mass in MeV. The other, SixTermPerDerivationWeights/binding_assembly.lean, held BindingAssemblyContext (4 data fields + claim_six_term_recovery) and projected that field (3b-cond item 5) - and was unreachable, since the direct module path wins when it declares the named decl. That is the MIRROR of the 0a sibling-shadowing case: a library module path hiding a file in its own subdirectory. No module imports either; nothing in content/ names BindingAssemblyContext. Zero consumers.",
         "notes": "Repaired to 1a disposition 3. The reachable declaration now states the manuscripts five-term assembly over real parameters instead of being an opaque Float, and carries two sorry-free results: binding_assembly_eq_zero_of_no_separation (if every per-term value agrees between free and atomic and a_K = 1 then B = 0 - the sanity check the assembly must pass to be a binding energy) and not_binding_assembly_of_free_data. The unreachable projection file is drained to a shell recording the shadowing, kept so later resolver candidates find a real path. Verdict major not critical: the shape is now stated and one consequence derived. Still unencoded: T1 (descended Markov trace), T2/T3 (Phi_q vertex terms), T4 (tau of the dim_q Casimir), T6 (cyclotomic residue sum), a_K, and alpha = m_e*8G are reals the caller supplies - the file says which quantities combine and how, not why they are the ones that appear. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "404af8a5c9f1",
+          "ts": "ec91c8490033",
+          "lean": "116166ef6450",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/SixTermPerDerivationWeights.lean"
+        },
+        "result": "warn",
+        "notes": "Lean names the exact weighted assembly formula, but as an unasserted def Prop over opaque terms; nothing is proved about the six terms.",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "binding_assembly (lean/QOU/BraidsAndKnots/SixTermPerDerivationWeights.lean:50) is a def Prop: B = E_0β (T1_free - T1_atom) + α (T23_atom - T23_free) + m_e (T4_atom - T4_free) + E_0β (a_K - 1) T1_atom + (T6_atom - T6_free), identical in weights to the .md display; its docstring says 'Named, not asserted' and none of T1-T6, α or a_K are constructed. The .md statement is itself an assembly rule, so the shape is faithful, but no theorem backs the proposition beyond the sanity check binding_assembly_eq_zero_of_no_separation (:69)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -430,6 +450,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "404af8a5c9f1",
+          "ts": "ec91c8490033",
+          "lean": "116166ef6450",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/SixTermPerDerivationWeights.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: the formula's weights match exactly, but it is a named predicate, not a proved statement, and the terms are opaque.",
+        "reviewed_at": "2026-12-11T16:39:01.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: a proposition backed by a def Prop proves nothing. Partly rebutted: the .md content is the assembly with its per-term weights, which binding_assembly (lean/QOU/BraidsAndKnots/SixTermPerDerivationWeights.lean:50-56) reproduces exactly and is refutable at free data (not_binding_assembly_of_free_data); what is missing is any assertion linking the opaque T_i to the six terms."
       }
     ],
     "da-citation-misuse": [

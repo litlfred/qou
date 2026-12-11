@@ -1270,6 +1270,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c1efb0163586",
+          "ts": "c04560d52a58",
+          "lean": "5d81f8abaa07"
+        },
+        "result": "fail",
+        "notes": "traceMassDiff is a free class field, so the conjecture class is trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class QBetaTraceCounitConvergence (qbeta-trace-counit-convergence.lean:38) has free traceMassDiff and counitForm with converges : traceMassDiff = counitForm; setting traceMassDiff := counitForm inhabits it. The tower-summed per-braid mass difference m(n) - m(p) - m_e of the .md is not defined, so the conjecture is not stated."
       }
     ],
     "da-citation-misuse": [
@@ -1537,6 +1556,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c1efb0163586",
+          "ts": "c04560d52a58",
+          "lean": "5d81f8abaa07"
+        },
+        "result": "fail",
+        "notes": "traceMassDiff is a free class field, so the conjecture class is trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:45:27.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class QBetaTraceCounitConvergence (qbeta-trace-counit-convergence.lean:38) has free traceMassDiff and counitForm with converges : traceMassDiff = counitForm; setting traceMassDiff := counitForm inhabits it. The tower-summed per-braid mass difference m(n) - m(p) - m_e of the .md is not defined, so the conjecture is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [

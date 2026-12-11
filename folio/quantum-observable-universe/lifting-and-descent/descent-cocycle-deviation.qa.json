@@ -1329,6 +1329,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79eb23447938",
+          "ts": "d26fa3a6cbfc",
+          "lean": "ad7d009c8b36"
+        },
+        "result": "n/a",
+        "notes": "Block is now rem:descent-cocycle-deviation (remark recording a hypothesis), not a result block.",
+        "reviewed_at": "2026-12-11T16:31:44.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts exports remark() and the .md says the recursion is recorded, not derived. The library descent_cocycle_deviation (descent_cocycle_deviation.lean:62) returns ctx.claim_cocycle_deviation; the sibling (descent-cocycle-deviation.lean:56) returns tc.twisted_condition, a pointwise conjugation, a different statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1640,6 +1659,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79eb23447938",
+          "ts": "d26fa3a6cbfc",
+          "lean": "ad7d009c8b36"
+        },
+        "result": "n/a",
+        "notes": "Remark; result-claim divergence criterion does not apply.",
+        "reviewed_at": "2026-12-11T16:31:44.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "rem:descent-cocycle-deviation records a hypothesis; its Lean projections are honest for a record, though the sibling's statement differs from the .md recursion."
       }
     ],
     "da-citation-misuse": [

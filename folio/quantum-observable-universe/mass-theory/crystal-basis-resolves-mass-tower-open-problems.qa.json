@@ -155,6 +155,25 @@
         "severity": "minor",
         "evidence": "The Lean states the SHAPE of the block's claim but proves none of it. crystal_basis_reduction derives 'chirality AND term7 AND zHabiro' from three reduction hypotheses applied to three computation hypotheses -- modus ponens three times. What is NOT there: the three reductions themselves (conditional on Brundan-Kleshchev and Lecouvey, no instance supplied), the three finite computations (Type-B folded crystal multiplicity sum, depth-6 vertex enumeration, Kazhdan-Lusztig classical-limit functor), and any crystal combinatorics at all -- Type-B folding and Demazure sub-crystals appear only as the NAMES of opaque propositions. The fourth problem (Bloch-group decomposition of the EM coupling) is carried as a class parameter so its absence from the fields is legible, and nothing here proves it cannot be reduced; the context remark's 'transverse' is scope-limited, not an exclusion.",
         "notes": "The previous file was, in its entirety, 'class CrystalBasisCorrespondence where reduction_holds : Prop; reduction_holds_proof : reduction_holds' plus a theorem returning the second field. reduction_holds := True, reduction_holds_proof := trivial inhabits it, so the binder assumed nothing -- the purest self-assuming projection in the arc (AGENTS.md 3b-cond item 5). It also mentioned NOTHING from the block: no crystal, no chirality, no Term 7, no z-Habiro, no fourth problem. Re-encoded by taking the block at its word: a reduction is an implication (ReducesTo problem computation := computation -> problem), the proposition is three of them over caller-supplied propositions, and the theorem derives what a reduction is for. The .md is unchanged. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "0488ffed14b1",
+          "ts": "2c9dbc3ca7c0",
+          "lean": "6e9b3cbf63d5"
+        },
+        "result": "fail",
+        "notes": "Reductions are fields of a class over seven free Prop parameters (inhabited by taking every Prop True); nothing mentions crystals, Brundan-Kleshchev or Lecouvey",
+        "reviewed_at": "2026-12-11T16:40:27.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crystal_basis_reduction (crystal-basis-resolves-mass-tower-open-problems.lean:129) returns chirality ∧ term7 ∧ zHabiro by applying the fields chirality_reduces, term7_reduces, zHabiro_reduces of class CrystalBasisCorrespondence, whose seven arguments are arbitrary Props and ReducesTo p c := c -> p. These are free Prop carriers standing in for the claim; the .md's reduction of three mass-tower problems to Kashiwara-crystal combinatorics is not encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -432,6 +451,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0488ffed14b1",
+          "ts": "2c9dbc3ca7c0",
+          "lean": "6e9b3cbf63d5"
+        },
+        "result": "fail",
+        "notes": "Reductions are fields of a class over seven free Prop parameters (inhabited by taking every Prop True); nothing mentions crystals, Brundan-Kleshchev or Lecouvey",
+        "reviewed_at": "2026-12-11T16:40:27.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "crystal_basis_reduction (crystal-basis-resolves-mass-tower-open-problems.lean:129) returns chirality ∧ term7 ∧ zHabiro by applying the fields chirality_reduces, term7_reduces, zHabiro_reduces of class CrystalBasisCorrespondence, whose seven arguments are arbitrary Props and ReducesTo p c := c -> p. These are free Prop carriers standing in for the claim; the .md's reduction of three mass-tower problems to Kashiwara-crystal combinatorics is not encoded."
       }
     ],
     "da-citation-misuse": [

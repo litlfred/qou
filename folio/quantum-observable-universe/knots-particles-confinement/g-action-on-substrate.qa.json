@@ -1267,6 +1267,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "82afa2b8ca2a",
+          "ts": "30c44c284891",
+          "lean": "1296f4565c49",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the encoding does not state the conjecture.",
+        "reviewed_at": "2026-12-11T16:31:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md proposes a unique G-equivariant structure on the aether; L(B) has no G, no A and no equivariance, only positive reals, and its own N_sym docstring says it proves nothing about tr_F."
       }
     ],
     "da-citation-misuse": [
@@ -1540,6 +1560,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "82afa2b8ca2a",
+          "ts": "30c44c284891",
+          "lean": "1296f4565c49",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean"
+        },
+        "result": "fail",
+        "notes": "Class of bare reals; no group action; trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:31:42.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class GActionOnSubstrate (GActionOnSubstrate.lean:25) stores numIsotypicComponents : N, qDimEWSymmetric, higgsVev, qDimHiggsIdempotent : R with positivity/non-zero fields; N_sym_closed_form is rfl. Values 1,1,1,1 inhabit it; no SU(2)_L x U(1)_Y action on A, isotypic decomposition or uniqueness is stated."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -1446,6 +1446,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "181dae3a9bc2",
+          "ts": "b5710475d70d",
+          "lean": "919b23f99a8d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/beta4_hook.lean"
+        },
+        "result": "warn",
+        "notes": "Hook-weight closed form dim_q([2,2])²/[4]_q! derived algebraically; β₄ = −½w is by definition and its role as the Φ₄ coefficient is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "beta4_hook (lean/QOU/EightfoldWay/beta4_hook.lean:199) gives w22Rat 1 = 1/6, beta4Rat 1 = −1/12 and, for q in [1.10997858, 1.10997859], beta4Rat q = −½·w22Rat q with |beta4Rat q + 0.083| < 0.005; CommRingHookAlgebra proves w_[2,2] = dim_q([2,2])²/[4]_q! over a CommRing. But beta4Rat is defined as −½·w22Rat, so the .md claim that β₄ is the coefficient of Φ₄ in the four-channel mass formula (conditional on conj:shell-transition-knot) has no Lean statement."
       }
     ],
     "proof-no-trivial-true": [
@@ -2274,6 +2294,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "181dae3a9bc2",
+          "ts": "b5710475d70d",
+          "lean": "919b23f99a8d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/beta4_hook.lean"
+        },
+        "result": "warn",
+        "notes": "Hook-weight closed form dim_q([2,2])²/[4]_q! derived algebraically; β₄ = −½w is by definition and its role as the Φ₄ coefficient is not stated",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "beta4_hook (lean/QOU/EightfoldWay/beta4_hook.lean:199) gives w22Rat 1 = 1/6, beta4Rat 1 = −1/12 and, for q in [1.10997858, 1.10997859], beta4Rat q = −½·w22Rat q with |beta4Rat q + 0.083| < 0.005; CommRingHookAlgebra proves w_[2,2] = dim_q([2,2])²/[4]_q! over a CommRing. But beta4Rat is defined as −½·w22Rat, so the .md claim that β₄ is the coefficient of Φ₄ in the four-channel mass formula (conditional on conj:shell-transition-knot) has no Lean statement."
       }
     ],
     "expo-milnor-clarity": [

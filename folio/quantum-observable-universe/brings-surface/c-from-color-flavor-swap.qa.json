@@ -144,6 +144,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "49a9ba4d3254",
+          "ts": "cc45c094f154",
+          "lean": "1f47733b756f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CFromColorFlavorSwap.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class has one field over an untied weight W; satisfiable by uniform weights (status note: VACUOUS-LEAN)",
+        "reviewed_at": "2026-12-11T16:27:09.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class CFromColorFlavorSwap (lean/QOU/BraidsAndKnots/CFromColorFlavorSwap.lean:108) has the single field weight_conj_invariant over InterNucleonChannelColorTube.weight, which is never tied to the S5/SO(3) action, so the uniform weights 1/9 inhabit it. Item 2 (C^2 = id) and the chirality invariance are genuinely proved, but item 3 (C commutes with bar, CPT = C·P·T) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -405,6 +425,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "49a9ba4d3254",
+          "ts": "cc45c094f154"
+        },
+        "result": "warn",
+        "notes": "Encoding near-vacuous but the block's status note discloses it",
+        "reviewed_at": "2026-12-11T16:27:09.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives that the class is inhabited by uniform weights and so does not state the conjecture about the canonical W; the authorNote (conjecture audit 2026-11-28) records exactly 'VACUOUS-LEAN', and no proof is faked from it beyond conditional corollaries."
       }
     ],
     "da-citation-misuse": [

@@ -73,6 +73,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "Top class carries a free crossings function whose only field is the conclusion; selection predicate free.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class EWHiggsTorusLinkTriplet (electroweak-higgs-torus-link-triplet.lean:172) has a free crossings : Fin 3 -> N with identification : crossings 0 = 4 and 1 = 6 and 2 = 8 plus sector bits copied from EWSectorAssignment, itself free Bool/Int labels; EWSelectionPrinciple has a free isCarrier predicate. crossings := ![4,6,8] inhabits the top class; no object for W, Z or H is linked to T(2,4), T(2,6), T(2,8)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1340,6 +1359,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the identification is restated as trivially satisfiable labels.",
+        "reviewed_at": "2026-12-11T16:31:41.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The conjecture is the physical identification W <-> T(2,4), Z <-> T(2,6), H <-> T(2,8); L(B) encodes it as numeric labels any instance can supply, so it does not state the identification. The class docstrings are candid that t3Label is a free choice."
       }
     ],
     "da-citation-misuse": [

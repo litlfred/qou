@@ -1368,6 +1368,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8813ff4e06e7",
+          "ts": "8943e854933c",
+          "lean": "bd2198486899"
+        },
+        "result": "fail",
+        "notes": "All class fields are free and the file supplies a global trivial instance (no crossings, mass 0) that discharges the conjecture for every K, C.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LiftedCrossingLocality (lifted-crossing-locality.lean) with free crossings, massGB, massGBSubset, localFactor and factorization; 'instance canonical {K C : Type*} : LiftedCrossingLocality K C' with crossings := [] and masses 0. The .md's factorization m_GB(beta|S lifted) = m_GB(K) prod eta(c) is trivially inhabited, so the conjecture is presented as satisfied."
       }
     ],
     "da-citation-misuse": [
@@ -1762,6 +1781,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8813ff4e06e7",
+          "ts": "8943e854933c",
+          "lean": "bd2198486899"
+        },
+        "result": "fail",
+        "notes": "All class fields are free and the file supplies a global trivial instance (no crossings, mass 0) that discharges the conjecture for every K, C.",
+        "reviewed_at": "2026-12-11T16:38:29.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class LiftedCrossingLocality (lifted-crossing-locality.lean) with free crossings, massGB, massGBSubset, localFactor and factorization; 'instance canonical {K C : Type*} : LiftedCrossingLocality K C' with crossings := [] and masses 0. The .md's factorization m_GB(beta|S lifted) = m_GB(K) prod eta(c) is trivially inhabited, so the conjecture is presented as satisfied."
       }
     ],
     "proof-no-self-assuming-projection": [

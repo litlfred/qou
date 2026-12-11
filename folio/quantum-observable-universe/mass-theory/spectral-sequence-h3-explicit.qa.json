@@ -122,6 +122,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d602f0955518",
+          "ts": "7dfcdda2b9e9",
+          "lean": "e96909b74669",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/spectral_sequence_h3_explicit.lean"
+        },
+        "result": "pass",
+        "notes": "Conjecture's explicit identities are stated and proved over a generic CommRing algebra; the ref decl states the trace corollary faithfully.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "h3_trace_standard_basis (lean/BraidKnotOctonion/spectral_sequence_h3_explicit.lean:158) proves, for any trace τ on an R-algebra with Hecke relations s_i^2 = a s_i + 1 and the braid relation, τ s2 = τ s1, τ(s2 s1) = τ(s1 s2), τ(s1 s2 s1) = a τ(s1 s2) + τ s1, matching the .md's six values t0, t1, t1, t2, t2, a t2 + t1; companion decls state the commutator kill h3_diff_eq_commutators (:122), independence h3_cocentre_independent (:201) and E1 ranks (:73)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -748,6 +768,26 @@
         "reviewed_at": "2026-11-24T10:20:47.432Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "d602f0955518",
+          "ts": "7dfcdda2b9e9",
+          "lean": "e96909b74669",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/spectral_sequence_h3_explicit.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: identities and independence proved, but rank HH0 = 3 is not stated as a module rank and the E_inf ranks come from subtracting a hard-coded list.",
+        "reviewed_at": "2026-12-11T16:40:18.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: einf_ranks_h3 (spectral_sequence_h3_explicit.lean:218) subtracts the literal list [0,1,1,1] from the E1 counts, and no declaration states that HH0(H3) is free of rank 3 when [2]_Q[3]_Q is not a zero divisor. Partly rebutted: the kills (:122, :148) and the trivial/sign/reflection independence (:201) are genuinely proved, so the content is present piecewise."
       }
     ],
     "da-citation-misuse": [

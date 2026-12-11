@@ -1589,6 +1589,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61edccc9c0d1",
+          "ts": "01967ab90376",
+          "lean": "414239a42eae"
+        },
+        "result": "n/a",
+        "notes": "Block is now rem:compound-beta-shell-calibration (remark), not a result block.",
+        "reviewed_at": "2026-12-11T16:31:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts now exports remark() with label rem:compound-beta-shell-calibration. For the record, the Lean's single_calibration_framework (compound-beta-shell-calibration.lean) is a rfl unfolding and magicCrossingQ omits the absolute values of the .md formula."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2245,6 +2264,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "61edccc9c0d1",
+          "ts": "01967ab90376",
+          "lean": "414239a42eae"
+        },
+        "result": "n/a",
+        "notes": "Remark; result-claim divergence criterion does not apply.",
+        "reviewed_at": "2026-12-11T16:31:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "rem:compound-beta-shell-calibration is a remark; the Lean defines magicCrossingQ and compoundBetaYTarget and proves only reference_E_0_MeV = E_0_MeV by rfl."
       }
     ],
     "da-citation-misuse": [

@@ -1476,6 +1476,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "516fcf5db4d0",
+          "ts": "a1ab39f5219e",
+          "lean": "4442587be297"
+        },
+        "result": "warn",
+        "notes": "Library Lean is honest but near-trivial: Vol(L_Hopf) = 0 (the cited Thurston input) is a hypothesis on a free real, and the rest is 0*c = 0 substitution; nothing ties Vol_Hopf to the Hopf link.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem nucleon_borromean_topology (lean/QOU/MassTheory/nucleon_borromean_topology.lean:49) assumes h_vol_hopf : Vol_Hopf = 0, h_mass_volume : mass_volume = Vol_Hopf * c, h_mass_total : mass_total = mass_volume + mass_skein and concludes mass_volume = 0 and mass_total = mass_skein. This matches the .md's conditional step; the .md's geometric claim Vol(L_Hopf) = 0 is supplied as hypothesis (provedIn thurston1978), not stated about the link."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1702,6 +1721,25 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Lean formalization and narrative for 'Nucleon Borromean topology and Hopf-link binding' are in complete agreement.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "516fcf5db4d0",
+          "ts": "a1ab39f5219e",
+          "lean": "4442587be297"
+        },
+        "result": "warn",
+        "notes": "Library Lean is honest but near-trivial: Vol(L_Hopf) = 0 (the cited Thurston input) is a hypothesis on a free real, and the rest is 0*c = 0 substitution; nothing ties Vol_Hopf to the Hopf link.",
+        "reviewed_at": "2026-12-11T16:38:32.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem nucleon_borromean_topology (lean/QOU/MassTheory/nucleon_borromean_topology.lean:49) assumes h_vol_hopf : Vol_Hopf = 0, h_mass_volume : mass_volume = Vol_Hopf * c, h_mass_total : mass_total = mass_volume + mass_skein and concludes mass_volume = 0 and mass_total = mass_skein. This matches the .md's conditional step; the .md's geometric claim Vol(L_Hopf) = 0 is supplied as hypothesis (provedIn thurston1978), not stated about the link."
       }
     ],
     "da-citation-misuse": [

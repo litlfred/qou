@@ -124,6 +124,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9476f50384a",
+          "ts": "8d6a0d626d0e",
+          "lean": "163bea946039",
+          "lean_path": "folio/quantum-observable-universe/lean/MathlibExt/QBesselContiguityRecurrence.lean"
+        },
+        "result": "warn",
+        "notes": "Referenced decl proves only the first-kind converse (recurrence ⇒ product form); the forward A_k and B_k recurrences and second-kind converse are separate, faithful theorems in the same file. Non-vacuous, ring-first with IsUnit denominators.",
+        "reviewed_at": "2026-12-11T16:54:08.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qbessel_first_kind_coeff_closed_form (QBesselContiguityRecurrence.lean:163) proves c k = c 0 * ∏_{j<k} (-1)·[(1-q^{j+1})(1-aq^{j+1})]⁻¹ from the first-kind recurrence and unit denominators. The .md's forward recurrences for the explicit A_k, B_k are jacksonFirstCoeff_recurrence and jacksonSecondCoeff_recurrence, and the second-kind converse is qbessel_second_kind_coeff_closed_form, none named by the lean ref."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -638,6 +658,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9476f50384a",
+          "ts": "8d6a0d626d0e",
+          "lean": "163bea946039",
+          "lean_path": "folio/quantum-observable-universe/lean/MathlibExt/QBesselContiguityRecurrence.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: the cited Lean carries one of four sub-claims; the remainder is proved faithfully in sibling decls of the same file, so the objection is rebutted in substance but not by the ref.",
+        "reviewed_at": "2026-12-11T16:54:08.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) (the ref) only shows that a sequence obeying the first-kind recurrence has product form, weaker than S(B)'s claim that the explicit Pochhammer coefficients A_k, B_k satisfy the recurrences. Rebutted by jacksonFirstCoeff_recurrence / jacksonSecondCoeff_recurrence in QBesselContiguityRecurrence.lean, but the block's lean ref covers only part."
       }
     ],
     "da-citation-misuse": [

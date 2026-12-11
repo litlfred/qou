@@ -1660,6 +1660,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cfabe9cf6caa",
+          "ts": "233a9126adff",
+          "lean": "790a56bfb533"
+        },
+        "result": "fail",
+        "notes": "Ref proves polynomial surrogate identities; the conditional class encodes exact Form A = Form B, not the conjectured first-order ratio.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_beta_spectral_bridge (q-beta-spectral-bridge.lean:254) proves three polynomial identities in (h, z) with ln(V_pp/V_nn) replaced by a quadratic truncation; it never states Q^A/Q^B = 1 + (z-1)h/2 + O(h^2) or the exponential tower remainder. The BorromeanQuark class field forms_agree : Q_beta_A = Q_beta_B (projected by q_beta_spectral_conditional) asserts exact agreement, which differs from the .md's conjecture."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1980,6 +1999,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cfabe9cf6caa",
+          "ts": "233a9126adff",
+          "lean": "790a56bfb533"
+        },
+        "result": "fail",
+        "notes": "Ref proves polynomial surrogate identities; the conditional class encodes exact Form A = Form B, not the conjectured first-order ratio.",
+        "reviewed_at": "2026-12-11T16:45:26.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q_beta_spectral_bridge (q-beta-spectral-bridge.lean:254) proves three polynomial identities in (h, z) with ln(V_pp/V_nn) replaced by a quadratic truncation; it never states Q^A/Q^B = 1 + (z-1)h/2 + O(h^2) or the exponential tower remainder. The BorromeanQuark class field forms_agree : Q_beta_A = Q_beta_B (projected by q_beta_spectral_conditional) asserts exact agreement, which differs from the .md's conjecture."
       }
     ],
     "da-citation-misuse": [

@@ -1207,6 +1207,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0a0b897993e3",
+          "ts": "ecfd423792a3",
+          "lean": "bab7b5d7fd2a"
+        },
+        "result": "fail",
+        "notes": "Lean is a numeric wrapper (6-1=5, 6/2=3, 5-3=2); conjecture not stated",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "benzene_weights (organic-chemistry/chain-ring-comparison.lean:35) states (6 - 1 = 5) ∧ (6 / 2 = 3) ∧ (5 - 3 = 2) by omega. The .md conjectures ΔE ∝ [(N−1) − Δ̃_{T(2,N)}(q)]·|q+q⁻¹|_mol; no energy, Alexander polynomial or proportionality appears in the Lean."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1528,6 +1547,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0a0b897993e3",
+          "ts": "ecfd423792a3",
+          "lean": "bab7b5d7fd2a"
+        },
+        "result": "fail",
+        "notes": "Lean proves natural-number arithmetic unrelated to the energy claim",
+        "reviewed_at": "2026-12-11T16:42:54.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: L(B) is ℕ arithmetic on the literal 6 and never mentions ΔE, Δ̃_{T(2,N)}(q) or the molecular scale; it neither states nor proves the conjecture. Nothing in the block discloses that the Lean is only a weight count, so the objection survives."
       }
     ],
     "da-citation-misuse": [

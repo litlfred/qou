@@ -136,6 +136,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a7506370a205",
+          "ts": "f1d30ca71f46",
+          "lean": "581587eab850"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md ring identity exactly over any CommRing, plus the exact-recovery corollary when c_{k+2} = 0.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem bias_correction_recovers_alg (q-beta-c-k-leading-bias-correction-identity.lean) : biasedExtraction c_alg u k - biasedExtraction c_alg u (k+1) * u = c_alg k - c_alg (k+2) * u^2 with biasedExtraction c_alg u j := c_alg j + c_alg (j+1) * u, the .md's bias model; bias_correction_recovers_alg_exact_when_truncated gives c_alg k under c_alg (k+2) = 0. Unweakened, no measured values."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -397,6 +416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a7506370a205",
+          "ts": "f1d30ca71f46",
+          "lean": "581587eab850"
+        },
+        "result": "pass",
+        "notes": "Lean states the .md ring identity exactly over any CommRing, plus the exact-recovery corollary when c_{k+2} = 0.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem bias_correction_recovers_alg (q-beta-c-k-leading-bias-correction-identity.lean) : biasedExtraction c_alg u k - biasedExtraction c_alg u (k+1) * u = c_alg k - c_alg (k+2) * u^2 with biasedExtraction c_alg u j := c_alg j + c_alg (j+1) * u, the .md's bias model; bias_correction_recovers_alg_exact_when_truncated gives c_alg k under c_alg (k+2) = 0. Unweakened, no measured values."
       }
     ],
     "da-citation-misuse": [

@@ -115,6 +115,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80b6c815fb46",
+          "ts": "e9bb1c3606e0",
+          "lean": "42c7d546262a"
+        },
+        "result": "fail",
+        "notes": "Free-carrier class: tr_transient, tr_descended, vol_identity are free ring fields, so vol_eq is satisfiable by choice; Φ_q, Vol, |·| absent",
+        "reviewed_at": "2026-12-11T16:21:38.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MassEndomorphism (mass-endomorphism-conjecture.lean:48) has fields 'tr_transient : R', 'tr_descended : R', 'vol_identity : R' and 'vol_eq : tr_transient = vol_identity - tr_descended'; z : Fin N → R is never used. The .md conjectures tr_M(Φ^trans(β)) = Σ Φ_q(z_i) = Vol(K_β)/ħ_q² − |tr_M(ρ(β))|; any ring triple inhabits the class, so it does not state the conjecture (no sorry, no fake instance)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -634,6 +653,25 @@
         "reviewed_at": "2026-11-21T15:57:36.000Z",
         "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
         "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (Phi_q is 'the candidate for' binding-energy differences and the binding magnitude is stated open; 'binding energy' dropped from the categorically-derived list; 'a fit, not a prediction' -> 'a fit'; display math reflowed). No instance found."
+      },
+      {
+        "field_hash": {
+          "md": "80b6c815fb46",
+          "ts": "e9bb1c3606e0",
+          "lean": "42c7d546262a"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the class is trivially inhabited and drops Φ_q, the volume and the absolute value",
+        "reviewed_at": "2026-12-11T16:21:38.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: setting tr_transient := vol_identity - tr_descended inhabits MassEndomorphism for every ring, so the 'conjecture' is vacuously consistent and fullMass_eq_volume etc. are ring rearrangements. The block's own text asks for a closed form in Φ_q and Vol(K_β)/ħ_q²; none is defined in the Lean, and |tr_descended| is replaced by tr_descended."
       }
     ],
     "da-citation-misuse": [

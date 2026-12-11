@@ -118,6 +118,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5a5025c95c6",
+          "ts": "125b6475eb95",
+          "lean": "ce845f744efb"
+        },
+        "result": "fail",
+        "notes": "Uniqueness is the class field U.unique (self-assuming); Wenzl closed form never stated",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "wenzl_bridge_applicability_qou (wenzl-bridge-applicability-qou.lean:103) is proved by exact U.unique ..., where class MarkovTraceFamilyOneDim (:81) carries the uniqueness of normalised Markov traces as its field; the .md claims uniqueness and equality with the Wenzl-bridge closed form, and the latter is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -379,6 +398,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d5a5025c95c6",
+          "ts": "125b6475eb95",
+          "lean": "ce845f744efb"
+        },
+        "result": "fail",
+        "notes": "Uniqueness is the class field U.unique (self-assuming); Wenzl closed form never stated",
+        "reviewed_at": "2026-12-11T16:40:29.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "wenzl_bridge_applicability_qou (wenzl-bridge-applicability-qou.lean:103) is proved by exact U.unique ..., where class MarkovTraceFamilyOneDim (:81) carries the uniqueness of normalised Markov traces as its field; the .md claims uniqueness and equality with the Wenzl-bridge closed form, and the latter is not stated."
       }
     ],
     "da-citation-misuse": [

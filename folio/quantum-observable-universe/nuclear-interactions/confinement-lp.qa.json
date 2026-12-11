@@ -113,6 +113,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ff37c74e86ae",
+          "ts": "a9b057dc6c3b",
+          "lean": "48c79a00e947",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/ConfinementLP.lean"
+        },
+        "result": "pass",
+        "notes": "Concrete six-variable LP over the H_3 trace data; feasibility, bound, zero optimum and optimality criterion all stated",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_lp_parts (lean/QOU/Confinement/ConfinementLP.lean:312) proves, for q > 1, z(q^2+1) = q^3, n >= 0 and c q^2 <= M with c*denom = n, that n e_1 is feasible, the objective is >= 0 on the feasible set, confinementSignOptimum is feasible with objective 0, and a feasible x is optimal iff its objective is 0; matches the .md items."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1682,6 +1702,26 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ff37c74e86ae",
+          "ts": "a9b057dc6c3b",
+          "lean": "48c79a00e947",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/ConfinementLP.lean"
+        },
+        "result": "pass",
+        "notes": "Concrete six-variable LP over the H_3 trace data; feasibility, bound, zero optimum and optimality criterion all stated",
+        "reviewed_at": "2026-12-11T16:40:39.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_lp_parts (lean/QOU/Confinement/ConfinementLP.lean:312) proves, for q > 1, z(q^2+1) = q^3, n >= 0 and c q^2 <= M with c*denom = n, that n e_1 is feasible, the objective is >= 0 on the feasible set, confinementSignOptimum is feasible with objective 0, and a feasible x is optimal iff its objective is 0; matches the .md items."
       }
     ],
     "da-citation-misuse": [

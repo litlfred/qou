@@ -1019,6 +1019,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a4c63ad4b9d",
+          "ts": "d866cf0dc956",
+          "lean": "cb0435ceb600"
+        },
+        "result": "fail",
+        "notes": "Class with instance-chosen delta and delta_max (ρ phantom) is inhabited by delta = 0; the bound for the actual Δ^(n)(ϱ) is not stated",
+        "reviewed_at": "2026-12-11T16:29:26.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class JetTowerUniformDeltaMax (sibling jet-tower-uniform-delta-max.lean:38) has fields delta : ℕ → ℝ, delta_max : ℝ, delta_max_nonneg and uniform_bound : ∀ n ≥ 1, |delta n| ≤ delta_max, with the vortex ϱ a phantom parameter. Since delta is chosen by the instance, delta = 0 satisfies it; nothing ties delta to Δ^(n)(ϱ) = 𝔪^(n)(ϱ_free) − 𝔪^(n)(ϱ_atom), so the conjecture is vacuously encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1280,6 +1299,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a4c63ad4b9d",
+          "ts": "d866cf0dc956",
+          "lean": "cb0435ceb600"
+        },
+        "result": "fail",
+        "notes": "Class with instance-chosen delta and delta_max (ρ phantom) is inhabited by delta = 0; the bound for the actual Δ^(n)(ϱ) is not stated",
+        "reviewed_at": "2026-12-11T16:29:26.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class JetTowerUniformDeltaMax (sibling jet-tower-uniform-delta-max.lean:38) has fields delta : ℕ → ℝ, delta_max : ℝ, delta_max_nonneg and uniform_bound : ∀ n ≥ 1, |delta n| ≤ delta_max, with the vortex ϱ a phantom parameter. Since delta is chosen by the instance, delta = 0 satisfies it; nothing ties delta to Δ^(n)(ϱ) = 𝔪^(n)(ϱ_free) − 𝔪^(n)(ϱ_atom), so the conjecture is vacuously encoded."
       }
     ],
     "da-citation-misuse": [

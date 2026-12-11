@@ -1392,6 +1392,26 @@
         "reviewed_at": "2026-11-21T16:29:49.000Z",
         "reviewed_sha": "d8c74f6949d",
         "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "49e1722d0baa",
+          "ts": "42faa8684adf",
+          "lean": "a157f80b6513",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/mi_sw_cartan_reduction.lean"
+        },
+        "result": "warn",
+        "notes": "Item 3 derived from its stated hypotheses; items 1-2 (trivialisation, weight decomposition) not formalised",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "mi_sw_cartan_reduction (lean/QOU/MassTheory/mi_sw_cartan_reduction.lean:142) derives A = cartanEmbed(X·dz) and A.cartan = λ_SW from context fields abelianised_plus/minus (A^± = 0), cartan_local_form (A^0 = X dz) and sw_eq_local_form (λ_SW = X dz) — item 3's hypotheses plus the SW-differential identity, the latter carried as a hypothesis. Items 1-2 of the .md are not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2001,6 +2021,24 @@
         "reviewed_at": "2026-11-21T16:29:49.000Z",
         "reviewed_sha": "d8c74f6949d",
         "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "49e1722d0baa",
+          "ts": "42faa8684adf"
+        },
+        "result": "warn",
+        "notes": "Lean honest but thin; both caveats disclose that the reduction is assumed piecewise",
+        "reviewed_at": "2026-12-11T16:30:47.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that A^0 = λ_SW is assumed through cartan_local_form and sw_eq_local_form survives in part; the caveats (round-trip audit C18) state exactly this and that the trivialisation is not formalised, and the .md makes the Cartan identification an explicit hypothesis."
       }
     ],
     "da-citation-misuse": [

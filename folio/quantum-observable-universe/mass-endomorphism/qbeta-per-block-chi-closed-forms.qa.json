@@ -159,6 +159,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4180f47bb7ac",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206"
+        },
+        "result": "fail",
+        "notes": "Conjecture unencoded: chi_block_* are DEFINED as the conjectured rational forms and docstring-labelled 'Per-block character'; the ref proves only the Evidence algebra",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (conj builder) conjectures the three rational functions are χ_λ(Δ_{T_β}) on H_3(q) and says 'What is open is that these rational functions are the characters of Δ_{T_β}'. Sibling qbeta-per-block-chi-closed-forms.lean defines 'noncomputable def chi_block_3 (q : ℝ) : ℝ := -(q^2 - 1) * (q^2 + 1)^2 / (4 * q)' (and chi_block_21, chi_block_111) under the docstring 'Per-block character χ_(3)(Δ_{T_β})(q)'; the ref chi_block_antipode_pairing (.lean:130) proves 'chi_block_111 q = q⁻¹ ^ 4 * chi_block_3 q' by field_simp. No Hecke trace or seminormal representation appears, so the conjectured identification is replaced by a definition."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -673,6 +692,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4180f47bb7ac",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean proves facts about definitions named as characters, and its docstrings claim the vanishing 'confirms Δτ_M(1) = 0'",
+        "reviewed_at": "2026-12-11T16:26:25.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: chi_blocks_vanish_at_one's docstring says 'This confirms Δτ_M(1) = 0 regardless of the y_λ weights', but chi_block_3/21/111 (qbeta-per-block-chi-closed-forms.lean:71-102) are the closed forms by definition, so nothing about Δ_{T_β} = B_n − B_p is checked. The .md's Evidence paragraph and its 'What is open' sentence disclose the gap, which rebuts dishonesty in the prose but not the Lean: L(B) is the Evidence algebra, a different statement from S(B)."
       }
     ],
     "da-citation-misuse": [

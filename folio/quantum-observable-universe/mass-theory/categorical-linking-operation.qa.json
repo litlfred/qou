@@ -1241,6 +1241,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3b85bc2494ff",
+          "ts": "0ce1035cc196",
+          "lean": "cc5d2f948322"
+        },
+        "result": "pass",
+        "notes": "Proved properties 1, 2 and pre-trace 3 are Lean theorems about lk; conditional properties are fields of a no-instance class shown to be a genuine constraint",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical-linking-operation.lean:189 defines lk D k a b := D.tau (c^k * b) • D.dual a; lk_bilinear (:230), lk_zero (:243) and preLk_add (:261) prove the .md's 'proved' items 1, 2 and the pre-trace half of 3, and class CategoricalLinkingOperation (:299) carries postTraceMultiplicative, traceCutSymmetric, barCompatible (items 3-post, 4, 5) with no instance and an explicit counterexample showing the first field can fail. Matches the .md's proved/conditional split."
       }
     ],
     "da-citation-misuse": [
@@ -1538,6 +1557,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3b85bc2494ff",
+          "ts": "0ce1035cc196",
+          "lean": "cc5d2f948322"
+        },
+        "result": "pass",
+        "notes": "Proved properties 1, 2 and pre-trace 3 are Lean theorems about lk; conditional properties are fields of a no-instance class shown to be a genuine constraint",
+        "reviewed_at": "2026-12-11T16:40:22.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical-linking-operation.lean:189 defines lk D k a b := D.tau (c^k * b) • D.dual a; lk_bilinear (:230), lk_zero (:243) and preLk_add (:261) prove the .md's 'proved' items 1, 2 and the pre-trace half of 3, and class CategoricalLinkingOperation (:299) carries postTraceMultiplicative, traceCutSymmetric, barCompatible (items 3-post, 4, 5) with no instance and an explicit counterexample showing the first field can fail. Matches the .md's proved/conditional split."
       }
     ],
     "proof-no-self-assuming-projection": [

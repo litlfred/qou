@@ -1448,6 +1448,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "546ae3f60056",
+          "ts": "e19f63ccff22",
+          "lean": "6c707eb8448d"
+        },
+        "result": "fail",
+        "notes": "Composite is defined to be the constituent product by a structure field, so the theorem is a rewrite; Markov trace, monotone hypothesis and path independence are absent.",
+        "reviewed_at": "2026-12-11T16:45:38.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "transfer_matrix_level_independence_of_derived (transfer-matrix-level-independence.lean:136) proves D.composite H1 = D.composite H2 from equal constituent lists, by rewriting with the DerivedComposite field composite_eq : composite H = product of constituentPolynomials (:~128). The .md's claims (constituent product = tr_M(ρ(β_H)) for generator-monotone words, writhe-normalised path independence under isotopy, conjugation invariance) are not stated; the agreement is assumed as composite_eq."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1763,6 +1782,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "546ae3f60056",
+          "ts": "e19f63ccff22",
+          "lean": "6c707eb8448d"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) assumes constituent-composite agreement and says nothing about isotopy or Markov traces.",
+        "reviewed_at": "2026-12-11T16:45:39.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) is vacuous relative to S(B), since 'composite' is by definition the constituent product. It survives: transfer-matrix-level-independence.lean:136-140 uses only D.composite_eq; the isotopy statement was removed (:145-157) and not replaced, and the .md does not disclose this."
       }
     ],
     "da-citation-misuse": [

@@ -1597,6 +1597,50 @@
         },
         "evidence": "Statement: with q + q⁻¹ > 0, q − z < (z − h)(q + q⁻¹), z(q + q⁻¹) < z + q⁻¹ and −h ≤ d ≤ 0, μ = z + d satisfies μ ≠ μ₋ = (q − z)/(q + q⁻¹) and μ ≠ μ₊ = (z + q⁻¹)/(q + q⁻¹). Lean: theorem interface_never_equals_isospin_weight (q z h d : R) (hs : 0 < q + q⁻¹) (hlo) (hhi) (hd_lo : −h ≤ d) (hd_hi : d ≤ 0) : z + d ≠ (q − z)/(q + q⁻¹) ∧ z + d ≠ (z + q⁻¹)/(q + q⁻¹) (QOU/Nuclear/GramSignature.lean:742), from band_strictly_between, mu_singlet_below_floor (div_lt_iff₀) and mu_triplet_above_ceiling (lt_div_iff₀), then ne_of_gt / ne_of_lt. No sorry."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "2dd390a978ba",
+          "ts": "8e2b415ed701",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean matches the corollary's hypotheses and both disequalities.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "interface_never_equals_isospin_weight (Nuclear/GramSignature.lean:742) takes exactly the .md hypotheses (0 < q+q^-1, the two reduced inequalities, -h <= d <= 0) over a strictly ordered field and concludes z+d != (q-z)/(q+q^-1) and z+d != (z+q^-1)/(q+q^-1)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "2dd390a978ba",
+          "ts": "8e2b415ed701",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean matches the corollary's hypotheses and both disequalities.",
+        "reviewed_at": "2026-12-11T16:45:25.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "interface_never_equals_isospin_weight (Nuclear/GramSignature.lean:742) takes exactly the .md hypotheses (0 < q+q^-1, the two reduced inequalities, -h <= d <= 0) over a strictly ordered field and concludes z+d != (q-z)/(q+q^-1) and z+d != (z+q^-1)/(q+q^-1)."
+      }
     ]
   },
   "updated_at": "2026-08-24T19:33:12.489Z"

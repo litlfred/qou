@@ -127,6 +127,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "fail",
+        "notes": "The Lean identity holds by definition (unfold Q_beta_categorical N1..N5_factor; ring); the .md's claim that the ladder is derived categorically rung by rung is not stated, so the Lean restates the formula rather than the claim.",
+        "reviewed_at": "2026-12-11T16:38:36.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) : Q_beta_categorical q m_e = Q_beta_form_A * cos(alpha - b hbar^2/2) * (1 - b^2 hbar^4) * ... proved by unfolding the definitions of Q_beta_categorical and its factors. Nothing ties any rung coefficient to a categorical source; the .md asserts 'This derives the free-neutron beta-decay Q-value', which has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -641,6 +661,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "fail",
+        "notes": "The Lean identity holds by definition (unfold Q_beta_categorical N1..N5_factor; ring); the .md's claim that the ladder is derived categorically rung by rung is not stated, so the Lean restates the formula rather than the claim.",
+        "reviewed_at": "2026-12-11T16:38:37.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) : Q_beta_categorical q m_e = Q_beta_form_A * cos(alpha - b hbar^2/2) * (1 - b^2 hbar^4) * ... proved by unfolding the definitions of Q_beta_categorical and its factors. Nothing ties any rung coefficient to a categorical source; the .md asserts 'This derives the free-neutron beta-decay Q-value', which has no Lean statement."
       }
     ],
     "da-citation-misuse": [

@@ -135,6 +135,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96a0a4f2fee8",
+          "ts": "e0b5b08a8d63",
+          "lean": "a441dfcfe8e2"
+        },
+        "result": "pass",
+        "notes": "Library decl derives b^2 = 7/8 from the silver ratio and the three rung values with c3 = -2 as stated input.",
+        "reviewed_at": "2026-12-11T16:35:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts ref resolves to qbeta_c8_c10_silver_rationals (lean/QOU/MassTheory/Backing/QBetaC8C10SilverRationals.lean:34), which over any CommRing with s^2 = 2, q = 1+s invertible and [2]_q^2 b2 = [3]_q proves 8 b2 = 7 and, with c3 = -2, 16 c3^2 b2^2 = 49, c3^3 b2 = -7, 128 c3^2 b2^3 = 343; this is the .md's b^2 = 7/8 and c8 = 49/16, c9 = -7, c10 = 343/128 (denominators cleared). The sibling .lean holds only numeral checks."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -396,6 +415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96a0a4f2fee8",
+          "ts": "e0b5b08a8d63",
+          "lean": "a441dfcfe8e2"
+        },
+        "result": "pass",
+        "notes": "Objection that the values are bare numerals rebutted by the library backing; the witness-match sentence is evidence, not the claim.",
+        "reviewed_at": "2026-12-11T16:35:08.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the sibling .lean (qbeta_c8_at_silver :34 etc.) only checks 4*(7/8)^2 = 49/16. Rebutted: the referenced decl in lean/QOU/MassTheory/Backing/QBetaC8C10SilverRationals.lean:34 derives b^2 = 7/8 from q = 1+sqrt2 and evaluates the stated closed forms c3^2 b^4, c3^3 b^2, c3^2 b^6; the seed c3 = -2 is an input in both the .md and Lean."
       }
     ],
     "da-citation-misuse": [

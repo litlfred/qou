@@ -114,6 +114,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e2f67d025105",
+          "ts": "c98fdc1a2de1",
+          "lean": "74a97b62b5d4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/MagicNumbersBring.lean"
+        },
+        "result": "fail",
+        "notes": "magicLattice : N -> N is free; the identity map inhabits the class.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MagicNumbersBring (Core/MagicNumbersBring.lean:52) has magicLattice : N -> N and rank_eq_magic : magicLattice n = n for magic n, discharged by magicLattice := id (as the file notes). No S5-stable, tau-stable sub-lattice of H1(Bring, Z) or rank is formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -492,6 +512,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e2f67d025105",
+          "ts": "c98fdc1a2de1",
+          "lean": "74a97b62b5d4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/MagicNumbersBring.lean"
+        },
+        "result": "fail",
+        "notes": "magicLattice : N -> N is free; the identity map inhabits the class.",
+        "reviewed_at": "2026-12-11T16:45:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class MagicNumbersBring (Core/MagicNumbersBring.lean:52) has magicLattice : N -> N and rank_eq_magic : magicLattice n = n for magic n, discharged by magicLattice := id (as the file notes). No S5-stable, tau-stable sub-lattice of H1(Bring, Z) or rank is formalised."
       }
     ],
     "da-citation-misuse": [

@@ -155,6 +155,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f081f123696f",
+          "ts": "b1b1954e2523",
+          "lean": "9c77036ab42e",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/UnitModulusEigenvalue.lean"
+        },
+        "result": "pass",
+        "notes": "All clauses stated: det = 1 for even words, discriminant criterion, sigma1^2 counterexample, Borromean character and its value 2 at q = 1.",
+        "reviewed_at": "2026-12-11T16:46:48.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "unit_modulus_eigenvalue_package (lean/BraidKnotOctonion/UnitModulusEigenvalue.lean:317) proves, over a field with q ≠ 0, q^2+1 ≠ 0, det(unitModEval q w) = 1 for every even-length signed word on the explicit 2-dim matrices σ1 = diag(q, -q⁻¹), σ2 (:152-156); χ^2 - 4 ≤ 0 ↔ |χ| ≤ 2 over a strictly ordered ring; tr(σ1^2) = q^2 + q^-2; tr of (σ1σ2⁻¹)^3 = -(q^4-q^2+1)(q^8-2q^6-2q^2+1)/q^6; and that expression equals 2 at q = 1. This is the .md statement clause by clause."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -669,6 +689,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f081f123696f",
+          "ts": "b1b1954e2523",
+          "lean": "9c77036ab42e",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/UnitModulusEigenvalue.lean"
+        },
+        "result": "pass",
+        "notes": "Objection that the representation is ad hoc is rebutted: explicit matrices satisfy the Hecke relations and the trace is computed, not assumed.",
+        "reviewed_at": "2026-12-11T16:46:48.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: unitModEval could be any 2×2 assignment. Rebutted: the generators are the explicit seminormal matrices (UnitModulusEigenvalue.lean:152-210, with σ1σ1⁻¹ = 1 proved), the Borromean trace is computed from the word (unitModEval_borromean :297, borromean_trace_standard), and the discriminant clause is proved over a general strictly ordered ring as the .md states."
       }
     ],
     "da-citation-misuse": [

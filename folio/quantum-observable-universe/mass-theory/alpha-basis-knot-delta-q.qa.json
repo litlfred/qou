@@ -135,6 +135,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c72159b5a265",
+          "ts": "2b7aea1d1b75",
+          "lean": "90f486eea68e"
+        },
+        "result": "pass",
+        "notes": "Lean states δ^top_q(T_{2,k}) = q^k − q^{−k} = h[k]_q over any CommRing with q a unit, every k (stronger than k odd), [k]_q as a monomial sum; non-vacuous",
+        "reviewed_at": "2026-12-11T16:34:44.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "alpha_basis_knot_delta_q (lean/QOU/MassTheory/Backing/AlphaBasisKnotDeltaQ.lean:66) concludes 'deltaTop q 2 k = q^k − (q⁻¹)^k ∧ deltaTop q 2 k = (q − q⁻¹) * qInt q k ∧ ∀ h unit, h = q − q⁻¹ → qInt q k = (q^k − (q⁻¹)^k) * h⁻¹', with deltaTop q m p := q^w − q^{−w}, w = (m−1)p, matching def:torus-knot-top-channel-decoration, and qInt the Laurent sum Σ q^{k−1−2j}; the telescoping is proved (h_mul_qInt, geom_sum₂_mul)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -396,6 +415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c72159b5a265",
+          "ts": "2b7aea1d1b75",
+          "lean": "90f486eea68e"
+        },
+        "result": "pass",
+        "notes": "Objection ([k]_q defined as the quotient, making h[k]_q tautological) rebutted: [k]_q is the monomial sum and the identity is a genuine telescoping proof",
+        "reviewed_at": "2026-12-11T16:34:45.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: an earlier ref defined [k]_q as (q^k − q^{−k})/h, so h[k]_q = q^k − q^{−k} was definitional. Rebutted: qInt (AlphaBasisKnotDeltaQ.lean) is 'Σ_{j<k} q^{k−1−2j}' and h_mul_qInt proves the product via geom_sum₂; the quotient form appears only as a third conjunct under 'h a unit', matching the .md's Z[q^{±1/2}, h^{-1}] reading."
       }
     ],
     "da-citation-misuse": [

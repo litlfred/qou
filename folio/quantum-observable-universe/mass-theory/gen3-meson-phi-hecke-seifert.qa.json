@@ -152,6 +152,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "60587a7cbb86",
+          "ts": "32c6315cbe65",
+          "lean": "cb93af1ee6b7"
+        },
+        "result": "pass",
+        "notes": "Theorem proves the character, the Seifert ratio 15/7 and the 225/49 ratio in cleared form over a domain with 2 ≠ 0",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gen3_meson_phi_hecke_seifert (lean/QOU/MassTheory/Backing/Gen3MesonPhiHeckeSeifert.lean:207): for a non-scalar 2-dim representation M₁, M₂ satisfying the Hecke quadratic and braid relation, (M₁^7).trace = q^7 − qi^7; with IsSeifertEuler e₇, e₃, 7e₇ = 15e₃ and 49·χ·e₇² = 225(q^7 − qi^7)e₃². These are the .md's three conclusions with denominators cleared."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -413,6 +432,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "60587a7cbb86",
+          "ts": "32c6315cbe65",
+          "lean": "cb93af1ee6b7"
+        },
+        "result": "pass",
+        "notes": "Theorem proves the character, the Seifert ratio 15/7 and the 225/49 ratio in cleared form over a domain with 2 ≠ 0",
+        "reviewed_at": "2026-12-11T16:29:22.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "gen3_meson_phi_hecke_seifert (lean/QOU/MassTheory/Backing/Gen3MesonPhiHeckeSeifert.lean:207): for a non-scalar 2-dim representation M₁, M₂ satisfying the Hecke quadratic and braid relation, (M₁^7).trace = q^7 − qi^7; with IsSeifertEuler e₇, e₃, 7e₇ = 15e₃ and 49·χ·e₇² = 225(q^7 − qi^7)e₃². These are the .md's three conclusions with denominators cleared."
       }
     ],
     "da-citation-misuse": [
@@ -1535,7 +1573,7 @@
           "in_degree": 0,
           "cone_size": 7,
           "depth": 7,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""

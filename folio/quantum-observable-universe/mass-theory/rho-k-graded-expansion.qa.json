@@ -177,6 +177,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0eb778b1905d",
+          "ts": "3bf3a987f6d6",
+          "lean": "47433e838386"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection of a class field over free functionals; higherPieces absorbs everything, so the class is trivially inhabited.",
+        "reviewed_at": "2026-12-11T16:37:45.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "rhoKGradedExpansion (rho-k-graded-expansion.lean:80) is := graded_decomp β_K, the field of class GradedRhoKExpansion whose atomicMass, constituent, singleGenCorrection and higherPieces are all free A → ℝ; setting higherPieces := atomicMass - constituent - singleGenCorrection inhabits it. The .md's boxed expansion (LO piece Z m_p + N m_n + Z m_e by Markov multiplicativity, α/2 Σ ln(V̂ V̂‾) single-gen piece, pair-gen piece) is not stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -691,6 +710,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0eb778b1905d",
+          "ts": "3bf3a987f6d6",
+          "lean": "47433e838386"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a vacuous projection with no Markov-multiplicativity content.",
+        "reviewed_at": "2026-12-11T16:37:45.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) assumes the decomposition as a class field over unconstrained functions. It survives: rhoKGradedExpansion (rho-k-graded-expansion.lean:80-85) returns graded_decomp, and nothing in the file defines the constituent piece via Wenzl's Markov multiplicativity or the log-volume single-gen sum the .md displays."
       }
     ],
     "da-citation-misuse": [

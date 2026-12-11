@@ -136,6 +136,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9ca648baba03",
+          "ts": "80b75d4baa40",
+          "lean": "e00e3b1ff7f3"
+        },
+        "result": "warn",
+        "notes": "Lean proves the per-m Pochhammer factorisation only; the displayed ratio = Habiro-average identity is not stated",
+        "reviewed_at": "2026-12-11T16:29:23.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HabiroPochhammerBridge (sibling habiro-pochhammer-bridge.lean:30), for u in a commutative ring, proves Π_{j<m}(1 − (u²)^{j+1}) = Π(1 − u^{j+1})·Π(1 + u^{j+1}), i.e. (q;q)_m = (u;u)_m·Π(1+u^k). This is the .md's first claim; the ratio Σa_m(q;q)_m / Σa_m(u;u)_m = ⟨Π(1+u^k)⟩_Hab (with its nonzero-denominator condition) follows by definition but has no Lean statement. Not vacuous; partial coverage."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -397,6 +416,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9ca648baba03",
+          "ts": "80b75d4baa40",
+          "lean": "e00e3b1ff7f3"
+        },
+        "result": "warn",
+        "notes": "Lean proves the per-m Pochhammer factorisation only; the displayed ratio = Habiro-average identity is not stated",
+        "reviewed_at": "2026-12-11T16:29:24.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "HabiroPochhammerBridge (sibling habiro-pochhammer-bridge.lean:30), for u in a commutative ring, proves Π_{j<m}(1 − (u²)^{j+1}) = Π(1 − u^{j+1})·Π(1 + u^{j+1}), i.e. (q;q)_m = (u;u)_m·Π(1+u^k). This is the .md's first claim; the ratio Σa_m(q;q)_m / Σa_m(u;u)_m = ⟨Π(1+u^k)⟩_Hab (with its nonzero-denominator condition) follows by definition but has no Lean statement. Not vacuous; partial coverage."
       }
     ],
     "da-citation-misuse": [

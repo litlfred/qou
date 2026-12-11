@@ -2314,6 +2314,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "c9ebe84dcade",
+          "ts": "2270ce3f4a15",
+          "lean": "d53a4f2aa996"
+        },
+        "result": "pass",
+        "notes": "Lean states preservation of y^2=x^5-1, phi5^[5]=id, and exact order 5; non-vacuous.",
+        "reviewed_at": "2026-12-11T16:21:22.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "x5-z5-automorphism.lean theorem z5_automorphism_order_five : (forall p, HyperellipticQuintic p -> HyperellipticQuintic (phi5 p)) and (forall p, phi5^[5] p = p) and phi5^[k] (1,0) != (1,0) for 0<k<5, proved via IsPrimitiveRoot zeta5 5. This matches the .md: phi5(x,y) = (zeta5 x, y) is an automorphism of X5 of order 5 (invertibility follows from phi5^[5] = id)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2847,6 +2866,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "c9ebe84dcade",
+          "ts": "2270ce3f4a15",
+          "lean": "d53a4f2aa996"
+        },
+        "result": "pass",
+        "notes": "Objection (affine model only, point at infinity omitted) is minor: the order-5 automorphism claim is fully stated on the affine chart.",
+        "reviewed_at": "2026-12-11T16:21:22.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) works on the affine set y^2 = x^5 - 1 in C x C, not the compact curve, so 'inside Aut(X5)' is not literally formalised. Rebutted in substance: the map, its preservation of the curve, phi5^5 = id and exact order 5 are all proved, and the single point at infinity is fixed by the extension."
       }
     ],
     "da-citation-misuse": [

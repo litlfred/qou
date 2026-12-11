@@ -946,7 +946,7 @@
           "in_degree": 0,
           "cone_size": 82,
           "depth": 25,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1687,6 +1687,50 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement items 1–6 (q = p², 1 < q < 5; zeros of θ_p exactly −p^ℤ, simple; θ_p(pw) = wθ_p(w); analytic canonical solutions; p-elliptic connection matrix; theta factorisation; χ closed form with unit prefactor, elliptic order 2). Lean (P with p = P², q = P⁴, P⁴ < 5): C1ThetaZeroLocus qThetaC_eq_zero_iff, qThetaC_analyticOrderAt_neg_zpow (items 1–3); C1SeriesConvergence analyticity of both series, c1ZeroSol/c1InfSol_satisfiesRamifiedC1, det_c1Fund*, c1ConnMatrix_elliptic (item 4); c1ConnMatrix_theta_closedForm (item 5); connChi_c1ConnMatrix_eq_closedForm and c1ChiClosedForm_fundamental_annulus_order_two (item 6). Hypotheses agree (hT is T²p³ = p² − 1 with p = P²). Inline proof follows the same route.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "21afe95aa73c",
+          "ts": "ea57a5b2eb23",
+          "lean": "2aad7b410b50",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean"
+        },
+        "result": "warn",
+        "notes": "Referenced decl proves item 6 (cross-ratio closed form) on the small punctured ball off the theta zeros; items 1-5 and the elliptic-order-2 claim are in companion lemmas, not this declaration",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "connChi_c1ConnMatrix_eq_closedForm (lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean:1676) proves connChi (c1ConnMatrix P t1 t2 T z) = c1ChiClosedForm P alpha z for z in ball 0 (P^2)⁻¹ minus 0 with seven theta non-vanishing hypotheses, i.e. item 6's identity locally. The .md's six-part statement (zero divisor, simplicity, p-ellipticity, full pole divisor, order 2) is spread over other theorems in the file (c1ConnMatrix_elliptic :1033, c1ChiClosedForm_fundamental_annulus_order_two :1774); the ref covers only part."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "21afe95aa73c",
+          "ts": "ea57a5b2eb23",
+          "lean": "2aad7b410b50",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean"
+        },
+        "result": "warn",
+        "notes": "Referenced decl proves item 6 (cross-ratio closed form) on the small punctured ball off the theta zeros; items 1-5 and the elliptic-order-2 claim are in companion lemmas, not this declaration",
+        "reviewed_at": "2026-12-11T16:40:21.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "connChi_c1ConnMatrix_eq_closedForm (lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean:1676) proves connChi (c1ConnMatrix P t1 t2 T z) = c1ChiClosedForm P alpha z for z in ball 0 (P^2)⁻¹ minus 0 with seven theta non-vanishing hypotheses, i.e. item 6's identity locally. The .md's six-part statement (zero divisor, simplicity, p-ellipticity, full pole divisor, order 2) is spread over other theorems in the file (c1ConnMatrix_elliptic :1033, c1ChiClosedForm_fundamental_annulus_order_two :1774); the ref covers only part."
       }
     ]
   },

@@ -135,6 +135,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc9597d56511",
+          "ts": "42005b2c16bf",
+          "lean": "0a5c4f57fcf4"
+        },
+        "result": "pass",
+        "notes": "Library ref proves the boxed Wenzl weights for the H₃ trace at z = q³/(q²+1) on all six basis elements, their uniqueness when [3]_q is invertible, and (1/2, 1/4) at q = 1.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights (lean/QOU/MassTheory/Backing/H3MarkovWenzlWeights.lean:80) proves, over any CommRing with q·qi = 1 and (q+qi)u = 1, trM (q²u) (q−qi) v = y₃χ^(3)(v) + u²·tr ρ₂₁(v) + 0·χ^(1³)(v) with y₃ = [4]/[2]³, uniqueness of (a,b,c), and 2y₃ = 1, 4y₂₁ = 1 at q = 1. Note: the sibling h3-markov-wenzl-weights.lean holds an unrelated same-named QOU.BraidsAndKnots theorem that is only a numeric identity (not the ref)."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -396,6 +415,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc9597d56511",
+          "ts": "42005b2c16bf",
+          "lean": "0a5c4f57fcf4"
+        },
+        "result": "pass",
+        "notes": "Library ref proves the boxed Wenzl weights for the H₃ trace at z = q³/(q²+1) on all six basis elements, their uniqueness when [3]_q is invertible, and (1/2, 1/4) at q = 1.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights (lean/QOU/MassTheory/Backing/H3MarkovWenzlWeights.lean:80) proves, over any CommRing with q·qi = 1 and (q+qi)u = 1, trM (q²u) (q−qi) v = y₃χ^(3)(v) + u²·tr ρ₂₁(v) + 0·χ^(1³)(v) with y₃ = [4]/[2]³, uniqueness of (a,b,c), and 2y₃ = 1, 4y₂₁ = 1 at q = 1. Note: the sibling h3-markov-wenzl-weights.lean holds an unrelated same-named QOU.BraidsAndKnots theorem that is only a numeric identity (not the ref)."
       }
     ],
     "da-citation-misuse": [

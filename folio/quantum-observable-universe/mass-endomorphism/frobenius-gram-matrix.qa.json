@@ -107,6 +107,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ea050c5ad8a0",
+          "ts": "85d4ca7501f2",
+          "lean": "5ee7e2178e67",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_gram_matrix.lean"
+        },
+        "result": "fail",
+        "notes": "Ref'd declaration proves only that entry (0,0) of a literal 6×6 matrix is 1; the Gram entries from the H_3 products, symmetry, the determinant formula and the signatures are not stated by it.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TwistedFrobeniusHopf.frobenius_gram_matrix resolves to QOU.Archimedean.frobenius_gram_matrix (lean/TwistedFrobeniusHopf/frobenius_gram_matrix.lean:103): (frobeniusGramMatrix h z) 0 0 = 1, a lookup on a hand-entered matrix. Backing.FrobeniusGramMatrix.frobenius_gram_partial derives entries and det G = 0 at z = q³/(q²+1), but is not the ref; det G closed form and spectra are not formalised anywhere."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -512,6 +532,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ea050c5ad8a0",
+          "ts": "85d4ca7501f2",
+          "lean": "5ee7e2178e67",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_gram_matrix.lean"
+        },
+        "result": "fail",
+        "notes": "Ref'd declaration proves only that entry (0,0) of a literal 6×6 matrix is 1; the Gram entries from the H_3 products, symmetry, the determinant formula and the signatures are not stated by it.",
+        "reviewed_at": "2026-12-11T16:41:06.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TwistedFrobeniusHopf.frobenius_gram_matrix resolves to QOU.Archimedean.frobenius_gram_matrix (lean/TwistedFrobeniusHopf/frobenius_gram_matrix.lean:103): (frobeniusGramMatrix h z) 0 0 = 1, a lookup on a hand-entered matrix. Backing.FrobeniusGramMatrix.frobenius_gram_partial derives entries and det G = 0 at z = q³/(q²+1), but is not the ref; det G closed form and spectra are not formalised anywhere."
       }
     ],
     "da-citation-misuse": [

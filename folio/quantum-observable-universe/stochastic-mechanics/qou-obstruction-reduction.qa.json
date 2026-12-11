@@ -1186,6 +1186,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "d255d65b5450",
+          "lean": "c097300866ba",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/qou_obstruction_reduction.lean"
+        },
+        "result": "pass",
+        "notes": "The .md's four inputs are class fields (hypotheses) and conclusions (a),(b) are derived, not projected.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.qou_obstruction_reduction (qou_obstruction_reduction.lean:269, alias of QOU.AlgebraicSubstrate.qou_obstruction_reduction at :171) under [QouObstructionReductionContext] proves hhCohDim 2 = 1 ∧ phi_1_image = χ_A ∧ ∀ n ≥ 1, (kappa_vanishes n ↔ n ∣ χ_A), from fields vdb_duality, drinfeld_rigidity, kappa_vanishes_def, hattori_stallings, chern_character."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1507,6 +1527,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "d255d65b5450",
+          "lean": "c097300866ba",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/qou_obstruction_reduction.lean"
+        },
+        "result": "warn",
+        "notes": "Partial: HH dimensions, χ_A and κ₀ are free numbers (docstring discloses), plus an extra field trace_pairing_cast; the Lean shows the reduction's arithmetic, not anything about HH of U_q.",
+        "reviewed_at": "2026-12-11T17:00:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QOU.BringsSurface.qou_obstruction_reduction (qou_obstruction_reduction.lean:269, alias of QOU.AlgebraicSubstrate.qou_obstruction_reduction at :171) under [QouObstructionReductionContext] proves hhCohDim 2 = 1 ∧ phi_1_image = χ_A ∧ ∀ n ≥ 1, (kappa_vanishes n ↔ n ∣ χ_A), from fields vdb_duality, drinfeld_rigidity, kappa_vanishes_def, hattori_stallings, chern_character."
       }
     ],
     "da-citation-misuse": [

@@ -1354,6 +1354,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e2794ae3ba3",
+          "ts": "67b708c079a4"
+        },
+        "result": "n/a",
+        "notes": "Now rem:mass-identity-exists: records totality of def:mass-identity, no lean ref, no sibling .lean, no claim",
+        "reviewed_at": "2026-12-11T16:21:39.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts is a remark (renamedFrom prop:mass-identity-exists) with no lean field and there is no mass-identity-exists.lean. The .md says 'Nothing here is a further claim; it records that the definition is total.' No result statement to compare."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1664,6 +1682,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3e2794ae3ba3",
+          "ts": "67b708c079a4"
+        },
+        "result": "n/a",
+        "notes": "Remark with no Lean and no claim beyond the definition",
+        "reviewed_at": "2026-12-11T16:21:39.000Z",
+        "reviewed_sha": "9a4e3c8cc53f03d1bc835149d136162391ba6fe5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "No L(B) exists (no lean field, no sibling .lean); the .md states only that each step of ∫_A∘(∫_A⊗id)∘Δ∘ϱ is a morphism the definition supplies ('Nothing here is a further claim'). The divergence objection has nothing to bite on."
       }
     ],
     "da-citation-misuse": [

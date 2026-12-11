@@ -100,6 +100,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "94a4fb8a3afe",
+          "ts": "29f68d903df8",
+          "lean": "5958699f5c46",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/observability_q_independent.lean"
+        },
+        "result": "n/a",
+        "notes": "Block is now a conjecture with no lean ref and no sibling .lean; the .ts caveat records that QOU.FluidDynamics.observability_q_independent does not state it and is unlinked.",
+        "reviewed_at": "2026-12-11T16:52:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .ts (kind conjecture, tracking qou-naj0) carries no lean ref and the caveat 'No Lean declaration states this conjecture. QOU.FluidDynamics.observability_q_independent models no category, no Ad(A) and no differential d_q'; there is no observability-q-independent.lean sibling. The .md claim Hom_{C_q1}(1,Ad(A)) = Hom_{C_q2}(1,Ad(A)) is therefore unformalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -361,6 +381,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "94a4fb8a3afe",
+          "ts": "29f68d903df8",
+          "lean": "5958699f5c46",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/observability_q_independent.lean"
+        },
+        "result": "n/a",
+        "notes": "No Lean is attached; the unrelated FluidDynamics declaration is explicitly disowned by the .ts, so there is no L(B) to diverge from S(B).",
+        "reviewed_at": "2026-12-11T16:52:05.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "With no lean ref and no sibling, the divergence lens has no target; the old FluidDynamics theorem (observability_q_independent.lean) is disclosed in the .ts as holding 'by definition of a constant function' and is not referenced."
       }
     ],
     "da-citation-misuse": [

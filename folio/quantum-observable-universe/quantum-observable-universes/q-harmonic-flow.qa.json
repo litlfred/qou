@@ -625,6 +625,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a3d62ae6dad",
+          "ts": "501df000e472",
+          "lean": "429a6e26a886"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean 'ansatz' is satisfiable by V with q = dq = 0 and Δq = 0, so it states no PDE; it is a vacuous encoding rather than an honest statement of the conjectured flow.",
+        "reviewed_at": "2026-12-11T16:57:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: S(B) conjectures a specific PDE ∂_t q = -Δ_q q with an explicit three-term Δ_q; L(B) (q-harmonic-flow.lean:46) abstracts every ingredient into free fields, so its class is trivially inhabited and its two theorems are one-line rewrites of the flow field. The vacuum theorem also mismatches q ≡ q₀ with the zero configuration."
       }
     ],
     "da-citation-misuse": [
@@ -926,6 +945,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a3d62ae6dad",
+          "ts": "501df000e472",
+          "lean": "429a6e26a886"
+        },
+        "result": "fail",
+        "notes": "Conjecture class QHarmonicFlow has free q, dq and an arbitrary Δq with Δq 0 = 0, so it is trivially inhabited (all zero) and never encodes Δ_q = q⁻²Δ + q⁻¹(1-q⁻¹)𝔠 + (1-q⁻¹)²Δ_ξ or time evolution; the vacuum q ≡ q₀ is modelled as the zero configuration.",
+        "reviewed_at": "2026-12-11T16:57:30.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class QHarmonicFlow (q-harmonic-flow.lean:46) has fields q dq : V, Δq : V → V, Δq_zero and flow : dq = -Δq q; stationary_iff_qharmonic and vacuum_stationary follow by rewriting. Nothing ties Δq to the base Laplacian, Casimir and Reeb-fibre terms, dq is a single vector not ∂_t of a path, and vacuum_stationary needs q = 0 whereas the .md's vacuum is q ≡ q₀."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -913,7 +913,7 @@
           "in_degree": 0,
           "cone_size": 8,
           "depth": 6,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1561,6 +1561,50 @@
         "reviewed_at": "2026-12-07T23:58:09.308Z",
         "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
         "notes": "Independent review (observations drain, bean qou-dtrs). Statement: E(H) + E(H^mirror) = 2 E_asym(H) = 2(p+m) sinh(ln q), the mirror swapping p and m. Lean pair_cancellation (module BraidKnotOctonion.pair_cancellation, namespace QOU.Braiding): crossingEnergy p m q + crossingEnergy m p q = 2 * asymChannel p m q, with crossingEnergy = p q - m q^-1 and asymChannel = (p+m)(q - q^-1)/2, which is (p+m) sinh(lambda) at q = e^lambda. The inline proof (decompose, swap, cosh terms cancel, sinh terms double) is the same argument. The 'residue strictly positive for q > 1' remark is immediate from (p+m)(q - q^-1) > 0 and is not separately stated in Lean; it is commentary, not part of the italic statement. Sorry-free."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "f1b976bdcd7e",
+          "ts": "bee9b87a75f1",
+          "lean": "f41ddd550cd6",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/pair_cancellation.lean"
+        },
+        "result": "pass",
+        "notes": "Pair sum equals 2*E_asym with E_asym = (p+m)(q-q^-1)/2.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "pair_cancellation (BraidKnotOctonion/pair_cancellation.lean:28) proves crossingEnergy p m q + crossingEnergy m p q = 2 * asymChannel p m q, where crossingEnergy = pq - mq^-1 and asymChannel = (p+m)(q-q^-1)/2; the sinh(ln q) form of the .md is antisymmetricWeight_eq_sinh in the companion file."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "f1b976bdcd7e",
+          "ts": "bee9b87a75f1",
+          "lean": "f41ddd550cd6",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/pair_cancellation.lean"
+        },
+        "result": "pass",
+        "notes": "Pair sum equals 2*E_asym with E_asym = (p+m)(q-q^-1)/2.",
+        "reviewed_at": "2026-12-11T16:45:29.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "pair_cancellation (BraidKnotOctonion/pair_cancellation.lean:28) proves crossingEnergy p m q + crossingEnergy m p q = 2 * asymChannel p m q, where crossingEnergy = pq - mq^-1 and asymChannel = (p+m)(q-q^-1)/2; the sinh(ln q) form of the .md is antisymmetricWeight_eq_sinh in the companion file."
       }
     ]
   },

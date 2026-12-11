@@ -101,6 +101,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ae43f94dac3e",
+          "ts": "e3308c53f079",
+          "lean": "cde22af8e43f",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/DepthStratifiedFrobeniusReciprocity.lean"
+        },
+        "result": "fail",
+        "notes": "The conjectural content is a free predicate fr_pullback_at_low_k : R -> ℕ -> Prop with only the q = 1 case as a field; the provided model defines it as q = 1 and closes by rfl",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DepthStratifiedFrobeniusReciprocity (lean/TwistedFrobeniusHopf/DepthStratifiedFrobeniusReciprocity.lean:143) has knot_ideal_at_k, fr_pullback_at_low_k : R -> ℕ -> Prop and fr_pullback_classical : forall k, fr_pullback_at_low_k 1 k; depthStratifiedFR_chiralityIdeal (:168) sets the predicate to fun q _ => q = 1 and discharges the field by rfl. No Frobenius reciprocity for Z(H_3) -> Z(H_n), depth-k weight or Phi_k^FR is encoded."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -480,6 +500,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ae43f94dac3e",
+          "ts": "e3308c53f079",
+          "lean": "cde22af8e43f",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/DepthStratifiedFrobeniusReciprocity.lean"
+        },
+        "result": "fail",
+        "notes": "The conjectural content is a free predicate fr_pullback_at_low_k : R -> ℕ -> Prop with only the q = 1 case as a field; the provided model defines it as q = 1 and closes by rfl",
+        "reviewed_at": "2026-12-11T16:40:30.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class DepthStratifiedFrobeniusReciprocity (lean/TwistedFrobeniusHopf/DepthStratifiedFrobeniusReciprocity.lean:143) has knot_ideal_at_k, fr_pullback_at_low_k : R -> ℕ -> Prop and fr_pullback_classical : forall k, fr_pullback_at_low_k 1 k; depthStratifiedFR_chiralityIdeal (:168) sets the predicate to fun q _ => q = 1 and discharges the field by rfl. No Frobenius reciprocity for Z(H_3) -> Z(H_n), depth-k weight or Phi_k^FR is encoded."
       }
     ],
     "da-citation-misuse": [

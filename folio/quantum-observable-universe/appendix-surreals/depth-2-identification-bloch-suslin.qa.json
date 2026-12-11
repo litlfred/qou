@@ -102,6 +102,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6e6a794fad2",
+          "ts": "fb5454f14446",
+          "lean": "fcab8d71d996",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean"
+        },
+        "result": "fail",
+        "notes": "Free Type carriers + self-assuming projection.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "depth_2_identification [ctx : Depth2IdentificationContext] : LeftInverse ctx.bs_inv ctx.bs_map ∧ RightInverse ctx.bs_inv ctx.bs_map, proved by ctx.left_inverse / ctx.right_inverse (lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean), where G2_Hq, K3_ind_F_Q : Type and the maps are free fields. The .md claims τ_arch(G^(2)(H_q)/P_1)_F ≅ K_3^ind(F) ⊗ Q carrying the Bloch–Suslin regulator; any two equivalent types instantiate the context."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -363,6 +383,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6e6a794fad2",
+          "ts": "fb5454f14446",
+          "lean": "fcab8d71d996",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean"
+        },
+        "result": "fail",
+        "notes": "Objection survives: the Lean names the isomorphism and projects it from its hypotheses.",
+        "reviewed_at": "2026-12-11T16:34:39.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the context fields are two arbitrary types with mutually inverse maps, and the theorem returns those fields; no Hecke graded piece, K-group or regulator appears. Objection survives."
       }
     ],
     "da-citation-misuse": [

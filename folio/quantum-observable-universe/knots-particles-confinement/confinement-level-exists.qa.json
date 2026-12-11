@@ -1328,6 +1328,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c7b3d37269f2",
+          "ts": "c735dd1d5ad0",
+          "lean": "c36727f186cc"
+        },
+        "result": "pass",
+        "notes": "Top-level membership, existence, bound and uniqueness stated and proved.",
+        "reviewed_at": "2026-12-11T16:31:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement_level_exists (confinement-level-exists.lean:74) with sum e_l = 1 and every E l <= Elev m proves Tw in blockFiltration m, a ConfinementLevel with level <= m exists, and every ConfinementLevel has the same level; blockFiltration is the span of e_l with E l <= Elev ell, matching def:confinement-level."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1647,6 +1666,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c7b3d37269f2",
+          "ts": "c735dd1d5ad0",
+          "lean": "c36727f186cc"
+        },
+        "result": "pass",
+        "notes": "No divergence; Tw is arbitrary, which generalises the normal form.",
+        "reviewed_at": "2026-12-11T16:31:40.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection that htop builds in the conclusion is rebutted: htop encodes E_m as the top energy as the definition says, and membership is derived via y = sum y e_l."
       }
     ],
     "da-citation-misuse": [

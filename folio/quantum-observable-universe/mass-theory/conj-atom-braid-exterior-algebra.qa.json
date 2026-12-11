@@ -101,6 +101,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3357795a3742",
+          "ts": "ec4da69e9e8d",
+          "lean": "75cdf735690e"
+        },
+        "result": "fail",
+        "notes": "Conjecture class needs only 0 < Z (shape is a defaulted formula), so it is trivially inhabited; the Step 4 claim is an opaque Prop",
+        "reviewed_at": "2026-12-11T16:40:25.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class AtomBraidExteriorAlgebraStructure (Z N) (conj-atom-braid-exterior-algebra.lean:57) has one constraint Z_pos with n_star, delta, total_dim and shape k := choose (3(Z+N)-Z) (k-(Z-1)) as defaults, so {Z_pos := _} inhabits it; nothing links shape to dim F_k(T_w(Z,N)) or to Lambda*(R^(3A-Z)). The remaining content is opaque AvgCrossingPreservesGradeHolds (:316), a free Prop carrier; atom_braid_exterior_algebra_structure (:252) is Nat.sum_range_choose."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -479,6 +498,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3357795a3742",
+          "ts": "ec4da69e9e8d",
+          "lean": "75cdf735690e"
+        },
+        "result": "fail",
+        "notes": "Conjecture class needs only 0 < Z (shape is a defaulted formula), so it is trivially inhabited; the Step 4 claim is an opaque Prop",
+        "reviewed_at": "2026-12-11T16:40:25.000Z",
+        "reviewed_sha": "11e02e95493f626d35747b0747775092a7f19307",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class AtomBraidExteriorAlgebraStructure (Z N) (conj-atom-braid-exterior-algebra.lean:57) has one constraint Z_pos with n_star, delta, total_dim and shape k := choose (3(Z+N)-Z) (k-(Z-1)) as defaults, so {Z_pos := _} inhabits it; nothing links shape to dim F_k(T_w(Z,N)) or to Lambda*(R^(3A-Z)). The remaining content is opaque AvgCrossingPreservesGradeHolds (:316), a free Prop carrier; atom_braid_exterior_algebra_structure (:252) is Nat.sum_range_choose."
       }
     ],
     "da-citation-misuse": [

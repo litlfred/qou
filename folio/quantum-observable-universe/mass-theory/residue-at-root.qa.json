@@ -173,6 +173,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f58c890f1cc",
+          "ts": "95dbaeae69b4",
+          "lean": "46bfaeaa6872"
+        },
+        "result": "warn",
+        "notes": "Non-vacuous on the constructed Habiro ring, but conjunct 1 is definitional (rfl) and the Q(zeta) residue-field identification is not stated.",
+        "reviewed_at": "2026-12-11T16:37:45.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "residue_at_root (residue-at-root.lean:54) proves, for every x in the constructed Habiro ring QHabiro.Habiro, residue n x = QHabiro.project (n+1) x (by rfl) and, for p : ℤ[X], residue n (ofPoly p) = class of p mod cyclotomic (n+1) (QHabiro.residue_ofPoly). The .md claim (residue of Φ_q·tr_M(T_w), assumed in the Habiro ring, is its image under π_{n_ℓ}) is matched with membership as the hypothesis x : Habiro; the 'evaluating identically within Q(ζ_ℓ)' clause is not formalised."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -434,6 +453,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f58c890f1cc",
+          "ts": "95dbaeae69b4",
+          "lean": "46bfaeaa6872"
+        },
+        "result": "warn",
+        "notes": "Partial: the residue is defined as the projection, so the main conjunct is by definition; the projection construction and polynomial reduction are genuine.",
+        "reviewed_at": "2026-12-11T16:37:45.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the first conjunct of residue_at_root (residue-at-root.lean:55) is rfl, so L(B) asserts a definition rather than a property of a residue. Partly rebutted: the .md itself says the residue is defined purely algebraically via the Habiro projection, the projection is constructed sorry-free (QHabiroCompletion), and the ofPoly conjunct (:56-57) is a real statement; the Q(ζ_ℓ) identification is absent."
       }
     ],
     "da-citation-misuse": [

@@ -1209,6 +1209,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "679f3235f4dc",
+          "ts": "809359f351cd",
+          "lean": "f7f6929164ae",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeMonodromy.lean"
+        },
+        "result": "fail",
+        "notes": "Class lists only the Hecke relations and a q ↦ 1 shadow; the aether connection, discriminant and monodromy are absent and the Hecke tower inhabits it",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HeckeMonodromy (lean/HeckeTemperleyLieb/HeckeMonodromy.lean:81) has fields quad, braid, far_comm on T.g i and shadow_at_one : ε(q) = 1; hecke_factor derives (g − q)(g + q⁻¹) = 0. Nothing mentions the colour cubic P(X, z), its discriminant locus Δ, the connection on ℂ∖Δ, or that ϱ is its monodromy, so the conjecture's content is not stated and any Hecke tower is an instance."
       }
     ],
     "da-citation-misuse": [
@@ -1470,6 +1490,28 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: 'The aether connection on C \\ Delta has braid-group monodromy rho : B_n -> H_n(q) into the Hecke tower ... such that for every generator g_i = rho(sigma_i): the Hecke quadratic ... holds ...; the classical specialisation ... each g_i becomes an involution — the Picard-Lefschetz transposition'. Lean HeckeTemperleyLieb/HeckeMonodromy.lean class HeckeMonodromy (T : MarkovTrace R A) (q : Rˣ) (ε : A →+* B) with quad, braid, far_comm, shadow_at_one : ε (algebraMap R A q) = 1; theorem hecke_factor : (T.g i - q)(T.g i + q⁻¹) = 0. Docstring: 'the Hecke tower itself inhabits the class'."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "679f3235f4dc",
+          "ts": "809359f351cd",
+          "lean": "f7f6929164ae",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeMonodromy.lean"
+        },
+        "result": "fail",
+        "notes": "Class lists only the Hecke relations and a q ↦ 1 shadow; the aether connection, discriminant and monodromy are absent and the Hecke tower inhabits it",
+        "reviewed_at": "2026-12-11T16:29:25.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HeckeMonodromy (lean/HeckeTemperleyLieb/HeckeMonodromy.lean:81) has fields quad, braid, far_comm on T.g i and shadow_at_one : ε(q) = 1; hecke_factor derives (g − q)(g + q⁻¹) = 0. Nothing mentions the colour cubic P(X, z), its discriminant locus Δ, the connection on ℂ∖Δ, or that ϱ is its monodromy, so the conjecture's content is not stated and any Hecke tower is an instance."
       }
     ]
   },

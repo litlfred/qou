@@ -1477,6 +1477,48 @@
         },
         "evidence": "Statement: there is l : K -> K with l(z)^2 (1 + z^2) = z^2 for every bond factor z, and the physical pn-bond magnitude is g = l(z) at z = 1/[2]_v; consequence g^2 (1 + [2]_v^2) = 1. Lean class ReebLinkingCWF (K) (mass-theory/reeb-linking-cwf-normalization.lean:48) has amplitude : K -> K and amplitude_normalized : forall z, amplitude z ^ 2 * (1 + z ^ 2) = z ^ 2; amplitude_bond_criticality derives amplitude (t^-1)^2 * (1 + t^2) = 1 by linear_combination, matching the stated consequence. reebLinkingCWF_real shows the class is inhabited over R by z/sqrt(1+z^2) and not_nonempty_reebLinkingCWF_rat shows it is empty over Q; the .md's own 'Lean statement' paragraph says 'the physical identification of l with the Reeb linking amplitude is not formalised'."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "939ab358e87e",
+          "ts": "1e36df9e5aa9",
+          "lean": "ff25d44a62c9"
+        },
+        "result": "warn",
+        "notes": "Class honestly encodes the normalisation equation but is inhabited over R; the physical identification (the conjectural part) is not formalised, as the .md discloses.",
+        "reviewed_at": "2026-12-11T16:36:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ReebLinkingCWF (reeb-linking-cwf-normalization.lean:48) has amplitude : K → K and amplitude_normalized : ∀ z, amplitude z^2 (1 + z^2) = z^2; amplitude_bond_criticality (:62) derives amplitude(t⁻¹)^2 (1 + t^2) = 1 genuinely. reebLinkingCWF_real (:85) shows the class is inhabited over ℝ by z/√(1+z²), so the class has no conjectural content; the .md's 'Lean statement' paragraph discloses that the identification of ℓ with the Reeb linking amplitude is not formalised."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "939ab358e87e",
+          "ts": "1e36df9e5aa9",
+          "lean": "ff25d44a62c9"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: Lean covers the normalisation and its consequence, not the physical identification.",
+        "reviewed_at": "2026-12-11T16:36:28.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: ReebLinkingCWF ℝ is inhabited (reebLinkingCWF_real, reeb-linking-cwf-normalization.lean:85), so the 'conjecture' as formalised is a theorem and says nothing about Reeb linking. Partly rebutted: the .md itself states that the physical identification is not formalised and that the class is a normalisation equation whose solvability depends only on the base ring; the stated consequence g^2(1 + [2]_v^2) = 1 is proved (:62)."
+      }
     ]
   },
   "updated_at": "2026-08-22T02:12:58.943Z",

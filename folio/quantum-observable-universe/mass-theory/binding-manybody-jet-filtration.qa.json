@@ -1207,6 +1207,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "75d0158b7910",
+          "ts": "f1413fd22509",
+          "lean": "a7011688b991"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is satisfiable by any numbers obeying two linear equations; the conjecture's identification of body order with jet degree is absent",
+        "reviewed_at": "2026-12-11T16:46:50.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest case: with swPeriod, bodyTerm, binding free, BindingManyBodyJetFiltration R holds for zero data in every ring, so it neither asserts nor constrains anything about B(K) or λ_SW^{(n)}; the docstring's 'An instance asserts the conjecture for the carrier R' is therefore empty. The .md's numerical anchors stay in prose, but nothing in the block ties the Lean fields to the knot."
       }
     ],
     "da-citation-misuse": [
@@ -1456,6 +1475,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "75d0158b7910",
+          "ts": "f1413fd22509",
+          "lean": "a7011688b991"
+        },
+        "result": "fail",
+        "notes": "Free-carrier conjecture class: binding, bodyTerm, swPeriod, m_e are free fields, trivially inhabited (e.g. all zero); no braid, SW differential, jet degree or q-difference equation",
+        "reviewed_at": "2026-12-11T16:46:49.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class BindingManyBodyJetFiltration (binding-manybody-jet-filtration.lean:36) has fields m_e, maxOrder, 'swPeriod : ℕ → R', 'bodyTerm : ℕ → R', 'binding : R', term_eq and series_eq; binding_eq_me_sw_series derives binding = m_e·Σ swPeriod n from them. The .md conjectures B(K) = Σ_n m_e a_D^{(n)}(K) with the body order equal to the jet degree of the prolonged SW differential; since every quantity is a free field, the class is inhabited by arbitrary data and does not state that conjecture."
       }
     ],
     "proof-no-self-assuming-projection": [

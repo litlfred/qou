@@ -83,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb535d59e9de",
+          "ts": "36cf93332e2a",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Honest uninstantiated class, but it replaces the functor St_QOU by a lifting property over (q, mass) data with an opaque admissibility predicate.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ArchimedeanIsStandardPart (lean/QOU/Observations/Conjectures.lean:231): ∀ Q : ArchimedeanQOU, ∃ SQ : SurrealEpsilonQOU K with IsCategoricalSurrealQOU SQ, st(SQ.qSurreal) = Q.qParam, st(SQ.massSurreal) = Q.massScale and the four ε-relaxed invariants. ArchimedeanQOU (:77) is only (qParam > 1, massScale > 0) and IsCategoricalSurrealQOU (:124) is an opaque Prop. The .md claims a functor St_QOU : QOU_No^ε → QOU_R, essentially surjective with St_QOU ∘ ι = id; no category or functor appears."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -344,6 +364,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb535d59e9de",
+          "ts": "36cf93332e2a",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Lean covers an essential-surjectivity-like lift on reduced data only; functoriality and St∘ι = id are absent.",
+        "reviewed_at": "2026-12-11T16:34:38.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the Lean states a lift for a two-number shadow of a QOU, guarded by an opaque predicate, not the functor of the .md. It is not vacuous (the opaque predicate cannot be discharged, and the six ε-conditions are real), and it captures the lifting half; the categorical content is not stated. Partial."
       }
     ],
     "da-citation-misuse": [

@@ -956,7 +956,7 @@
           "in_degree": 0,
           "cone_size": 3,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1175,6 +1175,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9d9e872cdab",
+          "ts": "0c4e73ce79fc",
+          "lean": "458a8fa4127f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/TwoVortexChannelAlgebra.lean"
+        },
+        "result": "pass",
+        "notes": "Class fields are exactly the .md's four axioms over a commutative ring; the three conclusions are derived, not fields.",
+        "reviewed_at": "2026-12-11T16:33:17.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TwoVortexChannelAlgebra.lean:108 channel_algebra [TwoVortexChannels sigma e_plus e_minus q u] : e_plus^2 = e_plus and e_minus^2 = e_minus and sigma^2 = q^2 e_plus + u^2 e_minus and sigma^2 = (q - u) sigma + 1, where the class (:44) has exactly partition, orthogonal, inverse (q u = 1), eigen (sigma = q e_plus - u e_minus), the .md's axioms. Conclusions are proved from them (idem_plus, braiding_sq, hecke_relation); same ring generality as the .md ('generic commutative ring')."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1436,6 +1456,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9d9e872cdab",
+          "ts": "0c4e73ce79fc",
+          "lean": "458a8fa4127f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/TwoVortexChannelAlgebra.lean"
+        },
+        "result": "pass",
+        "notes": "Objection (class-based encoding could be self-assuming) is rebutted: no concluded identity is a field.",
+        "reviewed_at": "2026-12-11T16:33:17.000Z",
+        "reviewed_sha": "e11480b85e31ae6291f0ef11a0fc62ee0bc5d06a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the result lives in a class and the trivial one-channel model inhabits it, so it might be vacuous. Rebutted: S(B) is precisely 'these axioms imply ...' over any commutative ring, the class fields are those axioms and nothing more, and each implication is derived; inhabitation only shows consistency."
       }
     ],
     "da-citation-misuse": [
