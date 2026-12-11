@@ -33,3 +33,17 @@ rules, each applied to every cell (edge, face, tetrahedron; hinge uses its share
 Both are rational, so exact. Each cell term then lives on the union of its vertices' stars
 (`cellTerm_star_local`, indexed by cells). S1 is replaced by that statement; S2 is run for
 production (geometric), R-prod and R-min, reported side by side. Nothing is chosen or wired.
+
+# Amendment 2 (2026-12-11 16:24Z, owner "try", before any number): octahedra under R-min
+The Stokes collapse needs every 3-cell of the FCC complex. Octahedra (six sites, no clique) are
+3-cells the production complex leaves empty (χ = 1 + O, `FccOctahedralCavities.lean`). Stokes on
+simplices requires subdividing each octahedron into four tetrahedra around one of its three
+diagonals; no diagonal is preferred, so the cell is the uniform average over the three diagonals
+(the O_h-invariant choice, no new constant). Each sub-tetrahedron carries production's tetrahedron
+weight w_tet = b_pair ρ² and label rule (exactly 2 protons), with the R-min joint occupancy (the
+minimum of its four sites' caps). Arms:
+  O-prod  production label rule (2p2n), as above;
+  O-wig   the ruled Wigner SU(4) quartet rule of qou-h1e0: every diagonal tetrahedron contains a
+          same-coset pair, so it is never a quartet and the octahedron weight is 0 (derived, Dec 5).
+Reported for R-min and R-min + O-prod, on all AME2020 entries with A ≥ 2, side by side with
+production: mean and median |relative error| and band means. No bar. Nothing chosen or wired.
