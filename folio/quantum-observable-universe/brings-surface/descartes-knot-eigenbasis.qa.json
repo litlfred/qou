@@ -1057,6 +1057,23 @@
         "severity": "major",
         "evidence": "vacuous: descartes-knot-eigenbasis.lean:577-584 witnesses with 'tr := fun n x => (n / 2 + 1 : N) * x', 'trSummand := fun _ _ x => x', independent of the Hecke algebra.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "e0734f137df4",
+          "ts": "148b00e4c1c3",
+          "lean": "66fe0884d526",
+          "lean_statement": "94dd7720c032"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:25.178Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "supersedes the 2026-12-07 vacuity fail, which was about the placeholder Lean declaration: the block no longer has a lean field (case (c), provedIn + Lean bean; fix round f8b689380), and the narrative proof is substantive (checked round 2)"
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1313,6 +1330,23 @@
         "reviewed_at": "2026-12-11T15:39:31.136Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "Case (c), non-blocking for the ratchet. Citation sound: jimbo1986 q-Schur-Weyl gives the two-row decomposition for q not a root of unity. But lean.ref descartes_knot_eigenbasis (descartes-knot-eigenbasis.lean:577) is the trivial witness trSummand = id (its own docstring says so): it does not state the corollary, and detection/spanning are neither in the cited source nor in Lean. Author brief forbids a vacuous lean.ref on a proved result: drop or repoint lean.ref (keep bean qou-qy9v), or cite a source for detection."
+      },
+      {
+        "field_hash": {
+          "md": "e0734f137df4",
+          "ts": "148b00e4c1c3",
+          "lean": "66fe0884d526",
+          "lean_statement": "94dd7720c032"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:11.565Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "round 2 (f8b689380): case (c); placeholder lean field dropped from descartes-knot-eigenbasis.ts (the previous fail's reason), so no Lean claims more or less than the statement; provedIn jimbo1986 with locator, Lean bean qou-qy9v exists on cat/cat-harness/beans; steps argued in the proof are named in the locator; sibling .lean kept as a partial model, not referenced"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2609,6 +2643,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:39:31.136Z",
+  "updated_at": "2026-12-11T16:27:25.178Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
