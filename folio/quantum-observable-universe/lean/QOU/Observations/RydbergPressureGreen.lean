@@ -23,7 +23,7 @@ reciprocal law forces the ratio `2`. This file reads both degrees off one graph 
 5. *Why the Green function* (`complete_square`): if a source `J` couples linearly to a field
    `φ` whose energy is `φᵀLφ` (the total quantum pressure, by part (c) of
    `prop:discrete-quantum-pressure`), then the energy is `(φ − GJ)ᵀL(φ − GJ) − JᵀGJ` with
-   `G = L⁻¹`: the stationary field is `GJ` and the pair energy is the Green function. So the
+   `G` the inverse kernel: the stationary field is `GJ` and the pair energy is the Green function. So the
    hypothesis reduces to: charge couples linearly to a field whose energy is its total pressure.
 6. *The tetrahedral lattice is isotropic in three dimensions* (`fcc_first_moment`,
    `fcc_second_moment`): the twelve nearest-neighbour vectors of the FCC lattice (the roots of
@@ -117,23 +117,44 @@ theorem degrees_of_dim_three (H : PressureGreenCoulomb) (h3 : H.dim = 3) :
 
 section Derivation
 
-open Matrix
+open Finset
 
 variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Completing the square.** For a symmetric `L` with `L G = 1`, the energy `φᵀLφ − 2 Jᵀφ` of a
-field `φ` with a linearly coupled source `J` is `(φ − GJ)ᵀ L (φ − GJ) − Jᵀ G J` (cleared of the
-factor `½`). The stationary field is `GJ`, and the interaction energy is `−Jᵀ G J`: the pair energy
-between two sources is the Green function of `L`. -/
-theorem complete_square (L G : Matrix n n K) (hL : Lᵀ = L) (hLG : L * G = 1) (φ J : n → K) :
-    φ ⬝ᵥ (L *ᵥ φ) - 2 * (J ⬝ᵥ φ)
-      = (φ - G *ᵥ J) ⬝ᵥ (L *ᵥ (φ - G *ᵥ J)) - J ⬝ᵥ (G *ᵥ J) := by
-  set u := G *ᵥ J with hu
-  have hLu : L *ᵥ u = J := by rw [hu, mulVec_mulVec, hLG, one_mulVec]
-  have hsym : u ⬝ᵥ (L *ᵥ φ) = J ⬝ᵥ φ := by
-    rw [dotProduct_mulVec, ← hL, vecMul_transpose, hLu]
-  rw [mulVec_sub, hLu, sub_dotProduct, dotProduct_sub, dotProduct_sub, hsym,
-    dotProduct_comm φ J, dotProduct_comm u J]
+/-- Apply the kernel `L` to `φ`. -/
+def apply (L : n → n → K) (φ : n → K) (i : n) : K := ∑ j, L i j * φ j
+/-- The pairing `∑ u_i v_i`. -/
+def pair (u v : n → K) : K := ∑ i, u i * v i
+
+/-- **Completing the square.** For a symmetric kernel `L` with right inverse `G`
+(`∑_j L_ij G_jk = δ_ik`), the energy `⟨φ, Lφ⟩ − 2⟨J, φ⟩` of a field `φ` with a linearly coupled
+source `J` is `⟨φ − GJ, L(φ − GJ)⟩ − ⟨J, GJ⟩` (cleared of the factor `½`). The stationary field is
+`GJ`, and the interaction energy is `−⟨J, GJ⟩`: the pair energy between two sources is the Green
+function of `L`. Stated with finite sums over a commutative ring (no matrices). -/
+theorem complete_square (L G : n → n → K) (hL : ∀ i j, L i j = L j i)
+    (hLG : ∀ i k, ∑ j, L i j * G j k = if i = k then 1 else 0) (φ J : n → K) :
+    pair φ (apply L φ) - 2 * pair J φ
+      = pair (φ - apply G J) (apply L (φ - apply G J)) - pair J (apply G J) := by
+  set u := apply G J with hu
+  have hLu : apply L u = J := by
+    funext i
+    simp only [hu, apply, mul_sum]
+    rw [sum_comm]
+    simp_rw [← mul_assoc, ← sum_mul, hLG, ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, if_true]
+  have hlin : apply L (φ - u) = apply L φ - J := by
+    funext i; rw [← hLu]; simp only [apply, Pi.sub_apply, mul_sub, sum_sub_distrib]
+  have hsym : pair u (apply L φ) = pair J φ := by
+    rw [← hLu]; simp only [pair, apply, mul_sum, sum_mul]
+    rw [sum_comm]
+    refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+    rw [hL]; ring
+  have hcomm : ∀ v w : n → K, pair v w = pair w v := by
+    intro v w; simp only [pair]; exact sum_congr rfl fun _ _ => mul_comm _ _
+  have hsubl : ∀ a b c : n → K, pair (a - b) c = pair a c - pair b c := by
+    intro a b c; simp only [pair, Pi.sub_apply, sub_mul, sum_sub_distrib]
+  have hsubr : ∀ a b c : n → K, pair a (b - c) = pair a b - pair a c := by
+    intro a b c; simp only [pair, Pi.sub_apply, mul_sub, sum_sub_distrib]
+  rw [hlin, hsubl, hsubr, hsubr, hsym, hcomm φ J, hcomm u J]
   ring
 
 end Derivation
