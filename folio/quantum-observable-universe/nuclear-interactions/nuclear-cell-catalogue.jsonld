@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-nuclear-cell-catalogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nuclear-cell-catalogue",
+  "kind": "remark",
+  "title": "The cell catalogue of nuclear binding: where the light-nucleus gap sits",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+    "papers/quantum-observable-universe/blocks/rem-cell-expansion-catalogue"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+  "tags": [
+    "cell-expansion",
+    "nuclear-binding",
+    "cup-cap",
+    "tetrahedron",
+    "comparison"
+  ],
+  "text": "nuclear-cell-catalogue.md",
+  "provenance": "authored"
+}

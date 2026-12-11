@@ -233,6 +233,7 @@ export default chapter({
         "nilsson-deformed-shell-and-oddodd-pairing",
         "nilsson-deformed-shell-and-oddodd-pairing-proof",
         "nilsson-deformed-shell-and-oddodd-pairing-comparison",
+        "nuclear-cell-catalogue",
       ],
     }),
 
