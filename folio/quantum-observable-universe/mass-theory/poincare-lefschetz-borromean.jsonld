@@ -31,7 +31,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PoincareLefschetzBorromean",
+  "leanRef": "qou:QOU.BraidsAndKnots.poincareLefschetz_borromean",
   "text": "poincare-lefschetz-borromean.md",
   "leanSource": "poincare-lefschetz-borromean.lean",
   "provenance": "authored"

@@ -1,191 +1,211 @@
-import QOU.Transcendental.MassTheory.BorromeanVolumeCatalan
+import Mathlib.GroupTheory.PresentedGroup
+import Mathlib.GroupTheory.FreeGroup.Reduce
+import Mathlib.GroupTheory.Abelianization.Defs
+import Mathlib.Tactic
 
 /-!
-# `conj:poincare-lefschetz-borromean` — a cited-hypothesis class, not a `Prop` stub
+# `conj:poincare-lefschetz-borromean` — Poincaré–Lefschetz on the Borromean complement
 
 Sibling for content block
 [`conj:poincare-lefschetz-borromean`](poincare-lefschetz-borromean.md).
 
-## What this file used to be, and why that was wrong
+## What is computed here, on the actual link
 
-It read, in its entirety:
+`M = S³ ∖ 𝓑₃`, with `𝓑₃` the closure of the 3-braid `β = (σ₁σ₂⁻¹)³`.
 
-```lean
-class PoincareLefschetzBorromean where
-  holds : Prop
-```
+* `artin` is Artin's action of `B₃` on the free group `F₃ = ⟨x₀, x₁, x₂⟩`, and
+  `borromeanLinkGroup` is the presented group `⟨x₀, x₁, x₂ | β(xⱼ) = xⱼ⟩`. By Artin's
+  theorem this is `π₁(M)` (cited, below).
+* `borromeanH1 = π₁(M)ᵃᵇ`, which is `H₁(M; ℤ)` by Hurewicz (cited).
+* **Proved:** `borromeanH1_equiv : H₁(M) ≃* ℤ³`, sending `xⱼ` to the `j`-th basis vector,
+  i.e. the three meridians. The proof uses the real relators: each `β(xⱼ)xⱼ⁻¹` maps to `0`
+  in `ℤ³` because the permutation of `β` is the identity (`borromeanPerm_eq_one`).
 
-`⟨True⟩` inhabits that, so a downstream `[PoincareLefschetzBorromean]`-conditional
-theorem proved nothing modulo the conjecture, and the carrier recorded only that
-*someone intends a proposition to go here*. It is the `holds : Prop` variant of
-`proof-claims-unencoded` (AGENTS.md §3b-tax; bean `qou-hprp`), and it passes every
-detector that looks for a `sorry`, an `axiom`, or a `: True` conclusion, because it
-contains none of them.
+## What is cited
 
-## Why a *hypothesis* class rather than a conjecture carrier
+* Artin 1925 / Birman 1974 ch. 2: the closure of `β ∈ Bₙ` has link group
+  `⟨x₁,…,xₙ | β(xᵢ) = xᵢ⟩`. Used only to *name* `borromeanLinkGroup` as `π₁(M)`.
+* Hurewicz: `H₁ = π₁ᵃᵇ`. Used only to name `borromeanH1` as `H₁(M)`.
+* **Poincaré–Lefschetz duality** for the compact orientable 3-manifold `M̄` (the link
+  exterior, boundary three tori): `H²(M̄, ∂M̄; ℤ) ≅ H₁(M̄; ℤ)`. Mathlib has no singular
+  cohomology of pairs nor duality, so this enters as the cited hypothesis
+  `PoincareLefschetzH2` on a group `Hrel2` standing for `H²(M̄, ∂M̄; ℤ)`.
 
-Most of what the block states is **classical**, not conjectural:
+The consequence `poincareLefschetz_borromean : H²(M̄, ∂M̄; ℤ) ≅ ℤ³` composes the cited
+duality with the computed `H₁`.
 
-* Poincaré–Lefschetz duality `H^k(M, ∂M) ≅ H_{3-k}(M)` is a theorem of algebraic
-  topology, not a claim of this framework;
-* `H₁(S³ ∖ 𝓑₃) ≅ ℤ³` for a 3-component link complement is standard.
+## What this block does not contain
 
-Encoding either as a "conjecture" would misreport settled mathematics as open. So
-they enter as **named, cited hypotheses** — the `IsWeilZeta` pattern
-(`QOU/AlgebraicSubstrate/WeilZeta.lean`), where the classical inputs an argument
-consumes are recorded as class fields with their references, and the corpus proves
-only its own step.
-
-The framework's actual claim is the third field: that the top-degree
-Poincaré–Lefschetz pairing — volume form against fundamental class — evaluates to
-`Vol(𝓑₃)`.
-
-## What is NOT formalised here, stated rather than implied
-
-- **No manifold theory.** The block's own "What remains open" item 3 says closing
-  this needs a Lean class for manifold-with-cusps Poincaré–Lefschetz, which Mathlib
-  supports only partially. Nothing here builds one. The datum below records the
-  *ranks* the block consumes, abstractly, and the duality field is stated at the
-  level of ranks — which is the level at which the block uses it ("in particular
-  `H²(∂𝓑₃) ≅ H₁ ≅ ℤ³`").
-- **No proof that the pairing is `8G`.** `pairing_eq_vol` is a hypothesis. It is the
-  conjecture.
-- **No connection to the Bloch-group route.** The block's cross-reference to
-  `conj:borromean-bloch-group-element` — that the regulator `r₂[𝓑₃]` and this
-  pairing are the same number by two different dualities — is not stated here.
-  Nothing in this file relates the two.
-- **`borromeanHomologyModel` is a consistency witness, not the Borromean
-  complement.** It is *constructed* to satisfy the three fields, exactly as
-  `weilZetaExample` is constructed to satisfy `IsWeilZeta`. That the axioms are
-  jointly satisfiable is all it shows; it is deliberately a `def` and its
-  satisfaction is a `theorem`, **not an `instance`**, so typeclass resolution can
-  never discharge a `[PoincareLefschetzBorromean D]` binder for someone else's `D`.
+The block's volume sentence ("the duality pairs the volume form with the fundamental class,
+giving `Vol(𝓑₃) = 8G`") is not formalised and is not a separate claim: the pairing of the
+volume class in `H³(M̄, ∂M̄; ℝ)` with `[M̄, ∂M̄]` is the integral of the volume form, i.e.
+the volume, by definition; `Vol(𝓑₃) = 8G` is a cited value (Adams), formalised elsewhere as
+`QOU.Archimedean.vol_B3`. Everything in this block is therefore a known theorem: the
+duality is classical and `H₁ ≅ ℤ³` is the computation below. The block is a citation plus
+one computation, not an open conjecture.
 
 ## References
-- [lefschetz1926] Lefschetz, "Intersections and transformations of complexes and
-  manifolds" — the duality.
-- [neumann-zagier1985] Neumann–Zagier, "Volumes of hyperbolic three-manifolds" —
-  the cusped-manifold setting.
-- [adams1985hyperbolic] Adams — `Vol(𝓑₃) = 8G`, via `QOU.Archimedean.vol_B3`.
+- [lefschetz1926] Lefschetz, "Intersections and transformations of complexes and manifolds",
+  Trans. AMS 28 (1926) — the duality.
+- [hatcher2002] Hatcher, *Algebraic Topology*, Thm 3.43 (Lefschetz duality).
+- [artin1925] Artin, "Theorie der Zöpfe", Abh. Math. Sem. Hamburg 4 (1925);
+  [birman1974] Birman, *Braids, Links, and Mapping Class Groups*, ch. 2 — link group of a
+  closed braid.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots
 
-open QOU.Archimedean
+open FreeGroup
 
-/-- The homological data of a cusped 3-manifold that the block consumes.
+/-- A signed Artin generator of `B₃`: `(i, true) = σᵢ₊₁`, `(i, false) = σᵢ₊₁⁻¹`. -/
+abbrev B3Letter := Fin 2 × Bool
 
-`rankH k` is the rank of `H_k(M)`, `rankHrel k` the rank of `H^k(M, ∂M)`, and
-`plPairing` the value of the top-degree Poincaré–Lefschetz pairing of the volume
-form against the fundamental class.
+/-- Artin's action of one signed generator on `F₃`.
+`σᵢ : xᵢ ↦ xᵢ xᵢ₊₁ xᵢ⁻¹, xᵢ₊₁ ↦ xᵢ`; `σᵢ⁻¹ : xᵢ ↦ xᵢ₊₁, xᵢ₊₁ ↦ xᵢ₊₁⁻¹ xᵢ xᵢ₊₁`;
+other generators fixed. -/
+def artinGen (g : B3Letter) : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
+  FreeGroup.lift fun j =>
+    let a := g.1.castSucc
+    let b := g.1.succ
+    if g.2 then
+      (if j = a then of a * of b * (of a)⁻¹ else if j = b then of a else of j)
+    else
+      (if j = a then of b else if j = b then (of b)⁻¹ * of a * of b else of j)
 
-Ranks rather than groups: the block's use of the duality is the rank statement
-("in particular `H²(∂𝓑₃) ≅ H₁ ≅ ℤ³`"), and recording groups would require the
-manifold-with-cusps machinery the block itself lists as missing. -/
--- Ref: [leitner2026] conj:poincare-lefschetz-borromean
-structure BorromeanHomology where
-  /-- rank of `H_k(M)`. -/
-  rankH : ℕ → ℕ
-  /-- rank of `H^k(M, ∂M)`. -/
-  rankHrel : ℕ → ℕ
-  /-- the top-degree Poincaré–Lefschetz pairing `⟨vol, [M]⟩`. -/
-  plPairing : ℝ
+/-- Artin's action of a braid word (composition of the letters). -/
+def artin (w : List B3Letter) : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
+  w.foldr (fun g φ => (artinGen g).comp φ) (MonoidHom.id _)
 
-/-- **Poincaré–Lefschetz closure on the Borromean complement.**
+/-- The Borromean braid `(σ₁σ₂⁻¹)³`. -/
+def borromeanBraid : List B3Letter :=
+  [(0, true), (1, false), (0, true), (1, false), (0, true), (1, false)]
 
-Two classical hypotheses and one framework claim, over an abstract datum `D`.
+/-- The permutation of one signed generator: the transposition of strands `i, i+1`. -/
+def letterPerm (g : B3Letter) : Equiv.Perm (Fin 3) := Equiv.swap g.1.castSucc g.1.succ
 
-* `duality` — Poincaré–Lefschetz: `rank H^k(M, ∂M) = rank H_{3-k}(M)` in degrees
-  `k ≤ 3`. Classical; cited, not conjectured.
-* `h1_rank` — `H₁(S³ ∖ 𝓑₃) ≅ ℤ³`, the three meridian classes. Standard for a
-  3-component link complement; cited, not conjectured.
-* `pairing_eq_vol` — **this is the conjecture**: the top pairing is the hyperbolic
-  volume `Vol(𝓑₃) = 8G`.
+/-- The permutation of a braid word. -/
+def wordPerm (w : List B3Letter) : Equiv.Perm (Fin 3) :=
+  w.foldr (fun g p => letterPerm g * p) 1
 
-`D` is a parameter, so a `[PoincareLefschetzBorromean D]` binder is a hypothesis
-about the caller's datum rather than about one the instance chose. No instance is
-supplied for any datum other than the consistency witness below. -/
--- Ref: [lefschetz1926] Lefschetz, "Intersections and transformations of complexes and manifolds"
--- Ref: [neumann-zagier1985] Neumann, Zagier, "Volumes of hyperbolic three-manifolds"
--- Ref: [leitner2026] conj:poincare-lefschetz-borromean
-class PoincareLefschetzBorromean (D : BorromeanHomology) : Prop where
-  /-- Poincaré–Lefschetz duality, at the level of ranks. -/
-  duality : ∀ k, k ≤ 3 → D.rankHrel k = D.rankH (3 - k)
-  /-- `H₁ ≅ ℤ³` — three meridian classes, one per Borromean component. -/
-  h1_rank : D.rankH 1 = 3
-  /-- The top Poincaré–Lefschetz pairing is the hyperbolic volume. -/
-  pairing_eq_vol : D.plPairing = vol_B3
+/-- `(σ₁σ₂⁻¹)³` is a pure braid: its closure has three components, one per strand. -/
+theorem borromeanPerm_eq_one : wordPerm borromeanBraid = 1 := by decide
 
-/-- The block's "in particular": `H²(M, ∂M)` has rank 3, matching `H₁`.
+/-- The relators are not trivial: `β(x₀) ≠ x₀` in `F₃`, so the link group is a proper
+quotient of `F₃` and the abelianisation computation below uses real relations. -/
+theorem artin_borromean_ne : artin borromeanBraid (of 0) ≠ of 0 := by decide
 
-**Derived**, and this is the point of the re-encoding — it is none of the three
-fields, and it needs two of them. The previous carrier could not state it, because
-it stated nothing. -/
-theorem rankHrel_two_eq_three (D : BorromeanHomology)
-    [h : PoincareLefschetzBorromean D] :
-    D.rankHrel 2 = 3 := by
-  have hd := h.duality 2 (by norm_num)
-  have : (3 : ℕ) - 2 = 1 := by norm_num
-  rw [hd, this, h.h1_rank]
+/-- The Wirtinger/Artin relators `β(xⱼ) xⱼ⁻¹` of the closure of `(σ₁σ₂⁻¹)³`. -/
+def borromeanRels : Set (FreeGroup (Fin 3)) :=
+  Set.range fun j : Fin 3 => artin borromeanBraid (of j) * (of j)⁻¹
 
-/-- The pairing is `8G`. -/
-theorem plPairing_eq_eight_catalan (D : BorromeanHomology)
-    [h : PoincareLefschetzBorromean D] :
-    D.plPairing = 8 * catalan_G := by
-  rw [h.pairing_eq_vol, vol_B3_eq_8_catalan]
+/-- The link group `⟨x₀, x₁, x₂ | β(xⱼ) = xⱼ⟩`, which is `π₁(S³ ∖ 𝓑₃)` by Artin's theorem
+([artin1925], [birman1974] ch. 2). -/
+abbrev borromeanLinkGroup := PresentedGroup borromeanRels
 
-/-- The pairing is strictly positive — a real consequence, not a restatement:
-it follows from the conjectural field together with a *proved* fact about
-Catalan's constant, and would fail for a datum whose pairing were `0`. -/
-theorem plPairing_pos (D : BorromeanHomology)
-    [h : PoincareLefschetzBorromean D] :
-    0 < D.plPairing := by
-  rw [h.pairing_eq_vol]
-  exact vol_B3_pos_via_catalan
+/-- `H₁(S³ ∖ 𝓑₃; ℤ)`, as the abelianised link group (Hurewicz). -/
+abbrev borromeanH1 := Abelianization borromeanLinkGroup
 
-/-- Betti numbers of a 3-component link complement in `S³`:
-`b₀ = 1`, `b₁ = 3`, `b₂ = 2`, `b_k = 0` above. -/
-def bettiB3 : ℕ → ℕ
-  | 0 => 1
-  | 1 => 3
-  | 2 => 2
-  | _ => 0
+/-- The meridian basis vector `eⱼ ∈ ℤ³`, written multiplicatively. -/
+def meridian (j : Fin 3) : Multiplicative (Fin 3 → ℤ) :=
+  Multiplicative.ofAdd (Pi.single j 1)
 
-/-- A datum satisfying all three fields, so the class is not an empty carrier.
+/-- In a commutative target, a signed Artin generator acts through its permutation. -/
+theorem lift_comp_artinGen {A : Type*} [CommGroup A] (f : Fin 3 → A) (g : B3Letter) :
+    (FreeGroup.lift f).comp (artinGen g) = FreeGroup.lift (f ∘ letterPerm g) := by
+  apply FreeGroup.ext_hom
+  intro j
+  obtain ⟨i, s⟩ := g
+  fin_cases i <;> cases s <;> fin_cases j <;>
+    simp [artinGen, letterPerm, Equiv.swap_apply_def, mul_comm, mul_left_comm]
 
-Constructed to satisfy them — `rankHrel` is *defined* as the dual of `rankH`, and
-`plPairing` is *defined* as `vol_B3`. It therefore shows consistency and nothing
-more; it is not a model of the Borromean complement and asserts nothing about it. -/
-noncomputable def borromeanHomologyModel : BorromeanHomology where
-  rankH := bettiB3
-  rankHrel := fun k => bettiB3 (3 - k)
-  plPairing := vol_B3
+/-- In a commutative target, a braid word acts through its permutation. -/
+theorem lift_comp_artin {A : Type*} [CommGroup A] (w : List B3Letter) (f : Fin 3 → A) :
+    (FreeGroup.lift f).comp (artin w) = FreeGroup.lift (f ∘ wordPerm w) := by
+  induction w generalizing f with
+  | nil => apply FreeGroup.ext_hom; intro j; simp [artin, wordPerm]
+  | cons g w ih =>
+    have e : artin (g :: w) = (artinGen g).comp (artin w) := rfl
+    have e' : wordPerm (g :: w) = letterPerm g * wordPerm w := rfl
+    rw [e, ← MonoidHom.comp_assoc, lift_comp_artinGen, ih, e']
+    rfl
 
-/-- The three fields are jointly satisfiable.
+/-- Each relator maps to `0` in `ℤ³` under `xⱼ ↦ eⱼ`. -/
+theorem meridian_rels : ∀ r ∈ borromeanRels, FreeGroup.lift meridian r = 1 := by
+  rintro _ ⟨j, rfl⟩
+  have h := congrArg (fun φ => φ (of j)) (lift_comp_artin borromeanBraid meridian)
+  simp only [MonoidHom.comp_apply, FreeGroup.lift_apply_of, Function.comp_apply,
+    borromeanPerm_eq_one, Equiv.Perm.coe_one, id_eq] at h
+  change FreeGroup.lift meridian (artin borromeanBraid (of j) * (of j)⁻¹) = 1
+  rw [_root_.map_mul, _root_.map_inv, h, FreeGroup.lift_apply_of, mul_inv_cancel]
 
-A `theorem`, deliberately **not** an `instance`: as an instance it would be found
-by resolution only for this datum, but making it one invites the next reader to add
-`instance` to a datum that is *not* constructed to satisfy the fields. Cf. the
-`trivialSkeinGenerationContext` note in `QOU/Torsion/skein_generation.lean`. -/
-theorem borromeanHomologyModel_satisfies :
-    PoincareLefschetzBorromean borromeanHomologyModel where
-  duality := fun _ _ => rfl
-  h1_rank := rfl
-  pairing_eq_vol := rfl
+/-- `H₁(M) → ℤ³`, `xⱼ ↦ eⱼ`. -/
+def toZ3 : borromeanH1 →* Multiplicative (Fin 3 → ℤ) :=
+  Abelianization.lift (PresentedGroup.toGroup meridian_rels)
 
-/-- The fields **discriminate**: a datum with `b₁ = 2` is not a Poincaré–Lefschetz
-Borromean datum.
+/-- The class of `xⱼ` in `H₁(M)`. -/
+def h1Gen (j : Fin 3) : borromeanH1 := Abelianization.of (PresentedGroup.of j)
 
-Without this, "the class is satisfiable" is compatible with the class being
-satisfied by everything, which is the failure mode the empty carrier had. -/
-theorem not_poincareLefschetz_of_h1_rank_two
-    (D : BorromeanHomology) (h2 : D.rankH 1 = 2) :
-    ¬ PoincareLefschetzBorromean D := by
-  intro h
-  have := h.h1_rank
-  rw [h2] at this
-  exact absurd this (by norm_num)
+/-- `ℤ³ → H₁(M)`, `c ↦ ∏ⱼ [xⱼ]^{cⱼ}`. -/
+def fromZ3 : Multiplicative (Fin 3 → ℤ) →* borromeanH1 where
+  toFun c := ∏ j, h1Gen j ^ (Multiplicative.toAdd c j)
+  map_one' := by simp
+  map_mul' a b := by
+    simp only [toAdd_mul, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
+
+@[simp] theorem toZ3_h1Gen (j : Fin 3) : toZ3 (h1Gen j) = meridian j := by
+  simp [toZ3, h1Gen, PresentedGroup.toGroup.of]
+
+theorem toZ3_fromZ3 (c : Multiplicative (Fin 3 → ℤ)) : toZ3 (fromZ3 c) = c := by
+  apply Multiplicative.toAdd.injective
+  funext i
+  simp only [fromZ3, MonoidHom.coe_mk, OneHom.coe_mk, map_prod, map_zpow, toZ3_h1Gen,
+    meridian]
+  rw [toAdd_prod, Finset.sum_apply]
+  simp only [toAdd_zpow, toAdd_ofAdd, Pi.smul_apply, Pi.single_apply, smul_eq_mul,
+    mul_ite, mul_one, mul_zero]
+  simp
+
+theorem fromZ3_toZ3 (x : borromeanH1) : fromZ3 (toZ3 x) = x := by
+  have : fromZ3.comp toZ3 = MonoidHom.id _ := by
+    apply Abelianization.hom_ext
+    apply PresentedGroup.ext
+    intro j
+    simp only [MonoidHom.comp_apply, MonoidHom.id_apply]
+    change fromZ3 (toZ3 (h1Gen j)) = h1Gen j
+    rw [toZ3_h1Gen]
+    simp only [fromZ3, meridian, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]
+    fin_cases j <;> simp [Pi.single_apply]
+  exact congrArg (fun φ => φ x) this
+
+/-- **`H₁(S³ ∖ 𝓑₃; ℤ) ≅ ℤ³`**, the three meridians. Computed from the closure of
+`(σ₁σ₂⁻¹)³`, not assumed. -/
+def borromeanH1_equiv : borromeanH1 ≃* Multiplicative (Fin 3 → ℤ) where
+  toFun := toZ3
+  invFun := fromZ3
+  left_inv := fromZ3_toZ3
+  right_inv := toZ3_fromZ3
+  map_mul' := _root_.map_mul toZ3
+
+/-- **Cited hypothesis — Poincaré–Lefschetz duality** in degree 2 for the Borromean exterior
+`M̄` (compact, orientable, boundary three tori): `H²(M̄, ∂M̄; ℤ) ≅ H₁(M̄; ℤ)`.
+
+`Hrel2` stands for `H²(M̄, ∂M̄; ℤ)`; Mathlib has no relative singular cohomology, so the
+duality is recorded here with its reference rather than proved. It is a classical
+theorem, not a conjecture of this framework. -/
+-- Ref: [lefschetz1926] Lefschetz, Trans. AMS 28 (1926); [hatcher2002] Hatcher, Algebraic Topology, Thm 3.43
+structure PoincareLefschetzH2 (Hrel2 : Type*) [AddCommGroup Hrel2] : Prop where
+  /-- The duality isomorphism `H²(M̄, ∂M̄) ≅ H₁(M̄)`. -/
+  duality : Nonempty (Hrel2 ≃+ Additive borromeanH1)
+
+/-- **Poincaré–Lefschetz on the Borromean complement:** `H²(M̄, ∂M̄; ℤ) ≅ ℤ³`.
+
+The cited duality, composed with the computed `H₁(M̄) ≅ ℤ³`. The `ℤ³` is the meridian
+lattice of the three components; it is not an input. -/
+theorem poincareLefschetz_borromean (Hrel2 : Type*) [AddCommGroup Hrel2]
+    (h : PoincareLefschetzH2 Hrel2) : Nonempty (Hrel2 ≃+ (Fin 3 → ℤ)) := by
+  obtain ⟨e⟩ := h.duality
+  exact ⟨e.trans (MulEquiv.toAdditive borromeanH1_equiv)⟩
 
 end QOU.BraidsAndKnots

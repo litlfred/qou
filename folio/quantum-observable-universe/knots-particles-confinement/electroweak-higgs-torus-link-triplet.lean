@@ -1,186 +1,390 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic
 
 /-!
-# QOU.ParticleInteractions.EWHiggsTorusLinkTriplet — the electroweak identification conjecture lattice
+# QOU.ParticleInteractions.EWHiggsTorusLinkTriplet — the electroweak triplet on actual links
 
-The physical identification `W↔T(2,4)`, `Z↔T(2,6)`, `H↔T(2,8)` is **not**
-one monolithic conjecture. It decomposes into an honest §3b conjecture
-lattice (primary/dependent per §3b-tax, dependency threaded through
-`[instance]` binders) sitting on top of a **provable** genus / enumeration /
-far-commuting / bar-parity core.
+LaTeX label: `conj:electroweak-higgs-torus-link-triplet`.
 
-LaTeX label (of the top node): `conj:electroweak-higgs-torus-link-triplet`.
+Re-encoded 2026-12-11 (owner ruling "Re-encode 3 Lean files"): the earlier classes
+`EWSelectionPrinciple`, `EWSectorAssignment`, `EWHiggsTorusLinkTriplet` were built from free
+fields (a free carrier predicate, free sector and charge labels, a free `crossings`
+function set to `(4, 6, 8)` by its own field), so they stated nothing that could fail.
+Everything below is a statement about actual braid words.
 
-## The lattice (narrowed 2026-07-05)
+## Objects
 
-| Node | Kind | Rests on | Content |
-|------|------|----------|---------|
-| `EWSelectionPrinciple` | primary   | — | **physics postulate only**: EW carriers *are* the sub-saturating even-twist links (`0 < g < 4`) |
-| `EWSectorEnumeration`  | dependent | C1 | those carriers are exactly `{T(2,4),T(2,6),T(2,8)}` |
-| `EWSectorAssignment`   | primary   | — | **the single sector postulate** replacing charge+spin: `H` singlet (`A₊`), `W±,Z` doublets (`A₋`) |
-| `EWHiggsTorusLinkTriplet` | dependent | C1, sector | the full identification |
+* `PosBraid n`: a positive braid word on `n + 1` strands (a list of generators `σᵢ₊₁`).
+  `braidPerm`, `numComponents` (cycles of the permutation, fixed points included) and
+  `IsCanonicalGenus` (the genus of the Seifert-algorithm surface: `s` discs and `c` bands,
+  `χ = s − c = 2 − 2g − μ`, connected when every generator occurs) are computed from the
+  word. For a positive braid that surface has minimal genus (Stallings 1978; Cromwell 1989),
+  so `IsCanonicalGenus` is the Seifert genus; that identification is cited and not used in
+  any proof below.
+* `torusLink c = σ₁ᶜ ∈ B₂`, whose closure is `T(2, c)`. Every positive 2-strand word is one
+  (`eq_torusLink`).
+* **The selection rule** `IsEWCarrier w`: the closure of `w` has two components and its
+  canonical genus `g` satisfies `0 < g < 4 = g(Σ₄)`.
 
-**What is now PROVED (no longer conjectural).**
+## What is proved
 
-* The **enumeration / far-commuting minimality** — that three pairwise
-  far-commuting even-twist generators fit minimally in `B₆` at `(1,3,5)` and
-  that the sub-saturating window is exactly `{T(2,4),T(2,6),T(2,8)}` — is
-  `thm:ew-triplet-far-commuting-minimal` + `prop:electroweak-triplet-bring-embedding`
-  (both sorry-free). So `EWSelectionPrinciple` carries **only** the physics
-  selection postulate (EW sector ↔ this proved set), *not* the enumeration.
-* **Charge and spin** are `thm:ew-triplet-charge-spin-from-involution`
-  (sorry-free, conditional on the sector postulate): via the spin involution
-  of `def:spin-involution`, `H ∈ A₊ ⇒` scalar+neutral, `W± ∈ A₋ ⇒` vector
-  `T₃=±1`, `Z ∈ A₋` vector neutral via Weinberg mixing. The **former C3
-  (charge) and C4 (spin) — previously two independent open primary
-  conjectures — are now proved consequences** of the single sector postulate
-  `EWSectorAssignment`. They are removed from the lattice as independent nodes.
+* `isEWCarrier_iff`: the selection rule holds exactly for `T(2,4), T(2,6), T(2,8)`.
+* For a carrier assignment `L : EWBoson → PosBraid 1` (which link each of `W, Z, H` is):
+  `EWSelectionPrinciple L` (every carrier passes the rule; distinct bosons get distinct
+  links) forces the image of `L` to be the three links (`ew_enumeration`, the former C2),
+  and together with the crossing order `W < Z < H` it is **equivalent** to the triplet
+  `EWHiggsTorusLinkTriplet L` (`ewTriplet_iff`).
+* Without the crossing order the triplet is **not** forced: the mirror assignment
+  `W ↦ T(2,6), Z ↦ T(2,4)` passes the selection rule (`mirror_selection`,
+  `mirror_not_triplet`). This is the free `W/Z` label of the block, now a theorem.
+* Sector: each carrier `T(2, 2k)` spans the sym/alt block with eigenvalues `(q^{2k}, q^{-2k})`
+  (`carrierBlock`, `q` a unit of a commutative ring). Its bar-even part `p + σp` and bar-odd
+  part `p − σp` (denominator cleared, no `½`) are **both nonzero** whenever
+  `q^{4k} ≠ ±1` (`sector_not_forced_by_link`). So the link does not choose the sector:
+  `ewSectorAssignment` (`H` singlet, `W, Z` doublet) is a labelling choice, recorded as a
+  definition, and `sectorState_*` prove that each chosen state lies in its sector.
 
-The irreducible residual is therefore just **C1 (selection)** — strongly
-grounded in the corpus genus-4 saturation story — and the **sector
-assignment** (which link sits in which `σ`-sector), together with the bare
-particle-label map. Charge and spin no longer appear as open gaps.
+## What is not mathematics here
 
-`sorry`-free: this file declares only conjecture **classes** (no `instance`
-fabricated to "close" them) plus the `crossings` data; there are no `sorry`s
-and no vacuous `: True` bodies.
+The block's claim that the *physical* `W±, Z, H` are these links has no mathematical object
+to be false about: once the selection rule and the crossing order are imposed on an
+assignment `L`, the triplet is a theorem (`ewTriplet_iff`), and which physical particle `L`
+describes is a naming. The crossing order `W < Z < H` mirrors the mass ordering
+`m_W < m_Z < m_H`; it enters as a stated hypothesis on `L`, never as a measured value.
 
 ## References
 
 - [leitner2026] particle-interactions/electroweak-higgs-torus-link-triplet
-- `thm:ew-triplet-far-commuting-minimal` (far-commuting minimality + enumeration, proved)
-- `prop:electroweak-triplet-bring-embedding` (genus/embedding core, proved)
-- `thm:ew-triplet-charge-spin-from-involution` (charge+spin from the sector postulate, proved)
-- `def:spin-involution` (the `σ` spin grading `A = A₊ ⊕ A₋`)
+- `prop:electroweak-triplet-bring-embedding` (the same genus computation for `T(2,2k)`)
+- `thm:ew-triplet-charge-spin-from-involution` (charge and spin from the sector)
+- [seifert1935] Seifert's algorithm; [stallings1978] Stallings, "Constructions of fibred knots
+  and links" (positive braids: Seifert-algorithm surface is minimal);
+  [cromwell1989] Cromwell, "Homogeneous links".
 -/
+
+set_option autoImplicit false
 
 namespace QOU.ParticleInteractions
 
-/-! ## The conjecture lattice (formal §3b classes)
+/-! ## Positive braids and their closures -/
 
-The Seifert genus of `T(2, 2k)` is `k - 1` and `g(Σ₄) = 4`; both are
-Lean-proved in `prop:electroweak-triplet-bring-embedding`, and the
-far-commuting `n = 6` minimality in `thm:ew-triplet-far-commuting-minimal`.
-Here the raw `k - 1` / `4` is used inline so this file stays self-contained. -/
+/-- A positive braid word on `n + 1` strands: generator `i` is `σᵢ₊₁`. -/
+abbrev PosBraid (n : ℕ) := List (Fin n)
 
-/-- **C1 (PRIMARY) — electroweak selection postulate.**
+/-- The permutation of `σᵢ₊₁`: the transposition of strands `i, i + 1`. -/
+def genPerm {n : ℕ} (i : Fin n) : Equiv.Perm (Fin (n + 1)) := Equiv.swap i.castSucc i.succ
 
-    The electroweak carrier sector consists of the *nontrivial, strictly
-    sub-saturating* even-twist 2-component torus links: those with Seifert
-    genus `g` in the window `0 < g < 4 = g(Σ₄)`, the sub-saturating complement
-    of the genus-4-**saturating** carriers `{T(2,9), T(3,5)}` (corpus:
-    `genus-filtration-ideal`).
+/-- The permutation of a braid word. -/
+def braidPerm {n : ℕ} (w : PosBraid n) : Equiv.Perm (Fin (n + 1)) := (w.map genPerm).prod
 
-    **This class now carries ONLY the physics selection postulate** — the
-    claim that the electroweak sector *is* realised by this window. The
-    *enumeration* of the window (that it is exactly `{T(2,4),T(2,6),T(2,8)}`,
-    `k ∈ {2,3,4}`) and the far-commuting minimality are no longer part of this
-    conjecture: they are the proved `thm:ew-triplet-far-commuting-minimal` and
-    `prop:electroweak-triplet-bring-embedding`. The field carries the window
-    membership as a parameter-quantified predicate, not the conclusion. -/
--- @conjecture: primary
-class EWSelectionPrinciple where
-  /-- Carrier predicate on the twist parameter `k` of `T(2, 2k)`. -/
-  isCarrier : ℕ → Prop
-  /-- Every carrier link is nontrivial (`genus = k-1 > 0`) and strictly
-      below the genus-4 saturation (`genus < 4`). -/
-  subSaturating : ∀ k, isCarrier k → 0 < k - 1 ∧ k - 1 < 4
-  /-- The window is realised (non-vacuous): the `k = 2` (`W±`) link is a
-      carrier. -/
-  carrier_realised : isCarrier 2
+/-- The number of components of the closure: one per cycle of the permutation, fixed
+points included. -/
+def numComponents {n : ℕ} (w : PosBraid n) : ℕ :=
+  (Finset.univ.filter (fun i => braidPerm w i = i)).card + (braidPerm w).cycleType.card
 
-/-- **C2 (DEPENDENT on C1) — sector enumeration.**
+/-- The Seifert-algorithm surface of the closure is connected: every generator occurs. -/
+def SeifertConnected {n : ℕ} (w : PosBraid n) : Prop := ∀ i : Fin n, i ∈ w
 
-    Given the selection postulate, the electroweak carriers are exactly
-    `k ∈ {2, 3, 4}`. The forward inclusion `carrier ⊆ {2,3,4}` follows from
-    C1's window bound (proved as `ew_enumeration` /
-    `sub_saturating_enumeration`); the conjectural content here is only the
-    *reverse* inclusion — that all three are realised as carriers. -/
--- @conjecture: dependent (on EWSelectionPrinciple)
-class EWSectorEnumeration [EWSelectionPrinciple] where
-  /-- The carrier set is exactly `{2, 3, 4}`. -/
-  carriers_eq : ∀ k, EWSelectionPrinciple.isCarrier k ↔ (k = 2 ∨ k = 3 ∨ k = 4)
+/-- `g` is the genus of the Seifert-algorithm surface of the closure of `w`: the surface is
+connected and `χ = (n + 1) − c = 2 − 2g − μ`, with `c` crossings and `μ` components. -/
+def IsCanonicalGenus {n : ℕ} (w : PosBraid n) (g : ℤ) : Prop :=
+  SeifertConnected w ∧ ((n + 1 : ℕ) : ℤ) - w.length = 2 - 2 * g - (numComponents w : ℤ)
 
-/-- **C-sector (PRIMARY) — the single sector-assignment postulate.**
+/-- `σ₁ᶜ ∈ B₂`, whose closure is the torus link `T(2, c)`. -/
+def torusLink (c : ℕ) : PosBraid 1 := List.replicate c 0
 
-    This class **replaces the former C3 (charge) and C4 (spin) primary
-    conjectures**. It is the one residual physics input beyond selection: the
-    assignment of each carrier to a `σ`-spin-involution sector
-    (`def:spin-involution`) — the spin-singlet `A₊` (bar-even, neutral) or the
-    spin-doublet `A₋` (bar-odd, charged). Once this assignment is fixed, charge
-    and spin are **derived**, not postulated: this is the sorry-free
-    `thm:ew-triplet-charge-spin-from-involution`
-    (`H ∈ A₊ ⇒` scalar+neutral; `W± ∈ A₋ ⇒` vector, `T₃=±1`; `Z ∈ A₋` vector,
-    neutral via Weinberg mixing).
+/-- Every positive 2-strand word is `σ₁ᶜ`, `c` its length. -/
+theorem eq_torusLink (w : PosBraid 1) : w = torusLink w.length := by
+  unfold torusLink
+  rw [List.eq_replicate_iff]
+  exact ⟨rfl, fun i _ => Subsingleton.elim i 0⟩
 
-    Twist convention: `k = 2 ↔ W`, `k = 3 ↔ Z`, `k = 4 ↔ H`.
+@[simp] theorem torusLink_length (c : ℕ) : (torusLink c).length = c := by
+  simp [torusLink]
 
-    **The `t3Label` field is a FREE LABEL, not forced (honest, 2026-07-05).**
-    Which of the two *vector* slots (`k = 2 ↔ σ₁⁴` or `k = 3 ↔ σ₃⁶`) hosts the
-    *charged* carrier `W±` (`|t₃| = 1`) versus the neutral `Z` (`t₃ = 0`) is
-    **not** fixed by any proved crossing→charge principle. The corpus
-    crossing→charge map `def:coulomb-charge` (`Q = ½·writhe`) evaluated on the
-    all-positive braid `σ₁^{2k}` gives `Q(T(2,2k)) = k > 0` for *every* carrier,
-    so it makes all three charged and cannot select the neutral slot; the
-    `writhe → Y` map is falsified, and the one map that survives that audit,
-    `writhe → I₃` (`2·I₃ = writhe`), *also* fails here — on the all-positive
-    carriers it gives `2·I₃ = 2k`, nonzero on both vector slots, so it too
-    yields no neutral slot (`writheI3_does_not_select_neutral_slot` in
-    `thm:ew-triplet-charge-spin-from-involution`;
-    `2026-06-02-u1-hypercharge-assignment.md`).
-    The assignment `t3Label 2 = 1` (`W` at the lower crossing `σ₁⁴`) below is the
-    paper's *choice*, consistent with the mass ordering `4 < 6 < 8` (necessary,
-    not sufficient); its underdetermination is proved as `which_slot_is_W_free`
-    in `thm:ew-triplet-charge-spin-from-involution`. What *would* force it is a
-    genuine crossing/linking → `T₃` map singling out the `Z` slot — an open
-    input the framework does not yet supply. -/
--- @conjecture: primary
-class EWSectorAssignment where
-  /-- Spin sector of the carrier of twist `k`: `true` = singlet (`A₊`),
-      `false` = doublet (`A₋`). -/
-  isSinglet : ℕ → Bool
-  /-- `H` (`k = 4`) is the bar-even self-dual singlet. -/
-  higgs_singlet : isSinglet 4 = true
-  /-- `W` (`k = 2`) is a bar-odd doublet. -/
-  w_doublet : isSinglet 2 = false
-  /-- `Z` (`k = 3`) is a bar-odd doublet (neutral via mixing, not via `A₊`). -/
-  z_doublet : isSinglet 3 = false
-  /-- Doubled isospin `2·T₃` label of the carrier of twist `k`. This is the
-      **free label** (see the class docstring): no proved crossing→charge
-      principle forces which vector slot is charged. -/
-  t3Label : ℕ → ℤ
-  /-- `W` (`k = 2`) is the charged member — the paper's free choice of the
-      charged vector slot (mirror `t3Label 3 = 1` is equally admissible). -/
-  w_charged : t3Label 2 = 1
-  /-- `Z` (`k = 3`) is neutral — via the Weinberg `(W³, B) → (Z, γ)` mixing, not
-      via bar-even membership. -/
-  z_neutral : t3Label 3 = 0
-  /-- `H` (`k = 4`) is the neutral singlet. -/
-  higgs_neutral : t3Label 4 = 0
+theorem braidPerm_torusLink (c : ℕ) : braidPerm (torusLink c) = (Equiv.swap 0 1) ^ c := by
+  simp [braidPerm, torusLink, genPerm, List.map_replicate, List.prod_replicate]
 
-/-- **C_top (DEPENDENT on C1, C-sector) — the full electroweak identification.**
+theorem braidPerm_torusLink_even (k : ℕ) : braidPerm (torusLink (2 * k)) = 1 := by
+  rw [braidPerm_torusLink, pow_mul, sq, Equiv.swap_mul_self, one_pow]
 
-    `W ↔ T(2,4)`, `Z ↔ T(2,6)`, `H ↔ T(2,8)`: crossings `(4, 6, 8)`, with the
-    spin sectors supplied by the (open) sector postulate `EWSectorAssignment`.
-    Charge and spin themselves are *not* carried here as conjectural fields —
-    they are the proved `thm:ew-triplet-charge-spin-from-involution`. This top
-    node rests on the conjectural selection principle (C1) and the sector
-    postulate, so it is a *dependent* conjecture, honestly carrying both as
-    `[instance]` binders. -/
--- @conjecture: dependent (on EWSelectionPrinciple, EWSectorAssignment)
-class EWHiggsTorusLinkTriplet
-    [EWSelectionPrinciple] [EWSectorAssignment] where
-  /-- Crossing counts of the `(W, Z, H)` carrier links. -/
-  crossings : Fin 3 → ℕ
-  /-- The identification: crossings `(4, 6, 8)`, with sectors `W, Z` doublets
-      and `H` singlet supplied by `EWSectorAssignment` (whence, via
-      `thm:ew-triplet-charge-spin-from-involution`, spins `(1,1,0)` and charges
-      `(±1, 0, 0)`). -/
-  identification :
-    crossings 0 = 4 ∧ crossings 1 = 6 ∧ crossings 2 = 8 ∧
-    EWSectorAssignment.isSinglet 2 = false ∧
-    EWSectorAssignment.isSinglet 3 = false ∧
-    EWSectorAssignment.isSinglet 4 = true
+theorem braidPerm_torusLink_odd (k : ℕ) :
+    braidPerm (torusLink (2 * k + 1)) = Equiv.swap 0 1 := by
+  rw [braidPerm_torusLink, pow_succ, pow_mul, sq, Equiv.swap_mul_self, one_pow, one_mul]
+
+/-- `T(2, 2k)` has two components. -/
+theorem numComponents_even (k : ℕ) : numComponents (torusLink (2 * k)) = 2 := by
+  unfold numComponents
+  rw [braidPerm_torusLink_even]
+  simp
+
+/-- `T(2, 2k+1)` is a knot. -/
+theorem numComponents_odd (k : ℕ) : numComponents (torusLink (2 * k + 1)) = 1 := by
+  unfold numComponents
+  rw [braidPerm_torusLink_odd]
+  decide
+
+theorem seifertConnected_torusLink_iff (c : ℕ) :
+    SeifertConnected (torusLink c) ↔ 0 < c := by
+  unfold SeifertConnected torusLink
+  constructor
+  · intro h
+    have := h 0
+    rw [List.mem_replicate] at this
+    omega
+  · intro hc i
+    rw [List.mem_replicate]
+    exact ⟨by omega, Subsingleton.elim i 0⟩
+
+/-- **The canonical genus of `T(2, 2k)` is `k − 1`** (for `k ≥ 1`). -/
+theorem isCanonicalGenus_even_iff (k : ℕ) (g : ℤ) :
+    IsCanonicalGenus (torusLink (2 * k)) g ↔ 0 < k ∧ g = (k : ℤ) - 1 := by
+  unfold IsCanonicalGenus
+  rw [seifertConnected_torusLink_iff, numComponents_even, torusLink_length]
+  push_cast
+  constructor
+  · rintro ⟨h1, h2⟩; exact ⟨by omega, by omega⟩
+  · rintro ⟨h1, h2⟩; exact ⟨by omega, by omega⟩
+
+/-! ## The selection rule -/
+
+/-- **The electroweak selection rule.** The closure of `w` is a 2-component link whose
+canonical genus `g` lies in the sub-saturating window `0 < g < 4 = g(Σ₄)`. -/
+def IsEWCarrier (w : PosBraid 1) : Prop :=
+  numComponents w = 2 ∧ ∃ g : ℤ, IsCanonicalGenus w g ∧ 0 < g ∧ g < 4
+
+/-- **The selection rule picks exactly `T(2,4), T(2,6), T(2,8)`.** -/
+theorem isEWCarrier_torusLink_iff (c : ℕ) :
+    IsEWCarrier (torusLink c) ↔ c = 4 ∨ c = 6 ∨ c = 8 := by
+  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' c
+  · unfold IsEWCarrier
+    rw [numComponents_even]
+    simp only [isCanonicalGenus_even_iff, true_and]
+    constructor
+    · rintro ⟨g, ⟨hk, rfl⟩, h0, h4⟩; omega
+    · intro h
+      exact ⟨(k : ℤ) - 1, ⟨by omega, rfl⟩, by omega, by omega⟩
+  · unfold IsEWCarrier
+    rw [numComponents_odd]
+    constructor
+    · rintro ⟨h, -⟩; omega
+    · intro h; omega
+
+theorem isEWCarrier_iff (w : PosBraid 1) :
+    IsEWCarrier w ↔ w = torusLink 4 ∨ w = torusLink 6 ∨ w = torusLink 8 := by
+  conv_lhs => rw [eq_torusLink w]
+  rw [isEWCarrier_torusLink_iff]
+  constructor
+  · rintro (h | h | h)
+    · left; rw [eq_torusLink w, h]
+    · right; left; rw [eq_torusLink w, h]
+    · right; right; rw [eq_torusLink w, h]
+  · rintro (h | h | h) <;> rw [h] <;> simp
+
+/-! ## Carrier assignments and the triplet -/
+
+/-- The three electroweak bosons. -/
+inductive EWBoson
+  | W
+  | Z
+  | H
+  deriving DecidableEq, Fintype
+
+open EWBoson
+
+/-- **C1 — the selection principle, on an assignment `L` of a link to each boson.**
+Every carrier passes the selection rule, and distinct bosons are carried by distinct
+links. `L` is the object the principle is about; the class is a hypothesis on it. -/
+class EWSelectionPrinciple (L : EWBoson → PosBraid 1) : Prop where
+  /-- Every carrier passes the selection rule. -/
+  selected : ∀ b, IsEWCarrier (L b)
+  /-- Distinct bosons, distinct links. -/
+  injective : Function.Injective L
+
+/-- The crossing order `W < Z < H` (the paper's labelling choice, mirroring
+`m_W < m_Z < m_H`; a hypothesis on `L`, not a measured value). -/
+def CrossingOrdered (L : EWBoson → PosBraid 1) : Prop :=
+  (L W).length < (L Z).length ∧ (L Z).length < (L H).length
+
+/-- **The triplet**: `W ↔ T(2,4)`, `Z ↔ T(2,6)`, `H ↔ T(2,8)`, as braid words. -/
+def EWHiggsTorusLinkTriplet (L : EWBoson → PosBraid 1) : Prop :=
+  L W = torusLink 4 ∧ L Z = torusLink 6 ∧ L H = torusLink 8
+
+/-- The canonical assignment. -/
+def ewLink : EWBoson → PosBraid 1
+  | W => torusLink 4
+  | Z => torusLink 6
+  | H => torusLink 8
+
+private theorem length_mem (L : EWBoson → PosBraid 1) [h : EWSelectionPrinciple L]
+    (b : EWBoson) : (L b).length = 4 ∨ (L b).length = 6 ∨ (L b).length = 8 := by
+  have := h.selected b
+  rw [eq_torusLink (L b), isEWCarrier_torusLink_iff] at this
+  exact this
+
+private theorem length_injective (L : EWBoson → PosBraid 1) [h : EWSelectionPrinciple L]
+    {a b : EWBoson} (hab : (L a).length = (L b).length) : a = b :=
+  h.injective (by rw [eq_torusLink (L a), eq_torusLink (L b), hab])
+
+/-- **Enumeration (former C2, now derived).** Under the selection principle every one of
+`T(2,4), T(2,6), T(2,8)` carries some boson. -/
+theorem ew_enumeration (L : EWBoson → PosBraid 1) [EWSelectionPrinciple L] (c : ℕ)
+    (hc : c = 4 ∨ c = 6 ∨ c = 8) : ∃ b, L b = torusLink c := by
+  have hW := length_mem L W
+  have hZ := length_mem L Z
+  have hH := length_mem L H
+  have dWZ : (L W).length ≠ (L Z).length := fun h => by cases length_injective L h
+  have dWH : (L W).length ≠ (L H).length := fun h => by cases length_injective L h
+  have dZH : (L Z).length ≠ (L H).length := fun h => by cases length_injective L h
+  have : (L W).length = c ∨ (L Z).length = c ∨ (L H).length = c := by omega
+  rcases this with h | h | h
+  · exact ⟨W, by rw [eq_torusLink (L W), h]⟩
+  · exact ⟨Z, by rw [eq_torusLink (L Z), h]⟩
+  · exact ⟨H, by rw [eq_torusLink (L H), h]⟩
+
+/-- **Selection + crossing order force the triplet.** -/
+theorem ewTriplet_of_selection (L : EWBoson → PosBraid 1) [EWSelectionPrinciple L]
+    (ho : CrossingOrdered L) : EWHiggsTorusLinkTriplet L := by
+  have hW := length_mem L W
+  have hZ := length_mem L Z
+  have hH := length_mem L H
+  obtain ⟨o1, o2⟩ := ho
+  refine ⟨?_, ?_, ?_⟩
+  · rw [eq_torusLink (L W)]; congr 1; omega
+  · rw [eq_torusLink (L Z)]; congr 1; omega
+  · rw [eq_torusLink (L H)]; congr 1; omega
+
+/-- The canonical assignment satisfies the selection principle. -/
+theorem ewLink_selection : EWSelectionPrinciple ewLink where
+  selected b := by
+    cases b <;> simp [ewLink, isEWCarrier_torusLink_iff]
+  injective a b h := by
+    cases a <;> cases b <;> first
+      | rfl
+      | (have := congrArg List.length h; simp [ewLink] at this)
+
+/-- **The triplet, as an equivalence.** An assignment is the triplet exactly when it
+satisfies the selection principle and the crossing order. -/
+theorem ewTriplet_iff (L : EWBoson → PosBraid 1) :
+    (EWSelectionPrinciple L ∧ CrossingOrdered L) ↔ EWHiggsTorusLinkTriplet L := by
+  constructor
+  · rintro ⟨h, ho⟩; exact ewTriplet_of_selection L ho
+  · rintro ⟨hW, hZ, hH⟩
+    have e : L = ewLink := by funext b; cases b <;> assumption
+    subst e
+    exact ⟨ewLink_selection, by simp [CrossingOrdered, ewLink]⟩
+
+/-- The mirror assignment `W ↦ T(2,6)`, `Z ↦ T(2,4)`, `H ↦ T(2,8)`. -/
+def mirrorLink : EWBoson → PosBraid 1
+  | W => torusLink 6
+  | Z => torusLink 4
+  | H => torusLink 8
+
+/-- The mirror assignment passes the selection rule. -/
+theorem mirror_selection : EWSelectionPrinciple mirrorLink where
+  selected b := by
+    cases b <;> simp [mirrorLink, isEWCarrier_torusLink_iff]
+  injective a b h := by
+    cases a <;> cases b <;> first
+      | rfl
+      | (have := congrArg List.length h; simp [mirrorLink] at this)
+
+/-- **The `W/Z` slot is not fixed by the selection rule**: the mirror assignment is
+selected but is not the triplet. Only the crossing order picks `W = T(2,4)`. -/
+theorem mirror_not_triplet : ¬ EWHiggsTorusLinkTriplet mirrorLink := by
+  rintro ⟨h, -, -⟩
+  have := congrArg List.length h
+  simp [mirrorLink] at this
+
+/-! ## Sectors: the bar involution on a carrier's block
+
+Ring-first: `q` is a unit of a commutative ring `R`; the projections are written with the
+denominator `2` cleared (`p + σp`, `p − σp`). -/
+
+section Sector
+
+variable {R : Type*} [CommRing R]
+
+/-- The sym/alt block of the carrier `w = σ₁ᶜ`: eigenvalues `(q^c, q^{-c})`. -/
+def carrierBlock (q : Rˣ) (w : PosBraid 1) : R × R :=
+  (((q ^ w.length : Rˣ) : R), (((q ^ w.length)⁻¹ : Rˣ) : R))
+
+/-- The bar involution on the block: `(x, y) ↦ (y, x)`, i.e. `q^c ↔ q^{-c}`. -/
+def barSwap (p : R × R) : R × R := (p.2, p.1)
+
+/-- Twice the bar-even projection. -/
+def evenPart (p : R × R) : R × R := p + barSwap p
+
+/-- Twice the bar-odd projection. -/
+def oddPart (p : R × R) : R × R := p - barSwap p
+
+theorem barSwap_evenPart (p : R × R) : barSwap (evenPart p) = evenPart p := by
+  ext <;> simp [barSwap, evenPart, add_comm]
+
+theorem barSwap_oddPart (p : R × R) : barSwap (oddPart p) = - oddPart p := by
+  ext <;> simp [barSwap, oddPart]
+
+theorem evenPart_carrierBlock_ne (q : Rˣ) (w : PosBraid 1)
+    (h : ((q ^ w.length : Rˣ) : R) ^ 2 ≠ -1) : evenPart (carrierBlock q w) ≠ 0 := by
+  intro h0
+  have h1 := congrArg Prod.fst h0
+  simp only [evenPart, carrierBlock, barSwap, Prod.fst_add, Prod.fst_zero] at h1
+  apply h
+  set a := q ^ w.length
+  have := congrArg (fun x => (a : R) * x) h1
+  simp only [mul_add, mul_zero, Units.mul_inv] at this
+  linear_combination this
+
+theorem oddPart_carrierBlock_ne (q : Rˣ) (w : PosBraid 1)
+    (h : ((q ^ w.length : Rˣ) : R) ^ 2 ≠ 1) : oddPart (carrierBlock q w) ≠ 0 := by
+  intro h0
+  have h1 := congrArg Prod.fst h0
+  simp only [oddPart, carrierBlock, barSwap, Prod.fst_sub, Prod.fst_zero] at h1
+  apply h
+  set a := q ^ w.length
+  have := congrArg (fun x => (a : R) * x) h1
+  simp only [mul_sub, mul_zero, Units.mul_inv] at this
+  linear_combination this
+
+/-- **The link does not choose the sector.** For every 2-strand word, in particular every
+electroweak carrier, both the bar-even and the bar-odd part of its block are nonzero (when
+`q^{2c} ≠ ±1`), so either sector is available to it. -/
+theorem sector_not_forced_by_link (q : Rˣ) (w : PosBraid 1)
+    (h1 : ((q ^ w.length : Rˣ) : R) ^ 2 ≠ 1) (h2 : ((q ^ w.length : Rˣ) : R) ^ 2 ≠ -1) :
+    evenPart (carrierBlock q w) ≠ 0 ∧ oddPart (carrierBlock q w) ≠ 0 :=
+  ⟨evenPart_carrierBlock_ne q w h2, oddPart_carrierBlock_ne q w h1⟩
+
+/-- The two sectors of the spin involution: `singlet = A₊`, `doublet = A₋`. -/
+inductive SpinSector
+  | singlet
+  | doublet
+  deriving DecidableEq
+
+/-- **The sector assignment** (a labelling choice, see `sector_not_forced_by_link`):
+`H` in the singlet, `W` and `Z` in the doublet. -/
+def ewSectorAssignment : EWBoson → SpinSector
+  | H => .singlet
+  | _ => .doublet
+
+/-- The state of boson `b` in its assigned sector of its carrier's block. -/
+def sectorState (q : Rˣ) (L : EWBoson → PosBraid 1) (b : EWBoson) : R × R :=
+  match ewSectorAssignment b with
+  | .singlet => evenPart (carrierBlock q (L b))
+  | .doublet => oddPart (carrierBlock q (L b))
+
+/-- The Higgs state is bar-even. -/
+theorem sectorState_H (q : Rˣ) (L : EWBoson → PosBraid 1) :
+    barSwap (sectorState q L H) = sectorState q L H :=
+  barSwap_evenPart _
+
+/-- The `W` and `Z` states are bar-odd. -/
+theorem sectorState_WZ (q : Rˣ) (L : EWBoson → PosBraid 1) (b : EWBoson) (hb : b ≠ H) :
+    barSwap (sectorState q L b) = - sectorState q L b := by
+  cases b
+  · exact barSwap_oddPart _
+  · exact barSwap_oddPart _
+  · exact absurd rfl hb
+
+end Sector
 
 end QOU.ParticleInteractions

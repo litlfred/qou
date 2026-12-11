@@ -8,9 +8,10 @@ $$
 $$
 
 *relating cohomology with boundary support to homology.  In
-particular $H^2(\partial \mathcal{B}_3) \cong H_1(\mathbf{S}^3
-\setminus \mathcal{B}_3) \cong \mathbb{Z}^3$ (the three meridian
-classes around the three Borromean components).  The duality
+particular, writing $M$ for the compact Borromean complement (the
+link exterior, with $\partial M$ the three boundary tori),
+$H^2(M, \partial M) \cong H_1(M) \cong \mathbb{Z}^3$ (the three
+meridian classes around the three Borromean components).  The duality
 pairs the volume form (top cohomology) with the fundamental
 class (top homology), giving the natural categorical home for
 $\mathrm{Vol}(\mathcal{B}_3) = 8G$ as a Poincaré–Lefschetz

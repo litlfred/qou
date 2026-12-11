@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.PoincareLefschetzBorromean",
+    ref: "qou:QOU.BraidsAndKnots.poincareLefschetz_borromean",
     validation: "not_checked",
   },
   uses: [
