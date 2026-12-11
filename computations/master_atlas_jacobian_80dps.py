@@ -251,26 +251,27 @@ def _tm_qbare_mev_at(z_p: int, n_n: int, m_e: mpf, q: mpf) -> mpf:
 
 
 def _vsepr_nh3_deg_at(q: mpf) -> mpf:
-    """C_{3v} AX_3E_1 bond angle: root of the closed-form cubic 3q^4(1+c)^3 = 8c^2.
+    """C_{3v} AX_3E_1 bond angle, closed form: c is the real root of 3Q(1+c)^3 - 8c^2 (Q = q^4),
+    by the real Cardano formula; cos(HNH) = (3c^2 - 1)/2. No root-finding.
 
-    Shared with molecular_angle_master_table (one exact routine; no finite
-    differences: the former central-difference gradient at eps = 1e-32 left a
-    systematic ~1e-63 deg bias in the 80-digit serialization).
+    Shared with molecular_angle_master_table (one exact routine).
     """
-    c: mpf = _mamt.nh3_cubic_c(q)
+    c, _disc = _mamt.nh3_c(q)
     return _mamt._deg(mp.acos((mpf(3) * c ** 2 - mpf(1)) / mpf(2)))
 
 
 def _vsepr_h2o_deg_at(q: mpf) -> mpf:
-    """C_{2v} AX_2E_2 bond angle: root of the analytic 2-variable gradient (shared routine)."""
-    a, _b, _res = _mamt.h2o_ab(q)
-    return _mamt._deg(mpf(2) * a)
+    """C_{2v} AX_2E_2 bond angle, closed form: X = cos^2(HOH/2) is the real root of
+    48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2 (Q = q^4); cos(HOH) = 2X - 1."""
+    X, _disc = _mamt.h2o_X(q)
+    return _mamt._deg(mp.acos(mpf(2) * X - mpf(1)))
 
 
 def _vsepr_c2h4_deg_at(q: mpf) -> mpf:
-    """Planar C_{2v} AX_3 H-C-H angle: root of the analytic 1-variable gradient (shared routine)."""
-    psi, _res = _mamt.c2h4_psi(q)
-    return _mamt._deg(psi)
+    """Planar C_{2v} AX_3 H-C-H angle, closed form: s = sin(HCH/4) is the real root of
+    4q s^3 + 2s^2 - 1; HCH = 4 arcsin(s)."""
+    s, _disc = _mamt.c2h4_s(q)
+    return _mamt._deg(mpf(4) * mp.asin(s))
 
 
 def _load_ame_index() -> dict[tuple[int, int], dict[str, Any]]:
