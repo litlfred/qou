@@ -107,27 +107,27 @@ section Jet
 
 /-! ### The connection as the first-order jet of the coaction
 
-Serves `prop:connection-jet-of-coaction`. Let `j : A ⟶ L` be a jet map that kills the unit,
-`η ≫ j = 0` (paper: `j` is the projection `A → A⁺ → Λ¹ = A⁺/I`). The *jet connection* of a
-coaction is `∇_X = δ_X ≫ (j ▷ X) : X ⟶ L ⊗ X`. Only `jetConnection_eq_sub_unit` needs
+Serves `prop:connection-jet-of-coaction`. Let `ϖ : A ⟶ L` be a jet map that kills the unit,
+`η ≫ ϖ = 0` (paper: `ϖ` is the projection `A → A⁺ → Λ¹ = A⁺/I`). The *jet connection* of a
+coaction is `∇_X = δ_X ≫ (ϖ ▷ X) : X ⟶ L ⊗ X`. Only `jetConnection_eq_sub_unit` needs
 whiskering to preserve zero (`MonoidalPreadditive`). -/
 
-/-- The jet connection `∇_X = (j ⊗ 1) ∘ δ_X`. -/
-def jetConnection {L X : C} (j : A ⟶ L) (δX : X ⟶ A ⊗ X) : X ⟶ L ⊗ X := δX ≫ (j ▷ X)
+/-- The jet connection `∇_X = (ϖ ⊗ 1) ∘ δ_X`. -/
+def jetConnection {L X : C} (ϖ : A ⟶ L) (δX : X ⟶ A ⊗ X) : X ⟶ L ⊗ X := δX ≫ (ϖ ▷ X)
 
-/-- **The unit part drops out**: `∇_X = (j ⊗ 1) ∘ (δ_X − η ⊗ 1)`, because `j` kills the unit. -/
-theorem jetConnection_eq_sub_unit [MonoidalPreadditive C] {L X : C} (η : 𝟙_ C ⟶ A) (j : A ⟶ L) (hj : η ≫ j = 0)
+/-- **The unit part drops out**: `∇_X = (ϖ ⊗ 1) ∘ (δ_X − η ⊗ 1)`, because `ϖ` kills the unit. -/
+theorem jetConnection_eq_sub_unit [MonoidalPreadditive C] {L X : C} (η : 𝟙_ C ⟶ A) (ϖ : A ⟶ L) (hϖ : η ≫ ϖ = 0)
     (δX : X ⟶ A ⊗ X) :
-    jetConnection j δX = (δX - (λ_ X).inv ≫ (η ▷ X)) ≫ (j ▷ X) := by
+    jetConnection ϖ δX = (δX - (λ_ X).inv ≫ (η ▷ X)) ≫ (ϖ ▷ X) := by
   unfold jetConnection
-  rw [Preadditive.sub_comp, Category.assoc, ← MonoidalCategory.comp_whiskerRight, hj,
+  rw [Preadditive.sub_comp, Category.assoc, ← MonoidalCategory.comp_whiskerRight, hϖ,
     MonoidalPreadditive.zero_whiskerRight, Limits.comp_zero, sub_zero]
 
 /-- **The connection defect is the jet of the coaction defect**:
-`Def_∇(f) = (j ⊗ 1) ∘ Def(f)`. -/
-theorem connection_defect_eq_jet {L X Y : C} (j : A ⟶ L) (δX : X ⟶ A ⊗ X) (δY : Y ⟶ A ⊗ Y)
+`Def_∇(f) = (ϖ ⊗ 1) ∘ Def(f)`. -/
+theorem connection_defect_eq_jet {L X Y : C} (ϖ : A ⟶ L) (δX : X ⟶ A ⊗ X) (δY : Y ⟶ A ⊗ Y)
     (f : X ⟶ Y) :
-    defect L (jetConnection j δX) (jetConnection j δY) f = defect A δX δY f ≫ (j ▷ Y) := by
+    defect L (jetConnection ϖ δX) (jetConnection ϖ δY) f = defect A δX δY f ≫ (ϖ ▷ Y) := by
   unfold defect jetConnection
   rw [Preadditive.sub_comp, Category.assoc, Category.assoc, Category.assoc,
     MonoidalCategory.whisker_exchange]
@@ -147,17 +147,17 @@ theorem defect_counit {X Y : C} (ε : A ⟶ 𝟙_ C) (δX : X ⟶ A ⊗ X) (δY 
 /-- **Bundled** (`prop:connection-jet-of-coaction`): the unit part drops out, the connection
 defect is the jet of the coaction defect, the coaction defect lies in the kernel of the counit,
 and the composition rule holds for connection defects. -/
-theorem connection_jet_of_coaction [MonoidalPreadditive C] {L X Y Z : C} (η : 𝟙_ C ⟶ A) (ε : A ⟶ 𝟙_ C) (j : A ⟶ L)
-    (hj : η ≫ j = 0) (δX : X ⟶ A ⊗ X) (δY : Y ⟶ A ⊗ Y) (δZ : Z ⟶ A ⊗ Z)
+theorem connection_jet_of_coaction [MonoidalPreadditive C] {L X Y Z : C} (η : 𝟙_ C ⟶ A) (ε : A ⟶ 𝟙_ C) (ϖ : A ⟶ L)
+    (hϖ : η ≫ ϖ = 0) (δX : X ⟶ A ⊗ X) (δY : Y ⟶ A ⊗ Y) (δZ : Z ⟶ A ⊗ Z)
     (hX : δX ≫ (ε ▷ X) = (λ_ X).inv) (hY : δY ≫ (ε ▷ Y) = (λ_ Y).inv)
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    jetConnection j δX = (δX - (λ_ X).inv ≫ (η ▷ X)) ≫ (j ▷ X) ∧
-      defect L (jetConnection j δX) (jetConnection j δY) f = defect A δX δY f ≫ (j ▷ Y) ∧
+    jetConnection ϖ δX = (δX - (λ_ X).inv ≫ (η ▷ X)) ≫ (ϖ ▷ X) ∧
+      defect L (jetConnection ϖ δX) (jetConnection ϖ δY) f = defect A δX δY f ≫ (ϖ ▷ Y) ∧
       defect A δX δY f ≫ (ε ▷ Y) = 0 ∧
-      defect L (jetConnection j δX) (jetConnection j δZ) (f ≫ g) =
-        defect L (jetConnection j δX) (jetConnection j δY) f ≫ (L ◁ g) +
-          f ≫ defect L (jetConnection j δY) (jetConnection j δZ) g :=
-  ⟨jetConnection_eq_sub_unit η j hj δX, connection_defect_eq_jet j δX δY f,
+      defect L (jetConnection ϖ δX) (jetConnection ϖ δZ) (f ≫ g) =
+        defect L (jetConnection ϖ δX) (jetConnection ϖ δY) f ≫ (L ◁ g) +
+          f ≫ defect L (jetConnection ϖ δY) (jetConnection ϖ δZ) g :=
+  ⟨jetConnection_eq_sub_unit η ϖ hϖ δX, connection_defect_eq_jet ϖ δX δY f,
     defect_counit ε δX δY hX hY f, defect_comp _ _ _ f g⟩
 
 end Jet
