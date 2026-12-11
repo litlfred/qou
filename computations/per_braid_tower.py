@@ -89,6 +89,41 @@ def _consts(dps: int = 50):
     return q, qi, me, E0, z
 
 
+def deuteron_tower_ball(prec: int = 400) -> dict:
+    """The deuteron tower of `deuteron_tower` as certified Arb balls (bean qou-sdx10).
+
+    Same formulas: q₀ is the pinned 50-digit string read as the rational it is,
+    m_e is its source value read as the rational it is, E₀ = m_e/(q₀(q₀−1)) via
+    `qbeta_e0.order_zero_scaled`, the traces come from `tr_m_atom_zn` at a ball q,
+    and Li_2^q from `li_2_q_ball` (certified tail). Returns the `_mpf` block's keys
+    as balls under `_ball`; no working precision is set.
+    """
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    from q_parameter import Q_50_DIGIT_STR
+    from certified_cut import fr
+    from _li_2_q_util import li_2_q_ball
+    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
+    with ctx.workprec(prec):
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+        fe = fr(M_E)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        E0 = _qbeta_e0.order_zero_scaled(me, q)
+        z = q ** 3 / (q ** 2 + 1)
+        z2 = z * z
+        ta, tf, _, _ = tr_m_atom_zn(1, 1, q=q)
+        dtr = tf - ta
+        raw = {"B_can0_MeV": E0 * dtr, "E0_MeV": E0, "z2": z2,
+               "tr_M_free": tf, "tr_M_atom": ta, "Delta_tr": dtr}
+        for name, g in (("neg_arg", lambda x: -li_2_q_ball(-x, q)),
+                        ("pos_arg", lambda x: li_2_q_ball(x, q))):
+            pair = z2 * (g(tf) - g(ta))
+            raw[f"pair_corr_MeV_{name}"] = E0 * pair
+            raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
+    return {"_ball": raw}
+
+
 def deuteron_tower(dps: int = 50) -> dict:
     """Exact deuteron (A=2) per-braid tower — the single pair = whole atom,
     so the ambient trace is well-defined. Reports level-0 B_can⁰ and the
@@ -109,10 +144,10 @@ def deuteron_tower(dps: int = 50) -> dict:
         return li_2_q(x, q, qi)
 
     out = {
-        "q0": str(q), "E0_MeV": float(E0), "z2": float(z2),
-        "hbar_q_sq_tail": float((1 - qi) ** 2),
-        "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),
-        "B_can0_MeV": float(B0),
+        "q0": str(q), "E0_MeV": float(E0), "z2": float(z2),  # float64-ok: display copy; full values under _mpf
+        "hbar_q_sq_tail": float((1 - qi) ** 2),  # float64-ok: display copy; full values under _mpf
+        "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),  # float64-ok: display copy; full values under _mpf
+        "B_can0_MeV": float(B0),  # float64-ok: display copy; full values under _mpf
     }
     # The float fields above are for this module's terminal printout only. Callers that
     # carry the values on (deuteron_from_scratch_ledger) read `_mpf`, the same quantities
@@ -121,8 +156,8 @@ def deuteron_tower(dps: int = 50) -> dict:
     raw = {"B_can0_MeV": E0 * dtr}
     for name, g in (("neg_arg", g_neg), ("pos_arg", g_pos)):
         pair = z2 * (g(tf) - g(ta))
-        out[f"pair_corr_MeV_{name}"] = float(E0 * pair)
-        out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))
+        out[f"pair_corr_MeV_{name}"] = float(E0 * pair)  # float64-ok: display copy; full values under _mpf
+        out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))  # float64-ok: display copy; full values under _mpf
         raw[f"pair_corr_MeV_{name}"] = E0 * pair
         raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
     out["_mpf"] = raw
