@@ -23,15 +23,17 @@ $$
 - $g_{55} = (h^3+h)e + 2h^2z^2 + 2hz + 1 = (h^4 + 3h^2)z^2 + (h^3 + 3h)z + 1$ (from $e^- \cdot e^- = (h^3+h)e^- + h^2L_+ + h^2L_- + h\sigma_1 + h\sigma_0 + 1$)
 
 *The matrix is **symmetric** ($G_{ij} = G_{ji}$, by cyclicity of the
-Markov trace), with determinant $\det G(q, z) = -(z - q)^5(qz + 1)^5\bigl((q^2 + 1)z - q^3\bigr)(q^3 z + qz + 1)/q^8$. At the Markov parameter $z = q^3/(q^2 + 1)$, the $(1^3)$ Wedderburn block carries $y_{(1^3)} = 0$ symbolically, so that block lies in the radical of the form, $\det G = 0$ identically, and $G^{-1}$ does not exist on $H_3(q)$ (the induced pairing is non-degenerate on the $5$-dimensional Temperley--Lieb quotient $\mathrm{TL}_3(q)$). Any statement about the **signature** must name its pairing. On the
-bilinear pairing $\mathrm{tr}_M(b_i b_j)$ above, the spectrum
-at $q_0$ is $(-0.75270211,\ 0,\ +0.75270211^{\times 3},\ +4.23033923)$.
-On the **star** pairing $\mathrm{tr}_M(b_i b_j^*)$ — where
-the Hecke star $T_w^* = T_{w^{-1}}$ exchanges $L_+ \leftrightarrow L_-$
-on this basis — the form is positive semidefinite of signature $(5,0,1)$.
-An indefinite signature appears
-only on the untwisted bilinear pairing; what survives both pairings at $z = q^3/(q^2 + 1)$ is the single null
-direction.*
+Markov trace), and for all $z$ and $h$ its determinant is
+$$
+  \det G = -\bigl(z^2 - hz - 1\bigr)^5\,\bigl((h^2+4)z^2 - (h^3+4h)z - 1\bigr),
+$$
+*which at $h = q - q^{-1}$ reads $q^8 \det G = -(z - q)^5(qz + 1)^5\bigl((q^2 + 1)z - q^3\bigr)(q^3 z + qz + 1)$. At the Markov parameter $z = q^3/(q^2 + 1)$ the $q$-antisymmetriser $(-q^3, q^2, q^2, -q, -q, 1)$ lies in the kernel of $G$, so $\det G = 0$ for every $q$, while the leading $5 \times 5$ principal minor $G_5$, on $1, \sigma_0, \sigma_1, L_+, L_-$, satisfies*
+$$
+  (q^2+1)^{10} \det G_5 = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4 ,
+$$
+*so $\det G_5 < 0$ whenever the coefficients are ordered, in particular for real $q$.*
+
+What this gives for the rank, the spectra and the signatures of the bilinear and the star pairings is in [the Gram spectra remark](#rem:frobenius-gram-matrix-spectra).
 
 The Markov-trace computation of the NF basis elements, the
 operator-identification via the Frobenius dual, and the annihilation
