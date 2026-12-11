@@ -2209,10 +2209,6 @@
    "field-class": 1,
    "field-tactic": 7
   },
-  "QOU/Confinement/ChargedCurrentW.lean": {
-   "field-class": 2,
-   "field-tactic": 10
-  },
   "QOU/Confinement/ChiralityPairBit.lean": {
    "field-class": 1
   },
@@ -2337,10 +2333,6 @@
   "QOU/Confinement/TLIsXXZChain.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/Confinement/TPlusChargedCurrentElement.lean": {
-   "field-class": 1,
-   "field-tactic": 9
   },
   "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
    "field-tactic": 1
@@ -3593,17 +3585,9 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/Nuclear/CrossingTraceWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 12
-  },
   "QOU/Nuclear/CrossingWeightAffine.lean": {
    "field-class": 1,
    "field-tactic": 7
-  },
-  "QOU/Nuclear/DFrameBarAction.lean": {
-   "field-class": 1,
-   "field-tactic": 10
   },
   "QOU/Nuclear/DFrameClosedFormExponents.lean": {
    "field-class": 1,
