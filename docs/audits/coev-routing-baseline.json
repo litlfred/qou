@@ -157,9 +157,6 @@
    ]
   },
   "Nuclear/C1ConnectionPoles.lean": {
-   "qTheta": [
-    "limit-existence"
-   ],
    "qThetaC": [
     "limit-existence"
    ]
