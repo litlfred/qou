@@ -212,3 +212,15 @@ Reviewer id `agent:independent-review-2026-12-11` (reviewer 2); verdicts via `fo
   1. A treeless clone (`--filter=tree:0`) is light at first, but `git log -- <path>` and `mount:remote` (via `git cat-file`) fetch lazily, and twice it grew to 3.7 GB and filled the disk. Use a depth-1 clone of the merged head instead.
   2. `mount:remote` needs `TMPDIR` on /home/claude and about 300 MB free.
   3. GitHub's `refs/pull/N/merge` can lag main by hours. Use `PUT /pulls/N/update-branch` instead.
+
+## Coordinator: corrections and final state (2026-12-11 ~14:10Z)
+
+All nine sibling sections are in. Where a section above disagrees with this one, this one is newer.
+- **Landed in window 2:** 12 PRs, #13384 through #13429 (SHAs in the merge-steward section), which includes **#13400, #13402 and #13397**. The reviewer section's "ready" and "held" entries for those three are out of date.
+- **The #13407 owner-rulings row** ("Restate, no Matrix (Recommended)") is already in commit 4026759, so the wigner-t4 note asking whether it is there is answered.
+- **#13413:** merge #13407's head into it. Do **not** rebase it: it is another agent's branch, and the repo rule is merge commits, never a rewrite.
+- **Shared clone `core.sparseCheckout`:** the only remaining setting is `false`, in `.git/config.worktree`. The Dirac section's note that it is still `true` is out of date.
+- **#13428 (core#965 pin bump):** the only ready PR left. Its author, the steward, could not land it itself. Once CI is green, the next lander lands it, republishes, and checks that the mailto icon appears on the index page.
+- **Republish:** the site and PDF were dispatched on 82523a7 at 14:02Z.
+- **references.bib:** issue #13427 and bean qou-rbib.
+- **Still in the shared clone's `.git/objects/pack`:** 1.66 GB of orphaned `tmp_pack_*` files. The owner approved deleting them, but the session safety check refuses edits under `.git/`.
