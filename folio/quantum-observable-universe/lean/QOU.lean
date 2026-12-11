@@ -1760,6 +1760,8 @@ import QOU.MassTheory.MTower.SplayDefect
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
+import QOU.MassTheory.MTower.TransferDetCharacter
+import QOU.MassTheory.MTower.TransferDetField
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.TwoRowDepth
 import QOU.MassTheory.MagnusCurvatureCommutator
