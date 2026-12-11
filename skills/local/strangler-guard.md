@@ -66,6 +66,12 @@ compares against an origin/main that is ahead of HEAD.
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
   See `qou-lean-rules` §7e.
+  Grown modules (owner 2026-12-11, card "Core moves, then split per
+  precedent"): after the Core moves, the leftover archimedean statements may be
+  split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
+  defs/private/classical items and algebra stay in the main file, importers keep
+  the main import beside the chain end). Check `lean-duplicate-fqn-audit.py`
+  and `strangler-ratchet-diff.py` before handing over. Example: #13564.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
