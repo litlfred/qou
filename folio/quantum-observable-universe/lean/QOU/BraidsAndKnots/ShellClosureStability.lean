@@ -277,7 +277,8 @@ theorem shell_closure_stability
 
 /-- **Dual lift (claim 1).** The dual problem at the larger step has one constraint
 `ok b u₀ u_b` per Wedderburn block `b ∈ new`, the blocks of the smaller step `old` keeping
-their constraints (the cost splits as `ι_* T ⊕ T_new`). If `(u₀, u)` is feasible on the old
+their constraints (the cost splits as `ι_* T ⊕ T_new`; this is the cost-splitting hypothesis of
+claim 1, encoded by using the same predicate `ok` at both steps). If `(u₀, u)` is feasible on the old
 blocks and block domination holds, i.e. every newly opened block accepts `u₀` with multiplier
 `0`, then the extension of `u` by `0` is feasible at the larger step, so its objective `n u₀`
 is at most the optimum `σ_next` of the larger problem. -/
@@ -298,7 +299,9 @@ theorem dual_lift_le_optimum {R B : Type*} [CommRing R] [LinearOrder R] [IsStric
     · simp only [h, if_false]; exact hdom b hb h
 
 /-- **Proposition `prop:shell-closure-stability`** (resolving declaration).
-(1) Under block domination, the dual lift gives `σ_F(P^{(Z-1)}) = n u₀* ≤ σ_F(P^{(Z)})`;
+(1) Under cost splitting (one constraint predicate `ok` per block, shared by both steps, so the
+old blocks keep their constraints: hypothesis `hold`) and block domination (`hdom`), the dual
+lift gives `σ_F(P^{(Z-1)}) = n u₀* ≤ σ_F(P^{(Z)})`;
 (2) if the increments around a closure index are non-negative and the closure increment
 exceeds both neighbours, `σ_F` still rises through the closure while its second difference
 there is negative. -/

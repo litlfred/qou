@@ -28,7 +28,7 @@
     "hecke-algebra",
     "q-AND"
   ],
-  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability_statement",
   "text": "toffoli-lp-stability.md",
   "leanSource": "toffoli-lp-stability.lean",
   "provenance": "authored"

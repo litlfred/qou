@@ -1,4 +1,4 @@
-The idea is that dressing a particle with one more electron only enlarges the [confinement semidefinite program](#prop:confinement-sdp): one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. If the old optimal dual point extends to a feasible point of the new dual problem with the same objective, the new maximum cannot be smaller, and this is the source of the monotonicity in claim 1. The extension is not automatic, because the newly opened Wedderburn blocks add dual constraints; that is why claim 1 carries the block-domination hypothesis. Claim 2 then describes what can happen at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
+The idea is that dressing a particle with one more electron only enlarges the [confinement semidefinite program](#prop:confinement-sdp): one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. If the old optimal dual point extends to a feasible point of the new dual problem with the same objective, the new maximum cannot be smaller, and this is the source of the monotonicity in claim 1. The extension is not automatic, because the newly opened Wedderburn blocks add dual constraints; that is why claim 1 carries the block-domination hypothesis, and the old constraints must survive the enlargement unchanged, which is the cost-splitting hypothesis. Claim 2 then describes what can happen at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
 
 **1. Monotone non-decrease (under block domination).** The Frobenius stability index is the optimal value of the dual problem
 
@@ -9,9 +9,9 @@ $$
   \qquad u_\lambda \ge 0,
 $$
 
-with one central projection $\pi_\lambda$ for each Wedderburn block $\lambda$ of the Hecke algebra. Passing from $Z-1$ to $Z$ cables in one strand, and the cost splits as $T^{(Z)} = \iota_* T^{(Z-1)} \oplus T_{\mathrm{new}}$, where $\iota: H_{A+Z-1}(q) \hookrightarrow H_{A+Z}(q)$ is the cabling embedding and $T_{\mathrm{new}}$ lives on the blocks $\lambda \vdash A+Z$ that are new at this step.
+with one central projection $\pi_\lambda$ for each Wedderburn block $\lambda$ of the Hecke algebra. Passing from $Z-1$ to $Z$ cables in one strand. By the cost-splitting assumption of claim 1, $T^{(Z)} = \iota_* T^{(Z-1)} \oplus T_{\mathrm{new}}$, where $\iota: H_{A+Z-1}(q) \hookrightarrow H_{A+Z}(q)$ is the cabling embedding and $T_{\mathrm{new}}$ lives on the blocks that are new at this step; so the dual constraint splits block by block, and each old block constraint is the same at both steps. This is an assumption, not a consequence of cabling: the proposition does not derive it from the structure of the confinement program.
 
-Take the optimal dual point $(u_0^{*(Z-1)}, u_\lambda^{*(Z-1)})$ of the smaller problem and extend it to the larger one, keeping the old multipliers and choosing a multiplier for each new block. On the old blocks the constraint is the one already satisfied. On a new block it reads $u_0^{*(Z-1)} I + u_\lambda \pi_\lambda - T_{\mathrm{new}} \preceq 0$. Since $u_\lambda \pi_\lambda$ is positive semidefinite, a positive $u_\lambda$ only makes this harder to satisfy, so the best choice is $u_\lambda = 0$, and the extended point is feasible exactly when
+Take the optimal dual point $(u_0^{*(Z-1)}, u_\lambda^{*(Z-1)})$ of the smaller problem and extend it to the larger one, keeping the old multipliers and choosing a multiplier for each new block. On the old blocks the constraint is unchanged (cost splitting), so the old multipliers still satisfy it. On a new block it reads $u_0^{*(Z-1)} I + u_\lambda \pi_\lambda - T_{\mathrm{new}} \preceq 0$. Since $u_\lambda \pi_\lambda$ is positive semidefinite, a positive $u_\lambda$ only makes this harder to satisfy, so the best choice is $u_\lambda = 0$, and the extended point is feasible exactly when
 
 $$
   u_0^{*(Z-1)} I \preceq T_{\mathrm{new}}
@@ -30,4 +30,4 @@ Because $n_{\mathrm{target}} \ge 0$, the inequality between the shadow prices pa
 
 $\square$
 
-The proof is conditional in two places, each named above: block domination on the newly opened blocks (claim 1), and the strict comparison of increments at a closure (claim 2).
+The proof is conditional in three places, each named above: cost splitting and block domination at each step (claim 1), and the strict comparison of increments at a closure (claim 2).

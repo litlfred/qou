@@ -23,6 +23,7 @@ export default proposition({
     "multi-operator-binding",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Fix round after independent review rv-vol56 (standing rule 2): the cost-splitting / old-constraint-persistence hypothesis, which the Lean dual_lift_le_optimum uses through one block-indexed predicate ok shared by both steps (hold: old blocks satisfy the same ok at the new step), is now stated in claim 1 next to block domination. Lean unchanged apart from the docstring." },
     { kind: "status", date: "2026-12-11", body: "lean.ref is now shell_closure_stability_statement: the dual-lift argument of claim 1 (dual_lift_le_optimum, block domination as an explicit hypothesis, no class field carrying the conclusion) and the marginal-peak algebra of claim 2. Claim 3 (tight blocks at closures, which restates the multiplicity hypothesis) and the strong-duality primal reading move to rem:shell-closure-tight-blocks (standing rule 3). The 2026-11-29 caveat is superseded." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration shell_closure_terminality proves the stability inequalities from the hypotheses ShellClosureMonotone and NobleGasMultiOperator, which encode them; the monotonicity of the Frobenius stability index along the dressing chain is not formalised." },
     {
