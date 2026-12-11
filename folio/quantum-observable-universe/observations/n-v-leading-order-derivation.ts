@@ -20,6 +20,11 @@ export default conjecture({
   defines: [],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "**Measured values out of Lean (owner card 2026-12-11, \"Named hypothesis, value in prose\").** `v_over_m_e_bridge q v m` is now a named hypothesis (∃ ε₁, |ε₁| ≤ 6/1000 ∧ v/m = 40·q⁹⁰·(1+ε₁)), and `n_v_leading_order` is conditional on it for any q, v, m. The decimals q₀ = 1.10998, m_e and v are retired to fsh-guts retired-lean/q0-measured-comparisons-2026-12-11/; the numeric check (ε ≈ 0.00573, headroom 1.048) stays in prose. This supersedes the 2026-11-22 choice to keep the comparison in Lean, and the 2026-09-03 notes below describe the retired version.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-28",
       body: "Conjecture audit 2026-11-28 (chunk C): **EMPIRICAL-IN-STATEMENT; NOT-A-CONJECTURE (fit).** The Lean theorem is a decimal check with v, m_e and q₀ = 1.10998 as literals. Choosing 120 and 90 because they minimise the residual is fitting (the block says so). It may also use a stale q₀ after the proton-pin migration. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
