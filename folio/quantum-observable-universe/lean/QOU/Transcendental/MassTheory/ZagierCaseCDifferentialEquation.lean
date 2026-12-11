@@ -82,6 +82,7 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
       have := hb.div hq hne
       unfold BF dBF
       convert this using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       simp only [Pi.pow_apply]
       field_simp
       ring
@@ -117,6 +118,7 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
       have := ha.div hq hne
       unfold AF dAF
       convert this using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       simp only [Pi.pow_apply]
       field_simp
       ring
@@ -143,11 +145,13 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
           (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
           ((hasDerivAt_id t).const_mul 7)).add_const 1
         convert this using 1
+        (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
         simp only [Pi.add_apply, id, Nat.cast_ofNat]
         ring
       have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
         have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
         convert this using 1
+        (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
         simp only [Pi.add_apply, id, Nat.cast_ofNat]
         ring
       have := hn.div hd (mul_ne_zero (by norm_num) h)
@@ -162,6 +166,7 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
         ring
       unfold GB
       convert this using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       rw [e, div_eq_div_iff d3 d2]
       ring
     rw [integral_eq_sub_of_hasDerivAt (fun t _ => hasDerivAt_GB t)
@@ -274,10 +279,12 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
       have := (hasDerivAt_id x).const_mul (cF s t)
       unfold QF
       convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       simp
     have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
     unfold RF RxF
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     ring
   set ε := min ((1 / 9 - x₀) / 2) (1 / 18) with hε
   have hε0 : 0 < ε := eps_pos hx₀
@@ -285,7 +292,7 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
     have := ball_bound hx₀ hx; linarith
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict SQ)
     (F := fun x p => RF p.2 p.1 x) (F' := fun x p => RxF p.2 p.1 x) (x₀ := x₀)
-    (bound := fun _ => 27 / (9 * ε) ^ 2) hε0
+    (bound := fun _ => 27 / (9 * ε) ^ 2) (Metric.ball_mem_nhds x₀ hε0)
     (Filter.eventually_of_mem (Metric.ball_mem_nhds x₀ hε0) (fun x hx =>
       (cont_RF_on (hball x hx)).aestronglyMeasurable measurableSet_SQ))
     ((cont_RF_on hx₀).integrableOn_compact (μ := volume) isCompact_SQ)
@@ -318,10 +325,12 @@ theorem hasDerivAt_F1Z {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt F1Z (F2Z
       have := (hasDerivAt_id x).const_mul (cF s t)
       unfold QF
       convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
       simp
     have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
     unfold RxF RxxF
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     simp only [Pi.pow_apply]
     field_simp
     ring
@@ -331,7 +340,7 @@ theorem hasDerivAt_F1Z {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt F1Z (F2Z
     have := ball_bound hx₀ hx; linarith
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict SQ)
     (F := fun x p => RxF p.2 p.1 x) (F' := fun x p => RxxF p.2 p.1 x) (x₀ := x₀)
-    (bound := fun _ => 486 / (9 * ε) ^ 3) hε0
+    (bound := fun _ => 486 / (9 * ε) ^ 3) (Metric.ball_mem_nhds x₀ hε0)
     (Filter.eventually_of_mem (Metric.ball_mem_nhds x₀ hε0) (fun x hx =>
       (cont_RxF_on (hball x hx)).aestronglyMeasurable measurableSet_SQ))
     ((cont_RxF_on hx₀).integrableOn_compact (μ := volume) isCompact_SQ)
