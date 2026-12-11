@@ -939,6 +939,7 @@ import QOU.Core.ECatBlockDecomposition
 import QOU.Core.EdgeEvaluationState
 import QOU.Core.EdgeShareTraceAlgebra
 import QOU.Core.EdgeShareUncappedCapped
+import QOU.Core.EisensteinShape
 import QOU.Core.Elaboration
 import QOU.Core.ElectricalFoldingRebound
 import QOU.Core.EnergyBridgeLogUniquenessAlgebra
