@@ -1435,6 +1435,61 @@
         "reviewed_at": "2026-12-07T18:40:33.745Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New section QOU.Archimedean.ShellEigenvaluesRing in the sibling .lean (verified exit 0, sorry-free), over any commutative ring with q a unit: transfer_sq (T^2 = hT + 1), transfer_eigen (eigenvectors for q and -q^{-1}), shellVolumeD_zero/one (V(0) = z, V(1) = zh + 1), shellVolumeD_rec (three-term recurrence), shellVolumeD_closed ((q+q^{-1})V(n) = alpha q^n - beta(-q^{-1})^n). These are the narrative's steps with the statement's V-hat; the older shellVolume (different initial value) is not used. lean.ref (QOU.MassTheory.shell_structure_eigenvalues, does not resolve) should point to shellVolumeD_rec or shellVolumeD_closed."
+      },
+      {
+        "field_hash": {
+          "md": "ec79540a8901",
+          "ts": "712bed3c5f7c",
+          "lean": "b2bf697e4f8e",
+          "lean_statement": "7b0030bc91fb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:27.701Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref qou:QOU.Archimedean.shell_structure_eigenvalues resolves to lean/QOU/MassTheory/shell_structure_eigenvalues.lean:105, which proves only Vieta (lp*lm=-1, lp+lm=q-q^-1) and the Binet recurrence for HYPOTHESISED distinct roots lp,lm over R; it never mentions the transfer matrix, the exact eigenvalues q and -q^-1, V-hat(n)=z(T^n)11+(T^n)21, its initial values V(0)=z, V(1)=zh+1, or the closed form. The statement (md:1-140) claims all of these. They ARE proved sorry-free in the sibling shell-structure-eigenvalues.lean:197-271 (ShellEigenvaluesRing: transfer_sq, transfer_eigen, shellVolumeD_zero/one/rec/closed; verified exit 0), but lean.ref does not name them. Also unproved in any Lean: the Chebyshev identity (T^n)21 = i^-(n-1) U_{n-1}(ih/2) (md:100, checked by hand n=3, true) and the decimals at the proton-anchored q0 (md:51-55), which depend on a calibrated value. The sibling's older shellVolume (:92) uses V(0)=1 and a convention-C z, not the statement's V-hat. Narrative proof (shell-structure-eigenvalues-proof.md) argues the ring-section content correctly and states q>1.",
+        "notes": "Add a bundled theorem in ShellEigenvaluesRing (transfer_eigen + shellVolumeD_zero/one/rec/closed) and point lean.ref at it; move the q0 decimals (md:49-55) to a remark or computation block; either formalise the U_{n-1} identity or mark it as a remark; delete or rename the legacy shellVolume (V(0)=1) so it is not mistaken for the statement's V-hat."
+      },
+      {
+        "field_hash": {
+          "md": "ec79540a8901",
+          "ts": "571d6d5e96e8",
+          "lean": "bc01147b4d29",
+          "lean_statement": "a5ff4aac8462"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:49.421Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "minor",
+        "evidence": "lean.ref ShellEigenvaluesRing.shell_structure_eigenvalues_statement (shell-structure-eigenvalues.lean:398 approx; bundle at end of file), lean-verify exit 0 sorry-free, axioms propext/Classical.choice/Quot.sound. Over any CommRing with q a unit it now states: charpoly det(T-l)=(l-q)(l+q^-1), discriminant h^2+4=[2]_q^2 and lambda=(h+-[2]_q)/2 multiplied out, eigenvectors (q,1),(-q^-1,1), Binet forms of (T^n)11,(T^n)21, i^n (T^{n+1})21 = U_n(x) with 2x=ih (equivalent to md's i^{-(n-1)}U_{n-1}), closed form (q+q^-1)V(n)=alpha q^n - beta(-q^-1)^n, V(0)=z, V(1)=zh+1, recurrence. z is left free (stronger than md's z=q^3/(q^2+1), fine). Missing: (a) the last conjunct 'forall r:R, 1<r -> |-r^-1|<1 and 1<|r|' is disconnected from T and q, a bare real-number fact, so the dominance |lambda_+|>1>|lambda_-| of THIS matrix is not stated; (b) the large-n asymptotic V(n) ~ alpha/(lambda_+ - lambda_-) lambda_+^n with exponentially decaying alternating correction (md 'The traced volume' section) is not in the Lean. The q0 decimals are rightly kept out of the formal claim (calibrated anchor). Narrative proof argues the same algebra and states q>1 explicitly.",
+        "notes": "No statement change: specialise to R=Real with 1<q and state |(-q^-1)|<1<|q| for that q, plus the asymptotic as an exact error identity (q+q^-1)V(n) - alpha q^n = -beta(-q^-1)^n with |.|=|beta| q^-n -> 0 (or Tendsto V(n)/q^n to alpha/(q+q^-1)). Statement change (owner): the md statement uses |lambda_+|>1>|lambda_-| without the hypothesis q>1 the proof assumes; and the q0 decimals line is a calibrated value inside the statement, better a remark."
+      },
+      {
+        "field_hash": {
+          "md": "ec79540a8901",
+          "ts": "571d6d5e96e8",
+          "lean": "30d0ee5cf6c4",
+          "lean_statement": "d16f93e350c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:27:22.703Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Extended QOU.Archimedean.ShellEigenvaluesRing.shell_structure_eigenvalues_statement (shell-structure-eigenvalues.lean, verified exit 0, sorry-free) with the exact real asymptotic error identity |(r + r^-1) * shellVolumeD z r n - (z*r + 1)*r^n| = |z*(-r^-1) + 1| * (r^-1)^n and exponential decay (r^-1)^n < eps for r > 1 alongside charpoly, discriminant, eigenvectors, Binet/Chebyshev U_n forms, and three-term recurrence."
       }
     ],
     "proof-statement-integrity": [
@@ -2977,6 +3032,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:33.745Z",
+  "updated_at": "2026-12-09T23:27:22.703Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

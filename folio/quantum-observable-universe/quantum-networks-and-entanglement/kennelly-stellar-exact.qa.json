@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eb329d4330bd",
+          "ts": "58c619bc4b40",
+          "lean": "d4976b93e38e",
+          "lean_statement": "4eef7c043189"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:49.260Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref MathlibExt.Electrical.Network.stellarAll_exact (StellarAll.lean:162) proves only item 2 (Kron reduction of the stellar refinement returns N.c x y). Items 1 (Kennelly identity), 3 (series subdivision), 4 (tetrahedron w/4), 5 (non-exact edge split), 6 (cell count) and item 2's 'connected' clause are not in the referenced declaration (Class B: Lean proves strictly less). Narrative proof is explanatory. Fix: add a conjunction theorem (e.g. kennelly_stellar_exact_full) bundling the identity, stellarAll_exact + stellar_connected, subdiv effRes/Kron-exactness, the K4 Schur complement, the non-exact split and the fibre count, and point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "eb329d4330bd",
+          "ts": "dd8c1de5df1a",
+          "lean": "1f34f3561de4",
+          "lean_statement": "1f6f5b79c5db"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:28:01.259Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "Items 1,2,3,5,6 and the tetrahedron of item 4 match kennelly-stellar-exact.lean kennelly_stellar_exact_full (N.kron, stellarAll_exact/effRes, subdiv_exact/effRes, 'kronCentroid (lapRefined g w) = lapK4 g', elim_pos/edge_split_not_exact, clique_one_new, fine_cells_le); sorry-free. Drift (Class B): .md item 4 claims 'In general, eliminating the centre of a star with n equal legs w adds w·w/(nw) = w/n between every two corners', but the Lean conjunct is only star_mesh_equal 'w * w * Ring.inverse ((n : K) * w) = w * Ring.inverse (n : K)', an arithmetic identity; no n-leg star is built and no elimination/degree is computed, and the narrative prf item 4 does not address general n. Fix: either restate that sentence as a remark citing the star-mesh formula of prop:kron-reduction, or add a Lean conjunct stating elim (or kron) of an n-leg star of weight w adds w/n to each corner pair, plus one proof sentence."
+      },
+      {
+        "field_hash": {
+          "md": "7ed1a0a97b01",
+          "ts": "dd8c1de5df1a",
+          "lean": "336c9176ffea",
+          "lean_statement": "bab3b866a2a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.712Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "kennelly-stellar-exact.lean:52-140: item 1 kennelly identity and stellar_exact ('(N.kron ..).c a b = N.c a b + x' for u joined only to a,b,c with legs s/y,s/z,s/x; the y,z cases are instances by relabelling); item 2 stellar_connected, stellarAll_exact, stellarAll_effRes under Distinct3, w>0, 'share <= N.c', connected, no loops; item 3 subdiv_connected/exact/effRes; item 4 'kronCentroid (lapRefined g w) = lapK4 g' over CommRing (lapRefined lowers edges to g - w/4), 'w < 4g -> 0 < g - w/4', and kron_erase_equal_star (proved in-file) giving 'N.c a b + w / C.card'; item 5 over R elim_pos and 'elim p N a b != N a b'; item 6 clique_one_new and fine_cells_le. Sorry-free, standard axioms. Narrative explains each via star-mesh terms of the reduction proposition."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

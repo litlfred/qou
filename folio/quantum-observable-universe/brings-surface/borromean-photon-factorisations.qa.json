@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e540c86b1c79",
+          "ts": "ae36f0ff8692",
+          "lean": "9d18afb9fc86",
+          "lean_statement": "c0caee92a81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:07.375Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.PhotonNeutralSelection.neutral_selects_corpus (PhotonNeutralSelection.lean:127) proves the .md hypotheses imply phi0=phi1=psi0=psi1=0 and {phi01,psi01}={qh,-q^-1 h}; sorry-free, non-vacuous (case split + linear_combination).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:07.375Z"
+}

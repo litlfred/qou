@@ -84,6 +84,15 @@ theorem universal_delta_beta (q : ℝ) :
   fin_cases i <;> fin_cases j <;>
     simp [T_pp, T_nn, T_mix, betaTransfer, Matrix.sub_apply] <;> ring
 
+/-- **`Δ_β` is scalar.** Twice the elementary decay matrix is `(q − q⁻¹)` times the
+    identity: `2 • (T_pp − T_mix) = (q − q⁻¹) • 1`, i.e. `Δ_β = ½(q − q⁻¹)·𝕀`, stated without
+    a fraction (derived entrywise). -/
+theorem delta_beta_scalar (q : ℝ) :
+    (2 : ℝ) • (T_pp q - T_mix q) = (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [T_pp, T_mix, betaTransfer]
+
 /-- **Beta-decay transfer matrices** (manuscript claims (i)–(iii)).
 
 Beta decay is mediated by the `T_{3,5}` torus knot, whose insertion at the
@@ -95,7 +104,8 @@ satisfy:
 * (ii) `det T_pp = det T_nn = −1` (Hecke unimodularity, forced by the
   eigenvalues `q · (−q⁻¹) = −1`);
 * (iii) the two elementary decay matrices coincide,
-  `T_mix − T_nn = T_pp − T_mix` (the single universal `Δ_β`).
+  `T_mix − T_nn = T_pp − T_mix` (the single universal `Δ_β`);
+* (iv) `Δ_β` is the scalar matrix `½(q − q⁻¹)·𝕀`, written `2 • Δ_β = (q − q⁻¹) • 1`.
 
 All three are **derived** from the explicit entries — the lone input is
 the substrate parameter `q : ℝ`. -/
@@ -104,9 +114,10 @@ theorem beta_decay_transfer_matrix (q : ℝ) :
     ((T_pp q).trace = q - q⁻¹ ∧ (T_nn q).trace = -(q - q⁻¹) ∧
       (T_mix q).trace = 0) ∧
     ((T_pp q).det = -1 ∧ (T_nn q).det = -1) ∧
-    (T_mix q - T_nn q = T_pp q - T_mix q) :=
+    (T_mix q - T_nn q = T_pp q - T_mix q) ∧
+    ((2 : ℝ) • (T_pp q - T_mix q) = (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) :=
   ⟨⟨trace_T_pp q, trace_T_nn q, trace_T_mix q⟩,
    ⟨det_T_pp q, det_T_nn q⟩,
-   universal_delta_beta q⟩
+   universal_delta_beta q, delta_beta_scalar q⟩
 
 end QOU.Archimedean.BetaDecayTransfer

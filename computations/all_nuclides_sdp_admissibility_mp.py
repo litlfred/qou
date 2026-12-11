@@ -44,11 +44,13 @@ were live defects rather than refinements.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Optional
 
 _ROOT = Path(__file__).resolve().parent
 for _p in (_ROOT, _ROOT / "substrate",
@@ -64,13 +66,17 @@ from pyhecke.lp_dual_solver import (                  # noqa: E402
     solve_operator_selection_lp,
     solve_operator_selection_lp_batch,
 )
+from _sdp_karapetiants_yudovich_mp import (           # noqa: E402
+    solve_operator_selection_lp_folded_batch_mp,
+)
 from compound_shift_nf import build_atom_nf_mp        # noqa: E402
+from qou_substrate.precision import set_compute_dps   # noqa: E402
 from qou_substrate.witness import WitnessBuilder      # noqa: E402
 from convolution_provenance import CONVOLUTION        # noqa: E402
 
 DPS = 50
-LP_PREC_BITS = 320
-LP_OUT_DPS = 80
+LP_PREC_BITS = 332
+LP_OUT_DPS = 85
 MAGIC = {2, 8, 20, 28, 50, 82, 126}
 
 
@@ -109,67 +115,71 @@ def _analyse(rows):
 
 
 def _lp_batch_worker(a_values: list[int]) -> int:
-    """Solve operator-selection LP for a small batch of A values and exit.
+    """Solve operator-selection LP for a batch of A values at 85 dps and exit.
 
-    `solve_operator_selection_lp(t, G, str(A))` depends ONLY on `A = Z + N`
-    (neither `Z`, `N`, nor `nf` enters the LP), and Clarabel's in-process
-    `MpfrFloat: Copy` arena retains ~16-20 MB per solve. Running 8 A-values per
-    short-lived child process caps child RSS at ~135 MB and reclaims the arena
-    on exit instead of leaking ~46 GB across ~4,500 redundant per-(Z,N) solves.
+    Uses the Karapetiants-Samko bar-involution 2x basis folding + Yudovich
+    cosymmetry analytic face quotient (`qou-ca1y`) at `LP_OUT_DPS = 85` (`0` float64).
     """
-    mp.dps = DPS + 10
-    t = gram.tr_m_mp_strings()
-    G = gram.gram_matrix_mp_strings()
+    set_compute_dps(max(DPS + 10, LP_OUT_DPS + 18))
+    t = gram.tr_m_mp(LP_OUT_DPS + 18)
+    G = gram.gram_matrix_mp(LP_OUT_DPS + 18)
     out: dict[str, dict] = {}
-    for a_val in a_values:
-        try:
-            lp = solve_operator_selection_lp(t, G, str(a_val), backend="auto")
-            out[str(a_val)] = lp.to_dict()
-        except Exception as e:
-            out[str(a_val)] = {"_lp_error": str(e)[:120]}
+    try:
+        certs = solve_operator_selection_lp_folded_batch_mp(
+            t, G, a_values, out_dps=LP_OUT_DPS
+        )
+        for a_val, cert in zip(a_values, certs):
+            out[str(a_val)] = cert.to_decimal_dict(LP_OUT_DPS)
+    except Exception:
+        t_s = gram.tr_m_mp_strings(LP_OUT_DPS + 18)
+        g_s = gram.gram_matrix_mp_strings(LP_OUT_DPS + 18)
+        for a_val in a_values:
+            try:
+                lp = solve_operator_selection_lp(t_s, g_s, str(a_val), backend="auto")
+                out[str(a_val)] = lp.to_dict()
+            except Exception as e:
+                out[str(a_val)] = {"_lp_error": str(e)[:120]}
     sys.stdout.write(json.dumps(out) + "\n")
     return 0
 
 
 def _precompute_lp_by_a(distinct_a: list[int], batch_size: int = 8) -> dict[int, dict]:
-    """Precompute LP dual dicts keyed by A.
+    """Precompute 85-dps LP/SDP dual dicts keyed by A.
 
-    Fast path (`qou-cbot` Rank #5): invokes `solve_operator_selection_lp_batch`
-    (`qou-gg-cli --lp-batch`, 1 process for all `len(distinct_a)` targets at
-    320-bit `MpfrFloat` / 80-dps output with per-item TLS arena teardown so RSS
-    stays `< 80 MB`). Falls back to bounded-memory 8-item child processes only
-    when `qou-gg-cli` is not built.
+    Primary path (`qou-ca1y`): Karapetiants-Samko involutive 2x basis folding
+    (`d = 6 -> 4` under outer diagram/bar involution) + Yudovich cosymmetry
+    analytic face quotient (`karapetiants-yudovich-mp-85dps`), solving all
+    `len(distinct_a)` mass numbers in-process at 85 dps with `< 10^-95` KKT
+    residuals, zero subprocesses, and zero `float64`.
+
+    Optional CLI path (`QOU_SDP_FORCE_GG_CLI=1`): delegates to `qou-gg-cli --lp-batch`
+    when explicitly requested and compiled on disk.
     """
-    gg_cli = _find_qou_gg_cli_bin()
-    if gg_cli is not None:
-        mp.dps = max(DPS + 10, LP_OUT_DPS + 18)
-        t = gram.tr_m_mp_strings(LP_OUT_DPS + 14)
-        G = gram.gram_matrix_mp_strings(LP_OUT_DPS + 14)
-        results = solve_operator_selection_lp_batch(
-            t,
-            G,
-            [str(a) for a in distinct_a],
-            backend="clarabel",
-            prec_bits=LP_PREC_BITS,
-            out_dps=LP_OUT_DPS,
-            qou_gg_cli_bin=gg_cli,
-        )
-        return {a_val: res.to_dict() for a_val, res in zip(distinct_a, results)}
+    if os.environ.get("QOU_SDP_FORCE_GG_CLI") == "1":
+        gg_cli = _find_qou_gg_cli_bin()
+        if gg_cli is not None:
+            set_compute_dps(max(DPS + 10, LP_OUT_DPS + 18))
+            t = gram.tr_m_mp_strings(LP_OUT_DPS + 18)
+            G = gram.gram_matrix_mp_strings(LP_OUT_DPS + 18)
+            results = solve_operator_selection_lp_batch(
+                t,
+                G,
+                [str(a) for a in distinct_a],
+                backend="clarabel",
+                prec_bits=LP_PREC_BITS,
+                out_dps=LP_OUT_DPS,
+                qou_gg_cli_bin=gg_cli,
+            )
+            return {a_val: res.to_dict() for a_val, res in zip(distinct_a, results)}
 
-    lp_by_a: dict[int, dict] = {}
-    script = str(Path(__file__).resolve())
-    for idx in range(0, len(distinct_a), batch_size):
-        chunk = distinct_a[idx:idx + batch_size]
-        proc = subprocess.run(
-            [sys.executable, script, "--lp-batch", *(str(a) for a in chunk)],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        batch_out = json.loads(proc.stdout)
-        for k, v in batch_out.items():
-            lp_by_a[int(k)] = v
-    return lp_by_a
+    set_compute_dps(max(DPS + 10, LP_OUT_DPS + 18))
+    t_mp = gram.tr_m_mp(LP_OUT_DPS + 18)
+    g_mp = gram.gram_matrix_mp(LP_OUT_DPS + 18)
+    certs = solve_operator_selection_lp_folded_batch_mp(
+        t_mp, g_mp, distinct_a, out_dps=LP_OUT_DPS
+    )
+    _ = batch_size
+    return {a_val: cert.to_decimal_dict(LP_OUT_DPS) for a_val, cert in zip(distinct_a, certs)}
 
 
 def _precompute_atom_nfs_fast(
@@ -209,7 +219,7 @@ def main() -> int:
     zmax = int(sys.argv[1]) if len(sys.argv) > 1 else 92
     nmax = int(sys.argv[2]) if len(sys.argv) > 2 else 146
 
-    mp.dps = DPS + 10
+    set_compute_dps(DPS + 10)
     # DECIMAL-STRING transport, not arrays. `solve_operator_selection_lp`
     # branches on the input type (lp_dual_solver.py:742): an np.ndarray — or
     # any sequence whose first element is not a str — is coerced
@@ -226,10 +236,8 @@ def main() -> int:
         if 0 < (Z + N) <= 260 and (Z in MAGIC or N in MAGIC or (Z + N) % 4 == 0)
     })
     lp_by_a = _precompute_lp_by_a(distinct_a)
-    print(f"  LP precomputed for {len(lp_by_a)} distinct A values in {time.time()-t0:.1f}s",
+    print(f"  LP precomputed for {len(lp_by_a)} distinct A values in {time.time()-t0:.3f}s",
           flush=True)
-
-    from typing import Optional  # noqa: PLC0415
 
     target_pairs = [
         (Z, N)
@@ -280,8 +288,15 @@ def main() -> int:
             if "_lp_error" in d:
                 row["lp_error"] = d["_lp_error"]
             else:
-                ys = d.get("y_star") or []
-                act = [i for i, y in enumerate(ys) if y > 1e-9]
+                if "active_set" in d and d["active_set"] is not None:
+                    act = [int(i) for i in d["active_set"]]
+                else:
+                    ys_raw = d.get("y_star_str") or d.get("y_star") or []
+                    act = [
+                        i
+                        for i, y in enumerate(ys_raw)
+                        if mp.mpf(str(y)) > mp.power(10, -9)
+                    ]
                 row["lp_active_count"] = len(act)
                 row["lp_active_channels"] = [gram.NF_NAMES[i] for i in act]
                 # Prefer the MPFR decimal companions. lp_dual_solver's own

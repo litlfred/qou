@@ -16,7 +16,7 @@ export default proposition({
   label: "prop:wigner-2-coefficient",
   title:
     "Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \\cdot h/2$ from self-conjugate trace pairing",
-  lean: { ref: "qou:QOU.BraidKnot.self_conjugate_trace",
+  lean: { ref: "qou:QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient",
     validation: "not_checked",
   },
   uses: [

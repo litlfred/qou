@@ -1241,6 +1241,62 @@
         "severity": "minor",
         "evidence": "The Lean is tautological extensionality. The proof leans on connection-unique, which fails.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "a90e7a27b622",
+          "ts": "e1c989289998",
+          "lean": "545515b469be",
+          "lean_statement": "b699ce5c54a1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:03.817Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "categorical-q-connection-unique.md: 'For fixed ∇, ξ, Θ, and q, the categorical q-connection is uniquely determined. Up to gauge transformations, ∇_q inherits the gauge freedom of its base connection ∇.' categorical-q-connection-unique.lean: theorem CategoricalQConnection.unique ... (hA : c₁.A = c₂.A) (hΩ ...) (hnabla : HEq c₁.nabla c₂.nabla) (hxi ...) (htheta ...) (hq ...) (hqinv ...) : c₁ = c₂. categorical-q-connection-unique-proof.md: 'Uniqueness of ∇ up to gauge (uniqueness of categorical connections) extends to ∇_q through the linear map'.",
+        "notes": "The Lean is structure extensionality plus nabla_q_formula: with every input field fixed (including qinv, the objects and ι_ξ∇), nabla_q is forced; that matches only the first sentence. The second sentence (gauge freedom of ∇_q is inherited from ∇) is not in the Lean, and the narrative proof argues through prop:categorical-connection-unique (gauge uniqueness of ∇), which the Lean does not use and which is itself not established. Fix (narrow the .md): state only 'given ∇, ι_ξ∇, θ_∇ and q, the q-connection morphism ∇_q, hence the q-connection, is determined by its formula', drop or move the gauge sentence to a remark, and rewrite the proof to say the formula forces ∇_q (no appeal to connection-unique). Alternatively strengthen the Lean with gauge equivariance of ∇_q."
+      },
+      {
+        "field_hash": {
+          "md": "f4ae8e34382e",
+          "ts": "fb34be507e46",
+          "lean": "545515b469be",
+          "lean_statement": "b699ce5c54a1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:18.322Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "categorical-q-connection-unique.lean:80 'have hnq : nq₁ = nq₂ := hf₁.trans hf₂.symm'; QOU/Core/QDifferentialGeometry.lean:125-126 'nabla_q_formula : nabla_q = qinv • nabla + (1 - qinv) • (xi_contract_nabla ≫ theta_nabla)'",
+        "notes": "Definitional laundering: the uniqueness of ∇_q is baked in as the structure field nabla_q_formula, so the theorem is the structure's extensionality lemma (fields equal, formula field forces nabla_q, Prop field irrelevant). The .md statement matches the Lean exactly, but has become definitional. Fix: demote to a remark on the definition, or strengthen to a non-definitional uniqueness (e.g. ∇_q characterised by a property such as a q-Leibniz rule, without a formula field)."
+      },
+      {
+        "field_hash": {
+          "md": "bb9c6e1de419",
+          "ts": "fb34be507e46",
+          "lean": "b48ac3fe6534",
+          "lean_statement": "61cf18991a6e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:08:20.432Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "severity": "minor",
+        "notes": "Compared the .md scaling-law statement (iff, unique solution, item 1 equality of q-connections, item 2 definition obeys the law) with categorical-q-connection-unique.lean: scaling_iff (L39-57, general CommRing R, genuine cancellation of the unit q both directions), CategoricalQConnection.unique (L96-115: N1=N2 and the closed formula; every Core CategoricalQConnection satisfies q•(nabla_q-Θ)=nabla-Θ, derived from nabla_q_formula via scaling_iff, not a field restating the law) and CategoricalQConnectionScaling.nabla_q_eq (L120-133, structure equality). No sorry/axiom. Minor: the lean.ref theorem itself is specialised to Archimedean.R_q and adds an unused [BraidedCategory C]; the general-R iff lives in scaling_iff. Proof .md explains the argument (multiplication by a unit is a bijection) and tracks the Lean steps."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2405,6 +2461,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.361Z",
+  "updated_at": "2026-12-08T01:08:20.432Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

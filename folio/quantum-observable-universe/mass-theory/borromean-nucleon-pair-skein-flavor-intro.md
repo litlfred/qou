@@ -1,0 +1,3 @@
+Removing any single strand from a three-component Borromean braid unlinks the remaining pair, mirroring color-singlet confinement inside a three-quark baryon while Hopf-linked sub-pairs encode pairwise exchange. Evaluating the crossing-by-crossing skein recursion on these three-strand closures reduces the baryon mass functional to a finite polynomial in $q$ and $q^{-1}$.
+
+Taking the difference between the neutron and proton skein words cancels their common Borromean bulk and isolates a factored Laurent polynomial in the modulus $q$. That algebraic flavor-split polynomial fixes the sign and scale of the isospin mass difference prior to any continuum comparison.

@@ -34,7 +34,7 @@
     "greens-function",
     "coulomb"
   ],
-  "leanRef": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.watson_cserti_harmonic_nn_identity",
+  "leanRef": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete",
   "text": "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md",
   "leanSource": "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean",
   "provenance": "authored"

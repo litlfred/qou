@@ -17,10 +17,6 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
-  "cites": [
-    "references/woronowicz1987",
-    "references/woronowicz1988"
-  ],
   "text": "qou-exists-axiom-1-proof.md",
   "provenance": "authored"
 }

@@ -22,7 +22,7 @@ export default remark({
     "def:categorical-instanton",
     "prop:reeb-u1-chart-swap",
     "def:contact-affine-chart",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
     "def:frobenius-hopf-aether",
     "def:adelic-base-ring",

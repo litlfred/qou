@@ -24,7 +24,7 @@
     "substrate",
     "deformation"
   ],
-  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_exists",
+  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_exists_statement",
   "text": "substrate-parameter-exists.md",
   "leanSource": "substrate-parameter-exists.lean",
   "provenance": "authored"

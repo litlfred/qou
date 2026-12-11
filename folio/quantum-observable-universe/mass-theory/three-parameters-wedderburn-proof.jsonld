@@ -12,7 +12,7 @@
   ],
   "label": "prf:three-parameters-wedderburn",
   "kind": "proof",
-  "title": "Proof of the Wedderburn decomposition of $H_3(q)$ behind the three calibration parameters",
+  "title": "Proof of the Wedderburn decomposition of $H_3(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
