@@ -46,6 +46,21 @@ def strong(ev, comp, is_p, rule):
     return e + bp * ev.rho_q1 * fr(fsum) + bp * ev.rho_q1 ** 2 * fr(tsum) + ev.w_hinge * fr(hsum)
 
 
+
+def measured_summary(rows, rules, est, bands):
+    """Medians over measured AME2020 entries only (estimated and unbound excluded)."""
+    keep = [r for r in rows if (r["Z"], r["N"]) not in est and r["ame"] > 0]
+    out = {"n_measured": len(keep), "n_estimated_excluded": sum((r["Z"], r["N"]) in est for r in rows),
+           "n_unbound_excluded": sum(r["ame"] <= 0 for r in rows)}
+    for rule in rules:
+        rel = [(r[rule] - r["ame"]) / r["ame"] for r in keep]
+        d = {"median_abs_%": 100 * st.median(abs(x) for x in rel)}
+        for lo, hi in bands:
+            br = [(r[rule] - r["ame"]) / r["ame"] for r in keep if lo <= r["A"] <= hi]
+            d[f"A{lo}-{hi}_median"] = 100 * st.median(br)
+        out[rule] = d
+    return out
+
 def main() -> int:
     mp.mp.dps = 30
     q0 = +N.q_at(dps=30)
@@ -83,6 +98,14 @@ def main() -> int:
         r = next((x for x in rows if (x["Z"], x["N"]) == nuc), None)
         if r:
             lines.append(f"  Z={nuc[0]} N={nuc[1]}: AME {r['ame']:.3f}, geo {r['geo']:.3f}, prod {r['prod']:.3f}, min {r['min']:.3f} MeV")
+    meas = measured_summary(rows, ("geo", "prod", "min"), N.ame_estimated(), bands)
+    summ["measured_only"] = meas
+    lines.append(f"Measured entries only ({meas['n_measured']}; {meas['n_estimated_excluded']} estimated and "
+                 f"{meas['n_unbound_excluded']} unbound excluded), median signed error by band:")
+    for rule in ("geo", "prod", "min"):
+        d = meas[rule]
+        lines.append(f"- {rule:8s}: median |err| {d['median_abs_%']:.2f} %; "
+                     + "; ".join(f"A {lo}–{hi}: {d[f'A{lo}-{hi}_median']:+.2f} %" for lo, hi in bands))
     (_HERE / "bond_rule_readings.out.md").write_text("\n".join(lines) + "\n")
     (_HERE / "bond_rule_readings.out.json").write_text(json.dumps({"summary": summ, "rows": rows}, indent=0))
     print("\n".join(lines))

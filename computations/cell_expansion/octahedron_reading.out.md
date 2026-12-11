@@ -9,3 +9,7 @@
   Z=50 N=70: AME 1020.54, geo 933.88, min 799.50, min+octa 871.66 MeV (60 octahedra, 72.16 MeV)
   Z=82 N=126: AME 1636.43, geo 1575.38, min 1366.37, min+octa 1491.96 MeV (111 octahedra, 125.58 MeV)
 O-wig arm: 0 by the Dec 5 derivation (every diagonal tetrahedron has a same-coset pair), so R-min + O-wig = R-min.
+Measured entries only (2548; 1008 estimated and 2 unbound excluded), median signed error by band:
+- geo     : median |err| 5.89 %; A 2–16: +6.23 %; A 17–56: -10.90 %; A 57–150: -7.73 %; A 151–400: -1.82 %
+- min     : median |err| 20.19 %; A 2–16: -11.90 %; A 17–56: -29.01 %; A 57–150: -22.10 %; A 151–400: -15.18 %
+- min_octa: median |err| 13.25 %; A 2–16: -8.87 %; A 17–56: -24.41 %; A 57–150: -15.77 %; A 151–400: -7.45 %

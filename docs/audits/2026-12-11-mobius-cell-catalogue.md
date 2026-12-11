@@ -25,7 +25,7 @@ The apartness relation is any hereditary relation between disjoint clusters. `Pa
 
 - `mobius_cells.py`: generic memoised inversion (additive φ and multiplicative ψ), connected-cluster enumeration, numerical witness of `sum_cellTerm`.
 - `fcc_shapes.py`: FCC lattice animals up to O_h and translation, labelled canonical forms, clique test.
-- `nuclear_cell_terms.py`: production cell model (`TetrahedralSimplicialEvaluator`: edges, faces, tetrahedra, hinges, three-strand port caps; Coulomb) on every sub-cluster of its own placement with fixed p/n labels; composition-typed AME2020 comparison. Run: `python3 computations/cell_expansion/nuclear_cell_terms.py --max-rank 6 --nuclei 4` (15 s).
+- `nuclear_cell_terms.py`: production cell model (`TetrahedralSimplicialEvaluator`: edges, faces, tetrahedra, hinges, three-strand port caps; Coulomb) on every sub-cluster of its own placement with fixed p/n labels; composition-typed AME2020 comparison. Run: `python3 computations/cell_expansion/nuclear_cell_terms.py --max-rank 6` (default `--nuclei 5`, through ¹⁶O; ~20 s).
 - `sublink_cell_terms.py`: writhe-normalised Kauffman bracket on every sublink of the ruled lepton and proton words, exact in ℚ(A).
 
 ## 4. Findings
@@ -79,7 +79,7 @@ In every case the product of the cell factors reproduces f(L) exactly. For lepto
 
 ## 5. Owner "go" (16:10Z): the exact cup–cap trace, cell by cell
 
-For A ≤ 4 every FCC cluster is a clique (K2, K3, K4: one shape each), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives (scripted in `trace_cells_a4.py`, which reads the merged PR 13472 outputs):
+For A ≤ 4 the ground-state placements are cliques (K2, K3, K4), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives (scripted in `trace_cells_a4.py`, which reads the merged PR 13472 outputs):
 
 | Cell (MeV) | cup–cap trace, over | cup–cap trace, under | production model | AME2020 |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ The pair cell is E0·ln[2]_q exactly. A tree of bonds adds exactly, so by `cellT
 Reading, by the theorems:
 - The exact trace is a pair model to within 0.1 MeV per triangle and 0.5 MeV per tetrahedron. Its rank-3 and rank-4 cell terms are tiny, and the tetrahedron's is negative.
 - Production's triangle and tetrahedron cells, about 2.2 and 4.5 MeV, are therefore not cell terms of the trace it stands for. They are extra cells, weighted by fiat (the face and tetrahedron weights ρ, ρ²), and they need their own derivation.
-- Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV", now located exactly: one rank-4 cell on the tetrahedron, together with the pair-scale excess.
+- Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV" (10.86 over / 10.64 under in total): one rank-4 cell on the tetrahedron, together with the pair-scale excess. The 9.7 MeV is convention-dependent: the uniform convention gives pp and nn the deuteron pair value, while AME's own pp and nn are unbound and the composition convention (§4) gives a rank-4 residual of 1.40 MeV. The theorem `cellTerm_residual_off_family` applies to the modified target O′(pp) = O′(nn) = B(²H).
 - Past four sites, a P1 route has to drop bonds wherever a nucleon has more than three neighbours. That makes the port cap a choice of routing, and the corpus has no permutation-invariant rule for it (the open item of PR 13472). Until there is one, the trace cell terms of the 131 five-site and 1,211 six-site shapes are not defined, so no shape-by-shape comparison past A = 4 can be made.
 
 ## 6. Stokes collapse, the port cap and the bond rule (owner taps 16:14Z, 16:16Z, 16:17Z)
@@ -121,16 +121,16 @@ Stokes on simplices needs every octahedron split into four tetrahedra around one
 | R-min | 23.68 % | 19.41 % | −28.99 % | −21.77 % | −14.68 % |
 | R-min + octahedra (O-prod) | 17.08 % | 12.35 % | −24.28 % | −15.49 % | −6.89 % |
 
-²⁰⁸Pb has 111 octahedra, adding 125.6 MeV. The octahedra close about half of the admissible heavy gap, so the cavities carry real binding once a cell fills them. This conflicts with the Wigner SU(4) quartet rule of qou-h1e0, under which every diagonal tetrahedron contains a same-coset pair and the octahedron weighs 0 (arm O-wig, identical to R-min). Which label rule a Stokes sub-tetrahedron obeys, charge (2p2n) or spin–isospin quartet, is the open question. The data cannot decide it without selecting by the miss. Nothing is chosen or wired.
+²⁰⁸Pb has 111 octahedra, adding 125.6 MeV. The octahedra close about half of the admissible heavy gap (process note: Amendment 2 was written at 16:24Z after the R-min shortfall was seen at 16:19Z, and before the octahedron numbers at 16:25Z; it adds no constant, but the term was motivated by a miss), so the cavities carry real binding once a cell fills them. This conflicts with the Wigner SU(4) quartet rule of qou-h1e0, under which every diagonal tetrahedron contains a same-coset pair and the octahedron weighs 0 (arm O-wig, identical to R-min). Which label rule a Stokes sub-tetrahedron obeys, charge (2p2n) or spin–isospin quartet, is the open question. The data cannot decide it without selecting by the miss. Nothing is chosen or wired.
 
 ## 8. Label rule from the trace (owner tap "Derive it from the trace")
 
 Premise (stated, not derived): the ground state takes a P1 routing with the most bonds. At leading order the trace is then E0·ln[2]_q·ν3(S), where ν3(S) is the largest set of nearest-neighbour bonds in S with every nucleon in at most three bonds. Code `trace_bond_count_cells.py`, outputs `.out.md`/`.out.json`, all 1,368 FCC shapes of size ≤ 6.
 
-- ν3 does not see labels. The label dressing of a bond from the corpus is a few per cent and enters only below leading order. So the trace obeys **neither** the 2p2n rule nor the Wigner quartet rule: at leading order it weights every cell charge-blind.
+- ν3 does not see labels, by assumption: it counts pp, nn and pn bonds alike. The label dressing of a bond from the corpus is a few per cent and enters only below leading order. So at leading order the trace obeys **neither** the 2p2n rule nor the Wigner quartet rule; this is an input of the order, not a derived exclusion.
 - Cell terms in bonds (1 bond = 2.953 MeV): size 2 one cell of 1; sizes 3 and 4 all zero; size 5, 18 of 131 shapes at −1; size 6, 35 shapes at +1 and 25 at +3.
 - Octahedron: ν3 = 9 of its 12 edges; its cell term is +3 bonds (+8.86 MeV). Each of its six square pyramids has cell −1, so the port-saturation cells on its six sites net −3 bonds against the bare edge count.
-- The trace has **no face or tetrahedron cells**. Its only cells beyond edges are port-saturation cells (−1 on five-site shapes with a degree-4 site; +1/+3 on six-site shapes). Production's face and tetrahedron weights, and the ~9.7 MeV tetrahedron cell the data ask for (§5), stay outside the trace.
+- At leading order the trace has **no face or tetrahedron cells**. This is forced by the premise (on ≤ 4 sites every degree is ≤ 3, so ν3 = edge count); the exact trace has sub-MeV face/tetrahedron cells (§5). Its only cells beyond edges are port-saturation cells (−1 on five-site shapes with a degree-4 site; +1/+3 on six-site shapes). Production's face and tetrahedron weights, and the ~9.7 MeV tetrahedron cell the data ask for (§5), stay outside the trace.
 
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
@@ -142,7 +142,16 @@ Premise (stated, not derived): the ground state takes a P1 routing with the most
 - the five paper blocks with their labels and JSON-LD;
 - that every script is registered with its outputs, and (`--rerun`) that every producer reproduces its committed outputs byte for byte.
 
-State on this branch (merged with main 0e1c6965d): 44/44 pass, including the rerun (≈2 min); the Lean file recompiles clean. The rerun found one stale output: `nuclear_cell_terms.out.*` had been committed from a run without ¹⁶O (the ¹⁶O numbers in §4 came from a separate run); it is now regenerated at default arguments. ¹⁶O's own exhaustive check is skipped by the producer (too many subsets) and is not claimed.
+State on this branch at the first QA commit (merged with main 0e1c6965d): 44/44 pass, including the rerun (≈2 min); the Lean file recompiles clean. The rerun found one stale output: `nuclear_cell_terms.out.*` had been committed from a run without ¹⁶O (the ¹⁶O numbers in §4 came from a separate run); it is now regenerated at default arguments. ¹⁶O's own exhaustive check is skipped by the producer (too many subsets) and is not claimed.
+
+### 9.1 Independent agent audit (owner "did you do an agentic audit of compute?")
+
+A separate reviewer agent, not told any conclusions, re-derived the compute: independent FCC enumeration (fixed counts 1, 6, 50, 475, 4881, 52835; Burnside over O_h gives 1, 1, 4, 20, 131, 1211), a bitmask re-implementation of ν3 (exact b-matching; same 5- and 6-site cell counts), the octahedron cell by hand, Kauffman bracket invariance (unknot, Markov, braid relation, trefoil Jones), the A ≤ 4 inversion, the R-min rule against production (geo arm reproduces `b_pred_beta_MeV` to 12 digits), and relabelling invariance to 7e-39. No mathematical error and no fitting found. Fixed from its findings:
+
+- Wording: "every cluster with ≤ 4 sites is a clique" → the A ≤ 4 placements are cliques; the 9.7 MeV tetrahedral cell is convention-dependent (uniform convention gives pp, nn the deuteron value; composition convention gives 1.40 MeV); "no face or tetrahedron cells" and "neither label rule" hold at leading order and are forced by the premise (ν3 is label-blind and equals the edge count on ≤ 4 sites).
+- Data hygiene: 1,008 of 3,556 AME2020 entries are estimated and two are unbound. Both AME producers now also report band medians over the 2,548 measured entries only. R-min above A = 16: −29.0 / −22.1 / −15.2 %; R-min + octahedra −24.4 / −15.8 / −7.5 %; geo −10.9 / −7.7 / −1.8 %. The paper now quotes these.
+- Process note on Amendment 2 (§7).
+- QA gate hardened: independent shape references (fixed FCC animals 1, 6, 50, 475, 4881, 52835 enumerated without O_h, and Burnside orbit sums back to them; size 6 under `--rerun`), Kauffman bracket invariance (unknot, Markov, braid relation, trefoil Jones), numbers quoted in the paper and audit read against the outputs, all cited Lean names incl. the port-cap file, a stricter axiom regex, optional `--lean` compile, and a self-test that plants faults in a copy of the outputs and in Lean text and runs the real checks on them. The always-true checks (Coulomb two-body, sublink exhaustiveness) are now labelled structural. State: 58/58 with `--rerun --lean`, self-test 12/12.
 
 ## 10. What this does not do
 

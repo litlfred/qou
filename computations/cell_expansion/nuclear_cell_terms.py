@@ -184,6 +184,13 @@ def ame_table() -> dict:
     return out
 
 
+def ame_estimated() -> set:
+    """(Z, N) of AME2020 entries whose binding is flagged estimated (not measured)."""
+    raw = json.loads((_ROOT / "qou-mass/src/qou_mass/data/ame2020.json").read_text(), parse_float=str)
+    return {(int(e["Z"]), int(e["A"]) - int(e["Z"])) for e in raw["entries"]
+            if e.get("binding_energy_per_A_estimated")}
+
+
 def typed_cells(B: dict, zmax: int, nmax: int) -> dict:
     """Ursell inversion over sub-compositions:
     b(Z,N) = sum_{z<=Z, n<=N} (-1)^{(Z-z)+(N-n)} C(Z,z) C(N,n) B(z,n)."""

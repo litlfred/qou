@@ -9,3 +9,7 @@
   Z=8 N=8: AME 127.619, geo 114.565, prod 36.396, min 93.382 MeV
   Z=20 N=20: AME 342.052, geo 310.352, prod 63.809, min 254.786 MeV
   Z=82 N=126: AME 1636.430, geo 1575.376, prod 125.041, min 1366.373 MeV
+Measured entries only (2548; 1008 estimated and 2 unbound excluded), median signed error by band:
+- geo     : median |err| 5.89 %; A 2–16: +6.23 %; A 17–56: -10.90 %; A 57–150: -7.73 %; A 151–400: -1.82 %
+- prod    : median |err| 89.64 %; A 2–16: -52.56 %; A 17–56: -80.62 %; A 57–150: -88.03 %; A 151–400: -92.47 %
+- min     : median |err| 20.19 %; A 2–16: -11.90 %; A 17–56: -29.01 %; A 57–150: -22.10 %; A 151–400: -15.18 %
