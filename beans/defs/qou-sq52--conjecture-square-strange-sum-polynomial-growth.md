@@ -71,3 +71,21 @@ math-ph/0305039; BOPR PNAS 2012; Bringmann–Folsom–Rhoades.
   Σ_{j<N or 2N, N∤j}(−1)^{j−1} j^p ζ^{j(j+1)/2}/(1−ζ^j), for p = 0, 1.
 - Also: S_N = Σ_{c≤n<N} (ζ;ζ)_c ∏_{j=c+1}^{n}(1−ζ^{−j}) (Abel form of the Fine identity). Each term has modulus
   ∏_{j≤n} 2 sin(πj/N), so it gives no bound by itself.
+
+## Radial-limit results (Dec 11, evening; numerical, not for proofs)
+
+- The Lambert side of arXiv 2508.04365 eq. (1.13) is trivial radially: at q = ζ_N·e^{−t} it equals
+  1/(2t) + O(e^{−c/(N²t)}) (checked for N = 1, 2, 3, 5, 7). So it carries no information on F(1).
+- The sum of tails Σ_n((q)_n² − (q)_∞²) at q = ζ_N·e^{−t} tends to S_N as t → 0 (checked for N = 1..6).
+- G(q) = Σ(q)_n² is a Habiro element. Its expansion at q = e^{−t} is
+  1 + t² − t³ + (55/12)t⁴ − (49/4)t⁵ + (20071/360)t⁶ − …, with k!·coefficient an integer.
+  It is not a linear combination of 1, F, F̄, F², F̄², FF̄, Ψ, ΨF, ΨF̄, Ψ² (F = Kontsevich,
+  F̄ = F(q⁻¹), Ψ = false theta Σ(−1)ⁿq^{n(n+1)/2}); this was checked exactly to t¹⁵.
+  There is also no low-degree polynomial relation with F, F², DF in Z[[1−q]].
+- Sharper conjecture: N·S_N − K_N² = (N/2 + c_N)·conj K_N with c_N → c_∞,
+  where c_∞ ≈ −2.7848i (fitted in N^{−1/2} from N = 384, 768, 1536), and the candidate is −iπ^{3/2}/2 = −2.78416i.
+  Given Zagier's K_N = O(N^{3/2}), this implies S_N = O(N²), the form of this bean.
+- Exact values of 2N·S − 2K² − N·conj K in Z[ζ_N]: N=2: −4; N=3: ζ−6; N=4: 4ζ−6; N=6: 24ζ;
+  other N ≤ 9 show no pattern.
+- Reading: the link N·S ≈ K² exchanges N and 1/N (a modular effect), so the likely route is
+  analytic, through quantum modularity of the sum of tails, not a finite algebraic identity.
