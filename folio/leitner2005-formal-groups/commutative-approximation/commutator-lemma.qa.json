@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "da97160bf8cc",
+          "ts": "3d3fe87cbbb1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:54.009Z",
+        "reviewed_sha": "3fbf7b77c207e84659dbf895bf25952ddd9e42de",
+        "evidence": "Lemma 6.2.6: for words f, g with min(f) ≥ max(g), fg − gf ≡ π̃_<(f, g) mod I. commutator_lemma states exactly this: for all a ∈ f, b ∈ g with rank b ≤ rank a, the classes of ofW f·ofW g − ofW g·ofW f and piW f g agree in the quotient (qmk). Induction on g as in the thesis proof.",
+        "notes": "Narrative–Lean review for PR #11218, 2026-12-11."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:05:54.009Z"
+}
