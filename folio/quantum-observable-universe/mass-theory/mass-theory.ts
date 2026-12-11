@@ -81,6 +81,7 @@ export default chapter({
         "deuteron-fusion-frame",
         "deuteron-fusion-frame-proof",
         "frakD-energy-decomposition",
+        "transfer-matrix-operator",
         "wedderburn-mass-formula",
         "motivic-mass-measure",
         "frobenius-s-classification",
@@ -88,8 +89,8 @@ export default chapter({
         "frobenius-s-classification-proof",
         "commutative-chirality-vanishes",
         "commutative-chirality-vanishes-proof",
-        "transfer-matrix-operator",
         "wedderburn-mass-formula-proof",
+        "wedderburn-functional-atomic-reading",
       ],
     }),
     section({
