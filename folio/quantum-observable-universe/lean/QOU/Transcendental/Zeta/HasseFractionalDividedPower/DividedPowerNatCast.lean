@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.HasseConvergence
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 import MathlibExt.HasseDividedPower
 import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
