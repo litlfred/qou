@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - second-row-readout
 created_at: 2026-12-11T19:30:00Z
-updated_at: 2026-12-11T19:30:00Z
+updated_at: 2026-12-11T19:55:00Z
 ---
 
 Owner's tap 2026-12-11 19:27Z ("PR + flag block for review").
@@ -29,3 +29,9 @@ propose wording on a card. No fitting; no choice of ordering or normalisation by
 
 Refs: PR for the producer (stacked on litlfred/qou#13572); result table
 /mnt/project-files/beta-decay-second-row-2026-12-11/result.md.
+
+## Finding 2026-12-11 19:55Z (probe computations/probes/qvalue_per_crossing_breakdown_probe.py, branch claude/qvalue-per-crossing-probe-2026-12-11)
+Δln P ≈ ln q·(Z − N + 1) at leading order: proton strands give ≈ ln q each, the converting strand
+(T_nn^(N−1) → T_mix^(N−1)) gives ≈ (N−1)·ln((1+q⁻²)/2), plus a parity term from T_mix² = ((q+q⁻¹)/2)²·I
+that can flip the sign of the converting strand's V. So Q_bare ≈ |Z − N + 1|·ℏ_q·m_e/3 is a cancellation of
+two large terms; |·| hides that ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi totals are negative. The readout change moves only the converting strand.
