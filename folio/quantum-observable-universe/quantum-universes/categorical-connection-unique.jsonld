@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Uniqueness of categorical connections (up to gauge)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-connection-exists-braided"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-connection-unique"
