@@ -189,8 +189,6 @@ export default chapter({
       blocks: [
         "intro-archimedean-hartree-crystal",
         "bring-hyperbolic-knot-bloch-decomposition",
-        "type-b-folded-crystal-combinatorics",
-        "type-b-folded-crystal-combinatorics-proof",
       ],
     }),
     section({
