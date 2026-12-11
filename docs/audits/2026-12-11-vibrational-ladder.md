@@ -87,3 +87,10 @@ R14 (preregistered; UBER shape, QOU D, Wang k and r_e): Sutherland Delta = 2.037
 - R14b Rydberg form: 1.867 (+6.8 %) PASS.
 Two forms, one passes: neither is adopted (no choice by miss). Information only: the measured H2 Delta is 2.078, so the
 derived scale Delta (QOU depth with Wang curvature and length) is within 2 %; the remaining spread is the shape family.
+
+## Addendum G: R15, braid-fixed shape (preregistered)
+The twist ladder's exactly quadratic spectrum (Lean, PR 13600) fixes the Morse family; scale Delta = 2.037 from R14 (QOU depth, Wang k and r_e).
+- omega_e x_e/B_e H2: 2.037 vs 1.994 (−2.1 %) PASS (contaminated: Delta and the target were known; Morse justification predates).
+- x = omega_e x_e/omega_e: H2 0.02895 vs 0.02757 (−4.8 %), D2 0.02048 vs 0.01984 (−3.1 %), HD 0.02508 vs 0.02404 (−4.2 %), all PASS; not computed before the file.
+- Twist-ladder depth n = 32.5 for H2 (from x = 1/(n+2)); not an integer, so n is a scale readout, not yet a strand count.
+Status: Selected (Morse identification; Wang curve is standard QM on QOU a0, E_h; QOU depth Conditional). Nothing wired.
