@@ -187,17 +187,46 @@ section AxialClassical
 
 open QOU.StandardModel
 
-/-- **Classical limit `g_A⁽⁰⁾(1) = 5/4`.** The reflection-block depletion `1 − [2]_q⁻²` is `3/4` at
-`q = 1`, so the SU(6) value `5/3` is depleted to `5/4`. -/
-theorem gAZero_one {F : Type*} [Field F] [CharZero F] : gAZero (1 : Fˣ) = 5 / 4 := by
-  unfold gAZero qTwoUnit
-  norm_num
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem inverse_eq_of_mul_eq_one {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) :
+    Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
-/-- At `q = 1` the Cabibbo weights are `|V_ud|² = 1`, `|V_us|² = 0`: no mixing classically. -/
-theorem cabibbo_one {F : Type*} [Field F] [CharZero F] :
-    vUdSq (1 : Fˣ) = 1 ∧ vUsSq (1 : Fˣ) = 0 := by
+/-- **Classical limit `g_A⁽⁰⁾(1) = 5/4`.** The reflection-block depletion `1 − [2]_q⁻²` is `3/4` at
+`q = 1`, so the SU(6) value `5/3` is depleted to `5/4`. Stated over every commutative ring in
+which `2` and `3` are units (automatic over a field of characteristic zero). -/
+theorem gAZero_one {R : Type*} [CommRing R] (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
+    gAZero (1 : Rˣ) = 5 * Ring.inverse 4 := by
+  unfold gAZero qTwoUnit
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have h4 : ∀ x : R, x = 4 → Ring.inverse x = Ring.inverse 2 * Ring.inverse 2 := by
+    intro x hx
+    apply inverse_eq_of_mul_eq_one
+    rw [hx]
+    linear_combination (2 * Ring.inverse (2 : R) + 1) * e2
+  simp only [Units.val_one, inv_one]
+  rw [h4 ((1 + 1) ^ 2) (by norm_num), h4 4 rfl]
+  linear_combination (-5 * (2 * Ring.inverse 2 + 1) *
+      (3 * Ring.inverse 2 ^ 2 * Ring.inverse 3 - Ring.inverse 2 ^ 2 + Ring.inverse 3)) * e2 +
+    (20 * Ring.inverse 2 ^ 4) * e3
+
+/-- At `q = 1` the Cabibbo weights are `|V_ud|² = 1`, `|V_us|² = 0`: no mixing classically.
+Stated over every commutative ring in which `2` is a unit. -/
+theorem cabibbo_one {R : Type*} [CommRing R] (h2 : IsUnit (2 : R)) :
+    vUdSq (1 : Rˣ) = 1 ∧ vUsSq (1 : Rˣ) = 0 := by
   unfold vUdSq vUsSq qTwoUnit hSkeinUnit cabibboCayleyDen
-  norm_num
+  have h4 : IsUnit ((4 : R)) := by
+    have : (4 : R) = 2 * 2 := by norm_num
+    rw [this]; exact h2.mul h2
+  simp only [Units.val_one, inv_one, sub_self]
+  refine ⟨?_, by ring⟩
+  have e : (1 + 1 : R) ^ 2 + 4 * 0 ^ 2 = 4 := by norm_num
+  have e' : (1 + 1 : R) ^ 2 = 4 := by norm_num
+  rw [e, e']
+  exact Ring.mul_inverse_cancel _ h4
 
 end AxialClassical
 
