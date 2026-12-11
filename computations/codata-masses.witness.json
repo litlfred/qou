@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T18:00:41.165333+00:00",
-  "commitSha": "d9481767a920abe26924edf74d797812567da13c",
+  "computedAt": "2026-12-10T19:36:17.991670+00:00",
+  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
   "assertions": [
     {
       "name": "m_e_in_codata_2022_window",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "codata-masses",
   "scriptFile": "codata_masses.py",
-  "scriptHash": "66c7f3ba56e1",
-  "scriptCommitSha": "2647078c6ae559cf2e381f5233381164a46f0ad9",
+  "scriptHash": "1385509af386",
+  "scriptCommitSha": "ef295ba724e0bd3fafdf93709b938dabc69f5c91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,9 +41,11 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
