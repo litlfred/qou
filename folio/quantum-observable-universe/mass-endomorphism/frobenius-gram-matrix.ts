@@ -51,7 +51,6 @@ export default proposition({
   },
   authorNotes: [
     { kind: "note", date: "2026-12-11", body: "Statement narrowed to what the Lean proves (owner standing rule 2026-12-11, rule 4: keep the proved part). lean.ref repointed from the unresolved TwistedFrobeniusHopf.frobenius_gram_matrix to QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix, which proves, over any commutative ring: the 36 entries from the normal-form product and the trace (gram_eq_stated), symmetry, the determinant for all z, h (gram_det) and in q (gram_det_q), and, at (q²+1)z = q³ with q a unit, the antisymmetriser kernel vector, det G = 0 and the cleared leading 5×5 minor (leadingMinor_det); leadingMinor_det_neg gives its sign over an ordered ring. The rank consequence, the characteristic polynomials, the spectra and signatures and the decimal spectrum moved to rem:frobenius-gram-matrix-spectra." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration frobenius_gram_matrix proves only that the $(0,0)$ entry of the displayed matrix, defined entrywise, is $1$, and the file proves the matrix symmetric; that its entries equal $\\mathrm{tr}_M(b_i b_j)$ on the normal-form basis of $H_3(q)$ is not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): measured $2.89\\times10^{-51}$ at 50 dps ([`GramSignature.lean`](../lean/QOU/QBeta/GramSignature.lean))" },
     {
       kind: "refined-framing",

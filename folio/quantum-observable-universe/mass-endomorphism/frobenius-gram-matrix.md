@@ -17,12 +17,12 @@ $$
 $$
 
 *where, substituting $e = hz^2 + z$ into each reduced basis product:*
-- $g_{15} = h\,e + z^2 = (h^2 + 1)z^2 + hz$ (from $\sigma_0 \cdot e^- = he^- + L_-$ and $\sigma_1 \cdot e^- = L_+ L_+ = he^- + L_+$)
+- $g_{15} = h\,e + z^2 = (h^2 + 1)z^2 + hz$ (from $\sigma_0 \cdot e^- = he^- + L_-$ and $\sigma_1 \cdot e^- = L_- L_- = he^- + L_+$)
 - $g_{34} = h\,e + hz + 1 = (hz + 1)^2$ (from $L_+ \cdot L_- = he^- + h\sigma_0 + 1$)
 - $g_{35} = h^2 e + 2hz^2 + z = (h^3 + 2h)z^2 + (h^2 + 1)z$ (from $L_+ \cdot e^- = h^2e^- + hL_+ + hL_- + \sigma_1$)
 - $g_{55} = (h^3+h)e + 2h^2z^2 + 2hz + 1 = (h^4 + 3h^2)z^2 + (h^3 + 3h)z + 1$ (from $e^- \cdot e^- = (h^3+h)e^- + h^2L_+ + h^2L_- + h\sigma_1 + h\sigma_0 + 1$)
 
-*The matrix is **symmetric** ($G_{ij} = G_{ji}$, by cyclicity of the
+*The matrix is **symmetric** ($G_{ij} = G_{ji}$, as the displayed entries show; this reflects the cyclicity of the
 Markov trace), and for all $z$ and $h$ its determinant is
 $$
   \det G = -\bigl(z^2 - hz - 1\bigr)^5\,\bigl((h^2+4)z^2 - (h^3+4h)z - 1\bigr),

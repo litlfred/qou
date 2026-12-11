@@ -1,3 +1,5 @@
+Shifting $X$ by the scalar $S \cdot 1$ splits its norm into the norm of the shift plus $S^2$, and positivity of the form does the rest.
+
 **Completing the square.**
 
 Let $X \in H$ satisfy the constraint $\mathrm{tr}_M(X) = S$.  Write the
