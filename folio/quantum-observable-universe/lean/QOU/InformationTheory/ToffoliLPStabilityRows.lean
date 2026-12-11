@@ -27,6 +27,12 @@ value is assumed. With `z = q³/(q² + 1)` and `h = q − q⁻¹` (entered as wi
 * on `(0, 1)` the amplitudes `P₇₇ W_std` and `P₇₆` are strictly positive while row `5` vanishes at
   `q_c`, so row `5` is not a constant multiple of a monomial in them on `[1/2, 9/10]`.
 
+* the cleared tables of `ToffoliAllOrderingsConeAndRadical` are the objects of the statement:
+  `gramConvDCleared q = (q² + 1)² G` (`gramConvDCleared_eq_gramMatrixZH`) and
+  `toffoli8NFCleared k q = q³ · 8t` (`toffoli8NFCleared_eq_toffoli8NF`), so the radical identity and
+  the eight-orderings positivity hold for `G` and `t` themselves
+  (`gramMatrixZH_mul_antisymVec_eq_zero`, `gramMatrixZH_toffoli8NF_pos_of_one_lt`).
+
 The numerical value of `q_c` is not used.
 
 The resolving declaration of the block is `toffoli_lp_stability_statement`, which collects
@@ -66,6 +72,130 @@ theorem allProtonCone_rows_cleared {q qi di : R} (hqi : q * qi = 1)
   · linear_combination (-8*di*q^2*(q^2 + 1)^2*(2*di*q^4 - di*q^3*qi - di*q^2 + 2)) * hqi + (8*q^2*(q - 1)*(q + 1)*(di*q^6 - di*q^2 + q^4 + q^2 + 2)) * hdi
   · linear_combination (-8*di*q*(q^2 + 1)^2*(3*di*q^6 - 3*di*q^5*qi + di*q^4*qi^2 - di*q^4 + di*q^3*qi + di*q^2 + 2*q^2 - q*qi - 1)) * hqi + (8*q*(di*q^10 - di*q^2 + q^8 + q^4 - q^2 + 1)) * hdi
   · linear_combination (-8*(q^2 + 1)^2*(3*di^2*q^8 - 3*di^2*q^7*qi + di^2*q^6*qi^2 - 2*di^2*q^6 + di^2*q^5*qi + di^2*q^4 + 4*di*q^4 - 2*di*q^3*qi - 2*di*q^2 + 1)) * hqi + (8*q^2*(di*q^10 - di*q^8 + di*q^4 - di*q^2 + q^8 + q^4 - 2*q^2 + 2)) * hdi
+
+/-! ### The cleared tables are `(q² + 1)² G` and `8 q³ t`
+
+`gramConvDCleared` and `toffoli8NFCleared` (in `ToffoliAllOrderingsConeAndRadical`) are written out
+as polynomial tables in `q`. The two theorems below identify them with the objects the statement
+is about: the Markov–Gram matrix `G = gramMatrixZH z ħ` at `z = q³/(q² + 1)`, `ħ = q − q⁻¹`, and
+the reduced chain product `8 t = toffoli8NF k₀ k₁ k₂ ħ`, with `q⁻¹` and `(q² + 1)⁻¹` entered as the
+witnesses `qi`, `di`. So every statement proved about the cleared tables is a statement about `G`
+and `t`. -/
+
+/-- **The cleared Gram table is `(q² + 1)² G`.** Entrywise,
+`gramConvDCleared q = (q² + 1)² · gramMatrixZH (q³ di) (q − qi)` whenever `q qi = 1` and
+`(q² + 1) di = 1`. -/
+theorem gramConvDCleared_eq_gramMatrixZH {q qi di : R} (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (i j : Fin 6) :
+    gramConvDCleared q i j = (q ^ 2 + 1) ^ 2 * gramMatrixZH (q ^ 3 * di) (q - qi) i j := by
+  fin_cases i <;> fin_cases j <;> simp only [gramConvDCleared, gramMatrixZH]
+  · ring
+  · linear_combination (-q^3*(q^2 + 1)) * hdi
+  · linear_combination (-q^3*(q^2 + 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (-q^3*(q^2 + 1)) * hdi
+  · linear_combination (q^2*(q^2 + 1)*(di*q^4 + di*q^2 - q^2 + 1)) * hqi + (-q^3*qi*(q - 1)*(q + 1)*(q^2 + 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (-q^3*(q^2 + 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (q^2*(q^2 + 1)*(di*q^4 + di*q^2 - q^2 + 1)) * hqi + (-q^3*qi*(q - 1)*(q + 1)*(q^2 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + 2*di^2*q^8 - 3*di^2*q^7*qi + di^2*q^6 - 2*di^2*q^5*qi + 2*di*q^7*qi + 2*di*q^6 + 2*di*q^5*qi + 4*di*q^4 - 2*di*q^3*qi + 2*di*q^2 - 2*di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + 2*q*qi + 2)) * hqi + (-q^4*qi^2*(q - 1)*(q + 1)*(di*q^6 - di*q^2 + q^4 + q^2 + 2)) * hdi
+  · linear_combination (q*(di^2*q^14*qi^2 + di^2*q^13*qi + di^2*q^12*qi^2 + di^2*q^12 + di^2*q^11*qi + 4*di^2*q^10 - 3*di^2*q^9*qi + di^2*q^8*qi^2 + 5*di^2*q^8 - 5*di^2*q^7*qi + di^2*q^6*qi^2 + 2*di^2*q^6 - 2*di^2*q^5*qi + di*q^10*qi^2 + di*q^9*qi + di*q^8*qi^2 + di*q^8 + di*q^7*qi + 3*di*q^6 - di*q^5*qi + di*q^4*qi^2 + 3*di*q^4 - di*q^3*qi + di*q^2*qi^2 + di*q^2 - q^10*qi^2 - q^9*qi - q^8 - q^6*qi^2 - q^5*qi + q^4*qi^2 - q^4 + q^3*qi - q^2*qi^2 + q^2 - q*qi - 1)) * hqi + (-q^4*qi^3*(di*q^10 - di*q^2 + q^8 + q^4 - q^2 + 1)) * hdi
+  · linear_combination (-q^6*(di*q^2 + di + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + 2*di^2*q^8 - 3*di^2*q^7*qi + di^2*q^6 - 2*di^2*q^5*qi + 2*di*q^7*qi + 2*di*q^6 + 2*di*q^5*qi + 4*di*q^4 - 2*di*q^3*qi + 2*di*q^2 - 2*di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + 2*q*qi + 2)) * hqi + (-q^4*qi^2*(q - 1)*(q + 1)*(di*q^6 - di*q^2 + q^4 + q^2 + 2)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (q*(di^2*q^14*qi^2 + di^2*q^13*qi + di^2*q^12*qi^2 + di^2*q^12 + di^2*q^11*qi + 4*di^2*q^10 - 3*di^2*q^9*qi + di^2*q^8*qi^2 + 5*di^2*q^8 - 5*di^2*q^7*qi + di^2*q^6*qi^2 + 2*di^2*q^6 - 2*di^2*q^5*qi + di*q^10*qi^2 + di*q^9*qi + di*q^8*qi^2 + di*q^8 + di*q^7*qi + 3*di*q^6 - di*q^5*qi + di*q^4*qi^2 + 3*di*q^4 - di*q^3*qi + di*q^2*qi^2 + di*q^2 - q^10*qi^2 - q^9*qi - q^8 - q^6*qi^2 - q^5*qi + q^4*qi^2 - q^4 + q^3*qi - q^2*qi^2 + q^2 - q*qi - 1)) * hqi + (-q^4*qi^3*(di*q^10 - di*q^2 + q^8 + q^4 - q^2 + 1)) * hdi
+  · linear_combination (q^3*(di^2*q^8 + 2*di^2*q^6 + di^2*q^4 + di*q^4 + 2*di*q^2 + di - q^4 - 1)) * hqi + (-q^4*qi*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (q^2*(di^2*q^11*qi + di^2*q^10 + di^2*q^9*qi + 3*di^2*q^8 - di^2*q^7*qi + 3*di^2*q^6 - di^2*q^5*qi + di^2*q^4 + di*q^7*qi + di*q^6 + di*q^5*qi + 2*di*q^4 - di*q^3*qi + di*q^2 - di*q*qi - q^7*qi - q^6 - q^3*qi - q^2 + q*qi + 1)) * hqi + (-q^4*qi^2*(di*q^8 + di*q^2 + q^6 + q^2 - 1)) * hdi
+  · linear_combination (q*(di^2*q^14*qi^2 + di^2*q^13*qi + di^2*q^12*qi^2 + di^2*q^12 + di^2*q^11*qi + 4*di^2*q^10 - 3*di^2*q^9*qi + di^2*q^8*qi^2 + 5*di^2*q^8 - 5*di^2*q^7*qi + di^2*q^6*qi^2 + 2*di^2*q^6 - 2*di^2*q^5*qi + di*q^10*qi^2 + di*q^9*qi + di*q^8*qi^2 + di*q^8 + di*q^7*qi + 3*di*q^6 - di*q^5*qi + di*q^4*qi^2 + 3*di*q^4 - di*q^3*qi + di*q^2*qi^2 + di*q^2 - q^10*qi^2 - q^9*qi - q^8 - q^6*qi^2 - q^5*qi + q^4*qi^2 - q^4 + q^3*qi - q^2*qi^2 + q^2 - q*qi - 1)) * hqi + (-q^4*qi^3*(di*q^10 - di*q^2 + q^8 + q^4 - q^2 + 1)) * hdi
+  · linear_combination (q*(di^2*q^14*qi^2 + di^2*q^13*qi + di^2*q^12*qi^2 + di^2*q^12 + di^2*q^11*qi + 4*di^2*q^10 - 3*di^2*q^9*qi + di^2*q^8*qi^2 + 5*di^2*q^8 - 5*di^2*q^7*qi + di^2*q^6*qi^2 + 2*di^2*q^6 - 2*di^2*q^5*qi + di*q^10*qi^2 + di*q^9*qi + di*q^8*qi^2 + di*q^8 + di*q^7*qi + 3*di*q^6 - di*q^5*qi + di*q^4*qi^2 + 3*di*q^4 - di*q^3*qi + di*q^2*qi^2 + di*q^2 - q^10*qi^2 - q^9*qi - q^8 - q^6*qi^2 - q^5*qi + q^4*qi^2 - q^4 + q^3*qi - q^2*qi^2 + q^2 - q*qi - 1)) * hqi + (-q^4*qi^3*(di*q^10 - di*q^2 + q^8 + q^4 - q^2 + 1)) * hdi
+  · linear_combination (di^2*q^17*qi^3 + di^2*q^16*qi^2 + di^2*q^15*qi^3 + di^2*q^15*qi + di^2*q^14*qi^2 + di^2*q^14 - di^2*q^13*qi^3 + di^2*q^13*qi - di^2*q^12*qi^2 + 5*di^2*q^12 - 2*di^2*q^11*qi^3 - 7*di^2*q^11*qi + 2*di^2*q^10*qi^2 + 7*di^2*q^10 - 2*di^2*q^9*qi^3 - 13*di^2*q^9*qi + 6*di^2*q^8*qi^2 + 3*di^2*q^8 - di^2*q^7*qi^3 - 6*di^2*q^7*qi + 3*di^2*q^6*qi^2 + di*q^13*qi^3 + di*q^12*qi^2 + 2*di*q^11*qi^3 + di*q^11*qi + 2*di*q^10*qi^2 + di*q^10 + di*q^9*qi^3 + 2*di*q^9*qi + di*q^8*qi^2 + 5*di*q^8 - di*q^7*qi^3 - 2*di*q^7*qi + 7*di*q^6 - 2*di*q^5*qi^3 - 6*di*q^5*qi + 3*di*q^4 - di*q^3*qi^3 - 3*di*q^3*qi - q^13*qi^3 - q^12*qi^2 - q^11*qi - q^10 - q^9*qi^3 - q^8*qi^2 + q^7*qi^3 - q^7*qi + q^6*qi^2 - q^6 + q^5*qi + q^4 + q^3*qi^3 + q^2*qi^2 + q*qi + 1) * hqi + (-q^4*qi^4*(q - 1)*(q + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(di*q^6 - di*q^2 + q^4 + 1)) * hdi
+
+/-- **The cleared Toffoli vector is `q³ · 8 t`.** For every ordering `(k₀, k₁, k₂)`,
+`toffoli8NFCleared k₀ k₁ k₂ q = q³ · toffoli8NF k₀ k₁ k₂ (q − qi)` whenever `q qi = 1`. -/
+theorem toffoli8NFCleared_eq_toffoli8NF {q qi : R} (hqi : q * qi = 1) (k0 k1 k2 : Bool)
+    (j : Fin 6) :
+    toffoli8NFCleared k0 k1 k2 q j = q ^ 3 * toffoli8NF k0 k1 k2 (q - qi) j := by
+  cases k0 <;> cases k1 <;> cases k2 <;> fin_cases j <;>
+    simp only [toffoli8NFCleared, toffoli8NF, chain0Scaled, chain1Scaled, crossing2]
+  · linear_combination (-8*(3*q^4 - 3*q^3*qi + q^2*qi^2 - 2*q^2 + q*qi + 1)) * hqi
+  · linear_combination (8*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (8*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (-8*q^2) * hqi
+  · ring
+  · ring
+  · linear_combination (-2*(3*q^4 - 3*q^3*qi + q^2*qi^2 - q^2 + q*qi + 1)) * hqi
+  · linear_combination (2*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (4*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (-4*q^2) * hqi
+  · ring
+  · ring
+  · linear_combination (-2*(3*q^4 - 3*q^3*qi + q^2*qi^2 - q^2 + q*qi + 1)) * hqi
+  · linear_combination (2*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (4*q*(2*q^2 - q*qi - 1)) * hqi
+  · linear_combination (-4*q^2) * hqi
+  · ring
+  · ring
+  · ring
+  · ring
+  · linear_combination (2*q*(2*q^2 - q*qi - 1)) * hqi
+  · ring
+  · ring
+  · ring
+  · linear_combination (-2*(3*q^4 - 3*q^3*qi + q^2*qi^2 + q^2 + q*qi + 1)) * hqi
+  · ring
+  · linear_combination (2*q*(2*q^2 - q*qi - 1)) * hqi
+  · ring
+  · ring
+  · ring
+  · linear_combination (-4*q^2) * hqi
+  · linear_combination (-2*q*(2*q^2 - q*qi - 1)) * hqi
+  · ring
+  · linear_combination (4*q^2) * hqi
+  · ring
+  · ring
+  · linear_combination (-4*q^2) * hqi
+  · linear_combination (-2*q*(2*q^2 - q*qi - 1)) * hqi
+  · ring
+  · linear_combination (4*q^2) * hqi
+  · ring
+  · ring
+  · ring
+  · ring
+  · ring
+  · linear_combination (8*q^2) * hqi
+  · ring
+  · ring
+
+/-- **Item 3 for `G` itself.** `v_rad = antisymVec q = (q³, −q², −q², q, q, −1)` lies in the kernel
+of `G = gramMatrixZH (q³ di) (q − qi)` whenever `q` and `q² + 1` are units. -/
+theorem gramMatrixZH_mul_antisymVec_eq_zero {q qi di : R} (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (i : Fin 6) :
+    (∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * antisymVec q j) = 0 := by
+  have h0 := gramConvDCleared_mul_antisymVec_eq_zero q i
+  simp_rw [gramConvDCleared_eq_gramMatrixZH hqi hdi i, mul_assoc, ← Finset.mul_sum] at h0
+  calc (∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * antisymVec q j)
+      = ((q ^ 2 + 1) * di) ^ 2 *
+          (∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * antisymVec q j) := by
+        rw [hdi]; ring
+    _ = di ^ 2 * ((q ^ 2 + 1) ^ 2 *
+          ∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * antisymVec q j) := by ring
+    _ = 0 := by rw [h0, mul_zero]
 
 end Rows
 
@@ -172,6 +302,27 @@ theorem allProtonCone_signs {q qi di : R} (hq : 0 < q) (hqi : q * qi = 1)
       · exact p3.le
       · exact p4.le
       · exact p5
+
+/-- **Item 4, all eight orderings, for `G` and `t` themselves.** For `q > 1` every component of
+`G t` is strictly positive, in every strand-type ordering: the cleared cone vector of
+`coneConvDCleared_pos_of_one_lt` is `(q² + 1)² q³ · (G · 8t)`, and `(q² + 1)² q³ > 0`. -/
+theorem gramMatrixZH_toffoli8NF_pos_of_one_lt {q qi di : R} (hq : 1 < q) (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (k0 k1 k2 : Bool) (i : Fin 6) :
+    0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * toffoli8NF k0 k1 k2 (q - qi) j := by
+  have hc := coneConvDCleared_pos_of_one_lt hq k0 k1 k2 i
+  simp_rw [gramConvDCleared_eq_gramMatrixZH hqi hdi i,
+    toffoli8NFCleared_eq_toffoli8NF hqi k0 k1 k2] at hc
+  have e : (∑ j : Fin 6, (q ^ 2 + 1) ^ 2 * gramMatrixZH (q ^ 3 * di) (q - qi) i j *
+      (q ^ 3 * toffoli8NF k0 k1 k2 (q - qi) j)) =
+      ((q ^ 2 + 1) ^ 2 * q ^ 3) *
+        ∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i j * toffoli8NF k0 k1 k2 (q - qi) j := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    ring
+  rw [e] at hc
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hd : 0 < (q ^ 2 + 1) ^ 2 * q ^ 3 := by positivity
+  exact pos_of_mul_pos_right hc hd.le
 
 end RowsOrdered
 
@@ -390,6 +541,48 @@ theorem toffoli_lp_stability_at {q : ℝ} (hq : 0 < q) :
     allProtonCone_rows_cleared hqi hdi, ⟨f76, s76⟩, toffoli_zh_curve_relation hqi hdi,
     coneRow5_degree_two_relation hqi hdi hf4⟩
 
+/-- Item 2: `8 P₇₇(1) = 8 · (1/2)`. -/
+theorem toffoli_P77_at_one :
+    diagTransfer8 true true true ((1 : ℝ) ^ 3 * ((1 : ℝ) ^ 2 + 1)⁻¹) (1 - (1 : ℝ)⁻¹) = 8 * (1 / 2) := by
+  have e := diag_77_cleared (R := ℝ) (q := 1) (qi := (1 : ℝ)⁻¹) (di := ((1 : ℝ) ^ 2 + 1)⁻¹)
+    (by norm_num) (by norm_num)
+  generalize diagTransfer8 true true true ((1 : ℝ) ^ 3 * ((1 : ℝ) ^ 2 + 1)⁻¹) (1 - (1 : ℝ)⁻¹)
+    = X at e ⊢
+  norm_num at e ⊢
+  linarith
+
+/-- Item 4: the all-proton normal-form vector is `8 t = 8 (0, 0, 1, ħ, 0, 0)`. -/
+theorem toffoli8NF_allProton (h : ℝ) : toffoli8NF true true true h = ![0, 0, 8, 8 * h, 0, 0] := by
+  funext j
+  fin_cases j <;>
+    simp [toffoli8NF, chain0Scaled, chain1Scaled, crossing2] <;> ring
+
+/-- **The cleared tables are `(q² + 1)² G` and `8 q³ t`, over `ℝ`.** For every `q ≠ 0` (where
+`ħ = q − q⁻¹` is defined): the bridge for the Gram matrix, the bridge for the Toffoli vector, item 3
+(`G · antisymVec q = 0`) for `G` itself, and, for `q > 1`, item 4's positivity of every component of
+`G · 8t` in all eight orderings for `G` and `t` themselves. -/
+theorem toffoli_lp_stability_bridges :
+    (∀ q : ℝ, q ≠ 0 → ∀ i j : Fin 6,
+      gramConvDCleared q i j = (q ^ 2 + 1) ^ 2 * gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j) ∧
+    (∀ q : ℝ, q ≠ 0 → ∀ (k0 k1 k2 : Bool) (j : Fin 6),
+      toffoli8NFCleared k0 k1 k2 q j = q ^ 3 * toffoli8NF k0 k1 k2 (q - q⁻¹) j) ∧
+    (∀ q : ℝ, q ≠ 0 → ∀ i : Fin 6,
+      (∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j * antisymVec q j) = 0) ∧
+    (∀ q : ℝ, 1 < q → ∀ (k0 k1 k2 : Bool) (i : Fin 6),
+      0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j *
+        toffoli8NF k0 k1 k2 (q - q⁻¹) j) := by
+  have hqi : ∀ q : ℝ, q ≠ 0 → q * q⁻¹ = 1 := fun q hq => mul_inv_cancel₀ hq
+  have hdi : ∀ q : ℝ, (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := fun q => mul_inv_cancel₀ (by positivity)
+  refine ⟨fun q hq i j => gramConvDCleared_eq_gramMatrixZH (hqi q hq) (hdi q) i j,
+    fun q hq k0 k1 k2 j => toffoli8NFCleared_eq_toffoli8NF (hqi q hq) k0 k1 k2 j,
+    fun q hq i => gramMatrixZH_mul_antisymVec_eq_zero (hqi q hq) (hdi q) i, ?_⟩
+  intro q hq k0 k1 k2 i
+  exact gramMatrixZH_toffoli8NF_pos_of_one_lt hq (hqi q (lt_trans zero_lt_one hq).ne') (hdi q)
+    k0 k1 k2 i
+
+-- The statement alone (eleven conjuncts, the first with `let`s) needs more than the default
+-- heartbeat budget to elaborate; the proof is term assembly.
+set_option maxHeartbeats 400000 in
 /-- **`prop:toffoli-lp-stability`, complete statement** (resolving declaration). Conjuncts:
 
 1. `toffoli_lp_stability_at` for every `q > 0`, whole (items 1, 3, 4 at each `q`);
@@ -403,6 +596,15 @@ theorem toffoli_lp_stability_at {q : ℝ} (hq : 0 < q) :
    (`allProtonCone_threshold`);
 7. item 4: both parts of `allProtonCone_row5_not_monomial` (the amplitudes `P₇₇ W_std` and `P₇₆` are
    positive on `(0, 1)`, and no `c (P₇₇ W_std)^a P₇₆^b`, `c ≠ 0`, equals row `5` on `[1/2, 9/10]`).
+8. the bridge for the Gram matrix: for every `q ≠ 0`, `gramConvDCleared q = (q² + 1)² G`
+   (`gramConvDCleared_eq_gramMatrixZH`), so the kernel and positivity statements of conjunct 1(a),
+   made about the cleared table, are statements about `G`;
+9. the bridge for the Toffoli vector: for every `q ≠ 0` and every ordering,
+   `toffoli8NFCleared = q³ · 8 t` (`toffoli8NFCleared_eq_toffoli8NF`);
+10. item 3 for `G` itself and for every `q ≠ 0` (where `ħ` is defined): `G · antisymVec q = 0`
+    (`gramMatrixZH_mul_antisymVec_eq_zero`);
+11. item 4 for `G` and `t` themselves: for `q > 1`, every component of `G · 8t` is positive in all
+    eight orderings (`gramMatrixZH_toffoli8NF_pos_of_one_lt`).
 
 The numerical value of `q_c`, the spectrum of `G` and the codimension count are not claimed here
 (they are in `rem:toffoli-lp-stability-spectrum`). -/
@@ -485,19 +687,19 @@ theorem toffoli_lp_stability_statement :
       allProtonConeReal q 5 =
         c * (diagTransfer8 true true true (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) *
           ((q ^ 2 + 1) ^ 2 / (q ^ 4 + 4 * q ^ 2 + 1))) ^ a *
-        offDiagTransfer8 true true false true true true (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) ^ b) := by
-  refine ⟨fun q hq => toffoli_lp_stability_at hq, ?_, ?_, fun z h => coneRow5_allProton_zh z h,
+        offDiagTransfer8 true true false true true true (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) ^ b) ∧
+    (∀ q : ℝ, q ≠ 0 → ∀ i j : Fin 6,
+      gramConvDCleared q i j = (q ^ 2 + 1) ^ 2 * gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j) ∧
+    (∀ q : ℝ, q ≠ 0 → ∀ (k0 k1 k2 : Bool) (j : Fin 6),
+      toffoli8NFCleared k0 k1 k2 q j = q ^ 3 * toffoli8NF k0 k1 k2 (q - q⁻¹) j) ∧
+    (∀ q : ℝ, q ≠ 0 → ∀ i : Fin 6,
+      (∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j * antisymVec q j) = 0) ∧
+    (∀ q : ℝ, 1 < q → ∀ (k0 k1 k2 : Bool) (i : Fin 6),
+      0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j *
+        toffoli8NF k0 k1 k2 (q - q⁻¹) j) := by
+  exact ⟨fun q hq => toffoli_lp_stability_at hq, toffoli_P77_at_one, toffoli8NF_allProton,
+    fun z h => coneRow5_allProton_zh z h,
     fun a b ha hab => coneRow5_numerator_strictMono ha hab, allProtonCone_threshold,
-    allProtonCone_row5_not_monomial⟩
-  · have e := diag_77_cleared (R := ℝ) (q := 1) (qi := (1 : ℝ)⁻¹) (di := ((1 : ℝ) ^ 2 + 1)⁻¹)
-      (by norm_num) (by norm_num)
-    generalize diagTransfer8 true true true ((1 : ℝ) ^ 3 * ((1 : ℝ) ^ 2 + 1)⁻¹) (1 - (1 : ℝ)⁻¹)
-      = X at e ⊢
-    norm_num at e ⊢
-    linarith
-  · intro h
-    funext j
-    fin_cases j <;>
-      simp [toffoli8NF, chain0Scaled, chain1Scaled, crossing2] <;> ring
+    allProtonCone_row5_not_monomial, toffoli_lp_stability_bridges⟩
 
 end QOU.InformationTheory
