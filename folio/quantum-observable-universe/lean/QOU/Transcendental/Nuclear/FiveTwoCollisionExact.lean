@@ -21,10 +21,13 @@ The unit cubic `t³ − 2ct² + (2c+1)t − 1 = 0` is linear in `c`, which gives
 
 a root of `16c⁴ − 48c³ + 28c² + 12c − 31` (dihedral Galois group, field
 `ℚ(√2, √(8√2 − 11))`). Hence `φ₀ = arccos c*`. Nothing numeric is used.
+
+Archimedean step: T2 collision_eq_arccos
+
+The other archimedean statements of this file are one per module in the `FiveTwoCollisionExact/` chain; import `QOU.Transcendental.Nuclear.FiveTwoCollisionExact.PairDiscArccosCollCos` for all of them.
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
-
 open Real
 
 /-- `√(8√2 − 11)`, the one radical beyond `√2` in the collision. -/
@@ -79,10 +82,5 @@ theorem collision_eq_arccos {φ : ℝ} (hφ : φ ∈ Set.Ioo 0 π) (hz : pairDis
     · linarith
     · exact absurd (by linarith : 2 * Real.sqrt 2 - 3 = 0) (two_s_sub_three_ne_zero hs0 hs)
   rw [← hcos, Real.arccos_cos hφ.1.le hφ.2.le]
-
-/-- The collision exists and sits at `arccos c*`. -/
-theorem pairDisc_arccos_collCos : pairDisc (Real.arccos collCos) = 0 := by
-  obtain ⟨c, hc, hcz⟩ := exists_collision
-  rwa [← collision_eq_arccos hc hcz]
 
 end QOU.QBeta.FiveTwoDeformedSaddle
