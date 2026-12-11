@@ -519,11 +519,6 @@
    "pr": "#11573",
    "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
   },
-  "MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean": {
-   "field-tactic": 3,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: ℝ-typed classification of polarised Hodge data by ℝˣ × ℍ (positive definiteness of gmat ⊗ gram, surjectivity of param), so no ring restatement applies; the three jmat identities now close by unit certificates, and the three field_simp calls left normalise quotients by Im τ and by matrix entries ahead of nlinarith/linarith."
-  },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
