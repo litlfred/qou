@@ -12,7 +12,7 @@
   ],
   "label": "conj:nuclear-chamber-graver-enumeration",
   "kind": "conjecture",
-  "title": "Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence",
+  "title": "Graver and Gröbner-fan enumeration of the cluster matrix",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
   ],
