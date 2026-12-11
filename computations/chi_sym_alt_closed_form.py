@@ -55,6 +55,11 @@ import numpy as np
 import sympy as sp
 
 from hecke_characters import partitions_of, dim_q, qfac
+import os as _os_h3a  # noqa: E402
+# Cited producer: build the H_3A seminormal blocks at full mpf precision,
+# not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
+# Must be set before mass_at_3A_proper is imported (it reads the flag once).
+_os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
 from mass_at_3A_proper import _cached_seminormal, atom_braid_word_3A, Q0_PROTON
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 from _precision import fmt, set_compute_dps

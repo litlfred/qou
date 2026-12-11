@@ -1,0 +1,17 @@
+real q0 k=1: B*s = 0.855122042488  1/curl = 0.855122042488
+real q0 k=2: B*s = 0.658781816976  1/curl = 0.658781816976
+real q0 k=3: B*s = 0.457236094926  1/curl = 0.457236094926
+real q0 validate p k=1: max |A^3 mine - engine| = 3.4438e-41
+real q0 validate p k=2: max |A^3 mine - engine| = 8.3226e-41
+real q0 validate n k=1: max |A^3 mine - engine| = 2.2959e-41
+real q0 validate n k=2: max |A^3 mine - engine| = 3.0994e-40
+unitary 3H k=1: tau=1.0 x(split)=0.41366536 x(+Bor)=0.35415406 u3 cum=0.05033368998
+unitary 3H k=2: tau=0.747258 x(split)=0.18910068 x(+Bor)=0.039684104 u3 cum=0.1560752665
+unitary 3H k=3: tau=0.494517 x(split)=0.05749719 x(+Bor)=0.00036866629 u3 cum=0.1839256144
+unitary 3H k=4: tau=0.305653 x(split)=-0.00062701297 x(+Bor)=-0.00013062757 u3 cum=0.1837738636
+unitary 3H k=5: tau=0.180668 x(split)=-0.00020576255 x(+Bor)=-6.3055164e-19 u3 cum=0.1837366868
+unitary 3H k=6: tau=0.103417 x(split)=-0.041702499 x(+Bor)=-1.8654803e-13 u3 cum=0.1793778583
+unitary 3He k=1: tau=1.0 x(split)=0.41325934 x(+Bor)=0.35103563 u3 cum=0.05266353823
+unitary 3He k=2: tau=0.747258 x(split)=0.17180696 x(+Bor)=0.035781517 u3 cum=0.1493915099
+unitary 3He k=3: tau=0.494517 x(split)=0.032167287 x(+Bor)=5.6647285e-5 u3 cum=0.1651439589
+unitary 3He k=4: tau=0.305653 x(split)=-1.7733374e-5 x(+Bor)=-8.5393462e-5 u3 cum=0.1651646399

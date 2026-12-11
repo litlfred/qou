@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0614",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "An erratum found while a paper is ingested into Lean is a pair: the statement as printed, kept with a cited `sorry`, and the corrected statement, proved",
+  "decides": "An erratum found while a paper is ingested into Lean is a pair: the statement as printed, kept with a cited `sorry`, and the corrected statement, proved",
+  "statement": "An erratum found while a paper is ingested into Lean is a pair: the statement as printed, kept with a cited `sorry`, and the corrected statement, proved.",
+  "topics": [
+    "lean",
+    "knowledge-graph",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L751",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L751",
+      "quote": "document process on handling erratum on document ingestintion of lean. should do a \"lean statment as is w/ sorry\" and updatd \"erratum statemetn\" that is sorry free/proved … updates skills/KG"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 751"
+    }
+  ],
+  "summary": "An erratum found while a paper is ingested into Lean is a pair: the statement as printed, kept with a cited `sorry`, and the corrected statement, proved",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L751",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

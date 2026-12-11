@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0772",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`conj:mass-volume-factorization` is retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/`); its three users are re-pointed or state the condition in plain text",
+  "decides": "`conj:mass-volume-factorization` is retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/`); its three users are re-pointed or state the condition in plain text",
+  "statement": "`conj:mass-volume-factorization` is retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/`); its three users are re-pointed or state the condition in plain text.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire it to fsh-guts",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L80",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L80",
+      "quote": "Retire it to fsh-guts"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12932",
+      "url": "https://github.com/litlfred/qou/pull/12932"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4ti"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-z4ti`; PR #12932"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 80"
+    }
+  ],
+  "summary": "`conj:mass-volume-factorization` is retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/`); its three users are re-pointed or state the condition in plain text",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L80",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12932",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

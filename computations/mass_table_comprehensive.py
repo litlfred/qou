@@ -48,6 +48,15 @@ lines with wall + ETA.
 """
 from __future__ import annotations
 
+import os as _os
+
+# One BLAS thread per process (speed only; set before numpy loads). The shell term's
+# eigen-solves are ~200x200, where OpenBLAS threads only spin: the Dec 11 profile shows
+# 132 CPU-minutes for 34 wall-minutes, and four `prefetch` workers each spawning four
+# BLAS threads oversubscribe the box. Same bits either way (checked on the witness).
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -698,6 +707,23 @@ def main() -> int:
     # bond range lambda_bar_pi/2, Conditional on CrossingStrandBondRangeHypothesis and
     # RadialSpinOrbitReductionHypothesis. hbar^2/m uses the predicted proton mass.
     shell_term = ShellTerm(m_p_pred, q)
+    # Speed only, no value changes (thread "Spread the merged compute speedups", 2026-12-11):
+    # the shell term's eigen-solves were ~92% of a 34-minute run. A first pass computes each
+    # nucleus's strong part and Coulomb once (the loop below reuses them) and hands every
+    # (Z, N, B_pre) the loop will ask for to `ShellTerm.prefetch`, which runs the same
+    # function on the same float inputs in worker processes (QOU_SHELL_WORKERS, default the
+    # CPU count). The witness is byte-identical to the serial run apart from timings.
+    pre_strong: dict[tuple[int, int], tuple] = {}
+    shell_items = []
+    for _name, Z, N in ISOTOPES:
+        if Z + N >= 2:
+            r3d = tet_eval.evaluate(Z, N)
+            E_C = mp.mpf(coulomb_energy_mev(Z, Z + N))
+            budget = tet_eval.strong_contact_budget_mev(Z, N)
+            pre_strong[(Z, N)] = (r3d, E_C, budget)
+            shell_items.append((Z, N, r3d["b_strong_MeV"] - E_C))
+            shell_items.append((Z, N, budget - E_C))
+    shell_term.prefetch(shell_items)
 
     print("=" * 120)
     print("COMPREHENSIVE MASS TABLE — QOU framework at current production tier")
@@ -744,13 +770,13 @@ def main() -> int:
         B_qCLT = mp.mpf(0)
         B_method = "n/a"
         if A >= 2:
-            r3d = tet_eval.evaluate(Z, N)
+            r3d, E_C_pre, budget_pre = pre_strong[(Z, N)]
             # Coulomb: the corpus Coulomb `coulomb_energy.coulomb_energy_mev(Z, A)` (CAL-3 length
             # lambda-bar_pi * A^(1/3), alpha derived from q0, derived shapes for A <= 16, ball above),
             # in place of the evaluator's lattice Casimir-Coulomb, whose unit implies a 21.5 fm
             # nucleon spacing and is about 10x too weak (owner card 2026-12-04, option C;
             # docs/audits/2026-12-04-binding-error-anatomy.md). The old column is kept as B_3d_cas_MeV.
-            E_C_corpus = mp.mpf(coulomb_energy_mev(Z, A))
+            E_C_corpus = E_C_pre  # mp.mpf(coulomb_energy_mev(Z, A)), computed in the first pass
             # Previous production rule (every bond port-capped), kept as a comparison column.
             B_cap_pre = r3d["b_strong_MeV"] - E_C_corpus
             B_cap_rule = B_cap_pre + shell_term.delta_b(Z, N, B_cap_pre)
@@ -758,7 +784,7 @@ def main() -> int:
             # conditional"; reading R-b, bean qou-h1e0). CONDITIONAL on
             # QOU.Nuclear.BondShareIsContactCount (conj:bond-share-is-contact-count, class with no
             # instance): bonds keep the bulk share 1/2 at every contact, cells keep the three-strand cap.
-            B_pred = tet_eval.strong_contact_budget_mev(Z, N) - E_C_corpus
+            B_pred = budget_pre - E_C_corpus  # tet_eval.strong_contact_budget_mev(Z, N), first pass
             # Shell term, depth from this nucleus's own pre-shell binding (never reads itself).
             B_shell = shell_term.delta_b(Z, N, B_pred)
             B_pred = B_pred + B_shell

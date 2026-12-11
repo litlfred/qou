@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0935",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The cited remark on trace monoids becomes a proposition with a Lean core: the prefix order of a trace monoid M(Σ, I), its finite distributive prefix lattices ↓w, the finite-join…",
+  "decides": "The cited remark on trace monoids becomes a proposition with a Lean core: the prefix order of a trace monoid M(Σ, I), its finite distributive prefix lattices ↓w, the finite-join…",
+  "statement": "The cited remark on trace monoids becomes a proposition with a Lean core: the prefix order of a trace monoid M(Σ, I), its finite distributive prefix lattices ↓w, the finite-join coverage J_CF as a Grothendieck topology (pullback stability = distributivity), and the sheaf condition reduced to F(1) = pt plus binary gluing F(u₁∨u₂) ≅ F(u₁) ×_{F(u₁∧u₂)} F(u₂) for all prefixes of a common trace, by induction on the number of pieces (not a single-letter reduction). The comparison-lemma equivalence with presheaves on prime traces is cited, not proved. The braid relation is not imposed; the B₃⁺ hexagon with its N₅ witness goes in the remark; \"spacelike\" is a reading in the remark only.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "site",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Proposition + Lean core (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L972",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L972",
+      "quote": "Proposition + Lean core (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13396",
+      "url": "https://github.com/litlfred/qou/pull/13396"
+    },
+    {
+      "kind": "file",
+      "ref": "prop:trace-prefix-causal-site, rem:trace-monoid-braid-words, `QOU/PreTranscription/T0PrefixCausalSite.lean` (draft PR stacked on #13396)"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 972"
+    }
+  ],
+  "summary": "The cited remark on trace monoids becomes a proposition with a Lean core: the prefix order of a trace monoid M(Σ, I), its finite distributive prefix lattices ↓w, the finite-join…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L972",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13396",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

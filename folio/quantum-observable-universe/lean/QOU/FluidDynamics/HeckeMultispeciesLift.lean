@@ -1,9 +1,9 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
@@ -31,32 +31,33 @@ and `(lo, hi) → (hi, lo)` with probability `q⁻²` (the stochastic normalisat
 
 Nothing here selects a value of `ν_q`; no number is fitted.
 
-Base ring (§7c): every statement holds over any field `K`. No `ℝ`.
+Base ring (§7c): every statement holds over any commutative ring `K`, with `q⁻¹ = Ring.inverse q`
+(`tick3_quadratic` needs `q` a unit). No `ℝ`.
 -/
 
 namespace QOU.FluidDynamics.HeckeMultispeciesLift
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- One-species stochastic bond tick (basis `00, 01, 10, 11`). -/
 noncomputable def tick2 (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![1, 0, 0, 0;
-     0, 1 - q⁻¹ ^ 2, 1, 0;
-     0, q⁻¹ ^ 2, 0, 0;
+     0, 1 - Ring.inverse q ^ 2, 1, 0;
+     0, Ring.inverse q ^ 2, 0, 0;
      0, 0, 0, 1]
 
 /-- Two-species (three local states) stochastic bond tick. -/
 noncomputable def tick3 (q : K) : Matrix (Fin 9) (Fin 9) K :=
   !![1, 0, 0, 0, 0, 0, 0, 0, 0;
-     0, 1 - q⁻¹ ^ 2, 0, 1, 0, 0, 0, 0, 0;
-     0, 0, 1 - q⁻¹ ^ 2, 0, 0, 0, 1, 0, 0;
-     0, q⁻¹ ^ 2, 0, 0, 0, 0, 0, 0, 0;
+     0, 1 - Ring.inverse q ^ 2, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 1 - Ring.inverse q ^ 2, 0, 0, 0, 1, 0, 0;
+     0, Ring.inverse q ^ 2, 0, 0, 0, 0, 0, 0, 0;
      0, 0, 0, 0, 1, 0, 0, 0, 0;
-     0, 0, 0, 0, 0, 1 - q⁻¹ ^ 2, 0, 1, 0;
-     0, 0, q⁻¹ ^ 2, 0, 0, 0, 0, 0, 0;
-     0, 0, 0, 0, 0, q⁻¹ ^ 2, 0, 0, 0;
+     0, 0, 0, 0, 0, 1 - Ring.inverse q ^ 2, 0, 1, 0;
+     0, 0, Ring.inverse q ^ 2, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, Ring.inverse q ^ 2, 0, 0, 0;
      0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 /-- The site swap `ab ↦ ba` on three local states. -/
@@ -86,17 +87,25 @@ def lump2 : Matrix (Fin 4) (Fin 9) K :=
      0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 set_option maxHeartbeats 4000000 in
-theorem tick3_quadratic {q : K} (hq : q ≠ 0) :
-    (q • tick3 q) * (q • tick3 q) = (q - q⁻¹) • (q • tick3 q) + 1 := by
+theorem tick3_quadratic {q : K} (hq : IsUnit q) :
+    (q • tick3 q) * (q • tick3 q) = (q - Ring.inverse q) • (q • tick3 q) + 1 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [tick3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    first | (field_simp; done) | (field_simp; simp; done) | (field_simp; ring)
+    generalize Ring.inverse q = qi at h ⊢ <;>
+    first
+      | ring1
+      | linear_combination (norm := ring1) h
+      | linear_combination (norm := ring1) (q * qi ^ 3 + 1) * h
+      | linear_combination (norm := ring1) (-(q * qi)) * h
+      | linear_combination (norm := ring1) (-(q * qi ^ 3)) * h
+      | linear_combination (norm := ring1) (q * qi + 1) * h
 
 set_option maxHeartbeats 4000000 in
 theorem tick3_symmetrised (q : K) :
-    tick3 q + swap3 * tick3 q * swap3 = (1 - q⁻¹ ^ 2) • (1 : Matrix (Fin 9) (Fin 9) K)
-      + (1 + q⁻¹ ^ 2) • swap3 := by
+    tick3 q + swap3 * tick3 q * swap3 = (1 - Ring.inverse q ^ 2) • (1 : Matrix (Fin 9) (Fin 9) K)
+      + (1 + Ring.inverse q ^ 2) • swap3 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [tick3, swap3] <;> ring
