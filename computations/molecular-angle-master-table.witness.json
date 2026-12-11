@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T12:21:34.216824+00:00",
-  "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+  "computedAt": "2026-12-11T15:18:15.978495+00:00",
+  "commitSha": "00918276d92f0137a3ecefcb86853196ff2593cf",
   "assertions": [
     {
       "name": "all second-row angles (sp/sp²/sp³, single+double bonds) within 1°",
@@ -40,6 +40,13 @@
       "source": "analytic Riemannian Hessian on (S^2)^N, mp.eigsy"
     },
     {
+      "name": "(C) every symmetric point carries a rank-one global-minimum certificate (proof of global minimality)",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "global_certificate: v_i > 0, |sum v_i p_i| < 1e-90, w_i w_j/(e^3 v_i v_j) = mu to 1e-90; Lean QOU.Molecular.pairEnergy_global_min"
+    },
+    {
       "name": "(B, EXPLORATORY) coarse search finds no configuration below the symmetric point",
       "computed": true,
       "expected": true,
@@ -48,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14611,
+  "durationMs": 13338,
   "computation": "molecular-angle-master-table",
   "scriptFile": "molecular_angle_master_table.py",
-  "scriptHash": "2d5c6b6e9b70",
-  "scriptCommitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+  "scriptHash": "9fc357101031",
+  "scriptCommitSha": "00918276d92f0137a3ecefcb86853196ff2593cf",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 80,
@@ -61,7 +68,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -76,7 +83,7 @@
     ],
     "reproduce": "python3 -u computations/molecular_angle_master_table.py"
   },
-  "description": "Master molecular bond-angle table. One rule: symmetric-block domain weight = q^ℓ (single σ→q, double σ²→q², lone e⁻→q³). Per-molecule inputs: AX_nE_m domain counts + hybridisation base. Angles are roots of closed-form roots of explicit cubics over Q(q) (real Cardano; stated in data.equations), evaluated with mpmath at 100 dps and serialized at 80 significant digits; no float64, no random optimiser. The symmetric points are checked as local minima of the full unreduced problem by an 80-dps Hessian (positive definite modulo rotations) and, exploratorily, by a deterministic coarse search. No angle fitted.",
+  "description": "Master molecular bond-angle table. One rule: symmetric-block domain weight = q^ℓ (single σ→q, double σ²→q², lone e⁻→q³). Per-molecule inputs: AX_nE_m domain counts + hybridisation base. Angles are roots of closed-form roots of explicit cubics over Q(q) (real Cardano; stated in data.equations), evaluated with mpmath at 100 dps and serialized at 80 significant digits; no float64, no random optimiser. The symmetric points are checked as local minima of the full unreduced problem by an 80-dps Hessian (positive definite modulo rotations) and, exploratorily, by a deterministic coarse search. Global minimality is proved by a rank-one Gram certificate (part C). No angle fitted.",
   "contentBlock": "prop:symmetric-block-domain-weight",
   "parameters": {
     "q": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
@@ -335,7 +342,57 @@
           "passed": true
         }
       },
-      "statement": "Each symmetric stationary point is a critical point of the full unreduced energy on (S^2)^N with Hessian positive definite modulo the 3 rotations (80-dps, part A): a strict local minimum up to rotation. Global minimality is supported, not proved, by the exploratory deterministic coarse search (part B)."
+      "C_global_certificate_PROOF": {
+        "CH4": {
+          "passed": true,
+          "v": [
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "mu": "0.28292811084865592858574392523441955271062190522245565263318048342561424493969849",
+          "balance_max_abs": "0.0",
+          "ratio_relative_spread": "0.0"
+        },
+        "NH3": {
+          "passed": true,
+          "v": [
+            "1.1215023511624296528009112062096453604169769492141372238616876491645759364492231",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "mu": "0.29717465595616691017089383693924192265150902799530453868741076847522405264655464",
+          "balance_max_abs": "1.4287e-101",
+          "ratio_relative_spread": "1.2019e-101"
+        },
+        "H2O": {
+          "passed": true,
+          "v": [
+            "0.54195393139035538070979982760775367871824619036911589681722819320977232235867714",
+            "0.54195393139035538070979982760775367871824619036911589681722819320977232235867714",
+            "0.61070187803355040010419177662405703913709248962805902745458968051729048625333036",
+            "0.61070187803355040010419177662405703913709248962805902745458968051729048625333036"
+          ],
+          "mu": "1.0560105536994894141592173891752505770605155397041965915258767492412317672842457",
+          "balance_max_abs": "0.0",
+          "ratio_relative_spread": "6.7648e-101"
+        },
+        "C2H4": {
+          "passed": true,
+          "v": [
+            "1.0415396670794255181792058584623395739739264790098418667544418473938592716282694",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "mu": "0.24752995067047757833892127897865570867398985151355782402193075605731178858356360",
+          "balance_max_abs": "1.4287e-101",
+          "ratio_relative_spread": "1.443e-101"
+        }
+      },
+      "C_method": "Rank-one Gram certificate: mu >= 0, v with sum v_i p_i = 0 and w_i w_j / |p_i - p_j|^3 = mu v_i v_j (i != j). The identity 2E(p) - 2E(p0) = sum_{i!=j} w_i w_j (d-e)^2 (d+2e)/(2 d e^3) + mu |sum v_i p_i|^2 proves p0 is the global minimum over all collision-free unit-vector configurations, unique up to isometry. Lean: folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.lean (QOU.Molecular.pairEnergy_global_min, QOU.Molecular.pairEnergy_eq_imp_dist_eq).",
+      "statement": "Each symmetric stationary point is the GLOBAL minimum of the full energy on (S^2)^N (indeed on any sphere), unique up to isometry: PROVED by the rank-one Gram certificate (part C, Lean theorem + 100-dps check of the closed-form certificate). Part A (80-dps Hessian, strict local minimum mod rotations) and part B (exploratory coarse search) are consistent cross-checks."
     }
   },
   "q0Anchor": "proton",
