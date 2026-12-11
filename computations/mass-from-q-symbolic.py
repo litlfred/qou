@@ -30,8 +30,12 @@ Transfer matrix:
     T(c,d) = [[c·HA + d,  c],
               [c,          d]]     where HA = q - q⁻¹
 
-Markov-traced volume at generator σ_i:
-    V̂_i = z·M[0,0] + M[1,0]      where z = 1/(√q + 1/√q)
+Markov-traced volume at generator σ_i (second-row readout,
+prop:skein-polynomial-transfer-matrix; owner ruling 2026-12-11):
+    X_i = a_i σ_i + b_i with (a_i, b_i) = (M[1,0], M[1,1])
+    V̂_i = z·M[1,0] + M[1,1]      where z = q³/(q²+1)  (convention D)
+    Single crossing: V̂(pp) = z, V̂(nn) = z − HA = 1/(q(q²+1)),
+    V̂(mix) = z − HA/2.  These are the Markov traces of σ, σ⁻¹, ½(σ+σ⁻¹).
 
 Skein polynomial (used in Q-value spectral decomposition):
     P_N(q) = ∏_i V̂_i(q)
@@ -99,7 +103,7 @@ q_half_inv = 1 / sqrt(q)
 hbar_q = 1 - q_inv                          # ℏ_q = 1 - q⁻¹
 HA = q - q_inv                              # Hecke amplitude
 s = q_half - q_half_inv                     # Skein amplitude
-z = 1 / (q_half + q_half_inv)              # Markov parameter
+z = q**3 / (q**2 + 1)                      # Markov parameter, convention D (= markov_z; C excised 2026-08-09)
 E_cross = HA / 2                            # Crossing energy
 
 # Symbolic Vol(4_1) and m_μ/m_e (kept as symbols for display)
@@ -131,8 +135,14 @@ def symbolic_transfer_matrix(c, d):
 
 
 def markov_traced_volume(M):
-    """Markov-traced volume: V̂ = z·M[0,0] + M[1,0]."""
-    return expand(z * M[0, 0] + M[1, 0])
+    """Markov-traced volume, second-row readout: V̂ = z·M[1,0] + M[1,1].
+
+    X_i = a_i σ_i + b_i with (a_i, b_i) the second row of M_i
+    (prop:skein-polynomial-transfer-matrix, Lean SkeinTransfer.chain_readout).
+    The first-column readout z·M[0,0] + M[1,0] used before 2026-12-11 counted
+    one crossing too many (owner ruling 2026-12-11).
+    """
+    return expand(z * M[1, 0] + M[1, 1])
 
 
 # Crossing coefficients for quark types (u = proton-like, d = neutron-like)
@@ -157,7 +167,7 @@ def build_generator_volume(i, ordering):
 
     For A quarks, generator σ_i interacts quark i with quarks i+1, ..., A-1.
     The transfer matrix at σ_i is M_i = ∏_{j=i+1}^{A-1} T(c_{ij}, d_{ij}).
-    The traced volume is V̂_i = z·M_i[0,0] + M_i[1,0].
+    The traced volume is V̂_i = z·M_i[1,0] + M_i[1,1] (second row).
     """
     A = len(ordering)
     M = sp.eye(2)
