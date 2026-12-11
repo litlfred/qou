@@ -20,13 +20,14 @@ section Spectral
 
 variable {F : Type*} [Field F] [Fintype F]
 
+variable (F) in
 /-- **Hasse–Davenport product formula (cited theorem, Mathlib gap).** For `ρ` of exact order
 `n` and `χ` with `χ ρ^j ≠ 1` for all `j < n`:
 `∏_{j<n} g(χ ρ^j) = χ(n)^{-n} · g(χ^n) · ∏_{1 ≤ j < n} g(ρ^j)`
 (Mathlib's Gauss sum of the trivial character is `g(1) = -1` for primitive `ψ`; the classical
 statement has a factor `-1` and includes `j = 0` on the right, and the two cancel). Hasse–Davenport (1934). The spectral dual of Gauss's
 multiplication formula for `Γ`. -/
-def HasseDavenportProduct (F : Type*) [Field F] [Fintype F] : Prop :=
+def HasseDavenportProduct : Prop :=
   ∀ (n : ℕ) (ρ χ : MulChar F ℂ) (ψ : AddChar F ℂ), 0 < n → orderOf ρ = n → ψ.IsPrimitive →
     (∀ j < n, χ * ρ ^ j ≠ 1) →
     ∏ j ∈ Finset.range n, gaussSum (χ * ρ ^ j) ψ =
@@ -36,7 +37,7 @@ def HasseDavenportProduct (F : Type*) [Field F] [Fintype F] : Prop :=
 spectral twin of Legendre's duplication formula: `g(χ) g(χρ) = χ(2)^{-2} g(χ²) g(ρ)` for the
 quadratic character `ρ`. Proved in `MathlibExt.HasseDavenportTwo` over any domain; here over
 `ℂ`. -/
-theorem hasseDavenportProduct_two {F : Type*} [Field F] [Fintype F] (ρ χ : MulChar F ℂ)
+theorem hasseDavenportProduct_two (ρ χ : MulChar F ℂ)
     (ψ : AddChar F ℂ) (hρ : orderOf ρ = 2) (hψ : ψ.IsPrimitive) (h : ∀ j < 2, χ * ρ ^ j ≠ 1) :
     ∏ j ∈ Finset.range 2, gaussSum (χ * ρ ^ j) ψ =
       (χ⁻¹ ((2 : ℕ) : F)) ^ 2 * gaussSum (χ ^ 2) ψ * ∏ j ∈ Finset.Ico 1 2, gaussSum (ρ ^ j) ψ := by
@@ -50,7 +51,7 @@ theorem hasseDavenportProduct_two {F : Type*} [Field F] [Fintype F] (ρ χ : Mul
   norm_num
 
 /-- **Hasse–Davenport, order one (trivial).** -/
-theorem hasseDavenportProduct_one {F : Type*} [Field F] [Fintype F] (ρ χ : MulChar F ℂ)
+theorem hasseDavenportProduct_one (ρ χ : MulChar F ℂ)
     (ψ : AddChar F ℂ) :
     ∏ j ∈ Finset.range 1, gaussSum (χ * ρ ^ j) ψ =
       (χ⁻¹ ((1 : ℕ) : F)) ^ 1 * gaussSum (χ ^ 1) ψ * ∏ j ∈ Finset.Ico 1 1, gaussSum (ρ ^ j) ψ := by
@@ -58,7 +59,7 @@ theorem hasseDavenportProduct_one {F : Type*} [Field F] [Fintype F] (ρ χ : Mul
 
 /-- **Reduction to orders `n ≥ 3`.** Since the cases `n = 1, 2` are proved, the named
 `HasseDavenportProduct` follows from its instances of order at least three. -/
-theorem hasseDavenportProduct_of_three_le {F : Type*} [Field F] [Fintype F]
+theorem hasseDavenportProduct_of_three_le
     (h : ∀ (n : ℕ) (ρ χ : MulChar F ℂ) (ψ : AddChar F ℂ), 3 ≤ n → orderOf ρ = n →
       ψ.IsPrimitive → (∀ j < n, χ * ρ ^ j ≠ 1) →
       ∏ j ∈ Finset.range n, gaussSum (χ * ρ ^ j) ψ =

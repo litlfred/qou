@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chiral-holonomy-charge-symmetry",
   lean: {
-    ref: "qou:QOU.Nuclear.ChiralHolonomyChargeSymmetry.charge_symmetry_three_strands",
+    ref: "qou:QOU.Nuclear.ChiralHolonomyChargeSymmetryBlock.chiral_holonomy_charge_symmetry",
   },
   title: "Braid holonomy of either handedness is charge symmetric",
   uses: [

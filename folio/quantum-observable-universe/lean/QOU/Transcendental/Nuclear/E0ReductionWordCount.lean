@@ -12,50 +12,11 @@ import QOU.Core.E0ReductionWordCount
 The algebraic part of this module lives in `QOU.Core.E0ReductionWordCount` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `cq_eq_tsum` (kept with it, because their statements or proofs are analytic or use it: `E0_ratio_eq_cq_sub`, `one_sub_hbar_sq`, `idealPowers_factor_eq_tower_iff`, `t_bounds`, `E0_ratio_eq_tsum`, `E0_ratio_eq_free_sub_nf`, `leadingIdealPowers_sum`, `free_two_gen_diverges`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `cq_eq_tsum` (kept with it, because their statements or proofs are analytic or use it: `t_bounds`, `E0_ratio_eq_tsum`, `E0_ratio_eq_free_sub_nf`, `leadingIdealPowers_sum`, `free_two_gen_diverges`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 cq_eq_tsum
 -/
 namespace QOU.QBeta.E0Words
-
-section Generic
-
-variable {R : Type*} [Field R]
-
-/-- `E₀/m_e = 1/(q(q-1))` equals `c_q − q⁻¹ = 1/(q-1) − 1/q`, over any field. -/
-theorem E0_ratio_eq_cq_sub (q : R) (hq0 : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    1 / (q * (q - 1)) = 1 / (q - 1) - 1 / q := by
-  field_simp
-  ring
-
-/-- The two-term tower factor is also a rational identity: with `ℏ_q = 1 - 1/q`,
-`1 - ℏ_q² = (2q - 1)/q²`. -/
-theorem one_sub_hbar_sq (q : R) (hq0 : q ≠ 0) :
-    1 - (1 - 1 / q) ^ 2 = (2 * q - 1) / q ^ 2 := by
-  field_simp
-  ring
-
-/-- **The ideal-powers grading reproduces the tower factor only at `q = 2`.**
-`1/(1 - q⁻²) = 1/(1 - ℏ_q²)` iff `q⁻² = ℏ_q² = (1 - q⁻¹)²`, and over any field
-that holds iff `q = 2` (the branch `q⁻¹ = -(1 - q⁻¹)` would
-force `0 = 1`). -/
-theorem idealPowers_factor_eq_tower_iff (q : R) (hq0 : q ≠ 0) :
-    (1 / q) ^ 2 = (1 - 1 / q) ^ 2 ↔ q = 2 := by
-  rw [sq_eq_sq_iff_eq_or_eq_neg]
-  constructor
-  · rintro (h | h)
-    · field_simp at h
-      linear_combination -h
-    · exfalso
-      have : (1 : R) = 0 := by linear_combination h
-      exact one_ne_zero this
-  · intro h
-    left
-    subst h
-    field_simp
-    ring
-
-end Generic
 
 section Archimedean
 

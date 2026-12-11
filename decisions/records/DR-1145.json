@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1145",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N41: Merged into N37: the sign of electric charge and the choice of which half of $\\Lambda(\\mathbf 5)$ is matter are one binary convention, because complementation negates every charge",
+  "decides": "Can named choice N41 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N41: Merged into N37: the sign of electric charge and the choice of which half of $\\Lambda(\\mathbf 5)$ is matter are one binary convention, because complementation negates every charge.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L50",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L50"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 46"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 45,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N41]{#named-choice-n41}",
+    "statementCell": "Merged into :refterm[N37]{#named-choice-n37}: the sign of electric charge and the choice of which half of $\\Lambda(\\mathbf 5)$ is matter are one binary convention, because complementation negates every charge.",
+    "restsOnCell": ":refterm[N37]{#named-choice-n37}",
+    "ids": [
+      "N41"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N37.",
+  "summary": "N41: Merged into N37: the sign of electric charge and the choice of which half of $\\Lambda(\\mathbf 5)$ is matter are one binary convention, because complementation negates every charge",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L50",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

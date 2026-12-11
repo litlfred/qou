@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1115",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami shared-core conjecture",
+  "decides": "Can named choice N53 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami shared-core conjecture. It binds at $54$ of the $94$ tabulated fillings, yet removing it leaves every compared median unchanged and moves the mean β⁻ error by $0.27$ keV.",
+  "topics": [
+    "named-choices",
+    "production-nuclear-arm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L20",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L20"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 16"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 15,
+    "groupCell": "",
+    "group": "Production nuclear arm (selected constants)",
+    "idCell": ":defterm[N53]{#named-choice-n53}",
+    "statementCell": "The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It binds at $54$ of the $94$ tabulated fillings, yet removing it leaves every compared median unchanged and moves the mean β⁻ error by $0.27$ keV.",
+    "restsOnCell": ":refterm[N52]{#named-choice-n52}",
+    "ids": [
+      "N53"
+    ],
+    "counted": true,
+    "epic": "qou-nt14",
+    "blockedBy": [
+      "qou-nq52"
+    ]
+  },
+  "context": "Rests on or refers to N52.",
+  "workItem": "qou-nq53",
+  "summary": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami shared-core conjecture",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L20",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq53"
+      }
+    ]
+  }
+}
