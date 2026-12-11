@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:hecke-satisfies-blitvic-hypothesis",
   title:
     "The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT",
-  lean: { ref: "qou:QOU.Observations.hecke_satisfies_blitvic_hypothesis", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Observations.centred_sq_pos_conventionD", validation: "not_checked" },
   uses: [
     "rem:non-commutative-probability-dictionary",
     "thm:jones-markov-trace",
@@ -20,6 +20,7 @@ export default proposition({
   ],
   proofs: ["prf:hecke-satisfies-blitvic-hypothesis"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Owner ruling 2026-12-11 (\"Fix errors + stale (Recommended)\"), after the tie-break review (agent:tiebreak-2026-12-11). lean.ref repointed to `QOU.Observations.centred_sq_pos_conventionD` (HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean): tr(σ̃σ̃) > 0 under convention D, which is the failure of Condition 2(1), the headline. The bundled `hecke_satisfies_blitvic_hypothesis` (moment formulas, third moment, q = 2 value) stays in the same file. The .md now says that obstruction (10) of arXiv:1205.4003, no scalar commutation relation between adjacent generators, is not proved here." },
     {
       kind: "status",
       date: "2026-11-18",

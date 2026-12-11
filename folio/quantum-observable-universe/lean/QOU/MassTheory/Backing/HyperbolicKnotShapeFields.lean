@@ -39,7 +39,8 @@ theorem fig8_cusp {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0) :
   rw [i1, i2, i3, ← inv_pow]
   exact ⟨e, by linear_combination (t ^ 3 * t⁻¹ ^ 3 + t ^ 2 * t⁻¹ ^ 2 + t * t⁻¹ + 1) * e⟩
 
-/-- Edge equations for the four tabulated knots, at every root, plus the `4_1` cusp. -/
+/-- Edge equations for the four tabulated knots, at every root. The `4_1` cusp equations are
+not part of this statement; they are the separate theorem `fig8_cusp` above. -/
 theorem hyperbolic_knot_shape_fields_edges :
     (∀ {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0),
       (GeneratedCertified.Cert41.triangulation ht).SatisfiesEdgeEquations

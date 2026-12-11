@@ -2,7 +2,7 @@ Two kinds of classical mathematics appear in this paper. Results that a derivati
 
 **Hyperbolisation and rigidity.** A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant \cite{thurston1978, mostow1968, prasad1973}. The paper uses this whenever a hyperbolic volume is treated as an invariant of the knot rather than of a chosen geometry, for instance near the exceptional divisor ([approach to the exceptional divisor](#sec:approach-to-exceptional-divisor)) and in the depth-$\omega$ obstruction ([perpetual obstruction](#rem:perpetual-obstruction-depth-omega)).
 
-**Kazhdan–Lusztig theory.** The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \cite{kazhdan-lusztig1979}, are used for the Borromean observable ([Borromean observable](#def:f-bor-borromean-observable)) and in the modular and positivity conjectures ([p-modular Hecke](#conj:on-p-modular-hecke), [Wenzl positivity](#conj:wenzl-positivity-implies-aether-positivity)).
+**Kazhdan–Lusztig theory.** The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \cite{kazhdan-lusztig1979}, are used for the Borromean observable ([Borromean observable](#def:f-bor-borromean-observable)) and in the positivity conjecture ([Wenzl positivity](#conj:wenzl-positivity-implies-aether-positivity)).
 
 **The Littlewood–Richardson rule.** Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \cite{macdonald1995}. The fusion process uses the rule in this form ([fusion process](#def:fusion-process), [double-magic fusion](#rem:diagrammatic-double-magic-lr-fusion-context)).
 

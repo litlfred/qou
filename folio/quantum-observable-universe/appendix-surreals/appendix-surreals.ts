@@ -213,7 +213,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions",
+      title: "Archimedean specialisation: Diophantine birthday and limit-transfer companions",
       label: "sec:surreals-archimedean-speculative",
       blocks: [
         "intro-surreals-archimedean-speculative",
@@ -222,8 +222,6 @@ export default chapter({
         "diophantine-birthday-trajectory-proof",
         "infinitesimal-frobenius",
         "surreal-limit-transfer",
-        "on-p-modular-hecke",
-        "on-p-modular-hecke-table-data",
       ],
     }),
     section({
