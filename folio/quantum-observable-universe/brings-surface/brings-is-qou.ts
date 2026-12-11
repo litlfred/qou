@@ -6,13 +6,14 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:brings-is-qou",
-  lean: { ref: "qou:BraidKnotOctonion.brings_is_qou",
+  lean: { ref: "qou:QOU.Brings.brings_is_qou",
     validation: "not_checked",
   },
   title: "Bring's surface is a quantum observable universe",
   uses: [
     "def:brings-surface",
     "thm:qu-to-qou",
+    "prop:yekutieli-lifting",
   ],
   proofs: ["prf:brings-is-qou"],
 });

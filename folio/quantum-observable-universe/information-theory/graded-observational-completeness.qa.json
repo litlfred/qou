@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e214748413c7",
+          "ts": "b093703c5e2b",
+          "lean": "09f5b94f92f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:54.401Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.graded_observational_completeness (QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean:831, sorry-free): all four clauses (outer observer exact decidability vs Lawvere/qGameOfLife counter-intent diagonal obstruction, counting-ring antitone indistinguishability & unique coherent guarded jet fixed point, boolJetTower frontier alternation degree-0 obstruction, and graded Godel soundness/completeness + conservative pullback + order-(N+1) consistency reflection)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:54.401Z"
+}

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace"
+  ],
   "cites": [
     "references/kashiwara1991",
     "references/lecouvey2007"

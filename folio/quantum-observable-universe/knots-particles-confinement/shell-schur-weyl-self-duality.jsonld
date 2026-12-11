@@ -32,7 +32,7 @@
     "quantum-group",
     "sigma-shell"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.fixed_iff_coeff_symm",
+  "leanRef": "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.shell_schur_weyl_self_duality",
   "text": "shell-schur-weyl-self-duality.md",
   "leanSource": "shell-schur-weyl-self-duality.lean",
   "provenance": "authored"

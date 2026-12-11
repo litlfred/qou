@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "32756a09e337",
+          "ts": "971f62aa32ac",
+          "lean": "35cd2b6b550d",
+          "lean_statement": "336c9b4bd80a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:11:46.543Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem proves all three italic parts over any CommRing: Laurent CT kills Euler derivatives and gives C(2n,n) and C_n (new), the (n+1)C_n and step identities; the three power-series inversions, the linear automorphism, (1-4X)A^2 f = f and tautochrone uniqueness; and the cycloid s_bot^2 = 8R0 h, cleared curvature radius, s^2+rho^2 = 16R0^2, evolute shift. The X=1/16 analytic series are outside the italic claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:11:46.543Z"
+}

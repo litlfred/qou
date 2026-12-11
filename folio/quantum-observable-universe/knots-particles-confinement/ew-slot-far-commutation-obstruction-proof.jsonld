@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ew-slot-far-commutation-obstruction"
   ],
+  "leanRef": "qou:QOU.ParticleInteractions.su2L_nonabelianness_not_in_slot_subalgebra",
   "text": "ew-slot-far-commutation-obstruction-proof.md",
   "provenance": "authored"
 }

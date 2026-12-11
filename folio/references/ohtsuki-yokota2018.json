@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ohtsuki-yokota2018",
+  "type": "article-journal",
+  "title": "On the asymptotic expansions of the Kashaev invariant of the knots with 6 crossings",
+  "author": [
+    {
+      "family": "Ohtsuki",
+      "given": "Tomotada"
+    },
+    {
+      "family": "Yokota",
+      "given": "Yoshiyuki"
+    }
+  ],
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. Title and journal from T. Ohtsuki's publication list (kurims.kyoto-u.ac.jp/~tomotada/papers.html) and the Cambridge Core record; year 2018 as cited by Chen-Zhu, arXiv 2307.13670 ref. [14]. Volume and pages not verified this session, so omitted. Asymptotic expansion of the Kashaev invariant of 6_1, 6_2, 6_3. Full text not ingested (publisher host not reachable from this session)."
+}

@@ -7,6 +7,7 @@ import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
 
 /-!
 # Inverse-square series as located cuts, with an explicit rate: the archimedean step

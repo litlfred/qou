@@ -5,16 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf",
+  "@id": "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "prop:atomic-mass-gb-nf",
-  "kind": "proposition",
-  "title": "Atomic mass as Markov trace of the Gröbner–Shirshov normal form",
+  "label": "def:atomic-mass-gb-nf",
+  "kind": "definition",
+  "title": "Categorical density $\\rho_K$: atomic mass as Markov trace of the Gröbner–Shirshov normal form",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
     "papers/unital-groebner-bases/blocks/cor-pbw"
   ],
   "cites": [

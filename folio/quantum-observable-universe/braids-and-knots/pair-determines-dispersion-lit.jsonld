@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/tbl-braid-operation-dispersion-table-data",
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference",
+    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
     "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",

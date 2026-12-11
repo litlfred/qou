@@ -1020,6 +1020,51 @@
         "severity": "critical",
         "evidence": "The ref is a `def … : Prop` that is never asserted. Arithmetic error: tr(R − ½tr(R)·id_A) = tr(R)(1 − dim A/2), not ½tr(R), so the \"contracted Bianchi\" claim is false for dim A ≠ 1. The gauge equation's derivation is \"a standard computation\", asserted.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "42822928072d",
+          "ts": "5b995118edee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:02.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten: trace condition now correct, tr(T_q) = (1 - dim A/2) tr(R); item 1 is presented as the hypothesis the statement makes, with -1/2 sourced from prop:palatini-trace-reversal; item 2 carries the integration-by-parts step explicitly and names the Stokes property it assumes (proved in Lean only in the abelian finite case); proof states the Lean ref is a definition, not a derivation."
+      },
+      {
+        "field_hash": {
+          "md": "42822928072d",
+          "ts": "5b995118edee"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:06.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten: trace condition corrected to tr(T_q) = (1 - dim A/2) tr(R); item 1 presented as the hypothesis the statement makes, -1/2 sourced from prop:palatini-trace-reversal; item 2 now spells out the integration by parts and says it assumes a Stokes property of int_A (proved only in the abelian finite Lean case). Warn because the statement's item 2 does not list that Stokes property as a hypothesis; owner item filed."
+      },
+      {
+        "field_hash": {
+          "md": "a7305301b12c",
+          "ts": "5b995118edee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement item 2 now assumes the Stokes property of int_A . tr_A; the proof's integration-by-parts step uses exactly that hypothesis, item 1 stays a hypothesis with the -1/2 sourced from prop:palatini-trace-reversal, item 3 follows from non-degeneracy. Trace condition tr(T_q) = (1 - dim A/2) tr(R) is correct."
       }
     ],
     "da-lean-narrative-divergence": [

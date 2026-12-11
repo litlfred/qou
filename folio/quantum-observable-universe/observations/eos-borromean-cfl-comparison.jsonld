@@ -12,11 +12,11 @@
   ],
   "label": "rem:eos-borromean-cfl-comparison",
   "kind": "remark",
-  "title": "Comparison of the Borromean conformal limit at the aether parameter",
+  "title": "Mass scales and stiffness ratio at the aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl"
+    "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl",
   "text": "eos-borromean-cfl-comparison.md",
   "provenance": "authored"
 }

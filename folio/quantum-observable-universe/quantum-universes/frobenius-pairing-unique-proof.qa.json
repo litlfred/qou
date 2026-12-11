@@ -1132,6 +1132,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[full review 2026-11-21; the earlier entry was an unevidenced pass] The proof text is new. (1) It uses the identity Hom(A^vee, 1) = Hom(1, A) tensor Hom(1, A^vee). That is not a valid identity; duality gives Hom(A^vee, 1) = Hom(1, A). (2) A^vee does not exist in a quantum universe, which is not assumed rigid; this was already flagged on frobenius-pairing-exists. (3) 'A simple' is used two ways. If it means a simple object with simple unit (the reading of the Lean frobeniusForm_unique_of_schur), then a nonzero form A -> 1 is an isomorphism, so A is isomorphic to 1 and the result is close to trivial; the right argument is the Lean one (each form is nonzero, hence an iso, so c = lambda_2^-1 lambda_1), not a one-dimensional Hom-space. If it means a simple algebra, the claim is false: on A = M_2(k), tr and tr(diag(1,2) times -) are both non-degenerate Frobenius forms and are not scalar multiples. Frobenius forms differ by an invertible element of A, which is a scalar only for symmetric forms on a simple algebra. Also the block's lean.ref points at frobeniusForm_unique, which wraps the open axiom frobeniusForm_unique_axiom, not at the proved frobeniusForm_unique_of_schur."
+      },
+      {
+        "field_hash": {
+          "md": "f347528da94c",
+          "ts": "44f19584cd69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:04.000Z",
+        "reviewed_sha": "df25c9ae1587e54e427ef76b452de27efcecd6d0",
+        "notes": "The objections target an earlier text: the current proof uses no A^vee and no Hom identity, works on the fibre B = tau(A) (f.g. projective, central), writes lambda_2 = lambda_1(a .) by non-degeneracy, shows a is central by symmetry of both forms and a scalar unit by centrality (structure map R -> Z(B) read as an isomorphism), then lifts by faithfulness of tau. Matches the restated statement; the Lean Schur case is named as different."
       }
     ],
     "da-lean-narrative-divergence": [

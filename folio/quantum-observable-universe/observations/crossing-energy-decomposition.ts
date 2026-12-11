@@ -12,7 +12,7 @@ export default proposition({
     },
   ],
   label: "prop:crossing-energy-decomposition",
-  lean: { ref: "qou:QOU.Braiding.crossingEnergy_split" },
+  lean: { ref: "qou:QOU.Braiding.crossing_energy_decomposition" },
   title: "Crossing energy decomposes into strong and Coulomb channels",
   uses: ["def:crossing-energy"],
   examples: ["rem:pair-creation-energy", "rem:virtual-particles-exceptional-divisor", "rem:electron-immortality", "rem:crossing-energy-decomposition"],

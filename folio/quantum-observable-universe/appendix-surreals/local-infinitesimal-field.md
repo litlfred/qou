@@ -142,4 +142,4 @@ information is physical.
 
 **Provability assessment**: mathematical layer provable once
 the finite-surreal valuation-ring foundations are developed.
-Physical layer speculative — depends on interpretation.
+Physical layer: open conjecture; it depends on the interpretation.

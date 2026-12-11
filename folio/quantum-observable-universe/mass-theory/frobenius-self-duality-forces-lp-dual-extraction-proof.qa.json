@@ -1663,7 +1663,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -2090,6 +2090,23 @@
         "reviewed_at": "2026-08-15T10:31:00.738Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
+      },
+      {
+        "field_hash": {
+          "md": "77057ede253f",
+          "ts": "1a9969a61aba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:37.000Z",
+        "reviewed_sha": "4e5dad4f1882ed37273cf9dbca9335ce4e58d635",
+        "evidence": "'literally' and the staged 'by definition' are gone; 'This is not a derivation; it is the structure of ...' replaced by the actual reason (Step 5). Opening paragraph states the idea once."
       }
     ],
     "trap-thesis-restatement": [
@@ -2194,6 +2211,23 @@
         "reviewed_at": "2026-08-15T10:31:00.738Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "77057ede253f",
+          "ts": "1a9969a61aba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:37.000Z",
+        "reviewed_sha": "4e5dad4f1882ed37273cf9dbca9335ce4e58d635",
+        "evidence": "Bold intensifiers removed (Frobenius algebra, strong-duality sentence, shadow price) and 'the *only* form a tau-extracted observable can take' replaced by the precise statement from Step 5."
       }
     ],
     "trap-nonspeakable": [

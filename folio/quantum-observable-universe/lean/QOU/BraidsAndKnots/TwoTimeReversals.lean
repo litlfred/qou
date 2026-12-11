@@ -6,18 +6,21 @@ set_option autoImplicit false
 /-!
 # `QOU.BraidsAndKnots.TwoTimeReversals` — crossing reversal, word reversal and braid inversion
 
-Two maps on signed braid words are each called time reversal in the corpus:
+Two maps on signed braid words have each been called time reversal in the corpus:
 
 * **crossing reversal** (`mirror`): `σᵢ^ε ↦ σᵢ^{-ε}`, letters kept in order
-  (`conj:p-from-braid-mirror`, Lean `QOU.StandardModel.Particles.timeReversal`);
-* **word reversal** (`List.reverse`): the letters in the opposite order, signs kept
-  (`prop:t-from-trace-cyclicity`).
+  (`conj:p-from-braid-mirror`, Lean `QOU.StandardModel.Particles.crossingReversal`). Under the
+  owner rulings of 2026-12-07 this is **parity `P`**;
+* **word reversal** (`wordReversal`, i.e. `List.reverse`): the letters in the opposite order,
+  signs kept (`prop:t-from-trace-cyclicity`). Under the owner rulings of 2026-12-07 this is
+  **time reversal `T`**.
 
 This file settles how they relate. Neither is the other and neither is the identity. They are
 commuting involutions, and their composite is the third involution of a Klein four-group,
-**braid inversion** `β ↦ β⁻¹` (`cpt` in `MarkovTraceSymmetries`). Inversion is the reversal of
-the path in configuration space, i.e. the strand world-lines read with time running backwards.
-So each of the two named maps is one half of that time reversal.
+**braid inversion** `β ↦ β⁻¹` (`braidInversion`, which is `cpt` in `MarkovTraceSymmetries`).
+Inversion is the reversal of the path in configuration space, i.e. the strand world-lines read
+backwards. Under the 2026-12-07 rulings braid inversion is **`PT`**. The charge conjugation `C`
+acts on strand weights, not on letters, so on words `C·P·T` and `P·T` coincide.
 
 On observables the two halves are not symmetric:
 
@@ -81,11 +84,34 @@ theorem four_distinct :
       mirror w01 ≠ w01.reverse ∧ mirror w01 ≠ cpt w01 ∧ w01.reverse ≠ cpt w01 := by
   decide
 
-/-- **Time reversal `T`** is braid inversion: the world-lines read with time running
-backwards. Owner card 2026-12-05, option A ("T is braid inversion"). Crossing reversal keeps the
-name mirror; word reversal is orientation reversal. -/
+/-- **Braid inversion `PT`**: crossing reversal (parity `P`) composed with word reversal (time
+reversal `T`), the world-lines read backwards (owner rulings 2026-12-07). It is `cpt` of
+`MarkovTraceSymmetries`; `C` does not act on letters. -/
+def braidInversion (w : List (Fin N × Bool)) : List (Fin N × Bool) := cpt w
+
+theorem braidInversion_eq_mirror_reverse (w : List (Fin N × Bool)) :
+    braidInversion w = mirror w.reverse := rfl
+
+/-- **Time reversal `T`** is word reversal: the letters in the opposite order, signs kept (owner
+rulings 2026-12-07). Word reversal is invisible to every Markov trace (`markov_reverse`). -/
+def wordReversal (w : List (Fin N × Bool)) : List (Fin N × Bool) := w.reverse
+
+theorem wordReversal_wordReversal (w : List (Fin N × Bool)) :
+    wordReversal (wordReversal w) = w := List.reverse_reverse w
+
+/-- `PT = P ∘ T`: braid inversion is crossing reversal after word reversal. -/
+theorem braidInversion_eq_mirror_wordReversal (w : List (Fin N × Bool)) :
+    braidInversion w = mirror (wordReversal w) := rfl
+
+/-- Braid inversion, under the name used before the 2026-12-07 rulings. Owner card 2026-12-05,
+option A, read braid inversion as time reversal; the 2026-12-07 rulings make word reversal
+(`wordReversal`) time reversal `T` and braid inversion `PT`. Kept, with its value, so that
+existing references survive; use `braidInversion`. -/
+@[deprecated braidInversion (since := "2026-12-07")]
 def timeReversal (w : List (Fin N × Bool)) : List (Fin N × Bool) := cpt w
 
+set_option linter.deprecated false in
+@[deprecated braidInversion_eq_mirror_reverse (since := "2026-12-07")]
 theorem timeReversal_eq_mirror_reverse (w : List (Fin N × Bool)) :
     timeReversal w = mirror w.reverse := rfl
 
@@ -147,8 +173,8 @@ def electron : List (Fin 2 × Bool) := [(0, true), (1, true), (0, true)]
 
 theorem electron_palindrome : electron.reverse = electron := by decide
 
-/-- The time-reversed electron `σ₀⁻¹σ₁⁻¹σ₀⁻¹` is both the crossing reversal and the inverse of
-the electron. -/
+/-- The electron's mirror `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, the positron's word (`P` image), is both the crossing
+reversal and the inverse (`PT` image) of the electron. -/
 theorem electron_cpt : cpt electron = mirror electron :=
   cpt_eq_mirror_of_palindrome electron_palindrome
 
@@ -157,5 +183,8 @@ theorem electron_mirror_inverse : toFree (mirror electron) = (toFree electron)�
 
 /-- Word reversal fixes the electron, so it cannot tell the electron from itself. -/
 theorem electron_reverse_fixed : electron.reverse = electron := electron_palindrome
+
+/-- Time reversal `T` (word reversal) fixes the electron word. -/
+theorem electron_wordReversal : wordReversal electron = electron := electron_palindrome
 
 end QOU.BraidsAndKnots.TwoTimeReversals

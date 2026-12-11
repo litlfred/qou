@@ -408,6 +408,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── CODATA 2022 ───────────────────────────────────────────────
   { id: "codata2022" },
+  // 2026-12-09: Published GLR 2021 PLB Cottingham sum rule & De Rújula-Georgi-Glashow 1975 Breit-Darwin hyperfine recoil (qou-w5m4).
+  { id: "gasser-leutwyler-rusetsky2021-plb" },
+  { id: "de-rujula-georgi-glashow1975" },
+  { id: "fujita-miyazawa1957" },
 
   // ── CODATA 2018 (superseded; comparison vintage) ──────────────
   { id: "codata2018" },
@@ -518,6 +522,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "webster-williamson2008-hh-soergel" },
   { id: "elias-williamson2016-soergel-calculus" },
   { id: "ginot-tradler-zeinalian2014-higher-hochschild" },
+  { id: "ben-zvi-brochier-jordan2018-integrating" },
+  { id: "ben-zvi-brochier-jordan2018-character-varieties" },
   { id: "ben-zvi-nadler2009-character-theory" },
   { id: "baez-hoffnung-walker2010-groupoidification" },
   { id: "ayala-francis-tanaka2017-stratified" },
@@ -1986,6 +1992,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "walton-wang2016" },
+  { id: "chirvasitu-walton-wang2019" },
 
   { id: "etingof-ostrik2004" },
 
@@ -2704,6 +2712,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rossmann-invariant-eigendistributions-2" },
   { id: "ki6c" },
   { id: "kirby1978" },
+  { id: "fennrourke1979" },
   { id: "lee-vanderveen-colored-jones-polynomials-wit" },
 
   // ── Library intake batch 6 (2026-08-16) ─────────────────────────────
@@ -2921,6 +2930,13 @@ const ORDER: Array<FileSlot | Reference> = [
   // Report numbers and venue lines are quoted from page 1 in each `note`.
 
   { id: "gasser-leutwyler-1985" },
+  // 2026-12-09: Dimension-5 Weinberg neutrino-operator RGE & Weinberg/Gasser-Leutwyler/Kaplan-Manohar/Dashen chiral quark-mass ratios (qou-w7a3).
+  { id: "babu-leung-pantaleone1993" },
+  { id: "antusch-drees-kersten-lindner-ratz2001" },
+  { id: "weinberg1977-quark-masses" },
+  { id: "gasser-leutwyler1982" },
+  { id: "kaplan-manohar1986" },
+  { id: "dashen1969" },
 
   { id: "prades-1993" },
 
@@ -3029,6 +3045,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgushev-rubtsov-2005" },
   { id: "kontsevich-2003" },
   { id: "hartshorne-1977" },
+  { id: "goto-watanabe-1978" },
   { id: "jones1987-cyclic" },
   { id: "orlov1997" },
   { id: "bondal-orlov2001" },
@@ -3042,6 +3059,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgachev1975automorphic" },
   { id: "klein1884ikosaeder" },
   { id: "neumann-raymond1978seifert" },
+  { id: "neumann1981" },
   { id: "brieskorn1966beispiele" },
   { id: "milnor1968" },
   // ── Added 2026-10-05 (C9, #7528): works cited by Lean `-- Ref:` keys that the bibliography lacked ──
@@ -3481,6 +3499,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "buffenoir1995" },
   { id: "buser1992" },
   { id: "chevalley-weil1934" },
+  { id: "cima-garcia-ross-wogen2010" },
+  { id: "cima-matheson-ross2006" },
+  { id: "cima-ross-wogen2008" },
   { id: "cottingham1963" },
   { id: "foot1994" },
   { id: "franks1987" },
@@ -3659,6 +3680,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rucker2012" },
   { id: "hurwitz1892" },
   { id: "macbeath1961" },
+  { id: "augustine-confessions" },
   // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
   { id: "weyl1923" },
   { id: "kennelly1899" },
@@ -3949,6 +3971,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
+  { id: "beggs-majid2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
@@ -3961,6 +3989,218 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "joyce1998" },
   // ── A2 planar algebras, colour W spider test (issue #12650, 2026-12-07) ──
   { id: "evans-pugh2010a2planar" },
+  // ── Outside citation review of the 2026-12-07 open-questions leads (verified 2026-12-07) ──
+  { id: "kasahara2008-jones-faithfulness" },
+  { id: "meyer1996-q-minkowski-wave" },
+  { id: "bharathram-birman-brendle2026-burau4" },
+  { id: "lohitsiri-tong2020-hypercharge-flt" },
+  { id: "geng-marshak1989" },
+  { id: "minahan-ramond-warner1990" },
+  { id: "etingof-kannan2021-symmetric-tensor-categories" },
+  { id: "candelori2018-chevalley-weil" },
+  { id: "strohmaier-uski2013" },
+  { id: "novichkov-penedo-petcov-titov2019-modular-a5" },
+  { id: "feruglio2017-modular-neutrinos" },
+  { id: "minkowski1977" },
+  { id: "altarelli-feruglio2006" },
+  { id: "esteban-nufit2024" },
+  { id: "connes-marcolli2004-motivic-galois" },
+  { id: "drinfeld1991-gal-qbar" },
+  { id: "huybrechts2005-complex-geometry" },
+  { id: "yang-yau1980" },
+  // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
+  { id: "graham1987" },
+  { id: "cap-gover2006" },
+  { id: "bonahon-wong2011" },
+  { id: "bullock-przytycki2000" },
+  { id: "koornwinder2007aw3" },
+  { id: "koornwinder1993" },
+  // ── Annular blob algebra & blob homology (2026-12-08) ──
+  { id: "martin-saleur1994" },
+  { id: "morrison-walker2012" },
+  // 2026-12-08: Algebraic q-difference rational obstructions & parameterized difference Galois hypertranscendence.
+  { id: "hendriks-singer1999" },
+  { id: "hardouin-singer2008" },
+  // ── Ring-level Tannakian coend reconstruction, categorical dynamics, & relational place (2026-12-08) ──
+  { id: "manin1988" },
+  { id: "vaksman-soibelman1988" },
+  { id: "wedhorn2004" },
+  { id: "duong-hai2018" },
+  { id: "schappi2011" },
+  { id: "lawvere1979" },
+  { id: "theophrastus-fhsg1992" },
+  // 2026-12-08: Gelfand-Tsetlin / Cherednik Jucys-Murphy 4-row Wigner SU(4) cusp & Saito alpha-cluster Pauli OCM (bean qou-5p3j).
+  { id: "gelfand-tsetlin1950" },
+  { id: "cherednik1992" },
+  { id: "saito1969" },
+  // 2026-12-08: Woronowicz 3D q-Kostant spinor lift, Rostov odd quantum spheres, & Quillen-Bismut superconnections (qou-5p5s).
+  { id: "vaksman-soibelman1990" },
+  { id: "kostant1999" },
+  { id: "quillen1985" },
+  { id: "bismut1986" },
+  { id: "bismut-zhang1992" },
+  // 2026-12-08: Bruguières modularization & exact sequences of tensor categories; Bressler-Gorokhovsky-Nest-Tsygan gerbe/algebroid stacks (qou-5vkl / qou-pt01).
+  { id: "bruguieres2000" },
+  { id: "bruguieres-natale2011" },
+  { id: "bressler-gorokhovsky-nest-tsygan2007" },
+  { id: "bressler-gorokhovsky-nest-tsygan2008" },
+  { id: "doplicher-roberts1990" },
+  { id: "piron1976" },
+  { id: "lakshmibai-seshadri1991" },
+  { id: "littelmann1995" },
+  { id: "parthasarathy1972" },
+  { id: "goswami2009" },
+  // 2026-12-08: Melvin-Morton-Rozansky higher-order colored Jones expansion & Manin-Marcolli hyperbolic modular-symbol cat-map dynamics (qou-5p4m).
+  { id: "rozansky1997" },
+  { id: "manin-marcolli2002" },
+  // 2026-12-09: Two-stage Left-Right symmetric Weinberg threshold RG & bottle-vs-beam neutron lifetime experiments (qou-w5e5).
+  { id: "amaldi-deboer-furstenau1991" },
+  { id: "pati-salam1974" },
+  { id: "senjanovic-mohapatra1975" },
+  { id: "mohapatra-senjanovic1980" },
+  { id: "yue-dewey-gilliam2013" },
+  { id: "gonzalez-ucntau2021" },
+  // 2026-12-08: Folded Hecke alcove walks & Weyl-chamber polyhedral fusion pre-filtering (qou-ca4f).
+  { id: "ram2006" },
+  { id: "schwer2006" },
+  { id: "kapovich-leeb-millson2008" },
+  // 2026-12-08: Combinatorial simplicial Hodge Laplacians & Garland-Oppenheim link SOS spectral localization (qou-5p1k).
+  { id: "eckmann1944" },
+  { id: "garland1973" },
+  { id: "horak-jost2013" },
+  { id: "oppenheim2018" },
+  // 2026-12-08: Rostov involutive-operator block folding & Yudovich cosymmetry face reduction (qou-ca1y).
+  { id: "karapetiants-samko2001" },
+  { id: "yudovich1991" },
+  // 2026-12-08: Multi-school pure-math Compléments precedents & foils (qou-egb2).
+  { id: "narasimhan-seshadri1965" },
+  { id: "bombelli-lee-meyer-sorkin1987" },
+  { id: "casselman1994" },
+  { id: "doplicher-fredenhagen-roberts1995" },
+  { id: "frohlich-grandjean-recknagel1998" },
+  { id: "frohlich2019" },
+  // 2026-12-08: Prolate spheroidal / deformed-nucleus alpha-decay WKB barrier penetration (qou-ac5a).
+  { id: "rasmussen-segall1956" },
+  { id: "froman1957" },
+  // 2026-12-08: Ikeda alpha-cluster threshold diagram & Teichmann-Wigner / Lane-Thomas R-matrix resonance width (qou-ac9f).
+  { id: "ikeda-takigawa-horiuchi1968" },
+  { id: "teichmann-wigner1952" },
+  { id: "lane-thomas1958" },
+  // 2026-12-08: Sirlin outer & current-algebra inner electroweak radiative corrections to beta decay (qou-ac1r).
+  { id: "sirlin1967" },
+  { id: "sirlin1978" },
+  // 2026-12-08: Kutzelnigg-Pauling main-group hybridization switch & Goncharov weight-3 Bloch B_3 trilogarithm jet (qou-ac4d).
+  { id: "kutzelnigg1984" },
+  { id: "pauling1931" },
+  { id: "pauling1932" },
+  { id: "goncharov1995" },
+  // 2026-12-08: SU(3)_F Ademollo-Gatto vector-current nonrenormalization & Siegert-Miyazawa two-body exchange magnetic moment (qou-ac7c).
+  { id: "ademollo-gatto1964" },
+  { id: "siegert1937" },
+  { id: "miyazawa1951" },
+  // 2026-12-09: Compositional passive linear networks & Lawvere-Lorentz metric enrichment (qou-egb3, qou-egb4).
+  { id: "nikolic2017" },
+  { id: "baez-fong2018" },
+  { id: "grandis2026" },
+  // 2026-12-09: One-loop unified electroweak Weinberg-angle running (qou-w4e2).
+  { id: "georgi-quinn-weinberg1974" },
+  // 2026-12-09: Heun-Askey-Wilson AW(3), q-Heun difference operator, and shaped 2 <-> 3 Pachner TQFT (qou-w4s4).
+  { id: "takemura2018" },
+  { id: "baseilhac-tsujimoto-vinet-zhedanov2019" },
+  { id: "kashaev-luo-vartanov2016" },
+  // 2026-12-09: Finite-nuclear-size Behrens-Bühring 1u shape factors & Rose atomic screening in nuclear beta decay (qou-ac8h).
+  { id: "behrens-buhring1971" },
+  { id: "rose1936" },
+  // 2026-12-08: 1-loop electroweak Weinberg-angle renormalization-group running (qou-ac0w).
+  // 2026-12-09: Strong CP radiative stability, Vafa-Witten parity conservation, & Jarlskog CKM CP invariant (qou-w6s1).
+  { id: "ellis-gaillard1979" },
+  { id: "vafa-witten1984" },
+  { id: "jarlskog1985" },
+  // 2026-12-09: Relativistic elastic Born Cottingham formula & isovector magnetic polarizability subtraction (qou-w4m3).
+  { id: "gasser-leutwyler1975" },
+  { id: "walker-loud-carlson-miller2012" },
+  // 2026-12-09: Dipole-regularized coupled 3S1-3D1 deuteron OPE and Hall-Post K_3 three-body bound (qou-w4d5).
+  { id: "hall-post1967" },
+  { id: "machleidt-holinde-elster1987" },
+  { id: "ericson-weise1988" },
+  // 2026-12-09: Row-2 Coulson-Bent VSEPR hybridization, Kutzelnigg 1p-core gate, & BCS pair condensation (qou-w5c7).
+  { id: "bent1961" },
+  { id: "bardeen-cooper-schrieffer1957" },
+  // 2026-12-09: Triton D-state + Delta(1232) axial MEC half-life closure & zero-fit Slater-Clementi-Coulson-Heitler-London O-H bond energy (qou-w7a4).
+  { id: "schiavilla1998" },
+  { id: "baroni2016" },
+  { id: "slater1930" },
+  { id: "clementi-raimondi1963" },
+  { id: "heitler-london1927" },
+  { id: "cusachs1965" },
+  // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
+  { id: "caswell1974" },
+  { id: "chetyrkin-kniehl-steinhauser1997" },
+  // 2026-12-09: Otsuka monopole tensor shell evolution & spin-saturation sum rule (qou-w5n3).
+  { id: "otsuka2005" },
+  // 2026-12-09: Higgs quartic 2-loop RGE criticality, Coleman-Weinberg effective potential & spectral action (qou-w6s3).
+  { id: "coleman-weinberg1973" },
+  { id: "chamseddine-connes-marcolli2007" },
+  { id: "degrassi2012" },
+  // 2026-12-09: Wolfenstein CKM parametrization & Fritzsch-Xing maximal CP / nearest-neighbor flavor mixing (qou-w6s5).
+  { id: "wolfenstein1983" },
+  { id: "fritzsch-xing1995" },
+  { id: "fritzsch-xing2000" },
+  // 2026-12-09: Pendleton-Ross / Hill gauge-Yukawa IR fixed-point focusing & Georgi-Jarlskog / Fritzsch B-L Clebsch ratios (qou-w6s4).
+  { id: "pendleton-ross1981" },
+  { id: "georgi-jarlskog1979" },
+  { id: "hill1981" },
+  { id: "fritzsch1979" },
+  // 2026-12-09: Davies-Nix Yukawa-folded Maxwell 1/r Coulomb & Myers-Swiatecki / Danielewicz droplet surface-symmetry stiffening (qou-w5n1).
+  { id: "davies-nix1976" },
+  { id: "myers-swiatecki1969" },
+  { id: "danielewicz2003" },
+  // 2026-12-09: Gallagher-Moszkowski odd-odd residual proton-neutron spin-aligned pairing & Nilsson deformed shell splitting (qou-w7a2).
+  { id: "gallagher-moszkowski1958" },
+  { id: "lux-pahlings2010" },
+  { id: "lux-szoke2003" },
+  // 2026-12-09: Dirac bra-ket notation & categorical quantum mechanics / string-diagram prior-art pedigree.
+  { id: "dirac1939" },
+  { id: "lawvere1964" },
+  { id: "penrose1971" },
+  { id: "kelly-laplaza1980" },
+  { id: "joyal-street1991" },
+  { id: "baez2006" },
+  // 2026-12-09: JWST Little Red Dots spectroscopy (EIGER/FRESCO and UNCOVER surveys) for differential-q throat redshift (qou-lr2s).
+  { id: "matthee2024" },
+  { id: "greene2024" },
+  // 2026-12-09: Lichtenbaum-Schlessinger cotangent complex & Schlessinger square-zero Artin deformation smoothness.
+  { id: "lichtenbaum-schlessinger1967" },
+  { id: "schlessinger1968" },
+  // 2026-12-09: Bring's {5,4} Hurwitz voltage-dart walk embedding & cellular Chevalley-Weil A_5 H^1 = 2 W_4 decomposition (qou-pzsi, qou-w8es).
+  { id: "hurwitz1891" },
+  { id: "gross-tucker1987" },
+  { id: "broughton1991" },
+  { id: "thiem-vinroot2007" },
+  { id: "broughton-paulhus-wootton2022" },
+  { id: "radhakrishnan2024" },
+  { id: "paulhus-wootton2025" },
+  { id: "lewis-vinroot2026" },
+  // 2026-12-09: Baeyer carbocyclic angle strain, Hückel 4m+2 cyclic aromaticity, & Woodward-Hoffmann pericyclic orbital symmetry (OC-1..OC-6).
+  { id: "baeyer1885" },
+  { id: "huckel1931" },
+  { id: "woodward-hoffmann1969" },
+  { id: "kashaev1996-heisenberg-double" },
+  { id: "gangl2016-weight4" },
+  { id: "ohtsuki-yokota2018" },
+  { id: "ohtsuki2017-seven-crossings" },
+  { id: "chen-zhu-twist-knots-ii-2023" },
+  // 2026-12-10: trace monoids, prefix lattices and the causal site (prop:trace-prefix-causal-site, rem:trace-monoid-braid-words).
+  { id: "cartier-foata1969" },
+  { id: "mazurkiewicz1977" },
+  { id: "diekert-rozenberg1995" },
+  { id: "elrifai-morton1994" },
+  { id: "diekert1990" },
+  { id: "birkhoff1937" },
+  { id: "nielsen-plotkin-winskel1981" },
+  { id: "johnstone2002" },
+  // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
+  { id: "landau1975" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

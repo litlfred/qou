@@ -27,7 +27,7 @@ $$
 
 So $Q(Z) = Q(\gamma) = 0$ forces $x = y = 0$, and $Q(Z)^2 + Q(\gamma)^2 = x^2 + y^2$. With $c = \cot\theta_W \cdot s$, one has $Q(Z) = s(\cot\theta_W \cdot x - y)$, which for $s \neq 0$ vanishes exactly when $\cot\theta_W \cdot x = y$.
 
-## The $\sigma_5^8$ bar-grading is derived from spin
+## The $\sigma_5^8$ bar-grading follows from the sector labels
 
 The Weinberg-angle block reads the Hoefsmit slot $\sigma_5^8$ as the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$. The triplet block reads $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is the $A_+$ (bar-even, scalar) part; the hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
 

@@ -79,7 +79,7 @@ class HeckeMassTraceContext where
   /-- **Hypothesis**: the Hecke mass element splits as its descended
       component plus the sum of its transient components. This is the
       image under `τ` of the idempotent splitting by the descent
-      involution. It is a hypothesis here, not a consequence. -/
+      projection. It is a hypothesis here, not a consequence. -/
   phi_split :
     Phi_mass = Phi_desc + Phi_trans.foldr (fun a acc => a + acc) 0
 

@@ -268,6 +268,23 @@
         "reviewed_at": "2026-11-21T08:18:00.272Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: witness filename replaced by a description; the proof is still a proposed identity plus a numerical table. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: q-rogers-pentagon-archimedean-proof.md:19-22 'The proposed identity (R) is the natural q-deformation'; :24-38 numerical table only"
+      },
+      {
+        "field_hash": {
+          "md": "1d444b7d258a",
+          "ts": "7619150ae148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:09.000Z",
+        "reviewed_sha": "5ab4fcd0240a4ec5e9e236bb0eb2a5f73cd5c654",
+        "evidence": "The 'proposed identity' + numerical table proof the verdict cited is replaced by an analytic proof: q = e^h, 1/[n]_q = φ(nh)/(nφ(h)) even in h, |c_n''| ≤ Cn gives |1/[n]_q − 1/n| ≤ (C/2)nh², summed against |z|^n/n and (x−1)^n on a compact set with one r < 1, then the Rogers–Abel identity at h = 0. Each step checked; opening paragraph now names the key idea (evenness in log q). Lean ref QRogersAnalyticContinuation is a placeholder class (statement .ts caveat), so the narrative is the only proof."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1171,7 +1188,7 @@
           "in_degree": 0,
           "cone_size": 53,
           "depth": 21,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

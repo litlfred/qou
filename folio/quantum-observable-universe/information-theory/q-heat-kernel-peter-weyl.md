@@ -1,12 +1,6 @@
-Applying the :refterm[categorical Fourier transform]{#categorical-fourier} to the $q$-heat equation diagonalises the $q$-Laplacian on each Peter--Weyl isotypic component of $\mathbf{Rep}(\mathrm{SU}_q(2))$, yielding an explicit spectral formula for the $q$-heat kernel in two parts.
+The :refterm[categorical Fourier transform]{#categorical-fourier} sorts the $q$-heat equation by the Peter--Weyl isotypic components of $\mathbf{Rep}(\mathrm{SU}_q(2))$, indexed by the irreducible Wedderburn blocks $V_\lambda$ of the Hecke algebra $H_n(q)$, equivalently by partitions $\lambda \vdash n$. On each block the Reeb part of the $q$-Laplacian has an explicit eigenvalue $\mu_\lambda(q)$; the resulting spectral decomposition of the $q$-heat kernel is the [Peter--Weyl heat-kernel conjecture](#conj:q-heat-kernel-spectral-decomposition).
 
-1. **Spectral decomposition.** A solution $u \colon \mathbb{R}_{\ge 0} \times \mathcal{S} \to \mathbb{C}$ to $\partial_t u = -\Delta_q u$ with initial datum $u_0$ decomposes as
-$$
-  u(t, x) = \sum_{\lambda \in \widehat{H_n(q)}} d_\lambda(q) \cdot e^{-\mu_\lambda(q)\,t} \cdot \pi_\lambda(u_0)(x).
-$$
-The sum ranges over irreducible Wedderburn blocks of the Hecke algebra $H_n(q)$, equivalently indexed by partitions $\lambda \vdash n$. The dimension $d_\lambda(q)$ is the Steinberg $q$-hook dimension, $\pi_\lambda$ projects onto the $V_\lambda$-isotypic component, and $\mu_\lambda(q)$ denotes the $q$-Laplacian eigenvalue.
-
-2. **Explicit content-Casimir formula.** Given a partition $\lambda \vdash n$ with cell contents $c(\square) = j - i$, the Reeb-spin eigenvalue on $V_\lambda$ is
+**Explicit content-Casimir formula.** Given a partition $\lambda \vdash n$ with cell contents $c(\square) = j - i$, the Reeb-spin eigenvalue on $V_\lambda$ is
 $$
   \mu_\lambda(q) = \sum_{\square \in \lambda}  [c(\square)]_q \, [c(\square) + 1]_q,
 $$

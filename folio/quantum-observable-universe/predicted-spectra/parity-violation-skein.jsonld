@@ -15,7 +15,7 @@
   "title": "Parity non-conservation from the Skein relation at $q \\neq 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/prop-reidemeister-action-table"
+    "papers/quantum-observable-universe/blocks/rem-reidemeister-action-table"
   ],
   "tags": [
     "parity",
@@ -27,7 +27,7 @@
     "crossing-chirality",
     "symmetry-breaking"
   ],
-  "leanRef": "qou:QOU.MassTheory.parity_violation_skein",
+  "leanRef": "qou:QOU.Archimedean.parity_violation_skein_of_hecke",
   "text": "parity-violation-skein.md",
   "leanSource": "parity-violation-skein.lean",
   "provenance": "authored"

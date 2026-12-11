@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.Quotient
+import HeckeTemperleyLieb.IwahoriHeckeAlgebra
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 
@@ -27,9 +27,8 @@ filtration or basis machinery.
 
 ## The foundational identity
 
-In the Hecke quotient `IwahoriHeckeQuot R q S`, every generator
-`T_s` satisfies `(T_s - q)(T_s + 1) = 0` (Quotient.lean's
-`T_hecke_quadratic_relation`). From this we derive:
+In the Iwahori–Hecke algebra `HeckeAlgebra R q M`, every generator
+`T_i` satisfies `(T_i - q)(T_i + 1) = 0` (`T_quadratic`). From this we derive:
 
   `(2 · T_s - (q - 1))² = (q + 1)²`
 
@@ -43,7 +42,7 @@ Boolean grading in PR-D Step 4.
 ## Status
 
 - `T_avg_squares_to_scalar` — fully proved, `sorry`-free, depends
-  only on Quotient.lean's `T_hecke_quadratic_relation`.
+  only on `T_quadratic`.
 - The opaque `AvgCrossingPreservesGradeHolds` in
   [`conj-atom-braid-exterior-algebra.lean`](../../mass-theory/conj-atom-braid-exterior-algebra.lean)
   is **not** discharged by this lemma — that would require the
@@ -62,65 +61,39 @@ namespace QOU.IwahoriHecke.AvgCrossing
 
 universe u v
 
-variable {W : Type u} (R : Type v) [CommRing R] (q : R)
-  (S : Set W) [DecidableEq W]
+variable (R : Type v) [CommRing R] (q : R)
 
-/-- **Foundational identity: scaled averaged crossing squares to a scalar.**
+/-! ## The identity in the braid-complete Iwahori–Hecke algebra
 
-    For every generator `T_s` of `IwahoriHeckeQuot R q S` (the
-    Hecke-quadratic-only quotient), the algebraic identity
+Stated in `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M`, the canonical T-form presentation
+(owner ruling 2026-12-07), for an arbitrary Coxeter matrix `M`. The proof uses only the
+quadratic relation. The earlier statement over the quadratic-only quotient `IwahoriHeckeQuot`
+was retired to fsh-guts with that quotient. -/
 
-      `(2 · T_s − (q − 1))² = (q + 1)²`
+section BraidComplete
 
-    holds.  This is the scaled form of the "`σ − h/2` squares to
-    a scalar" Clifford-like identity for inter-nucleon Avg
-    crossings in the canonical atom-braid sub-algebra of
-    `H_{3A}(q)`; in the standard form `(T − q)(T + 1) = 0` the
-    scalar `h = q − 1` (not `q − q⁻¹`, which would require the
-    symmetric form `(T − q)(T + q⁻¹) = 0`).
+open QOU.MathlibExt.IwahoriHecke
 
-    Proof: LHS − RHS factors as `4 · (T − q)(T + 1)`, which the
-    Hecke relation sends to `4 · 0 = 0`.  Both sides expand to
-    `4·T² + (linear in T) + const`; using `T² = (q − 1)·T + q`
-    from the Hecke relation eliminates the `T²` term, the
-    linear-in-`T` coefficients cancel, and the constant-term
-    identity `4q + (q − 1)² = (q + 1)²` is `ring`-true.
+variable {B : Type u} (M : B → B → ℕ)
 
-    Note the expansion crosses `T·q̂` against `q̂·T`, so it is *not*
-    available to `linear_combination`, which needs a `CommSemiring`
-    — and `IwahoriHeckeQuot` is deliberately non-commutative.  What
-    makes the identity go through is narrower: `q̂ = algebraMap R _ q`
-    is **central** (`Algebra.commute_algebraMap_left`), so the two
-    cross terms merge even though the ambient algebra does not
-    commute. -/
-theorem T_avg_squares_to_scalar (s : S) :
-    (2 * Quotient.T R q S s -
-      (algebraMap R _ q - 1))^2 = (algebraMap R _ q + 1)^2 := by
-  -- The Hecke quadratic relation:
-  --   (T_s - algebraMap R _ q) * (T_s + 1) = 0
-  have h := Quotient.T_hecke_quadratic_relation R q S s
-  -- The scalar `algebraMap R _ q` is central, so it commutes past `T_s`.
-  have hc : Quotient.T R q S s * algebraMap R (Quotient.IwahoriHeckeQuot R q S) q
-      = algebraMap R (Quotient.IwahoriHeckeQuot R q S) q * Quotient.T R q S s :=
-    (Algebra.commute_algebraMap_left q (Quotient.T R q S s)).symm.eq
-  -- LHS − RHS = 4 · (Hecke quadratic).
-  have key : (2 * Quotient.T R q S s - (algebraMap R _ q - 1))^2
-        - (algebraMap R _ q + 1)^2
-      = 4 * ((Quotient.T R q S s - algebraMap R _ q)
-              * (Quotient.T R q S s + 1)) := by
-    simp only [pow_two, sub_mul, mul_sub, add_mul, mul_add, mul_one, one_mul,
-      mul_assoc, hc]
+/-- `(2 · T_i − (q − 1))² = (q + 1)²` in `HeckeAlgebra R q M`. -/
+theorem T_avg_squares_to_scalar (i : B) :
+    (2 * T R q M i - (algebraMap R _ q - 1))^2 = (algebraMap R _ q + 1)^2 := by
+  have h := T_quadratic (R := R) (q := q) (M := M) i
+  have hc : T R q M i * algebraMap R (HeckeAlgebra R q M) q
+      = algebraMap R (HeckeAlgebra R q M) q * T R q M i :=
+    (Algebra.commute_algebraMap_left q (T R q M i)).symm.eq
+  have key : (2 * T R q M i - (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2
+      = 4 * ((T R q M i - algebraMap R _ q) * (T R q M i + 1)) := by
+    simp only [pow_two, sub_mul, mul_sub, add_mul, mul_add, mul_one, one_mul, mul_assoc, hc]
     noncomm_ring
   rw [← sub_eq_zero, key, h, mul_zero]
 
-/-- **Corollary** — the centered Avg-crossing element
-    `T_s − (q − 1)/2` is "scalar up to factor 2".  Stated here in
-    a form that avoids division so it works over any `CommRing R`:
+/-- `(2 · T_i − (q − 1))² − (q + 1)² = 0` in `HeckeAlgebra R q M`. -/
+theorem T_avg_centered_squared_eq_zero (i : B) :
+    (2 * T R q M i - (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2 = 0 := by
+  rw [T_avg_squares_to_scalar R q M i, sub_self]
 
-      `(2 · T_s − (q − 1))² − (q + 1)² = 0`. -/
-theorem T_avg_centered_squared_eq_zero (s : S) :
-    (2 * Quotient.T R q S s -
-      (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2 = 0 := by
-  rw [T_avg_squares_to_scalar R q S s, sub_self]
+end BraidComplete
 
 end QOU.IwahoriHecke.AvgCrossing

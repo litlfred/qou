@@ -12,6 +12,13 @@ export default proposition({
     "prop:markov-pair-z2",
     "prop:shell-schur-weyl-self-duality",
   ],
+  cites: ["wenzl1988", "jimbo1986", "macdonald1995"],
+  provedIn: {
+    cite: "wenzl1988",
+    locator:
+      "§3, Thm. 3.4 and Cor. 3.6 at level r = 2 (quantum-trace / Schur–Weyl decomposition of the Temperley–Lieb Markov trace over ≤2-row partitions with Schur/hook-content weights s_λ(q,q⁻¹)/[2]_q^n; R-matrix duality in jimbo1986)",
+  },
+  proofs: ["prf:schur-weyl-mass-decomposition"],
   tags: [
     "schur-weyl",
     "wedderburn",
@@ -29,6 +36,11 @@ export default proposition({
     requires: ["mpmath", "numpy", "scipy"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The level-$2$ quantum-trace / Schur–Weyl decomposition $\\mathrm{tr}_M(x) = \\sum_{\\ell(\\lambda)\\le 2} (s_\\lambda(q,q^{-1})/[2]_q^n)\\chi^\\lambda(x)$ and its hook-content closed form are cited (`provedIn`) to Wenzl §3, Thm. 3.4 / Cor. 3.6 ($r=2$), Jimbo (1986), and Macdonald Ch. I, §3.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

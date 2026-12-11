@@ -13,6 +13,9 @@
   "label": "prop:coxeter-strong-exchange",
   "kind": "proposition",
   "title": "Strong exchange for Coxeter systems, via the reflection cocycle",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coxeter-strong-exchange"
+  ],
   "cites": [
     "references/kassel1995",
     "references/jones1987"

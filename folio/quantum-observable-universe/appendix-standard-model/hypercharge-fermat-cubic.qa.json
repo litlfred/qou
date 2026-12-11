@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "21af33a65566",
+          "ts": "dd4ff905e18c",
+          "lean": "24fbfd3c0513",
+          "lean_statement": "180f765cf0a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:55.854Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Definitions anomSU3/anomSU2/anomCubic/anomGrav, IsChiralSolution, IsVectorLikeSolution (AnomalyFreeHyperchargeUniqueness.lean:95-118) match the .md equations and families verbatim. (i) cubic_eq_fermat (l.43) over any comm ring. (ii) gaugeAnomalyFree_iff_rat (l.60) uses Mathlib fermatLastTheoremThree via fermatLastTheoremFor_iff_rat, then the same three cases a=0, b=0, c=0 with cube-injectivity the proof file gives (hypercharge-fermat-cubic-proof.md:3); converse via anomalyFree_iff. (iii) anomGrav_of_gaugeAnomalyFree_rat (l.101). Proof is explanatory. No sorry/axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:55.854Z"
+}

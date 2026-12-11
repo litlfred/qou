@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # QOU.Torsion.neutron_proton_splitting — neutron-proton mass splitting
 
-**Proposition** ([`prop:neutron-proton-splitting`](../../../quantum-observable-universe/particle-interactions/neutron-proton-splitting.md)).
+**Proposition** ([`rem:neutron-proton-splitting`](../../../quantum-observable-universe/particle-interactions/neutron-proton-splitting.md)).
 
 *The model neutron–proton splitting is*
 
@@ -95,7 +95,7 @@ class NeutronProtonSplittingNumerics extends NeutronProtonSplittingContext where
   /-- Neutron (udd) traced-volume pin (provenance above). -/
   Φ_udd_val : Φ_udd = -0.8964
 
-/-- **Neutron-proton mass splitting** ([`prop:neutron-proton-splitting`]),
+/-- **Neutron-proton mass splitting** ([`rem:neutron-proton-splitting`]),
     conditional on the corpus-pinned numerics — **sorry-free**.
 
     The framework *prediction* is `α · |Φ(udd) − Φ(uud)|`

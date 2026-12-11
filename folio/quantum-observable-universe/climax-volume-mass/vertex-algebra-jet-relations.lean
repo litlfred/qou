@@ -2,6 +2,7 @@ import QOU.GrobnerShirshov.HeckeGS
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.RingTheory.Adjoin.Basic
 
 
 /-!
@@ -12,7 +13,7 @@ Each base-level relation from vertex-algebra-relations is indexed by
 brane level n, with inter-level compatibility (J-3c, J-4a) connecting
 adjacent levels via the jet embedding ℓ_n and descent 𝔡_{n+1}.
 
-The descent involution τ̂_n = ℓ_n ∘ 𝔡_{n+1} decomposes level-(n+1)
+The descent projection τ̂_n = ℓ_n ∘ 𝔡_{n+1} decomposes level-(n+1)
 relations into descended (from level n) and transient (new at n+1).
 
 LaTeX label: `prop:vertex-algebra-jet-relations`
@@ -175,7 +176,7 @@ structure DescentOperator (n : ℕ) (hp : HeckeParams) where
   /-- The key identity: 𝔡 ∘ ℓ = id. -/
   descent_left_inv : ∀ w, descent (jet_embed w) = w
 
-/-- D-4: The descent involution τ̂_n = ℓ_n ∘ 𝔡_{n+1} is idempotent.
+/-- D-4: The descent projection τ̂_n = ℓ_n ∘ 𝔡_{n+1} is idempotent.
     This splits the algebra into descended (bosonic) and transient
     (fermionic) parts.
 
@@ -191,5 +192,35 @@ theorem descent_idempotent {n : ℕ} {hp : HeckeParams}
   -- τ(τ(w)) = ℓ(𝔡(ℓ(𝔡(w)))) = ℓ(𝔡(w)) = τ(w)
   -- using: 𝔡(ℓ(x)) = x for all x (descent_left_inv)
   rw [op.descent_left_inv]
+
+-- ═══════════════════════════════════════════════════════════════════
+-- J-5: Observability at each level
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **J-5 (observability at level `n`).**  Let `A n` be the level-`n` algebra
+    `H^{(n)}(q)`, generated over `R` by units `σᵢ^{(n)}`.  An element of `A n`
+    fixed under conjugation by every `σᵢ^{(n)}` is central in `A n`.
+
+    Proved, not assumed: conjugation-invariance says `f` commutes with each
+    generator, and the centraliser of `f` is a subalgebra containing the
+    generators, hence all of `A n`. -/
+-- Ref: [leitner2026] §4/vertex-algebra-jet-relations
+theorem jet_observability {R : Type*} [CommRing R] (A : ℕ → Type*)
+    [∀ n, Ring (A n)] [∀ n, Algebra R (A n)] {ι : ℕ → Type*}
+    (σ : ∀ n, ι n → (A n)ˣ)
+    (hgen : ∀ n, Algebra.adjoin R (Set.range fun i => (σ n i : A n)) = ⊤)
+    (n : ℕ) (f : A n)
+    (hfix : ∀ i, (σ n i : A n) * f * ((σ n i)⁻¹ : (A n)ˣ) = f) :
+    f ∈ Subalgebra.center R (A n) := by
+  have hcomm : ∀ b ∈ Set.range (fun i => (σ n i : A n)), Commute f b := by
+    rintro _ ⟨i, rfl⟩
+    have h := congrArg (· * (σ n i : A n)) (hfix i)
+    simp only [mul_assoc, Units.inv_mul, mul_one] at h
+    exact h.symm
+  rw [Subalgebra.mem_center_iff]
+  intro g
+  have hg : g ∈ Algebra.adjoin R (Set.range fun i => (σ n i : A n)) :=
+    (hgen n) ▸ Algebra.mem_top
+  exact (Algebra.commute_of_mem_adjoin_of_forall_mem_commute hg hcomm).symm
 
 end QOU.VertexAlgebra.JetRelations

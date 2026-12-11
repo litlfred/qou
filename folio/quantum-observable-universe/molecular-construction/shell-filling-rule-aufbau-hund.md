@@ -1,4 +1,4 @@
-The $\Phi_1$-minimisation of [Shell filling minimises $\Phi_1$ (aufbau from LP dual)](#prop:shell-filling-rule) reproduces the aufbau and Hund rules:
+The $\Phi_1$-minimisation of [Shell filling minimises $\Phi_1$: the LP dual of the electron assignment](#prop:shell-filling-rule) reproduces the aufbau and Hund rules under the proposition's two hypotheses. The reasons expected for each are below; neither $\Phi_1$ comparison is derived yet.
 
 1. Inner shells ($n < n_{\mathrm{val}}$) fill completely because each additional :refterm[electron]{#electron-knot} in a partly filled inner shell reduces $\Phi_1$ more than any valence electron.
 

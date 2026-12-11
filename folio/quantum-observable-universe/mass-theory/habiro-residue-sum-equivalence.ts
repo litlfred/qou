@@ -53,6 +53,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:full-pole-structure-mass-trace"],
+  proofs: ["prf:habiro-residue-sum-equivalence"],
   cites: ["habiro2004", "jones1987"],
   tags: [
     "habiro-ring",

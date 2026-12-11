@@ -19,7 +19,9 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-heisenberg-commutator",
   "cites": [
-    "references/heisenberg1958"
+    "references/doplicher-fredenhagen-roberts1995",
+    "references/heisenberg1958",
+    "references/regge1961"
   ],
   "tags": [
     "heisenberg",

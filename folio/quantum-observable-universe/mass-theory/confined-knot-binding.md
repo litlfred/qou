@@ -16,7 +16,7 @@ $$
 
 *The cancellation uses $W_{\mathrm{sym}} = W_{\mathrm{alt}}$ and fails for the Markov weights $y_\lambda$ at $z = q^3/(q^2+1)$, where $y_{(1,1,1)} = 0 \neq y_{(3)}$.*
 
-Two further statements are not part of the proposition. First, the 2-dimensional standard representation produces non-commuting cross-channel terms between adjacent generators, which are expected to give the Markov-weighted pair interaction term $\delta_{\times}$; this is not proved here. Second, for an $A$-nucleon system built through quark, nucleon and nuclear jet levels, one would like the total knot factor to be the product of the character ratios across all levels; the next paragraphs show that this product is not defined as written.
+Two further statements are not part of the proposition. First, the 2-dimensional standard representation produces non-commuting cross-channel terms between adjacent generators, which are expected to give the Markov-weighted pair interaction term $\delta_{\times}$; this is pending. Second, for an $A$-nucleon system built through quark, nucleon and nuclear jet levels, one would like the total knot factor to be the product of the character ratios across all levels; the next paragraphs show that this product is not defined as written.
 
 ## The three levels are not in one convention
 

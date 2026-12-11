@@ -14,7 +14,8 @@
   "kind": "lemma",
   "title": "Descended term is the unknot-core holonomy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp"
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp",
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-transient"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-topological-mass-holonomy"

@@ -1,5 +1,6 @@
 """Exact tests T1-T4 of PREREGISTRATION.md (site spacing d = 3a, a = lambda_pi/2). sympy only."""
 import json, sympy as sp
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 
 r, k, a, s = sp.symbols('r k a s', positive=True)
 
@@ -40,4 +41,4 @@ out['T4'] = {'mode': str(mode), 'inv_mean_inverse': str(sp.simplify(1/inv)), 'rm
              'median_equation_in_x=r/a': f'{cdf} = 1/2'}
 out['verdict'] = 'reduction' if (out['T1_Yhat_ok'] and out['T1_rho2hat_ok'] and out['T2_ok'] and out['T3_ok']) else 'negative'
 print(json.dumps(out, indent=1, default=str))
-json.dump(out, open('spacing.witness.json', 'w'), indent=1, default=str)
+_awj('spacing.witness.json', q0_stamped(out, "independent", 'exact sympy tests of the site spacing d = 3a in symbols; no q pin is read'), indent=1, default=str)

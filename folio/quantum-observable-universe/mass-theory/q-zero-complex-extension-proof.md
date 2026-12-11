@@ -1,10 +1,15 @@
-Each :refterm[aether]{#aether} identity is stated in the cited literature
-(Wenzl 1988; Jones 1987) over a commutative ring with $q$ a unit;
-the aether identities used here (the :refterm[bi-filtration]{#hq-bi-filtration} of $H_q$, the
-explicit central idempotent, the categorical $q$-Lie bracket and the bar
-involution) are likewise stated over a commutative ring $R$ (or a stronger
-structure) with $q \in R$ and without any ordering predicate on $q$.
+Each :refterm[aether]{#aether} identity—the Hecke quadratic
+$\sigma_i^2 = (q - q^{-1})\sigma_i + 1$, the :refterm[bar involution]{#bar-involution}
+sending $q \mapsto q^{-1}$ and $\sigma_i \mapsto \sigma_i^{-1} = \sigma_i - (q - q^{-1})$,
+the symmetric :refterm[Frobenius pairing]{#frobenius-pairing}
+$\langle x, y\rangle_F = \mathrm{tr}_M(xy)$, and the Markov trace $\mathrm{tr}_M$
+with tower stabilisation $\mathrm{tr}_M \circ \iota = \mathrm{tr}_M$—is constructed
+over an arbitrary commutative ring $R$ with a unit parameter $q \in R^\times$ (and,
+at the convention-D Markov parameter $z = q^3/(q^2 + 1)$, invertibility of $q^2 + 1$),
+without any ordering predicate on $R$ \cite{wenzl1988, jones1987}.
 
-The condition $\lvert q \rvert > 1$ on $\mathbb{C}$ is sufficient to
-make $q$ a unit (since $\lvert q \rvert > 0$ implies $q \neq 0$), so
-the existing polymorphic identities specialize. $\quad\square$
+For $q \in \mathbb{C}$ with $\lvert q \rvert > 1$, one has $\lvert q \rvert > 0$ so
+$q \in \mathbb{C}^\times$ is a unit, and $\lvert q^2 + 1 \rvert \ge \lvert q \rvert^2 - 1 > 0$
+so $q^2 + 1 \in \mathbb{C}^\times$ is also invertible. Instantiating the polymorphic
+commutative-ring constructions at $R = \mathbb{C}$ therefore transfers the Hecke
+quadratic, the bar involution, the Frobenius pairing, and the Markov trace verbatim. $\quad\square$

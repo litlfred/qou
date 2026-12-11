@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-precision-ladder-equivalence"
+  ],
   "cites": [
     "references/habiro2004",
     "references/jones1987",
@@ -28,7 +31,7 @@
     "1ppQ",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.habiro_integral",
+  "leanRef": "qou:QOU.BraidKnot.habiro_expansion_atomic",
   "text": "habiro-precision-ladder-equivalence.md",
   "leanSource": "habiro-precision-ladder-equivalence.lean",
   "provenance": "authored"

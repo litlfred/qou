@@ -1,0 +1,46 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4913474af584",
+          "ts": "7118d1370383",
+          "lean": "a1922c383554",
+          "lean_statement": "1f53f4684ceb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.386Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.LinkCarrier.AlexanderTheorem (QOU/BraidsAndKnots/LinkCarrier.lean:140) is a definition, not a proof: 'def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close'. No theorem proves it for any model; LinkModel is an arbitrary carrier with an arbitrary close map (no geometry), so for a general M the Prop is false. The narrative asserts every oriented link in S^3 is a closed braid and gives a cited proof sketch; the Lean proves nothing of it (the .ts caveat itself says 'Lean pending'). Narrative proof is a citation plus one-sentence sketch.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "4913474af584",
+          "ts": "7118d1370383",
+          "lean": "a1922c383554",
+          "lean_statement": "1f53f4684ceb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:34.545Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.LinkCarrier.AlexanderTheorem (QOU/BraidsAndKnots/LinkCarrier.lean:140) is a definition, not a proof: 'def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close'. No theorem proves it for any model; LinkModel is an arbitrary carrier with an arbitrary close map (no geometry), so for a general M the Prop is false. The narrative asserts every oriented link in S^3 is a closed braid and gives a cited proof sketch; the Lean proves nothing of it (the .ts caveat itself says 'Lean pending'). Narrative proof is a citation plus one-sentence sketch.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:34.545Z"
+}

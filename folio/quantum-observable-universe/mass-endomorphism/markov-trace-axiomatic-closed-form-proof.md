@@ -1,3 +1,5 @@
+The idea is to push the word down to the six-element basis of $H_3(q)$, where the three trace axioms give every value directly. Powers of a single generator collapse to linear combinations of $\sigma_i$ and $1$ by the Hecke quadratic, so $\sigma_1^7\sigma_2^4$ becomes a combination of $1, \sigma_1, \sigma_2, \sigma_1\sigma_2$ with coefficients in $\mathbb{Z}[h]$; the trace of each is a power of $z$, and the denominator is then read off from the $q$-adic orders of the pieces.
+
 **Step 1: Hecke-power recurrence.** One applies the Hecke quadratic relation iteratively. One sets $\sigma_i^k = a_k\sigma_i + b_k$ with $a_k, b_k \in \mathbb{Z}[h]$. Multiplying by $\sigma_i$ yields:
 
 $$
@@ -28,7 +30,7 @@ $$
 
 **Step 5: The denominator.** By induction, $a_k$ is a monic polynomial in $h$ of degree $k-1$ for $k \geq 1$, and $b_k = a_{k-1}$. Since $h^m = (-1)^m q^{-m} + (\text{higher powers of } q)$, the lowest power of $q$ in $a_k$ is $q^{-(k-1)}$, with coefficient $(-1)^{k-1}$. As $z = q^3/(q^2+1)$ has $q$-adic order $3$, the three summands $a_7a_4z^2$, $(a_7b_4 + b_7a_4)z$ and $b_7b_4$ have $q$-adic orders $-3$, $-5$ and $-7$, and denominators dividing $q^3(q^2+1)^2$, $q^5(q^2+1)$ and $q^7$ respectively. Hence $N := q^7(q^2+1)^2\,\mathrm{tr}_M(\sigma_1^7\sigma_2^4)$ lies in $\mathbb{Z}[q]$, and it remains to show that $N$ is prime to $q$ and to $q^2+1$. The constant term of $N$ is the coefficient of $q^{-7}$ in $b_7b_4 = a_6a_3$, namely $(-1)^5(-1)^2 = -1 \neq 0$. At $q = i$ one has $h = 2i$, and the recurrence $a_{k+1} = 2i\,a_k + a_{k-1}$ gives $a_k(2i) = k\,i^{k-1}$; since the last two summands of $N$ carry the factor $q^2+1$, $N(i) = i^7 \cdot i^6\, a_7(2i)\,a_4(2i) = i^{13} \cdot (-7)(-4i) \neq 0$, and $N(-i) = \overline{N(i)} \neq 0$ because $N$ has real coefficients. So the reduced denominator is exactly $q^{7}(q^{2}+1)^{2}$.
 
-This methodology is fully axiomatic. It invokes only the Hecke quadratic relation, the Markov axioms and cyclicity. One does not use representation theory, Hoefsmit-Wenzl seminormal construction, or character tables.
+The argument uses only the Hecke quadratic relation, the Markov axioms and cyclicity; no representation theory, seminormal (Hoefsmit–Wenzl) matrices or character tables enter. This is also why the value is forced: Steps 1 and 2 reduce the word to the basis, and on the basis Step 3 leaves no freedom, so any functional satisfying the three axioms takes the stated value on $\sigma_1^7\sigma_2^4$.
 
 ## References
 

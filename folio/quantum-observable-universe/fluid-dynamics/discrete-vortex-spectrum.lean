@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
+import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # QOU.FluidDynamics.discrete_vortex_spectrum — discrete vortex mode spectrum
@@ -9,7 +10,7 @@ The `q`-Laplacian on a stable vortex filament has a discrete spectrum
 `E_j = ℏ_q/(2 I_q) · [j]_q [j+1]_q`, and ladder transitions have energy
 `ΔE = E_{j'} − E_j`.
 
-LaTeX label: `prop:discrete-vortex-spectrum`
+LaTeX label: `conj:discrete-vortex-spectrum`
 
 ## What the load-bearing claim is
 
@@ -28,12 +29,15 @@ the headline theorem `discrete_vortex_spectrum` states the full
 proposition as their conjunction (matching the `.ts` `lean.ref`), with
 projection theorems for the individual claims. Mirrors the build-graph
 copy under `QOU/FluidDynamics/discrete_vortex_spectrum.lean`. The
-`q`-integer `[k]_q` is supplied as an abstract function `qInt : ℕ → ℝ`,
-and the classical limit is modelled by `q = 1 → ∀ k, qInt k = k`.
+`q`-integer `[k]_q` is the corpus's classical-extended balanced `q`-integer
+`QOU.QInteger.qIntBalCl q k` (`(q^k − q^{−k})/(q − q^{−1})` away from `q = 1`, `k` at
+`q = 1`), and the classical limit is the theorem `discrete_vortex_classical_limit`.
+Until 2026-12-07 (bean `qou-k7rb` item 7) `qInt` was a free field and the classical
+limit a field, so an instance could choose any function.
 
 ## References
 - [leitner2026] §Fluid dynamics / Discrete vortex spectrum,
-  prop:discrete-vortex-spectrum
+  conj:discrete-vortex-spectrum
 -/
 
 namespace QOU.FluidDynamics
@@ -45,8 +49,6 @@ class DiscreteVortexSpectrumContext where
   /-- The substrate parameter `q : ℝ` (`q > 1` in the spectral regime;
       the classical limit is `q = 1`). -/
   q : ℝ
-  /-- The `q`-integer `[k]_q = (qᵏ − q⁻ᵏ)/(q − q⁻¹)`. -/
-  qInt : ℕ → ℝ
   /-- Quantum of action `ℏ_q > 0`. -/
   hbar : ℝ
   hbar_pos : 0 < hbar
@@ -64,21 +66,31 @@ class DiscreteVortexSpectrumContext where
   /-- The transition energy `ΔE_{j→j'}` between intensity levels. -/
   deltaE : ℕ → ℕ → ℝ
   /-- **(1) Eigenvalue spectrum.** `λ_k = [k]_q² · ℏ_q / L_q²`. -/
-  spectrum : ∀ k, lam k = (qInt k) ^ 2 * hbar / Lq ^ 2
+  spectrum : ∀ k, lam k = (QOU.QInteger.qIntBalCl q k) ^ 2 * hbar / Lq ^ 2
   /-- **(2) Energy levels.** `E_j = ℏ_q/(2 I_q) · [j]_q [j+1]_q`, with the
-      level energy reading `qInt n * qInt (n+1)`. -/
-  energy_level : ∀ n, energy n = hbar / (2 * Iq) * (qInt n * qInt (n + 1))
+      level energy reading `[n]_q * [n+1]_q`. -/
+  energy_level : ∀ n, energy n
+    = hbar / (2 * Iq) * (QOU.QInteger.qIntBalCl q n * QOU.QInteger.qIntBalCl q (n + 1))
   /-- **(3) Ladder transitions, selection rule `|j − j'| = 1`.** For levels
       one rung apart (`n+1 = m` or `m+1 = n`) the transition energy is the
       level-energy difference `E_{j'} − E_j`. -/
   ladder_transition : ∀ n m, (n + 1 = m ∨ m + 1 = n) →
     deltaE n m = energy m - energy n
-  /-- **(4) Classical limit.** At `q = 1` the `q`-integer collapses to the
-      ordinary integer, `[k]_q → k`, recovering the Kelvin-wave / rigid-rotor
-      spectrum (`[j]_q[j+1]_q → j(j+1)`). -/
-  classical_limit : q = 1 → ∀ k, qInt k = (k : ℝ)
 
-/-- **Discrete vortex mode spectrum** ([`prop:discrete-vortex-spectrum`]).
+/-- The `q`-integer `[k]_q` of the filament: the corpus's classical-extended
+    balanced `q`-integer at the context's `q` (not a free field). -/
+noncomputable abbrev DiscreteVortexSpectrumContext.qInt
+    (ctx : DiscreteVortexSpectrumContext) (k : ℕ) : ℝ :=
+  QOU.QInteger.qIntBalCl ctx.q k
+
+/-- **(4) Classical limit**, a theorem: at `q = 1` the `q`-integer is the ordinary
+    integer, `[k]_q = k`, recovering the Kelvin-wave / rigid-rotor spectrum. -/
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
+theorem DiscreteVortexSpectrumContext.classical_limit (ctx : DiscreteVortexSpectrumContext)
+    (hq : ctx.q = 1) (k : ℕ) : ctx.qInt k = (k : ℝ) := by
+  simp [DiscreteVortexSpectrumContext.qInt, hq]
+
+/-- **Discrete vortex mode spectrum** ([`conj:discrete-vortex-spectrum`]).
 
     The full proposition: (1) the discrete eigenvalue spectrum
     `λ_k = [k]_q² · ℏ_q / L_q²`, (2) the intensity energy levels
@@ -86,8 +98,16 @@ class DiscreteVortexSpectrumContext where
     selection rule `|j − j'| = 1` with energy `ΔE = E_{j'} − E_j`, and
     (4) the classical limit `q → 1`, `[k]_q → k`. All four md bullets are
     bundled here so the `lean.ref` target states the complete proposition,
-    not just the eigenvalue spectrum. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+    not just the eigenvalue spectrum.
+
+    Not derived here: this returns the class fields
+    `DiscreteVortexSpectrumContext.spectrum`,
+    `DiscreteVortexSpectrumContext.energy_level`,
+    `DiscreteVortexSpectrumContext.ladder_transition` and
+    `DiscreteVortexSpectrumContext.classical_limit` as they are, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 def discrete_vortex_spectrum [ctx : DiscreteVortexSpectrumContext] :
     (∀ k, ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2) ∧
     (∀ n, ctx.energy n = ctx.hbar / (2 * ctx.Iq) * (ctx.qInt n * ctx.qInt (n + 1))) ∧
@@ -98,14 +118,14 @@ def discrete_vortex_spectrum [ctx : DiscreteVortexSpectrumContext] :
 /-- **Eigenvalue spectrum** (md item (1), projection of
     `discrete_vortex_spectrum`). The eigenvalues of the `q`-Laplacian on the
     filament are `λ_k = [k]_q² · ℏ_q / L_q²`. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_eigenvalues [ctx : DiscreteVortexSpectrumContext]
     (k : ℕ) :
     ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2 :=
   ctx.spectrum k
 
 /-- **Intensity energy levels.** `E_j = ℏ_q/(2 I_q) · [j]_q [j+1]_q`. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_energy_levels [ctx : DiscreteVortexSpectrumContext]
     (n : ℕ) :
     ctx.energy n = ctx.hbar / (2 * ctx.Iq) * (ctx.qInt n * ctx.qInt (n + 1)) :=
@@ -114,7 +134,7 @@ theorem discrete_vortex_energy_levels [ctx : DiscreteVortexSpectrumContext]
 /-- **Transition energy** `ΔE_{j→j'} = E_{j'} − E_j`, the energy released
     or absorbed in a ladder transition (md formula (3)), obtained by
     differencing the level energies. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_transition_energy
     [ctx : DiscreteVortexSpectrumContext] (n m : ℕ) :
     ctx.energy m - ctx.energy n
@@ -125,7 +145,7 @@ theorem discrete_vortex_transition_energy
 /-- **Ladder selection rule** (md item (3)): for adjacent intensity levels
     (`|j − j'| = 1`, i.e. `n+1 = m` or `m+1 = n`) the transition energy is the
     level-energy difference, with the closed form below. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_ladder_rule
     [ctx : DiscreteVortexSpectrumContext] (n m : ℕ)
     (h : n + 1 = m ∨ m + 1 = n) :
@@ -136,7 +156,7 @@ theorem discrete_vortex_ladder_rule
 
 /-- **Classical limit** (md item (4)): at `q = 1` the `q`-integer collapses to
     the ordinary integer `[k]_q → k`, recovering the Kelvin-wave spectrum. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_classical_limit
     [ctx : DiscreteVortexSpectrumContext] (hq : ctx.q = 1) (k : ℕ) :
     ctx.qInt k = (k : ℝ) :=

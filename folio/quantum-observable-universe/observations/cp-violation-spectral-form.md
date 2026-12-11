@@ -27,7 +27,7 @@ $$
 *to leading order. The difference $n_{(1^n)} - n_{(n)}$ scales with total crossing number, recovering $\delta_{\mathrm{CP}} \sim n_c \theta_{\mathrm{res}}$.*
 
 **Sketch.**
-Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The alternating block $V_{(1^n)}$ provides phase asymmetry, carrying $(-q)^{-w}$ on a writhe-$w$ crossing ([crossing reversal](#prop:antiparticle-crossing-reversal), which is time reversal; the [antiparticle](#def:antiparticle) keeps the word). The symmetric block carries $q^w$. Their ratio's imaginary part isolates the CP-violating amplitude.
+Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The alternating block $V_{(1^n)}$ provides phase asymmetry, carrying $(-q)^{-w}$ on a writhe-$w$ crossing ([crossing reversal](#prop:antiparticle-crossing-reversal), the word part of the [antiparticle](#def:antiparticle)). The symmetric block carries $q^w$. Their ratio's imaginary part isolates the CP-violating amplitude.
 
 **Falsifiability.**
 Amphicheiral knots must yield exactly $\delta_{\mathrm{CP}} = 0$. Any amphicheiral :refterm[hadron]{#hadron} exhibiting CP violation falsifies this characterization.

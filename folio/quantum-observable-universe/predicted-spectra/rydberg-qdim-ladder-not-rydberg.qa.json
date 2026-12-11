@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2e7633e5a349",
+          "ts": "f5c0547ea3b5",
+          "lean": "9fe06ea74121",
+          "lean_statement": "f5d4845631eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:56.151Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "RydbergContentLadder.lean:147 qdim_ladder_ne_rydberg (sorry-free, ordered comm ring, q>0 unit, q!=1, 2 a unit): Ring.inverse((q+q^-1)^2) != Ring.inverse 4. That is the statement's E2/E1 = 1/[2]_q^2 != 1/4; the proof derives (q^2-1)^2=0, q^2=1, q=1 exactly as the narrative does. The Kibler-Negadi remark is backed by knLevel_two_ne_four / kn_ratio_ne_rydberg; I checked its displayed identity by hand ((s-s^-1)^2/(s+s^-1)^2 = (s^2-1)^4/(s^4-1)^2).",
+        "notes": "The remark that [n]_q grows like q^n (geometric decay) is unformalised commentary, outside the statement."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:56.151Z"
+}

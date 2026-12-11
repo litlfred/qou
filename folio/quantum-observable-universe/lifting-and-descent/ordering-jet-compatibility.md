@@ -5,8 +5,8 @@ $$
   a \prec_n b \implies \ell_n(a) \prec_{n+1} \ell_n(b), \qquad a, b \in A_n.
 $$
 
-2. **(Compatibility with multiplication.)** *The ordering $\prec_{n+1}$ satisfies left and right compatibility. If $a \prec_{n+1} b$, then $c \cdot a \prec_{n+1} c \cdot b$ and $a \cdot d \prec_{n+1} b \cdot d$ for all $c, d \in A_{n+1}$ ([admissible system](#unital-groebner-bases:def:admissible-system)).*
+2. **(Compatibility with multiplication.)** *The ordering $\prec_{n+1}$ satisfies left and right compatibility on monomials. If $a \prec_{n+1} b$ for monomials $a, b$ of $A_{n+1}$, then $c \cdot a \prec_{n+1} c \cdot b$ and $a \cdot d \prec_{n+1} b \cdot d$ for all monomials $c, d$, the products being taken as words ([admissible system](#unital-groebner-bases:def:admissible-system)).*
 
 3. **(Well-foundedness.)** *Each $\prec_n$ is well-founded. There are no infinite descending chains in the Hecke basis of $A_n$.*
 
-4. **(Direct limit.)** *The direct limit algebra $\mathcal{A}_\infty = \varinjlim \mathrm{End}(A_n)$ ([direct limit algebra](#def:direct-limit-algebra)) carries a filtered admissible ordering $\prec_\infty = \bigcup_n \prec_n$. Every element $a \in \mathcal{A}_\infty$ has a well-defined leading monomial $\mathrm{LM}(a)$ with respect to $\prec_\infty$. The Gröbner--Shirshov reduction algorithm terminates on every element of $\mathcal{A}_\infty$ that belongs to a finite level $A_n$.*
+4. **(Direct limit.)** *The union $A_{<\infty} = \bigcup_n A_n$ of the tower along the embeddings $\ell_n$ carries the ordering $\prec_\infty = \bigcup_n \prec_n$ on the union of the monomial bases. Every nonzero element $a \in A_{<\infty}$ has a leading monomial $\mathrm{LM}(a)$ with respect to $\prec_\infty$, which does not depend on the level $A_n$ containing $a$ at which it is computed. The Gröbner--Shirshov reduction algorithm terminates on every element of $A_{<\infty}$.*

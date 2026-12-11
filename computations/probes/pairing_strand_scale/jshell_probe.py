@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", 
 sys.path[:0] = [os.path.join(R, "tools", "qou-substrate", "python")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 from qou_substrate.constants import q_at
 q = q_at(30)
@@ -72,4 +73,4 @@ f = lambda s: mp.mpf(s); T = out["trials"]
 out["predictions"] = {"P1_J1_spread_lt_25": bool(f(T["J1"]["spread_pct"]) < 25),
                       "P2_J1_spread_lt_J0": bool(f(T["J1"]["spread_pct"]) < f(T["J0"]["spread_pct"])),
                       "P3_J1_abs_fall_lt_15": bool(abs(f(T["J1"]["fall_221_vs_101_pct"])) < 15)}
-print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(HERE, "jshell.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "jshell.witness.json"), q0_stamped(out, "proton"), indent=1)

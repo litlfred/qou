@@ -177,7 +177,7 @@ theorem jonesAtOne_doubleHopf_eq_four :
 
 /-! ## Composing the chain: σ² → Hopf → -2 -/
 
--- Ref: [leitner2026] prop:q-beta-c3-hopf-three-fold-markov
+-- Ref: [leitner2026] rem:q-beta-c3-hopf-three-fold-markov
 -- Ref: [leitner2026] rem:braid-link-types
 /-- **Chain composition**: σ² in B_2 has Markov-closure-Jones-at-1 value -2.
     Closes by chaining `closure2_at_two_crossings_eq_hopf` and

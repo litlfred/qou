@@ -89,4 +89,32 @@ theorem invariant_functional_unique
       rw [ih ((T.descent k) x)]
       rw [ft.compatible k x]⟩
 
+
+/-- **The Schur hypothesis from the statement's.** If level `0` is spanned by one
+    element `u` (the identity) on which the trace is `1`, every functional at
+    level `0` is `ψ u` times the trace. -/
+-- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Uniqueness)
+theorem schur_of_spanned_by
+    (T : AlgebraTower R) (ft : FrobeniusTraceSystem (R := R) T) (u : T.levelMod 0)
+    (hspan : ∀ x : T.levelMod 0, ∃ c : R, x = c • u) (hu : ft.trace 0 u = 1)
+    (ψ : T.levelMod 0 →ₗ[R] R) : ∀ x, ψ x = ψ u * ft.trace 0 x := by
+  intro x
+  obtain ⟨c, rfl⟩ := hspan x
+  simp [map_smul, hu, mul_comm]
+
+/-- **`prop:vacuum-state`, uniqueness with normalisation.** On a tower whose level
+    `0` is spanned by the identity `u` with trace `1`, a descent-compatible family
+    of functionals normalised by `ψ₀ u = 1` is the trace family at every level. -/
+-- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Uniqueness)
+theorem vacuum_functional_unique
+    (T : AlgebraTower R) (ft : FrobeniusTraceSystem (R := R) T) (u : T.levelMod 0)
+    (hspan : ∀ x : T.levelMod 0, ∃ c : R, x = c • u) (hu : ft.trace 0 u = 1)
+    (ψ : ∀ n, T.levelMod n →ₗ[R] R)
+    (ψ_compat : ∀ n x, ψ n ((T.descent n) x) = ψ (n + 1) x)
+    (hnorm : ψ 0 u = 1) : ∀ n x, ψ n x = ft.trace n x := by
+  intro n
+  induction n with
+  | zero => intro x; rw [schur_of_spanned_by T ft u hspan hu (ψ 0) x, hnorm, one_mul]
+  | succ k ih => intro x; rw [← ψ_compat k x, ih, ft.compatible k x]
+
 end QOU.Torsion

@@ -15,7 +15,7 @@ Each rung `k ≥ 2` is a polynomial in `(b, ℏ_q)` where `b` satisfies the Hoef
 defining quadratic `b² = (q⁴ + q² + 1) / (q² + 1)²` (`hoefsmitBSq`), and the
 `N = 1` cosine factor enters as an explicit scalar parameter `n1`.
 
-LaTeX label: `prop:q-beta-categorical-precision-ladder`
+LaTeX label: `rem:q-beta-categorical-precision-ladder`
 -/
 
 namespace QOU.BraidKnot
@@ -26,7 +26,7 @@ def hoefsmitBSqAlg {K : Type*} [Field K] (q : K) : K :=
   (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
 
 /-- `b²(q⁻¹) = b²(q)` over any field `K` (`q ≠ 0`). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 theorem hoefsmitBSqAlg_bar_invariant {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
     hoefsmitBSqAlg q⁻¹ = hoefsmitBSqAlg q := by
   unfold hoefsmitBSqAlg
@@ -114,18 +114,18 @@ theorem precision_ladder_N5_canonical_compat_root
   ring
 
 /-- **Inductive categorical closure of `c_k`** (named conditional conjecture, §3b). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder §"Open conjecture (N≥4)"
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder §"Open conjecture (N≥4)"
 def qbeta_inductive_categorical_closure_conjecture
     (inst : QBetaPrecisionLadderCoefficients) : Prop :=
   ∀ k : ℕ, 4 ≤ k → ∀ q : ℝ, 0 < q →
     inst.c_k_at_q k q⁻¹ = inst.c_k_at_q k q
 
 /-- Abstract true categorical `N = 3` coefficient `c_3(q)`. -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 def qBetaC3Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit
 
 /-- **`N = 3` structural-form class for `Q_β`** (§3b-cond). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 -- Ref: [jones1985] doi:10.2307/1971403
 class QbetaC3StructuralFormClass : Prop where
   c3_is_jones_hopf :
@@ -134,11 +134,11 @@ class QbetaC3StructuralFormClass : Prop where
     rfl
 
 /-- Abstract true categorical `N = 7` coefficient `c_7(q)`. -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 def qBetaC7Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit ^ 3
 
 /-- **`N = 7` structural-form class for `Q_β`** (§3b-cond). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 class QbetaC7StructuralFormClass : Prop where
   c7_is_jones_cubed :
     ∀ (q : ℝ), q > 0 → qBetaC7Categorical q = jonesHopfClassicalLimit ^ 3 := by

@@ -19,7 +19,7 @@
   "cites": [
     "references/leitner2026"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.jet_tower_tail_bound",
+  "leanRef": "qou:QOU.MassEndomorphism.jet_tower_convergence",
   "text": "jet-tower-convergence.md",
   "leanSource": "jet-tower-convergence.lean",
   "provenance": "authored"

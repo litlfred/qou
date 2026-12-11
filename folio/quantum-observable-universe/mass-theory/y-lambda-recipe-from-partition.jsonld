@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-cyclotomic-factorization"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-y-lambda-recipe-from-partition"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/macdonald1995"

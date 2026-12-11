@@ -1,6 +1,11 @@
-**Lemma (conditional on [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality)).** The forcing of $\mathrm{rank}(V) = 2$ below uses the classical count of the antisymmetric channel.
+**Lemma (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality)).** The forcing of $n = 2$ in item 2 rests on the rank-naturality hypothesis, the classical count of the antisymmetric channel.
 
-Let $(\mathbf{C}, \otimes, \mathbf{1})$ be an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category}, and let $V$ be a simple object that is symplectically self-dual: there exists an isomorphism $\phi \colon V \xrightarrow{\sim} V^{\vee}$ satisfying $\phi^{\vee} = -\phi$. The alternating condition makes the pairing $\mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ factor through $\Lambda^2 V$, producing an epimorphism $\epsilon \colon \Lambda^2 V \to \mathbf{1}$. If moreover $\epsilon$ is an isomorphism, $\Lambda^2 V \cong \mathbf{1}$, then $\mathrm{rank}(\Lambda^2 V) = 1$, and, for a fibre whose braiding deforms the symmetry flatly (so that $\mathrm{rank}(\Lambda^2 V) = \binom{\mathrm{rank}(V)}{2}$ as at $q = 1$), this forces $\mathrm{rank}(V) = 2$; at $q \neq 1$ without flatness only the categorical dimension $q + q^{-1}$ is fixed. The alternating condition alone does not fix the rank: symplectically self-dual simple objects of every even rank exist. The volume form factorization is:
+Let $R$ be a commutative ring in which $2$ is invertible, let $M$ be an $R$-module (the fibre of an object $V$), and let $B \colon M \times M \to R$ be a bilinear pairing that changes sign under transposition, $B(w, v) = -B(v, w)$. This is the case for $B = \mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ when $\phi \colon V \xrightarrow{\sim} V^{\vee}$ is a symplectic self-duality, $\phi^{\vee} = -\phi$. Then:
+
+1. $B$ is alternating: $B(v, v) = 0$ for every $v \in M$.
+2. Suppose the two channels of the braiding on the tensor square of an $n$-dimensional fibre have the ranks of a symmetry, $s + r = n^2$ and $s - r = n$ (rank-naturality), and the antisymmetric channel has rank $r = 1$, as it does when $\Lambda^2 V \cong \mathbf{1}$. Then $n = 2$.
+
+*Remark (not part of the proved statement).* Item 1 is what lets the pairing pass to the exterior square. In an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category} with $V$ simple and symplectically self-dual, the alternating pairing $\mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ factors through $\Lambda^2 V$ as an epimorphism $\epsilon \colon \Lambda^2 V \to \mathbf{1}$, and if $\epsilon$ is an isomorphism the antisymmetric channel has rank one, which is the hypothesis of item 2. That factorisation, and the identification of $n$ with the rank of $V$, are not part of the formal statement. The alternating condition alone does not fix the rank: symplectically self-dual simple objects of every even rank exist. At $q \neq 1$ without rank-naturality only the categorical dimension $q + q^{-1}$ is fixed. The factorisation, which supplies the volume form required by the QOU axioms, is:
 
 ```tex
 \begin{equation}\label{eq:volume-form-factorisation}
@@ -17,5 +22,3 @@ Let $(\mathbf{C}, \otimes, \mathbf{1})$ be an $R$-linear :refterm[rigid monoidal
 \end{tikzcd}
 \end{equation}
 ```
-
-This construction intrinsically satisfies the volume form requirement of the QOU axioms.

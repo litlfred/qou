@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-lp-stable",
     "papers/quantum-observable-universe/blocks/def-lp-confined"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lp-dual-stability"
+  ],
   "tags": [
     "lp-duality",
     "stability",

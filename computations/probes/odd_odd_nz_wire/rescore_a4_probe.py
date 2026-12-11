@@ -8,6 +8,7 @@ import _path_bridge  # noqa: F401
 import mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(COMP), 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps(40)
 from flint import arb, ctx
 ctx.prec = 256
@@ -64,5 +65,5 @@ W3 = mp.mpf(out["after_P"]["A>=4"]["mean_abs_pct"]) <= mp.mpf(out["before_T"]["A
 W4 = abs(dC - dA) < abs(dB - dA)
 W5 = mp.mpf(out["qbeta_A>=4_after_P"]["mean_abs_pct"]) - mp.mpf(out["qbeta_A>=4_before_T"]["mean_abs_pct"]) <= mp.mpf("0.5")
 out["predictions"] = {"W3'": bool(W3), "W4": bool(W4), "W5'": bool(W5)}; out["wire_F2_A>=4"] = bool(W3 and W4)
-json.dump(out, open(os.path.join(H, "rescore-a4.json"), "w"), indent=1)
+_awj(os.path.join(H, "rescore-a4.json"), out, indent=1)
 for k, v in out.items(): print(k, v)

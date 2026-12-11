@@ -629,7 +629,7 @@
           "in_degree": 0,
           "cone_size": 14,
           "depth": 9,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1021,6 +1021,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:mass-identity-unique row) Lean (sibling only; no library decl) is `(m₁ m₂ : R) (h : m₁ = m₂) : ‖m₁‖ = ‖m₂‖` — a tautology; the scaling law m₁ = | c | ·m₂ is not encoded. Proof: \"the norm transforms by | c | \" needs a multiplicative (absolute-value) norm, not given for R (a NormedCommRing only has ‖cx‖ ≤ ‖c‖‖x‖; | c | for c ∈ R is undefined); \"QU/QOU axioms uniquely determine Δ, ϱ, tr\" is asserted without argument. Statement and proof also use the formula ‖tr((∫_A⊗id)∘Δ∘ϱ)‖, which def:mass-identity (mass-identity.md) now says is wrong: the composite is in End(1) and \"no trace is applied\""
+      },
+      {
+        "field_hash": {
+          "md": "28b9dda59f13",
+          "ts": "338b07148116"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:21:00.000Z",
+        "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
+        "evidence": "Objections addressed: the proof works in R with no trace and no |c| on R (absolute value only after an evaluation φ, where it is multiplicative). The unsupported line 'axioms uniquely determine Δ, ϱ' is replaced by the actual reasons: ϱ is fixed by hypothesis, Δ is induced by the form via the dual basis and so rescales by c^-1, cancelling inside Ψ; prop:frobenius-pairing-unique gives that any two forms differ by a unit. Lean sibling remains a tautology (divergence noted; the narrative proves the scaling law)."
       }
     ],
     "da-lean-narrative-divergence": [

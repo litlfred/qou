@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Truncation depth needed for free-neutron $\\beta$-decay at 1 ppb",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-chain-convergence-mechanisms"
+    "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-chain-convergence-mechanisms",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms",
   "tags": [
     "q-beta",
     "truncation",

@@ -8,7 +8,7 @@ export default proposition({
   label: "prop:eigenvalue-product-expansion",
   title:
     "Eigenvalue product expansion of the nuclear braid Markov trace",
-  lean: { ref: "qou:QOU.BraidKnot.log_lambdaSym_expansion",
+  lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.EigenvalueProductExpansion.eigenvalue_product_expansion",
     validation: "not_checked",
   },
   uses: ["prop:universal-braid-branching"],

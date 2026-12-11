@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-trace-field",
   lean: {
-    ref: "qou:FiveTwo.disc_eq_neg_23",
+    ref: "qou:FiveTwo.fiveTwo_trace_field",
     validation: "not_checked",
   },
   title:
-    "The $5_2$ saddle cubic has discriminant $-23$: the invariant trace field is the cubic field of discriminant $-23$, and its only quadratic is $\\mathbb{Q}(\\sqrt{-23})$",
+    "The $5_2$ saddle cubic is irreducible over $\\mathbb{Q}$ with discriminant $-23$, a non-square",
   tags: [
     "five-two",
     "trace-field",
@@ -16,7 +16,7 @@ export default proposition({
     "bar-odd",
     "quadratic-resolvent",
   ],
-  uses: [],
+  uses: ["prop:hyperbolic-knot-shape-fields"],
   authorNotes: [
     {
       kind: "status",
@@ -34,13 +34,14 @@ export default proposition({
     },
     {
       kind: "caveat",
-      date: "2026-08-19",
+      date: "2026-12-08",
       body:
-        "The $S_3$/$A_3$ Galois argument identifying $\\mathbb{Q}(\\sqrt{-23})$ " +
-        "as the unique quadratic attached to $K$ is standard field theory and " +
-        "is **not** formalised here; only the discriminant identity is. The " +
-        "tower-law exclusion of $\\mathbb{Q}(\\sqrt{-7})$ likewise rests on " +
-        "$2 \\nmid 3$, which is argued in prose rather than in Lean.",
+        "The proposition's Lean is `FiveTwo.fiveTwo_trace_field` " +
+        "(`FiveTwoTraceFieldArithmetic.lean`): the discriminant identity, " +
+        "irreducibility over $\\mathbb{Q}$ and the two non-squares. The field " +
+        "theory built on them ($d_K = -23$, the $S_3$ Galois group, the unique " +
+        "quadratic $\\mathbb{Q}(\\sqrt{-23})$, the trace-field identification) " +
+        "is in `rem:fivetwo-trace-field-arithmetic`, cited and not formalised.",
     },
     {
       kind: "refined-framing",

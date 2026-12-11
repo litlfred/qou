@@ -9,6 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(here, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import _mpf_strict_json_default, q0_stamped  # noqa: E402
 set_compute_dps(80)
 from coulomb_energy import cell_coefficient  # noqa: E402  (q0^2, production)
@@ -56,7 +57,7 @@ def g(A):
     gb = num / vol
     _g[A] = (mp.mpf(gb.mid().str(85, radius=False)), mp.mpf((norm / vol).mid().str(85, radius=False)), gb.rad())
     _disk[str(A)] = [mp.nstr(_g[A][0], 85), mp.nstr(_g[A][1], 85), repr(float(gb.rad()))]
-    json.dump(_disk, open(_CACHE, 'w'), indent=0)
+    _awj(_CACHE, _disk, indent=0)
     return _g[A]
 
 rows = json.load(open(os.path.join(ROOT, "computations/probes/g2_twist_isospin_slope/per_row.json")))
@@ -83,7 +84,6 @@ held = {"H1": all(0 < _g[a][0] < 1 for a in As) and mono,
         "H3": sLH < sse(fixed(K["K1_fcc"])), "H4": not (sLH < sse(fixed(K["K2_sphere"]))),
         "H5": mp.mpf(res["pct_decoys_worse_L_H"]) >= mp.mpf("0.95")}
 print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); print(held)
-json.dump(q0_stamped({"results": res, "predictions_held": held,
+_awj(os.path.join(here, "law-h-ladder.witness.json"), q0_stamped({"results": res, "predictions_held": held,
                       "inputs_note": "per_row.json float64 comparison rows; g(A) by certified ball integration (python-flint acb.integral, 280 bits); scoring at 80 dps",
-                      "scope": "(a) diagnostic; nothing wired"}, "proton"),
-          open(os.path.join(here, "law-h-ladder.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+                      "scope": "(a) diagnostic; nothing wired"}, "proton"), indent=1, default=_mpf_strict_json_default)

@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace.NzReVolumePhaseOdd
+
 /-
 # The bar-EVEN (Volume) face of the NZ meridian deformation — corrected quadrature
 (cos → −sin): the Volume-deviation VANISHES on the real substrate ray
@@ -27,32 +29,16 @@ here.
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7 (§4, Lemma 4.1(a)–(b))
 -- Ref: [dimofte-garoufalidis-2013] https://doi.org/10.2140/gt.2013.17.1253 (Defns. 1.1–1.2, NZ-datum 1-loop layer)
 -- Ref: [leitner2026] docs/audits/2026-07-27-nzImVolume-sincos-convention-bug.md
+
+The earlier steps of this file are a chain of modules under `NZBarEvenVolumeFace/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 nzReVolume_add_phase_neg
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Positivity
 
 namespace QOU.MassTheory
 
 open Real
-
-/-- The **bar-even Volume-DEVIATION face** of the NZ meridian deformation
-(corrected quadrature): `Re 𝔙 − Vol = −(√3/2)·r²·sin(2φ)`. Odd in `φ`;
-vanishes identically on the real ray. -/
-noncomputable def nzReVolume (r φ : ℝ) : ℝ := -((Real.sqrt 3 / 2) * r ^ 2 * Real.sin (2 * φ))
-
-/-- **Real ray ⇒ Volume-deviation off (corrected).** `sin 0 = 0`: on the real
-substrate ray the Volume face is the undeformed `Vol` exactly. The old
-`nzReVolume r 0 = (√3/2)r²` (and its `≠ 0` / `> 0` corollaries) belonged to the
-CS face. -/
-theorem nzReVolume_real_ray (r : ℝ) : nzReVolume r 0 = 0 := by
-  dsimp [nzReVolume]
-  rw [mul_zero, Real.sin_zero, mul_zero, neg_zero]
-
-/-- The Volume-deviation face is **odd** in the phase (the CS face is the even
-one) — the quadrature signature that identifies which face is which. -/
-theorem nzReVolume_phase_odd (r φ : ℝ) : nzReVolume r (-φ) = -nzReVolume r φ := by
-  dsimp [nzReVolume]
-  rw [mul_neg, Real.sin_neg, mul_neg]
 
 /-- Phase-reflection cancellation (`kl2o`): the Volume-deviation face `nzReVolume r φ`
 cancels its reflected partner `nzReVolume r (-φ)` at every radius `r` and phase `φ`,

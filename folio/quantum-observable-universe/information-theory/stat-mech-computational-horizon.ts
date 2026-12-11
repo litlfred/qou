@@ -15,7 +15,7 @@ export default remark({
     "incompleteness",
   ],
   uses: [
-    "prop:phase-transition-boundary",
+    "def:phase-transition-boundary",
     "rem:incompleteness-horizon",
   ],
 });

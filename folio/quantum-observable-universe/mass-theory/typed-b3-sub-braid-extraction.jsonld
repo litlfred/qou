@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-link-types"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov",
   "cites": [
     "references/jones1985"
   ],

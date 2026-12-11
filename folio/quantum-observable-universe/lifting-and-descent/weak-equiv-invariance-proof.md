@@ -1,35 +1,15 @@
-By \cite[Theorem 1.1]{yekutieli2010}, a weak equivalence of central
-extensions of gerbes induces an isomorphism on the category of global
-objects up to isomorphism.  In the :refterm[brane]{#brane} tower, the coface maps (jet
-prolongation) and codegeneracy maps (:refterm[descent]{#descent}) compose to give the :refterm[descent]{#descent}
-involution $\hat{\tau}_n$ ([:refterm[descent]{#descent} involution](#def:descent-involution)), which is
-idempotent.  The image $\mathcal{A}_{n+1}^{\mathrm{desc}}$
-([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)) is therefore isomorphic, as
-an algebra, to the level-$n$ section algebra via the ascent embedding
-$\ell_n$.
+**Proof.** The vacuum state is built from functionals on the individual levels that are compatible with descent, and a weak equivalence moves between levels one step at a time. Invariance under a zigzag therefore reduces to invariance under a single step, and a single step is exactly the compatibility that defines the vacuum.
 
-For the vacuum state, the compatibility
-$\tau(\iota_n(a|_n)) = \tau^{(n)}(a|_n)$ holds by the universal property
-of the direct limit ([direct limit algebra](#def:direct-limit-algebra)).  The
-Haar-averaging construction in the proof of
-[vacuum state](#prop:vacuum-state) produces states $\tau^{(n)}$ that are
-compatible with the transition maps:
-$\tau^{(n+1)} \circ \iota_{n,n+1} = \tau^{(n)}$, where
-$\iota_{n,n+1}$ is the transition map.  A zigzag of coface and
-codegeneracy maps between levels $n$ and $m$ factors as a sequence of
-such transition maps and their adjoints (the :refterm[descent]{#descent} homomorphisms),
-each of which preserves the Haar state by equivariance
-([:refterm[descent]{#descent}](#lem:descent), Step 5).
+*The vacuum at each level.* By the [vacuum state](#prop:vacuum-state) construction, $\tau$ restricts on level $n$ to the functional $\tau^{(n)}(\alpha) = \varepsilon_n \circ \alpha \circ \eta_n$, and these satisfy $\tau^{(n)} \circ \mathfrak{d}_{n+1} = \tau^{(n+1)}$, because the ascent and restriction maps preserve the unit and counit. Since $\iota_n$ is the embedding of level $n$ into the [direct limit algebra](#def:direct-limit-algebra), $\tau(\iota_n(x)) = \tau^{(n)}(x)$ for every $x$ at level $n$.
 
-Therefore the expectation value
-$\tau(\iota_n(a|_n)) = \tau^{(n)}(a|_n) = \tau^{(m)}(a|_m) = \tau(\iota_m(a|_m))$
-is invariant under weak equivalence.
+*One step.* The restriction $a|_n$ of an observable to level $n$ is obtained from its restriction to level $n+1$ by the [descent](#lem:descent) homomorphism, $a|_n = \mathfrak{d}_{n+1}(a|_{n+1})$. Then
+$$
+  \tau\bigl(\iota_n(a|_n)\bigr) = \tau^{(n)}\bigl(\mathfrak{d}_{n+1}(a|_{n+1})\bigr) = \tau^{(n+1)}(a|_{n+1}) = \tau\bigl(\iota_{n+1}(a|_{n+1})\bigr).
+$$
+So the expectation value of $a$ does not change when the level is raised or lowered by one.
 
-For the GNS representation: the Hilbert space
-$\mathcal{H}_\tau = \overline{\mathcal{A}_\infty / \ker(\tau)}$ with
-inner product $\langle [a], [b] \rangle = \tau(a^* b)$ is unchanged by
-the weak equivalence because $\tau$ is invariant.  The cyclic vector
-$\Omega = [1]$ generates the same representation regardless of the brane
-level at which it is evaluated, so the physical states (vectors in
-$\mathcal{H}_\tau$) are insensitive to the :refterm[aether parameter]{#aether-parameter}
-fluctuations across the tower.
+*A zigzag.* In the [cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid) each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level $n$ to level $m$ the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives $\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))$.
+
+*GNS vectors.* The GNS space $\mathcal{H}_\tau$, the completion of $\mathcal{A}_\infty/\{a : \tau(a^*a) = 0\}$ with inner product $\langle [a], [b] \rangle = \tau(a^* b)$, and its cyclic vector $\Omega = [1]$, are built from $\tau$ on the whole direct limit and do not refer to a level. Since every expectation value is the same whichever level it is computed at, the GNS data seen from level $n$ and from level $m$ agree.
+
+This argument is conditional in two places. It uses the vacuum family constructed for $A = \mathcal{O}(G)$, where the ascent and restriction maps are Hopf maps, and it uses that the cofaces and codegeneracies act on observables through prolongation and descent, which is the part of the cosimplicial crossed groupoid whose cosimplicial identities remain unverified. $\square$

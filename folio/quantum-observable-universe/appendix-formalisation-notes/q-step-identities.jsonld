@@ -25,7 +25,7 @@
     "bar-involution",
     "denominator-free"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.step_identities",
+  "leanRef": "qou:QOU.Core.QStepIdentities.q_step_identities",
   "text": "q-step-identities.md",
   "provenance": "authored"
 }

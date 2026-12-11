@@ -12,10 +12,11 @@
   ],
   "label": "prf:torus-hopf-stability",
   "kind": "proof",
-  "title": "Proof of Torus knot composites on Bring's surface are stable hadrons",
+  "title": "Proof of the crossing-count criterion for stability of torus-knot composites",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability",
-    "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement"
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "text": "torus-hopf-stability-proof.md",
   "provenance": "authored"

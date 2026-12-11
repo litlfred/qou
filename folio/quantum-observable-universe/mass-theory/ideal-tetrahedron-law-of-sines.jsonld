@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-law-of-sines"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985",

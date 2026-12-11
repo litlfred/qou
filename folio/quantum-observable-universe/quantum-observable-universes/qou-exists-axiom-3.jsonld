@@ -25,7 +25,7 @@
     "level",
     "tilting"
   ],
-  "leanRef": "qou:QOU.Core.exists_axiom_3_chern",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern",
   "text": "qou-exists-axiom-3.md",
   "leanSource": "qou-exists-axiom-3.lean",
   "provenance": "authored"

@@ -15,7 +15,11 @@
   "title": "Demand profile determines nuclear and atomic stability",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
-    "papers/quantum-observable-universe/blocks/def-demand-profile"
+    "papers/quantum-observable-universe/blocks/def-demand-profile",
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-demand-stability"
   ],
   "tags": [
     "stability",
@@ -25,7 +29,7 @@
     "shell-closure",
     "magic-numbers"
   ],
-  "leanRef": "qou:QOU.Confinement.demand_stability",
+  "leanRef": "qou:QOU.Confinement.demand_stability_package",
   "text": "demand-stability.md",
   "provenance": "authored"
 }

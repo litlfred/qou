@@ -11,6 +11,7 @@ Usage: species_rank_probe.py A [A ...] [--fields Q3/2,p:pin,p:rand] [--workers K
 from __future__ import annotations
 
 import itertools
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import json
 import multiprocessing as mpool
 import os
@@ -65,15 +66,14 @@ def main():
                     bip = max(rk(S) for s in range(1, A // 2 + 1)
                               for S in itertools.combinations(range(A), s))
                     row = {"A": A, "variant": variant, "field": field, "cells": 2**A,
-                           "seconds": secs, "prefix_cut_rank": {str(J): r for J, r in prefix.items()},
+                           "elapsed_seconds": secs, "prefix_cut_rank": {str(J): r for J, r in prefix.items()},
                            "max_rank_over_bipartitions": bip,
                            "best_order_max_prefix_rank": C.best_order_width(A, rk) if A <= 8 else None}
                     out["rows"] = [r for r in out["rows"] if (r["A"], r["variant"], r["field"]) != (A, variant, field)]
                     out["rows"].append(row)
                     C.log(f"species A={A} {variant} {field}: prefix {list(prefix.values())} "
                           f"best order {row['best_order_max_prefix_rank']} max bip {bip} ({secs}s)")
-                    with open(path, "w") as fh:
-                        json.dump(out, fh, indent=1, ensure_ascii=False)
+                    _awj(path, q0_stamped(out, "proton"), indent=1)
 
 
 if __name__ == "__main__":

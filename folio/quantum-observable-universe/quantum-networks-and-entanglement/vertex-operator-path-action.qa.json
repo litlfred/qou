@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c2c00ca7b345",
+          "ts": "a85128d7aad4",
+          "lean": "98251389baaf",
+          "lean_statement": "90c97ec1f51a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:45:57.587Z",
+        "reviewed_sha": "18152ff8da9cea1838ca8a980b2b99a6802fbd6a",
+        "notes": "Independent agreement review (reviewer did not author this block; owner card 2026-12-10 'A fresh independent helper'). Item 1 = VertexOperatorTowerGraph.mode_eq_left_mul (a_m x = a_m(1) x from the bimodule hypothesis on E_n; same hypotheses as the narrative's def:vertex-operator). Item 2 = bratteli_edge_weights: both identities exactly, over a CommRing with q*qi=1 and z(q^2+1)=q^3. Not formalised, and the narrative says so: the cell-module action (Murphy/GdHJ cited), the y_lambda formulas (Wenzl cited), and the division by [2]^2 that turns the two identities into the weights [3]/[2]^2, 1/[2]^2. Non-vacuous: no sorry; #print axioms mode_eq_left_mul none, bratteli_edge_weights [propext, Quot.sound]. Compiled: lean-direct-cone -j 1, 8/8 OK. Narrative proof explains both steps (right-module map fixed by its value at 1; the two polynomial consequences)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T18:45:57.587Z"
+}

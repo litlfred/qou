@@ -24,7 +24,7 @@
     "derived",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.StandardModel.KoideQVersion.koide_classical_match_forces_two",
+  "leanRef": "qou:QOU.MassTheory.Backing.KoideFibreGenerationWeight.koide_fibre_generation_weight",
   "text": "koide-fibre-generation-weight.md",
   "provenance": "authored"
 }

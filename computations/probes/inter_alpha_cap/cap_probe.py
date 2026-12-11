@@ -6,6 +6,7 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent; COMP = HERE.parents[1]
 sys.path[:0] = [str(COMP), str(COMP / "substrate")]
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 from qou_substrate.constants import q_at
 from mass_table_comprehensive import borromean_mass_prediction, M_E_MEV
@@ -42,8 +43,8 @@ for K in ("K0", "K1", "K2", "K3"):
     rs = [mp.mpf(row[a]["r"]) for a in contacts]
     row["spread_pct"] = mp.nstr((max(rs) - min(rs)) / (sum(rs) / 4) * 100, 5)
     res[K] = row
-    print(K, json.dumps(row))
+    print(K, json.dumps(row, default=_mpfj))
 deg = {a: sorted(weights(a, "K2")[1], reverse=True)[:6] for a in (4, 8, 12, 16, 20)}
 print("top degrees", deg)
 res["top_degrees"] = deg
-(HERE / "cap-probe.witness.json").write_text(json.dumps(res, indent=1))
+_awj(HERE / "cap-probe.witness.json", q0_stamped(res, "proton"), indent=1)

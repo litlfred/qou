@@ -15,8 +15,8 @@
   "title": "Proof of Categorical mass as Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel"
   ],
   "text": "categorical-mass-markov-proof.md",

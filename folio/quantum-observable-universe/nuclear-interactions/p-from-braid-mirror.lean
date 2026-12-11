@@ -8,10 +8,12 @@ import Mathlib.Tactic.NormNum
 **Sibling-resolution carrier** for content block
 [`conj:p-from-braid-mirror`](p-from-braid-mirror.md): *the braid-diagram mirror*.
 
-**2026-12-05 (Route A).** Crossing reversal is read as time reversal, not parity
-(owner tap "Reword the block only", issue #11821). The declarations keep their names
-(`PFromBraidMirror`, the map argument `P`) and their statements; only the reading of the
-map changes. The former `bar = P·C·T` factorisation is withdrawn.
+**2026-12-07 (CP image).** Crossing reversal is read as parity again: the antiparticle is the
+mirror word (`P`) with the dual weights (`C`) (owner rulings 2026-12-07). From 2026-12-05 to
+2026-12-07 it was read as time reversal, not parity (Route A; owner tap "Reword the block only",
+issue #11821). The declarations keep their names (`PFromBraidMirror`, the map argument `P`) and
+their statements; only the reading of the map changes. The former `bar = P·C·T` factorisation
+stays withdrawn.
 
 **No instance is provided** — the honest open state for a conjecture (AGENTS.md §3b).
 
@@ -97,8 +99,8 @@ namespace QOU.BraidsAndKnots
 
 /-- **CONJECTURE (braid mirror).** The map `P` acts as the mirror reflection of the braid
 diagram — `σᵢ^ε ↦ σᵢ^(−ε)` with `q` held fixed — negating the signed writhe. Under the
-2026-12-05 ruling this mirror is read as time reversal (crossing reversal), not parity;
-the name `P` is kept.
+2026-12-07 rulings this mirror is parity, the word part of the antiparticle (from 2026-12-05 to
+2026-12-07 it was read as time reversal).
 
 `B` is a braid-word type, `P` the mirror map, `w` the signed writhe, and `qOf` the
 `q`-datum that `P` must leave alone. All are supplied by the **caller**, so the class is

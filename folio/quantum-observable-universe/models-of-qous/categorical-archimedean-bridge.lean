@@ -28,8 +28,8 @@ universe u v
 
 /-- **Categorical–geometric correspondence**.
 
-    Given a quantum observable universe with weight decomposition
-    `π_H, π_V` and categorical q-exterior derivative `d_q`, the fibre
+    Given a quantum observable universe with contact projections
+    `π_H, π_V = θ_A ∧ ι_ξ` and categorical q-exterior derivative `d_q`, the fibre
     functor `τ` intertwines the categorical vertical projection with
     the geometric contact operation:
 
@@ -43,7 +43,7 @@ structure CategoricalArchimedeanBridge (C : Type u) [Category.{v} C]
     [MonoidalCategory C] [CategoryTheory.BraidedCategory C] where
   /-- The Frobenius–Hopf object `A` in `C`. -/
   frobHopf : FrobeniusHopfData C
-  /-- The vertical projection `π_V` from the weight decomposition. -/
+  /-- The vertical contact projection `π_V = θ_A ∧ ι_ξ` of the Reeb derivation. -/
   proj_V : frobHopf.obj ⟶ frobHopf.obj
   /-- The classical differential `d`. -/
   d_classical : frobHopf.obj ⟶ frobHopf.obj

@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * LP dual binding for CO₂: linear geometry emerges from optimization.
  */
-export default proposition({
-  label: "prop:co2-lp-dual-binding",
+export default conjecture({
+  label: "conj:co2-lp-dual-binding",
+  renamedFrom: ["prop:co2-lp-dual-binding"],
   lean: { ref: "qou:QOU.Observations.co2_lp_dual_binding", validation: "not_checked" },
   title: "LP dual selects linear $O{=}C{=}O$ geometry",
   uses: [
@@ -22,4 +23,14 @@ export default proposition({
     ],
     status: "experimental",
   },
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): hypothesis class Co2SymmetricSelection (no instance)" },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Open conjecture, tracked by bean `qou-j1of`.** The selection claim is not proved; "+
+        "the bean records what remains open.",
+    },
+  ],
 });
