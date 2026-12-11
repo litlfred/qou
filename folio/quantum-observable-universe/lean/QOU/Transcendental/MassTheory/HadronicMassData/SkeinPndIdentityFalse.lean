@@ -6,13 +6,13 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# `HadronicMassData`, step 5 of 5: `skein_pnd_identity_false`
+# `HadronicMassData`, step 5 of 5: `skein_pnd_identity_iff_quartic`
 
 Split from `QOU.Transcendental.MassTheory.HadronicMassData` so that each module carries one archimedean step
 (owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
 The file's overview is in `HadronicMassData.lean`, which holds step 1.
 
-Archimedean step: T2 skein_pnd_identity_false
+Archimedean step: T2 skein_pnd_identity_iff_quartic (the decimal-`q` `skein_pnd_identity_false` is retired, 2026-12-11)
 -/
 
 open QOU.MassDerivation QOU.KnotRegistry
@@ -80,32 +80,36 @@ substituting the proton for `L₊`, the neutron for `L₋` and the deuteron for 
 
 ```lean
 class SkeinMassRelationHolds : Prop where
-  identity : substrate_q * proton_mass_MeV - substrate_q⁻¹ * neutron_mass_MeV
-           = (substrate_q ^ (1/2:ℝ) - substrate_q ^ (-(1/2:ℝ))) * deuteron_mass_MeV
+  identity : q * proton_mass_MeV - q⁻¹ * neutron_mass_MeV
+           = (q ^ (1/2:ℝ) - q ^ (-(1/2:ℝ))) * deuteron_mass_MeV
 ```
 
 plus a projection and a `def skein_mass_relation_proton_neutron
 [SkeinMassRelationHolds] : SkeinMassRelation` building the structure from it.
 
-**That instantiation is FALSE**, proved below. Three measurements, all at the
-constants this file defines (mpmath, 40 dps):
+**That instantiation is FALSE.** Lean proves the exact criterion below
+(`skein_pnd_identity_iff_quartic`): with `s = q^{1/2}`, the instantiation holds iff
+`s` is a root of the quartic `m_p s⁴ − m_d s³ + m_d s − m_n`. The evaluation at the
+measured masses is prose, not Lean (owner card 2026-12-11, "Restate symbolic, retire
+windows"; the decimal-`q` proof `skein_pnd_identity_false` is archived in fsh-guts,
+`retired-lean/hadronic-mass-data-2026-12-11/`). At the CODATA 2022 masses of Section 1
+(exact decimal arithmetic, 40 digits):
 
-| | |
-|---|---|
-| LHS `q·m_p − q⁻¹·m_n` | **194.516369** |
-| RHS `(√q − 1/√q)·m_d` | **195.320153** |
-| difference | **0.8038 MeV**, rel **0.41 %** |
+| | `q = 1.1097` (old decimal) | `q = 1.10997858…` (production `q₀`) |
+|---|---|---|
+| LHS `q·m_p − q⁻¹·m_n` | 194.516369 | 194.990256 |
+| RHS `(√q − 1/√q)·m_d` | 195.320153 | 195.791593 |
+| difference | −0.8038 MeV | −0.8013 MeV |
 
 For scale: the former CODATA-row lemmas of Section 5 treated `1e-3 MeV` as
 agreement, so the gap is ~800× that.
 
-**It is not a tolerance problem.** Two independent checks say the failure is
-structural, not a rounding artefact:
-
-- the `q` that would make it exact at these three masses is **1.17296190**, a
-  **5.7 %** shift from the substrate `1.1097` — and `q₀` is pinned to sub-ppb;
-- the `m_zero` that would make it exact at `q = 1.1097` is **1867.894 MeV**,
-  which is `m_d − 7.72 MeV` and matches no quantity in the framework.
+**It is not a tolerance problem.** The quartic has exactly two real roots,
+`s ≈ −1.000172` and `s ≈ 1.083034`. The only positive one gives
+`q ≈ 1.17296190`, a **5.7 %** shift from `q₀`; so the instantiation fails at every
+`q` near the substrate, whichever pin is used. Also, the `m_zero` that would make it
+exact at `q = 1.1097` is **1867.894 MeV**, which is `m_d − 7.72 MeV` and matches no
+quantity in the framework.
 
 **And the `.md` never claimed this instantiation.** The source block states the
 relation for `L₊ / L₋ / L₀` — the three resolutions of a *single* crossing. The
@@ -129,30 +133,35 @@ crossing is an open modelling question and is deliberately not answered here.
 
 Bean `qou-z9ws`; `docs/audits/2026-08-30-skein-mass-relation-is-false.lean`. -/
 
-/-- **The proton/neutron/deuteron Skein instantiation is false at the substrate.**
-`q·m_p − q⁻¹·m_n = 194.516369` against `(√q − 1/√q)·m_d = 195.320153`.
+/-- **The proton/neutron/deuteron Skein instantiation as a quartic, over any field.**
+With `s` a unit standing for `q^{1/2}`, the instantiation
+`s²·m_p − (s²)⁻¹·m_n = (s − s⁻¹)·m_d` holds iff `m_p s⁴ − m_d s³ + m_d s − m_n = 0`:
+multiply through by `s²`. No measured value enters; the masses are variables. -/
+theorem skein_pnd_iff_quartic {K : Type*} [Field K] (s mp mn md : K) (hs : s ≠ 0) :
+    s ^ 2 * mp - (s ^ 2)⁻¹ * mn = (s - s⁻¹) * md ↔
+      mp * s ^ 4 - md * s ^ 3 + md * s - mn = 0 := by
+  have key : s ^ 2 * mp - (s ^ 2)⁻¹ * mn - (s - s⁻¹) * md
+      = (mp * s ^ 4 - md * s ^ 3 + md * s - mn) / s ^ 2 := by
+    field_simp
+    ring
+  rw [← sub_eq_zero, key, div_eq_zero_iff]
+  simp [hs]
 
-The two `rpow` terms are eliminated rather than evaluated: with `s = q^{1/2}`,
-only `s > 0` and `s·s = q` are needed. The `norm_num` before the rewrite is
-load-bearing — without it the base is the decimal literal `1.1097` while the
-lemma is stated for `11097/10000`, and the rewrite finds no occurrence. -/
-theorem skein_pnd_identity_false :
-    substrate_q * proton_mass_MeV - substrate_q⁻¹ * neutron_mass_MeV ≠
-      (substrate_q ^ (1/2 : ℝ) - substrate_q ^ (-(1/2 : ℝ))) * deuteron_mass_MeV := by
-  intro h
-  rw [substrate_q, proton_mass_MeV, neutron_mass_MeV, deuteron_mass_MeV] at h
-  norm_num at h
-  have hx : (0:ℝ) ≤ 11097/10000 := by norm_num
-  have hxp : (0:ℝ) < 11097/10000 := by norm_num
-  set s : ℝ := (11097/10000 : ℝ) ^ (1/2 : ℝ) with hsdef
-  have hs0 : 0 < s := Real.rpow_pos_of_pos hxp _
-  have hs2 : s * s = 11097/10000 := by
-    rw [hsdef, ← Real.rpow_add hxp]; norm_num
-  have hneg : (11097/10000 : ℝ) ^ (-(1/2) : ℝ) = s⁻¹ := by
-    rw [hsdef, ← Real.rpow_neg hx]
-  rw [hneg] at h
-  have hsne : s ≠ 0 := ne_of_gt hs0
-  field_simp at h
-  nlinarith [hs2, hs0, h, sq_nonneg s, sq_nonneg (s - 1)]
+/-- **The Skein instantiation at a real substrate parameter `q > 0`.**
+`q·m_p − q⁻¹·m_n = (q^{1/2} − q^{-1/2})·m_d` holds iff `s = q^{1/2}` is a root of
+`m_p s⁴ − m_d s³ + m_d s − m_n`. Symbolic in `q` and the three masses. At the CODATA
+masses the only positive root is `q ≈ 1.17296`, not the substrate (prose above). -/
+theorem skein_pnd_identity_iff_quartic (q mp mn md : ℝ) (hq : 0 < q) :
+    q * mp - q⁻¹ * mn = (q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))) * md ↔
+      mp * (q ^ (1/2 : ℝ)) ^ 4 - md * (q ^ (1/2 : ℝ)) ^ 3 + md * q ^ (1/2 : ℝ) - mn = 0 := by
+  have hneg : q ^ (-(1/2 : ℝ)) = (q ^ (1/2 : ℝ))⁻¹ := Real.rpow_neg hq.le _
+  have hs2 : (q ^ (1/2 : ℝ)) ^ 2 = q := by
+    rw [← Real.sqrt_eq_rpow]; exact Real.sq_sqrt hq.le
+  have hs0 : q ^ (1/2 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hq _).ne'
+  have h := skein_pnd_iff_quartic (q ^ (1/2 : ℝ)) mp mn md hs0
+  rw [hs2] at h
+  rw [hneg]
+  exact h
+
 
 end QOU.HadronicMass

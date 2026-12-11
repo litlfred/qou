@@ -19,16 +19,13 @@ Archimedean step: T3 row3_deuteron_formula
 The other archimedean statements of this file are one per module in the `HadronicMassData/` chain; import `QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse` for all of them.
 -/
 
-namespace QOU.MassDerivation
-
-/-- The muon-pin decimal `q ≈ 1.1097` (stale; the production pin is the proton pin).
-    Moved here from `QOU.MassTheory.MassDerivation` on 2026-12-11 (owner card "Restate symbolic,
-    retire windows"): `MassDerivation` is now symbolic in the mass ratio, and this measured-data
-    file is the only remaining consumer. It is retired together with this file's measured-value
-    statements, which have their own audit (PR #13491). -/
-noncomputable def substrate_q : ℝ := 1.1097
-
-end QOU.MassDerivation
+/- No decimal `q` lives here. The stale muon-pin literal `substrate_q := 1.1097` (moved
+   from `QOU.MassTheory.MassDerivation` earlier on 2026-12-11) is retired with the two
+   theorems that evaluated at it (owner card 2026-12-11, "Restate symbolic, retire windows").
+   Every definition below that used it takes the substrate parameter `q` as an argument; the
+   production `q₀` is the exact proton-pin cut, which the compute carries, not Lean. The
+   pre-symbolic file is archived in fsh-guts,
+   `retired-lean/hadronic-mass-data-2026-12-11/`. -/
 
 open QOU.MassDerivation QOU.KnotRegistry
 open QOU.KnotTheory hiding vol_figure_eight
@@ -113,8 +110,8 @@ noncomputable def topological_mass (vol : ℝ) (q : ℝ) : ℝ :=
 
 /-- Verify: the topological mass formula recovers the muon mass.
     `𝓜(4₁) = m_e · Vol(4₁) / ℏ_q² = m_e · (m_μ/m_e) = m_μ`. -/
-noncomputable def muon_mass_topological : ℝ :=
-  topological_mass vol_figure_eight substrate_q
+noncomputable def muon_mass_topological (q : ℝ) : ℝ :=
+  topological_mass vol_figure_eight q
 
 /-! ## Section 5: CODATA-pinned record of the former table
 
@@ -135,9 +132,9 @@ former reading. -/
 
 /-! ### Row 1: Proton (m_p) — Q(q) 𝓜(ℒ_Hopf)_uud -/
 
-/-- Proton quark content: 2 up quarks, 1 down quark. -/
-noncomputable def proton_quarks : QuarkFlavorFactor where
-  q := substrate_q
+/-- Proton quark content at substrate parameter `q`: 2 up quarks, 1 down quark. -/
+noncomputable def proton_quarks (q : ℝ) : QuarkFlavorFactor where
+  q := q
   n_up := 2
   n_down := 1
   value := proton_mass_MeV
@@ -147,18 +144,18 @@ noncomputable def proton_quarks : QuarkFlavorFactor where
 
     The proton mass arises from three quark tubes in Borromean
     configuration (6₂³), bound by the Hopf link strong force.
-    The quark flavor factor Q(q) for uud content at q = 1.1097
-    produces the observed proton mass.
+    The quark flavor factor Q(q) for uud content was read as
+    producing the observed proton mass. The recorded value does not depend on `q`.
     NIST CODATA 2022: 938.272 089 43(29) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 1. -/
-noncomputable def proton_topological : ℝ := proton_quarks.value
+noncomputable def proton_topological : ℝ := proton_mass_MeV
 
 /-! ### Row 2: Neutron (m_n) — Q(q) 𝓜(ℒ_Hopf)_udd -/
 
-/-- Neutron quark content: 1 up quark, 2 down quarks. -/
-noncomputable def neutron_quarks : QuarkFlavorFactor where
-  q := substrate_q
+/-- Neutron quark content at substrate parameter `q`: 1 up quark, 2 down quarks. -/
+noncomputable def neutron_quarks (q : ℝ) : QuarkFlavorFactor where
+  q := q
   n_up := 1
   n_down := 2
   value := neutron_mass_MeV
@@ -173,7 +170,7 @@ noncomputable def neutron_quarks : QuarkFlavorFactor where
     NIST CODATA 2022: 939.565 421 94(48) MeV/c².
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 2. -/
-noncomputable def neutron_topological : ℝ := neutron_quarks.value
+noncomputable def neutron_topological : ℝ := neutron_mass_MeV
 
 /-! ### Row 3: Deuteron (m_D) — 𝓜(L₆) − Binding -/
 
@@ -199,26 +196,24 @@ noncomputable def deuteron_topological : ℝ :=
 
 theorem row3_deuteron_formula :
     deuteron_topological = proton_mass_MeV + neutron_mass_MeV - binding_energy_QOU := by
-  unfold deuteron_topological proton_topological neutron_topological
-  unfold proton_quarks neutron_quarks
   rfl
 
 /-! ## Section 7: Connection to Substrate Parameter
 
-These theorems connect the hadronic mass table back to the fundamental
-topological mass formula `m = Vol(K) / ℏ_q²` and the derived
-substrate parameter `q = 1.1097`. -/
+These definitions connect the hadronic mass table back to the fundamental
+topological mass formula `m = Vol(K) / ℏ_q²`, symbolic in the substrate
+parameter `q`. -/
 
-/-- The quantum Planck constant for the derived substrate parameter. -/
-noncomputable def h_q_at_substrate : ℝ := quantum_planck substrate_q
+/-- The quantum Planck constant at substrate parameter `q`. -/
+noncomputable def h_q_at_substrate (q : ℝ) : ℝ := quantum_planck q
 
 /-- The quantum Planck constant squared. -/
-noncomputable def h_q_sq_at_substrate : ℝ := h_q_at_substrate ^ 2
+noncomputable def h_q_sq_at_substrate (q : ℝ) : ℝ := h_q_at_substrate q ^ 2
 
-/-- The Borromean rings volume relates to the nucleon mass scale.
-    `Vol(6₂³) / ℏ_q² ≈ 746.3`, which is the nucleon mass in units
-    of electron mass (after Skein correction). -/
-noncomputable def borromean_mass_ratio : ℝ :=
-  vol_borromean / h_q_sq_at_substrate
+/-- The Borromean rings volume over `ℏ_q²`. Evaluated at the production `q₀` it
+    is the nucleon mass scale in units of the electron mass (before the Skein
+    correction); that evaluation is compute, not Lean. -/
+noncomputable def borromean_mass_ratio (q : ℝ) : ℝ :=
+  vol_borromean / h_q_sq_at_substrate q
 
 end QOU.HadronicMass
