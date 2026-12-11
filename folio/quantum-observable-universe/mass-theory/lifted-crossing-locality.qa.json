@@ -1709,6 +1709,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8813ff4e06e7",
+          "ts": "8943e854933c",
+          "lean": "bd2198486899"
+        },
+        "result": "fail",
+        "notes": "Class A2: all fields (crossings, massGB, massGBSubset, localFactor) are free, and the file supplies a global trivial instance 'canonical' (no crossings, mass 0), which discharges the conjecture for every K, C. Audit M2: VACUOUS-LEAN.",
+        "reviewed_at": "2026-12-11T15:58:22.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m_GB(beta|_{S lifted}) = m_GB(K) prod_{c in S} eta(c) with eta(c) local. Lean class LiftedCrossingLocality (mass-theory/lifted-crossing-locality.lean:32) has free fields crossings, massGB, massGBSubset, localFactor and factorization; 'instance canonical {K C : Type*} : LiftedCrossingLocality K C' sets crossings := [], massGB := 0, massGBSubset := 0, localFactor := 1, so every [LiftedCrossingLocality] hypothesis is discharged by a vacuous instance and an open conjecture is presented as satisfied. The .ts note records audit M2 'Trivial instance and lifted is undefined; under the crossing-change reading it is false in H_2'."
       }
     ],
     "milnor-amalgamated-flow": [

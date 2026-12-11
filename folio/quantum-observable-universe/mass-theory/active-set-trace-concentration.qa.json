@@ -1017,7 +1017,7 @@
         "reviewed_at": "2026-08-15T10:31:00.667Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
-        "evidence": "1 negation-contrast construction(s): \", not by the fusion bound alone.\" \u2014 state the positive claim directly"
+        "evidence": "1 negation-contrast construction(s): \", not by the fusion bound alone.\" — state the positive claim directly"
       },
       {
         "field_hash": {
@@ -1362,6 +1362,26 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a27bc91209e2",
+          "ts": "5fd72037279d"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with tracking bean qou-cj05 and no Lean (no lean field, no sibling .lean); nothing to compare, and no fake proof",
+        "reviewed_at": "2026-12-11T16:02:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states 'Conjecture (fusion bound on the active set)': supp(tr_M-active set) ⊆ {λ ⊢ 3A : ℓ(λ) ≤ A}, with the ⁴He Kostka enumeration and q₀ fingerprint percentages as supporting evidence (not a proof). The .ts (conj:active-set-trace-concentration) has no lean field and records 'Tracking: bean qou-cj05 holds the open work on this conjecture'; there is no active-set-trace-concentration.lean. Per the result trichotomy a conjecture with beans needs no Lean, so the narrative-Lean criterion does not apply."
       }
     ]
   },

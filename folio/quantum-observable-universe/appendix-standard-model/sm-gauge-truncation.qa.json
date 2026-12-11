@@ -1429,6 +1429,27 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "de76d4f7dd99",
+          "ts": "2e2065e21a75",
+          "lean": "a6281e850205"
+        },
+        "result": "warn",
+        "notes": "Honest conjecture class, no instance, no fake proof; but Class C under-specification: the carrier G is a free group parameter, nothing ties it to the archimedean truncation of the gauge groupoid under τ, so the class is satisfied by G = SU3×SU2×U1 itself.",
+        "reviewed_at": "2026-12-11T15:53:19.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'there is a group G_arch receiving the truncation together with an injective group homomorphism SU(3) × SU(2) × U(1) ↪ G_arch', the truncation being 'the image of the gauge action groupoid's symmetries at observable scales under the fibre functor τ'. The sibling .lean class StandardModelTruncation (G : Type*) [Group G] has the single field sm_embeds : ∃ φ : (specialUnitaryGroup (Fin 3) ℂ × specialUnitaryGroup (Fin 2) ℂ × unitary ℂ) →* G, Function.Injective φ; G is not constrained to be the τ-image, and G_arch is defined nowhere. The containment shape and the 'containment, not isomorphism' choice match the .md, and not_standardModelTruncation_of_subsingleton shows non-triviality, so the encoding is honest but does not carry the 'receiving the truncation' half of the statement."
+      }
     ]
   },
   "updated_at": "2026-08-15T21:15:41.696Z",

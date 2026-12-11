@@ -77,6 +77,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4edc863624fc",
+          "ts": "5d60cf76163b",
+          "lean": "2ce3a85988be",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/jet_prefix_gb_filtration.lean"
+        },
+        "result": "warn",
+        "notes": "Honest conjecture encoding (named Prop, not asserted, no fake proof), but only the real-number shape of the a_k formula over caller-supplied data; H_{3A}(q), the GS filtration, symbol map and tr_M are unencoded (Class B partial).",
+        "reviewed_at": "2026-12-11T15:55:12.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: beta_k^GS := sigma_{k-3}(T_w) in J^{k-3}(q)/J^{k-2}(q) and a_k(beta_k^GS) = tr_M^[l](beta_k^GS) / sum_lambda w_lambda dim Res(V_lambda). Lean def jet_prefix_gb_filtration (lean/BraidKnotOctonion/jet_prefix_gb_filtration.lean:87) is the Prop a_k = trM / (partitions.sum fun lam => w lam * dimRes lam) with every quantity a caller-supplied real; trM_eq_of_jet_prefix derives the cleared form. The module docstring itself lists 'What is still unencoded': H_{3A}(q), T_w, the filtration, sigma_{k-3}, tr_M and the restriction multiplicities. Honest statement, no proof claimed, but far from the braid-level claim."
       }
     ],
     "proof-statement-integrity": [

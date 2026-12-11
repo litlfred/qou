@@ -1274,6 +1274,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f9c4e7139e90",
+          "ts": "536b4b766688",
+          "lean": "8d34c972797e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean"
+        },
+        "result": "fail",
+        "notes": "Now conj:. The central claim is the class field existence_uniqueness over a free predicate IsSolution; the file's canonical instance on Unit with IsSolution := (sol = const) shows the encoding has no content; only the energy inequality is derived from further fields.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: the q-NS system admits a unique global solution with smoothness, energy inequality and modal balance. Lean: class QNsWellposednessContext has IsSolution : (R -> Velocity x Pressure) -> Prop (line 113) and existence_uniqueness : exists! sol, IsSolution sol (line 125); theorem q_ns_wellposedness (line 247) uses them. canonicalQNsWellposednessContext (line 264) sets Velocity := Unit (line 270) and discharges existence_uniqueness by a constant function (line 283). The q-NS equations never appear, so the well-posedness claim is not stated."
       }
     ],
     "proof-rater-strategy-clarity": [

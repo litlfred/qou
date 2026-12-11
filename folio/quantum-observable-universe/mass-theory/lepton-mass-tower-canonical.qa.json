@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "149e58896d92",
+          "ts": "5ade2f5782c1",
+          "lean": "9fe72083e42a"
+        },
+        "result": "fail",
+        "notes": "Class A/A2: LeptonMassRatioConjecture has only free fields muon_ratio, tau_ratio (no constraint), lean.ref lepton_mass_ratio is a def reading them back, and lepton_mass_ratio_im_q_invariance_at_LO is ': True := by trivial'; xi_l and Vol_q^tower never appear. Audit M2: NOT-A-CONJECTURE; deprecated.",
+        "reviewed_at": "2026-12-11T15:58:11.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m(K_l) = m_e F_l(q) = m_e xi_l(q) Vol_q^tower(K_l) within the canonical per-braid mass tower. Lean class LeptonMassRatioConjecture (mass-theory/lepton-mass-tower-canonical.lean) has fields muon_ratio : R and tau_ratio : R with no property, so every R value inhabits it; lepton_mass_ratio (line 53) returns 1 / hi.muon_ratio / hi.tau_ratio. def lepton_mass_ratio_im_q_invariance_at_LO (l) : True := by trivial is a vacuous stub. Genuine content is only trefoil_reduction and torus_knot_odd_reduction_exists (Hecke algebra), unrelated to the mass claim; the .ts deprecated note cites audit M2 'a free class and a def ... : True'."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1098,7 +1117,7 @@
         "reviewed_at": "2026-08-10T03:28:15.190Z",
         "reviewed_sha": "8aa78aebe2cf2798717c127d827171ac3bec205e",
         "severity": "major",
-        "evidence": "quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md:21: Li_2^q (Rogers) in mass-anchor block \u2014 context violation (use \u03a6_q) | quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md:23: Li_2^q (Rogers) in mass-anchor block \u2014 context violation (use \u03a6_q)"
+        "evidence": "quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md:21: Li_2^q (Rogers) in mass-anchor block — context violation (use Φ_q) | quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md:23: Li_2^q (Rogers) in mass-anchor block — context violation (use Φ_q)"
       }
     ],
     "canonical-no-hardcoded-observable": [
@@ -1445,7 +1464,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. The published `title:` now reads \"**without** invoking the superseded scalar substrate density $\\rho_q = 1/\\hbar_q^2$ as a dimensional factor\", matching the lowercase form the .md body already used. The all-caps SUPERSEDED markers in the authorNotes are left as they are \u2014 that is the working channel.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. The published `title:` now reads \"**without** invoking the superseded scalar substrate density $\\rho_q = 1/\\hbar_q^2$ as a dimensional factor\", matching the lowercase form the .md body already used. The all-caps SUPERSEDED markers in the authorNotes are left as they are — that is the working channel.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -1834,8 +1853,8 @@
         "reviewed_at": "2026-08-21T21:12:56.950Z",
         "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
         "severity": "minor",
-        "evidence": "Five unqualified maximal adverbs in a block whose whole content is a NEGATIVE result, where hedging is what the result actually supports: 'The evaluation occurs ENTIRELY within\u2026', 'falsifying the Skein formula', 'fails to predict $m_\\tau/m_e$ ENTIRELY', 'diverges SEVERELY', 'governs the divergence behavior ENTIRELY'. Per the corpus's scope-(a)/(b) refutation discipline these are scope-(a) numerical negatives; the adverbs push them toward scope-(b) structural exclusions without citing any invariant.",
-        "notes": "proposed: drop 'entirely' at all three sites and 'severely'; 'falsifying \u2026 as a direct pre-limit identity' already carries its own scope and can stay."
+        "evidence": "Five unqualified maximal adverbs in a block whose whole content is a NEGATIVE result, where hedging is what the result actually supports: 'The evaluation occurs ENTIRELY within…', 'falsifying the Skein formula', 'fails to predict $m_\\tau/m_e$ ENTIRELY', 'diverges SEVERELY', 'governs the divergence behavior ENTIRELY'. Per the corpus's scope-(a)/(b) refutation discipline these are scope-(a) numerical negatives; the adverbs push them toward scope-(b) structural exclusions without citing any invariant.",
+        "notes": "proposed: drop 'entirely' at all three sites and 'severely'; 'falsifying … as a direct pre-limit identity' already carries its own scope and can stay."
       }
     ],
     "trap-nonspeakable": [
@@ -1870,7 +1889,7 @@
         "reviewed_at": "2026-08-21T21:12:57.004Z",
         "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
         "severity": "minor",
-        "evidence": "'The operative Skein formula evaluates the $m_\\mu/m_e$ ratio using the Kashaev limit' \u2014 'the operative Skein formula' names nothing defined in the block, and 'operative' is doing the work a script name or a block reference should. Same shape as the sweep-substitution pattern where 'the canonical formalism' stands in for a producer. Compare 'The canonical $\\mathcal{F}_\\ell(q)$ must supply the missing magnitude', where 'canonical' is again load-bearing and undefined.",
+        "evidence": "'The operative Skein formula evaluates the $m_\\mu/m_e$ ratio using the Kashaev limit' — 'the operative Skein formula' names nothing defined in the block, and 'operative' is doing the work a script name or a block reference should. Same shape as the sweep-substitution pattern where 'the canonical formalism' stands in for a producer. Compare 'The canonical $\\mathcal{F}_\\ell(q)$ must supply the missing magnitude', where 'canonical' is again load-bearing and undefined.",
         "notes": "proposed: name the formula (or its block label) at first use. Not fixed inline: I cannot tell from this block which Skein formula is meant."
       }
     ],

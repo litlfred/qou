@@ -1273,6 +1273,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a479841c4297",
+          "ts": "c6d9afd02693",
+          "lean": "8be7fb58d494",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/confinementUniversality.lean"
+        },
+        "result": "fail",
+        "notes": "Now a remark; theorem projects the conjecture class field, and the file itself says nothing derives the physical claim.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class ConfinementUniversalityConjecture (confinementUniversality.lean:45) and theorem confinementUniversality (line 58) obtained from its field; ofFlavourInput (line 67). The file docstring (line 15) states the class is not a physical decoupling hypothesis and nothing derives the physics, and the .ts caveat agrees, so the Lean does not back the statement."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1317,6 +1317,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b0310b994654",
+          "ts": "040ce050d8b1",
+          "lean": "df1776b76e79",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/SymmetricCrystalPairProduction.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous and off-claim: barInvolution is a free field, so id satisfies bar_invariant; the paired-operator v_-⊔v_+ production and the CPT identification are not stated; the .ts audit records the claim as FALSE; no tracking beans",
+        "reviewed_at": "2026-12-11T16:08:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SymmetricCrystalPairProduction (SymmetricCrystalPairProduction.lean:35) has a free field barInvolution : C.NormalForm → C.NormalForm with bar_invariant : ∀ T, barInvolution T = T. def canonical discharges it with no sorry. The md's claim is that (f̃_i, f̃_ī) produces v_-, v_+ with bar-conjugate normal forms, and the file's own docstring says no field of the class states this pair. The .ts 2026-11-28 deprecation note says bar(T_s) = T_s⁻¹ ≠ T_s, so 'every GS normal form is bar-invariant' is false."
       }
     ],
     "proof-statement-integrity": [

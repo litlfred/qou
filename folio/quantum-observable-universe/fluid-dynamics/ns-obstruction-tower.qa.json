@@ -1259,6 +1259,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7249c09dfa77",
+          "ts": "0a0b6519152c",
+          "lean": "b533eb556597",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_obstruction_tower.lean"
+        },
+        "result": "fail",
+        "notes": "Now conj:. The iff is the two directional fields over the free Prop is_NS_singular; the md's actual content (res_Sigma(kappa_n) = 0 on a curve, so the criterion collapses) is not formalised, and the Lean docstring still labels it thm:.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: assuming the sufficiency and necessity hypotheses, singular behaviour holds iff some res_Sigma(kappa_n) != 0; however on a one-dimensional curve H^2(Sigma, F) = 0, so res_Sigma(kappa_n) = 0 identically. Lean: theorem ns_obstruction_tower (ns_obstruction_tower.lean:46) returns the pair of fields singular_exhibits_obstruction and obstruction_forces_singular, with is_NS_singular : Prop (line 33) and res_sigma : N -> R free. The iff is self-assumed and the vanishing statement that makes the md's point has no Lean counterpart."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1202,6 +1202,25 @@
         "reviewed_at": "2026-12-07T18:40:28.985Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Item 1 matches QOU.s5_has_order_iff and item 2 matches QOU.s5_has_order_two_mul_iff in observations/s5-equivariant-torus-knots.lean (verified exit 0, sorry-free); both are proved from cycle types (orders divide 60, 5 | order forces a 5-cycle), the same finite argument as the table. The leftover tautology s5_equivariant_classification in the same file is unused by the block."
+      },
+      {
+        "field_hash": {
+          "md": "710c98d40b44",
+          "ts": "94e31d6231e4",
+          "lean": "5b329c25963f"
+        },
+        "result": "pass",
+        "notes": "Equivalent: s5_torus_knot_tests proves, for odd s ≥ 3, (∃ σ ∈ S_5, orderOf σ = s) ↔ s ∈ {3,5} and (∃ σ, orderOf σ = 2s) ↔ s = 3, exactly the two tests the .md defines; the narrative proof (cycle types → lcm → element orders {1,...,6}) is the same mechanism the Lean uses (cycle lengths, orders divide 60, 5 | order ⇒ 5-cycle).",
+        "reviewed_at": "2026-12-11T16:04:19.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: (1) S_5 contains an element of order s iff s ∈ {3, 5}; (2) S_5 contains an element of order 2s iff s = 3, for odd s ≥ 3. Sibling s5-equivariant-torus-knots.lean: theorem s5_torus_knot_tests (s) (hs : 3 ≤ s) (hodd : Odd s) : ((∃ σ : Perm (Fin 5), orderOf σ = s) ↔ (s = 3 ∨ s = 5)) ∧ ((∃ σ, orderOf σ = 2 * s) ↔ s = 3) := ⟨s5_has_order_iff, s5_has_order_two_mul_iff⟩, proved from s5_cycle_len_facts, s5_order_dvd_sixty, s5_five_dvd_order with explicit witnesses (a 3-cycle, a 5-cycle, a transposition times a disjoint 3-cycle). The narrative proof (s5-equivariant-torus-knots-proof.md) derives the order list from cycle types and lcm and names the same witnesses. The geometric reading (equivariant embedding into Σ) is presented in the .md as a definition of the phrase, not claimed as proved, consistent with the .ts caveat."
       }
     ],
     "proof-statement-integrity": [

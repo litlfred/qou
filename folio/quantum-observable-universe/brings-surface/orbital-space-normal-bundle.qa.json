@@ -1599,6 +1599,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d70b41c5e482",
+          "ts": "36e04241bb25",
+          "lean": "d53fa756c6ea"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the referenced orbital_space_normal_bundle proves only the arithmetic identity Σ_{ℓ<n}(2ℓ+1) = n²; the normal bundle, its sections, twist and q-Laplacian are absent, mode_is_so3_irrep is the trivial fact that Fin (2ℓ+1) → R_q has rank 2ℓ+1, and the block note records the statement as false (modes ℓ < n span 4n − 2 dimensions, not n²).",
+        "reviewed_at": "2026-12-11T16:03:48.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md defines O_n = {σ ∈ Γ(N) : tw(σ) = k, Δ_T σ = λσ, λ ≤ λ_{n−1}} for the trefoil normal bundle and claims dim O_n = n², via mode ℓ transforming as V_ℓ of SO(3). Sibling orbital-space-normal-bundle.lean:164, theorem orbital_space_normal_bundle (n) : (range n).sum (fun ℓ => 2ℓ + 1) = n² := orbital_space_dim n — pure arithmetic; :121 theorem mode_is_so3_irrep only exhibits V := Fin (2ℓ+1) → R_q with finrank 2ℓ+1 (no SO(3)); :204 class BorromeanQuark with a free orbitalDim satisfying so3_decomposition gives the conditional form. The claim that the section space has dimension n² is never stated about any section space; the .md itself says each λ_ℓ (ℓ ≥ 1) has multiplicity 2, which contradicts the 2ℓ+1 count it then uses."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1144,6 +1144,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "topological-mass-formula.lean:71-72 '(h_baseline : baseline = vol) (h_exceptional : exceptional = vol * (1 / (quantumPlanck q) ^ 2 - 1))'; lean:68 extra 'hq : 1 < q'; md:84 'from experimental mass ratios'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "c71eef759841",
+          "ts": "b0bcacd79cb7",
+          "lean": "e0347d091b26"
+        },
+        "result": "pass",
+        "notes": "Conjecture block; Lean honestly proves only the Step-3 combination with Steps 1-2 as explicit hypotheses, exactly as the narrative says ('Only Step 3 is proved'); no fake proof of the conjecture.",
+        "reviewed_at": "2026-12-11T15:54:59.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: conjectured m(K) = Vol(K)/hbar_q^2; the md's sketch says 'Step 2 takes an identity as a hypothesis. Only Step 3 is proved' and Step 3 is Vol + Vol(hbar_q^{-2} − 1) = Vol/hbar_q^2. Lean: theorem ArchimedeanMassFormula (topological-mass-formula.lean) takes h_baseline : baseline = vol and h_exceptional : exceptional = vol * (1 / (quantumPlanck q)^2 − 1) and concludes baseline + exceptional = archimedeanMass q vol by field_simp; ring, with quantumPlanck q = (q−1)/q matching hbar_q = 1 − 1/q. The docstring states 'This theorem proves only Step 3', so the Lean and narrative agree on what is and is not proved."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -132,6 +132,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Sibling theorem t_beta_markov_frobenius_collapse_general proves S^2 <= tau(X X^dagger) under tau(X)=S and positivity of the twisted form, and, given non-degeneracy, equality iff X = S.1, for a normalized cyclic trace on a unital algebra over an ordered field and an R-linear anti-multiplicative dagger with 1^dagger=1, tau o dagger = tau."
+      },
+      {
+        "field_hash": {
+          "md": "c75b9b04e195",
+          "ts": "54fc6e9c0a34",
+          "lean": "71c85142e73c"
+        },
+        "result": "pass",
+        "notes": "Equivalent: t_beta_markov_frobenius_collapse_general states exactly the bound S² ≤ τ(X X†) under twisted PSD and the iff-equality under non-degeneracy, proved by completing the square; the narrative explains the same five steps; the H_n instance at z_D and its degeneracy match the .md",
+        "reviewed_at": "2026-12-11T16:01:13.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states, for a strict-ordered field R, unital R-algebra A, normalised trace τ and twist † with τ(Y Y†) ≥ 0: τ(X) = S ⇒ S² ≤ τ(X X†), with equality iff X = S·1 when the form is non-degenerate. Sibling t-beta-markov-frobenius-collapse-general.lean:372 theorem t_beta_markov_frobenius_collapse_general concludes 'S * S ≤ τ.tau (X * t.dag X) ∧ (TwistedNonDegTrace R A τ t → (τ.tau (X * t.dag X) = S * S ↔ X = S • 1))' from completing_the_square_twisted (line 317), with PSD/non-degeneracy as classes TwistedPSDTrace / TwistedNonDegTrace (lines 304, 310) that are exactly the statement's hypotheses. The -proof.md Steps 1-5 (centrality, completing the square, constraint, positivity, equality case) track the Lean, and markovTraceZD_twistedPSD (line 423) supplies the H_n(q) instance at z_D while the file records that non-degeneracy fails there, as the .md says."
       }
     ],
     "proof-statement-integrity": [

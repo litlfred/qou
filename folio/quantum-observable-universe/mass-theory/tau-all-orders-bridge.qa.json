@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ebc8b18eceb7",
+          "ts": "c34ef3497c3c",
+          "lean": "9192cf15d9c2"
+        },
+        "result": "warn",
+        "notes": "Honest conjecture encoding (Prop def, no instance, no sorry) plus a correct finite-support lemma; minor drift: the statement's 'exactly one' is an inclusive Or in Lean, hypothesis 1 is narrated as an arbitrary order-mixing linear map but encoded as a banded kernel, and alpha/kappa are free parameters. Class B/C (minor).",
+        "reviewed_at": "2026-12-11T15:54:07.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Exactly one of the following holds: 1. (Order-mixing) ... non-constant, order-mixing linear map ... 2. (Distinct invariants) No such global relation exists.' Lean: def tau_all_orders_bridge (α κ : ℕ → ℝ) : Prop := Nonempty (TauBandedKernelMap α κ) ∨ Nonempty (TauDistinctInvariants α κ) (tau-all-orders-bridge.lean), i.e. inclusive Or, with hypothesis 1 refined to a finite-support kernel (the naive TauOrderMixingMap is kept but noted as trivially inhabited). theorem tau_all_orders_bridge_of_finite_support is a genuine proof of the md's 'Finite-support reduction' paragraph (sum vanishes termwise by omega bound). No proof of the conjecture is claimed."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1654,7 +1673,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (\u00a77c / \u00a73b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",

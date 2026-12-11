@@ -1191,6 +1191,25 @@
         "reviewed_at": "2026-12-07T18:40:33.657Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "The postulate is the rfl declaration hadron_q_self_correction; the derived steps are now formal in the sibling .lean (verified exit 0, sorry-free): two_mul_netSignedCrossing (2 l_net = (p-n)(A-1)), netSignedCrossing_beta_step (+A-1), qEff_sign (q_eff < q0 neutron-rich, > q0 proton-rich, A >= 2, q0 != 1), deltaDeltaQ_eq_differentialShift. lean.ref could point to qEff_sign as the derived content."
+      },
+      {
+        "field_hash": {
+          "md": "88e09c21afb5",
+          "ts": "95131ddb1caa",
+          "lean": "e3608a8c3edd"
+        },
+        "result": "pass",
+        "notes": "Now def:. The postulated δq is defined exactly as in the md (hadron_q_self_correction is its rfl unfolding), and each step the narrative proof derives (factorisation 2ℓ_net = (p−n)(A−1), sign of δq for A ≥ 2, the A−1 change under one β⁻ step) is a proved Lean theorem; no sorry, no measured input.",
+        "reviewed_at": "2026-12-11T16:00:17.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'δq(p, n) = ℓ_net(p, n)/A²·ħ_q², ℓ_net = C(p,2) − C(n,2)', ħ_q = 1 − q₀⁻¹; the proof derives ℓ_net = (p−n)(A−1)/2, 'q_eff < q₀ for neutron-rich nuclei and q_eff > q₀ for proton-rich ones' (A ≥ 2), and a β⁻ step raises q_eff by (A−1)ħ_q²/A². Lean: deltaQ and netSignedCrossing (hadron-q-self-correction.lean:38-47), theorem hadron_q_self_correction (l.142-144) := rfl, two_mul_netSignedCrossing (l.155), netSignedCrossing_beta_step (l.166), qEff_sign (q₀) (hq : q₀ ≠ 1) ... (hA : 2 ≤ p + n) (l.197) and deltaDeltaQ_eq_differentialShift (l.224). The narrative names the mechanism and walks the same factorisation and sign argument."
       }
     ],
     "milnor-amalgamated-flow": [

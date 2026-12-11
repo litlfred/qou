@@ -1989,6 +1989,28 @@
         "reviewed_at": "2026-11-24T12:46:54.550Z",
         "reviewed_tree": "8be87afe11abbc9de6e68f0b1774c4d482650705"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "914910dacbe4",
+          "ts": "5e091c4757cd",
+          "lean": "9bbcc14d09da",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean"
+        },
+        "result": "warn",
+        "notes": "Honest hypothesis-only class (no instance), but its three integer carriers are free functions Knot→ℤ unconnected to state integrals/DT/BPS, so the class is trivially inhabitable (all zero); Class C.",
+        "reviewed_at": "2026-12-11T15:53:29.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'S(K) = Omega_DT(K) = dim H_BPS(T[K])' for hyperbolic K. Lean: class StokesDTBPSBridge (QOU/Nuclear/StokesDTBPSBridge.lean:83, namespace QOU.QBeta) with free fields stokesConstant dtInvariant bpsDim : Knot → ℤ and stokes_eq_dt, dt_eq_bps. No instance is provided and aomega_fourOne_dt_count (line 117) is a correct conditional rewrite, so nothing is faked; but nothing ties the carriers to the actual Stokes constant or DT invariant, so the encoding is weaker than the narrative claim."
+      }
     ]
   },
   "source_hashes": {

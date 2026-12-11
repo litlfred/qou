@@ -1275,6 +1275,25 @@
         "severity": "major",
         "evidence": "categorical-reeb-unique.md:1 'Therefore, the categorical Reeb derivation is unique.' vs categorical-reeb-unique.lean:90-93 'theorem CategoricalReeb.not_unique_unconstrained : ¬ ∀ (r₁ r₂ : CategoricalReeb (Type)) ... HEq r₁.xi r₂.xi ∧ HEq r₁.theta r₂.theta'",
         "notes": "The lean.ref proves the NEGATION of uniqueness for the unconstrained structure (Bool counterexample); the .md asserts uniqueness under the vertical-generator, normalisation and Maurer-Cartan conditions, which is not formalised anywhere. The narrative 'Proof sketch' admits neither the invertibility of wt_{≠0}∘d nor uniqueness of the lift is proved. Statement and Lean say opposite things; the result is open (bean qou-n2un)."
+      },
+      {
+        "field_hash": {
+          "md": "a2603b26e78b",
+          "ts": "319bdade8e47",
+          "lean": "5f202a90d061"
+        },
+        "result": "pass",
+        "notes": "Conjecture block (tracking qou-n2un); the Lean honestly formalises the narrative's Bool counterexample (not_unique_unconstrained) and claims no proof of uniqueness. Minor: module header (lines 7-11) still says 'Uniqueness is a theorem' / prop: label - stale comment, cosmetic.",
+        "reviewed_at": "2026-12-11T15:53:57.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md says the constraints 'alone do not determine xi: in the category of sets, take A = Omega^1(A) = {0, 1}, pi_V = d = id and iota_xi = xi ... the identity and the swap give two distinct solutions'. The sibling defines CategoricalReeb.boolReeb (f : Bool -> Bool) with 'proj_V := id, d := id, contract_xi := f' and proves 'theorem CategoricalReeb.not_unique_unconstrained : not forall (r1 r2 : CategoricalReeb (Type)) ..., HEq r1.xi r2.xi and ...' (categorical-reeb-unique.lean:~89-97) by instantiating id and not - exactly the narrative's counterexample. No proof of the conjectured uniqueness is claimed; the comment records 'The repaired statement is open in Lean (bean qou-n2un)'."
       }
     ],
     "proof-rater-strategy-clarity": [

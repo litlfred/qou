@@ -1501,6 +1501,25 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'we combine' became 'one combines'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The ref resolves to a library structure (`E0 = H2` field), not a theorem; the Q-value formula is asserted nowhere. The sibling `def magicCrossingQ` (Float) drops the absolute values. Empirical value in the statement: E₀ = 𝔔_β = 0.782 MeV, and the sibling says \"Chain Q-values from AME data\". Ill-posed: a β-decay (Z,N)→(Z+1,N−1) keeps A fixed, so it cannot \"cross a magic anchor A_magic ∈ {2,8,20,…}\" (magic numbers are Z or N counts). The Scope note admits the chain extension is circular"
+      },
+      {
+        "field_hash": {
+          "md": "61edccc9c0d1",
+          "ts": "01967ab90376",
+          "lean": "414239a42eae"
+        },
+        "result": "fail",
+        "notes": "Now a remark; Lean drops the absolute values in the magic-crossing quantity and single_calibration_framework is rfl, so it does not match the md.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: structure CompoundBetaChain (compound-beta-shell-calibration.lean:26), the magic-crossing quantity defined without the absolute values used in the md (around line 49-51), and theorem single_calibration_framework (line 64) proved by rfl. The Lean checks a definitional unfolding rather than the stated calibration relation."
       }
     ],
     "proof-rater-strategy-clarity": [

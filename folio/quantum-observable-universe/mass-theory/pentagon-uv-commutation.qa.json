@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d11cb6ffb240",
+          "ts": "b36ce9b8b29a",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture with an honest conditional Lean, but the conditions restate the claim: u, v, tau_desc are free structure data and residual_in_descended plus hker (tau_desc R_q = 0) force R_q = 0 directly; u, v are not tied to level-shift conjugates of V_i (Class A2/C). Disclosed in the .ts status; rests on conj:descended-level-zero.",
+        "reviewed_at": "2026-12-11T16:01:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: level-shift conjugates U_i, V_j at adjacent jet levels satisfy U_i V_j = q V_j U_i on ker tau_n, so the Faddeev-Kashaev pentagon applies. Lean pentagon_uv_commutation_inter_level (lean/QOU/StandardModel/PentagonUvCommutation.lean:273) takes d : PentagonInterLevelDescent R A (fields q, u, v : A, tau_desc idempotent, residual_in_descended : tau_desc (u*v - q.(v*u)) = u*v - q.(v*u)) and hker : d.tau_desc d.residual = 0, and concludes u*v = q.(v*u) by rewriting. The two hypotheses together are equivalent to the conclusion, so the theorem is a restatement; the jet-sequence model jetPentagonDescent shows the structure is inhabited, but by operators unrelated to V_i. No unconditional claim is faked, and the .ts status note states the conditionality."
       }
     ],
     "milnor-amalgamated-flow": [

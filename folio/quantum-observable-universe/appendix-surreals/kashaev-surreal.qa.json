@@ -83,6 +83,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb52ef9a5fbb",
+          "ts": "5742ac32e237",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Honest parametric encoding with the key objects as free parameters (Class C): class KashaevSurreal states st(2π·L_k/ω) = vol k for caller-supplied kashaevLogModulus and vol; log|J_K(ζ_ω, ω)| and hyperbolic volume are not defined in Lean, so the class is satisfied by L := ω·vol/(2π); the 4_1 discharge is cited, not formalised.",
+        "reviewed_at": "2026-12-11T15:58:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: surreal Kashaev statement Vol(S³∖K) =? st(2π · log|J_K(ζ_ω, ω)| / ω), a theorem for 4_1 by Andersen–Hansen / Murakami, plus a subleading-remainder analysis. lean/QOU/Observations/Conjectures.lean:776, class KashaevSurreal (piSym) (KnotType) (kashaevLogModulus : KnotType → K) (vol : KnotType → ℝ) with st_volume_eq_asymptotic : ∀ k, standardPart (2 · ofReal piSym · kashaevLogModulus k / ω) = vol k — the right shape once kashaevLogModulus := log|J_K(ζ_ω, ω)| and vol := Vol, but neither is defined, and π enters as a free real piSym. kashaev_subleading_remainder_divergence (:696) proves the C1/C2 remainder facts for a free vol41 and logOmega, matching the .md remainder discussion. No fake proof; the coloured-Jones and volume content is carried by parameters."
       }
     ],
     "proof-statement-integrity": [

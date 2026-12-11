@@ -1261,6 +1261,25 @@
         "severity": "major",
         "evidence": "categorical-reeb-exists.md:1 'there exists a unique categorical Reeb derivation (ξ, Θ_A) on A satisfying ... wt_{≠0}∘d = ι_ξ dΘ_A and ... Θ_A(ξ) = id_1' vs categorical-reeb-exists.lean:178-194 'theorem categorical_reeb_exists ... ∃ (reeb : CategoricalReeb C), reeb.forms = wd.forms ∧ HEq reeb.proj_V wd.proj_V := ⟨{ ... xi := 0, theta := 0, d := 0, contract_xi := 0 ...}⟩' (zero witness; normalisation field is ξ≫θ=θ, not θ(ξ)=id; no uniqueness)",
         "notes": "Class A/A2+B: the Lean existence is witnessed by the zero Reeb structure, which the CategoricalReeb fields do not exclude, so it says nothing about ξ being the torus generator; the .md also asserts uniqueness, which the Lean does not state (and which is refuted in the unconstrained structure, see prop:categorical-reeb-unique). The narrative 'Proof sketch' itself states it does not verify either constraint. Type must grow (record the torus action / Θ_A(ξ)=id) before a faithful Lean statement exists; bean qou-n2un."
+      },
+      {
+        "field_hash": {
+          "md": "ed02682ee5d9",
+          "ts": "ebf681200af0",
+          "lean": "c4579f9cc077"
+        },
+        "result": "warn",
+        "notes": "Conjecture block (tracking qou-n2un, no lean ref); sibling proves categorical_reeb_exists by the zero witness (class A2: fields admit xi=theta=d=0), docstring admits this; Lean normalisation 'xi >> theta = theta' differs from narrative Theta_A(xi)=id_1 (class C/D); header still says thm:.",
+        "reviewed_at": "2026-12-11T15:53:40.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '**Conjecture.** For any quantum observable universe there exists a categorical Reeb derivation (xi, Theta_A) on A satisfying ... wt_{!=0} o d = iota_xi dTheta_A and the normalization constraint Theta_A(xi) = id_1.' The sibling theorem categorical_reeb_exists (categorical-reeb-exists.lean:173-190) is witnessed by '{ xi := 0, theta := 0, d := 0, contract_xi := 0, ... }', and its docstring says 'now proved (2026-11-15), but only because the statement is weak. The fields do not exclude xi = theta = d = iota_xi = 0'. The structure's field is 'normalisation : xi >> theta = theta', not theta(xi) = id. The block is honestly a conjecture, so no fake proof is claimed for it, but the Lean is a degenerate placeholder and its header still reads 'LaTeX: \\label{thm:categorical-reeb-exists}'."
       }
     ],
     "proof-rater-strategy-clarity": [

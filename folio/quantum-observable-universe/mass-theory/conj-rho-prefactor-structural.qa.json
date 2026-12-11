@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2fb0897af5a6",
+          "ts": "6312959953ff",
+          "lean": "a2de2983b402"
+        },
+        "result": "fail",
+        "notes": "Carrier is non-faithful and the conjecture is refuted by its own Lean: class RhoPrefactorStructural takes q_int as a free field, and the deuteron/tritium/helium3 instances pass only via the placeholder q_int := fun _ => rho; with the real q-integer, rho_prefactor_refuted_deuteron proves the rule false for every real q != 0 (the .md's Lean paragraph says so). Block still stated as a live conjecture. Class A2 + refuted.",
+        "reviewed_at": "2026-12-11T15:57:50.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The SDP multiplicity rho ... equals the nearest integer to the quantum dimension of the dominant Wedderburn block: rho(H) ≈ dim_q(lambda*(T_w))'. Lean conj-rho-prefactor-structural.lean:74 class RhoPrefactorStructural (Z N q) with free field q_int (n : ℕ) : ℝ and rho_eq_qdim : |rho - q_int d_lambda_star| <= 1/2; instances at :181, :197, :213 use the placeholder (rho_eq_qdim_placeholder :155); :318 five_le_qIntFive and :329 rho_prefactor_refuted_deuteron show the deuteron data rho = 1, d = 5 violate the rule for every real q != 0. .ts note (audit M2): 'verdict FALSE'."
       }
     ],
     "milnor-amalgamated-flow": [

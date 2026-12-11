@@ -64,6 +64,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a2b64143c454",
+          "ts": "f8f46743c90a",
+          "lean": "c649facd6409",
+          "lean_path": "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_antipode_unifies.lean"
+        },
+        "result": "fail",
+        "notes": "Stub weakening under the headline name: frobenius_antipode_unifies proves only that g -> g⁻¹ in an arbitrary group sends generators to inverses and reverses products; the bar-semilinear anti-involution on H_n(Z[q,q^-1],q), the chirality factor a_K and the bar-symmetrised tower volumes V_0^Frob (the 'unification' the conjecture asserts) do not appear. The parenthetical obstruction (no R-linear sigma -> sigma^{-1}) is correctly proved by hecke_rlinear_inv_obstruction / no_rlinear_hecke_inv_antihom. Class A.",
+        "reviewed_at": "2026-12-11T16:01:39.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the KL bar anti-involution S(sigma_i) = sigma_i^{-1}, S(q) = q^{-1} 'unifies two derivations': the chirality factor a_K as symmetric-channel asymmetry under S, and the neutron-tower closure via V_0^Frob := (V_0 + V_0 ∘ S)/2. Lean TwistedFrobeniusHopf/frobenius_antipode_unifies.lean: def frobeniusAntipode {G} [Group G] := fun g => g⁻¹; theorem frobenius_antipode_unifies (σ : ℕ -> G) : (∀ i, frobeniusAntipode (σ i) = (σ i)⁻¹) ∧ (∀ a b, frobeniusAntipode (a*b) = frobeniusAntipode b * frobeniusAntipode a) from rfl and mul_inv_rev; hecke_rlinear_inv_obstruction : σ_inv^2 - h σ_inv - 1 = -(2h) σ_inv matches the .md parenthetical."
       }
     ],
     "proof-statement-integrity": [

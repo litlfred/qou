@@ -973,6 +973,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fcd377bd4622",
+          "ts": "9376e828a338",
+          "lean": "aa90cd347f10"
+        },
+        "result": "warn",
+        "notes": "Honest, non-vacuous conjecture class (remainder is a parameter, no instance) matching the exponential bound; minor Class B: the md's explicit geometric ceiling |R_N| ≤ ħ_q^{2(N+1)}/(1−ħ_q²), asserted to follow from 'the Hecke quadratic structure', is stronger than the existential Lean statement and is not encoded; remainder is not tied to the brane-tower Q_β truncation.",
+        "reviewed_at": "2026-12-11T16:00:45.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: ∃ C(K), c(K) > 0 with |R_N(K)| ≤ C(K) e^{−c(K) N} for N ≥ 0, and 'the Hecke quadratic structure gives the explicit ceiling |R_N(K)| ≤ ħ_q^{2(N+1)}/(1 − ħ_q^2)'. Lean (archimedean-remainder-exponential-decay.lean): class ArchimedeanRemainderExponentialDecay (remainder : ℕ → ℝ) : Prop with exp_decay_bound : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ N : ℕ, |remainder N| ≤ C * Real.exp (−c * N); no instance. The specific C = ħ²/(1−ħ²), c = −2 ln ħ ceiling has no Lean statement."
       }
     ],
     "milnor-amalgamated-flow": [

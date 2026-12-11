@@ -1445,6 +1445,25 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a labelled probe paragraph and a 2026-11-20 update were added; both agree with the two-term Lagrangian trace ruling (#8723, #8754). The Lean file is unchanged and quarkPhi still hard-codes literal values. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Honest after today's re-scope: (H_α) is a no-instance class `ScaleHypothesis`, and `splitting_of_scaleHypothesis` derives the value from it. Checked at 40 dps: z_D = 0.61268803715, Φ(uud) = −0.61488598, Φ(udd) = −0.89639498, \\ | ΔΦ\\ | = 0.28150899; α = m_e·8·Catalan = 3.7444597; Δm = 1.05411 ✓. Gap: `quarkPhi` hard-codes the rounded literals −0.614886 / −0.896395, and no theorem ties them to `quarkPhiClosedForm` (defined in the same file, never used), so the Lean value is a typed copy, not the closed form. prf: the arithmetic under (H_α) is right; the crossing-type assignment (uu→σ, dd→σ⁻¹, ud→½(σ+σ⁻¹)) and \"more negative Φ means more confinement\" are stated, not used by the closed form, and are a physical narrative."
+      },
+      {
+        "field_hash": {
+          "md": "1be2c559fddb",
+          "ts": "85c351f5dbe6",
+          "lean": "7ca80cbf50e7"
+        },
+        "result": "pass",
+        "notes": "Now def: (re-kinded 2026-12-07). Lean defines markovZ, phiUUD, phiUDD and massSplitting symbolically in q exactly as the md displays them, and (H_α) is an honest no-instance class; no measured value enters.",
+        "reviewed_at": "2026-12-11T15:56:45.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: z = q³/(q²+1), 'Φ(uud) = log|(zq² + 2q − z)(q² − 2zq − 1)/(4q²)|', 'Φ(udd) = log|(q²+1)²(q² − zq − 1)/(4q³)|' and 'Δm := α·|Φ(udd) − Φ(uud)|' under the named hypothesis (H_α). Lean: markovZ (neutron-proton-mass-splitting.lean:27), phiUUD (l.31-33), phiUDD (l.37-38), massSplitting α q := α * |phiUDD q - phiUUD q| (l.42-43), class ScaleHypothesis (α q Δm) with conversion : Δm = massSplitting α q and no instance (l.59-60); proved facts massSplitting_nonneg (l.46) and massSplitting_smul (l.50) are honest. The formulas match symbol for symbol; the evaluation at q₀ is kept out, as the md says."
       }
     ],
     "proof-rater-strategy-clarity": [

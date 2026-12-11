@@ -1442,6 +1442,28 @@
         "reviewed_at": "2026-08-31T04:06:54.597Z",
         "reviewed_sha": "7b0d1a7f49cbea2f717af0b14c6696f68471f0ed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture class matches the .md field-for-field and consequence 1 is derived from it; but consequence 2 (limit comparison), which the .md says is derived by transfer to a surreal inequality at ω and st-monotonicity, is proved in Lean classically via QOU.Core.CutLimit without using the class: narrative and Lean arguments differ.",
+        "reviewed_at": "2026-12-11T16:00:10.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: ev_ω constant → ofReal, additive, multiplicative, eventual domination → surreal order, a_n → L ⇒ ev_ω(a) − L ∈ m; consequences \"derived, fully proved, from the hypotheses of the conjecture\": (1) limits = st ∘ ev_ω, (2) limit comparison \"transferred to a single surreal inequality at ω and ... recovered by the proved monotonicity of st\". lean/QOU/Observations/SurrealLimitTransfer.lean:74, class SurrealLimitTransfer K has exactly evalOmega, evalOmega_const, evalOmega_add, evalOmega_mul, evalOmega_le_of_eventuallyLE, evalOmega_isClose_of_tendstoReal; standardPart_evalOmega_of_tendstoReal (:112) derives (1) from the class. tendstoReal_le_of_eventuallyLE (:168) proves (2) as (convergesTo_of_tendstoReal ha).le_of_eventuallyLE ..., a classical CutLimit argument with no surreal evaluation, so the narrative mechanism for (2) is not the Lean one."
+      }
     ]
   },
   "updated_at": "2026-11-28T22:55:41.713Z",

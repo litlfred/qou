@@ -67,6 +67,26 @@
         "severity": "major",
         "evidence": "appendix-surreals/b1-soft-sharpness-theorem.md:1-4 'Then $\\dim_\\mathbb{Q} K_{2n-1}^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q} \\geq 1$ for every $n \\geq 2$ ... D\\bigl(z_K\\bigr) \\;\\neq\\; 0' vs lean/QOU/Observations/B1SoftSharpnessTheorem.lean:31-33 'theorem b1_soft_sharpness [ctx : B1SoftSharpnessContext R] : ctx.depth_Mikusinski ≤ ctx.depth_Goncharov := ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing'",
         "notes": "Lean b1_soft_sharpness (QOU/Observations/B1SoftSharpnessTheorem.lean:31, sorry-free) applies one field of an uninstantiated class B1SoftSharpnessContext to another (lewin_nonvanishing, depth_bound_of_nonvanishing) to get depth_Mikusinski ≤ depth_Goncharov: the conclusion is assumed, and it is not the narrative claim (Borel rank ≥ 1 for F=Q(z_K) and D(z_K) ≠ 0 for non-real z_K). Fix: formalise D(z) ≠ 0 for Im z ≠ 0 (Bloch–Wigner on ℂ, e.g. via D(conj z) = -D(z) and positivity on the upper half-plane) and state the rank bound from r_2 ≥ 1 with Borel as a cited hypothesis, or move the block to provedIn/conjecture."
+      },
+      {
+        "field_hash": {
+          "md": "f22aa712df5e",
+          "ts": "c371218b9ec9",
+          "lean": "57fd6f15454e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1SoftSharpnessTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Class A + statement mismatch: .md claims dim K_{2n-1}^ind(F)⊗Q ≥ 1 and D(z_K) ≠ 0; Lean b1_soft_sharpness proves depth_Mikusinski ≤ depth_Goncharov by applying one assumed field to another (depth_bound_of_nonvanishing applied to lewin_nonvanishing).",
+        "reviewed_at": "2026-12-11T15:56:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'dim_Q K_{2n-1}^ind(F) ⊗ Q ≥ 1 for every n ≥ 2, and at n = 2 the depth-2 component of τ_arch(Li_2^q(z_K)) has non-zero real regulator: D(z_K) ≠ 0'. lean/QOU/Observations/B1SoftSharpnessTheorem.lean:31, theorem b1_soft_sharpness [ctx : B1SoftSharpnessContext R] : ctx.depth_Mikusinski ≤ ctx.depth_Goncharov := ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing, where both the non-vanishing and the implication are fields of the context (:15-24). The Lean concludes a different statement (a depth inequality between two free naturals) and assumes it; neither the Borel rank bound nor D(z_K) ≠ 0 nor the shape parameter appears."
       }
     ],
     "proof-statement-integrity": [

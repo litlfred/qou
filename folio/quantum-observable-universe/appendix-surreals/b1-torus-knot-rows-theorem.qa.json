@@ -67,6 +67,26 @@
         "severity": "major",
         "evidence": "appendix-surreals/b1-torus-knot-rows-theorem.md:1 'Every torus-knot row of [GS-depth ...] is theorem-level' vs lean/QOU/Observations/B1TorusKnotRowsTheorem.lean:20 'b1_holds : ℕ → ℕ → Prop' and :35-37 'theorem b1_torus_knot_rows [ctx : B1TorusKnotRowsContext] : ∀ r s : ℕ, Nat.Coprime r s → 2 ≤ r → 2 ≤ s → ctx.b1_holds r s := ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le'",
         "notes": "Lean b1_torus_knot_rows (QOU/Observations/B1TorusKnotRowsTheorem.lean:35, sorry-free) applies the class field b1_from_tate_rationality to the class's own witness fields; b1_holds is an opaque ℕ → ℕ → Prop, so the theorem has no content about torus knots (Vol = 0 in P_2/P_1, CS ∈ pi^2·Q ⊂ P_2, Kashaev–Tirkkonen). It also cites Garoufalidis–Lê where the narrative uses Kashaev–Tirkkonen. Fix: formalise the checkable part concretely (e.g. the CS rational factor -(p^2-1)(q^2-1)/(24pq) for the six knots, and pi^2 = -(i·pi)^2 as a product of two depth-1 periods in whatever period-filtration type exists), and cite the Seifert-fibred/volume and Kashaev–Tirkkonen inputs via provedIn, or demote to a conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "af6dd3d49780",
+          "ts": "bd09bad69163",
+          "lean": "5a9aa93f477e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/B1TorusKnotRowsTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (free Prop carriers + self-assuming projection): b1_holds, bloch_suslin, garoufalidis_le are free Props in B1TorusKnotRowsContext and b1_torus_knot_rows applies the context's own implication field to its own witnesses; Vol = 0, CS ∈ π²Q and the P_2 placement are not stated.",
+        "reviewed_at": "2026-12-11T15:56:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Every torus-knot row ... holds', via Vol(T(p,q)) = 0 ∈ P_2/P_1 and CS(T(p,q)) = -(p²-1)(q²-1)/(24pq)·π² ∈ π²Q ⊂ P_2. lean/QOU/Observations/B1TorusKnotRowsTheorem.lean:35, theorem b1_torus_knot_rows [ctx : B1TorusKnotRowsContext] : ∀ r s, Nat.Coprime r s → 2 ≤ r → 2 ≤ s → ctx.b1_holds r s := ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le, with b1_holds : ℕ → ℕ → Prop and bloch_suslin, garoufalidis_le : Prop free fields of the class. The claim is a free Prop carrier and the proof projects assumed fields; the .md's computational content (volume zero, rational CS values) has no Lean."
       }
     ],
     "proof-statement-integrity": [

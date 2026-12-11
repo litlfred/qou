@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3357795a3742",
+          "ts": "ec4da69e9e8d",
+          "lean": "75cdf735690e"
+        },
+        "result": "fail",
+        "notes": "Lean does not state the conjecture: AtomBraidExteriorAlgebraStructure has only Z_pos plus defaulted formula fields (inhabited for any Z>0), atom_braid_exterior_algebra_structure is Pascal's binomial-sum identity (its own comment says 'NOT the structural atom-braid claim itself'), and the load-bearing step is an opaque Prop AvgCrossingPreservesGradeHolds with no content. Nothing mentions T_w(Z,N), H_{3A}(q) or the exterior algebra. Class A/A2.",
+        "reviewed_at": "2026-12-11T15:56:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'dim_R(F_k(T_w(Z,N))) = binom(3A-Z, k-(Z-1))' and 'The sub-algebra is isomorphic to the exterior algebra Λ*(R^{3A-Z}) with grade shift delta = Z-1'. Lean conj-atom-braid-exterior-algebra.lean:57 class AtomBraidExteriorAlgebraStructure (Z N) with Z_pos and defaulted n₀, n_star, delta, total_dim, shape; :252 theorem atom_braid_exterior_algebra_structure proves 2^(3(Z+N)-Z) = sum of binomials by Nat.sum_range_choose; :326 opaque AvgCrossingPreservesGradeHolds (Z N) : Prop; :360 step4_implies_exterior_algebra_structure builds the class from Z_pos alone. Per-atom 'verification' theorems (:75-:186) are decide checks of binomial arithmetic."
       }
     ],
     "milnor-amalgamated-flow": [

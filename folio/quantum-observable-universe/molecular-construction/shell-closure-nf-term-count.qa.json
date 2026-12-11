@@ -1517,6 +1517,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4bdb7927b9cf",
+          "ts": "417dbf1d56d4",
+          "lean": "beee6afe2338"
+        },
+        "result": "fail",
+        "notes": "Class B/C: Lean encodes a different conjecture (NF term count constant between nuclear magic numbers {2,8,20,...}), which the md's own regimes contradict (md: Z=5 opens a sub-shell with γ≥3, Lean class forces n(5)=n(4)); the md's three γ-bands and gap (1.4,3.0) are not stated; the helium computation multiplies by 2·σ0⁻¹, the scalar-multiple crossing the md says is wrong ('not the scalar multiple Z·σ⁻¹'); the md's 'Proved' closed forms for c_Z, d_Z are not in this file.",
+        "reviewed_at": "2026-12-11T16:00:27.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: γ(Z) = n(Z)/n(Z−1) ∈ {1} (s-pairing), [1.2,1.4] (p-pairing), [3.0,4.0] (opening), 'No Z falls in the gap (1.4, 3.0)'; 'The nucleus–electron crossing is the Z-fold composition (σ⁻¹)^Z, not the scalar multiple Z·σ⁻¹.' Lean (shell-closure-nf-term-count.lean): class ShellClosureNFTermCount with free nf_term_count : ℕ → ℕ and shell_constant_between_magics : ∀ Z, (Z+1 ∉ magic_numbers ∧ Z ∉ magic_numbers) → nf_term_count (Z+1) = nf_term_count Z, magic_numbers = {2, 8, 20, 28, 50, 82, 126}; h2_nuc_e_Z2 is '2·σ₀⁻¹ = 2·σ₀ − 2·HA·𝟏' used in helium_step1/2. helium_shell_closure (six slot facts by ring) is a genuine computation, but of the scalar-multiple model."
       }
     ],
     "proof-statement-integrity": [

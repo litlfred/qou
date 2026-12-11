@@ -66,6 +66,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "lepton-bring-surface-h3-3channel.lean:80-91 `noncomputable def lepton_V_hat_h3_3channel` = md:3-11 formula; :88 `std_markov_traced := z * a_n + b_n`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "d94bebc84e68",
+          "ts": "ace102cc4f56",
+          "lean": "a3299f52d8b1"
+        },
+        "result": "warn",
+        "notes": "Honest but definition-only: lean.ref lepton_V_hat_h3_3channel is a def that writes the 3-channel formula, so the conjectured identification with the additive Wedderburn volume is not stated as a Prop (Class B partial); two_q is a free parameter, not pinned to q+q^-1. Only hecke_ab_correct and the m=1 expansion are proved.",
+        "reviewed_at": "2026-12-11T15:57:59.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for K_l = sigma_1^{2m+1}, V_l^full = W_sym q^{2m+1} + W_std (z a_{2m+1} + b_{2m+1}) + W_alt (-q^-1)^{2m+1}; electron recovers V_e ~ 0.586; T(2,7) breaches the Li2^q radius. Lean lepton_V_hat_h3_3channel (mass-theory/lepton-bring-surface-h3-3channel.lean:80) is a noncomputable def of exactly that sum over a CommRing with q, qfac_3 units and two_q : R free; hecke_ab_correct proves sigma^n = a_n sigma + b_n from sigma^2 = h sigma + 1, and lepton_V_hat_electron_formula expands m=1. The .ts status note (owner 2026-11-30) records that the ref is a definition, not a theorem. No fake proof, but no conjectural claim is encoded."
       }
     ],
     "milnor-amalgamated-flow": [

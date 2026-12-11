@@ -1445,6 +1445,27 @@
         "reviewed_at": "2026-08-19T12:50:42.194Z",
         "reviewed_sha": "98acdf5024da09352ca36428922fa1046f83d309"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bca2d41ae39e",
+          "ts": "d152f7102705",
+          "lean": "2f0bb7bc45cc"
+        },
+        "result": "pass",
+        "notes": "Conjecture honestly encoded: class GaugeHeckeRealization with field aut_embeds (∀ X, ∃ injective End X →* H), no instance; the .md itself says the Lean class is the minimal form and the canonical reading is separate (GaugeHeckeCanonicalFaithfulness.lean, n=2 proved).",
+        "reviewed_at": "2026-12-11T15:52:36.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'an injective monoid homomorphism Φ_X : End_G(X) → H_n(q)' for every state X and notes 'In its minimal abstract form, the conjecture asks only for some injective homomorphism into H ... the canonical quotient reading is stated separately'. The sibling .lean class GaugeHeckeRealization (S) [Groupoid S] (H) [Monoid H] has aut_embeds : ∀ X : S, ∃ Φ : End X →* H, Function.Injective Φ, with no instance, plus a falsifiability theorem not_gaugeHeckeRealization_of_subsingleton. The n=2 claim 'injective iff q is not a root of unity' is in lean/QOU/StandardModel/GaugeHeckeCanonicalFaithfulness.lean (braidTwo_hecke_injective_iff). Honest conjecture, not a fake proof."
+      }
     ]
   },
   "updated_at": "2026-08-19T12:50:42.194Z",

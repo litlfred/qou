@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "ff61869d5908",
+          "lean": "27fd06aab85d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the Lean O(h²) is '∃ R, a = 1 + w h c_avg + R h²' at a single fixed q, with R chosen as (residual)/h²; that holds for any c_avg when h ≠ 0, so the first-order claim (R bounded as q → 1) is not stated",
+        "reviewed_at": "2026-12-11T15:57:47.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md claims a^fr_K(β) = 1 + w(β)⟨c⟩_β h + O(h²) as q → 1, and the -proof.md (Step 2-3) gets the O(h²) from real-analytic ρ_m bounded near h = 0. Library theorem chirality_writhe_ribbon (lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean:277) takes a fixed q : ℝ and concludes '∃ (c_avg R : ℝ), c_avg = Kw/U ∧ chiralityFactor ... = 1 + writhe * (q - q⁻¹) * c_avg + R * (q - q⁻¹) ^ 2', proving it with R := Σ y χ (q^{2wκ} − 1 − wκh)/h² / U. With q fixed and h ≠ 0, such an R exists for every value of c_avg, so the statement carries no first-order content; no limit or bound in q appears. The framing eigenvalue q^{2wκ} is a field of class RibbonTwistEigenvalue (line 156), cited to Mathas/Kassel. The narrative proof is explanatory and correct, but the Lean does not match it."
       }
     ],
     "proof-statement-integrity": [

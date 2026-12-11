@@ -79,6 +79,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "04326c61f1a6",
+          "ts": "1ed392a15a9c",
+          "lean": "4aa27b071d15",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ThreeCalibrationInputs.lean"
+        },
+        "result": "warn",
+        "notes": "Factorisation shape O = Ô(q0)·m_e^a·m_pi^b, a+b∈{0,1} is faithfully encoded with no instance, but 'value : Obs → ℝ' is itself a class field, so the class is inhabitable by construction (e.g. value := 1) and does not bind the paper's observables. Class C (A2-like).",
+        "reviewed_at": "2026-12-11T15:54:44.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for every canonical observable O 'there exists ... Ô(q_0) ∈ Z[q_0^{±1/2}] and integers a, b ∈ Z with O = Ô(q_0)·m_e^a·m_π^b with a + b ∈ {0, 1}'. Lean: class ThreeCalibrationFactorisation (BraidKnotOctonion/ThreeCalibrationInputs.lean:53) has field factorises : ∀ O : Obs, ∃ k P a b, (a + b = 0 ∨ a + b = 1) ∧ value O = factorValue sqrt_q0 m_e m_pi k P a b, matching the formula. But value and Obs are supplied by the instance, so nothing ties value to the paper's masses/Q-values; dimensionless_scale_invariant is a genuine ring proof of a side fact."
       }
     ],
     "proof-statement-integrity": [

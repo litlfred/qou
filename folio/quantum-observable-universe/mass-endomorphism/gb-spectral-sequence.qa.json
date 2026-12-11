@@ -91,6 +91,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63ffd4d77cea",
+          "ts": "8eb5017ddb82",
+          "lean": "4de2a6cae6c6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBSpectralSequence.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/C: the ref'd gb_spectral_sequence returns the d_squared_zero field of an abstract class with free graded pieces; none of items 1-3 (multiplicativity, E_1 = nil-Coxeter HH, finite convergence and abutment) is stated for H_n(R, q)",
+        "reviewed_at": "2026-12-11T15:58:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md proves for the length filtration of H_n(R, q): (1) L_a L_b ⊆ L_{a+b} and d(F^p C^k) ⊆ F^p C^{k+1}; (2) E_1 is the weight-p part of HH^k of the nil-Coxeter algebra; (3) E_r = E_∞ for r > (k+2)N with E_∞ ≅ gr HH^k. The ref theorem gb_spectral_sequence (lean/QOU/BraidsAndKnots/GBSpectralSequence.lean:85) concludes '∀ x : s.graded ℓ, s.differential ℓ (s.differential ℓ x) = 0' and is proved by 's.d_squared_zero ℓ', a field of class GBSpectralSequence (line 55) whose graded, differential and E_infty are free. No Hecke algebra, filtration or Hochschild complex appears. The narrative proof is explanatory; the specific n = 2 / n = 3 Lean results it cites (hecke2_lengthDerivation_no_lift, h3_degree_one_row) are not the block's lean.ref."
       }
     ],
     "proof-statement-integrity": [

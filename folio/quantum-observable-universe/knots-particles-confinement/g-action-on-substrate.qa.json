@@ -1505,6 +1505,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "82afa2b8ca2a",
+          "ts": "30c44c284891",
+          "lean": "1296f4565c49",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean"
+        },
+        "result": "fail",
+        "notes": "Label now conj:g-action-on-aether; class holds bare real fields, not a G-action, and the docstring overclaims faithful encoding.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class GActionOnSubstrate (GActionOnSubstrate.lean:25) stores bare real numbers (e.g. qDimEWSymmetric, around line 54) and N_sym_closed_form (line 93) is arithmetic on them. No group action on the aether is defined, while the docstring (around line 42) claims a faithful encoding, so the Lean does not encode the conjecture."
       }
     ],
     "proof-statement-integrity": [

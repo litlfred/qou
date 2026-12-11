@@ -795,7 +795,7 @@
           "in_degree": 0,
           "cone_size": 153,
           "depth": 35,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/predicted-spectra: conj:borromean-quark"
@@ -1587,6 +1587,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36ccc04bfec1",
+          "ts": "38a1a3a8715b",
+          "lean": "21403a857969"
+        },
+        "result": "warn",
+        "notes": "Honest conjecture class over caller-supplied functionals (bareMass, bindingEnergy : KnotDiagram -> R_q); consistent and refutable, so not A2. But the carrier KnotDiagram records only (writhe, crossingNumber), so 'bare mass is a knot invariant' collapses to parity-dependence (bareMass_eq_of_parity), the hyperbolic-volume mass functional cannot be carried, the R-III cases are rfl (applyR3 K := K), and the def:borromean-quark dependency is not linked. lean.ref identity_preserved_by_shell_transition is a projection of the R-I field. Docstring discloses all of this (Class B partial).",
+        "reviewed_at": "2026-12-11T16:07:59.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class ReidemeisterMassInvariance (bareMass bindingEnergy : KnotDiagram -> R_q) : Prop with fields bareMass_R1_invariant, bareMass_R2_invariant, bindingEnergy_R2_invariant, bindingEnergy_R1_changes; reidemeisterMassInvariance_writhe (consistency) and not_reidemeisterMassInvariance_const (refutability); identity_preserved_by_shell_transition := h.bareMass_R1_invariant K sign hs. Docstring: 'on this carrier \"bare mass is a knot invariant\" means \"bare mass takes at most two values\". A hyperbolic volume cannot be carried by it' and 'Not encoded: the block's dependency on def:borromean-quark'. md: 'the shell-transition R-I reading is the conjectural part'."
       }
     ],
     "milnor-amalgamated-flow": [

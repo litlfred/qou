@@ -58,6 +58,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1de88062d2fe",
+          "ts": "523d9207ba02",
+          "lean": "fc19bc30c258",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Cl3Zeta5GeometricRealization.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous conjecture carrier: class Cl3Zeta5GeometricRealization has a free GeomInvariant : Type and free realize, so it is inhabited by GeomInvariant := ℝ, realize := id, g_2pi5 := W.cl3_2pi5; the .md's open question (which hyperbolic 4-manifold volume / knot CS / M_{0,5} iterated integral realises Cl_3(2pi/5)) is not stated. Class A2.",
+        "reviewed_at": "2026-12-11T15:55:57.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Open question: which geometric or topological invariant realises this number on the archimedean side?' with three named candidate identifications and discharge targets. Lean BraidKnotOctonion/Cl3Zeta5GeometricRealization.lean class Cl3Zeta5GeometricRealization [W : BringTrilogDepth3Witness] with fields GeomInvariant : Type, realize : GeomInvariant -> ℝ, g_2pi5, g_4pi5, realize_2pi5 : realize g_2pi5 = W.cl3_2pi5, realize_4pi5; no field restricts GeomInvariant to volumes, CS invariants or periods, so the existence claim is trivially satisfiable given W. realize_pair_sum and cl3Zeta5_pos only transport witness facts. No sorry, but the Lean does not encode the conjecture."
       }
     ],
     "proof-statement-integrity": [

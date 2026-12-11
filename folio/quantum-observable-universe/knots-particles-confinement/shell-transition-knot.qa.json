@@ -1644,6 +1644,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2d498727dea8",
+          "ts": "8dc61d2867b2",
+          "lean": "8d1f7f7f30e4"
+        },
+        "result": "fail",
+        "notes": "Lookup table and inequality for N >= 1 rather than the stated threshold; library class trivially inhabitable; md uses Proposition/Proof inside a conjecture block.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean sibling: stability_pairs_correct (shell-transition-knot.lean:77) checks a lookup table and so_exceeds_spacing (line 127) gives the spin-orbit inequality for N >= 1 only, not the threshold argued in the md. The library class ShellTransitionKnot (lean/QOU/Core/ShellTransitionKnot.lean:88) is trivially inhabitable, and the md presents a Proposition and Proof inside a conjecture block, contrary to the result trichotomy."
       }
     ],
     "milnor-amalgamated-flow": [

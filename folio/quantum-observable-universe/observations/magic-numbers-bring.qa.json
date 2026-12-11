@@ -79,6 +79,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e2f67d025105",
+          "ts": "c98fdc1a2de1",
+          "lean": "74a97b62b5d4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/MagicNumbersBring.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is trivially inhabited (magicLattice := id satisfies rank_eq_magic by rfl, as the file itself admits); no lattice, S₅ action or τ̂ appears; ts ref QOU.Core.MagicNumbersBring does not match the declared namespace QOU.Conjectures (Class A).",
+        "reviewed_at": "2026-12-11T15:55:47.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'There is a bijection between the seven nuclear magic numbers and seven distinguished S₅-stable, τ̂-stable period sub-lattices L_n ⊂ H₁(B, ℤ)^{⊕k(n)} with rank_ℤ(L_n) = n.' Lean: class MagicNumbersBring with magicLattice : ℕ → ℕ and rank_eq_magic : ∀ n ∈ magicNumbers, magicLattice n = n (lean/QOU/Core/MagicNumbersBring.lean:52-59), in namespace QOU.Conjectures (l.36). The file's own comment (l.62-63) says 'The identity model (magicLattice n := n) discharges rank_eq_magic by rfl for ANY set of naturals', so the class carries no content; withholding the instance does not make it an honest encoding of the lattice claim."
       }
     ],
     "proof-statement-integrity": [

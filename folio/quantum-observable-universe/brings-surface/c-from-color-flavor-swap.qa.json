@@ -90,6 +90,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "49a9ba4d3254",
+          "ts": "cc45c094f154",
+          "lean": "1f47733b756f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CFromColorFlavorSwap.lean"
+        },
+        "result": "warn",
+        "notes": "Partly faithful: C on color content, C² = id, proton→antiproton, neutron→antineutron and ε C-invariance are proved; class CFromColorFlavorSwap states claim 1 (W conj-invariant) honestly but over the upstream free weight tensor, so W = 1/9 satisfies it; claim 3 (bar-involution = C∘P∘T) has no Lean.",
+        "reviewed_at": "2026-12-11T16:02:10.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures C : u↔ū, d↔d̄ on each color sheet with (1) W_{c1c2}(F̄1, F̄2) = W_{c1c2}(F1, F2), (2) C² = id, (3) C commutes with the bar involution so CPT = C·P·T. lean/QOU/BraidsAndKnots/CFromColorFlavorSwap.lean proves NucleonColorContent.conj_involutive (claim 2), conj_proton_neutron, chiralitySign_conj_invariant, and states class CFromColorFlavorSwap [BringFiberAction] [InterNucleonChannelColorTube] with weight_conj_invariant : ∀ c1 c2 F1 F2, weight c1 c2 F1.conj F2.conj = weight c1 c2 F1 F2 (claim 1, line 108). Because weight is a free field of the upstream class, the uniform weights satisfy claim 1 trivially; no P (braid mirror), T (trace reversal) or bar-involution factorisation appears, so claim 3 is unformalised."
       }
     ],
     "milnor-amalgamated-flow": [

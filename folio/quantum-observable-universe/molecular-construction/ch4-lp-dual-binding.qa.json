@@ -1138,7 +1138,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.499495Z",
         "reviewed_sha": "a9ce9ecfe24e6c7c9d0b9f25699b35ec666faa32",
-        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): current Lean is honest \u2014 real statement/derivation or cited sorry; the 2026-06-22 placeholder-marker fail predates the 2026-06-30 rewrite (hash drift verified). Criterion pass."
+        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): current Lean is honest — real statement/derivation or cited sorry; the 2026-06-22 placeholder-marker fail predates the 2026-06-30 rewrite (hash drift verified). Criterion pass."
       }
     ],
     "voice-statement-no-interpretation": [
@@ -1272,6 +1272,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "48750a269ce3",
+          "ts": "379305c71eb6",
+          "lean": "127a04398f6b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/ch4_lp_dual_binding.lean"
+        },
+        "result": "warn",
+        "notes": "Lean proves only the unconditional step (equal bond energies ⇒ total = 4·E_CH, as a theorem under the symmetry class); the conjecture proper (S4 ordering minimises Φ1 over S_26, symmetry premium y_sym > 0) is not encoded at all — the hypothesis class assumes bond-energy equality, not the minimisation. Class B.",
+        "reviewed_at": "2026-12-11T15:59:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the LP dual 'selects the S_4-symmetric strand ordering as the ground state', min over π ∈ S_26 of Φ1, with 'symmetry premium y_sym > 0'; 'Once every C–H bond has the same energy, the total binding energy is four times that energy; this step is unconditional.' Lean (QOU/Observations/ch4_lp_dual_binding.lean): class Ch4BondSymmetry has bonds_symmetric : ∀ i : Fin 4, E_bind_per_bond i = E_bind_CH; theorem ch4_lp_dual_binding : E_bind_total = 4 * E_bind_CH by rw [E_bind_total_def, Fin.sum_univ_four, bonds_symmetric ...]; ring. No Φ1, ordering, S_26 or y_sym appears in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [

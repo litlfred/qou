@@ -1651,6 +1651,26 @@
         "reviewed_at": "2026-11-21T20:40:00.000Z",
         "reviewed_sha": "f493e2fc0ddd999cbea98bdbd33246cc8cce5483",
         "evidence": "lean.ref QOU.FlavorDressing.FlavorSplitSubstrateMass (library; the script's 'no .lean sibling' n/a does not see it). The class field nucleon_split is m_n - m_p = (m_p+m_n)/2 * (q-1)^2(1-q^-4)/3, i.e. the first displayed claim, with the block's '≈' read as exact equality (stated in the docstring as the strongest reading). Setup fields 1 < q and 0 < M_N are not in the .md. minor: flavor-split-substrate-codata-comparison says the formula does not reproduce the physical split exactly, so the class as written is false at the physical (m_p, m_n, q0); downstream results are conditional on an exact equality the corpus measures to fail. Consider an explicit error term."
+      },
+      {
+        "field_hash": {
+          "md": "972474f55568",
+          "ts": "2aa7f8322e90",
+          "lean": "270ddeca9cad",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FlavorSplitSubstrateMass.lean"
+        },
+        "result": "warn",
+        "notes": "Honest: class FlavorSplitSubstrateMass has no instance and the file proves the exclusion the .md states (additive-strand pivot ratios vanish to first order, the ansatz to third). Mismatch: the .md claim is an approximation (≈) while the class field nucleon_split asserts exact equality m_n - m_p = M_N (q-1)^2 (1 - q^{-4})/3 for real masses m_p, m_n, which is stronger than the statement. Class C.",
+        "reviewed_at": "2026-12-11T16:01:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '(m_n - m_p)/M_N ≈ (q-1)^2 (1 - q^{-4})/3' and the .md Status: 'For nucleon masses that are additive over strands ... it is excluded: every such split vanishes to first order at q = 1, while the ansatz vanishes to third order.' Lean QOU/EightfoldWay/FlavorSplitSubstrateMass.lean class FlavorSplitSubstrateMass (m_p m_n q : ℝ) with nucleon_split : m_n - m_p = (m_p + m_n)/2 * flavorSplitClosedForm q (exact); flavorSplit_retired_and_borromean_superseded proves via PivotSplitOrder.ansatz_ne_pivotSplit the additive-pivot refutation and the (q-1)^3 vs (q-1)^4 order separation. No sorry."
       }
     ]
   },

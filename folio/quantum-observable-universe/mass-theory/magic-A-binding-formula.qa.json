@@ -1171,6 +1171,25 @@
         "reviewed_at": "2026-11-21T08:16:53.725Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: label-to-title link renames in the conditional banner. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: magic-A-binding-formula.lean:113-127 class field `formula : ∀ Z N, isDoublyMagic Z N → B Z N = rho_F Z N * m_e * ((Z + N : ℕ) : R) * CatalanPrefactor.vol_borromean` projected by `magic_A_binding_formula`; rho_F free. md:27 'compared to the experimental value 28.296 MeV — a relative miss of +5.9%' inside the theorem"
+      },
+      {
+        "field_hash": {
+          "md": "014d83763d09",
+          "ts": "38b5de94e526",
+          "lean": "4034f41dfacf"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection (Class A2): magic_A_binding_formula := hMA.formula, where the class carries the formula as a field with rho_F a free function and CatalanPrefactor.vol_borromean a free constant (not 8G), so any B is fitted by choosing rho_F. Block retired as knot-selection route; statement carries empirical MeV comparison.",
+        "reviewed_at": "2026-12-11T15:58:55.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for doubly-magic light nuclei, B = rho_F m_e A 8G, with 4He at rho_F = 2 giving ~29.956 MeV vs 28.296 MeV. Lean class MagicABindingFormula (mass-theory/magic-A-binding-formula.lean) has rho_F : N -> N -> R and formula : forall Z N, isDoublyMagic Z N -> B Z N = rho_F Z N * m_e * (Z+N) * CatalanPrefactor.vol_borromean; theorem magic_A_binding_formula (line 121) is ':= hMA.formula Z N hZN'. CatalanPrefactor has a single free field vol_borromean : R, so 8G is not encoded, and with rho_F free the field constrains nothing about B. The .ts 2026-12-01 status note itself says the class 'carries the formula itself as a field'. The regime dispatcher theorems are genuine but bookkeeping."
       }
     ],
     "proof-statement-integrity": [

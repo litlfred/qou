@@ -77,6 +77,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f90756ba9668",
+          "ts": "927edf2aadba",
+          "lean": "67b32bbc5eb8",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/terms_2_6_higher_operations.lean"
+        },
+        "result": "warn",
+        "notes": "Honest hypothesis-only class (no instance), with correct uniqueness/falsifiability lemmas, but levelTrace and integrand are free parameters: the Jones-Wenzl level trace, Phi_q·tr_{M,l}(T_w) integrand and the Habiro cyclotomic-basis claim are not encoded. Class C.",
+        "reviewed_at": "2026-12-11T15:54:26.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Phi_q(z) represents the k→∞ limit of the level-k Jones–Wenzl trace. It is exactly the cyclotomic basis of Habiro's unified quantum invariant' and Term 6 = Σ_{l≥2} Res_{q=ζ_l}[Phi_q·tr_{M,l}(T_w)]/(q_0 − ζ_l). Lean: class Terms26HigherOperations (BraidKnotOctonion/terms_2_6_higher_operations.lean) takes levelTrace : ℕ → R and integrand : ℕ → F as arbitrary parameters with fields term2_wedderburn_limit : IsLevelLimit levelTrace term2 and term6_residue_sum : IsSeriesSum (fun ℓ => residue (ℓ+2) / (ι q₀ − ζ (ℓ+2))) term6; the ℝ/ℂ specialisation Terms26HigherOperationsReal is in QOU/Transcendental/.../terms_2_6_higher_operationsReal.lean. The sum shape matches, but nothing pins the trace or integrand, and the Habiro-basis identification has no Lean counterpart."
       }
     ],
     "proof-statement-integrity": [

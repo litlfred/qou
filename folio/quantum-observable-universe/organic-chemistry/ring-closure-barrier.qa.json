@@ -1289,6 +1289,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean ref `alexanderWeightDifference` is a `def` (never asserted). Siblings prove `(N-1) - N/2` facts in ℕ only, which match the statement only after identifying Δ_{T(2,N)}(q) with N/2 (its q=1 value); for q>1, [N/2]_q > N/2. `ΔE_open = (N-1) - Δ + E_activation` uses an undefined `E_activation`. `ring_opening_exceeds_closure` proves `N/2 < N-1`, which is not \"opening exceeds closure\""
+      },
+      {
+        "field_hash": {
+          "md": "8af5c1c36f6d",
+          "ts": "13c4f7567882",
+          "lean": "b4ebdffcb56b"
+        },
+        "result": "warn",
+        "notes": "Conjecture (bean qou-lg07) whose Lean proves only natural-number facts about (N−1) − N/2; the crossing-energy claims, the transition state and ΔE_open are not encoded, Lean uses N/2 where the md has the reduced Alexander weight Δ̃_{T(2,N)}(q), and ring_opening_exceeds_closure names a physics claim for the inequality N/2 < N−1 (Class B/D).",
+        "reviewed_at": "2026-12-11T15:57:48.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'E_cross(C_N) ∝ N − 1', 'E_cross(R_N) ∝ Δ̃_{T(2,N)}(q) (for even N)', 'For N = 6, the ring has lower crossing energy than the chain', and 'ΔE_open = (N − 1) − Δ̃_{T(2,N)}(q) + E_activation'. Lean: def alexanderWeightDifference (N : ℕ) : ℕ := (N - 1) - N / 2 (ring-closure-barrier.lean:25-26), alexander_weight_diff_six := rfl (l.30), weight_diff_monotone (l.35-42) and ring_opening_exceeds_closure (N) (heven) (hge) : N / 2 < N - 1 (l.48-52), all by omega/rfl. No energy, link or q-dependent Alexander polynomial appears; the Lean is honest arithmetic, not an encoding of the conjecture."
       }
     ],
     "proof-rater-strategy-clarity": [

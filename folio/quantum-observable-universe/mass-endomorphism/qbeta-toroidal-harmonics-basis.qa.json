@@ -853,7 +853,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: prop:q-beta-categorical-precision-ladder"
@@ -1391,6 +1391,26 @@
         "reviewed_at": "2026-08-29T15:52:33.383Z",
         "reviewed_sha": "b1f0b2c3898d0c3fa28159fcbb6d6a95b4b0d9bc",
         "notes": "criterion applies to dak; block kind \"proposition\" is paper"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9ff580956c3e",
+          "ts": "b101aa672e9a"
+        },
+        "result": "fail",
+        "notes": "No Lean resolves (no lean field, no sibling .lean) and the block is a proposition whose 'Proof sketch' says none of its three steps is proved; trichotomy defect: should be a conj with beans or proved",
+        "reviewed_at": "2026-12-11T16:00:02.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md heads itself 'Proposition (Toroidal Harmonics Global Basis)' and claims the continuum limit of Δτ_M on the trefoil 'is governed by Toroidal Harmonics of half-integer degree P_{n-1/2}^m'; its sketch says 'None of the three steps below is proved' and that c_4 = 2 and C = −22 'are stated rather than derived'. The .ts (proposition builder, label prop:qbeta-toroidal-harmonics-basis) has no lean field, and there is no qbeta-toroidal-harmonics-basis.lean. The .ts comment says the block is deliberately not wired into the chapter manifest. With no Lean and no proof, the criterion cannot pass."
       }
     ]
   },

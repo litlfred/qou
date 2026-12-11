@@ -1064,7 +1064,7 @@
           "in_degree": 1,
           "cone_size": 0,
           "depth": 0,
-          "pagerank": 0.000091,
+          "pagerank": 9.1e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1761,6 +1761,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean (OneLoopPrefactorInvariance) proves the structural parts: exponent normalisation invariance, k-constancy iff p=-1/2, k^2=1/2 from the saddle hypotheses, vdv algebra. The proposition also asserts measurements (17-digit agreement), cited DGLZ/van der Veen content and analytic asymptotics that no Lean can back."
+      },
+      {
+        "field_hash": {
+          "md": "476d76d9c9e5",
+          "ts": "be570c221165",
+          "lean": "85f677f4da94",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean"
+        },
+        "result": "pass",
+        "notes": "The proof's three proved structural claims are each a sorry-free Lean theorem (exponent_normalisation_invariant, k_const_iff_exponent_neg_half, k_sq_eq_half_of_saddle with the saddle as explicit hypotheses), and the narrative scopes out the measurements and the cited DGLZ form exactly as the Lean does.",
+        "reviewed_at": "2026-12-11T16:00:39.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Proof scope: '(i) the two-point exponent does not change under any change of normalisation; (ii) agreement of k across manifolds is the same statement as p = -1/2; (iii) k^2 = 1/2 follows from the saddle condition alone', (iii) conditional on the saddle formulas. Lean k_const_iff_exponent_neg_half (lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean:87) proves c1*sqrt t1 = c2*sqrt t2 <-> twoPointExponent t1 c1 t2 c2 = -(1/2) for positive t, c with log t1 /= log t2, by taking logs and log injectivity, exactly the narrative's step (ii); exponent_normalisation_invariant (line 74) is (i); k_sq_eq_half_of_saddle (line 440) and saddle_forces_cot (line 394) carry (iii) and the 5pi/6 one-variable case with the saddle as hypotheses, matching the narrative's stated assumption. The numerical 17-digit agreements are correctly kept out of the formal proof."
       }
     ],
     "proof-rater-strategy-clarity": [

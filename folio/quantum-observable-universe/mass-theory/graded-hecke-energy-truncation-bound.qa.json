@@ -66,6 +66,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "graded-hecke-energy-truncation-bound.lean:71-72 `vanishes_above : ∀ (P : MassSpectrum K) (d : ℤ), d > level → P.coeffs d = 0` with :53-55 `MassSpectrum K := {coeffs : ℤ → ℕ}` (unsatisfiable); :133-134 trivial work bound",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "e6cb54717e06",
+          "ts": "2e13cd1276fb",
+          "lean": "8a334a13400d"
+        },
+        "result": "fail",
+        "notes": "Self-assuming and inconsistent carrier: GradedMarkovTraceDescent's field vanishes_above IS the claimed bound, and it quantifies over every P : MassSpectrum K (an arbitrary coeffs : ℤ -> ℕ, not tied to any KLR module), so no instance can exist (take coeffs := fun _ => 1) and the conditional theorem is vacuous; ConfinementLevel is a free ℕ; graded_hecke_energy_work_bound proves ∃ N, N <= level + 1 by ⟨0, _⟩. Class A.",
+        "reviewed_at": "2026-12-11T16:02:14.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: P_K(q) = sum_d dim Hom(P_d, M_K) q^d 'has at most l(K, q_0) + 1 nonzero terms'. Lean graded-hecke-energy-truncation-bound.lean: class ConfinementLevel (K) (level : ℕ); structure MassSpectrum (K) (coeffs : ℤ -> ℕ); class GradedMarkovTraceDescent with vanishes_above : ∀ (P : MassSpectrum K) (d : ℤ), d > level -> P.coeffs d = 0 and vanishes_below; theorem graded_hecke_energy_truncation_bound returns d.vanishes_above / d.vanishes_below; graded_hecke_energy_work_bound := ⟨0, Nat.zero_le _⟩. The proof .md itself says it 'asserts without proof that each grade d ... corresponds to a single filtration level'."
       }
     ],
     "milnor-amalgamated-flow": [

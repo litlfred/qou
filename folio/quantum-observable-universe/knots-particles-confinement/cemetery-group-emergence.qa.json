@@ -1511,6 +1511,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "725cfa8e20c8",
+          "ts": "3244781f9624",
+          "lean": "79f172c40157",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CemeteryGroupEmergence.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture class over free functions inCemetery/tauImage with the conclusion as a field; extension monotonicity in the md is absent.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class CemeteryGroupEmergence (CemeteryGroupEmergence.lean:34) carries inCemetery and tauImage as free data with a field asserting the vanishing (around line 44); tauImage_eq_zero_of_inCemetery (line 52) projects it. Nothing ties these functions to the md's objects, and the monotonicity under extension is not stated."
       }
     ],
     "proof-statement-integrity": [
@@ -1835,7 +1855,7 @@
         },
         "reviewed_at": "2026-08-15T12:14:49.918Z",
         "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
-        "evidence": "'vanish under tau rather than via term-by-term cancellation' \u2014 the mechanism distinction is the claim",
+        "evidence": "'vanish under tau rather than via term-by-term cancellation' — the mechanism distinction is the claim",
         "notes": "pass-with-note: substantive mechanism contrast"
       }
     ],

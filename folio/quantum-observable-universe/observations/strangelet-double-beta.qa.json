@@ -804,7 +804,7 @@
           "in_degree": 1,
           "cone_size": 40,
           "depth": 21,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 14,
           "edge_span_mean": 14,
           "worst_target": ""
@@ -1252,6 +1252,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `strangelet_double_beta : double_beta_rate q = (skein_amplitude q)^4 := rfl`, i.e. the claimed relation is the definition. The md is physics and empirical prediction (EM-dark, \"mimicking dark matter\", Γ ∼ s⁴ ≈ 10⁻⁴), none of it encoded. Numerics check: s = q^{1/2} − q^{−1/2} ≈ 0.1044 at q₀, s⁴ ≈ 1.19e−4. The skein relation is written qL₊ − q^{−1}L₋ = sL₀ with s = q^{1/2} − q^{−1/2}, which differs from the register convention σ − σ⁻¹ = q − q⁻¹ (AGENTS §7a). Also \"≈\" is fine, \"∼ 10⁻⁴\" fine."
+      },
+      {
+        "field_hash": {
+          "md": "a83bb0beed7d",
+          "ts": "be9f558b03bd",
+          "lean": "f437184474fe"
+        },
+        "result": "warn",
+        "notes": "Now rem:. Lean only records definitions (s, s⁴) with an rfl 'theorem' and crossing-count arithmetic, honestly labelled as definitional; the docstring's 's = tanh(ln q)' is wrong for s = q^{1/2} − q^{-1/2}, and the figure-eight descent path is not in the md (Class A-lite + D).",
+        "reviewed_at": "2026-12-11T15:57:08.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'qL₊ − q⁻¹L₋ = sL₀, s = q^{1/2} − q^{−1/2}' and 'Two crossing changes give the double beta amplitude s² and rate s⁴: Γ_{2β} ∼ s⁴ ≈ (0.104)⁴ ∼ 10⁻⁴'. Lean: skein_amplitude q := q^(1/2) − q^(−(1/2)) (strangelet-double-beta.lean:29-30), double_beta_rate q := (skein_amplitude q)^4 (l.34-35), theorem strangelet_double_beta (q) : double_beta_rate q = (skein_amplitude q)^4 := rfl (l.64-65), crossing_descent_count : (5:ℕ) − 3 = 2 (l.41-42) and descent_path via a figure-eight (l.70-74). The docstring at l.58 calls s 'tanh(ln q)', which equals (q²−1)/(q²+1), not q^{1/2} − q^{−1/2}. Nothing substantive is proved, but nothing is faked either."
       }
     ],
     "proof-rater-strategy-clarity": [

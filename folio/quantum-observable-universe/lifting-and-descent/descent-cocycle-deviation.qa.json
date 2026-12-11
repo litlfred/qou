@@ -1241,6 +1241,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] sibling projects `tc.twisted_condition` (self-assuming), and its shape `coboundary p = a(p)·dev(p)·a(p)⁻¹` (same a on both sides, no Čech indices) differs from the md's a_ij·g·a_jk⁻¹. Library ref: `claim_cocycle_deviation` and `claim_cech_cocycle` are class fields returned verbatim. S↔P: the commutation step is right (central a's give a_ij a_jk a_ik⁻¹ g_ijk), but \"vanishing … imposes d(g_ijk)=a_ij g_ijk a_jk⁻¹\" is a non-sequitur: δ of a Čech 2-cochain has four indices, the right side has three; the H²(M,𝒪^×) class claim is never argued"
+      },
+      {
+        "field_hash": {
+          "md": "79eb23447938",
+          "ts": "d26fa3a6cbfc",
+          "lean": "ad7d009c8b36"
+        },
+        "result": "warn",
+        "notes": "Remark records the recursion as a hypothesis; library twin matches it honestly (projection of claim field), but the sibling .lean states a different conjugation-form condition; class D/C between sibling and library",
+        "reviewed_at": "2026-12-11T15:53:34.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md (now rem:) says the descent context 'takes as a hypothesis' g_ijk^(n+1) = a_ij a_jk (a_ik)^-1 g_ijk^(n) and that 'The recursion is recorded here, not derived'. The library theorem descent_cocycle_deviation (lean/QOU/LiftingDescent/descent_cocycle_deviation.lean:62) states exactly that triple-indexed recursion and returns ctx.claim_cocycle_deviation, which is honest for a recorded hypothesis. The sibling descent-cocycle-deviation.lean:56 instead states 'tc.coboundary p = tc.triple.twoMorphisms p * tc.cocycleDeviation p * (tc.triple.twoMorphisms p)⁻¹' (a pointwise conjugation, returned as tc.twisted_condition), which is not the .md's recursion. The derivation in descent-cocycle-deviation-proof.md is not formalised by either."
       }
     ],
     "proof-rater-strategy-clarity": [

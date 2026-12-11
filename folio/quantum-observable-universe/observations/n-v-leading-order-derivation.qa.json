@@ -1032,7 +1032,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The claim in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' is unverified due to Lean compilation failures in sibling file.",
+        "notes": "The claim in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean:1"
       }
@@ -1054,7 +1054,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The claims in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' are non-vacuous as they make concrete conjectures about '[the Bring action lemma](#conj:n-v-bring-action) with [the t...'.",
+        "notes": "The claims in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are non-vacuous as they make concrete conjectures about '[the Bring action lemma](#conj:n-v-bring-action) with [the t...'.",
         "severity": "minor"
       }
     ],
@@ -1075,7 +1075,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "No circular reasoning or self-assuming definitions detected in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)'.",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)'.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1097,9 +1097,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The prose presents 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' as verified, but the sibling Lean file fails to compile.",
+        "notes": "The prose presents 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' as verified, but the sibling Lean file fails to compile.",
         "severity": "minor",
-        "evidence": "The prose presents 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' as verified, but the sibling Lean file fails to compile."
+        "evidence": "The prose presents 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' as verified, but the sibling Lean file fails to compile."
       },
       {
         "field_hash": {
@@ -1134,7 +1134,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)'.",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)'.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1178,7 +1178,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Lean and narrative statements for 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' are structurally aligned.",
+        "notes": "Lean and narrative statements for 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are structurally aligned.",
         "severity": "minor"
       }
     ],
@@ -1199,7 +1199,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "No citations are present in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)', hence no citation misuse is possible.",
+        "notes": "No citations are present in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)', hence no citation misuse is possible.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1221,7 +1221,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Key terms and symbols in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' are mathematically defined and unambiguous.",
+        "notes": "Key terms and symbols in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are mathematically defined and unambiguous.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1243,7 +1243,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The algebraic and logical relations in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' are independent of empirical tuning parameters.",
+        "notes": "The algebraic and logical relations in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are independent of empirical tuning parameters.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1265,7 +1265,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.682299Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The physical concepts described in 'Leading-order N_v = |S_5| \u00b7 q_0^90 (= 120 \u00b7 q_0^90)' are consistent with quantum observable mechanics.",
+        "notes": "The physical concepts described in 'Leading-order N_v = |S_5| · q_0^90 (= 120 · q_0^90)' are consistent with quantum observable mechanics.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts:1"
       }
@@ -1289,7 +1289,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The Lean sibling folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean:1 \u2014 folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean:107:46: error: unknown tactic"
+        "evidence": "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean:1 — folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean:107:46: error: unknown tactic"
       },
       {
         "field_hash": {
@@ -1363,6 +1363,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc7d2946eef6",
+          "ts": "296610992ca9",
+          "lean": "870bda8effef"
+        },
+        "result": "fail",
+        "notes": "Lean proves a norm_num fact about measured decimals (v = 246220 MeV, m_e CODATA) rather than the conditional derivation; the two premise conjectures the md assumes are not hypotheses of the theorem (measured values in a formal proof; Class C).",
+        "reviewed_at": "2026-12-11T15:56:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'N_v = |S₅|·q₀⁹⁰ = 120·q₀⁹⁰', derived 'conditional on the two conjectures in uses[]': '(i) the Markov-trace-residual rescaling factor is |S₅| = 120 ... and (ii) the depth is 90 generations'. Lean: theorem n_v_leading_order : ∃ ε : ℝ, abs ε ≤ 0.006 ∧ N_v = 120 * q_0_real^(90 : ℕ) * (1 + ε) (n-v-leading-order-derivation.lean:153-164), with N_v := 3 * v_ew_real / m_e_real and v_ew_real := 246220, m_e_real := 0.51099895069 (l.30-38), via v_over_m_e_bridge (l.124) proved by norm_num. Neither NVBringAction nor TowerDepthNinetyConjecture appears as a hypothesis; the docstring itself says the integers 40 and 90 'were found by matching this measured ratio and are NOT yet derived'."
       }
     ],
     "proof-statement-integrity": [

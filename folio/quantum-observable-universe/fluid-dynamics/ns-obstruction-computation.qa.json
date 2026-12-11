@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2664aff434d4",
+          "ts": "a9caaa17d38d",
+          "lean": "edfc0f95d215",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_obstruction_computation.lean"
+        },
+        "result": "fail",
+        "notes": "Now conj:. The two iffs are the four directional class fields reassembled over free Prop carriers (reeb_zero_at_p, jet_diverges); the substantive H^2(Sigma, .) = 0 and e(xi) = -6 content is not in Lean.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: under 'the four directional hypotheses' one has the formal equivalences (1) and (2), while every restriction to the one-dimensional locus Sigma vanishes because H^2(Sigma, .) = 0 and the global Reeb Euler class is e(xi) = -6. Lean: theorem ns_obstruction_computation (ns_obstruction_computation.lean:55) is the anonymous-constructor pairing of the four fields reeb_zero_of_obstruction, obstruction_of_reeb_zero, jet_diverges_of_delta, delta_of_jet_diverges, with reeb_zero_at_p : Prop (line 35) and jet_diverges free. The hypotheses restate the conclusion; the cohomological vanishing that the md proof argues is absent."
       }
     ],
     "proof-statement-integrity": [

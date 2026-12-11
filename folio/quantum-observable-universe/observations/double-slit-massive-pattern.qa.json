@@ -873,7 +873,7 @@
           "in_degree": 1,
           "cone_size": 31,
           "depth": 16,
-          "pagerank": 0.000094,
+          "pagerank": 9.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1364,6 +1364,25 @@
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
         "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/observations/double-slit-massive-pattern.lean); stale agent flag refreshed (sorry discharged after prior review)."
+      },
+      {
+        "field_hash": {
+          "md": "f788030794c4",
+          "ts": "271df09ee544",
+          "lean": "6f49b4013715"
+        },
+        "result": "warn",
+        "notes": "Now rem: (renamed from prop:). Lean faithfully defines ΔΦ_q, β_q, Δy_q, w_q and proves the q=1 Fraunhofer recovery the md asserts, but has no intensity I_q, and the headline theorem compares fringe_spacing evaluated at the slit width a (λL/a) with w_q, a quantity the md does not state; the md gives no proof (Class B/D).",
+        "reviewed_at": "2026-12-11T15:55:10.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'I_q(θ) = 4I_0 cos²(ΔΦ_q/2)·(sin β_q/β_q)²', 'Δy_q = qλL/d', 'w_q = (q²λL/a)(1 + (1 − q⁻¹)²⟨Δ_ξ⟩/⟨Δ⟩)' and 'At q = 1, this recovers the classical Fraunhofer pattern.' Lean: defs interference_phase, envelope_param, fringe_spacing, envelope_width (double-slit-massive-pattern.lean:28-48); theorems double_slit_massive_pattern_classical_fringe/_phase/_envelope (l.53-75) prove the q = 1 reductions. theorem double_slit_massive_pattern (l.91-96) proves fringe_spacing 1 lambda_ L a_slit < envelope_width q ..., i.e. λL/a < w_q for q > 1, which the md only paraphrases as 'The envelope half-width broadens'. The Bach et al. comparison stays in the md, out of Lean; no sorry."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -112,6 +112,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean (sibling) ref is the class `QBetaCKClosedForms`, whose fields *are* the closed forms; nothing asserted, and the `def defaultQBetaCKClosedForms` records the fit. The block is a `prop:` whose body says the closed forms are conjectures matched to data (0.9 %, 2.4 %, 14 %, +114 % residuals), and \"calibration-anchored fits … encode the CODATA datum\". That is fitted content presented in a proposition, against the owner's no-fit rule. The \"Hopf–Jones seed c₃ = −2\" conflicts with the block's own Evidence table (live extraction −2.0693 under C, −974.43 under D)"
+      },
+      {
+        "field_hash": {
+          "md": "821b68fafcb4",
+          "ts": "cb86e5b94c88",
+          "lean": "e28151d2ede2"
+        },
+        "result": "warn",
+        "notes": "Conjecture, no fake instance (demoted to def), but class QBetaCKClosedForms has the c_k as free fields with closed-form fields, so it is inhabited by construction (defaultQBetaCKClosedForms) and does not tie c_k to the precision ladder; class A2-style free carrier",
+        "reviewed_at": "2026-12-11T15:58:24.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures c_4 = c_3 b^4 = −2b^4, c_5 = −(b² + 1/2), c_6 = c_3² b² = 4b², c_7 = c_3³ = −8 for the Q_β precision-ladder coefficients at z_aux. Sibling conj-qbeta-c-k-closed-forms.lean:70 class QBetaCKClosedForms has fields 'c_4 : ℝ → ℝ' and 'c_4_closed_form : ∀ q, c_4 q = c_3 * (hoefsmitB q)^4' etc., with nothing linking c_k to the ladder expansion; defaultQBetaCKClosedForms (line 102) inhabits it by rfl, and qbeta_c_k_closed_forms_derived (line 163) projects the fields. The file honestly records that it is a 'def, not instance' and that the values are fitted, so there is no fake proof, but the class is satisfiable by any choice and so does not state the conjecture."
       }
     ],
     "proof-statement-integrity": [

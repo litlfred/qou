@@ -50,6 +50,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c8b8f11f720",
+          "ts": "c3f293e636f9",
+          "lean": "19b943fe59a6"
+        },
+        "result": "fail",
+        "notes": "Uninhabitable carrier: the class field quantifies over every SigmaShellAtMagic K tuple, whose five K-valued fields are all free, so it asserts y_target = C*y*chi/t for arbitrary numbers. That is false in any field (take C = y = chi = t = 0, y_target = 1), so the class has no instance for a structural reason rather than an open one. Nothing ties C_lambda, y_lambda, abs_chi or abs_tr_M to the staircase partition, the Wedderburn coefficient or the Hoefsmit character the md names. The companion theorem sigma_shell_staircase_vanishes_conventionD is a genuine, correct proof of the md's convention-D exclusion (y_(3,2,1) = 0), but it is not the lean.ref target. Block is deprecated.",
+        "reviewed_at": "2026-12-11T16:08:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class SigmaShellFromBetaChainDerivation (K) [Field K] : Prop where identity : forall (data : SigmaShellAtMagic K), data.y_target = data.C_lambda * data.y_lambda * data.abs_chi / data.abs_tr_M; structure SigmaShellAtMagic has free fields A_magic, C_lambda, y_lambda, abs_chi, abs_tr_M, y_target. theorem sigma_shell_staircase_vanishes_conventionD: C * ocneanuWeight q (q^3/(q^2+1)) mu * chi / t = 0 for mu with 0 < mu.rowLen 2. md: 'At A_magic = 2 ... the formula evaluates to zero identically ... the order-of-magnitude benchmark B(D)/(2 m_p) ~ 0.0012 is not reproduced'."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1434,6 +1434,27 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "88e1301d6bfa",
+          "ts": "262d270c562f",
+          "lean": "27ae45541ba8"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance class and two genuine proved consequences (ς = 1 given the keystone identity; the ½-unit distinguisher), matching the md's 'Conditional consequences'. But the class encodes only the moment shadow N(m+1) = ς·m! over a free N, which for the keystone N is provable at ς = 1, so the open content (Borel variable = proper time; the distinguished self-adjoint extension) has no Lean statement (Class B).",
+        "reviewed_at": "2026-12-11T16:01:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The binding sector's Borel variable and the loop's Schwinger proper time s are the same aether object', quantitatively 'N(n) = ∫₀^∞ sⁿ e^{−s} ς ds/s = ς(n−1)!', with consequence 1 'The unit is forced: ς = 1' and the ς = ½ distinguisher. Lean: class BorelProperTimeIdentification (ς : K) (N : ℕ → K) with moment_eq_normalizer : ∀ m, N (m + 1) = ς * (m.factorial : K), no instance (schwinger-measure-computational-time.lean:73-76); theorem unit_eq_one_of_keystone_normalizer (l.85-93) takes hkey : (m+1)·N(m+1) = (m+1)! and derives ς = 1; theorem half_unit_breaks_normalizer (l.106-112) is unconditional. In characteristic zero hkey already gives N(m+1) = m!, so the class at ς = 1 holds outright for the keystone N; the identification of variables and the Friedrichs/Krein extension question, which the md names as the open content, are not encoded. No sorry."
+      }
     ]
   },
   "source_hashes": {

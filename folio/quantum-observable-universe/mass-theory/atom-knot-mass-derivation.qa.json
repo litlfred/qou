@@ -66,6 +66,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: atom-knot-mass-derivation.lean:183-185 `MassIdentity cert := B_pred ≥ 0 ∧ |B_pred − B_AME| ≤ B_AME/4` is a 25% empirical tolerance vs AME, not M = ν·[tr_M + tower + tr_M(C)] / B = m_e·M (md:4,10); class fields pred_nonneg/residual_bound (l.237-241) are the two conjuncts of the conclusion (self-assuming), IsPipelineDerived abstract; Yekutieli/E2 hyps are `Nonempty`/`2=2` (l.88,104). S↔P: proof concludes single-term `B = m_e·ν·tr_M(T_w)` (prf:95) — the retired shorthand — and never addresses tower(T_w) or tr_M(C_dim_q) of md:4; statement md:15 asserts \"ten AME-validated atoms ... proved to satisfy the identity\" (empirical, via ℝ literals); proof l.112-116 substitutes SnapPy volumes for ²H/³H/³He.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "cad8bd778426",
+          "ts": "393e6400cdb9",
+          "lean": "c3f58d969dc8"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the Lean 'mass identity' is MassIdentity cert := B_pred ≥ 0; atom_knot_mass_derivation derives only non-negativity from a class with free massInvariant, so M = ν_SDP[tr_M(T_w) + tower(T_w) + tr_M(C_dim_q)] is never stated; per-atom 'witness' theorems are norm_num on recorded B_pred literals",
+        "reviewed_at": "2026-12-11T16:03:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures M(𝔥) = ν_SDP · [tr_M(T_w) + tower(T_w) + tr_M(C_{dim_q})] and B(𝔥) = m_e · M(𝔥)|_{q=q₀}, and says the ten AME-validated atoms 'are proved to satisfy the identity directly'. Sibling atom-knot-mass-derivation.lean:274 theorem atom_knot_mass_derivation concludes 'MassIdentity cert', which the proof unfolds as 'show cert.B_pred_MeV ≥ 0', from class AtomKnotMassDerivationConjecture (line 247) whose massInvariant : MassDerivationCertificate → ℝ is free (no trace, tower or Casimir). mass_identity_deuterium … mass_identity_calcium40 (lines 325-397) prove B_pred ≥ 0 for certificates built from recorded B_pred values by norm_num, so 'proved to satisfy the identity' means only that a recorded prediction is non-negative. The narrative proof sketch derives B = m_e ν tr_M(T_w), which also omits the tower and Casimir terms of the statement."
       }
     ],
     "milnor-amalgamated-flow": [

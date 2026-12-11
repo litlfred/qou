@@ -1633,6 +1633,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a9826146eef9",
+          "ts": "0487bd9d6fac",
+          "lean": "54552f27bfdd"
+        },
+        "result": "fail",
+        "notes": "Ref'd class MassFormula 'carries no mathematical claim yet' (its own docstring); skeinContribution is a placeholder returning 0 for every k, so S(B) is absent; BorromeanCommonScale stores empirical targets (2.4599527869, 2.4633436333) as default fields; the conjecture is not encoded; no tracking field",
+        "reviewed_at": "2026-12-11T16:05:14.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 𝔪(B) = 𝔪_{B₃}(q₀) + m_e · S(B) for every Borromean baryon, with the orientation dependence entirely in the Skein term. The .ts ref QOU.Borromean.MassFormula resolves to borromean-baryon-mass-formula.lean:140 class MassFormula with free proton_mass_over_me, neutron_mass_over_me, qbeta_residual, whose docstring says the class 'asserts no relation between them, so it carries no mathematical claim yet'. skeinContribution (line 81) is 'match k with | 0 => 0 | 1 => 0 -- placeholder | 2 => 0 -- placeholder | _ => 0', and mass_formula_shape (line 104) is rfl. BorromeanCommonScale (line 59) has fields 'empirical_target_proton : ℝ := 2.4599527869' and 'empirical_target_neutron : ℝ := 2.4633436333', measured-derived values in a Lean carrier. The .md has no proof and the Lean states nothing of the claim."
       }
     ],
     "milnor-amalgamated-flow": [

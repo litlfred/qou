@@ -135,6 +135,25 @@
         "severity": "major",
         "evidence": "reeb-u1-chart-swap.lean: structure fields 'chartSwap_eq_torus : chartSwap = torusT' and 'reebFlow_eq_torus : reebFlow = torusT'; theorem eqReeb ... := by rw [d.chartSwap_eq_torus, d.reebFlow_eq_torus].",
         "notes": "md asserts chart-swap subgroup = Reeb subgroup = image of T_q in Aut(P(V)). Lean QOU.ChartSwap.eqReeb is a rw through two structure fields chartSwap_eq_torus and reebFlow_eq_torus of ChartSwapReebData, i.e. Steps 2-3 (the whole content) are assumed; only Step 4 transitivity is checked, over an abstract group G with arbitrary subgroups (self-assuming hypothesis, Class A). The narrative proof states this honestly. Proposed fix: formalise at least the classical q=1 model (SU(2) left T-action on CP^1, Z ↦ e^{iΘ}Z and exp(tξ) both have image = T-image, Θ = -t) and repoint lean.ref, or downgrade the claim to conditional on the two identifications."
+      },
+      {
+        "field_hash": {
+          "md": "c3d33d6182ce",
+          "ts": "f190e833c504",
+          "lean": "5b3b548fdaf8"
+        },
+        "result": "pass",
+        "notes": "Statement is explicitly conditional on (H1),(H2); Lean eqReeb takes them as fields chartSwap_eq_torus/reebFlow_eq_torus and concludes chartSwap = reebFlow by transitivity, exactly the narrative proof, which explains that the content lies in the hypotheses. The SU_q(2) derivation of H1/H2 is a Remark marked 'not part of the proved statement'. Module header 'Strategy' (inclusions + connectedness) is stale vs the actual one-line proof - cosmetic.",
+        "reviewed_at": "2026-12-11T15:56:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Assume (H1) <rho_Theta : Theta in U(1)> = T_q; (H2) <phi_t : t in R> = T_q. Then <rho_Theta> = <phi_t>'. reeb-u1-chart-swap.lean:47-67: structure ChartSwapReebData (G) [Group G] with 'chartSwap_eq_torus : chartSwap = torusT' and 'reebFlow_eq_torus : reebFlow = torusT', and 'theorem eqReeb (d : ChartSwapReebData G) : d.chartSwap = d.reebFlow := by rw [d.chartSwap_eq_torus, d.reebFlow_eq_torus]'. The proof block says 'Each hypothesis identifies one of them with the torus image T_q, and equality of subgroups is transitive' and 'Nothing is used about Aut_C(P(V)) beyond its being a group', matching the Lean's abstract group G. No weakening relative to the conditional statement."
       }
     ],
     "proof-statement-integrity": [

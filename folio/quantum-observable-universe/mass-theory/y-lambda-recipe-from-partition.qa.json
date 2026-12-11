@@ -103,6 +103,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "lean.ref names a def; no theorem states that y_lambda = s_lambda(1,Q)/(1+q^2)^n. The closed form Z_n = sum_mu f^mu s_mu(1,Q) = (1+Q)^n needs Schur polynomials and SYT counts with the Frobenius identity, and the identification with Markov weights is Wenzl's cited theorem; too large for this pass."
+      },
+      {
+        "field_hash": {
+          "md": "5933c8f15904",
+          "ts": "e81162940b02",
+          "lean": "19ccb6f943fc"
+        },
+        "result": "warn",
+        "notes": "lean.ref names QOU.BraidsAndKnots.y_lambda_recipe_from_partition, which resolves only to a self-assuming context projection in the library (Class A); the sibling .lean has real proofs (level r=2, Z_n=(1+q^2)^n, cyclotomic denominator, y_(2)) but no theorem for 'y_λ = 0 beyond two rows' or y_(1,1); Wenzl identification cited (provedIn). Narrative explains well.",
+        "reviewed_at": "2026-12-11T15:57:07.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: recipe with X = q^4, s_{λ,r}(Q) product, y_λ = s_{λ,r}/Z_n with Z_n = (1+q^2)^n, 'y_λ = 0 whenever λ has more than r = 2 rows', worked example y_(2), y_(1,1). Ref target: 'def y_lambda_recipe_from_partition [ctx : YLambdaRecipeFromPartitionContext] ... := ctx.claim_y_lambda_recipe_from_partition' (lean/QOU/BraidsAndKnots/y_lambda_recipe_from_partition.lean:49), a projection of an assumed class field. Sibling y-lambda-recipe-from-partition.lean proves universalX_eq_lattice (:178), partitionFunctionZ_closed_form (:753), y_lambda_cyclotomic_via_recipe (:794), y_lambda_recipe_n2_partition_2 (:842), with the Wenzl identification as class WenzlRecipeSpec (no instance), matching the -proof.md's cited scope; the two-row vanishing and y_(1,1) have no Lean theorem."
       }
     ],
     "milnor-amalgamated-flow": [

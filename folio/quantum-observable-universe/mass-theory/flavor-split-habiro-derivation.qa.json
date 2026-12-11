@@ -1116,7 +1116,7 @@
         "reviewed_at": "2026-08-15T10:31:00.611Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
-        "evidence": "1 negation-contrast construction(s): \", not a derived closed form:\" \u2014 state the positive claim directly"
+        "evidence": "1 negation-contrast construction(s): \", not a derived closed form:\" — state the positive claim directly"
       },
       {
         "field_hash": {
@@ -1459,6 +1459,27 @@
         },
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a2a5cdb3c069",
+          "ts": "7f351e96518a",
+          "lean": "8cb8ac5c6448"
+        },
+        "result": "warn",
+        "notes": "Honest Lean, no fake proof: it proves the supporting algebra the narrative uses (sigma^3 - sigma^{-3} = h(h^2+3) in any ring with h central; q^2 = 1 + h q), and its docstring says the physical identification is deliberately not in the Lean. But the conjecture itself (X_exact = X_baseline [1 + O(h^2/[4]_q!)] via the H_4 alternating channel) is not stated in Lean at all. Class B.",
+        "reviewed_at": "2026-12-11T16:01:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'X_exact(q) = X_baseline(q) · [1 + O(h^2/[4]_q!)], h = q - q^{-1}' through the weak two-vertex insertion in the alternating channel of H_4(q). Lean flavor-split-habiro-derivation.lean:66 topological_flavor_split_of_central (Ring R, hcen, h_quad : σ^2 = h σ + 1, h_left) : σ^3 - σ_inv^3 = h (h^2 + 3); :115 topological_flavor_split (CommRing form); :129 alternating_projection_weak_vertex : q^2 = 1 + h q. These match the .md's 'Topological parity' and 'alternating channel' computations; no declaration states the X_exact refinement."
       }
     ]
   },

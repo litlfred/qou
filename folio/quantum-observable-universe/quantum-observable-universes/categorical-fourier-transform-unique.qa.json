@@ -116,6 +116,25 @@
         "severity": "major",
         "evidence": "categorical-fourier-transform-unique.md:1 'F, once it exists, is unique up to natural monoidal isomorphism: any two functors F and F' that intertwine the q-convolution ... and preserve the Peter-Weyl projections are equivalent'; categorical-fourier-transform-unique.lean:48-50 'theorem CategoricalFourier.unique (F₁ F₂ : CategoricalFourier A Irreps) (hproj : F₁.project = F₂.project) : F₁ = F₂' (cases; subst; rfl) and :63-65 'theorem CategoricalFourier.project_const ... : F.project j f = F.project j g'",
         "notes": "Class A/C: the Lean is structure extensionality (equal projection fields give equal structures, closed by cases/subst/rfl), which assumes the conclusion as a hypothesis; the .md claims uniqueness up to natural monoidal isomorphism of any two transforms with the stated intertwining property. The file itself proves project_const, i.e. the structure is degenerate (every projection constant in its argument). The narrative proof argues via Wick rotation and uniqueness of the Laplace transform plus Peter-Weyl uniqueness, none of which the Lean does. Smallest fix: first repair the CategoricalFourier/CategoricalLaplace structures (fix one q-convolution), then prove F determined by L (F.project j = L.transform . (-i xi_j)) and import prop:categorical-laplace-unique; or narrow the .md to a conjecture with a bean until that exists."
+      },
+      {
+        "field_hash": {
+          "md": "2fc5985cfeb7",
+          "ts": "c862b119eb17",
+          "lean": "367373fbdd2b"
+        },
+        "result": "fail",
+        "notes": "Conjecture (bean qou-wmcj, no lean.ref); the sibling's CategoricalFourier.unique is structure extensionality (equal project ⇒ equal structure), not uniqueness up to natural monoidal isomorphism, and the file itself proves the structure degenerate; nothing encodes the conjecture (Class A/B).",
+        "reviewed_at": "2026-12-11T16:03:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'F, once it exists, is unique up to natural monoidal isomorphism: any two functors F and F′ that intertwine the q-convolution ... and preserve the Peter–Weyl projections are equivalent.' Lean: theorem CategoricalFourier.unique (A Irreps) (F₁ F₂ : CategoricalFourier A Irreps) (hproj : F₁.project = F₂.project) : F₁ = F₂ := by cases F₁; cases F₂; subst hproj; rfl (categorical-fourier-transform-unique.lean:48-54), and theorem CategoricalFourier.project_const (l.63-68) showing project j f = project j g for all f, g. The hypothesis hproj already assumes the agreement the conjecture is about; no functor, natural isomorphism or Peter–Weyl projection is modelled. Docstring still labels it prop:. Honest docstring, but no conjecture carrier."
       }
     ],
     "proof-statement-integrity": [

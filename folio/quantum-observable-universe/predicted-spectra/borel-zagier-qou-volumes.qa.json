@@ -1496,6 +1496,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f74c3f9bedb",
+          "ts": "801f33177c8b",
+          "lean": "f6bdc0161d8b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean"
+        },
+        "result": "pass",
+        "notes": "Honest conjecture statement: QOUVolumesLinIndep is a def : Prop (no instance, nothing assumed) of ℚ-linear independence of the three volumes as explicit series/Bloch–Wigner values; the volume identities (Thurston, Milnor, Neumann–Zagier) are cited, not assumed.",
+        "reviewed_at": "2026-12-11T15:58:13.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'a₁Vol(4₁) + a₂Vol(5₂) + a₃Vol(B₃) = 0, a_i ∈ ℚ ⟹ a₁ = a₂ = a₃ = 0'. Lean: def QOUVolumesLinIndep : Prop := LinearIndependent ℚ ![volFigureEightSeries, volFiveTwoBloch, volBorromeanSeries] (lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean:72-73), with volBorromeanSeries := 8 * catalanConstant and volFigureEightSeries := 2 * clausenPiThird (VolumeIrrationalityStatements/SummableInvSuccSq.lean:31-34) and volFiveTwoBloch := 3·Σ D(z) over the upper-half-plane roots of z³ − z² + 1 (l.58-60). Only the consequence QOUVolumesLinIndep.twoVolumes (l.76) is proved; no sorry, and the statement is the exact open claim, not a weakening."
       }
     ],
     "proof-statement-integrity": [

@@ -50,6 +50,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fbe55e85ae85",
+          "ts": "17faacb2c3fe",
+          "lean": "ea9681c65588"
+        },
+        "result": "warn",
+        "notes": "Honest and non-vacuous as a predicate (DimMasterPentagon over caller-supplied master/flavour PentagonDatum; transport theorem proved; dimMasterPentagon_refutable shows it can fail), but the DIM algebra U_{q,t}(gl_1 double-hat) does not appear: the master datum is a parameter, which the Lean docstring states ('This does not say the DIM algebra carries such a datum'). The .md is a one-sentence statement with no explanation. Class C.",
+        "reviewed_at": "2026-12-11T16:00:04.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The Ding-Iohara-Miki algebra U_{q,t}(gl_1 double-hat) carries a universal Pentagon identity that specializes to each operational Pentagon flavor.' Lean dim-master-pentagon.lean:144 structure PentagonDatum, :160 PentagonDatum.Holds (Faddeev-Kashaev pentagon word), :170 PentagonSpecialisation, :203 PentagonSpecialisation.transport (proved), :227 class DimMasterPentagon (master) (flavour) with master_holds and specialises; :271 dimMasterPentagon_refutable. No sorry; no DIM construction."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -50,6 +50,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9fe3d5f59526",
+          "ts": "6029e14d1d30",
+          "lean": "12aa8112af87"
+        },
+        "result": "fail",
+        "notes": "Class A: the conjecture class is discharged by a global 'instance canonical' with recoversBinding := True (recovery_holds by trivial), a fake proof; plus AME binding energies (ameTritiumMeV := 8.481798 …) enter Lean theorems (operator_tower_violates_tritium_threshold)",
+        "reviewed_at": "2026-12-11T16:05:56.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that brane-tower partial sums are Cauchy in the z-Habiro topology and that a canonical n⋆ recovers the empirical binding 'uniformly across atoms'. Sibling brane-tower-z-habiro.lean:44 class BraneTowerZHabiro has a free 'recoversBinding (ell k : ℕ) (B_target eps : ℝ) : Prop' and 'recovery_holds', and line 62 'instance canonical (n₀ : ℕ) (q : ℝ) : BraneTowerZHabiro n₀ q' sets 'recoversBinding := fun _ _ _ _ => True', 'recovery_holds := fun _ _ _ _ _ => trivial' (its docstring: 'Encodes none of the conjectural recovery content ... but discharges the §3b-cond hypothesis'). Instance search therefore discharges the conjecture everywhere. Lines 447-449 define ameDeuteronMeV, ameTritiumMeV, ameHelium3MeV, used in thresholdTritium and the theorem operator_tower_violates_tritium_threshold (line 472), so measured values enter formal statements. No Cauchy/convergence statement is formalised."
       }
     ],
     "milnor-amalgamated-flow": [

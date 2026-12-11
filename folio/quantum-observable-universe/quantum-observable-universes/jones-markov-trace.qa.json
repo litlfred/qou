@@ -1503,6 +1503,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Braiding.jonesMarkov_H3_conventionD (braids-and-knots/jones-markov-trace.lean:373) states, for H3(q) only in a 6-dim normal-form model, tr(1)=1, the trace property, and tr(x σ1^{±1}) = z^{(±)} tr(x) for x in H2 (v 2 = ... = v 5 = 0). The theorem claims for every n: existence AND uniqueness of tr_M on H_n(C,q), q not a root of unity, the block weights y_λ, vanishing exactly for ℓ(λ) ≥ 3, radical = ⊕ those blocks, H_n/rad ≅ TL_n with Catalan dimension, and Jones-polynomial invariance. Lean is the n = 3 existence special case (trM_mulNF_c3Anti_eq_zero adds only the λ=(1^3) radical line at n=3); the .ts authorNote itself says general-n existence and uniqueness remain external.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "a0da5822d8be",
+          "ts": "a866c29e91f3",
+          "lean": "8f66347a4b6a"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn jones1987, validation external); Lean ref jonesMarkov_H3_conventionD is a sorry-free n=3 check of normalisation/trace/Markov at z=q^3/(q^2+1), not general-n uniqueness/weights/Schur-Weyl/Catalan (class B scope, honest as a partial check). Narrative proof explains well. Module header still says 'External proof axiom ... sorry marks where Jones's proof would go' though no sorry/axiom remains (stale comment); no tracking[] bean for formalising the cited general-n result.",
+        "reviewed_at": "2026-12-11T15:54:39.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md claims H_n(C,q) 'admits a unique C-linear functional tr_M' with normalisation, trace and Markov properties for every n, plus vanishing on l(lambda)>=3 and dim TL_n = C_n. The .ts lean ref is 'qou:QOU.Braiding.jonesMarkov_H3_conventionD', which (jones-markov-trace.lean:373-386) is 'jonesMarkov_H3 (markovZD q) (heckeHD q)' on the 6-dim normal-form model of H_3 only: trM ... unitNF = 1, cyclicity, and the Markov property for v supported on H_2; companions trM_tlE0_conventionD and trM_mulNF_c3Anti_eq_zero check tr_M(e_0) = 1/[2]_q and the (1,1,1) radical at n=3. Uniqueness and general n are not in Lean; the block carries provedIn {cite: 'jones1987'} and the 2026-12-10 note says general-n existence is thm:markov-trace-ring-level. The prf:jones-markov-trace narrative (uniqueness via H_{n+1} = H_n + H_n sigma_n H_n, existence as quantum trace with c = q^2) explains the mechanism."
       }
     ],
     "proof-rater-strategy-clarity": [

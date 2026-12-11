@@ -58,6 +58,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d77d009b6c39",
+          "ts": "e20ef9539cbf",
+          "lean": "6c4c1b388415",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/JointGaloisBraidAction.lean"
+        },
+        "result": "fail",
+        "notes": "Class A2/C: BiFiltration, GMot and both actions are free fields, so the trivial action on Unit inhabits the class; nothing ties it to H_q^(n,K), G_mot or B_{n_K} (and braid axis is S_n not B_n). Audit M2 verdict FALSE; block deprecated.",
+        "reviewed_at": "2026-12-11T15:55:35.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: G_mot and B_{n_K} actions on H_q^(n,K) extend to a joint action with g_mot(beta . alpha) = beta . g_mot(alpha). Lean class JointGaloisBraidAction (n) (lean/BraidKnotOctonion/JointGaloisBraidAction.lean:38) has fields BiFiltration : Type, GMot : Type, galAct, braidAct : Equiv.Perm (Fin n) -> ..., equivariance; since the carrier types and actions are chosen by the instance, BiFiltration := Unit with identity actions satisfies it, so the class asserts nothing about the bi-filtration. It also replaces B_{n_K} by S_n. The .ts deprecated note records audit M2: 'verdict FALSE ... the Lean class has free types'."
       }
     ],
     "proof-statement-integrity": [

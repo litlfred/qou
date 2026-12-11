@@ -26,6 +26,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a34e17fb79f",
+          "ts": "a3b52aab16dc"
+        },
+        "result": "n/a",
+        "notes": "No Lean: the .ts has no lean field (meta formalStatus 'none'; the 2026-11-28 caveat records the removed library declarations did not state the lemma). The block is a cited result (provedIn madlenerreinert1993 §3), which the trichotomy counts as proved, so narrative-Lean agreement does not apply; no formalisation bean is named, which the trichotomy requires for a citation.",
+        "reviewed_at": "2026-12-11T16:04:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Then in the division algorithm, we may choose h_i in I so that h_i = g_{gamma_i} for some gamma_i in Gamma. The source attributes this lemma to [madlenerreinert1993].' The .ts is lemma({label: 'lem:generator-choice', provedIn: { cite: 'madlenerreinert1993', locator: '§3 (reduction by unital Groebner generators)' }, meta: { formalStatus: 'none' }}) with no lean field; no generator-choice-lemma.lean exists. The caveat says the removed 'UGB.UnitalGroebner.generator_choice' stated only 'that a reduction step by a rewriting system uses one of its rules; that is not the lemma's claim'. The narrative proof (minimal alpha, minimal |T|, S-polynomial cancellation) is present and explanatory."
       }
     ],
     "voice-statement-no-interpretation": [

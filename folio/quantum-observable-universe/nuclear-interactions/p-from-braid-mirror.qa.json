@@ -48,6 +48,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "357e94af70cb",
+          "ts": "a8d44d1de2b6",
+          "lean": "bddd1052c693"
+        },
+        "result": "warn",
+        "notes": "Lean is honest and correct, but the class it calls the conjecture is proved outright by pFromBraidMirror_mirrorWord (mirror is an involution, negates writhe, fixes q), so the Lean encodes only the uncontested word-level facts; the conjectural content (the mirror is parity; the letter-level eigenline profile mismatch listed under 'What remains open') is not encoded, and the md's trace refutation at fixed q is not in this file. Class B.",
+        "reviewed_at": "2026-12-11T16:04:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'the mirror reflection of the braid diagram ... is parity P ... negates the signed writhe w(K) ↦ −w(K) of every braid word, is an involution', with open items 'Invariance of the Hecke quadratic under the mirror' and 'At the letter level the eigenline profiles above do not yet match that reading.' Lean (p-from-braid-mirror.lean): class PFromBraidMirror (P) (w) (qOf) with involutive, writhe_neg, fixes_q; theorem writhe_mirror : writhe (mirror w) = −writhe w and mirror_involutive by induction; theorem pFromBraidMirror_mirrorWord : PFromBraidMirror (fun b => (mirror b.1, b.2)) (fun b => writhe b.1) Prod.snd, i.e. the 'conjecture' class is inhabited by the concrete mirror."
       }
     ],
     "proof-statement-integrity": [

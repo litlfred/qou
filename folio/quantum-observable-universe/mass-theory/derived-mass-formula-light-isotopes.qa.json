@@ -83,6 +83,25 @@
         "reviewed_at": "2026-11-21T08:18:32.913Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: only link targets changed; the Lean ref is still the definition derivedLightIsotopeFormula with no theorem for the sub-percent claim. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: derived-mass-formula-light-isotopes.lean:62 `noncomputable def derivedLightIsotopeFormula`; no theorem states the sub-percent claim"
+      },
+      {
+        "field_hash": {
+          "md": "0b0da11aaf9a",
+          "ts": "f837fcfb1273",
+          "lean": "310dae313d86"
+        },
+        "result": "warn",
+        "notes": "Definition block: derivedLightIsotopeFormula reproduces the displayed formula (gates in deltaWigner/deltaT1 are harmless since min(Z,N) and n_pp+n_nn vanish when A<2), but alpha=m_e*8G, [3]_q, h_A, H_q((2,2)) and Phi_1..3 are free real parameters, so the 'each term taken from an earlier block, no fitted parameter' provenance is not encoded; free_proton_exact/free_neutron_exact assume Phi=0 as a hypothesis. Class C.",
+        "reviewed_at": "2026-12-11T15:54:12.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'm(Z,N) = Z m_p + N m_n + Z m_e + alpha(Phi_1 - 2[3]_q Phi_2 + h_A^2 Phi_3) + Delta_W + Delta_T=1' with 'alpha = m_e 8G', Delta_W = -m_e H_q((2,2)) min(Z,N)/A, n_pp = Z(Z-1)/2. Lean derived-mass-formula-light-isotopes.lean:62 derivedLightIsotopeFormula matches term by term (n_pp := Z.choose 2 at :55), but DerivedFormulaParams (:31) carries alpha, Hq22, q3_q, H_A as unconstrained reals and ThreeFunctionals (:41) as free reals. free_proton_exact (:72) takes hPhi : Phi1 = 0 ∧ Phi2 = 0 ∧ Phi3 = 0 as a hypothesis whereas the provenance remark asserts free nucleons contribute exactly zero. No measured value enters a proof (CODATA appears only as parameter comments)."
       }
     ],
     "milnor-amalgamated-flow": [

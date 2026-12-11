@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb535d59e9de",
+          "ts": "36cf93332e2a",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Honest uninstantiated conjecture class, no fake proof; Class B/C scope reduction: the .md claims a functor St_QOU between categories of QOUs (essentially surjective, St∘ι = id), the Lean only asks that each (qParam, massScale) pair lift to a 6-number ε-relaxed tuple satisfying an opaque admissibility predicate.",
+        "reviewed_at": "2026-12-11T15:54:18.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'there is a functor St_QOU : QOU_No^ε → QOU_R defined by applying St to all hom-spaces. The functor is essentially surjective, and the composition St_QOU ∘ ι is the identity.' The ref resolves to lean/QOU/Observations/Conjectures.lean:231, class ArchimedeanIsStandardPart with exists_epsilon_lift : ∀ Q : ArchimedeanQOU, ∃ SQ : SurrealEpsilonQOU K, IsCategoricalSurrealQOU SQ ∧ ... standardPart SQ.qSurreal = Q.qParam ∧ ... SQ.volNorm = 1 + ε ∧ SQ.vacEnergy = ε, where ArchimedeanQOU (:77) is just (qParam > 1, massScale > 0) and IsCategoricalSurrealQOU (:124) is an opaque Prop. No category, functor or hom-space map appears; the derived theorem strict_axioms_recovered_under_st (:250) does match the .md's 'verify each ε-relaxed axiom becomes strict under St' step. Honest encoding of a reduced numerical shadow of the claim."
       }
     ],
     "proof-statement-integrity": [

@@ -79,6 +79,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "warn",
+        "notes": "Lean matches the boxed five-rung product but only by unfolding the definition Q_beta_categorical (unfold N1..N5_factor; ring), so it certifies the formula's shape, not the claimed 'derivation'; the block is now rem: because its support is the CODATA comparison, which correctly stays out of Lean. No narrative proof.",
+        "reviewed_at": "2026-12-11T16:03:51.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: Q_beta^cat = Q_beta^A cos(alpha - b hbar^2/2)(1 - b^2 hbar^4)(1 - 2 b^3 hbar^6)(1 - 2 b^4 b^4 hbar^8)(1 - (b^2 + 1/2) b^5 hbar^10)..., 'This derives the free-neutron beta-decay Q-value', with +0.0071 ppm residual at the muon pin. Lean q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) states Q_beta_categorical q m_e = Q_beta_form_A q m_e * cos(alpha q - hoefsmitB q * hbarQ q^2/2) * ... with jonesHopfClassicalLimit for the -2 coefficients, proved by 'unfold Q_beta_categorical N1_factor ... N5_factor; ring'. That is a by-definition identity; why each rung's coefficient arises is not formalised. The .ts note (2026-12-07) reclassifies it as a remark supported only by a fit/comparison."
       }
     ],
     "proof-statement-integrity": [

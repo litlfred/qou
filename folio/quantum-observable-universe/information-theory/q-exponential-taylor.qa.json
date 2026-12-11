@@ -97,6 +97,25 @@
         "severity": "critical",
         "evidence": "Lean proves `Summable` over ℝ for q > 1 only; the statement is over an abstract char-0 ring (\"convergent\" is undefined there) and its content, \"represents the abstract grouplike\", is not encoded. Proof: the recursion a_{m+1} = a_m/[m+1] ✓. False step: \"[n]_q! → ∞ faster than geometrically when \\|q\\|< 1\". For 0<q<1, [n]_q → 1/(1−q), so [n]_q! = (q;q)_n/(1−q)^n grows only geometrically and the radius of convergence is 1/(1−q). Counterexample q = 1/2: term ratio x/[n+1] → x/2, divergent for \\|x\\|> 2. The table's \"0<q<1: … n! … radius ∞\" is wrong for the same reason. The \\|q\\|= 1 \"Diophantine\" claim is unproved (\\|[n]_q\\|≤ 2/\\|1−q\\|bounds the radius)",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "ead346b3513b",
+          "ts": "1134a9677d71",
+          "lean": "e5ee999fb27e"
+        },
+        "result": "warn",
+        "notes": "Class B: Lean proves summability of the q-exponential series over R for q > 1; the coefficient identity and grouplike property over a generic ring are not formalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: theorem qExponentialTaylor (q-exponential-taylor.lean:89) takes q x : R with hq : 1 < q, plus jacksonInt_eq_canonical (line 49) and qExpSeries_classical_limit (line 128). The md's Taylor coefficient and grouplike statements over a generic ring are not stated; the Lean is genuine but narrower in scope (real q > 1)."
       }
     ],
     "proof-statement-integrity": [

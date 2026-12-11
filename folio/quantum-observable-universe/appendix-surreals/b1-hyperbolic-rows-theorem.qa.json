@@ -46,6 +46,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e53cc8d6f425",
+          "ts": "1b9859dc70a1",
+          "lean": "cbb480de586f"
+        },
+        "result": "fail",
+        "notes": "Class A (free Prop carrier): sibling .lean is an empty docstub; the library conjecture class B1PerRowConjecture is honest in form but its content B1HoldsAt, BlochSuslinRegulator and VanDerVeenVolumeConjecture are opaque Props, so the reduction to the Volume Conjecture is stated by name only.",
+        "reviewed_at": "2026-12-11T15:56:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: the depth correspondence 'holds for additional Bring-embeddable hyperbolic-knot rows, conditional on Volume Conjecture discharges', with Vol(L6a4) = 8G and Vol(L5a1) = 4G over Q(i). The sibling b1-hyperbolic-rows-theorem.lean declares nothing; the ref namespace resolves to lean/QOU/Observations/B1HyperbolicRowsTheorem.lean, where opaque B1HoldsAt : HyperbolicRow → Prop, opaque BlochSuslinRegulator : Prop, opaque VanDerVeenVolumeConjecture : Prop, class B1PerRowConjecture with b1_holds_at_row : BlochSuslinRegulator → VanDerVeenVolumeConjecture → ∀ r, B1HoldsAt r, and theorem b1_hyperbolic_rows deriving 3 ≤ card. No volume, Catalan constant, cell pairing or period filtration is stated; the open claim is an opaque Prop carrier. (Not a fake proof: the count is honestly derived from the class.)"
       }
     ],
     "proof-statement-integrity": [

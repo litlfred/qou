@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79b61ad55cf2",
+          "ts": "c9d98a9cdc8f",
+          "lean": "b79035a7cbf6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/descended_level_zero.lean"
+        },
+        "result": "warn",
+        "notes": "Honest (named Prop, not asserted, no fake proof), but the lean.ref 'QOU.LiftingDescent.descended_level_zero' does not match the declaration's namespace (QOU.Descent), and the Prop is over a free desc_contrib : ℕ -> ℝ ('vanishes at every jet level >= 1'), not the .md's trace identity tr(tau_n(alpha^(n+1))) = tr alpha^(0) for the mass integrand; the link between the two forms is not formalised. Class C/D.",
+        "reviewed_at": "2026-12-11T15:59:30.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'For every jet level n >= 0 ... tr(tau_n(alpha^(n+1))) = tr alpha^(0). Equivalently, every transient part is traceless'. .ts lean.ref: qou:QOU.LiftingDescent.descended_level_zero. Lean QOU/LiftingDescent/descended_level_zero.lean:27 namespace QOU.Descent; :42 def descended_level_zero (desc_contrib : ℕ -> ℝ) : Prop := ∀ n, 1 <= n -> desc_contrib n = 0. No alpha, tau_n or trace appears; the docstring calls it 'the stabilisation of the descended projector'."
       }
     ],
     "milnor-amalgamated-flow": [

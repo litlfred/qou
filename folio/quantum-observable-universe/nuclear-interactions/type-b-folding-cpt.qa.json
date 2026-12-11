@@ -3282,6 +3282,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c51959e1ef00",
+          "ts": "209f07781220",
+          "lean": "7f864e1a44fe"
+        },
+        "result": "warn",
+        "notes": "Honest, refutable Hecke-level carrier with derived fold consequences, but it encodes only the diagram fold θ and stable/anti by definition; the type-B weight function and the CPT = C⊗P⊗T decomposition (the conjecture's content) are not encoded (disclosed); the .ts has no tracking beans",
+        "reviewed_at": "2026-12-11T16:08:55.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class TypeBFoldingCpt (type-b-folding-cpt.lean:124) takes caller-supplied T, θ : A →ₐ[R] A and stable/anti, with quadratic, braid_far/near, theta_gen : θ (T i) = T (n - i), stable_iff_fixed and anti_iff_moved. typeBFold_pair_fixed, typeBFold_middle_fixed and typeBFold_gen_anti_iff are genuinely derived, and the typeBFoldingCpt_refutable_* theorems show the class is not trivially true. The file's 'What is NOT encoded' section admits that type B_{⌊n/2⌋} with weights 1, 2, 3 and the md's composite CPT decomposition are absent."
       }
     ],
     "milnor-amalgamated-flow": [

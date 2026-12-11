@@ -1332,6 +1332,26 @@
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
         "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/lean/QOU/ParticleInteractions/mass_categorical_descent.lean); stale agent flag refreshed (sorry discharged after prior review)."
+      },
+      {
+        "field_hash": {
+          "md": "2ae1618e488a",
+          "ts": "e9a33a942fac",
+          "lean": "878089a05175",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/mass_categorical_descent.lean"
+        },
+        "result": "fail",
+        "notes": "Intent mismatch (Class A/B): lean.ref proves only that a finite sum splits along a decidable predicate (B_total = B_desc + B_trans, Finset.sum_filter_add_sum_filter_not) over free channel data; the block's items 1-2 (dependence on central-character data via pi_Z, vanishing of surface/Coulomb/shell terms under pi_Z M) are not stated. Audit M2: INTENT-MISMATCH.",
+        "reviewed_at": "2026-12-11T15:59:09.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: there is M(Z,N) in H_n(q) and Phi with B = Phi(M) such that (1) volume/pairing/Wigner contributions depend only on pi_Z M and (2) surface/Coulomb/exchange/shell contributions vanish when M is replaced by pi_Z M. Lean mass_categorical_descent (lean/QOU/Confinement/mass_categorical_descent.lean, namespace QOU.ParticleInteractions) is '[MassDescentChannels] : B_total = B_desc + B_trans := descent_decomposition', where B_desc/B_trans are defined as the two filtered halves of the same finite sum over an instance-chosen Channel, contrib and isCentral. That identity holds for every channel structure and says nothing about pi_Z, M or Phi; the .ts deprecated note records audit M2 'the Lean is a tautological sum split'."
       }
     ],
     "proof-rater-strategy-clarity": [

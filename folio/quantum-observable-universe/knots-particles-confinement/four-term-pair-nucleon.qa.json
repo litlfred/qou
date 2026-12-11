@@ -1409,6 +1409,26 @@
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
         "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/lean/QOU/ParticleInteractions/four_term_pair_nucleon.lean); stale agent flag refreshed (sorry discharged after prior review)."
+      },
+      {
+        "field_hash": {
+          "md": "aab53e3b7a7b",
+          "ts": "aa44cc79ce4a",
+          "lean": "eaf3bf99c393",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/four_term_pair_nucleon.lean"
+        },
+        "result": "fail",
+        "notes": "Theorem derived from numeric context fields; the conjugation mechanism in the Lean differs from the md's photon-free confinement word.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class FourTermPairNucleonContext (four_term_pair_nucleon.lean:102) supplies trace values as fields; four_term_pair_nucleon (line 170) follows from them via proton_net_of_conj_trace (line 147) and neutron_net_of_conj_trace (line 155). The result is read off assumed numbers, and the conjugation mechanism does not match the md's argument, so the Lean does not prove the stated decomposition."
       }
     ],
     "proof-rater-strategy-clarity": [

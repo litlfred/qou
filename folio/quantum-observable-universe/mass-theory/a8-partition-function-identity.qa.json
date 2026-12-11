@@ -138,6 +138,25 @@
         "reviewed_sha": "9806a6c5c4a13af76b6c01acbf53655c8cf989b3",
         "evidence": "QOU.BraidKnot.A8Partition.a_8_eq_card_partition_sum: a_8_poly = sum_{n in Icc 1 5} (Fintype.card (Nat.Partition n)) * X^(5-n) in Z[X], via Finset.sym enumeration + decide +kernel; compiles, axioms propext/Classical.choice/Quot.sound only",
         "notes": "Statement, coefficient-match narrative and Lean agree; Lean uses Mathlib's genuine partition count, not a value table."
+      },
+      {
+        "field_hash": {
+          "md": "a18120d1d350",
+          "ts": "b682eb3c1865",
+          "lean": "182f4a657d46"
+        },
+        "result": "pass",
+        "notes": "Equivalent: a_8_eq_card_partition_sum proves a_8 = Σ_{n=1}^5 p(n) X^{5−n} with p(n) = Fintype.card (Nat.Partition n) (Mathlib's partitions, enumerated by decide); narrative is a coefficient comparison, appropriate for a finite check",
+        "reviewed_at": "2026-12-11T16:02:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states a_8(X) = X⁴ + 2X³ + 3X² + 5X + 7 = Σ_{n=1}^{5} p(n) X^{5−n} with p the integer partition function. Sibling a8-partition-function-identity.lean:233 theorem a_8_eq_card_partition_sum proves 'a_8_poly = ∑ n ∈ Finset.Icc 1 5, (Fintype.card (Nat.Partition n) : ℤ) • X ^ (5 - n)', where a_8_poly := X^4 + C 2 * X^3 + C 3 * X^2 + C 5 * X + C 7 (line 105) and partitionCount_eq_card_partition (line 219) checks p(1..5) = 1, 2, 3, 5, 7 against Mathlib by interval_cases + decide. The -proof.md's coefficient table is exactly this finite check and says so; the .md itself labels the shell interpretation as an observation, not a derivation, so nothing beyond the identity is claimed."
       }
     ],
     "proof-statement-integrity": [

@@ -1063,6 +1063,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "53b9eaedbba2",
+          "ts": "2948b561b4d3",
+          "lean": "fc784d7df040"
+        },
+        "result": "fail",
+        "notes": "Class A (assumed by definition, trivially inhabited): class BorromeanQuark has a free orbitalDim with decomposition_law := Σ_{ℓ<n} (2ℓ+1), satisfied by orbitalDim := that sum; the Fourier decomposition of normal-bundle sections over S¹ (which gives 2 modes per ℓ, not 2ℓ+1, per the block note) is never modelled, so the 2ℓ+1 count the conjecture must produce is put in by hand.",
+        "reviewed_at": "2026-12-11T16:03:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that the Fourier decomposition of sections σ ∈ Γ(N) of the trefoil normal bundle (σ(Θ) = Σ_ℓ (a_ℓ cos ℓΘ + b_ℓ sin ℓΘ) n̂₁ + ...) yields (n, ℓ, m, s) with mode-ℓ sections transforming as V_ℓ of SO(3) and 2n² states per shell. Sibling orbital-fourier-decomposition.lean: def modeSpaceDim ℓ := 2ℓ + 1, class BorromeanQuark { orbitalDim : ℕ → ℕ; decomposition_law : ∀ n, orbitalDim n = Σ_{ℓ<n} modeSpaceDim ℓ }, theorem orbital_fourier_decomposition [BorromeanQuark] : orbitalDim n = n² ∧ 2·orbitalDim n = 2n², plus the counting lemmas orbital_count and mode_cutoff_iff (correct arithmetic). No normal bundle, section space, Fourier mode or SO(3) action appears; the q-Laplacian and Rydberg parts are block-commented out. The .ts deprecation note records the conjecture as false (Fourier modes on S¹ give 2 per ℓ)."
       }
     ],
     "milnor-amalgamated-flow": [

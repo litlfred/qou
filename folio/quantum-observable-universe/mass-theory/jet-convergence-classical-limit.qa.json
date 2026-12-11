@@ -64,6 +64,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ed5a77364ecd",
+          "ts": "fe2900a14b02",
+          "lean": "948e268bf254",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/jet_convergence_classical_limit.lean"
+        },
+        "result": "fail",
+        "notes": "Class A2: conjecture carrier has free fields a, aInfty with only a convergence field, so it is inhabited by any constant sequence; neither a_k nor the limit d_q(mu)/sum d_q(nu) nor the k=3 Wedderburn evaluation is pinned.",
+        "reviewed_at": "2026-12-11T15:54:58.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: at k=3 the jet-filtered invariant evaluates with W_lambda = d_q(lambda)^2/[3]_q!, and as k -> infinity it converges to f_mu^infty = d_q(mu)/sum d_q(nu). Lean class jet_convergence_classical_limit (lean/BraidKnotOctonion/jet_convergence_classical_limit.lean:246) has fields a : N -> R, aInfty : R, converges : SeqOrderConverges a aInfty. Because a and aInfty are chosen by the instance, a = fun _ => 0, aInfty = 0 satisfies it, so the carrier asserts nothing about the jet invariant or its q-dimension limit. The lemmas around it (limit_unique, seqOrderConverges_of_sq_rate_bound) are genuine but generic analysis."
       }
     ],
     "proof-statement-integrity": [
@@ -1782,7 +1802,7 @@
           "in_degree": 1,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000089,
+          "pagerank": 8.9e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

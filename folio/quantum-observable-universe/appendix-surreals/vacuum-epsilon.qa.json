@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3d8cd4fd965a",
+          "ts": "57f095366ee7",
+          "lean": "a82a9bffebfe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/VacuumEpsilon.lean"
+        },
+        "result": "fail",
+        "notes": "Class A placeholder: the referenced class VacuumEpsilon has fields residual : ℝ and residual_eq_zero : residual = 0, trivially inhabited by ⟨0, rfl⟩ (its own docstring says so); Geom, the unknot, a surreal QOU and ε are absent. (The richer VacuumEpsilon-prime in Conjectures.lean is not the lean.ref and is itself over an opaque functional.)",
+        "reviewed_at": "2026-12-11T16:00:19.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: \"The conjecture is that every surreal QOU satisfies this relaxation with some positive infinitesimal ε\", i.e. Geom(unknot) = ε ∈ No, with st(ε) = 0 recovering the strict vacuum. The .ts ref qou:QOU.Observations.VacuumEpsilon resolves to lean/QOU/Observations/VacuumEpsilon.lean:26, class VacuumEpsilon { residual : ℝ; residual_eq_zero : residual = 0 }, whose docstring says \"The placeholder is trivially inhabited; the conjectural content is carried by the narrative block, not by this field.\" A real-valued residual equal to zero is the strict axiom, not its ε-relaxation, and is satisfied by ⟨0, rfl⟩; the Lean neither proves nor states the conjecture."
       }
     ],
     "proof-statement-integrity": [

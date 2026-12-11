@@ -980,6 +980,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9ef6f5eeafa4",
+          "ts": "4ee36f675ffb",
+          "lean": "413ea8cb81f1",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GradedBaerStarHq.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture block whose Lean carrier GradedBaerStarHq is vacuous: IsProjection is a free Prop predicate (IsProjection := fun _ => False inhabits the class) and depth is a free function, so the class encodes none of the Baer-* annihilator property, filtration, orthogonality p_n^(i) p_m^(j) = 0 or completeness (class A2/C free Prop carrier). The .ts also records (2026-11-28) that the stated projection system is inconsistent.",
+        "reviewed_at": "2026-12-11T16:00:05.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures each G^(n)(H_q) is a Baer-*-ring, the inclusions are Baer-*-morphisms, and a projection system with p_n^(i) self-adjoint, 'p_n^(i) p_m^(j) = 0 when (n,i) != (m,j)' and 'sum_i p_n^(i) . id = id'. The lean.ref 'qou:BraidKnotOctonion.GradedBaerStarHq' resolves to BraidKnotOctonion/GradedBaerStarHq.lean:35-46: 'class GradedBaerStarHq (Hq) [InvolutiveStar Hq] where depth : Hq -> N; IsProjection : Hq -> Prop; proj_selfadjoint : forall p, IsProjection p -> star p = p' - IsProjection is not tied to p*p = p or p = star p, so the class is inhabited by IsProjection := fun _ => False on any star type. The deprecated author note says the system forces every x in G^(0) to be 0 (QOU.ConjectureAudit.ChunkS.orthogonal_projection_systems_degenerate)."
       }
     ],
     "proof-statement-integrity": [

@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "de54fe24f816",
+          "ts": "d0026ae76484",
+          "lean": "023c70063105",
+          "lean_path": "folio/quantum-observable-universe/lean/QCalculus/HabiroResidueSumEquivalence/archimedean_agreement.lean"
+        },
+        "result": "warn",
+        "notes": "Honest, non-vacuous predicate (no instance; nonempty_of_eq and not_of_gap show it is satisfiable and refutable; ≈ modelled by an explicit tolerance ε), but Braid, habiroTraceEval and gbMass are caller-supplied, as the file states ('no Habiro-polynomial type and no Groebner-Shirshov mass functional exist in this library'), so the conjecture about the actual pipelines is not pinned. Class C.",
+        "reviewed_at": "2026-12-11T16:03:20.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'For every closed braid K admitting a Habiro polynomial trace T_K(u) in Z[u] and a Groebner-Shirshov mass value m_GB(K, q_0), the archimedean evaluation T_K(sqrt q_0) ≈ m_GB(K, q_0) agrees across pipelines.' Lean QCalculus/HabiroResidueSumEquivalence/archimedean_agreement.lean class archimedean_agreement (Braid) (habiroTraceEval gbMass : Braid -> ℝ) (ε : ℝ) with tolerance_nonneg and agree : ∀ K, |habiroTraceEval K - gbMass K| <= ε; archimedean_agreement.at_braid, nonempty_of_eq, not_of_gap. No sorry, no instance."
       }
     ],
     "milnor-amalgamated-flow": [

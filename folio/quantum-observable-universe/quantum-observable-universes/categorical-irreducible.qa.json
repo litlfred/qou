@@ -1236,6 +1236,25 @@
         "severity": "major",
         "evidence": "categorical-irreducible.md: 'in which the adjoint object Ad(A) is the simple spin-1 object, that is, a simple object not isomorphic to the unit 1 ... Then Hom_C(1,Ad(A)) = 0'. lean/QOU/Core/Instanton.lean:227 theorem categorical_irreducible ... [h : HasCategoricalIrreducibility adjointObj adjointInclusion inst] : Subsingleton ((𝟙_ C) ⟶ adjointObj), where the class (Instanton.lean:155) assumes form_indistinguishes and form_mono : Mono (adjointInclusion ≫ frobHopf.frobeniusForm). categorical-irreducible-proof.md itself: 'a zero map out of a non-zero object is not a monomorphism, so the Lean hypotheses do not hold in the intended model. The Schur argument above is not formalised.'",
         "notes": "Class C: the .md hypothesis (Ad(A) simple, not iso to 1; Schur) is absent from the Lean; the Lean instead assumes trace-freeness plus Mono(ι ≫ ∫_A), which the narrative proof shows is unsatisfiable in Rep(SU(2)), so the Lean theorem is vacuous in the intended model and the narrative's Schur argument is unformalised. Fix: restate the Lean over a preadditive (abelian) C with [Simple (𝟙_ C)] [Simple Ad] (h : IsEmpty (Ad ≅ 𝟙_ C)) concluding ∀ f : 𝟙_ C ⟶ Ad, f = 0, via Mathlib's Schur lemma (isIso_of_hom_simple), and drop HasCategoricalIrreducibility."
+      },
+      {
+        "field_hash": {
+          "md": "fc7224846774",
+          "ts": "58e850b839f6",
+          "lean": "de498ff3c1c1"
+        },
+        "result": "n/a",
+        "notes": "Block is now conj:categorical-irreducible (tracking qou-fps7) with no lean ref; sibling .lean is an import-only note declaring nothing, so there is no Lean proof claim to compare. Sibling header and library docstring still call it lem:/claim the lean.ref resolves to QOU.categorical_irreducible (stale, class D/comment drift).",
+        "reviewed_at": "2026-12-11T15:53:07.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md opens '**Conjecture.** ... Then Hom_C(1, Ad(A)) = 0' and states that non-degeneracy of the Frobenius form does not give the vanishing by itself (M_2 counterexample). The .ts is conjecture({label: 'conj:categorical-irreducible', tracking: ['qou-fps7']}) with no lean field. The sibling categorical-irreducible.lean only 'import QOU.Core.Instanton' and a comment block; it still says the block's lean.ref is 'qou:QOU.categorical_irreducible' (QOU/Core/Instanton.lean:227), which derives Subsingleton from the class hypotheses form_indistinguishes + form_mono - hypotheses the narrative now says do not follow from non-degeneracy. No fake proof is attached to the conjecture."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1161,6 +1161,25 @@
         "severity": "major",
         "evidence": "Lean: `globalOrd S ord := ∑_{v∈S} ord v` (the claimed formula is the definition) plus `Finset.sum_add_distrib`. The hypotheses (ε_v ∈ Der(A_v), common Γ, finiteness of support) are not in Lean; the finite set S is fixed in advance rather than derived from finite support. Proof is honest that additivity and squeeze are the formal content; the \"global = sum\" claim is definitional, which the statement should say. ε_v plays no role in the conclusion",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "c776a2899b0c",
+          "ts": "aafb2a8d9d3c",
+          "lean": "1d8949545791"
+        },
+        "result": "pass",
+        "notes": "Statement and proof are explicitly over an abstract linearly ordered value group Γ with a finite active set S; Lean proves exactly the additivity and the strict local-to-global squeeze the narrative proof explains; the global order as finite sum is a definition in both. Adeles and ε_v are not modelled, but the md does not claim more.",
+        "reviewed_at": "2026-12-11T16:02:22.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Suppose every local ω-order ordw_v takes values in one linearly ordered value group Γ, and ... the set of v with ordw_v(f_v) ≠ 0 is finite. Then ... ordw_A(f) = Σ_v ordw_v(f_v), and this assignment is additive over places and squeeze-coherent.' The proof: 'Additivity is pointwise addition of local orders summed over S', 'a finite sum of weak inequalities with one strict term is strict.' Lean: def globalOrd (S : Finset ι) (ord : ι → Γ) : Γ := ∑ v ∈ S, ord v (adelic-reeb-restricted-product.lean:60), theorem adelic_reeb_order_additive : globalOrd S (a + b) = globalOrd S a + globalOrd S b (l.66-69) via Finset.sum_add_distrib, and adelic_reeb_squeeze_local_to_global (l.78-83) via Finset.sum_lt_sum, over [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ]. No sorry."
       }
     ],
     "proof-statement-integrity": [

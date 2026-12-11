@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb8a6f0a2e2f",
+          "ts": "d143aa28215f",
+          "lean": "5d0f7ff006aa",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinementNfStructureForcing.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous conjecture carrier: class ConfinementNfStructureForcing has only free fields (activeSet, nFactorial, lambdaStar, shiftNF, alphaShift, delta, dualityGap), none tied to a compound braid, chi_lambda(T_beta) or an LP; it is inhabited by activeSet={0}, nFactorial=2, all reals 0. The .md statement also carries an 'Empirical benchmarking on a 6-compound test set' paragraph. Class A2.",
+        "reviewed_at": "2026-12-11T15:56:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for a compound braid beta = beta_1 * I * beta_2 in B_n with |A| < n!, 'The Wedderburn maximizer lambda* in argmax_lambda ord chi_lambda(T_beta) resides strictly inside the active set A' and shift_NF(beta) = alpha_shift(I) + Delta with |Delta| <= duality_gap(beta). Lean QOU/BraidsAndKnots/ConfinementNfStructureForcing.lean class ConfinementNfStructureForcing: activeSet : Finset ℕ, nFactorial : ℕ, confinement : activeSet.card < nFactorial, lambdaStar : ℕ, localisation : lambdaStar ∈ activeSet, shiftNF alphaShift delta dualityGap : ℝ, shift_decomp, delta_bounded; nothing defines lambdaStar as an argmax or nFactorial as n!. shiftNF_mem_band and shiftNF_eq_of_zero_gap are arithmetic on the free fields. No sorry, but the conjecture is not stated."
       }
     ],
     "proof-statement-integrity": [

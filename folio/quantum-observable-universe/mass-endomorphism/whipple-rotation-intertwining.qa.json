@@ -873,7 +873,7 @@
           "in_degree": 0,
           "cone_size": 9,
           "depth": 7,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1616,6 +1616,27 @@
         "reviewed_at": "2026-08-29T15:52:33.383Z",
         "reviewed_sha": "b1f0b2c3898d0c3fa28159fcbb6d6a95b4b0d9bc",
         "notes": "criterion applies to dak; block kind \"conjecture\" is paper"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffd536a44937",
+          "ts": "e76edd64d5ff",
+          "lean": "99aa812dd58d"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly stated as a Prop class with no instance, and the derived consequences are real; but the class is over an arbitrary WindingLadderData, and the toroidal channel family it is about is never defined, so the conjecture is not instantiated for its object; .ts has no tracking beans; class C",
+        "reviewed_at": "2026-12-11T16:01:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that the channel rotation (x, q) ↦ (ix, q⁻¹) acts on P^μ_{ν−1/2}(cosh η)e^{iμθ}e^{iνφ} as the Whipple exchange: swaps (μ, ν) and is involutive. Sibling whipple-rotation-intertwining.lean:44 class WhippleRotationIntertwining (L : WindingLadderData M) : Prop has fields rot_swaps_windings and rot_involutive_on_ladder over a free carrier M with free rot, muGrade, nuGrade (structure at line 33); grading_square, nuGrade_square, gradingPair_intertwines_swap (58-80) and channelIndexed_swaps_windings (137) are genuine consequences, matching the .md's 'derived from the conjecture' list. No instance and no sorry, so no fake proof; but no WindingLadderData for the toroidal family is constructed, so the class states the shape of the claim, not the claim about the Legendre family."
       }
     ]
   },

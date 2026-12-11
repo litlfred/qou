@@ -26,6 +26,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "42eae61a16a5",
+          "ts": "985c6f55658d",
+          "lean": "0cd22faa511e",
+          "lean_path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistPresentation.lean"
+        },
+        "result": "fail",
+        "notes": "Class B/C (disclosed, meta formalStatus 'related-different-statement'): compositionDiamond_of_unit_lc proves, for the free algebra k<G> only, 'compositions reduce to zero <-> normal-form monomials are a basis of the quotient' (Composition-Diamond), whereas the statement is 'G is a Groebner basis (Def 5.1 representation condition) <-> S-polynomials reduce to zero' for any free R-algebra with an admissible system. The narrative proof argues only the 'if' direction, by lowering the maximal monomial of a representation via Prop 7 - a different argument from the Lean.",
+        "reviewed_at": "2026-12-11T16:04:03.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Then G is a Groebner basis for I if and only if all S-polynomials for G have zero remainder under the division algorithm', with A 'an R-algebra which is free as an R-module, (B,<) an admissible system on A'. DistPresentation.lean:214-218: 'theorem compositionDiamond_of_unit_lc (hlc : forall r in sys.rules, IsUnit (r.lc ord)) : CompositionDiamond ord sys := <fun hgs => NFBasis.normalFormBasis_of_isGrobnerShirshovBasis hgs hlc, fun hnb => isGrobnerShirshovBasis_of_normalFormBasis hlc hnb>' - an equivalence between IsGrobnerShirshovBasis and NormalFormBasis on the free algebra. The .ts 2026-12-04 caveat: 'the equivalence with the representation condition of the Groebner-basis definition, and a general A with an admissible system, are not formalised.' prf:buchberger opens 'We show that if all S-polynomials reduce to zero and f in I then f has a Groebner basis representation' and never treats the converse."
       }
     ],
     "voice-statement-no-interpretation": [

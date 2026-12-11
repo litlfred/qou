@@ -935,7 +935,7 @@
           "in_degree": 0,
           "cone_size": 16,
           "depth": 10,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1574,6 +1574,28 @@
         },
         "reviewed_at": "2026-08-24T19:33:12.489Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2dd390a978ba",
+          "ts": "8e2b415ed701",
+          "lean": "64f98172afae",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/GramSignature.lean"
+        },
+        "result": "pass",
+        "notes": "Lean statement matches the corollary verbatim (same hypotheses over a strictly ordered field, same two non-equalities), and the narrative proof follows the Lean route: divide the reduced inequalities by q+q⁻¹ > 0, sandwich z+d in [z−h, z], conclude strict chain and non-equality. Numerical margins (63.22%, 22.85%) sit outside the proof.",
+        "reviewed_at": "2026-12-11T16:03:12.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: with q + q⁻¹ > 0, q − z < (z − h)(q + q⁻¹), z(q + q⁻¹) < z + q⁻¹ and −h ≤ d ≤ 0, μ = z + d satisfies μ ≠ μ₋ = (q − z)/(q + q⁻¹) and μ ≠ μ₊ = (z + q⁻¹)/(q + q⁻¹). Lean: theorem interface_never_equals_isospin_weight (q z h d : R) (hs : 0 < q + q⁻¹) (hlo) (hhi) (hd_lo : −h ≤ d) (hd_hi : d ≤ 0) : z + d ≠ (q − z)/(q + q⁻¹) ∧ z + d ≠ (z + q⁻¹)/(q + q⁻¹) (QOU/Nuclear/GramSignature.lean:742), from band_strictly_between, mu_singlet_below_floor (div_lt_iff₀) and mu_triplet_above_ceiling (lt_div_iff₀), then ne_of_gt / ne_of_lt. No sorry."
       }
     ]
   },

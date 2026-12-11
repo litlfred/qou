@@ -1280,6 +1280,25 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Gap: lean.ref CategoricalProton.exists is Nonempty of a two-real structure witnessed by zeros; it carries no H3(q) element. Needs the structure to carry its Hecke word; not added."
+      },
+      {
+        "field_hash": {
+          "md": "ead70ed0841b",
+          "ts": "ee002fc410a5",
+          "lean": "6b847a8436d3"
+        },
+        "result": "warn",
+        "notes": "exists_in_hecke genuinely proves the bare Borromean word (σ₁σ₂⁻¹)³ has normal-form coordinates in any Hecke-relation algebra, but the narrative's element also includes the typed (u,u,d) crossings and the gluon stabiliser L₋ = σ₁σ₀, which Lean omits; the file keeps the A2 Nonempty kernel and a header claiming 'LP-stable', which the md says is not established (Class B/D).",
+        "reviewed_at": "2026-12-11T15:59:12.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'p = B₃(u, u, d) ∈ H₃(q)', Frobenius stability 'expected but not established'; the proof says 'Each typed crossing for the partition (u, u, d), and the gluon stabiliser L₋ = σ₁σ₀, is likewise an element of H₃(q). Their product is therefore an element of H₃(q).' Lean: theorem CategoricalProton.exists_in_hecke {R} [CommRing R] (q : Rˣ) : ∃ v : BorromeanNF.Coord R, ∀ ... BorromeanNF.eval s1 s2 v = (s1 * (s2 - (q - q⁻¹) • 1)) ^ 3 (categorical-proton-exists.lean:53-60), via borromean_word_well_defined (no sorry); its docstring says colour labels do not change the word, and no L₋ factor appears. CategoricalProton.exists : Nonempty CategoricalProton := ⟨{ skein_uu := 0, skein_ud := 0 }⟩ (l.40-46) with docstring 'Frobenius stability' remains, and the header (l.8) says 'LP-stable'."
       }
     ],
     "proof-rater-strategy-clarity": [

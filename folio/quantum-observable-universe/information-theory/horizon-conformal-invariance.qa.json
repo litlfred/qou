@@ -78,6 +78,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2db859b5a7a4",
+          "ts": "c9ee4bc95396",
+          "lean": "04f46821619b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: horizon_conformal_invariance just returns the structure field degree_zero_vanishes; invariance under conformal rescaling is never stated.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The proposition claims the horizon is invariant under conformal rescaling. Lean: theorem horizon_conformal_invariance (JetHorizon.lean:267) closes with exact H.degree_zero_vanishes s (line 271), projecting the JetHorizon field degree_zero_vanishes (line 61). No rescaling map or invariance statement appears, so the Lean neither states nor proves the claim."
       }
     ],
     "proof-statement-integrity": [

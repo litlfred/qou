@@ -741,7 +741,7 @@
           "in_degree": 0,
           "cone_size": 145,
           "depth": 28,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 89,
           "edge_span_mean": 71,
           "worst_target": ""
@@ -1474,6 +1474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa3ef1d47eb5",
+          "ts": "d94aa5e2304a",
+          "lean": "220739aa60ea"
+        },
+        "result": "warn",
+        "notes": "Honest instance-free class over a caller datum, but BorromeanHomology holds bare naturals and a bare real plPairing, so 'the top PL pairing is Vol = 8G' reduces to 'this real equals vol_B3' with no homology or pairing encoded (Class B partial). Audit M2: KNOWN-THEOREM / relabel as remark.",
+        "reviewed_at": "2026-12-11T16:02:55.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: PL duality H^k(M,boundary) = H_{3-k}(M) for M = S^3 minus B_3, H_1 = Z^3, and the duality pairs the volume form with the fundamental class to give Vol(B_3) = 8G. Lean class PoincareLefschetzBorromean (D : BorromeanHomology) (mass-theory/poincare-lefschetz-borromean.lean:113) has fields duality : forall k <= 3, D.rankHrel k = D.rankH (3-k), h1_rank : D.rankH 1 = 3, pairing_eq_vol : D.plPairing = vol_B3, where rankH, rankHrel : N -> N and plPairing : R are free data of D. No instance; borromeanHomologyModel_satisfies is explicitly a consistency witness, and not_poincareLefschetz_of_h1_rank_two shows it discriminates. Honest, no fake proof, but the topological content is not encoded."
       }
     ],
     "proof-statement-integrity": [

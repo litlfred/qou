@@ -5675,6 +5675,25 @@
         "reviewed_at": "2026-12-08T00:16:42.285Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean:248-265 (theorem ConfinementPhaseStratification) proves openness of strictLocus g and constancy of activeSupport and its card on every preconnected C subset of the locus under complementarity + strict complementarity, matching .md:9-10 items 1-2; Lean assumes open positivity sets (implied by the narrative's continuity) so it is a mild generalisation; proof = projection of finite open intersection + connectedness dichotomy, as in -proof.md. Minor: lean.ref names a module path while decl lives in namespace QOU.BraidKnot; sibling .lean docstring numbers the constancy claim (3) vs .md item 2."
+      },
+      {
+        "field_hash": {
+          "md": "83db0e6a71bc",
+          "ts": "e04a6509ae13",
+          "lean": "cf34616e1f59"
+        },
+        "result": "pass",
+        "notes": "Lean proves both claims in full generality (finite strict system with continuous g_i; preconnected C with continuous, complementary, strictly complementary dual pair), and the -proof.md gives the same arguments (open projection of an open set; connectedness forbids meeting both U and V).",
+        "reviewed_at": "2026-12-11T16:01:54.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: (1) Ω(P) = {q : ∃X, ∀i, 0 < g_i(q,X)} is open; (2) on connected C ⊆ Ω(P) with u*_λ, s_λ continuous, complementary and strictly complementary, S*(P,q) and μ(P,q) are constant. Lean (confinement-phase-stratification.lean): theorem ConfinementPhaseStratification [Finite ι] concludes IsOpen (strictLocus g) ∧ ∀ C ⊆ strictLocus g, IsPreconnected C → (strict) → (comp) → ∀ q₁ q₂ ∈ C, activeSupport y q₁ = activeSupport y q₂ ∧ card equality, via isOpen_strictLocus (isOpenMap_fst of a finite intersection of open sets) and pos_dichotomy_of_isPreconnected (preconnectedness applied to {0<y} and {0<s}, then mul_pos contradicts y·s = 0). No sorry."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1485,6 +1485,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3b85bc2494ff",
+          "ts": "0ce1035cc196",
+          "lean": "cc5d2f948322"
+        },
+        "result": "warn",
+        "notes": "Lean is honest: properties 1, 2 and pre-trace 3 proved (lk_bilinear, lk_zero, preLk_add), post-trace 3 / 4 / 5 as fields of a no-instance class with a counterexample showing the first field is falsifiable. But the .md marks 1-3 '(proved)' with no narrative proof (the Lean cites '.md Proof of Property' sections that do not exist), and Lean models Lk as tau(c^k b) • a^* in an algebra rather than the categorical composite. Class E + Class C/D.",
+        "reviewed_at": "2026-12-11T15:55:09.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Linearity (proved): Lk_R^(k) is R-bilinear'; 'Reduction at k = 0 (proved): Lk_R^(0)(a,b) = tau_R(b) · a^*'; 'Multiplicativity (pre-trace half proved; post-trace half conditional)'. Lean categorical-linking-operation.lean:189 def lk D k a b := D.tau (↑(D.c ^ k) * b) • D.dual a; lk_bilinear (:230), lk_zero (:243), preLk_add (:261) prove the 'proved' items; class CategoricalLinkingOperation (:299) carries postTraceMultiplicative, traceCutSymmetric, barCompatible; postTraceMultiplicative_fails (:345) and no_global_instance (:356) show the carrier is content-bearing. The .md has no proof text for the three 'proved' properties."
       }
     ],
     "milnor-amalgamated-flow": [

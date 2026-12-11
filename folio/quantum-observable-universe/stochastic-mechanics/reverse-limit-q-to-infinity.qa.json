@@ -990,6 +990,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b33a1b3e96a0",
+          "ts": "6461d6c030f4",
+          "lean": "49fecd622a11",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeReverseLimitZeroHeckeDuality.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/D: lean.ref evalAtInfty_comp_polyToInvPolyEquiv does not reach q -> infinity. polyToInvPolyEquiv is a Polynomial R-algebra equivalence (sigma_i -> -tau_i), so the variable X called 'u = q^{-1}' is identified with q itself; evalAtInftyHom evaluates that same X at 0, and the theorem is a sign-flip compatibility of two q = 0 specialisations. The conjectured crystal / reverse-crystal duality (nodes, arrows of weight -i, bar pairing) has no Lean encoding; the .ts status note over-describes the fragment as the 'u = q^{-1} -> 0 (q -> infinity)' boundary.",
+        "reviewed_at": "2026-12-11T16:02:21.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that 'The q -> infinity limit produces a \"reverse crystal\" whose combinatorial structure is the bar-image of the Kashiwara crystal' and that 'this is a true categorical duality'. HeckeReverseLimitZeroHeckeDuality.lean:373-400 defines PolyHecke := IwahoriHecke (Polynomial R) Polynomial.X n and InvPolyHecke with 'tau^2 = (1 - Polynomial.X) . tau + Polynomial.X . 1'; line 477-478 'noncomputable def polyToInvPolyEquiv ... : PolyHecke R n ~=a[Polynomial R] InvPolyHecke R n' with tau-images '-InvPolyHecke.tauHat', i.e. (-sigma)^2 = (q-1)sigma + q = (1-q)(-sigma) + q with u = q. evalAtInftyHom (547-553) uses 'Polynomial.evalRingHom (0 : R)'. The lean.ref (608-610) 'evalAtInftyHom R n o polyToInvPolyEquiv = zeroHeckeNegEquiv o evalAtZeroHom' therefore compares two evaluations at X = 0. The genuine q^{-1} rescaling appears only in the separate §4 Laurent embedding, which is not the lean.ref."
       }
     ],
     "proof-statement-integrity": [

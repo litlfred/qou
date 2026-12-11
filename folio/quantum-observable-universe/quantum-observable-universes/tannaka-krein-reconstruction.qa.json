@@ -1279,6 +1279,25 @@
         "severity": "major",
         "evidence": "tannaka-krein-reconstruction.md: 'the coend H ... carries a canonical Hopf algebra structure. This provides the monoidal equivalence C ≃ Rep(H) ... H reconstructs ... O_q(G)'; tannaka-krein-reconstruction.lean:206-210 'theorem tannaka_krein_reconstruction ... (D : Coproduct.IntertwinerData R n) ... : Nonempty (Bialgebra R (Coproduct.Coend D)) ∧ Nonempty ((Coend D →ₐ[R] B) ≃ {M // Intertwines D M})' — Class B: one-object, bialgebra only (no antipode), no C ≃ Rep(H), no O_q(G) identification in the ref; Nonempty(Bialgebra) does not even pin the canonical structure.",
         "notes": "Lean is axiom-free and non-vacuous for what it states (instBialgebraCoend, pointEquiv; no sorry in MathlibExt/TannakaCoendOneObject.lean by grep), and the narrative proof discloses the scope honestly, but statement and ref disagree. Proposed fix: narrow the statement to the one-object finite-free case (coend is a bialgebra whose points are the intertwining matrices; for the fundamental duality data it is O_q(SU(2)) via Coproduct.coendEquiv/coendEquiv_comul) and have the ref conclude that with the concrete instance rather than Nonempty; move the general Hopf + C ≃ Rep(H) to a separate result with provedIn deligne1990 Thm 7.1 (case c)."
+      },
+      {
+        "field_hash": {
+          "md": "75e60c81fac7",
+          "ts": "3f40f18bf484",
+          "lean": "3fe7dcc08932"
+        },
+        "result": "pass",
+        "notes": "Lean tannaka_krein_reconstruction states exactly items 1-2 of the one-object finite-free statement over a generic commutative ring (bialgebra on Coend D; R-algebra maps Coend D -> B equiv intertwining matrices), discharged by instBialgebraCoend and pointEquiv in MathlibExt/TannakaCoendOneObject.lean (sorry-free, coproduct derived via point_ext). Narrative proof explains the universal-property argument and the closure-under-product step, matching Intertwines.tmul / coendComul_coassoc. Minor: the bialgebra half is wrapped in Nonempty, so the specific coproduct is pinned only by the named instance.",
+        "reviewed_at": "2026-12-11T15:58:00.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'H_D carries an R-bialgebra structure' and 'R-algebra maps H_D -> B correspond bijectively to the matrices M in M_n(B) that intertwine D'. tannaka-krein-reconstruction.lean:159-164: 'theorem tannaka_krein_reconstruction {R} [CommRing R] {n} [Fintype n] (D : Coproduct.IntertwinerData R n) (B) [Semiring B] [Algebra R B] : Nonempty (Bialgebra R (Coproduct.Coend D)) and Nonempty ((Coproduct.Coend D ->a[R] B) ~= {M : Matrix n n B // Coproduct.Intertwines D M}) := <<instBialgebraCoend D>, <pointEquiv D B>>'. instBialgebraCoend (TannakaCoendOneObject.lean:279) is Bialgebra.ofAlgHom (coendComul D) (coendCounit D) with coassoc/counit laws proved by point_ext on generators - the proof block's 'equalities of algebra maps out of H_D ... agree on the generators u_ij'. The general Deligne reconstruction is a Remark, cited, and the Lean file says it is not stated as a theorem."
       }
     ],
     "proof-rater-strategy-clarity": [

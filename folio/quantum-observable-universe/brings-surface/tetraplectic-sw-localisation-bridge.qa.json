@@ -679,7 +679,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 5,
           "edge_span_mean": 5,
           "worst_target": ""
@@ -1002,6 +1002,26 @@
         "reviewed_at": "2026-08-29T19:41:17.240Z",
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"conjecture\" is paper"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c50af449fa7d",
+          "ts": "243e6bc222a7"
+        },
+        "result": "warn",
+        "notes": "Conjecture with no Lean (no sibling, no lean.ref, no Lean file names it) and no open tracking bean (qou-wy6d completed). No Lean-side drift is possible. Separately, the .ts 2026-11-28 audit note marks a step in the .md as false: Schur makes H scalar on an isotypic component only when multiplicity is 1, and here multiplicity is infinite. That step is still stated unqualified in the .md (a scientific-accuracy issue, recorded here for routing).",
+        "reviewed_at": "2026-12-11T16:08:11.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": ".md: \"by Schur's lemma the operator $H$ is constant on each isotypic component\"; .ts authorNote: \"Verdict: FALSE step.\""
       }
     ]
   },

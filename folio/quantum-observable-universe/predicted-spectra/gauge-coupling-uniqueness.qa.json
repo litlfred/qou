@@ -76,6 +76,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Sibling `.lean:81` (ref resolves only there) proves: two maps R→R satisfying φ r = r·φ 1, with ψ 1 a unit, are proportional (one-dimensionality of Hom_R(R,R)). A⊗A, braid-invariance, the singlet summand and e₋ are absent; the file's own docstring (:45-47) says the identification with the two-strand coupling space \"is not formalised\". Honest, but the statement's content is not encoded. Proof (prf:1): divides by tr_τ(e₋) without stating it is a unit in R; uses \"φ vanishing on V₊\", which the statement does not assume (needs V₊ to have no trivial summand, unargued)"
+      },
+      {
+        "field_hash": {
+          "md": "66d83ef86523",
+          "ts": "a0a5f28ac9fd",
+          "lean": "b27dcac64e86"
+        },
+        "result": "warn",
+        "notes": "Lean genuinely proves the linear-algebra core (R-linear maps R → R are multiples of a unit-valued reference), but the identification of A⊗A couplings with Hom_R(R,R) through e₋, braid invariance, vanishing on V₊ and the 'exactly one' singlet summand are not formalised, as the file says (Class B scope).",
+        "reviewed_at": "2026-12-11T15:59:37.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Any R-linear, braid-invariant, scalar coupling A ⊗ A → 1 is a multiple of tr_τ(e₋)·e₋. Up to the global normalisation λ ∈ R, exactly one non-trivial scalar coupling exists on the two-strand sector of C.' The narrative proof goes through the completeness theorem's unique singlet summand V₋ ≅ 1 and projection e₋. Lean: theorem gauge_coupling_uniqueness (S : SpectralRing) (d : GaugeCouplingUniquenessData S) : ∃ lam : S.R, ∀ r : S.R, d.phi r = lam * d.psi r (gauge-coupling-uniqueness.lean:81-91), from phi_linear, psi_linear and psi_one_unit (l.60-72). The header states 'The identification of the two-strand coupling space with Hom_R(R, R) (via the e₋ idempotent of em_spectral_completeness) is the categorical step and is not formalised here'. No sorry, no self-assuming field."
       }
     ],
     "milnor-amalgamated-flow": [

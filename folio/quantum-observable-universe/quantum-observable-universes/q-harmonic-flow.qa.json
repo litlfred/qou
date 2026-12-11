@@ -892,6 +892,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a3d62ae6dad",
+          "ts": "501df000e472",
+          "lean": "429a6e26a886"
+        },
+        "result": "fail",
+        "notes": "Conjecture block whose Lean carrier QHarmonicFlow leaves Delta_q free (any V -> V with Delta_q 0 = 0) and is trivially inhabited (q = dq = 0, Delta_q = 0), so it does not encode the stated operator q^{-2}Delta + q^{-1}(1-q^{-1})C + (1-q^{-1})^2 Delta_xi (class A2/C vacuous carrier, already flagged VACUOUS-LEAN in the .ts caveat); vacuum 'q = q_0' is encoded as q = 0 (class D).",
+        "reviewed_at": "2026-12-11T15:55:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures 'partial_t q = -Delta_q q, Delta_q = q^{-2}Delta + q^{-1}(1-q^{-1}) C + (1-q^{-1})^2 Delta_xi' and that 'the vacuum constant q = q_0 is the trivial' stationary configuration. q-harmonic-flow.lean:47-60 declares 'class QHarmonicFlow (V : Type*) [AddCommGroup V] where q : V; dq : V; Delta_q : V -> V; Delta_q_zero : Delta_q 0 = 0; flow : dq = - Delta_q q' - no field ties Delta_q to the base Laplacian, Casimir or Reeb-fibre Laplacian, so the instance q := 0, dq := 0, Delta_q := 0 satisfies it. The theorems stationary_iff_qharmonic and vacuum_stationary (lines 68-77) are rewriting consequences of 'flow'; vacuum_stationary takes 'hq : q = 0', not q = q_0. The .ts caveat records 'VACUOUS-LEAN ... Lean class has free Delta_q'."
       }
     ],
     "proof-statement-integrity": [

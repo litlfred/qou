@@ -1318,6 +1318,25 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q > 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4."
+      },
+      {
+        "field_hash": {
+          "md": "371a6ddccb9f",
+          "ts": "d73957c6ae48",
+          "lean": "033bb989d8e5"
+        },
+        "result": "warn",
+        "notes": "Class B: toffoli_lp_stability is genuine, but lambda_min, kappa_quot, the one-dimensional radical, q_c and the *-Gram form are not formalised.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The lean.ref points at toffoli_lp_stability (lean/QOU/InformationTheory/ToffoliTransferAmplitudes.lean:332), which assumes a strictly ordered ring and hq : 0 < q and is proved. The md's statements about the minimal eigenvalue, the quotient condition number, the one-dimensional radical, the critical q_c and the *-Gram matrix are not represented, so the Lean covers only part of the proposition."
       }
     ],
     "proof-statement-integrity": [

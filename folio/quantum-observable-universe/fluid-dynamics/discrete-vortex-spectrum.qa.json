@@ -1261,6 +1261,25 @@
         "severity": "major",
         "evidence": "Lean: `def` returning four context fields (self-assuming). Item 3 is wrong as stated: the ladder operators E_± of U_q(sl₂) preserve each irreducible V_j (they change the weight m by ±1), so they cannot mediate j → j±1 transitions; a Δj = ±1 rule needs a vector (tensor) operator",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "721ac4bd1e64",
+          "ts": "a2da7581f1cb",
+          "lean": "3890e93605d5"
+        },
+        "result": "warn",
+        "notes": "Now conj:. Items 1-3 are class fields over free lam/energy/deltaE (def discrete_vortex_spectrum returns them, docstring says not derived); item 4 is a genuine theorem but holds at q = 1 by the definition of qIntBalCl, not as a limit.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: items 1-3 give lambda_k = [k]_q^2 hbar_q/L_q^2, E_j and Delta E, and 'The first two limits in item 4 hold independently of items 1–3, which are the conjectural part'. Lean: def discrete_vortex_spectrum (discrete-vortex-spectrum.lean:111) returns fields spectrum (line 69), energy_level, ladder_transition, and its docstring says 'Not derived here'. lam, energy, deltaE are free functions, so the conjectural items are not tied to the q-Laplacian. theorem discrete_vortex_classical_limit (line 160) honestly proves qInt k = k at q = 1. Honest conjecture encoding, but the spectral claim is not stated against Delta_q."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -26,6 +26,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "06a53054644e",
+          "ts": "a40b6e6beaa6",
+          "lean": "2b729af17295",
+          "lean_path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/MainTheorem.lean"
+        },
+        "result": "fail",
+        "notes": "Class B/C (disclosed, meta formalStatus 'related-different-statement'): theorem2_free proves (1) and (2) only for the free algebra k<G> with a rewriting system satisfying the S-polynomial (Grobner-Shirshov) condition of Theorem 8, not for an arbitrary free R-algebra without quasi-zeros with an admissible system and a unital Grobner basis (Def 5.1); it uses the corrected reading (c) of O~(G). The narrative proof (division algorithm + Lemma 6 uniqueness) is a different argument from the Lean (normal-form basis of the quotient). Also the .md statement read literally is false (erratum (c)).",
+        "reviewed_at": "2026-12-11T16:03:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Let A be an R-algebra which is free as an R-module and without quasi-zeros. Let (B,<) be an admissible system on A and let I be a two-sided ideal of A with a unital Groebner basis G ... 1. ... A/I =~ O~(G) ... 2. A = I (+) O~(G).' MainTheorem.lean:80-85: 'theorem theorem2_free {ord : AdmissibleOrder G} {sys : RewritingSystem G k} (hgs : IsGrobnerShirshovBasis G k ord sys) (hlc : forall r in sys.rules, IsUnit (r.lc ord)) : LinearIndependent k (nfVec ord sys) and Nonempty (QuotAlg sys ~=_l[k] remainderModule ord sys) and IsCompl (systemIdeal sys) (remainderModule ord sys)', over FreeAlg G k only, proved via NFBasis.normalFormBasis_of_isGrobnerShirshovBasis. The .ts 2026-12-04 caveat lists the 'Two differences from the paper: the hypothesis is the S-polynomial condition of Theorem 8, not Definition 5.1, and A is the free algebra'. The prf:ugb-main narrative instead writes f = r + f~ by the division algorithm and derives uniqueness of r from Lemma 6."
       }
     ],
     "voice-status-leak": [

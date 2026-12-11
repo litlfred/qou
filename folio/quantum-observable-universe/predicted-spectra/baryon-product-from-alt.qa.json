@@ -78,6 +78,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Sibling `.lean:79` (ref resolves only there) proves the 3×3 Vandermonde factorisation (b c²−c b²) − a(c²−b²) + a²(c−b) = (b−a)(c−a)(c−b) over ℝ by `ring`; no colour-tube cubic, no derivatives, no S₃ projection (and ℝ although the block says \"purely algebraic over R\"). Proof: the final identity (∏ dc_k/dz)² = 1/Δ(z) (prf:85-92) is false for the block's own cubic F = c³+(4z+1)c²+(6z²+3z+1)c+(4z³+3z²+2z+1): exactly (sympy resultants), (∏dc_k/dz)² = (∏F_z(c_k)/∏F_c(c_k))² = (64z⁶+96z⁵+120z⁴+160z³+105z²+66z+39)²/(16z⁶+…+16)², while 1/Δ = −1/(16z⁶+24z⁵+35z⁴+50z³+35z²+24z+16); at z=1: 169/16 vs −1/200. The broken step is \"∏ dc_k/dz = (−1)³ V₃/J(z)\" (prf:75-80): implicit differentiation puts ∏ ∂F/∂z(c_k), not the Vandermonde V₃, in the numerator. Earlier steps are also inconsistent: V is first decomposed as Sym³⊕Alt³⊕Std^{⊕2} \"summing to 4\" then said to be the rank-3 permutation module (prf:12-16); dc_k/dz is used both as a basis vector of V and as a scalar (prf:41-57). The product ∏ dc_k/dz is a symmetric function of the sheets, so calling it the sign-isotype projection needs the frame identification, which is a choice, not a projection"
+      },
+      {
+        "field_hash": {
+          "md": "ae9517061bf4",
+          "ts": "5dc8fba55e5d",
+          "lean": "afe345f6db59"
+        },
+        "result": "warn",
+        "notes": "Lean proves the key algebraic step (3×3 Vandermonde cofactor expansion factors as (b−a)(c−a)(c−b) over any CommRing), which the narrative proof explains, but not that λ_baryon spans the lowest-degree sign isotype, the R-rationality up to √Δ, or the S₃ monodromy; the docstring overreaches in saying non-vanishing 'selects the sign isotype' (Class B).",
+        "reviewed_at": "2026-12-11T15:57:48.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: λ_baryon := (v₂ − v₁)(v₃ − v₁)(v₃ − v₂) 'spans the lowest-degree part of the Alt³ (sign) isotype', is 'R-rational up to the square root of the discriminant', and the cubic's monodromy is the full S₃. Lean: theorem baryonProductFromAlt {R} [CommRing R] (a b c : R) : (b * c ^ 2 - c * b ^ 2) - a * (c ^ 2 - b ^ 2) + a ^ 2 * (c - b) = (b - a) * (c - a) * (c - b) := by ring (baryon-product-from-alt.lean:81-84), plus sign-character lemmas (l.38-60). This is the displayed cofactor identity of the narrative proof; divisibility of antisymmetric polynomials, the √Δ statement and the monodromy (probe-certified) are not in Lean. No sorry; the occupation of Alt³ is correctly flagged as an input in the md."
       }
     ],
     "milnor-amalgamated-flow": [

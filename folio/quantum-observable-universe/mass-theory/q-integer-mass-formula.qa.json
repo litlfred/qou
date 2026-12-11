@@ -50,6 +50,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11bf68e341df",
+          "ts": "4e1935d4479a",
+          "lean": "85b89ce34988"
+        },
+        "result": "fail",
+        "notes": "Carrier is proved uninhabitable (forall B_AME : R makes fits_AME false; audit C5.not_inhabited), so every conditional on it is vacuously true; it also puts measured AME binding energies into the class field, and fits_AME_conditional is a projection. The q-integer coefficient claims are defs, not stated as a conjecture. Deprecated (audit M2 NOT-A-CONJECTURE); sibling .lean is not lake-compiled.",
+        "reviewed_at": "2026-12-11T16:04:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: BW coefficients are q-integer products at q_0 (Volume 2[2]_q[7]_q m_e ~ 15.67 MeV, etc.), 'Binding energies are predicted without empirical inputs'. Lean class QIntegerMassFormula (mass-theory/q-integer-mass-formula.lean:150) has free f_magic, tolerance <= 1/100 and fits_AME : forall q m_e Z N (B_AME : R), exists delta, |delta| <= tolerance /\\ B_AME = (1+delta) * binding_energy_bw ...; quantifying over every real B_AME makes it unsatisfiable, as the .ts caveat records ('C5.not_inhabited ... proves ... uninhabitable'). fits_AME_conditional is ':= inst.fits_AME q m_e Z N B_AME'. The file's own comment says it is not compiled by lake and that the coefficients 'were chosen against the measured table and are NOT derived'."
       }
     ],
     "milnor-amalgamated-flow": [

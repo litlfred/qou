@@ -65,6 +65,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ca0e639812f6",
+          "ts": "a74346f04cf1",
+          "lean": "dfaf89e6068e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/QouInfraDischargesGoncharovZeta5.lean"
+        },
+        "result": "warn",
+        "notes": "Honest parametric encoding of the reduced target only (Class B/C): class asks finrank span(li3) = 2 for caller-supplied V (standing for P_3/P_2) and li3 (standing for Li_3(ζ_5^k)); neither is constructed, and the title claim, that QOU Hecke-NF infrastructure discharges it (routes 1-2), is not stated.",
+        "reviewed_at": "2026-12-11T15:59:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: \"The reduced target for QOU is to prove that {Li_3(ζ_5^k) : k = 1..4} modulo the multiplication-formula identity span exactly this rank-2 image\", with two proposed QOU routes (Jones-coincident pairs; a Hecke element realising the 22-term relation). lean/QOU/Observations/QouInfraDischargesGoncharovZeta5.lean:90, class QouInfraDischargesGoncharovZeta5 (V) [Module ℚ V] (li3 : Fin 4 → V) with span_finrank_eq_two : finrank ℚ (Submodule.span ℚ (Set.range li3)) = 2; relations_finrank_eq_two derives a rank-2 relation space and not_of_trivial refutes the zero family. The rank statement matches the reduced target in form, but V and li3 are free data (any rank-2 family satisfies it) and no Hecke algebra, Markov trace or 22-term relation enters, so the QOU-discharge part of the conjecture is not in the Lean."
       }
     ],
     "proof-statement-integrity": [

@@ -33,6 +33,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0196163364d1",
+          "ts": "632efd5ab9e8",
+          "lean": "8468d7726f73"
+        },
+        "result": "pass",
+        "notes": "Honest conjecture encoding as explicit postulate classes matching the md's selection principle, sector assignment and triplet.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class EWSelectionPrinciple (electroweak-higgs-torus-link-triplet.lean:83), EWSectorEnumeration (line 101), EWSectorAssignment (line 139) and EWHiggsTorusLinkTriplet (line 172) state the md's postulates as named hypotheses and the conjectured triplet as a separate class. This is a faithful conjecture encoding with no claim of proof."
       }
     ],
     "milnor-amalgamated-flow": [

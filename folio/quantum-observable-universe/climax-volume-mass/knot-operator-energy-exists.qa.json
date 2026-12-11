@@ -1356,6 +1356,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean builds the record from a caller-supplied `dualValue`, so existence is ⟨rfl⟩. `energy : Option R := none` is never tied to \\ | u_λ\\ | ; no absolute value, no generic locus, no [k]_q! appears. The md says E = \\ | u_λ\\ | ∈ \\ | R\\ | ; Lean says nothing about E. Inline proof: calls u_λ \"the shadow price\" and leans on LP duality, but `def:knot-operator-energy`'s 2026-09-05 note says the subtrahend is the weight minimum, not an LP dual (the net-constraint dual is identically 0). Symbols drift: u_λ in md, y_λ in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "f2303d63050b",
+          "ts": "d2bea0fc118a",
+          "lean": "62e40e158d7d"
+        },
+        "result": "fail",
+        "notes": "Class A2/C: Lean is Nonempty of a record built from a caller-supplied dualValue map; no hook-length formula, generic locus or absolute value, so the md's existence of |u_lambda(q)| in |R| is not stated.",
+        "reviewed_at": "2026-12-11T16:04:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md states that E(lambda,q) = |u_lambda(q)| exists as an element of the absolute-value image |R| on the generic locus [k]_q! != 0, proved via the quantum hook-length formula. Lean: theorem KnotOperatorEnergy.exists (knot-operator-energy-exists.lean:68) concludes Nonempty (KnotOperatorEnergy dualValue partition q) from the term ofDualValue, where dualValue : List N -> R -> R is an arbitrary parameter. The record is inhabited by construction (A2 Nonempty kernel); u_lambda's closed form, [k]_q!, d_lambda and |.| never appear, so the narrative proof's argument is not tracked."
       }
     ],
     "proof-rater-strategy-clarity": [

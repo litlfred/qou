@@ -1476,6 +1476,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8750077f379d",
+          "ts": "d15526210d12",
+          "lean": "c4fd20e19295",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/jet_filtered_knot_factor.lean"
+        },
+        "result": "fail",
+        "notes": "Class A2: carrier fields knotFactor and jonesQuotient are both free, so factor_is_jones is satisfied by any equal pair (e.g. both 0); the block is also deprecated (audit M2 INTENT-MISMATCH, ill-posed for A>=3).",
+        "reviewed_at": "2026-12-11T15:54:58.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: the Bethe-Weizsacker knot factor a(Z,N) equals the evaluated Jones polynomial J_{bar beta}(q) of the nuclear quotient braid. Lean class jet_filtered_knot_factor (lean/BraidKnotOctonion/jet_filtered_knot_factor.lean:259) has fields knotFactor, jonesQuotient : N -> N -> R and factor_is_jones : forall Z N, knotFactor Z N = jonesQuotient Z N; neither function is tied to a BW fit or to a Jones polynomial, so any instance with knotFactor = jonesQuotient discharges it. The .ts deprecated note records audit M2: 'the statement is ill-posed; the Lean is vacuous', and the block's own table shows 4 and 30 distinct J values for A=3,4."
       }
     ],
     "proof-statement-integrity": [

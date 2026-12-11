@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4102820e45e6",
+          "ts": "ffc490acd2d7",
+          "lean": "1880f504d5e7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HabiroResidueSumEquivalence/protonExample/archimedean_agreement.lean"
+        },
+        "result": "warn",
+        "notes": "Honest no-instance carrier and a genuine specialisation theorem from the generic class, but the class is |habiroTraceEval - gbMass| <= ε on three caller-supplied reals: neither the degree-48 Markov-normalised Habiro trace T_p(u) nor the GB proton mass is constructed, so the carrier does not pin the proton identity. The neutron/deuteron/triton 'similar identities' are not encoded. Class C.",
+        "reviewed_at": "2026-12-11T16:03:20.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'T_p(sqrt q_0) ≈ m_GB(p, q_0) ≈ 2.1225825095' for the degree-48 Habiro polynomial trace of the proton braid. Lean QOU/BraidsAndKnots/HabiroResidueSumEquivalence/protonExample/archimedean_agreement.lean class archimedean_agreement (habiroTraceEval gbMass ε : ℝ) with tolerance_nonneg and agree : |habiroTraceEval - gbMass| <= ε; theorem specialises derives it from the generic QOU.BraidKnot.HabiroResidueSumEquivalence.archimedean_agreement at a chosen braid. No instance, no sorry."
       }
     ],
     "milnor-amalgamated-flow": [

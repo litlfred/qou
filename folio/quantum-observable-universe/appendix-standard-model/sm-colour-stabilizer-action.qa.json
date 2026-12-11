@@ -17,7 +17,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. Both \"the corpus\" self-references are gone: the G\u00fcnaydin\u2013G\u00fcrsey subalgebra is now \"carried here with the proved gate\", and \"the corpus constructs the colour algebra\" is now \"the colour algebra is constructed here\". The open content (no construction makes it act on the states) is unchanged.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. Both \"the corpus\" self-references are gone: the Günaydin–Gürsey subalgebra is now \"carried here with the proved gate\", and \"the corpus constructs the colour algebra\" is now \"the colour algebra is constructed here\". The open content (no construction makes it act on the states) is unchanged.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -205,7 +205,7 @@
         "reviewed_at": "2026-08-09T13:00:04.343Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:9: Two consequences are proved unconditionally in the Lean formalization. First, the dimension obstruction: a faithful linear action forces $\\dim \\mathfrak{g} \\leq (\\dim V)^2$. Second, its instantiation  | folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:11: A calibration proved after the class was first stated sharpens where the open content lives. The abstract class quantifies over an arbitrary state space, and it is *satisfied* \u2014 tautologically \u2014 by th"
+        "evidence": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:9: Two consequences are proved unconditionally in the Lean formalization. First, the dimension obstruction: a faithful linear action forces $\\dim \\mathfrak{g} \\leq (\\dim V)^2$. Second, its instantiation  | folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:11: A calibration proved after the class was first stated sharpens where the open content lives. The abstract class quantifies over an arbitrary state space, and it is *satisfied* — tautologically — by th"
       }
     ],
     "voice-scholarly-default": [
@@ -1084,7 +1084,7 @@
         "reviewed_at": "2026-08-15T10:31:01.518Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
-        "evidence": "3 negation-contrast construction(s): \", not merely unlikely.\"; \", not merely some faithful module somewhere.\"; \"not an aesthetic choice but\" \u2014 state the positive claim directly"
+        "evidence": "3 negation-contrast construction(s): \", not merely unlikely.\"; \", not merely some faithful module somewhere.\"; \"not an aesthetic choice but\" — state the positive claim directly"
       },
       {
         "field_hash": {
@@ -1154,7 +1154,7 @@
         "reviewed_at": "2026-08-15T10:31:01.518Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "9 stylistic spaced dashes in 353 words (2.55/100w) \u2014 restructure into sentences"
+        "evidence": "9 stylistic spaced dashes in 353 words (2.55/100w) — restructure into sentences"
       },
       {
         "field_hash": {
@@ -1429,6 +1429,28 @@
         },
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0ed0d5bbeac8",
+          "ts": "39a9d05433d4",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "fail",
+        "notes": "Class C drift: .md states the conjecture as an injective Q-linear map g -> End(V) with bracket compatibility 'deliberately omitted from the class', but the .ts lean.ref is ColourBridge, an injective Lie hom into gl3(K) commuting with Jimbo's crossing; the .md was not restated with the 2026-11-15 option-A strengthening.",
+        "reviewed_at": "2026-12-11T15:53:06.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'there is an injective Q-linear map Φ : g → End(V) into the endomorphisms of the three-strand state space V' and 'Bracket compatibility is the natural strengthening, deliberately omitted from the class'. The .ts ref qou:QOU.StandardModel.ColourBridge resolves to lean/QOU/StandardModel/ColourBridge.lean:46, class ColourBridge K g q with field bridge : ∃ Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K, Function.Injective Φ ∧ ∀ x, rCheckN q q⁻¹ * primDelta (Φ x) = primDelta (Φ x) * rCheckN q q⁻¹ — a Lie hom with a crossing condition, i.e. a strictly stronger, different statement. The Lean itself is an honest conjecture class (no instance at the intended g = su3 e ⊗ Q(i); calibrations q_eq_one_of_e01_mem and colourBridge_gl3_one are proved), but the narrative statement matches the superseded ColourStabilizerAction dimension-count class, not the referenced Lean."
       }
     ]
   },

@@ -1241,6 +1241,25 @@
         "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
         "severity": "minor",
         "evidence": "lean.ref frobeniusForm_unique wraps an axiom without linear structure. The same file proves frobeniusForm_unique_of_schur sorry-free under preadditive, kernels and Simple(1); repoint the ref there and state those hypotheses in the md."
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "d3ebdb2a4ee2",
+          "lean": "44542ec64a6d"
+        },
+        "result": "fail",
+        "notes": "Class B/C: the statement is the central symmetric case (tau(A) f.g. projective with Z(B) = R, both forms symmetric), proved in the narrative via lambda_2 = lambda_1(a .) with a central; the lean.ref frobeniusForm_unique_of_schur instead proves the Schur case (A and 1 simple, preadditive with kernels), where each form is an iso and A =~ 1 - a different, degenerate case. The .ts caveat admits the stated case 'is not formalised'. Narrative proof itself is explanatory and correct in outline.",
+        "reviewed_at": "2026-12-11T15:59:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'such that the R-algebra B := tau(A) is finitely generated projective ... and central, Z(B) = R . 1_B. Any two non-degenerate symmetric Frobenius forms ... differ by an invertible scalar'. frobenius-pairing-unique.lean:72-85: 'theorem FrobeniusHopfData.frobeniusForm_unique_of_schur ... [Preadditive C] [Limits.HasKernels C] ... [Simple (1_ C)] (fh1 fh2 : FrobeniusHopfData C) (hobj : fh1.obj = fh2.obj) (hsimple : Simple fh1.obj) : exists c : End (1_ C), IsIso c and fh1.frobeniusForm = (eqToHom hobj >> fh2.frobeniusForm) >> c', via isIso_of_hom_simple. Neither symmetry, centrality nor projectivity appears; the proof block's twist element a, the symmetry computation lambda_1(a x y) = lambda_1(x a y) and the centrality step have no Lean counterpart. The .ts caveat: 'The central symmetric case stated here ... is not formalised.'"
       }
     ],
     "proof-rater-strategy-clarity": [

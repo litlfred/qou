@@ -1276,6 +1276,26 @@
         "severity": "major",
         "evidence": "ns_kummer_specialisation.lean:47 class field 'kappa_iff_dvd : ∀ n, 1 ≤ n → (kappa_vanishes n ↔ (n:ℤ) ∣ chi_A)' assumes item 3, the cohomological content (Kummer sequence, partial_n[xi] = kappa_0 mod n, H^2(S,mu_n) ≅ Z/n); kappa_vanishes is an abstract Prop. Item 1 is its contrapositive, item 3 restates it, item 2 is proved as 'unbounded' only (no primes). The .md's Kummer/Poincare-Hopf argument is not formalised; hypothesis assumes the conclusion of (iii).",
         "notes": "Narrow .md Lean claim to the arithmetic (divisor set of nonzero chi is finite, non-divisors unbounded), or define kappa_vanishes as ((n:ℤ) ∣ chi) via a modelled H^2(S,mu_n) ≅ ZMod n."
+      },
+      {
+        "field_hash": {
+          "md": "dd15fdf8a00f",
+          "ts": "c7570a5b3886",
+          "lean": "06cc0f2f3a72",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/ns_kummer_specialisation.lean"
+        },
+        "result": "warn",
+        "notes": "Now conj:. (i) and (ii) are genuinely derived, but (iii) is a class field over a free Prop kappa_vanishes, so the Euler-class divisibility argument (a) of the md is assumed rather than formalised.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md (a): kappa_0 mod n = 0 iff n divides chi_eu(S), from e(xi)[Sigma_g] = 2 - 2g, then items 1-3 (non-vanishing for n not dividing chi, infinitely many such n, vanishing only at divisors). Lean: theorem ns_kummer_specialisation (ns_kummer_specialisation.lean:55) derives (i) by contraposition and (ii) by Int.le_of_dvd from kappa_iff_dvd : forall n, 1 <= n -> (kappa_vanishes n <-> (n : Z) | chi_A) (line 45), with kappa_vanishes : N -> Prop a free field. (iii) restates that field. The md itself says the q = 1 specialisation to the Kummer class is not established; Lean matches the honest arithmetic but not the cohomological content."
       }
     ],
     "proof-rater-strategy-clarity": [

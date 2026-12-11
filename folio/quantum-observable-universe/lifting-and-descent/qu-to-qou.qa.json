@@ -1208,6 +1208,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref `qu_to_qou` (`Torsion/YekutieliTriple.lean:149`) proves only χ_n = 2−2g from the `EulerCharStability.stable` field; it encodes none of items 1–6 (the `.ts` authorNote already says so). The hashed sibling packages all five properties as structure fields (`trace_map`, `kummer_persistence`, `riemann_hurwitz`, `terminates`) and projects them. Item 6 is genuinely proved elsewhere (`PresheafCentralExtension.exists_lift_iff`, per the authorNote; not re-checked here). S↔P: items 2 and 3 are correct (I checked the exponential-sequence and Kummer-sequence arguments; n∈{1,2,3,6} for χ = −6 is right). Item 4 is **false as stated** when χ > 0: Riemann–Hurwitz gives R_tot = 2d − χ(S), which equals 2d + | χ | only for χ(S) ≤ 0; counterexample: the identity ℙ¹ → ℙ¹ (d = 1, R_tot = 0, but 2d+ | χ"
+      },
+      {
+        "field_hash": {
+          "md": "1db25e548cbb",
+          "ts": "424a2d10bcca",
+          "lean": "0b5ce8f3d37e"
+        },
+        "result": "fail",
+        "notes": "Class A/C: ref'd qu_to_qou proves only Euler-characteristic stability from a field; sibling QuToQou takes items 1-4 (κ₀ = χ, Kummer persistence, Riemann-Hurwitz, termination) as structure fields and projects them; item 6 lifting criterion not in either",
+        "reviewed_at": "2026-12-11T15:54:30.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md asserts six properties, e.g. item 2 'κ₀ = c₁(ξ) = e(ξ) ∈ H²(S, ℤ)' and item 3 'ξ admits an n-th root ... iff n ∣ χ(S)', and the -proof.md derives them by long exact sequences. Library theorem qu_to_qou (lean/QOU/LiftingDescent/YekutieliTriple.lean:149) concludes only '∀ n, ecs.eulerChar n = 2 - 2 * (g : ℤ)' via euler_char_constant. In the sibling qu-to-qou.lean, structure QuToQou carries trace_map, kummer_persistence and branchData.riemann_hurwitz as fields, and qu_to_qou_first_obstruction_eq_euler / _obstruction_persists_iff / _riemann_hurwitz (lines 128-151) just return them (self-assuming projections). The .ts caveat (2026-11-29) says the same."
       }
     ],
     "proof-statement-integrity": [

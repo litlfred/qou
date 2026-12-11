@@ -739,7 +739,7 @@
           "in_degree": 0,
           "cone_size": 34,
           "depth": 14,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1517,6 +1517,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c20c0e5cdc79",
+          "ts": "e0f7a7b3f202",
+          "lean": "c0b486b826e4"
+        },
+        "result": "pass",
+        "notes": "Honest conditional conjecture encoding: class LusztigCanonicalBasisQEq1 carries the stated dependency as the [KazhdanLusztigClassicalLimit R q] binder and states the q = 1 content as fields (klMap bijective, KL multiplicities non-negative with unit diagonal); no proof of the conjecture is claimed, only derived consequences. Partial: KL polynomials, crystal side and 'structure constants' are explicitly listed as not formalised; no tracking[] bean on the .ts.",
+        "reviewed_at": "2026-12-11T16:00:51.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '**Conditional on Kazhdan-Lusztig classical limit.** At ... q = 1, the Kashiwara crystal of H_n(q) ... decategorifies to the Lusztig canonical basis ... At q = 1, they reduce to integer multiplicities'. lusztig-canonical-basis-q-eq-1.lean: 'class LusztigCanonicalBasisQEq1 (R) [CommRing R] (q : R) [H : HeckeAnyonicSubstrate R q] [C : CrystalGraphRealization R q] [K : KazhdanLusztigClassicalLimit R q] (mult : K.KLBasisElt -> K.KLBasisElt -> Z) : Prop where klMap_bijective : q = 1 -> Function.Bijective K.klMap; mult_nonneg : q = 1 -> forall y w, 0 <= mult y w; mult_diag : q = 1 -> forall w, mult w w = 1', with no instance, and derived theorems exists_unique_normalForm, canonicalBasis_statSign_pm_one, mult_diag_pos. The module doc lists 'No Kazhdan-Lusztig polynomials', 'No crystal', '\"Structure constants\" is asserted, not exhibited'."
       }
     ],
     "proof-statement-integrity": [

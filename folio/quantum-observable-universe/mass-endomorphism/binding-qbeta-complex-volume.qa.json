@@ -103,6 +103,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "68f5aa067e91",
+          "ts": "54852cfdbf89",
+          "lean": "effd48042ddc"
+        },
+        "result": "pass",
+        "notes": "Conjecture honestly encoded: the physical match is the single hypothesis class ComplexVolumeMatch (free measured_volume, volume_match field); the parts the .md calls proved (Re/Im reconstruction, descent lemmas, channel rotation, AW(3) q-oscillator relations, Casoratian) are real sorry-free theorems",
+        "reviewed_at": "2026-12-11T15:56:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md is conj:binding-qbeta-complex-volume and says 'It is conjectured that the physical binding and Q_β construct the Re/Im of the same 𝔙 at a single normalization.' Sibling binding-qbeta-complex-volume.lean:124 'class ComplexVolumeMatch (K : Type*)' carries exactly that as 'volume_match : measured_volume = fibreDefect E0 trDefect', with no numeric value fixed in Lean. The proved claims resolve to complex_volume_unification (line 99), invol_descent / recurrence_invol_descent (67, 75), rotation_step (lean/QOU/MassTheory/rotation_step.lean:46), chQR_rel / chLQ_rel / chLR_comm (309-330) and casoratian_step / channel_casoratian_const (393, 404), over a generic CommRing. Measured residuals in the .md (e.g. -43.16%, ±1.26) are in conjecture prose only and do not enter any Lean proof."
       }
     ],
     "proof-statement-integrity": [

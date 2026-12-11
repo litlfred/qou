@@ -94,6 +94,26 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. photon_threading_mass rewrites with two context fields, crossing_energy_eq and mass_energy_equiv, so the headline formula is assumed, not derived. The Hecke steps of threading the photon strand through the braid are never constructed; n_steps and c_w_abs are free parameters."
+      },
+      {
+        "field_hash": {
+          "md": "9915c06330af",
+          "ts": "e38fdab69fdc",
+          "lean": "7dfcbcd55bec",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/photon_threading_mass.lean"
+        },
+        "result": "fail",
+        "notes": "Result follows by rw from two free context fields (crossing_energy_eq, mass_energy_equiv); no narrative proof explains the mass formula.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: PhotonThreadingMassContext fields crossing_energy_eq (photon_threading_mass.lean:62) and mass_energy_equiv : m_H = E_H * (q - 1) ^ 2 (line 66); theorem photon_threading_mass (line 73) is rw [ctx.mass_energy_equiv, ctx.crossing_energy_eq]; ring (line 76). Both premises are assumed, so the result is a rewriting of hypotheses, and the block has no explanatory narrative proof (Class E)."
       }
     ],
     "proof-statement-integrity": [

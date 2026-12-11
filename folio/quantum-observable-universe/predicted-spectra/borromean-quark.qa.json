@@ -1804,6 +1804,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f086e774d5d9",
+          "ts": "976b4a0a4fd4",
+          "lean": "36ff683edeaf"
+        },
+        "result": "fail",
+        "notes": "Now def:. Lean has no link, unknot or Borromean property: BorromeanBaryon is a colour map and ±1 integer labels with a tautological charge_sum, the class is inhabited by rfl (canonical instance), flavour is encoded as orientation ±1 while the md defines it as strand weight T₃ = ±1/2, and the ts ref QOU.ParticleInteractions.BorromeanQuark does not match namespace QOU.Archimedean (Class A + D).",
+        "reviewed_at": "2026-12-11T15:58:25.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'A Borromean quark is one of these three unknots, and its flavour, up or down, is its strand weight T₃ = ±1/2 within the Borromean structure', with p = B₃(ν_r, ν_g, ν_b) ⊕ L_H and the Brunnian/Milnor characterisation. Lean: structure BorromeanBaryon with color : Fin 3 → Fin 3, orientation : Fin 3 → Int and charge_sum : (Finset.univ.sum orientation) = orientation 0 + orientation 1 + orientation 2 (borromean-quark.lean:31-37), true for every orientation; class BorromeanQuark (l.87-118) discharged by instance canonical with bare_mass defined as the formula and volume_calibrates_mass := fun _ _ => rfl (l.139-143). borromean_volume := 7.32772 is a decimal literal (l.59). The theorem baryon_mass_from_volume (l.124-127) returns a class field."
       }
     ],
     "proof-statement-integrity": [

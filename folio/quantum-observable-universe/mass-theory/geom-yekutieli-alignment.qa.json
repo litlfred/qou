@@ -1938,6 +1938,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ef263f0a2177",
+          "ts": "6299c0ea31ec",
+          "lean": "20e826935004",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/geom_yekutieli_alignment.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming carrier with free Prop fields: GeomYekutieliAlignmentContext has Geom, Vol_q, CS_q, hbar_q as free ring elements, is_hyperbolic / is_torus / is_trivial as free Props, and the conjectural join as the field claim_iv_holonomy_equals_trM; geom_yekutieli_alignment reads the piecewise formula off geom_identity plus the regime fields. No rigid dualizing complex or Frobenius pairing appears. The .md presents a 'Proposition ... Proof.' inside a conj block, and lean.ref names QOU.BraidsAndKnots.* while the file's namespace is QOU.BraidKnot. Class A.",
+        "reviewed_at": "2026-12-11T16:02:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Geom(K) = <omega_A, S^3 \\ K>_Frob = Vol(K)/hbar_q^2 (hyperbolic), CS(K) hbar_q^2 (torus), 0 (unknot)', with Geom the evaluation of the Yekutieli rigid dualizing complex. Lean QOU/BraidsAndKnots/geom_yekutieli_alignment.lean class GeomYekutieliAlignmentContext (R) with geom_identity : Geom = Vol_q * hbar_q_inv^2 + CS_q * hbar_q^2, is_hyperbolic is_torus is_trivial : Prop, hyperbolic_implies_cs_zero, torus_implies_vol_zero, trivial_implies_both_zero, claim_iv_holonomy_equals_trM : boundaryHolonomy = trM; theorems geom_yekutieli_per_block_alignment and geom_yekutieli_alignment are projections/rewrites of these fields. Module docstring: 'Placeholder canonical ... The full Lean statement is pending'."
       }
     ],
     "proof-statement-integrity": [

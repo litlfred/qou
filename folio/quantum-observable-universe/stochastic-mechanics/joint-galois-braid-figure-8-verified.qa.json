@@ -1148,6 +1148,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dab6fdce3780",
+          "ts": "33dc867ee49d",
+          "lean": "8882994cfbb7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/JointGaloisBraidFigure8.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture block, but the .md still says the prediction 'is verified ... by direct computation', and the lean.ref figure_8_joint_action is self-assuming: class Figure8SelfConjugateCell's two fields (bar_intertwines + self_conjugate_cell) jointly are the generator-level commutation, and the theorem only folds it over braid words, on abstract Cell/BraidGen types with no H_4(q), e_(2,2) or Li_2^q(zeta_6) (class A/C). Status note (qou-tm3c) itself says lambda = lambda' matches the sign twist, not bar.",
+        "reviewed_at": "2026-12-11T16:00:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'This prediction is verified on the figure-8 row H_q^(2,4_1) by direct computation', with bar *: q -> q^{-1}, zeta_6 -> zeta_6^{-1} and B_4 -> H_4(q) acting by conjugation. JointGaloisBraidFigure8.lean:30-46: 'class Figure8SelfConjugateCell where Cell : Type; BraidGen : Type; rho; bar; rhoBar; bar_intertwines : forall s x, bar (rho s x) = rhoBar s (bar x); self_conjugate_cell : forall s x, rhoBar s x = rho s x', and lines 62-70 'theorem figure_8_joint_action [ctx] (w : List ctx.BraidGen) (x) : ctx.bar (braidAction w x) = braidAction w (ctx.bar x)' by induction using bar_commutes_gen = rw [bar_intertwines, self_conjugate_cell]. The conclusion is the hypotheses composed; nothing about the 4_1 cell is computed. The .ts status: 'No computation is given, and the Lean composes class fields on abstract types.'"
       }
     ],
     "proof-statement-integrity": [

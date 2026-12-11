@@ -1422,6 +1422,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "75d0158b7910",
+          "ts": "f1413fd22509",
+          "lean": "a7011688b991"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly carried as class BindingManyBodyJetFiltration with no instance, but swPeriod, bodyTerm and binding are free ring elements, so the class only says binding = m_e Σ swPeriod for chosen values; the jet-degree identification and the q-difference kernel R(q, x) are not encoded; free-carrier class C",
+        "reviewed_at": "2026-12-11T16:04:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures B(K) = Σ_n B_n(K), B_n = m_e a_D^(n)(K) with the body order equal to the jet degree of the prolonged SW differential, and that the scale rule solves G(qx; q) = R(q, x) G(x; q). Sibling binding-manybody-jet-filtration.lean:36 class BindingManyBodyJetFiltration has fields m_e, maxOrder, 'swPeriod : ℕ → R', 'bodyTerm : ℕ → R', 'binding : R', term_eq and series_eq, and binding_eq_me_sw_series derives 'binding = m_e * Σ swPeriod n' from them. Nothing ties swPeriod to prop:sw-period-residue-sum or to a knot, and no q-difference equation appears; any choice of the free fields instantiates it. The .md's numerical anchors (+5.87%, w_2 = 4.353 extracted from AME) stay in prose and are flagged there as extractions."
       }
     ],
     "proof-statement-integrity": [

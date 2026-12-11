@@ -79,7 +79,7 @@
         "reviewed_at": "2026-08-09T11:32:44.792Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness.md:10: G\u00f6del theorem \u2014 named result, no citation in block"
+        "evidence": "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness.md:10: Gödel theorem — named result, no citation in block"
       }
     ],
     "voice-agent-speak": [
@@ -1375,7 +1375,7 @@
         "reviewed_at": "2026-08-15T10:30:59.715Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "6 stylistic spaced dashes in 385 words (1.56/100w) \u2014 restructure into sentences"
+        "evidence": "6 stylistic spaced dashes in 385 words (1.56/100w) — restructure into sentences"
       },
       {
         "field_hash": {
@@ -1650,6 +1650,28 @@
         },
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bcf189c8d054",
+          "ts": "5a0f5d33e458",
+          "lean": "029473912875",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/GeometryOfIncompleteness.lean"
+        },
+        "result": "warn",
+        "notes": "Class B: Lean proves horizon non-emptiness from a caller-supplied datum; Turing-completeness of the Reeb flow and the vanishing of degree-zero sections are not stated.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The theorem asserts a non-empty horizon follows from Turing-completeness of the physical Reeb flow together with vanishing degree-zero sections. Lean: horizon_nonempty_of_physical (GeometryOfIncompleteness.lean:135) concludes non-emptiness for a Datum the caller supplies. The Turing-completeness input and the section-vanishing hypothesis are not formalised, so the Lean covers only the final step of the narrative argument."
       }
     ]
   },

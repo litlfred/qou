@@ -807,7 +807,7 @@
           "in_degree": 0,
           "cone_size": 13,
           "depth": 9,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1280,6 +1280,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6e10ac86935d",
+          "ts": "7f31f3ccf140",
+          "lean": "9628f47a384d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/positron_correction.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/C: the Lean assumes the Q-value form Q = (Σ_char + r)·m_e as a context field with r = 1 always, then derives Q = Σ·m_e + m_e by ring; this contradicts the md, where the offset δ_A is parity-dependent (δ_A = 0 for odd A ≥ 3). The regime is a free Prop is_pair_creation unconnected to A's parity, and the md's offset is described as fitted 'to match ... the observed kinematics', which the Lean recasts as the positron mass ratio.",
+        "reviewed_at": "2026-12-11T16:04:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'Q = (Σ_char + δ_A) × m_e', 'A = 1 and Even A: ... δ_A = 1', 'Odd A ≥ 3: No explicit correction is applied, setting δ_A = 0', and 'There is no formal justification yet for why δ_A is absorbed for odd A'. Lean (QOU/Confinement/positron_correction.lean): class PositronCorrectionContext with fields positron_ratio_one : r = 1 and qvalue_form : Q = («Σ_char» + r) * m_e and a free is_pair_creation : Prop; theorem positron_correction concludes ctx.Q = ctx.«Σ_char» * ctx.m_e + ctx.m_e by rw [qvalue_form, positron_ratio_one]; ring, plus two if-unfoldings of appliedPositronCorrection."
       }
     ],
     "proof-rater-strategy-clarity": [

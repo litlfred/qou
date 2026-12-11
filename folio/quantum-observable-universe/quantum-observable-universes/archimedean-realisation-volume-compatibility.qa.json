@@ -992,6 +992,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4d73a058e745",
+          "ts": "b7e76547d2f5",
+          "lean": "ab6966fd0efe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RealisationVolumeCompatibility.lean"
+        },
+        "result": "fail",
+        "notes": "Carrier holds τ_∞, R_top and V_hyp as free fields, so compat is satisfiable by choice, and a global instance RealisationVolumeCompatibility V V (all three := id) is declared; nothing ties the fields to the Habiro ring, Li₂^q or hyperbolic volume (Class A, free-data carrier with instance).",
+        "reviewed_at": "2026-12-11T16:02:22.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'for every QOU braid β, ev_{q→1}(τ_∞(−Li₂^q(−V₀(β)))) = R_top(μ(β)) = V_hyp(K_β)'. Lean: class RealisationVolumeCompatibility (Braid V) with fields tauInfty Rtop Vhyp : Braid → V and compat : ∀ β, tauInfty β = Vhyp β ∧ Rtop β = Vhyp β (lean/QOU/MassTheory/RealisationVolumeCompatibility.lean:50-59), and instance (V : Type*) : RealisationVolumeCompatibility V V with all three := id (l.65-69). realisation_volume_compatibility (l.86-90) derives tauInfty β = Rtop β from compat. Because the maps are data an instance picks, the class constrains nothing about the framework's actual realisations, and the global instance makes [RealisationVolumeCompatibility V V] resolve for free."
       }
     ],
     "proof-statement-integrity": [

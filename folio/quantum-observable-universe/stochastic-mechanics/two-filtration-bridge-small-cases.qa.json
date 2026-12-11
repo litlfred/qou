@@ -1175,6 +1175,26 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. bridge_small_cases rewrites by ctx.depth_formula, a context field that is the claimed depth formula, so the Lean is self-assuming. The md's own status note says this is a comparison with chosen knots, yet its Result section still says the bridge is verified at n <= 4; (2,1) has no witness."
+      },
+      {
+        "field_hash": {
+          "md": "e73aca876d34",
+          "ts": "25d885f958c8",
+          "lean": "574dc95bfdf4",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection (class A): bridge_small_cases is read off the class field depth_formula, which is the conclusion verbatim (depth = if conj lam = lam then 2 else 3), on an abstract PartitionIdx with no cells, Markov trace, Vol/CS or n <= 4 content (the size bound is unused). Block is now rem: but the .md still says 'The two-filtration bridge map is verified at n <= 4', contradicting its own scope paragraph ('this table records a comparison rather than a proof').",
+        "reviewed_at": "2026-12-11T16:02:42.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '*The predicted bridge map is verified for all partitions lambda |- n with n <= 4 ...*' and '### Result The two-filtration bridge map is verified at n <= 4', while also 'Scope: this table records a comparison rather than a proof. No map from cells to knots is defined'. The lean.ref resolves to QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean: 'class TwoFiltrationBridgeSmallCasesContext where PartitionIdx : Type; conj; depth; size; depth_formula : forall lam, depth lam = if conj lam = lam then 2 else 3' and 'theorem bridge_small_cases [ctx] : forall lam, ctx.size lam <= 4 -> ((ctx.conj lam = lam -> ctx.depth lam = 2) and (ctx.conj lam != lam -> ctx.depth lam = 3))' proved by 'rw [ctx.depth_formula lam, if_pos h]' / 'if_neg h', with the size hypothesis discarded ('intro lam _')."
       }
     ],
     "proof-statement-integrity": [

@@ -96,6 +96,25 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Lean ref QOU.CategoricalNeutron.exists is Nonempty of a two-real structure witnessed by zeros: no H_3(q), no braid word, no normal form. The typed crossings for (u,d,d) have no formal definition in H_3(q), so the element n cannot yet be stated in Lean. The bare Borromean braid part could be backed via HeckeTemperleyLieb/HeckeDim3Dim.sixBasis and Hecke.sigmaInv; left as a gap."
+      },
+      {
+        "field_hash": {
+          "md": "7cd24ae74683",
+          "ts": "21edd12b7444",
+          "lean": "18944dee8aae"
+        },
+        "result": "warn",
+        "notes": "exists_in_hecke genuinely proves the bare Borromean word (σ₁σ₂⁻¹)³ has normal-form coordinates in any Hecke-relation algebra, but it drops the typed (u,d,d) crossings the narrative multiplies in, and asserts colour labels do not change the word while the md says the neutron's weights differ from the proton's; the file keeps the A2 Nonempty kernel and a header claiming 'LP-stable with two gluons', which the md says is not established (Class B/D).",
+        "reviewed_at": "2026-12-11T15:59:12.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'n = B₃(u, d, d) ∈ H₃(q)', with LP-stability 'expected but not established'; the proof multiplies B₃ = (σ₀σ₁⁻¹)³ by 'each typed crossing for the partition (u, d, d)' and notes 'the neutron's weights differ from the proton's'. Lean: theorem CategoricalNeutron.exists_in_hecke {R} [CommRing R] (q : Rˣ) : ∃ v : BorromeanNF.Coord R, ∀ ... BorromeanNF.eval s1 s2 v = (s1 * (s2 - (q - q⁻¹) • 1)) ^ 3 (categorical-neutron-exists.lean:52-59), via borromean_word_well_defined (no sorry); its docstring says 'The colour labels do not change the braid word'. CategoricalNeutron.exists : Nonempty CategoricalNeutron := ⟨{ skein_ud := 0, skein_dd := 0 }⟩ (l.40-45) remains, and the module header (l.8-9) still says 'LP-stable with two gluons'. Generator indexing σ₀,σ₁ (md) vs σ₁,σ₂ (Lean)."
       }
     ],
     "milnor-amalgamated-flow": [

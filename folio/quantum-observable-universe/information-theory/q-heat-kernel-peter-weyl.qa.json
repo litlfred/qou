@@ -150,6 +150,25 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems."
+      },
+      {
+        "field_hash": {
+          "md": "9104f3b6e74d",
+          "ts": "e016920e313e",
+          "lean": "7bb7ebfe8dff"
+        },
+        "result": "warn",
+        "notes": "Class B: block eigenvalue lemma genuinely proved; weight-1 reduction, Reeb holonomy identification and q -> 1 limit unformalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: qHeatKernel_reebLaplacian_block_eigenvalue (q-heat-kernel-peter-weyl.lean, around line 196) plus muLambda_classical (line 79), muLambda_single (line 101) and symInt_reflect (line 110), with dependencies in BraidKnotOctonion/SeminormalContentCasimir.lean free of sorry. The weight-1 reduction, the identification with Reeb holonomy and the q -> 1 limit argued in the md are not formalised."
       }
     ],
     "proof-statement-integrity": [

@@ -975,7 +975,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1160,6 +1160,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean (ℝ only): if w, d, cℓ are continuous at q₀ and d(q₀) ≠ 0 then w/d − cℓ is continuous. Continuity is assumed, not derived from rationality; [k]_q! ≠ 0 is not a hypothesis; ℚ_p and 𝔽_p cases absent. The second paragraph (strict \\ | y_λ₁\\ | < \\ | y_λ₂\\ | ⇒ ordering holds on a neighbourhood) is not encoded. \"Continuous … well-defined Zariski on 𝔽_p\" is not a continuity statement. md mixes u_λ (paragraph 1) and y_λ (paragraph 2)."
+      },
+      {
+        "field_hash": {
+          "md": "0cb230bc3e6e",
+          "ts": "12dca436620b",
+          "lean": "59050d088244"
+        },
+        "result": "fail",
+        "notes": "Class B: Lean is ContinuousAt of w/d - c over R with continuity of w, d, c assumed; rationality, the Q_p and F_p cases and the local-ordering consequence are not stated.",
+        "reviewed_at": "2026-12-11T16:04:34.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: each u_lambda(q) is a rational function of q with denominator [k]_q! d_lambda(q), continuous on the generic locus over R, Q_p and F_p, and strict |y_l1| < |y_l2| gives lambda1 <=_q lambda2 on a neighbourhood. Lean: theorem ShadowPriceContinuity (shadow-price-continuity.lean:27) takes arbitrary w d cl : R -> R with hw hd hc ContinuousAt hypotheses and proves ContinuousAt (fun q => w q / d q - cl q) q0 by (hw.div hd hne).sub hc. The rationality (from which continuity should follow) is replaced by an assumption, only the real case is covered, and the ordering clause of the statement and proof has no Lean counterpart."
       }
     ],
     "proof-statement-integrity": [

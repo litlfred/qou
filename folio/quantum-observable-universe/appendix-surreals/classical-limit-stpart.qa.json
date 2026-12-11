@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "009fdbfb495d",
+          "ts": "a2f722a0ac39",
+          "lean": "175186ec12d8",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/ClassicalLimitStpart.lean"
+        },
+        "result": "fail",
+        "notes": "Vacuous conjecture class (Class A): ClassicalLimitStpart has three free functions ℝ → ℝ (cl_value, st_part, q_quantity_at) and an equation between them; the same file builds it with all-zero data (def canonical, by rfl). No category, functor, surreal field or natural isomorphism cl_top ≅ St ∘ ev_{1+ε}.",
+        "reviewed_at": "2026-12-11T15:57:24.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures a natural isomorphism of functors cl_top ≅ St ∘ ev_{1+ε} on a K-linear monoidal category C_q with K = No. lean/QOU/Observations/ClassicalLimitStpart.lean: abbrev StandardPart := ℝ → ℝ; class ClassicalLimitStpart { cl_value : ℝ → ℝ; st_part : StandardPart; q_quantity_at : ℝ → ℝ; cl_via_stpart_holds : ∀ q ≥ 1, cl_value q = st_part (q_quantity_at (q - 1)) }, and def canonical instantiates it with fun _ => 0 for all three and rfl. The standard part is a free real function, not st on No; the class is satisfiable by zeros, so it does not state the conjecture. (Separately, Conjectures.lean proves a genuine single-function ClassicalLimitIsStandardPart kernel, but that is not this block's lean.ref.)"
       }
     ],
     "proof-statement-integrity": [

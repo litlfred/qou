@@ -68,6 +68,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9a8965f1985",
+          "ts": "8760a5f1e1ab",
+          "lean": "526ed603a971"
+        },
+        "result": "warn",
+        "notes": "Honest uninstantiated class, but nuSdp is a bare caller-supplied N-valued parameter not tied to any SDP, so the encoded content reduces to 'rho_F is a positive integer' (Class B partial). Block deprecated by audit M2 (EMPIRICAL-IN-STATEMENT; 4He prefactor 1.889).",
+        "reviewed_at": "2026-12-11T15:56:55.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: under the volume conjecture, rho_F in B_pred(K_w) = rho_F m_e Vol_hyp(K_w) equals the joint-tower SDP Wedderburn multiplicity nu_SDP(K_w). Lean class KashaevDensityEqualsSdpMultiplicity (mass-theory/kashaev-density-equals-sdp-multiplicity.lean:142) takes Atom, rhoF, nuSdp : Atom -> N, bindingPred, vol, mE as parameters with fields identity : rhoF a = nuSdp a and binding_formula; its docstring says 'nuSdp is a bare N-valued parameter and is not claimed to be any SDP construct'. No instance and no fake proof (refutable and satisfiable theorems are explicit), but the SDP half of the identity is not encoded; the .ts deprecated note records audit M2 EMPIRICAL-IN-STATEMENT."
       }
     ],
     "proof-statement-integrity": [
@@ -1950,7 +1969,7 @@
           "in_degree": 0,
           "cone_size": 142,
           "depth": 25,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 296,
           "edge_span_mean": 176.67,
           "worst_target": ""
@@ -1983,7 +2002,7 @@
           "in_degree": 0,
           "cone_size": 150,
           "depth": 26,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 563,
           "edge_span_mean": 299.67,
           "worst_target": ""

@@ -104,6 +104,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: the block was moved into this appendix (ed536fcc31a), so the word diff shows the whole file; the content matches the earlier review, and the Lean docstring now labels directionTarget = 0.99824 as a comparison-boundary screening constant computed from the measured Q_beta. That labelling is honest, but the decimal still sits inside the typeclass gate. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The md claim (instantiating the class is the same as clearing four gates) is true by construction and the Lean lifting lemmas match. But the gates hard-code decimals: uSubstrate = 0.008517..., directionTarget = 0.99824 (a CODATA-derived target), so an empirical value sits inside a formal object."
+      },
+      {
+        "field_hash": {
+          "md": "e2b23ce43bb5",
+          "ts": "30a7c264f3be",
+          "lean": "8be1ef69e520"
+        },
+        "result": "pass",
+        "notes": "Definition faithful: BarEvenKernel has the 3 gate fields (radius, q=1 shadows, direction), bar-even excluded; barEvenKernel_iff proves the 'equivalent' claim; inhabited by barEvenKernelAtIntendedPoint.",
+        "reviewed_at": "2026-12-11T15:52:36.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Instantiating BarEvenKernel is equivalent to clearing these three gates simultaneously' and 'bar-evenness, is not a field of the class'. The sibling .lean class BarEvenKernel (pole c2 c3 magnitude) has fields pole_at_u_substrate, c2_shadow, c3_shadow, direction_match, and theorem barEvenKernel_iff proves the iff with the conjunction; the §4(a) field is a test condition, matching the .md's 'does not assert that conjecture'. noncomputable def barEvenKernelAtIntendedPoint shows the class is non-vacuous. directionTarget 0.99824 is documented in Lean as a measured-Q_β comparison-boundary constant of the definition, not a proof input."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1650,7 +1669,7 @@
           "in_degree": 1,
           "cone_size": 139,
           "depth": 35,
-          "pagerank": 0.000089,
+          "pagerank": 8.9e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""

@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c8486295ca54",
+          "ts": "4b4720f94461",
+          "lean": "022bae28662e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/per_nucleon_shift_additive_linearity.lean"
+        },
+        "result": "fail",
+        "notes": "Class A2 self-assuming projection: the ref'd theorem returns the context fields shift_proton_step / shift_neutron_step, and shift is a free function (inhabited by 18Z+21N+1), never tied to the u=0 pole order of tr_M of the atomic braid. Only the recurrence-to-closed-form induction is genuine; Lean docstring still calls it a Proposition.",
+        "reviewed_at": "2026-12-11T16:01:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: shift(Z+1,N) - shift(Z,N) = 18 and shift(Z,N+1) - shift(Z,N) = 21 for the atomic Markov-trace denominator shift exponent of the pppnnn braid, hence shift = 18Z + 21N + 1. Lean class PerNucleonShiftContext (lean/QOU/BraidsAndKnots/per_nucleon_shift_additive_linearity.lean) has fields shift : N -> N -> Z, shift_base, shift_proton_step, shift_neutron_step; per_nucleon_shift_additive_linearity is ':= <ctx.shift_proton_step Z N hZ hN, ctx.shift_neutron_step Z N hZ hN>'. The conjectured content (the increments for the braid) is assumed, not stated about tr_M; the .ts caveat (2026-11-29) says 'the increments 18 and 21 ... are not derived'. per_nucleon_shift_closed_form is a genuine induction from those inputs."
       }
     ],
     "proof-statement-integrity": [

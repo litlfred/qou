@@ -937,7 +937,7 @@
         "reviewed_at": "2026-06-21T19:19:07.308Z",
         "reviewed_sha": "a396ca287118e62b15120edd48259a4981b1b02f",
         "severity": "critical",
-        "evidence": "quantum-observable-universe/observations/n-v-tower-depth-ninety.lean:14: bare `sorry` at line 14 \u2014 no `-- Ref: [key]` citation on the same line, within the enclosing declaration, or in the 5 lines preceding its opening"
+        "evidence": "quantum-observable-universe/observations/n-v-tower-depth-ninety.lean:14: bare `sorry` at line 14 — no `-- Ref: [key]` citation on the same line, within the enclosing declaration, or in the 5 lines preceding its opening"
       },
       {
         "field_hash": {
@@ -1582,6 +1582,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "22df4bb2535a",
+          "ts": "d11538a5f6ea",
+          "lean": "cd64102bb4a0"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: tower_depth_m_e_to_v_is_ninety returns the field of its own hypothesis class, and depth is free ℕ-valued data of BraneTower, so the class is trivially inhabited (depth := fun _ _ => 90) (Class A).",
+        "reviewed_at": "2026-12-11T15:56:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The tower depth from Σ_{m_e} to Σ_v is 90 Hecke generations.' Lean: class BraneTower (tower) where depth : C → C → ℕ (n-v-tower-depth-ninety.lean:16-17), class TowerDepthNinetyConjecture ... where is_ninety : tower_depth level_m_e level_v = 90 (l.26-28), and theorem tower_depth_m_e_to_v_is_ninety ... [hi : TowerDepthNinetyConjecture ...] : tower_depth ... = 90 := by exact hi.is_ninety (l.32-38). GBCategory is an empty class and depth is unconstrained data, so neither the Σ_{m_e}, Σ_v levels nor Hecke generations are encoded, and a 'theorem' restating its hypothesis stands in for the conjecture."
       }
     ],
     "proof-statement-integrity": [

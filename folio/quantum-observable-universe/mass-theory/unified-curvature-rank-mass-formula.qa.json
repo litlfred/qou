@@ -1142,6 +1142,25 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "lean.ref is a def (the weighted sum), not a theorem. The md says the categorical mass 'decomposes perfectly' as sum alpha_k m^(k); with arbitrary alpha_k this is a regrouping only when alpha_k = 1, and alpha_k and depth(lambda) are not defined in the md."
+      },
+      {
+        "field_hash": {
+          "md": "2e138917af61",
+          "ts": "8f405026c56d",
+          "lean": "d3ec27376474"
+        },
+        "result": "warn",
+        "notes": "Conjecture block; the Lean ref is a definition of the right-hand side over free StratumBlock data plus true list-algebra lemmas. Nothing is faked, but the conjectured equality with the categorical mass and the open depth(λ) assignment are not stated in Lean. Class B (claim absent).",
+        "reviewed_at": "2026-12-11T15:55:31.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Conjecture. The categorical mass decomposes over discrete GB-filtration depths k: m_{q,K}(T) = Σ_{k=0}^{n−1} α_k·m^{(k)}_{q,K}(T)', with depth(λ) and α_k open. Lean: noncomputable def unified_curvature_rank_mass (alphas : ℕ → ℝ) (blocks : List StratumBlock) (n : ℕ) (unified-curvature-rank-mass-formula.lean) folds alphas k * Phi_at_depth k blocks, where StratumBlock carries a user-supplied depth, weight and character. The theorems term_6_plus_term_7_eq_high_strata and paper_terminology_mapping are genuine list-algebra proofs (induction, linarith) that the sum splits into k<3 and k≥3 parts. No Lean statement equates this sum with a categorical mass, so the conjecture is named, not encoded."
       }
     ],
     "milnor-amalgamated-flow": [

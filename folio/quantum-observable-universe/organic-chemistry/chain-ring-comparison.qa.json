@@ -1173,6 +1173,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean ref `benzene_weights` is `(6-1=5) ∧ (6/2=3) ∧ (5-3=2) := by omega` in ℕ; the statement is an energy estimate \"ΔE ∝ …\" with an eV scale \"∼1–2 eV\" that is chosen, not derived. The Lean module docstring says the 193–386 kJ/mol range \"match[es] the experimental range of 200–400 kJ/mol\" (`chain-ring-comparison.lean:9-10`). The whole block is a model-vs-data comparison typed as a proposition. Arithmetic checks: 2 eV = 193 kJ/mol, 4 eV = 386 kJ/mol"
+      },
+      {
+        "field_hash": {
+          "md": "0a0b897993e3",
+          "ts": "ecfd423792a3",
+          "lean": "bab7b5d7fd2a"
+        },
+        "result": "warn",
+        "notes": "Conjecture (bean qou-lg07) whose Lean honestly checks only the integer weights 5, 3, 2; the energy relation ΔE ∝ [(N−1) − Δ̃_{T(2,N)}(q)]·|q+q⁻¹|_mol is not encoded, and Lean uses the linking number N/2 where the md writes the reduced Alexander weight Δ̃_{T(2,N)}(q) (Class B/D).",
+        "reviewed_at": "2026-12-11T15:57:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'ΔE ∝ [(N−1) − Δ̃_{T(2,N)}(q)]·|q + q⁻¹|_mol', with 'weight difference 5 − 3 = 2' for N = 6 and an energy quantum of 1–2 eV. Lean: theorem benzene_weights : (6 - 1 = 5) ∧ (6 / 2 = 3) ∧ (5 - 3 = 2) := by omega (chain-ring-comparison.lean:35-37), alexanderWeightDifference N := (N - 1) - N / 2 (l.44-45), barrier_grows_with_ring_size (l.51-53). The header says 'This file checks only that integer arithmetic' and that the eV quantum 'is not derived', so nothing is faked, but no Lean object states the conjectured energy relation."
       }
     ],
     "proof-statement-integrity": [

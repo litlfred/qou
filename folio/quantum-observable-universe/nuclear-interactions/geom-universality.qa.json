@@ -1431,6 +1431,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "43f28f698d43",
+          "ts": "a4a545c43d4b",
+          "lean": "38687e0e62e9"
+        },
+        "result": "fail",
+        "notes": "Class A: the hypothesis classes are vacuous (HyperbolicVolumeTranscendence's field is the field identity (vol/ħ²)(ħ²/vol) = 1; PLCorrectnessHypotheses's field is 0 ≤ 0), and geom_universality_conditional's ∃! is trivially witnessed by seed itself via GeomFullCanonicalSeed. None of the md's characterising properties (additivity under #, Geom = τ(tr_M(ρ(B_K))), Geom(○) = 0, Geom(4_1) = Vol/ħ², Vol for hyperbolic / CS for torus) is stated.",
+        "reviewed_at": "2026-12-11T16:02:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: Geom(K) is the unique functional with (1) Geom(K1 # K2) = Geom(K1) + Geom(K2), (2) Geom(K) = τ(tr_M(ρ(B_K))), (3) Geom(○) = 0 and Geom(4_1) = Vol(4_1)/ħ_q², yielding Vol(K) for hyperbolic and CS(K) for torus knots. Lean (geom-universality.lean): class HyperbolicVolumeTranscendence with pairing_unitary : ∀ q vol, q > 1 → vol > 0 → (vol / hbar_q2) * (hbar_q2 / vol) = 1; class PLCorrectnessHypotheses with pl_decomposition_lower_bound : ∀ q, q > 1 → (0 : ℝ) ≤ 0; theorem geom_universality_conditional : ∃! G, ∃ _ : GeomFullFunctorial G, GeomFullCanonicalSeed G seed, proved by refine ⟨seed, ..., fun _ _ => rfl⟩ and matches_seed. Its docstring admits the two hypothesis classes 'are NOT used'."
       }
     ],
     "milnor-amalgamated-flow": [

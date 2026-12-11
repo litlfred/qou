@@ -1274,6 +1274,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b493000474d5",
+          "ts": "82f86a3a308d",
+          "lean": "5b11dcc14f14",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/substrate_consistency_window.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming: the hypothesis class defines every window as [q*−ε_k, q*+ε_k], so 'q* lies in every window' follows by construction; the md's content (independent measurements overlap in [1.109, 1.112]) is measurement data that cannot and should not be a Lean theorem (Class A). Block is now rem:.",
+        "reviewed_at": "2026-12-11T15:57:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'Independent classes of measurements each restrict q to a narrow range. These ranges overlap, rendering q overdetermined. Consistency window. q ∈ [1.109, 1.112].' Lean: class SubstrateConsistencyWindowConjecture with q_lo_def : ∀ k, ctx.q_lo k = ctx.q_star - ctx.epsilon k and q_hi_def : ∀ k, ctx.q_hi k = ctx.q_star + ctx.epsilon k (lean/QOU/Observations/substrate_consistency_window.lean:34-40); theorem aether_consistency_window (l.53-60) concludes ctx.q_lo k ≤ ctx.q_star ∧ ctx.q_star ≤ ctx.q_hi k. The overlap is assumed by centring every window at the same q*, so the theorem restates its hypotheses; the per-sector windows and the interval [1.109, 1.112] do not appear."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6fdb2f8374bf",
+          "ts": "7520f685ee98",
+          "lean": "8fb7741a3244",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/CasimirEpsilonVacuum.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/B: the Lean class only posits the textbook target energyPerArea d = -p²/(720 d³) as a field; the conjecture's content (surreal-infinite unknot mode-count difference ∝ ε⁻¹, Casimir force as st of the ε-weighted gradient, conditional on vacuum-epsilon) is not stated.",
+        "reviewed_at": "2026-12-11T15:57:01.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures N_in(A,d) − N_out(A,d) = −(π²/720)(A/d³) ħ_q² ħc · ε⁻¹ + lower-birthday corrections, with F_Cas/A = −st((1/A) ∂_d[N_in − N_out] · ε), and says 'The textbook force is a physics target, not an input to any proof'. lean/QOU/Observations/CasimirEpsilonVacuum.lean:24, class CasimirEpsilonVacuum (p : ℝ) has energyPerArea : ℝ → ℝ and energyPerArea_eq : ∀ d > 0, energyPerArea d = −(p²)/(720 * d³): the textbook target itself, over ℝ, with no surreal field, standard part, unknot count or dependence on VacuumEpsilon (only imported). The Lean encodes the target the .md says must not be an input, not the conjecture."
       }
     ],
     "proof-statement-integrity": [

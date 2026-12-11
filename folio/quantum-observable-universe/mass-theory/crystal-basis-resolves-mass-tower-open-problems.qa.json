@@ -84,6 +84,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "crystal-basis-resolves-mass-tower-open-problems.lean:100-106 the three reductions are class fields over opaque Props; :122-131 `crystal_basis_reduction … := ⟨inst.chirality_reduces hCount, …⟩` projects them; .lean:50 'The three reductions are not proved'. Statement .md:1 asserts them unconditionally",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "0488ffed14b1",
+          "ts": "2c9dbc3ca7c0",
+          "lean": "6e9b3cbf63d5"
+        },
+        "result": "fail",
+        "notes": "Free Prop carrier: CrystalBasisCorrespondence takes all seven problems/computations as arbitrary Prop parameters and its fields are the three implications; crystal_basis_reduction returns the fields applied to hypotheses (its own docstring: 'the content is carried by that hypothesis'). Brundan-Kleshchev / Lecouvey and the crystal graphs never appear. Class A.",
+        "reviewed_at": "2026-12-11T15:58:22.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The Brundan-Kleshchev isomorphism and Lecouvey bijection reduce three of the four open mass-tower problems to finite-graph combinatorics on Kashiwara crystals.' Lean crystal-basis-resolves-mass-tower-open-problems.lean:78 def ReducesTo (problem computation : Prop) := computation -> problem; :95 class CrystalBasisCorrespondence (chirality term7 zHabiro blochGroup : Prop) (chiralityCount term7DepthSix zHabiroKLLimit : Prop) with chirality_reduces, term7_reduces, zHabiro_reduces; :129 theorem crystal_basis_reduction := ⟨inst.chirality_reduces hCount, inst.term7_reduces hDepth, inst.zHabiro_reduces hLimit⟩. Any Props make the class trivially instantiable (e.g. all True)."
       }
     ],
     "milnor-amalgamated-flow": [

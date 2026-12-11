@@ -1773,6 +1773,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0cedf9e89f23",
+          "ts": "bdb20f7582eb",
+          "lean": "46eb9deeed0f",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CrystalGraphRealization.lean"
+        },
+        "result": "fail",
+        "notes": "Deprecated (marked false) conjecture; class over free types is trivially inhabited, so the encoding carries no content.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class CrystalGraphRealization (CrystalGraphRealization.lean:45) with a realisation field (around line 59) over free types; nodeOf_highest_weight (line 68) and nodeOf_isHighestWeight (line 87) project it. The class can be inhabited on PUnit, and the block is marked deprecated/false, so the encoding neither states nor refutes the md claim."
       }
     ],
     "proof-statement-integrity": [

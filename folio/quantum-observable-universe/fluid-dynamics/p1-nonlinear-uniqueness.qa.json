@@ -1243,6 +1243,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1f24b2b0c8e8",
+          "ts": "76fb60b8f3fa",
+          "lean": "edd4086bb6ea",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/p1_nonlinear_uniqueness.lean"
+        },
+        "result": "warn",
+        "notes": "Now conj:. (a) and (b) are class fields returned unchanged, (c) follows trivially from an assumed Gronwall distance bound; all norms are free real functions, not tied to q-NS; the md gives no narrative proof.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: (a) ||B(v)|| <= C_q ||v|| ||d_q v||, (b) dOmega/dt <= Lambda_q Omega, (c) uniqueness. Lean: theorem p1_nonlinear_uniqueness (p1_nonlinear_uniqueness.lean:74) is refine with ctx.q_ladyzhenskaya (field, line 48) and ctx.enstrophy_bound for (a),(b), and derives (c) from the field distance_bound : dist t <= dist 0 * growth t. v_norm, dv_norm, B_norm, Omega are free R -> R. Honest hypothesis encoding with a concrete inequality shape, but the estimates are assumed and not linked to the q-NS system."
       }
     ],
     "proof-rater-strategy-clarity": [

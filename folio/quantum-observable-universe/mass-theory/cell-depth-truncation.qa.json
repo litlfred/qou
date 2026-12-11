@@ -71,6 +71,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Items 1–3 are the general stratum statements: Lean stratum, le_kstar / stratum_eq_zero_of_gt (item 1), tower_stable (item 2, any weights, any K ≥ k⋆), tower_total (item 3, Σ e_λ = 1). Item 4 is kstar_eq_of_max_in_supp, with the Kazhdan–Lusztig input that braid images meet the top cell cited, as the statement says. Item 5 is phiTrunc_succ_ne and no_stable_phi_tower over a field with the same no-pole hypothesis. Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "8fb9e375c97f",
+          "lean": "a1a2bfe3c355"
+        },
+        "result": "warn",
+        "notes": "Lean proves the abstract depth-stratification core (items 1-3, 5) and an abstract vacuity lemma; identification of strata with tau(E_k x) in H_n(K,q) and item 4 (k_star = C(n,2) on braids, via KL cells) are not formalised; narrative explains well. Class B (scope).",
+        "reviewed_at": "2026-12-11T15:53:38.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: items 1-3 for traces on split semisimple H_n(K,q) with E_k = sum of e_lambda over a(lambda)=k, item 4 'If x=T_w ... then k_star(x)=binom n 2', item 5 Phi_q truncation does not stabilise. Lean cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over an abstract block coefficient vector c : iota -> R and depth d, so the Hecke-algebra identification c l = tau(e_l x) is not in the statement; kstar_eq_of_max_in_supp (:103) is item 4 only abstractly (the index-character support fact and a-function max are not formalised); phiTrunc_succ_ne (:127) and no_stable_phi_tower (:147) match item 5 exactly. Narrative proof tracks the same argument and the .ts caveat (2026-11-29) discloses the gap."
       }
     ],
     "voice-status-leak": [

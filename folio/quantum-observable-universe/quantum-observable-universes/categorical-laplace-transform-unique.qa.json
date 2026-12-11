@@ -116,6 +116,25 @@
         "severity": "major",
         "evidence": "categorical-laplace-transform-unique.md: 'The categorical Laplace transform is uniquely characterised as the mate of the coproduct Δ_q on H_q under the Frobenius pairing.' categorical-laplace-transform-unique.lean: theorem CategoricalLaplace.unique {A : Type*} (L₁ L₂ : CategoricalLaplace A) (h : L₁.transform = L₂.transform) : L₁ = L₂. categorical-laplace-transform-unique-proof.md: 'Proof sketch. ... the characterisation is conditional on it [the monoidality conjecture]. The argument below proves only that two monoidal functors with the same intertwining property are isomorphic.'",
         "notes": "Class A: the Lean is structure extensionality on the transform field (QIntegralTransforms.lean:42, a structure whose monoidal_mul quantifies over every q_conv, near-degenerate); it never mentions Δ_q, H_q or the Frobenius pairing. The narrative proof is a sketch that itself says the characterisation rests on conj:categorical-laplace-monoidal. Fix (narrow the .md): restate as a conjecture tracked by a bean (or make it conditional on the monoidality conjecture), since neither proof establishes the mate characterisation; formalising it needs the Frobenius pairing and Δ_q in the structure."
+      },
+      {
+        "field_hash": {
+          "md": "403369476904",
+          "ts": "7e8f59493c18",
+          "lean": "17b312128878"
+        },
+        "result": "warn",
+        "notes": "Conjecture block (tracking qou-gm4q, no lean ref) but sibling .lean proves only structure extensionality (equal transform => equal data) under the old prop: label and calls it 'Uniqueness ... (proved)'; not a fake proof of the conjecture, but class A-shaped overclaim in the docstring/header.",
+        "reviewed_at": "2026-12-11T15:53:26.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states '**Conjecture.** The categorical Laplace transform is uniquely characterised as the mate of the coproduct Delta_q on H_q under the Frobenius pairing.' The .ts is conjecture({label: 'conj:categorical-laplace-unique', tracking: ['qou-gm4q']}) with no lean field. The sibling declares 'theorem CategoricalLaplace.unique (L1 L2 : CategoricalLaplace A) (h : L1.transform = L2.transform) : L1 = L2' (categorical-laplace-transform-unique.lean:51-58), proved by destructuring, subst and rfl - a structure-ext fact that says nothing about the mate of Delta_q. Its header still says 'LaTeX: \\label{prop:categorical-laplace-unique}' and the docstring says '(proved, conditional on the shared transform)', which presents a trivial ext lemma as the uniqueness result."
       }
     ],
     "proof-statement-integrity": [

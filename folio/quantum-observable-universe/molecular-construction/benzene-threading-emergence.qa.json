@@ -1140,7 +1140,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.505306Z",
         "reviewed_sha": "a9ce9ecfe24e6c7c9d0b9f25699b35ec666faa32",
-        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): current Lean is honest \u2014 real statement/derivation or cited sorry; the 2026-06-22 placeholder-marker fail predates the 2026-06-30 rewrite (hash drift verified). Criterion pass."
+        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): current Lean is honest — real statement/derivation or cited sorry; the 2026-06-22 placeholder-marker fail predates the 2026-06-30 rewrite (hash drift verified). Criterion pass."
       }
     ],
     "voice-statement-no-interpretation": [
@@ -1274,6 +1274,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f70b00bd56be",
+          "ts": "38882ff8c861",
+          "lean": "56dcd883d35e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/benzene_threading_emergence.lean"
+        },
+        "result": "warn",
+        "notes": "Faithful split: the unconditional [3]_q > 0 is proved by positivity, and the selection is an uninstantiated hypothesis class (no sorry). Minor Class C: Phi1_config is a free context field, so the selection class is satisfiable by any constant Phi1 and is not tied to the Markov-trace Φ1 of the braid in H_120(q).",
+        "reviewed_at": "2026-12-11T15:59:18.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The LP dual of the benzene molecular braid in H_120(q) selects the threading link T(2,6)'; 'The weight ... [3]_q = q^2 + 1 + q^{-2}, is positive for every real q ≠ 0; this part is unconditional. The conjecture is the selection itself'. Lean (QOU/Observations/benzene_threading_emergence.lean): benzene_alexander_weight_pos proves 0 < alexander_weight from alexander_weight_def : alexander_weight = q^2 + 1 + (q^2)⁻¹ by positivity; class BenzeneThreadingSelection has threading_minimises : ∀ c, Phi1_config threading ≤ Phi1_config c with no instance; theorem benzene_threading_emergence derives 6 < 12, |D6| = 12, weight ≠ 0 and the Kekulé shadow-price sign. Phi1_config : BenzeneConfig → R is an unconstrained field of BenzeneThreadingEmergenceContext."
       }
     ],
     "proof-rater-strategy-clarity": [

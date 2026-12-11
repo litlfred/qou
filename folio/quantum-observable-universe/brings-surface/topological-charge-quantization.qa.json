@@ -1224,6 +1224,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ba3058c312c9",
+          "ts": "08323ba0b1f5",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "fail",
+        "notes": "Class A (named predicate over free morphisms): def topological_charge_quantization A Φ Res_xi : Prop := Res_xi ≫ Φ = Φ only names a condition on arbitrary morphisms and asserts nothing (it holds at Res_xi = 𝟙); the residue at z = 1, the differential ω, the Frobenius pairing and the Reeb derivation are absent. The label is thm: but the .ts kind is conjecture; either way the Lean neither proves nor states the claim.",
+        "reviewed_at": "2026-12-11T16:04:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: \"The topological charge of the unit particle is quantized ... Res_q(ω, 1) = Φ(Res_ξ(ω)) = 1\", following from non-degeneracy of the Frobenius pairing and periodicity of ξ_q. Sibling topological-charge-quantization.lean: def topological_charge_quantization (A : C) (Φ : A ⟶ 𝟙_ C) (Res_xi : A ⟶ A) : Prop := Res_xi ≫ Φ = Φ in an arbitrary monoidal category; the docstring says \"Named (§3b), not asserted\" and that the Gauss–Bonnet content \"lives in the substrate, not at this abstraction\". No class, hypothesis or theorem asserts the predicate for the QOU data, and Res_xi ≫ Φ = Φ is not the stated equation Φ(Res_ξ(ω)) = 1 (no ω appears)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1420,7 +1439,7 @@
         "reviewed_at": "2026-07-07T14:26:55.005215Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Proof is content-free (self-assuming projection / P -> P).",
-        "evidence": "topological-charge-quantization.lean:180-181 \u2014 Res_xi \u226b \u03a6 = \u03a6 := h_reeb_residue",
+        "evidence": "topological-charge-quantization.lean:180-181 — Res_xi ≫ Φ = Φ := h_reeb_residue",
         "severity": "major"
       },
       {
@@ -1914,7 +1933,7 @@
         "reviewed_at": "2026-08-09T11:32:20.413Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/brings-surface/topological-charge-quantization.md:5: Bonnet theorem \u2014 named result, no citation in block"
+        "evidence": "folio/quantum-observable-universe/brings-surface/topological-charge-quantization.md:5: Bonnet theorem — named result, no citation in block"
       }
     ],
     "voice-agent-speak": [

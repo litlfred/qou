@@ -66,6 +66,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "per-braid-mass-tower.lean:52-80 class field `mass_factorisation : mass W = |trM W| + (level 1 …).sum + mark_z ^ 2 * (level 2 …).sum`, projected by `perBraidMassTower`; md:8 'Σ_{n=0}^{N}' over all jet levels not encoded; field doc 'Markov weight z = 1/(q^{1/2} + q^{-1/2})' (convention C)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "ef13d6608869",
+          "ts": "dc67d619c1e7",
+          "lean": "2383b38606b1"
+        },
+        "result": "fail",
+        "notes": "Class A2 self-assuming projection: perBraidMassTower := c.mass_factorisation, with mass, trM, phiQ, mark_z, the stratification and even Braid (a bare carrier Type) all instance-chosen, so the class is inhabited by defining mass to be the RHS; the sum over jet levels n=0..N and the pair product xi xi' are not encoded.",
+        "reviewed_at": "2026-12-11T16:01:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: m(W) = |tr_M(W)| + sum_{n=0}^{N} (sum_{xi in S_1^(n)} Phi_q(|tr_M(xi)|) + z^2 sum_{(xi,xi') in S_2^(n)} Phi_q(|tr_M(xi xi')|)) for the atomic Hecke word W in H_{3A}(q). Lean class PerBraidMassTower (mass-theory/per-braid-mass-tower.lean) has free fields trM, phiQ, mark_z, product, strat, mass and mass_factorisation (a single-level version, pairs summed as phiQ (|trM xi_pair|) with no product); theorem perBraidMassTower is ':= c.mass_factorisation'. Braid is 'structure Braid where carrier : Type u', not a Hecke element. The .ts status note (2026-11-30) records the self-assuming projection shape."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1342,6 +1342,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d35902d83452",
+          "ts": "4fc289c62e41",
+          "lean": "d85d83140665",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean"
+        },
+        "result": "warn",
+        "notes": "Per-mode scalar core is proved and the narrative tracks it step by step, but the operator-level claims (L² norms over the q-Laplacian, Parseval lift) and the tower=resolvent identification are not in Lean (Class B scope).",
+        "reviewed_at": "2026-12-11T15:53:48.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '‖T(ρ) − ħ_q²Δ_q(ρ)‖_{L²} ≤ ħ_q⁴‖Δ_q²ρ‖_{L²}' plus boundedness and the series dichotomy. Lean: theorem resolventMode_sub_le (x : ℝ) (hx : 0 ≤ x) : |resolventMode x - x| ≤ x ^ 2 (lean/QOU/Transcendental/Observations/BraneTowerResolvent.lean:16), with alternatingTower_hasSum (l.28), plusTower_not_summable (l.43) and resolventMode_lt_one (Core/BraneTowerResolvent.lean:31). These are exactly the per-mode Steps 1-4 of the narrative proof, which says 'it suffices to prove it on one mode'; the Parseval summation over modes and the identification of the tower with the resolvent at s = ħ_q⁻² ('an input, not proved here', Core docstring) are not formalised. No sorry; narrative explains well."
       }
     ],
     "proof-rater-strategy-clarity": [

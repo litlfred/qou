@@ -79,6 +79,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17db1111b735",
+          "ts": "1af596fd5887",
+          "lean": "3278a6694133"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier is three opaque Props with no content; the 'special case' theorems prove only the arithmetic (8-2)/2 = 3 and the 'conditional' theorem ignores its [HiggsAsT28] hypothesis (Class A, free Prop carriers).",
+        "reviewed_at": "2026-12-11T15:55:33.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The Higgs boson is the torus link T(2,8) — the unique genus-3 link on the Bring's surface whose Seifert surface spans all three exceptional divisors simultaneously.' Lean: opaque T28GenusHolds : Prop, opaque T28SpansAllThreeDivisorsHolds : Prop, opaque T28UniquenessHolds : Prop (higgs-t28.lean:31-40) bundled in class HiggsAsT28 (l.45-48), no instance. theorem t28_genus_eq_three : (8 - 2) / 2 = 3 := by decide (l.68) and higgs_three_colors [HiggsAsT28] : (8 - 2) / 2 = 3 (l.73-74) are natural-number arithmetic that mention no link, surface or divisor, though the docstring says it 'closes the t28_genus field'. Nothing in Lean constrains the genus, spanning or uniqueness claims."
       }
     ],
     "proof-statement-integrity": [
@@ -2048,7 +2067,7 @@
         },
         "reviewed_at": "2026-08-15T11:27:20.619Z",
         "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
-        "severity": "'first and only', 'exactly one way', 'unique Higgs candidate' \u2014 mathematical uniqueness claims with stated genus argument",
+        "severity": "'first and only', 'exactly one way', 'unique Higgs candidate' — mathematical uniqueness claims with stated genus argument",
         "evidence": "substantive; uniqueness is the section's content\r"
       }
     ],

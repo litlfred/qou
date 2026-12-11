@@ -2197,6 +2197,25 @@
         "severity": "major",
         "evidence": "Re-review after the electron relabel. The ruling conflict in the previous entry is fixed: the electron row is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure, the trefoil T(2,3) is named only as backup, and muon/tau are explicitly marked as having no three-strand word. The Lean change is comments only: leptonTorusKnotIndex / meson tables are still hard-coded Fin 3 → ℕ data with rfl theorems, so the correspondence remains a definition, not a result. Pre-existing finding, unchanged in substance.",
         "notes": "Advisory (minor): the electron's closure is now the Hopf link while the meson column is a 'Hopf-bound quark pair'; the block should say whether the two Hopf links are the same object or only share the name."
+      },
+      {
+        "field_hash": {
+          "md": "4727263a5dc1",
+          "ts": "627b56b481e2",
+          "lean": "4b0cfaa0b3e3"
+        },
+        "result": "warn",
+        "notes": "Now a definition block; lepton_meson_crossing_match is rfl label arithmetic, and the Hopf-link closure and identifications are unformalised.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: lepton_meson_crossing_match (lepton-meson-torus-knot-dictionary.lean:46) and meson_crossing_is_sum (line 51) check crossing-number arithmetic by computation. The md's Hopf-link closure and lepton/meson torus-knot identifications are not formalised, so the Lean covers only bookkeeping."
       }
     ],
     "proof-rater-strategy-clarity": [

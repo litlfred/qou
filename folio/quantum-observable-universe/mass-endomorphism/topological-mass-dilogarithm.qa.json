@@ -4543,6 +4543,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "46b57ceb7d64",
+          "ts": "6f8f32bf3d13",
+          "lean": "70f9a263fa34",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture (tracked qou-8p6w, qou-3mzf) honestly carried: the open chart evaluation is the class field chart_eval over opaque MI, z, lnq; but negLi2q is DEFINED as the integral, so the .md's second equality ∫ = −Li₂^q(−z) with the series is not formalised despite the name; class D",
+        "reviewed_at": "2026-12-11T16:01:53.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures ‖MI∫_{E_i}(∇_A q, L ∧ F⁺)‖ = ∫_0^{z_i} ln_q(1+t)/t dt = −Li₂^q(−z_i) with Li₂^q(z) = Σ z^n/(n[n]_q). Library theorem tm_dilogarithm_evaluation (lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean:112) proves 'MI i = negLi2q (z i)' from class TmDivisorChartInputs (chart_eval : ∀ i, MI i = ∫ t in 0..z i, lnq (1 + t) / t), with negLi2q w := ∫ t in 0..w, lnq (1 + t) / t; lnq and z are opaque. That is an honest hypothesis encoding of the open first equality (the -proof.md sketch names the same missing step), but the series side −Li₂^q(−z) never appears in Lean: the docstring says the series identity is 'not proved here'."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1577,6 +1577,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8595bd075de4",
+          "ts": "42e0f2a23c7a",
+          "lean": "19ce3ad36b04"
+        },
+        "result": "warn",
+        "notes": "Conjecture encoding is over free numbers (qSeq, convergenceGap, energies, singularDim) not tied to v_q; the md now says the limit is Euler, but the Lean class docstring still says the limit is a weak solution of Navier–Stokes, and the weak-solution clause is unencoded.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: a subsequence q_n -> 1 has v_{q_n} -> v* weakly in L^2, and v* is a weak solution of the Euler equation (Navier--Stokes only for the modified fixed-viscosity family of Step 6). Lean: class QAubinLions (q-aubin-lions.lean:71) takes qSeq, convergenceGap, energyLimit, energyInitial, singularDim as parameters with fields such as singularDim_le_one (line 85); the class docstring (line 56) still says v* is a weak solution of Navier–Stokes, which is drift from the current md. Refutable and honest about not proving, but no field says v* solves any equation."
       }
     ],
     "proof-statement-integrity": [

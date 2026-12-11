@@ -1334,6 +1334,25 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof's computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap)."
+      },
+      {
+        "field_hash": {
+          "md": "6d3b33e0796e",
+          "ts": "22876fc0d869",
+          "lean": "403e725a2ee1"
+        },
+        "result": "warn",
+        "notes": "Now def:. Lean defines Γ_β and t_{1/2} = ln 2/Γ_β with the md's five-factor shape, but |W₂(q)|² and |M_q|² are free positive data, so the proof's closed forms (t₁ = q²(q¹²+q⁸−1)/(q²+1)², the t₂ table, vanishing for one charge type) and the dependence claim are not checked in Lean (Class B).",
+        "reviewed_at": "2026-12-11T15:59:56.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 't_{1/2}(p, A) = ln 2/Γ_β(p, A), Γ_β = |W₂(q)|²·μ₀/(2π³)·[2]_q·|M_q|²·f(Q)', with W₂ = t₁ + c_em t₂ the two-term Lagrangian trace of (σ₁σ₂)⁵; the proof computes t₁ and a table of t₂ by strand colouring. Lean: structure BetaRateData with W2, mu0, M2, fQ and positivity fields (hadron-half-life.lean:177-189), betaRate d r := r.W2 * r.mu0 / (2 * Real.pi ^ 3) * d.q_integer_2 * r.M2 * r.fQ (l.193-194), hadron_half_life d r := Real.log 2 / betaRate d r (l.207-208), with betaRate_pos, hadron_half_life_pos, qSensitivity_eq_logDeriv and qSensitivity_near_48 (l.282) proved. The definition matches; the trace computations that the narrative proof carries have no Lean counterpart, and W2 is never tied to (σ₁σ₂)⁵. No sorry; f(Q) is declared an input."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1287,6 +1287,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: scope-note retitled; 'without proof' reworded as 'as open hypotheses' (same content: the auxiliary properties stay unproved). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The library ref (`gram_weighted_qvalue.lean:137`) is a `def … : Prop` over an opaque context, never asserted. The sibling defines the formula and genuinely proves weights ≥0 and Σ=1. The md's claims (Δ_k>0, boundary neutrons weighted more, G indefinite, interior suppression) are unproved. \"The Q-value for β⁻ decay\" is a physical identification"
+      },
+      {
+        "field_hash": {
+          "md": "c69486f5c0a0",
+          "ts": "417361cfe565",
+          "lean": "86e949501814"
+        },
+        "result": "pass",
+        "notes": "Remark: Lean defines exactly the displayed Q-value, Δ_k, Gram weight and Frobenius norm √|δ·G·δ|, and proves the one property the md asserts as fact (weights are nonnegative and sum to 1); the three properties the md flags as open (Δ_k > 0, boundary weighting, G indefinite) are not claimed in Lean either.",
+        "reviewed_at": "2026-12-11T16:02:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: Q(Z,N) = (Σ_{k<N} w_k^G Δ_k) × N × m_e, Δ_k = ‖G_par‖_1 − ‖G_dau^(k)‖_1, w_k^G = ‖δ_k‖_F / Σ_j ‖δ_j‖_F with ‖δ_k‖_F = √|δ_k·G·δ_k|, 'The weights sum to 1', and a Scope note that Δ_k > 0, boundary favouring and indefiniteness are open. Lean (gram-weighted-qvalue.lean): def gramWeightedQ := (Σ k, gramWeight G deltas k * costs k) * N * m_e; def frobeniusNorm G v := Real.sqrt |Σ_i Σ_j v i * G.entries i j * v j|; theorem gramWeight_sum_one (via Finset.sum_div, div_self) and gramWeight_nonneg; costs are supplied as inputs, consistent with Δ_k being an open-hypothesis quantity."
       }
     ],
     "proof-rater-strategy-clarity": [

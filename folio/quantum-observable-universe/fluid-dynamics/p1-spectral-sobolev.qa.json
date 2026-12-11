@@ -1172,6 +1172,26 @@
         "severity": "major",
         "evidence": "p1_spectral_sobolev.lean:60: (b) is 'ctx.eigenvalue_formula' and (c) 'ctx.sobolev_embedding : Linf_norm ≤ C_S * H1_norm' projected from class fields; q_int is an abstract sequence (not (q^k-q^-k)/(q-q^-1)), its monotonicity assumed. (a) compact resolvent / discrete spectrum not formalised (only monotone μ). Bounds q^(2k-2) ≤ μ_k ≤ ... and the explicit C_q and pi coth pi limit absent. Hypotheses assume the conclusions (b),(c).",
         "notes": "Define q_int k concretely over an ordered field with 1<q, prove nonneg/mono and the two-sided bound (b) honestly; narrow .md (a),(c) to cited/conditional, or drop them from the Lean claim."
+      },
+      {
+        "field_hash": {
+          "md": "c1bd52640cd2",
+          "ts": "27d4df30b454",
+          "lean": "e80624f95636",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/p1_spectral_sobolev.lean"
+        },
+        "result": "warn",
+        "notes": "Now conj:. Eigenvalue formula and Sobolev bound are class fields over a free q_int; only monotonicity of mu is derived; the elementary bounds q^{2k-2} <= mu_k of (b), compact resolvent (a) and C_q convergence are not formalised.",
+        "reviewed_at": "2026-12-11T16:04:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: (a) compact resolvent and discrete spectrum, (b) mu_k = [k]_q^2 with bounds q^{2k-2} <= mu_k <= ... that the md calls elementary and valid for every q > 1, (c) ||v||_inf <= C_q ||v||_{H^1_q}. Lean: theorem p1_spectral_sobolev (p1_spectral_sobolev.lean:60) proves mu k <= mu (k+1) and 0 <= mu 0 from eigenvalue_formula : forall k, mu k = (q_int k)^2 (line 43) with q_int : N -> R a free field (line 34), and restates sobolev_embedding. The elementary bounds that could be proved are absent; the proof file's Rellich/Cauchy-Schwarz argument is not tracked."
       }
     ],
     "proof-statement-integrity": [

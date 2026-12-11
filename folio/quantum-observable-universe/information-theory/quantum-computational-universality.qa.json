@@ -1265,7 +1265,7 @@
           "in_degree": 1,
           "cone_size": 99,
           "depth": 25,
-          "pagerank": 0.000092,
+          "pagerank": 9.2e-05,
           "edge_span_max": 49,
           "edge_span_mean": 20,
           "worst_target": ""
@@ -1298,7 +1298,7 @@
           "in_degree": 1,
           "cone_size": 99,
           "depth": 25,
-          "pagerank": 0.000091,
+          "pagerank": 9.1e-05,
           "edge_span_max": 52,
           "edge_span_mean": 21,
           "worst_target": ""
@@ -2478,6 +2478,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "605b97017f9e",
+          "ts": "3423fb506bd7",
+          "lean": "01b0ae6b798a"
+        },
+        "result": "fail",
+        "notes": "Conjecture encoded via opaque Props in a Prop-valued class; the carriers are not tied to the defined objects, so the encoding is vacuous.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: class QuantumComputationalUniversality : Prop (quantum-computational-universality.lean:81) is stated over opaque Prop constants declared earlier in the file (around line 51). Since those carriers have no definition linked to the braid or Reeb objects of the md, the class does not encode the conjectured universality statement."
       }
     ],
     "proof-statement-integrity": [

@@ -1185,6 +1185,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "lean.ref names a class whose fields assume the vanishing and trivial-case properties; nothing about Hecke-module multiplicities, q-independence (Tits deformation) or the LR tableau rule is formalised. Needs Iwahori-Hecke representation theory and the LR rule, absent from Mathlib; too large for this pass."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "266d984b5656",
+          "lean": "b2c44033d931"
+        },
+        "result": "fail",
+        "notes": "Class A2/B: LRCoefficientHecke has a free coeff with only vanishing and c^mu_{mu,empty}=1 fields; neither the restriction-multiplicity meaning, the q-independence, nor the LR-tableau count (which the module docstring claims is a field) is encoded, and lr_coefficient_hecke_non_negative is Nat.zero_le. Narrative proof is good but proves far more than the Lean states.",
+        "reviewed_at": "2026-12-11T15:58:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: c^lambda_{mu nu} is the multiplicity of V_mu x V_nu in V_lambda restricted to H_{n1}(q) x H_{n2}(q), equals |LR(lambda/mu, nu)|, is a non-negative integer, zero if mu not in lambda or sizes mismatch. Lean class LRCoefficientHecke (mass-theory/lr-coefficient-hecke.lean:63) has coeff : Partition -> Partition -> Partition -> N, zero_of_not_contains, zero_of_size_mismatch, coeff_trivial only; the header lists '3. LR-tableau enumeration formula' as a class field but no such field exists. A coeff that is 1 on (mu,mu,[]) and 0 elsewhere inhabits the class, so it does not pin the LR coefficient. lr_coefficient_hecke_non_negative is ':= Nat.zero_le _'. The narrative proof (semisimplicity, Cramer/Tits deformation to q=1, cited Macdonald LR rule) has no Lean counterpart."
       }
     ],
     "milnor-amalgamated-flow": [

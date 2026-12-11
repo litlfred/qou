@@ -1252,6 +1252,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] **Statement is internally inconsistent.** Item 1 says ρ₃: B₃ → Aut(V^⊗3) is faithful; item 2 says its image is Dic₃, order 12. B₃ is infinite, so a faithful image cannot be finite. Counterexample to item 2 in a Descartes universe (real q > 1): ρ₃(σ₁) has eigenvalue q with \\ | q\\ | ≠1, so it has infinite order and the image is infinite. \"Image in SU(2)\" of an 8-dim rep is not defined. Lean (`QOU/Archimedean/archimedean_braid_structure.lean:49`) takes `himg : G ≃* Dic3` as a hypothesis and concludes `card G = 12`: a transport of cardinality, with the braid group, ρ₃, faithfulness and item 3 absent. prf: \"faithfulness follows from distinct eigenvalues q, −q⁻¹\" is a non-sequitur (distinct eigenvalues of one generator say nothing about the kernel). Item 3: the setwise stabiliser in S₅ of a pair of coordinates is S₂×S₃ (order 12), not S₃."
+      },
+      {
+        "field_hash": {
+          "md": "05c6e69a8d5f",
+          "ts": "733ff1fda1ef",
+          "lean": "6eb7fe27da20"
+        },
+        "result": "pass",
+        "notes": "Equivalent, sorry-free: descartes_braid_structure_faithful bundles the Hecke/braid relations of the U_q(sl2) R-matrix, injectivity of the Burau-based ρ_3 under any injective specialisation of Z[t,t⁻¹] (item 1, the narrative Magnus–Peluso / Δ⁴ argument), |Dic_3| = 12 with braid relation and generation (item 2), Dic_3 ↠ S_3 and three distinct S_5-conjugate colour embeddings (item 3). Minor Class D: Lean σ₂ = xa 2 (βα²) vs .md α²β, and ψ into SU(2) is modelled by abstract QuaternionGroup 3.",
+        "reviewed_at": "2026-12-11T16:02:40.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: (1) ρ_3 : B_3 → Aut(V^⊗3) faithful for transcendental q; (2) σ1 ↦ β, σ2 ↦ α²β gives ψ : B_3 → SU(2) with image Dic_3 of order 12, not faithful; (3) B_3 → Dic_3 ↠ S_3 surjective, composed with conjugate copies S_3 ↪ S_5. Sibling descartes-braid-structure.lean:405, theorem descartes_braid_structure_faithful (hq : q * qinv = 1) proves the conjunction of descartes_braid_structure (Ř braid relation, Fintype.card Dic3 = 12, dic3 braid relation, Subgroup.closure {σ1, σ2} = ⊤, Function.Surjective dic3ToS3, colourSectorHom injective and pairwise distinct), rCheckOp = BurauB3.rck, Function.Injective (rho3 tL), and injectivity of rho3 qU for every injective φ : Z[T,T⁻¹] → S with T ↦ q⁻². The narrative proof (descartes-braid-structure-proof.md) explains the same route: Burau summand at t = q⁻², kernel of the t = −1 specialisation ⟨Δ⁴⟩, Δ² ↦ t³I, plus the q^{e(b)} twist on V_{3/2}."
       }
     ],
     "proof-rater-strategy-clarity": [

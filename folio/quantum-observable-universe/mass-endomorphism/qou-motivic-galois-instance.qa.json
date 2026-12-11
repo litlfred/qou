@@ -75,6 +75,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b4961d950cbf",
+          "ts": "9630e3f1521a",
+          "lean": "e01562869904"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly encoded as a conditional class in the sibling .lean (no fake instance; trivial-substrate witness is a def), but habiro_terms are free (not tied to tr_M(T_w)), and the .md/.ts say 'There is no Lean formalization' with no lean ref, contradicting the sibling; drift class D",
+        "reviewed_at": "2026-12-11T16:00:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that Frob_p = f(u)|_{u=ζ_{2p}} cohere into one M̂-valued Frobenius character, and its Status says 'No construction of this instance is available'; the .ts has no lean field and its status note says the co-located .lean was deleted. Yet sibling qou-motivic-galois-instance.lean exists: class HabiroMotivicCoherenceHypothesis (line 88) carries habiro_terms, frob_lift and frob_lift_spec as fields, qouMotivicGaloisCharacterOfCoherence (line 115) builds a MotivicGaloisCharacter from it, and habiroMotivicCoherenceTrivialWitness (line 166) inhabits it over (ℤ, ℤ, trivialTarget) with habiro_terms p m := if m = 0 then p else 0. That is an honest conditional encoding, but the terms are not the Habiro expansion of the Markov trace, and the block's metadata disowns the file."
       }
     ],
     "proof-statement-integrity": [

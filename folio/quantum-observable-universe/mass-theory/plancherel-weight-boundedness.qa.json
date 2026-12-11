@@ -1309,6 +1309,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d80bbd3dcbb2",
+          "ts": "d218b549c5df",
+          "lean": "01603508d5bd",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/PlancherelWeightBoundedness.lean"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn Geck-Pfeiffer) whose Lean takes normalisation as a structure field over an arbitrary weight function, never (dim V_lambda)^2/n!; only the [0,1] bound and the weighted-sum bound are derived (Class C: weights not pinned). Narrative and .ts caveat are honest about this.",
+        "reviewed_at": "2026-12-11T16:02:41.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for semisimple H_n(R,q), w_lambda(1) = (dim V_lambda)^2/n! lie in [0,1] and sum to 1 in Q. Lean plancherel_weight_boundedness (lean/HeckeTemperleyLieb/PlancherelWeightBoundedness.lean:108) takes P : PlancherelDistribution R with fields partitions, weight : List N -> R, weight_nonneg, weight_sum_one, and returns weight_nonneg, weight_le_one (proved by Finset.single_le_sum) and weight_sum_one. Nothing ties weight to dim V_lambda or n!, so the identity sum (dim V_lambda)^2 = n! is assumed via the field rather than stated with a cited sorry; the .ts caveat (2026-11-29) says exactly this. The narrative proof's 'each summand is bounded by the total' matches weight_le_one."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1198,6 +1198,25 @@
         "severity": "minor",
         "evidence": "One sentence still claims more than is proved. wedderburn-mass-formula.md, last paragraph: 'The three blocks read here are the extremal ones, labelled by (n), (n-1,1) and (1^n).' The readouts are Phi_2, Phi_3 (the two one-dimensional characters (n), (1^n), via det/trace of M_i) and Phi_1, which the statement itself calls the Markov-trace readout; nothing in the statement, the proof or the Lean (three_invariant_readouts, phi1_eq, phi2_eq, phi2_add_phi3) reads the (n-1,1) block. The PR body says this exact claim ('Phi_1 <-> the standard (n-1,1) block') was dropped as unprovable, so the sentence reintroduces it. Everything else agrees: items 1-3 = transfer_mul/transfer_chain, epsSym_mul/epsAlt_mul, det_transfer/trace_transfer, markov_readout, bundled in three_invariant_readouts; log readouts = phi1_eq, phi2_eq, phi2_add_phi3 (any L additive on products of nonzero elements, e.g. ln|.| at R = R); weights = qInt3_mul_h, hecke_sq, weights_relation; n >= 4 partitions = extra_partitions_of_four_le, the block correspondence cited (Geck-Pfeiffer). Fix: e.g. 'The blocks read here are the two one-dimensional extremal blocks (n) and (1^n), through Phi_2 and Phi_3, together with the Markov readout Phi_1; for n = 3 the extremal blocks (3), (2,1), (1^3) are all the blocks ...'. Compiled standalone (lean, LEAN_NUM_THREADS=1): exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
         "notes": "Independent reviewer (did not author). Narrative proof Steps 1-7 explain the mechanism and pass the exposition bar; only the one statement sentence fails."
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea"
+        },
+        "result": "pass",
+        "notes": "Lean proves items 1-3 over any commutative ring with q a unit, the log readouts for any multiplicative-to-additive L, the weight relation and the n≥4 partition facts; the -proof.md explains the same seven steps and cites each Lean lemma as the formal check. Block-partition correspondence is cited (Geck-Pfeiffer).",
+        "reviewed_at": "2026-12-11T15:56:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement items 1-3: T multiplicative, det M_i = λ^sym λ^alt, tr M_i = λ^sym + λ^alt, τ_z(X_(i)) = z(M_i)_12 + (M_i)_22; plus Φ2 ± Φ3 identities and 2β3 + β2 + 6 = 0. Lean: theorem three_invariant_readouts (wedderburn-mass-formula.lean:227) bundles chainMat = transfer (chainAt), det = epsSym*epsAlt, trace = epsSym+epsAlt and markov = z*M01 + M11; phi2_add_phi3, weights_relation, hecke_sq and extra_partitions_of_four_le prove the rest, all without sorry. The proof narrative opens with the mechanism (chains stay in the 2-dim algebra A, whose two characters diagonalise multiplication) and walks Steps 1-7 matching these lemmas."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1491,6 +1491,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c88775827f25",
+          "ts": "3ea0ac90ccfb",
+          "lean": "708a06f3b586",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean"
+        },
+        "result": "fail",
+        "notes": "Stub weakening: the lean.ref theorem spectral_sum_finite proves (Finset.univ : Finset (Fin S.levelBound)).card = S.levelBound by simp, i.e. a finite type has its cardinality; the claim that residues vanish for l >= l(K,q_0) is not stated (its own docstring: 'the conjectural part and is not formalised here'). The .md also leans on an 'Empirical witness' truncation at l = 6. Class A.",
+        "reviewed_at": "2026-12-11T16:03:21.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '∀ l >= N: Res_{q->zeta_l}[Phi_q · tr_{M,l}(T_w)] = 0' with N = l(K, q_0). Lean QOU/BraidsAndKnots/GBResidueSpectralSum.lean:135 theorem spectral_sum_finite (S : GBResidueSpectralSum R) : (Finset.univ : Finset (Fin S.levelBound)).card = S.levelBound := by simp; the docstring states the substantive claim 'is the conjectural part and is not formalised here'."
       }
     ],
     "proof-statement-integrity": [

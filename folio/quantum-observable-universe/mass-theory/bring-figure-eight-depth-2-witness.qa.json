@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2a3bd197917f",
+          "ts": "2fe12c0b7a56",
+          "lean": "e646123a84e6",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringFigureEightDepth2Witness.lean"
+        },
+        "result": "warn",
+        "notes": "Conjecture honestly stated as a Prop class with no instance (old axiom removed), but its two sides are caller-supplied reals: 'identifies : figureEightVolume = grouplikeStd' never defines Vol(4₁) or std(2 Im Li₂^q(e^{iπ/3})), so the claim is carried in shape only; ts validation 'stub'; free-carrier class C",
+        "reviewed_at": "2026-12-11T16:06:39.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures Vol(S³∖4₁) = std(2 Im Li₂^q(e^{iπ/3})) = 2 Cl₂(π/3). The ref class BringFigureEightDepth2Witness (figureEightVolume grouplikeStd : ℝ) : Prop (lean/BraidKnotOctonion/BringFigureEightDepth2Witness.lean:103) has the single field 'identifies : figureEightVolume = grouplikeStd'; evaluates_to (line 131) composes it with a hypothesis hClosedForm; nonempty_of_eq / not_of_ne (147, 154) show it holds exactly when the two numbers are equal. No q-polylogarithm, standard part or hyperbolic volume is defined, and the 50-digit check stays in the witness, as the docstring says. Honest, not faked, but not a statement about the named objects."
       }
     ],
     "proof-statement-integrity": [
@@ -1125,7 +1145,7 @@
         "reviewed_at": "2026-08-09T16:53:02.544Z",
         "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/mass-theory/bring-figure-eight-depth-2-witness.md:1 \u2014 detected regime [root-of-unity] is disjoint from chapter 'mass-theory' expected [fixed-q0, generic-R, na, real-gt-1, real-positive, symbolic]"
+        "evidence": "folio/quantum-observable-universe/mass-theory/bring-figure-eight-depth-2-witness.md:1 — detected regime [root-of-unity] is disjoint from chapter 'mass-theory' expected [fixed-q0, generic-R, na, real-gt-1, real-positive, symbolic]"
       }
     ],
     "proof-no-bare-sorries": [
@@ -1634,7 +1654,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: nothing branch-local survives \u2014 \"A SnapPy-precision sanity check via independent Clausen-series partial sum\" is an ordinary numerical cross-check, and \"the keystone\" resolves to `conj:gb-depth-period-correspondence`, linked earlier in the same block.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: nothing branch-local survives — \"A SnapPy-precision sanity check via independent Clausen-series partial sum\" is an ordinary numerical cross-check, and \"the keystone\" resolves to `conj:gb-depth-period-correspondence`, linked earlier in the same block.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -1805,7 +1825,7 @@
         "reviewed_at": "2026-08-15T10:31:00.547Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "6 stylistic spaced dashes in 331 words (1.81/100w) \u2014 restructure into sentences"
+        "evidence": "6 stylistic spaced dashes in 331 words (1.81/100w) — restructure into sentences"
       },
       {
         "field_hash": {
@@ -2052,7 +2072,7 @@
         "reviewed_at": "2026-08-15T10:31:00.547Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "2 sentence(s) over 60 words \u2014 written for the eye, not the ear; split"
+        "evidence": "2 sentence(s) over 60 words — written for the eye, not the ear; split"
       },
       {
         "field_hash": {

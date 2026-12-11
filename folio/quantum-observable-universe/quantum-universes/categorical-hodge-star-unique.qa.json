@@ -1241,6 +1241,25 @@
         "severity": "major",
         "evidence": "Lean `CategoricalHodgeStar.unique`: two `CatHodgeInvolution X` with equal `star` field are equal (structure extensionality). The defining identity α∧⋆β = ∫(α*·β)vol never appears. Narrative is the standard representability argument, but it needs non-degeneracy of the wedge pairing Ω^k⊗Ω^{n−k}→𝟙, which is neither a QU axiom nor a hypothesis of the statement",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "016a041e3a20",
+          "ts": "159c65bc3364",
+          "lean": "41d3cfb9fe51"
+        },
+        "result": "warn",
+        "notes": "Lean unique_of_nondegenerate (module model) and the narrative proof run the same argument, but class C: both rely on non-degeneracy of the wedge pairing (hypothesis h_eps), which the .md statement does not state as a hypothesis ('Given a fixed Frobenius form and volume form, star is uniquely determined'); also module model vs general C (class B), and the .ts caveat still describes the ext lemma CategoricalHodgeStar.unique (stale).",
+        "reviewed_at": "2026-12-11T15:59:15.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'Given a fixed Frobenius form int_A and volume form vol, the categorical Hodge star is uniquely determined ... Any other involution star' satisfying alpha wedge star' beta = int_A(alpha^* . beta) vol coincides with star.' categorical-hodge-star-unique.lean:67-77: 'theorem CategoricalHodgeStar.unique_of_nondegenerate {R X Y} [CommRing R] ... (eps : X ->_l[R] Y ->_l[R] R) (h_eps : forall y : Y, (forall alpha, eps alpha y = 0) -> y = 0) (g ...) (star1 star2 : X ->_l[R] Y) (h1 : forall alpha beta, eps alpha (star1 beta) = g alpha beta) (h2 : ...) : star1 = star2' by ext and h_eps on the difference. The proof block says 'By non-degeneracy of the wedge pairing ... star beta is uniquely determined', the same step, but non-degeneracy is absent from the statement. The .ts caveat refers to 'CategoricalHodgeStar.unique proves that two Hodge involutions with the same star morphism are equal', not the lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [

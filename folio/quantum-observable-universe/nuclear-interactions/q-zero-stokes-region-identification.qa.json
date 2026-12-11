@@ -60,6 +60,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2f4d261a00c6",
+          "ts": "6bfd45f0a3aa",
+          "lean": "9c0744a8466d"
+        },
+        "result": "fail",
+        "notes": "Vacuous encoding: traceInvariant is a free field, so fun _ => q_0 inhabits the class for any q_0; the Stokes-region side (a) and the AJ duality are not encoded",
+        "reviewed_at": "2026-12-11T16:07:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class QZeroStokesIdentification (q-zero-stokes-region-identification.lean:140) has free fields q_0 : R and traceInvariant : MPD.Rep → R with identification_witness : q_0 = traceInvariant MPD.rho_DF. Setting traceInvariant := fun _ => q_0 satisfies it, as the 2026-11-28 audit note in the .ts records ('VACUOUS-LEAN'). theorem q_0_well_defined (:178) just rewrites with the two witnesses. The md's analytic Stokes-transition claim (a) and the Hom-side claim (b) do not appear in the Lean."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1869,7 +1888,7 @@
         "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
         "severity": "minor",
         "evidence": "'(b) **Algebraic / Hom-functor side**: $q_0$ is the image under the archimedean realisation of a specific $\\underline{\\mathrm{Hom}}_{\\mathbf{C}}$-evaluation in the framework's brane-tower category $\\mathbf{C}$ over $\\mathbb{Z}[q, q^{\\pm 1}]$.'",
-        "notes": "Six chained prepositional phrases with the operative noun ('evaluation') buried in the fourth. Math-adjacent so flagged. Minor also: 'Mostow-Prasad', 'Iwahori-Hecke' and 'Knizhnik-Zamolodchikov' use hyphens where the chapter elsewhere uses en-dashes for multi-author names (Gr\u00f6bner--Shirshov, Wedderburn--Artin, Markov--Jones)."
+        "notes": "Six chained prepositional phrases with the operative noun ('evaluation') buried in the fourth. Math-adjacent so flagged. Minor also: 'Mostow-Prasad', 'Iwahori-Hecke' and 'Knizhnik-Zamolodchikov' use hyphens where the chapter elsewhere uses en-dashes for multi-author names (Gröbner--Shirshov, Wedderburn--Artin, Markov--Jones)."
       }
     ],
     "wall-base-ring-minimal": [

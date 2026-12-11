@@ -1178,6 +1178,25 @@
         "reviewed_at": "2026-12-07T18:30:15.000Z",
         "reviewed_sha": "c98c400a17d1f4e480c305c266a164ff3bfc04dd",
         "evidence": "confinement-local-constancy.lean: ConfinementLocalConstancy (u comp : ι → ℝ → ℝ) (Q open) (hu, hc continuous on Q) (q ∈ Q) (hB : q ∉ phaseBoundaryCont u Q) (hZ : q ∉ blockZeroSet comp Q) : ∃ U open, q ∈ U ∧ ∀ q' ∈ U, levelAt u comp q' = levelAt u comp q; proof follows Steps 1-3 (energy order, carriers, confinementLevel_congr); local constancy is derived, not assumed."
+      },
+      {
+        "field_hash": {
+          "md": "01db85c9b2d7",
+          "ts": "d6049a733de9",
+          "lean": "240cca73e21c"
+        },
+        "result": "pass",
+        "notes": "Equivalent at the level of the argument, sorry-free: ConfinementLocalConstancy proves that levelAt u comp is constant on an open U ∋ q for q ∈ Q ∖ (phaseBoundaryCont ∪ blockZeroSet), with shadow prices and block-component sizes as functions continuous on open Q; the narrative Steps 1-3 (energy order, carrying blocks, least level) are exactly the Lean steps hle/hpos, hcar, confinementLevel_congr. Hecke data enters abstractly through u and comp, as the statement hypotheses allow.",
+        "reviewed_at": "2026-12-11T16:04:59.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: on open Q where H_n(q) is semisimple and e_λ(q), shadow prices have no poles, ℓ(K, q) is locally constant on Q ∖ (B ∪ Z_K), Z_K being zeros of non-identically-zero block components e_λ(q)T_w. Sibling confinement-local-constancy.lean: theorem ConfinementLocalConstancy (u comp : ι → ℝ → ℝ) (Q) (hQ : IsOpen Q) (hu, hc : ContinuousOn on Q) (q ∈ Q) (hB : q ∉ phaseBoundaryCont u Q) (hZ : q ∉ blockZeroSet comp Q) : ∃ U open, q ∈ U ∧ ∀ q′ ∈ U, levelAt u comp q′ = levelAt u comp q; levelAt is confinementLevel (|u l q|) (carriers comp q), the count of distinct nonzero energies up to the largest carrying block. The narrative proof (confinement-local-constancy-proof.md) explains the same three steps (order persistence by continuity off B, carrier persistence off Z_K, least level depends only on these), matching eventually_zero_iff, the hle/hpos/hcar filters and confinementLevel_congr."
       }
     ],
     "proof-statement-integrity": [

@@ -1318,6 +1318,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "106703164ca5",
+          "ts": "93c479942284",
+          "lean": "f3c1dc58083b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/DoubleMagicDeltaI.lean"
+        },
+        "result": "fail",
+        "notes": "Conjecture carrier DeltaIBoundConjecture holds its predicate IsLRCompatible as Prop data, so it is inhabited trivially by IsLRCompatible := (|Δi| ≤ 1); the LR-fusion content is absent (Class A, free Prop carrier). The proved part is a finite check over a hard-coded empirical isotope list.",
+        "reviewed_at": "2026-12-11T15:54:57.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'every empirically observed doubly-magic isotope has Δi ∈ {0, 1}. No isotope with Δi ≥ 2 is doubly-magic', with the categorical mechanism via LR-fusion compatibility of Bring shells. Lean: class DeltaIBoundConjecture with field IsLRCompatible : ℕ → ℕ → Prop and compatible_iff_deltaI_le_one : ... (IsLRCompatible iZ iN ↔ |((iN : ℤ) - iZ)| ≤ 1) (lean/QOU/Confinement/DoubleMagicDeltaI.lean:98-105); since the predicate is a field, setting it to the right-hand side satisfies the iff by Iff.rfl, so the carrier says nothing about LR fusion. The proved theorems empirical_deltaI_le_one (l.73) and empirical_deltaI_in_zero_one (l.82) are fin_cases/decide checks over the hard-coded list empiricalDoubleMagicIsotopes (l.55), i.e. observed data inside Lean. Also the .ts ref names namespace QOU.Interactions.DoubleMagicDeltaI while the file lives at QOU/Confinement/."
       }
     ],
     "proof-statement-integrity": [

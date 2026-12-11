@@ -981,6 +981,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b0a6f4d7a5a1",
+          "ts": "de6d00f383ab",
+          "lean": "104580bc19bb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/DiophantineBirthday.lean"
+        },
+        "result": "warn",
+        "notes": "Honest but partial (Class B): class DiophantineBirthday encodes only part 1 (algebraic ⇒ O(log n)) and takes the trajectory as a free parameter; the .md's b_α (min-birthday best approximant) is not defined in Lean, so the class is satisfied by the zero trajectory; parts 2-4 are not stated.",
+        "reviewed_at": "2026-12-11T15:57:35.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md defines b_α(n) := minimum birthday of p/q with q ≤ n and |α − p/q| minimal, and conjectures (1) algebraic ⇒ b_α(n) = O(log n), (2) transcendental depth, (3) Roth threshold, (4) convergent birthday = Σ b(a_j). lean/QOU/Observations/DiophantineBirthday.lean:38, class DiophantineBirthday (trajectory : ℝ → ℕ → ℕ) with algebraic_logarithmic : ∀ α, IsAlgebraic ℚ α → ∃ C > 0, ∀ n ≥ 1, trajectory α n ≤ C · log₂ n + C — a faithful statement of part 1 once trajectory := b_α, but b_α is never defined, and nonempty_of_const_zero shows the zero trajectory satisfies it. transcendental_of_not_logarithmic is an honest derived consequence; no fake proof."
       }
     ],
     "proof-statement-integrity": [

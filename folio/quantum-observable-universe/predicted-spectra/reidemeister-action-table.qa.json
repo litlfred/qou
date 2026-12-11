@@ -1244,6 +1244,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Library ref `QOU/Archimedean/reidemeister_action_table.lean:164` returns seven `claim_*` fields of `ReidemeisterActionTableContext` (self-assuming). The sibling `.lean:107` (different) proves T² − T·(q−q⁻¹) = 1 from the hypothesis T² = (q−q⁻¹)T + 1 (tautology), and encodes the table's preserved/changes columns as `def … : Prop` by cases (`True`/`False` carriers, claimed values as definitions). Table content has errors I checked: the Markov II row says tr × z for β ↦ βσₙ^{±1}, but tr(xσₙ⁻¹) = tr(x(σₙ − h)) = (z−h)·tr(x), and under convention D z − h = 1/(q(q²+1)) ≠ z; the R1 row and the Markov II row carry the same algebra (σᵢ ↦ σᵢσₙ) yet opposite Vol entries (\"changes\" vs \"preserved\"), and R1 cannot change a knot invariant such as volume; the \"R2 (q-deformed)\" row is the Hecke quadratic relation, which is a skein relation, not an isotopy move. Gauge weight q⁻¹ for a negative crossing (md:13) conflicts with ε ∈ {q, −q⁻¹} in `prop:antiparticle-crossing-reversal`"
+      },
+      {
+        "field_hash": {
+          "md": "e67cd435246c",
+          "ts": "3021cd109ce6",
+          "lean": "fbccd8d3511e"
+        },
+        "result": "fail",
+        "notes": "Lean's preservesVolume/preservesTrace are True/False by fiat (r3_preserves_volume := trivial) and contradict the md table (R1 and the Hecke relation); the headline theorem is a ring rearrangement of its hypothesis; the docstring's 'R2 is the ONLY relation changing the gauge sector' conflicts with the md's R1/Markov II gauge entries; ts ref namespace QOU.MassTheory vs declared QOU.Archimedean (Class A + D).",
+        "reviewed_at": "2026-12-11T16:00:58.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement (table and 'Why the volume and trace columns hold'): R1 'preserved' volume and '×z±' trace; the Hecke relation 'leaves the Markov trace unchanged because both sides are the same algebra element'. Lean: def BraidMove.preservesVolume sets .R1_selfTwist => False and def BraidMove.preservesTrace sets .R2_qDeformed => False (reidemeister-action-table.lean:61-81), both contradicting the md; r3_preserves_volume ... := by exact trivial (l.129-130) unfolds a True-by-definition. theorem reidemeister_action_table (T) (h_hecke : T ^ 2 = (q_param - q_inv_param) * T + 1) : T ^ 2 - T * (q_param - q_inv_param) = 1 := by rw [h_hecke]; ring (l.111-117) restates the hypothesis. No link volume, Ocneanu trace or z± appears, and the decls sit in namespace QOU.Archimedean (l.32)."
       }
     ],
     "proof-rater-strategy-clarity": [

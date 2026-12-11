@@ -1324,6 +1324,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "qbeta-z-recursion-to-ck-recursion-bridge.lean:62-71",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "2920bb0342c8",
+          "ts": "8769d817b7ed",
+          "lean": "1ef8dc1e09ed"
+        },
+        "result": "pass",
+        "notes": "Statement is explicitly conditional on a ZRecursionCoeffs instance, and the Lean proves exactly that forward form by dividing the class's 3-term recursion by 4(n+1) (field_simp; linarith), as the narrative proof says. The structural-comparison prose is correctly marked as not claimed.",
+        "reviewed_at": "2026-12-11T16:04:32.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for any ZRecursionCoeffs instance and n >= 1, a_{n+1} = -(3n/(2(n+1))) a_n - ((2n-1)/(4(n+1))) a_{n-1}. Lean z_recursion_forward_form (mass-theory/qbeta-z-recursion-to-ck-recursion-bridge.lean:62) states w.a (n+1) = z_recursion_kernel n 0 * w.a n + z_recursion_kernel n 1 * w.a (n-1) with z_recursion_kernel n 0 = -(3n)/(2(n+1)), z_recursion_kernel n 1 = -(2n-1)/(4(n+1)), proved from w.recursion n hn by field_simp [hn1]; linarith. The proof .md: 'Algebraic rearrangement of the 3-term recursion 4(n+1) a_{n+1} + 6n a_n + (2n-1) a_{n-1} = 0 ... dividing through by 4(n+1)', and lists the c_k bridge as pending claims, not results."
       }
     ],
     "proof-rater-strategy-clarity": [

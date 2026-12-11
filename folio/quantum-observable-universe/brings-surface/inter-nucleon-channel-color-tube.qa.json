@@ -60,6 +60,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e49ecc4f56b0",
+          "ts": "f70b11731976",
+          "lean": "788dcfd7cd0e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (free carrier, satisfiable by the projection it refines): class InterNucleonChannelColorTube only asks for nonnegative weights summing to 1 per flavor pair; the conjectured canonical W from the S_5/SO(3) fiber action, and that the refined generator is the canonical channel assignment, are not stated, and uniformColorTubeData (W = 1/9) satisfies the class.",
+        "reviewed_at": "2026-12-11T16:02:10.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that the canonical inter-nucleon Hecke generator is σ^(F1,F2) = Σ_{c1,c2} W_{c1c2}(F1,F2) σ^{ε(c1,c2,F1,F2)} with W \"the canonical color-sheet pair weight from the S_5/SO(3) fiber action\", the uniform W = 1/9 being only the flavor-only projection. lean/QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean:147, class InterNucleonChannelColorTube [BringFiberAction] { weight : ColorSheet → ColorSheet → NucleonColorContent → NucleonColorContent → ℚ; weight_nonneg; weight_normalized : Σ over colorPairs = 1 }; nothing ties weight to the fiber action or to a Hecke generator, and noncomputable def uniformColorTubeData builds the class from uniformWeight = 1/9. The chirality sign ε (chiralitySign) is correctly defined as the .md rule, but the conjectural content is not in the type."
       }
     ],
     "milnor-amalgamated-flow": [

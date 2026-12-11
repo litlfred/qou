@@ -1233,6 +1233,25 @@
         "severity": "minor",
         "evidence": "pawlowski-leitner-inner-product.lean:52-53: theorem pawLei_pos_def ... (hT : ∀ a b, (T a)ᴴ * T b = if a = b then 1 else 0) — orthogonality of T_λ is a hypothesis, not derived; md item 2 asserts it for the Gelfand-Tsetlin basis.",
         "notes": "Part 1 (positive-definite Hermitian form) matches QOU.PawLeiInnerProduct.pawLei_pos_def conjuncts 1-2 (pl_conj, pl_nonneg, pl_eq_zero_iff on all matrices, hence on intertwiners). Part 2 is only conditional: pl_gt assumes hT (T_a† T_b = δ·1), which is the Schur/isometric-inclusion content of the narrative; the GT maps themselves (spin paths, SU(2)-equivariance) are not constructed. Proposed fix: either restate item 2 as 'any family of isometric intertwiners with orthogonal images has Gram matrix δ(2j+1)' or formalise T_λ and derive hT; the proof narrative already says so in its last paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "aa71005ea501",
+          "ts": "329145ab64cf",
+          "lean": "30720c62e044"
+        },
+        "result": "pass",
+        "notes": "Lean pawLei_pos_def proves conjugate symmetry, positive definiteness and the delta*(2j+1) Gram matrix over a commutative star-ordered ring without zero divisors, matching items 1-2 and the ring generality; narrative proof explains the string-diagram-to-matrix-trace reduction and each step. The categorical-trace = matrix-trace identification is narrative-only (stated as the reduction), acceptable.",
+        "reviewed_at": "2026-12-11T15:54:56.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md claims <.,.>_PL is conjugate-symmetric and positive-definite on all linear maps V_j -> V_{1/2}^{(x)n}, and for isometries with T_lambda^dagger T_mu = delta id, <T_lambda,T_mu> = delta (2j+1), 'verbatim with C replaced by any commutative star-ordered ring without zero divisors'. pawlowski-leitner-inner-product.lean:47-53 proves 'theorem pawLei_pos_def ... (hT : forall a b, (T a)^H * T b = if a = b then 1 else 0) : (forall phi psi, star (pl phi psi) = pl psi phi) and (forall phi, 0 <= pl phi phi and (pl phi phi = 0 <-> phi = 0)) and (forall a b, pl (T a) (T b) = if a = b then (Fintype.card m : R) else 0)' with [StarOrderedRing R] [NoZeroDivisors R], pl phi psi := (phi^H * psi).trace. The prf narrative walks the same steps (conjTranspose of a product, sum of star x * x, trace of identity = dim V_j); the GT-basis Remark is explicitly outside the proved statement, matching the .ts caveat."
       }
     ],
     "proof-statement-integrity": [

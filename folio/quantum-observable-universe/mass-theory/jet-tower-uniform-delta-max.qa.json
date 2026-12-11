@@ -966,6 +966,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a4c63ad4b9d",
+          "ts": "d866cf0dc956",
+          "lean": "cb0435ceb600"
+        },
+        "result": "fail",
+        "notes": "Class A2: the class takes delta : N -> R as a free field, so delta = 0, delta_max = 0 inhabits it (the retired 'canonical' instance did exactly that); Delta^(n)(rho) is never tied to the tower. Audit M2: VACUOUS-LEAN.",
+        "reviewed_at": "2026-12-11T15:55:24.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: for every confined vortex rho there is a finite Delta_max(rho) with |Delta^(n)(rho)| <= Delta_max(rho) for all n >= 1. Lean class JetTowerUniformDeltaMax (mass-theory/jet-tower-uniform-delta-max.lean:38) has fields delta : N -> R, delta_max : R, delta_max_nonneg, uniform_bound : forall n, 1 <= n -> |delta n| <= delta_max, with rho a phantom type parameter. Removing the instance does not fix the encoding: any instance chooses delta, so the class is satisfiable by delta = 0. geometric_tail_bound_abstract only rewraps delta_max; the .ts records audit M2 verdict VACUOUS-LEAN."
       }
     ],
     "milnor-amalgamated-flow": [

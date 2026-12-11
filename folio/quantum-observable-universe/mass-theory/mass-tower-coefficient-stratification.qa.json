@@ -83,6 +83,25 @@
         "reviewed_at": "2026-11-21T08:15:56.465Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two sentences rephrased. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: mass-tower-coefficient-stratification.lean:61-64 `theorem mass_tower_coefficient_stratification (term : MassTowerTerm) : stratumDepth term ≤ 4 := by cases term <;> decide`; docstring 'The full narrative claim … is not formalised here'"
+      },
+      {
+        "field_hash": {
+          "md": "9c7524623de9",
+          "ts": "91fbc0891536",
+          "lean": "dfb1399cb251"
+        },
+        "result": "fail",
+        "notes": "Class A stub-weakening: the ref'd theorem proves only that a hand-written lookup table stratumDepth takes values <= 4 (cases; decide), while the block conjectures each alpha_k is a Plancherel-weighted projection onto Lambda_k; the conditioning conjecture is not a hypothesis. Lean docstring still calls it prop:.",
+        "reviewed_at": "2026-12-11T15:59:46.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: under conj:unified-curvature-rank-mass-formula, every prefactor alpha_k is the Plancherel-weighted projection onto a curvature-rank stratum Lambda_k, with sum w_lambda(1) <= 1. Lean theorem mass_tower_coefficient_stratification (mass-theory/mass-tower-coefficient-stratification.lean) is '(term : MassTowerTerm) : stratumDepth term <= 4 := by cases term <;> decide', where stratumDepth is a def assigning 0..4 by hand; its own docstring says the claim 'that each prefactor equals the Plancherel-weighted Frobenius integral ... is not formalised here'. The .ts caveat (2026-11-29) concurs. Nothing of the conjecture is stated, so the Lean neither proves nor honestly encodes it."
       }
     ],
     "milnor-amalgamated-flow": [

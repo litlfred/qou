@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4b6045093b82",
+          "ts": "847f0f7225f6",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "Class A (opaque carrier): class InfinitesimalObservability asks ∃ SQ : K with an opaque scalar QOU_ObservabilityNorm SQ ≠ 0 and infinitesimal; no Hom(1, Ad(A)) No-module, no generator ξ, no lifting over an archimedean QOU, no HH¹ construction is stated.",
+        "reviewed_at": "2026-12-11T15:57:50.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: ε-relaxed observability dim_No Hom(1, Ad(A)) ≤ ε, standard-part recovery St(ξ) = 0, and the open lifting question 'given an archimedean QOU with strict observability, does a surreal QOU exist above it with a non-trivial ξ?'. lean/QOU/Observations/Conjectures.lean:147, class InfinitesimalObservability { exists_nontrivial_observability : ∃ SQ : QOU_Surreal K, QOU_ObservabilityNorm SQ ≠ 0 ∧ IsInfinitesimal (QOU_ObservabilityNorm SQ) }, where QOU_Surreal K := K and QOU_ObservabilityNorm is an opaque K → K. Nothing about A, Ad(A), hom-spaces or the lift over a given archimedean QOU appears; the class is an opaque placeholder for the claim."
       }
     ],
     "proof-statement-integrity": [

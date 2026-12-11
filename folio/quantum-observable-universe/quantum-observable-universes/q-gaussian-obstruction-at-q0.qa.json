@@ -1408,6 +1408,25 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "Lean proves T_m is unbounded given the hypothesis T_m >= q^{m(m-1)/2}; that bound (the all-crossing matching) is assumed, not proved, though it is easy. Non-existence of the Bozejko-Speicher construction for q > 1 and the Hankel-determinant positivity are not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "d2f47e166387",
+          "ts": "888b2734874b",
+          "lean": "f7da4146ac64"
+        },
+        "result": "warn",
+        "notes": "Cited result (provedIn bozejko-speicher1991); Lean qGaussianObstructionAtQ0 assumes the maximal-crossing lower bound as hypothesis hT and concludes only unboundedness, not super-exponential growth, Hankel positivity or Fock non-existence (class A/B weakening, disclosed in the .ts caveat). Narrative proof explains all four steps well. No formalisation bean named in tracking[].",
+        "reviewed_at": "2026-12-11T15:55:37.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md asserts at q_0 > 1 the q-Fock q-Gaussian does not exist, T_n(q_0) 'diverges super-exponentially', the Hankel determinants are prod [k]^{n-k} > 0 and no representing measure has a finite MGF. The Lean (q-gaussian-obstruction-at-q0.lean:24-40) is 'theorem qGaussianObstructionAtQ0 (q : R) (hq : 1 < q) (T : N -> R) (hT : forall m, q ^ (m * (m - 1) / 2) <= T m) : forall N : R, exists m, N < T m' - the crossing bound of proof Step 1 is a hypothesis and the conclusion is mere unboundedness. The .ts caveat says 'the lower bound on the crossing moments, the positivity of the Hankel determinants and the non-existence of the q-Fock construction are not formalised'. Only q > 1 enters the Lean; no numerical q_0 value is used in the proof."
       }
     ],
     "proof-rater-strategy-clarity": [

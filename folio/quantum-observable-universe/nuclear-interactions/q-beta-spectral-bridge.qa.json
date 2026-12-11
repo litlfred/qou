@@ -1572,6 +1572,25 @@
         "reviewed_at": "2026-06-24T18:30:00.000Z",
         "reviewed_sha": "4d477bc4504f79f8842039c16381ccf7b2a1db54",
         "notes": "Narrative now carries a '## Lean formalization' note honestly documenting that the companion Lean defers its proof via sorry (with the -- Ref: citation) -- narrative and Lean are consistent (documented scope split per proof-narrative-lean-equivalence skill)."
+      },
+      {
+        "field_hash": {
+          "md": "cfabe9cf6caa",
+          "ts": "233a9126adff",
+          "lean": "790a56bfb533"
+        },
+        "result": "warn",
+        "notes": "Lean proves only three polynomial identities plus log Taylor bounds; the Form A/Form B ratio and exponential remainder are not encoded, and BorromeanQuark.forms_agree is a disclosed bare projection",
+        "reviewed_at": "2026-12-11T16:07:05.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "theorem q_beta_spectral_bridge (q-beta-spectral-bridge.lean:254) is a conjunction of ring/field_simp identities. The log_one_add_*_axiom theorems are actually proved (Real.log_le_sub_one_of_pos, Real.abs_log_sub_add_sum_range_le), with no sorry. class BorromeanQuark has forms_agree : Q_beta_A = Q_beta_B, and q_beta_spectral_conditional := inst.forms_agree, which is a projection. Exact agreement is in tension with the md ratio 1+(z-1)h/2."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1253,6 +1253,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "hecke-convergence-bound.lean:16-19 fitted `convergenceRate : ℝ := 4.0`, `baseError : ℝ := 0.001`; :29-30 `theorem hecke_convergence_bound : predictedMAE 11 < 2e-8` — single numeric instance of a fitted model; the truncation bound |tr_M(W) − Σ_𝒜 …| ≤ C q^{−Δ} (.md:3-7) is unencoded; .ts:8 title states a different (MAE) claim",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "6944755710d5",
+          "ts": "5ab785cb557f",
+          "lean": "23023ff55dfd"
+        },
+        "result": "fail",
+        "notes": "Lean proves a different, numeric statement: predictedMAE 11 < 2e-8 for hardcoded constants convergenceRate := 4.0 and baseError := 0.001 fitted from observed H_3/H_4/H_5 errors; the .md bound |tr_M(W) - sum_{lambda in A} W_lambda tr_rho_lambda(W)| <= C q^{-Delta} (content-norm gap Delta, C depending on Coxeter length) does not appear. Fitted/empirical numbers stand in for the claim. Class A.",
+        "reviewed_at": "2026-12-11T16:03:43.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: '|tr_M(W) - sum_{lambda in A} W_lambda tr_{rho_lambda}(W)| <= C · q^{-Delta} where Delta is the gap in content norm between the active set and the next-leading partition'. Lean hecke-convergence-bound.lean: header 'Evidence: H₃ (0.10%), H₄ (0.020%), H₅ (0.006%). Geometric mean ratio r ≈ 4.1.'; noncomputable def convergenceRate : ℝ := 4.0; def baseError : ℝ := 0.001; def predictedMAE k := baseError * convergenceRate ^ (3 - k : ℤ); theorem hecke_convergence_bound : predictedMAE 11 < 2e-8 := by unfold ...; norm_num."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1283,6 +1283,25 @@
         "severity": "major",
         "evidence": "spin-labels.lean: 'theorem spin_labels : Function.Injective QOU.SpinLabels.cat_dim ∧ (∀ j, j.cat_dim = 2 ↔ j.twice_j = 1) ∧ (mk 2).cat_dim = 3 ∧ 2*2 = 1+3' with 'cat_dim j := j.twice_j + 1' — pure ℕ arithmetic; spin-labels.md:1 claims 'the simple objects of C are indexed by a spin label j … V_j of fibre dimension 2j+1 … V = V_{1/2} the unique simple object of fibre dimension 2 … V_1 ≅ Ad(A)'",
         "notes": "Class A stub weakening: the ref never mentions C, τ, a simple object or Ad(A); it checks injectivity of n ↦ n+1 and 2·2=1+3, while the classification (kassel1995 Ch. VI), Clebsch–Gordan and Ad(A) ≅ V_1 are cited in the narrative proof. Proposed fix: make the block case (c) with provedIn {cite: kassel1995, locator: Ch. VI} (keeping spin_labels as bookkeeping), or formalise the classification of simple type-1 U_q(sl2)-modules against SpinDecomposition."
+      },
+      {
+        "field_hash": {
+          "md": "50d275e6bfcc",
+          "ts": "be25c80f1807",
+          "lean": "695db1e58f9d"
+        },
+        "result": "pass",
+        "notes": "Cited classification (provedIn kassel1995 Ch. VI/V) plus derived identifications; Lean spin_labels checks exactly the dimension bookkeeping the narrative proof says it checks (injectivity of j -> 2j+1, dim 2 iff j = 1/2, adjoint dim 3, 2*2 = 1+3). Narrative explains classification -> uniqueness of V_{1/2} -> Clebsch-Gordan -> Ad(A) = V_1. Minor: SpinLabels docstring says emergence gives gauge group 'SU(2)' whereas the .md says only G subset SU(2) (comment drift); no formalisation bean named for the cited classification.",
+        "reviewed_at": "2026-12-11T15:57:17.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: simple objects 'are indexed by a spin label j ... with dim tau(V_j) = 2j + 1', 'V = V_{1/2}, the unique simple object of fibre dimension 2', 'The adjoint object is V_1 = Ad(A), of fibre dimension 3'. spin-labels.lean:85-94: 'theorem spin_labels : Function.Injective QOU.SpinLabels.cat_dim and (forall j, j.cat_dim = 2 <-> j.twice_j = 1) and (mk 2).cat_dim = 3 and (mk 1).cat_dim * (mk 1).cat_dim = (mk 0).cat_dim + (mk 2).cat_dim', with cat_dim j = twice_j + 1. The proof block ends 'The Lean theorem spin_labels checks the dimension bookkeeping ... The classification itself is cited', which is accurate; the .ts carries provedIn {cite: 'kassel1995', locator: 'Ch. VI ...'}."
       }
     ],
     "proof-rater-strategy-clarity": [

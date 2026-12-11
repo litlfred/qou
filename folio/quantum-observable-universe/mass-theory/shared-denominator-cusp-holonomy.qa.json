@@ -68,6 +68,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "209e40b694bc",
+          "ts": "a637a4114b1f",
+          "lean": "114ba67992a5"
+        },
+        "result": "warn",
+        "notes": "Honest, uninstantiated conjecture class with the shape assignment as a caller-supplied parameter (the earlier existential-shape A2 defect is repaired and documented), and the ref theorem derives consequences rather than restating the field. But only part of the claim is encoded: GeometricShape carries just z != 0, z != 1, Im z > 0 (necessary conditions), not the Thurston/Neumann-Zagier holonomy equations Hol_mu = Hol_lambda = 1, and only the forward direction (root => cusp) of the md's biconditional is stated (Class B partial).",
+        "reviewed_at": "2026-12-11T16:08:20.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: '(x; q_0)_n = 0 <=> Hol_{mu_k}(z_k) = 1 and Hol_{lambda_k}(z_k) = 1 for some cusp k'. Lean: class SharedDenominatorCuspHolonomy (q x : R) (n : N) (shape : Fin n -> C) with cusp_complete_of_root : forall k, 1 - x * q ^ k = 0 -> GeometricShape (shape k); structure GeometricShape docstring: 'A genuine formalisation would additionally carry the ideal triangulation and the Neumann-Zagier potential with Hol_mu(z) = Hol_lambda(z) = 1; those gluing equations remain open here'. shared_denominator_cusp_holonomy concludes (shape k).im != 0 and shape k != 0 and shape k != 1."
       }
     ],
     "proof-statement-integrity": [
@@ -1966,7 +1985,7 @@
           "in_degree": 0,
           "cone_size": 225,
           "depth": 34,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -1999,7 +2018,7 @@
           "in_degree": 0,
           "cone_size": 140,
           "depth": 28,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""

@@ -66,6 +66,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "687320203d4d",
+          "ts": "855303ebd0af",
+          "lean": "359d3e8ba6f7",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean"
+        },
+        "result": "fail",
+        "notes": "Class A/B: only the ring identity 1 − h² = 4 − [3]_q is formalised; items 1 (chiral 1 + w h + O(h²)) and 3 (Borromean product) and the expansion of item 2 are not stated; no narrative proof",
+        "reviewed_at": "2026-12-11T15:57:47.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md asserts a_K = 1 + w(K)·h + O(h²) for chiral K, a_K = 1 − c_K h² + O(h⁴) for amphichiral K, a_K = ∏(1 − c_{K_i} h²) for Borromean-type links, and c_K = 1 for the figure-eight. The ref chirality_amphichiral_via_qInt3 (lean/HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean:94) proves only '1 - heckeH q ^ 2 = 4 - qInt3 q' by linear_combination, and chirality_figure_eight_character (line 79) proves '2 - qInt3 q = -1 - heckeH q ^ 2'; neither mentions a_K or the self-pairing. The .ts comment itself says 'Items 1 ... and 3 ... are NOT formalised.' There is no -proof.md for this prop."
       }
     ],
     "proof-statement-integrity": [

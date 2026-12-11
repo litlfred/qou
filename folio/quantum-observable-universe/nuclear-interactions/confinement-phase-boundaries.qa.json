@@ -773,7 +773,7 @@
           "in_degree": 0,
           "cone_size": 103,
           "depth": 26,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 98,
           "edge_span_mean": 29,
           "worst_target": "emits fwd-ref to quantum-observable-universe/observations: rem:deconfinement-golden-threshold"
@@ -1615,6 +1615,26 @@
         "reviewed_at": "2026-11-21T19:30:00.000Z",
         "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
         "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e69f1ee77418",
+          "ts": "5573cb589853"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no Lean (no sibling .lean, no lean.ref) and tracking beans qou-50a7, qou-qynz; the md labels its argument 'Supporting argument (not a proof)'. Nothing to compare; acceptable under the result trichotomy (case 2).",
+        "reviewed_at": "2026-12-11T16:01:27.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement-phase-boundaries.ts is conjecture({ label: 'conj:confinement-phase-boundaries', tracking: ['qou-50a7', 'qou-qynz'], ... }) with no lean field, and its 2026-11-28 status note says 'UNFORMALIZABLE-NOW ... σ_F, Ω(P) depend on the SDP, which has no Lean definition.' The md states five claims and a 'Supporting argument (not a proof)', so no narrative proof claims a Lean counterpart."
       }
     ]
   },

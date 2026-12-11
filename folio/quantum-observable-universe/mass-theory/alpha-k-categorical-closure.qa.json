@@ -50,6 +50,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "217507777acf",
+          "ts": "6ba2091cc4fe",
+          "lean": "8a3c38447ecb"
+        },
+        "result": "fail",
+        "notes": "Class B/C: the .md conjectures a dichotomy (geometric OR symmetric q-dilog) and says the geometric closure overshoots and the CAL-3 direction is open; the Lean class asserts selection of the geometric family and E0_framework = E0_codata, i.e. a different (contrary) claim, carrying a CODATA-calibrated value as a field",
+        "reviewed_at": "2026-12-11T16:03:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: 'This factor admits exactly one of the following closed forms: 1. (Geometric) 1/(1−x) ... 2. (Symmetric q-dilogarithm) 1 − Li₂^q(−x)', 'The geometric closure overshoots the calibrated energy scale', '... leaving the exact CAL-3 direction open.' Sibling alpha-k-categorical-closure.lean:64 class AlphaKCategoricalClosure has 'selection : ∀ x, x ≠ 1 → Fgeom x = 1 / (1 - x)' (documented as 'the Frobenius pairing fixes the geometric family') and 'cal3_direction : E0_framework = E0_codata' (documented 'agrees with the CODATA-calibrated value (rather than overshooting)'), with resummation, Fgeom, E0_framework, E0_codata all free. No instance (honest about being open), but the encoded conjecture contradicts the .md's statement, and the q-dilogarithm alternative does not appear."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1590,7 +1609,7 @@
           "in_degree": 0,
           "cone_size": 20,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 6,
           "edge_span_mean": 6,
           "worst_target": "emits fwd-ref to quantum-observable-universe/nuclear-interactions: rem:beta-decay-energy-scale"

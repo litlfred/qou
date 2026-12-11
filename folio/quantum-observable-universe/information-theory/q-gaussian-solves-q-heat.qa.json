@@ -97,6 +97,25 @@
         "severity": "major",
         "evidence": "Lean: `∀ t x, 0 < t → True` (vacuous). Narrative computation checked by hand: ∂_tG = G(−n/2t + q²\\|x\\|²/4t²), ∇²G = G(−nq²/2t + q⁴\\|x\\|²/4t²), so ∂_tG = q⁻²∇²G ✓. Warn: remark says variance σ² = t/q² ≈ 0.81t; from exp(−q²\\|x\\|²/4t) the per-coordinate variance is 2t/q² ≈ 1.62t (the ratio to classical, q⁻², is right)",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "8c74c6a34a0e",
+          "ts": "e2a897fa68f0",
+          "lean": "bb17e111febe"
+        },
+        "result": "warn",
+        "notes": "Class B: the q-heat equation identity is genuinely proved, but the reduction of Delta_q and the delta_0 concentration limit are not formalised.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: theorem qGaussianSolvesQHeat (q-gaussian-solves-q-heat.lean:44) with hq : 0 < q, together with qGaussian_classical_limit (line 142), qGaussian_variance (line 163) and qGaussian_integral_eq_one (line 185). The narrative's reduction of the q-Laplacian and the concentration to delta_0 have no Lean counterpart, so the formalisation is partial."
       }
     ],
     "proof-statement-integrity": [

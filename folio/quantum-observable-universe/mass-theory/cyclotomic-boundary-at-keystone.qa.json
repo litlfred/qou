@@ -876,7 +876,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Clean: \"the keystone order\" is glossed mathematically in place \u2014 \"where $5$ is the keystone order $S_5 \\supset A_5$\" \u2014 so it reads as the pivotal order the conjecture is about, not as an unresolvable project nickname.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Clean: \"the keystone order\" is glossed mathematically in place — \"where $5$ is the keystone order $S_5 \\supset A_5$\" — so it reads as the pivotal order the conjecture is about, not as an unresolvable project nickname.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -1019,7 +1019,7 @@
         "reviewed_at": "2026-08-15T10:31:00.717Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
-        "evidence": "4 negation-contrast construction(s): \", not of any individual quantum dimension.\"; \", not to be conflated.\" \u2014 state the positive claim directly"
+        "evidence": "4 negation-contrast construction(s): \", not of any individual quantum dimension.\"; \", not to be conflated.\" — state the positive claim directly"
       },
       {
         "field_hash": {
@@ -1088,7 +1088,7 @@
         "reviewed_at": "2026-08-15T10:31:00.717Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "16 stylistic spaced dashes in 734 words (2.18/100w) \u2014 restructure into sentences"
+        "evidence": "16 stylistic spaced dashes in 734 words (2.18/100w) — restructure into sentences"
       },
       {
         "field_hash": {
@@ -1363,6 +1363,26 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "34c3ecb378d0",
+          "ts": "9f0f61a26b63"
+        },
+        "result": "n/a",
+        "notes": "Conjecture with no lean.ref and no sibling .lean; partial formalisations (CyclotomicBoundaryKeystone, CyclotomicBoundaryCertified, CyclotomicPowerSum) are named only in author notes and are not the block's Lean. Nothing to compare for this criterion.",
+        "reviewed_at": "2026-12-11T15:59:02.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'The conjecture asserts that D(n) is cyclotomic ... if and only if n <= 5'. cyclotomic-boundary-at-keystone.ts carries no lean field; author notes (2026-11-20, 2026-11-27) point to QOU.Mass.CyclotomicBoundaryKeystone and QOU.Mass.CyclotomicBoundaryCertified as partial formalisations. No sibling .lean."
       }
     ]
   },

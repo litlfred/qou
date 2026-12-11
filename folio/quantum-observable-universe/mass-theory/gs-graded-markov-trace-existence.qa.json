@@ -48,6 +48,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2b8f01185ce7",
+          "ts": "15648fc289c5",
+          "lean": "d0678397d468",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean"
+        },
+        "result": "fail",
+        "notes": "Carrier is inhabited trivially: with levelBound := 0, Fin 0 is empty and gradedTrace_add / gradedTrace_cyclic / gradedTrace_zero (guarded by 0 < levelBound) all hold vacuously, so the class asserts nothing unless levelBound is pinned to l(K,q), which it is not; the filtration J^• and the quotients J^l/J^{l+1} are not formalised (the docstring says the fields are 'deliberately weaker than the full conjecture'). The .md heads the conj block 'Theorem (existence of the graded Markov trace)' and cites an 'Empirical witness'. Class A2.",
+        "reviewed_at": "2026-12-11T16:03:20.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'For every filtration level l in {0,...,l(K,q)}, there exists a well-defined real-valued functional tr_{M,l} : J^l(q)/J^{l+1}(q) -> R obtained as the descent of the Markov trace'. Lean HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean:125 class GradedMarkovTraceExistence (R) (q) (n) with levelBound : ℕ, gradedTrace : Fin levelBound -> IwahoriHeckeOfSn R q n -> R, gradedTrace_add, gradedTrace_cyclic, gradedTrace_zero : ∀ (h : 0 < levelBound) x, gradedTrace ⟨0,h⟩ x = markovTrace R q n x; markovTrace_cyclic_of_carrier needs 0 < levelBound. No J^l appears."
       }
     ],
     "milnor-amalgamated-flow": [

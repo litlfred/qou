@@ -364,6 +364,46 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "18b970996c57",
+          "ts": "3a3c2b665497",
+          "lean": "3ed6cb3b6482"
+        },
+        "result": "fail",
+        "notes": "Vacuous conjecture carrier: ComplexMassData has free State, M, proj, contRatio, hbarQSq, deltaUD, so ComplexMassConstituent is inhabited by M := 0, deltaUD := 0; contRatio is not tied to the Morgan-Voyce b_n/b_{n-2} and M is not tied to the braid/Hecke module or Vol + i CS, which is the .md's content. Class A2/C.",
+        "reviewed_at": "2026-12-11T15:55:57.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'There is a single complex-mass functional M on the composite braid / Hecke-module state space whose real part, projected onto per-generation flavour blocks, reproduces the light quark doublet and determines the heavy-flavour masses with no per-flavour tuning'; 'Successive generations are tied by the fixed continuant ratio b_n/b_{n-2}'. Lean complex-mass-constituent-functional.lean structure ComplexMassData (State : Type, M : State -> ℂ, proj, contRatio : ℕ -> ℂ, hbarQSq, up, down, deltaUD all free) and class ComplexMassConstituent with tower_law and light_anchor; the docstring calls contRatio 'fixed by the substrate tower' but the type leaves it free. charm_block_determined is a one-line specialisation of tower_law. No sorry; the existence claim is trivially satisfiable."
+      },
+      {
+        "field_hash": {
+          "md": "18b970996c57",
+          "ts": "3a3c2b665497",
+          "lean": "3ed6cb3b6482"
+        },
+        "result": "warn",
+        "notes": "Supersedes this reviewer's earlier same-day entry. Honest conditional scaffold (class ComplexMassConstituent over caller-supplied ComplexMassData, no instance, the .md calls it 'a conditional scaffold, not a derivation'), but the data are unconstrained: contRatio is not tied to the Morgan-Voyce b_n/b_{n-2} and M is not tied to the braid/Hecke module or Vol + i CS, so the conjecture's 'single functional ... no per-flavour tuning' is not pinned (a degenerate D with M = 0, deltaUD = 0 satisfies it). Class C.",
+        "reviewed_at": "2026-12-11T16:00:04.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Statement: 'There is a single complex-mass functional M on the composite braid / Hecke-module state space ... with no per-flavour tuning'; 'Successive generations are tied by the fixed continuant ratio b_n/b_{n-2}'. Lean complex-mass-constituent-functional.lean structure ComplexMassData (State, M : State -> ℂ, proj, contRatio : ℕ -> ℂ, hbarQSq, up, down, deltaUD all free) and class ComplexMassConstituent (D) with tower_law and light_anchor; charm_block_determined is the n = 3 specialisation of tower_law. No sorry."
+      }
     ]
   },
   "updated_at": "2026-08-21T14:57:51.200Z",

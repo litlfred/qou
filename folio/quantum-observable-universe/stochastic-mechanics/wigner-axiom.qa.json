@@ -1106,6 +1106,28 @@
         "reviewed_at": "2026-09-15T22:25:48.611Z",
         "reviewed_sha": "de0de8a0d424e5c757ec7b913c7bb35cf1469966"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d843a45287a",
+          "ts": "9e404b23e82e",
+          "lean": "c85d3cdec371",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean"
+        },
+        "result": "pass",
+        "notes": "Primary conjecture honestly encoded as a hypothesis class with no instance: WignerAxiom k Obs H realise euler has fields finrank Obs = 1 (W1), euler in range realise (W2a) and euler != 0 (W2b), matching (W1)/(W2); derived consequences only. Obs/H are parameters (no Hochschild cohomology in Mathlib), so the content lies in instantiating them with HH^2(U_q, U_q) and H^2(M_0; k). Minor: lean.ref 'QOU.BringsSurface.WignerAxiom' names the module; the declaration is QOU.AlgebraicSubstrate.WignerAxiom; Lean doc still calls the companion thm:qou-obstruction-reduction.",
+        "reviewed_at": "2026-12-11T16:03:09.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md: '(W1) dim_k Obs(C, q -> 1) = 1; (W2) the archimedean realisation Obs(C, q -> 1) -> H^2(M_0; k) carries a generator w(A) onto the Euler class e(TM_0), which is non-zero'. QOU/BringsSurface/WignerAxiom.lean:77-86: 'class WignerAxiom (k) [CommRing k] (Obs) [AddCommGroup Obs] [Module k Obs] (H) ... (realise : Obs ->_l[k] H) (euler : H) : Prop where finrank_obs_eq_one : Module.finrank k Obs = 1; euler_mem_range : euler in LinearMap.range realise; euler_ne_zero : euler != 0', docstring 'No instance is provided.' Derived: WignerAxiom.exists_generator (exists w != 0, realise w = euler), eq_smul_of_ne_zero, and pairing_of_generator with Poincare-Hopf 'pair euler = chi' as an explicit hypothesis, matching the .md's 'consequently <e(TM_0), [M_0]> = chi_eu(M_0)'."
+      }
     ]
   },
   "updated_at": "2026-09-15T22:25:48.611Z"

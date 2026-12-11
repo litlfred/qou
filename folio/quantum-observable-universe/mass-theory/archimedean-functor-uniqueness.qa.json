@@ -66,6 +66,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. The .ts lean.ref names QOU.Archimedean.archimedean_functor_uniqueness, the REAL-slice theorem in the sibling .lean (tau_arch, D : R -> R). Its proof is hD.uniqueness ..., a projection of the BlochSuslinUniqueness class field whose statement is the conclusion (self-assuming). Worse, the same file proves (issue 7942) that PentagonCoherent is the wrong orientation of the five-term relation and that its hypotheses force tau_arch = 0 off {0,1} (archimedean_functor_hyps_force_zero, blochSuslinUniqueness_iff: the class holds iff D = 0). So the referenced theorem cannot carry the md claim about C minus {0,1}, e^{i pi/3} or Vol(4_1). The md also requires the q -> 1 limit of tau_arch(Phi_q(z)) to equal D and conditions on conj:dilogarithm-archimedean-limit; neither enters any Lean hypothesis. What improved: QOU/Archimedean/BlochSuslinComplex.lean has the corrected complex statement archimedean_functor_uniqueness_complex (Suslin orientation, conjugation and inversion symmetries), conditional on BlochSuslinRigidity, which is a cited classical theorem and is instantiated for FiveTermProof.blochD (blochSuslinRigidity_blochD); figure8_calibration_complex gives 2 tau(e^{i pi/3}) = c * 2 Cl_2(pi/3), the correct Vol(4_1) coefficient. Fix: repoint lean.ref to archimedean_functor_uniqueness_complex and either encode the q->1 limit hypothesis or drop it from the md."
+      },
+      {
+        "field_hash": {
+          "md": "fc560c8d8ce3",
+          "ts": "b330f2fee538",
+          "lean": "361fb90d33b5"
+        },
+        "result": "fail",
+        "notes": "Class A/B: Lean works on ℝ, not ℂ∖{0,1}, and the same file proves its hypotheses degenerate: any antisymmetric pentagon-coherent f : ℝ → ℝ is 0, and BlochSuslinUniqueness D ↔ D = 0, so archimedean_functor_uniqueness only says 0 = c·0; ArchimedeanLimit not taken",
+        "reviewed_at": "2026-12-11T16:03:23.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures that τ_arch is unique up to a real scalar by lim τ_arch(Φ_q(z)) = D(z) for z ∈ ℂ ∖ {0,1}, via Bloch-Suslin (C2). Sibling archimedean-functor-uniqueness.lean:113 theorem archimedean_functor_uniqueness (D τ_arch : ℝ → ℝ) [BlochSuslinUniqueness D] ... concludes '∃ c, ∀ x ≠ 0, 1, τ_arch x = c * D x' by projecting hD.uniqueness. In the same file pentagonCoherent_antisymm_eq_zero (line 224) proves every antisymmetric PentagonCoherent real function vanishes off {0,1}, archimedean_functor_hyps_force_zero (262) gives τ_arch = 0, and blochSuslinUniqueness_iff (269) gives 'BlochSuslinUniqueness D ↔ D = 0', with instBlochSuslinUniquenessZero (291). So the encoded statement is vacuous. The .ts status note says the Lean does not take the ArchimedeanLimit class; the -proof.md's B(ℂ) argument is sound but is not what the Lean checks."
       }
     ],
     "milnor-amalgamated-flow": [

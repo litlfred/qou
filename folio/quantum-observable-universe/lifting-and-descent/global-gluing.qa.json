@@ -1252,6 +1252,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref `global_gluing` is an `instance` returning the `instGlobalRing` field: it says only that a supplied ring is a ring. \"Uniqueness\" is encoded as `numPatches > 0`; the gluing condition is \"each local-to-global map is injective\" (overlaps never appear); the vacuum's existence is a `Nonempty` field. S↔P: \\cite{yekutieli2008, yekutieli2015} construct *twisted* deformation quantizations of Poisson structures on algebraic varieties, whose global object is in general a stack/gerbe of algebroids, not a sheaf of algebras; the proof's conclusion \"patch together into a global sheaf of algebras\" is exactly what \"twisted\" says can fail, and \"Hom(𝟏,Ad A)=0 ⇒ the band is trivial\" is a non-sequitur (the band of a gerbe is a sheaf of groups, not a Hom-space). 𝒪_q(SU(2)) as a \"pronilpotent deformation in ħ_q = 1−q⁻¹\" needs a formal parameter; q(p) is a point value"
+      },
+      {
+        "field_hash": {
+          "md": "0f80781e33c6",
+          "ts": "9ae0f730710b",
+          "lean": "e75496530f92"
+        },
+        "result": "fail",
+        "notes": "Class A: global_gluing only reads a Ring instance from a field of GlobalGluing; existence, uniqueness up to gauge and the A_∞ direct-limit claim are not stated",
+        "reviewed_at": "2026-12-11T15:53:34.000Z",
+        "reviewed_sha": "6ccbf178b23b827feafaddfff726af45b9cadd13",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md claims (1) local deformations glue to a global sheaf of deformation algebras, (2) uniqueness up to twisted gauge equivalence via Yekutieli's twisted quantization map, (3) A_∞ is the direct limit of global-section algebras. The lean ref QOU.Torsion.global_gluing is 'instance global_gluing ... (gg : GlobalGluing R) : Ring gg.tqm.GlobalAlgebra := gg.tqm.instGlobalRing' (lean/QOU/LiftingDescent/GlobalGluing.lean:71); the sibling global-gluing.lean has the same as def global_algebra_is_ring. GlobalGluing's 'uniqueness' field is only 'unique_patches : tqm.localData.numPatches > 0'. The narrative proof (citing Yekutieli) is explanatory but the Lean proves none of items 1–3; the .ts caveat records this."
       }
     ],
     "proof-rater-strategy-clarity": [

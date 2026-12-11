@@ -60,6 +60,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0ed913719c3f",
+          "ts": "1e00ab58c2d1",
+          "lean": "596876e8b682"
+        },
+        "result": "fail",
+        "notes": "Fake discharge (Class A): the conjecture class KleinBringIcosahedralBridge has all carriers free (G, P, act, KB, proj) and the sibling file registers an instance for Perm (Fin 5) acting on Fin 5 with KB = Unit and proj constant, so the conjecture reads as proved while P(V), P(V)/A_5 ≅ S²(2,3,5) and Klein resolvent are absent; G = S_5 in the instance, not A_5.",
+        "reviewed_at": "2026-12-11T16:02:51.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md conjectures a faithful icosahedral A_5-action on the categorical base P(V) with P(V)/A_5 ≅ S²(2,3,5), Klein generators S (ζ_5 pentad) and T, and that the EM involution z ↦ 1/z lies in S_5∖A_5. Sibling klein-bring-icosahedral-bridge.lean: class KleinBringIcosahedralBridge (G) [Monoid G] (P) (act) (c2 c3) (KB) (proj) with order, (2,3,5), faithfulness and orbit-quotient fields over free types, followed by def P_type := Fin 5, def proj_unit (_p) : Unit := (), and instance : KleinBringIcosahedralBridge (Perm (Fin 5)) P_type act_perm c2_perm c3_perm Unit proj_unit, whose docstring says \"We close the primary conjecture using a combinatorial, finite group realization instead of the full complex projective line\". The instance makes the open conjecture trivially true; the arithmetic lemmas (triangle_235_spherical, cone_orders, klein_syzygy, icosahedral_235_realizable) are correct but are not the conjecture. The .ts authorNote also records that S_5 is not a finite subgroup of PGL_2(C), so the EM-coset sub-claim on P(V) is false."
       }
     ],
     "milnor-amalgamated-flow": [

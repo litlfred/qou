@@ -60,6 +60,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "57854226e166",
+          "ts": "f2bf506934ee"
+        },
+        "result": "pass",
+        "notes": "Equivalent: Jones polynomial and 3-component normalisation are cited (provedIn Murasugi/Jones); the algebra (u-form, division by u+2, substitution u = h²+2, h² cancellation) is machine-checked; narrative explains the mechanism",
+        "reviewed_at": "2026-12-11T15:56:38.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md states tr_M(β_Bor, q) = (4 + h² − 3h⁴ − h⁶)/(h² + 4) with h = q − q⁻¹. Library BraidKnotOctonion/BorromeanMarkovTrace.lean:224 borromean_markov_trace_closed_form proves 'trM_borromean h = 1 + (-3 * h^4 - h^6) / trM_borromean_den h' with trM_borromean := num/den, and the substantive steps are jones_division (line 95, V = (u+2)(−u²+5u−9)+16), jones_to_trM_num (103, V(h²+2) = 4 + h² − 3h⁴ − h⁶), bracket2_to_trM_den (109) and the division-free borromean_markov_trace_closed_form_mul (145). I re-derived V in u = t + t⁻¹ from the cited Jones polynomial: −u³ + 3u² + u − 2, matching. The per-partition character discussion in the -proof.md is explanatory and not formalised, but it is not part of the statement."
       }
     ],
     "proof-statement-integrity": [

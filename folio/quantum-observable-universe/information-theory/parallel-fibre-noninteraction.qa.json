@@ -78,6 +78,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f66b6d2295eb",
+          "ts": "d94c53713737",
+          "lean": "fd76a7ccaa89",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/OneDimChannel/ParallelNonInteraction.lean"
+        },
+        "result": "fail",
+        "notes": "Self-assuming projection: the theorem returns the class field multiplicative, which is the claim itself; the monoid structure argued in the narrative is absent.",
+        "reviewed_at": "2026-12-11T16:08:28.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The proposition states the Markov trace is multiplicative over parallel (split) fibres. Lean: the class field multiplicative (ParallelNonInteraction.lean:13) asserts tr_M (parallel A B) = tr_M A * tr_M B, and the theorem returns inst.multiplicative F_A F_B (line 21). The conclusion is assumed, so nothing is proved."
       }
     ],
     "proof-statement-integrity": [

@@ -397,6 +397,25 @@
         "reviewed_at": "2026-12-07T23:45:14.405Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "pairwise-interaction-decomposition.lean:260-274 conjoins (1) braiding_tensor_left_hom (β_(X⊗Y)Z = α ≫ X◁β_YZ ≫ α⁻¹ ≫ β_XZ▷Y ≫ α, same composition order as the narrative (c_XZ⊗id)∘(id⊗c_YZ)), (2) Mathlib yang_baxter (c1c2c1 = c2c1c2 with associators), (3) card_allPairs_le_length: a list of AdjSwap whose braidWordPerm reverses every pair has n.choose 2 ≤ length, proved from scratch via card_crossedPairs_step (one adjacent swap adds at most one crossed pair) and card_allPairs. Same objects, hypotheses, conclusions; general n and general braided C; no sorry. Narrative proof argues the same induction (locality of s_i) and is explanatory; part 1 is honestly flagged as a rearranged axiom."
+      },
+      {
+        "field_hash": {
+          "md": "4f7536c94e5b",
+          "ts": "02e3160da048",
+          "lean": "66bb0bf25c97"
+        },
+        "result": "pass",
+        "notes": "Faithful: hexagon, Yang-Baxter and crossing-count lemmas assemble the stated decomposition, matching the narrative proof.",
+        "reviewed_at": "2026-12-11T16:08:29.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Lean: pairwise_interaction_decomposition (pairwise-interaction-decomposition.lean:259) combines composite_crossing_eq_two_elementary (line 53), triple_crossing_route_independent (line 66) and the counting lemmas card_allPairs (line 158), three_crossings_needed (line 237). These mirror the narrative's hexagon, Yang–Baxter and crossing-count steps."
       }
     ]
   },

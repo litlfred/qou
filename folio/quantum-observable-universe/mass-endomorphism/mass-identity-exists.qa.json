@@ -1267,6 +1267,24 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a garbled sentence about uniqueness was deleted. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling only) is `[Nonempty R] : Nonempty R := infer_instance` — the hypothesis is the conclusion. Proof: the composite (∫_A⊗id)∘Δ∘ϱ is a morphism 1→A, while step 3 types tr as End_C(A)→R, so `tr(…)` of the composite does not typecheck; def:mass-identity was revised to ‖∫_A∘Ψ∘ϱ‖ with \"no trace is applied\", and this block still carries the old formula. PR #7990 touches only mass-identity.{md,ts,lean}, not this block"
+      },
+      {
+        "field_hash": {
+          "md": "3e2794ae3ba3",
+          "ts": "67b708c079a4"
+        },
+        "result": "n/a",
+        "notes": "Remark (demoted from prop 2026-11-22), records only that def:mass-identity is total; no lean ref and no claim beyond the definition, so no narrative-Lean pair to compare",
+        "reviewed_at": "2026-12-11T15:59:33.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The .md ends 'Nothing here is a further claim; it records that the definition is total.' The .ts is a remark (renamedFrom prop:mass-identity-exists) with no lean field; there is no sibling .lean. Its status note points to map_massClass (lean/BraidKnotOctonion/MassClassRingHom.lean:114) for the ring-valued mass commuting with ring homomorphisms, which supports the remark's 'valued in R' reading but is not a lean ref of this block. If this is still counted as a result block, it needs either a lean ref or reclassification; as a remark it is not subject to the criterion."
       }
     ],
     "proof-rater-strategy-clarity": [

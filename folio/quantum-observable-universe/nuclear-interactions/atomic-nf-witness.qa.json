@@ -1278,6 +1278,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8bf0a68b0f6c",
+          "ts": "2adf76c322fe",
+          "lean": "2e50c77c54aa",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/atomic_nf_witness.lean"
+        },
+        "result": "warn",
+        "notes": "Remark (renamed from prop:). Lean names the claim as a Prop def over caller-supplied data and proves only side facts (F_Pauli ≥ 0, uniqueness of the minimum value); nothing about H_{A+Z}(q), Φ1 or the GS normal form is computed, so the md's 'verified to be in Gröbner–Shirshov normal form' rests on external computation. Drift: the md now lists 2 sub-claims, the Lean conjoins 4 plus a certificate clause. Class B/D.",
+        "reviewed_at": "2026-12-11T16:01:02.000Z",
+        "reviewed_sha": "58b5989d425e1e0dd8c448cfe55f5b9d9087f397",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-lean-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "md: 'For each atom (Z, N) with Z = 1–20, the atomic braid construction produces an element of H_{A+Z}(q) that is verified to be in Gröbner–Shirshov normal form. 1. The ground-state nucleon ordering is the global minimum of Φ1 ... 2. Each electron is inserted at the position minimizing Φ1.' Lean (QOU/Confinement/atomic_nf_witness.lean): def atomic_nf_witness (Phi_1 Phi_1_electron : ℕ → R) (pi_star electron_pos_star : ℕ) (gb_converges NF_no_strip : ℕ → Prop) (F_Pauli trAlt net : R) : Prop := (∀ π, Phi_1 pi_star ≤ Phi_1 π) ∧ (∀ p, ...) ∧ (∀ k, gb_converges k) ∧ (∀ a, a ≤ 9 → NF_no_strip a) ∧ F_Pauli = |trAlt / net|; its docstring says 'Claims 1–4 are named but unproved'. Theorems fPauli_nonneg and groundState_value_unique are correct consequences."
       }
     ],
     "proof-rater-strategy-clarity": [
