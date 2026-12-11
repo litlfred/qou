@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/lean-build-hygiene.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/lean-build-hygiene",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "lean-build-hygiene",
+      "title": "Lean Build & Community-Library Hygiene (`lean-build-hygiene`)",
+      "description": "Canonical CPU-throttled Lean 4 build, overlay-cone verification, script router, and Mathlib4 / Lean Reservoir community `lean_lib` hygiene gate. Enforces single-threaded `LEAN_NUM_THREADS=1 nice -n 15` execution, forbids bare `lake build`, routes across the ~75 `scripts/*lean*` helpers, and gates every Lean diff with `scripts/lean-best-practices-lint.py` and `scripts/lean-kg-detangler.py`.",
+      "instructionsPath": "skills/local/lean-build-hygiene.md",
+      "instructionLines": 179,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-polyjets-and-q-perturbations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-polyjets-and-q-perturbations",
+  "kind": "proof",
+  "title": "Proof of the categorical poly-jet and $q = 1 + \\varepsilon$ perturbation-jet theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-categorical-polyjets-and-q-perturbations"
+  ],
+  "text": "categorical-polyjets-and-q-perturbations-proof.md",
+  "provenance": "authored"
+}

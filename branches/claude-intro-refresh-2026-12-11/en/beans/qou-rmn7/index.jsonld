@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rmn7",
+  "dcterms:title": "Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T20:00:00Z",
+  "dcterms:modified": "2026-12-10T20:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rmn7--witness-low-isotope-mass-table-literals.md"
+  },
+  "dcterms:description": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `mass-endomorphism/recomputed-low-isotope-mass-table-table{2,3}-data` carry 20 literals with no witness.\n\n**Producer candidate.** the producer of the `tr-m-q-hecke-seminormal` table data witness.\n\n**Done when.** Witnessed and cited; mismatches in a draft PR."
+}

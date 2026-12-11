@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1504.00792v2/blocks/prose-sec-046",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "D.4 Killed random walk on infinite graphs and convergence of the Green functions along exhaustions",
+  "pageStart": 67,
+  "pageEnd": 68,
+  "text": "../sections/sec-046-d4-killed-random-walk-on-infinite-graphs-and-con.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1504.00792v2",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1504.00792v2",
+  "provenance": "ingested"
+}

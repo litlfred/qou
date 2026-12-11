@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-luez",
+  "dcterms:title": "Backfill KG nodes for Lean topic QOU.Confinement (106 modules)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-28T20:58:28Z",
+  "dcterms:modified": "2026-11-28T20:58:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qm2d/",
+    "dcterms:identifier": "qou-qm2d",
+    "dcterms:title": "Put the Lean library into the paper: a KG node for every library module"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-luez--backfill-kg-nodes-for-lean-topic-qouconfinement-10.md"
+  },
+  "dcterms:description": "Library modules in topic `QOU.Confinement` with no block in the paper: 106 need a block, 25 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic QOU.Confinement`. Definition of done and conventions: parent epic qou-qm2d."
+}

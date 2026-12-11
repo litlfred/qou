@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "8jaf",
+  "dcterms:title": "wall-side §7c: mass-identity — acknowledge (R-valued trace over generic R)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T23:22:55Z",
+  "dcterms:modified": "2026-07-05T23:37:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../lpjc/",
+    "dcterms:identifier": "lpjc",
+    "dcterms:title": "Session: wall-side R+generic-R §7c cleanup (13 blocks + checker broaden)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/8jaf--wall-side-7c-mass-identity-acknowledge-r-valued-tr.md"
+  },
+  "dcterms:description": ""
+}

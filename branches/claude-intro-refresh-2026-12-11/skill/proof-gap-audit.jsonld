@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-gap-audit.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-gap-audit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-gap-audit",
+      "title": "Proof Gap Audit",
+      "description": "Audit individual proofs and the network of proofs for gaps. Detects intra-proof gaps (unproved assertions, existence without proof, uniqueness asserted but not shown, hand-waving, missing citations) and inter-proof gaps (missing bridging lemmas, broken chains of implication, unstated propositions needed to tie results together).",
+      "instructionsPath": "skills/local/proof-gap-audit.md",
+      "instructionLines": 406,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

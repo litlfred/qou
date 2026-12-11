@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:cpt-d6-d7-d8-closure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:cpt-d6-d7-d8-closure",
+  "kind": "conjecture",
+  "title": "CPT closure: charge conjugation, parity and time reversal jointly preserve the Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/jones1987",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "cpt-closure",
+    "discrete-symmetry",
+    "compound-conjecture",
+    "duality-d6-d7-d8",
+    "markov-trace",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.CPTClosure",
+  "text": "cpt-d6-d7-d8-closure.md",
+  "leanSource": "cpt-d6-d7-d8-closure.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:cpt-d6-d7-d8-closure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:cpt-d6-d7-d8-closure">en/quantum-observable-universe/#conj:cpt-d6-d7-d8-closure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>CPT closure: charge conjugation, parity and time reversal jointly preserve the Markov trace.</strong> <em>The three discrete symmetries close consistently: there exist actions <code class="language-math math-inline">C</code>, <code class="language-math math-inline">P</code>, <code class="language-math math-inline">T</code> on closed-braid representatives of <code class="language-math math-inline">H_n(q)</code> such that</em></p>
+<ol>
+<li><em><code class="language-math math-inline">C</code> is the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code>;</em></li>
+<li><em><code class="language-math math-inline">P</code> is the braid-diagram mirror reflection, or writhe sign flip;</em></li>
+<li><em><code class="language-math math-inline">T</code> is the Markov-trace word reversal, or trace-cyclicity dual.</em></li>
+</ol>
+<p><em>The composite <code class="language-math math-inline">C \cdot P \cdot T</code> preserves the Markov trace <code class="language-math math-inline">\mathrm{tr}_M \colon H_n(q) \to R</code>. That is, <code class="language-math math-inline">\mathrm{tr}_M((C \cdot P \cdot T)\beta) = \mathrm{tr}_M(\beta)</code> for every closed-braid representative <code class="language-math math-inline">\beta</code>.</em></p>
+<p>The joint statement is that they compose to the CPT theorem at the Markov-trace level. The three components are not logically independent; they collectively constitute the conjecture. Only the components are conjectural: if each of <code class="language-math math-inline">C</code>, <code class="language-math math-inline">P</code> and <code class="language-math math-inline">T</code> preserves <code class="language-math math-inline">\mathrm{tr}_M</code>, so does their composite, so the joint statement reduces to the three component conjectures. Each component asserts that the named realisation of its symmetry is trace-preserving, and none is proved.</p>
+<p>The conjecture is stated over the closed-braid space <code class="language-math math-inline">B</code>, the trace <code class="language-math math-inline">\mathrm{tr}</code> and the CPT action <code class="language-math math-inline">\mathrm{cpt}</code> it concerns. Downstream results that require CPT closure take it as an explicit hypothesis. Here <code class="language-math math-inline">R</code> is the coefficient ring of the trace—canonically <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, with an archimedean evaluation <code class="language-math math-inline">R := \mathbb{R}</code> arising only on the observation side of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>–archimedean wall.</p>
+<h2>Refutation in the stated form</h2>
+<p><code class="language-math math-inline">C</code> acts on color-sheet flavor labels and not on Hecke generators, so on a braid word the composite <code class="language-math math-inline">C\cdot P\cdot T</code> is the mirror of the reversed word, that is braid inversion <code class="language-math math-inline">\beta \mapsto \beta^{-1}</code>. This does not preserve the Markov trace: on <code class="language-math math-inline">\sigma_0 \in B_2</code> it changes <code class="language-math math-inline">z</code> to <code class="language-math math-inline">z - (q - q^{-1})</code>. The component <code class="language-math math-inline">T</code> does preserve the trace (see <a href="../../../../../en/quantum-observable-universe/t-from-trace-cyclicity.md">time-reversal from Markov-trace word reversal</a>), so the failure comes entirely from <code class="language-math math-inline">P</code> (see <a href="../../../../../en/quantum-observable-universe/p-from-braid-mirror.md">parity from braid-diagram mirror reflection</a>).</p>
+<p><strong>qCPT (proved).</strong> CPT becomes a symmetry of the Markov trace once the parameter moves with it. With <code class="language-math math-inline">a = q - q^{-1}</code>, the trace at <code class="language-math math-inline">(q, z)</code> of <code class="language-math math-inline">\mathrm{CPT}(\beta)</code> equals the trace at <code class="language-math math-inline">(q^{-1}, z - a)</code> of <code class="language-math math-inline">\beta</code>, for every braid and every number of strands. For the writhe-normalised (HOMFLY-type) invariant <code class="language-math math-inline">\mu^{e(\beta)}\,\mathrm{tr}(\beta)</code>, where <code class="language-math math-inline">\mu</code> is a unit with <code class="language-math math-inline">\mu^2 z = z - a</code>, the shift of <code class="language-math math-inline">z</code> is absorbed. The mirror data are normalised by <code class="language-math math-inline">\mu^{-1}</code> with the same loop value <code class="language-math math-inline">D = \mu z</code>, and the normalised invariant of <code class="language-math math-inline">\mathrm{CPT}(\beta)</code> at <code class="language-math math-inline">(q, \mu)</code> equals that of <code class="language-math math-inline">\beta</code> at <code class="language-math math-inline">(q^{-1}, \mu^{-1})</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:cpt-d6-d7-d8-closure</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>CPT closure: charge conjugation, parity and time reversal jointly preserve the Markov trace</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/jones1987</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>cpt-closure</li><li>discrete-symmetry</li><li>compound-conjecture</li><li>duality-d6-d7-d8</li><li>markov-trace</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.ParticleInteractions.CPTClosure</dd>
+<dt>text</dt><dd>cpt-d6-d7-d8-closure.md</dd>
+<dt>leanSource</dt><dd>cpt-d6-d7-d8-closure.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/todo-review.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/todo-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "todo-review",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/todo-review.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

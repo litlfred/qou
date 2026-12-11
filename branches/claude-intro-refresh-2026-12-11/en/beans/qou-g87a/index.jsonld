@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g87a",
+  "dcterms:title": "Categorical: m=2 commuting-cell reduction — presentation-law ledger complete at algebra layer",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T06:22:33Z",
+  "dcterms:modified": "2026-07-19T06:22:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g87a--categorical-m2-commuting-cell-reduction-presentati.md"
+  },
+  "dcterms:description": ""
+}

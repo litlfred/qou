@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 producers on main cannot complete: 14 crash, 10 exceed 240s (qou-geqa)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geqa",
+  "dcterms:title": "24 producers on main cannot complete: 14 crash, 10 exceed 240s",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T20:16:11Z",
+  "dcterms:modified": "2026-11-22T21:33:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geqa--24-producers-on-main-cannot-complete-14-crash-10-e.md"
+  },
+  "dcterms:description": "## What was measured\n\nFound while running the substantive census (PR #5577): a git-baselined sweep of\nall **152** producers behind self-stale witnesses. 128 completed. The other\n**24 (16 %) could not run to completion at all** and were excluded from the rate.\n\nThis is a stronger defect class than a drifted number. A producer that cannot\nrun can never regenerate its witness, so that witness is frozen at whatever it\nlast emitted — and nothing in the corpus currently surfaces the condition. The\nstaleness audits read witnesses; they never execute producers.\n\n## CRASHED (14) — non-zero exit\n\n    computations/alpha_em_b2_bring_period_matrix_probe.py\n    computations/hadron_knot_table.py\n    computations/lepton_tower_probe_1_cinquefoil_muon.py\n    computations/low_isotope_mass_table.py\n    computations/per_irrep_pole_atom.py\n    computations/probes/h6_deuteron_free_word_chi_lambda_probe.py\n    computations/probes/pentagon_rt_torus_knot_higgs_probe.py\n    computations/probes/per_knot_density_borromean_q_locality_probe.py\n    computations/probes/qbeta_braid_nf_sdp_offset_probe.py\n    computations/probes/qbeta_habiro_element_probe.py\n    computations/probes/su4_1111_markov_trace_probe.py\n    computations/qbeta/qbeta_habiro_phase5q_dn_refactorize.py\n    computations/rho_k_h3a_refinement.py\n    computations/substrate/lever1_habiro_element_fit.py\n\n## TIMEOUT (10) — exceeded 240 s\n\n    computations/atom_mass_derived.py\n    computations/bar_pairing_binding_observable.py\n    computations/binding_depth_stratified.py\n    computations/chi_4he_binding_lossless.py\n    computations/chi_at_q_inv_via_native_mpfr.py\n    computations/delta_lambda_v_hat_z_transfer_phase5d_4.py\n    computations/gram_transfer_quadratic.py\n    computations/probes/ground_state_ordering_a3_probe.py\n    computations/probes/ksel2id_sw_identification_probe.py\n    computations/qbeta/qbeta_c4even_exact_sseries_probe.py\n\nTimeout is a budget artifact, not necessarily a defect: some of these are\nlegitimately long-compute (`qou-mnrd` records one producer that ran two hours\nwithout finishing). Re-run them with a real budget before calling any of them\nbroken. The 14 crashes are the actionable half.\n\n## Next step\n\n`computations/witness_producer_executes_audit.py` (on main via #4960) is the\nright tool — it exists precisely for \"can this producer still produce its\nwitness?\". This bean hands it 14 concrete instances rather than a sweep to\ndiscover them.\n\n## Do not\n\nDo not \"fix\" a crash by regenerating its witness in this container. Several of\nthese touch the q0 anchor machinery, and an environment-stamped regeneration is\nhow a container fingerprint gets written into the corpus — see the reverted\nwitnesses in #5333.\n\n\n## 2026-08-23 — diagnosed, and the count corrects DOWN to 12\n\nRe-ran all 14 crashers with the harness defects fixed. **Two were my own\nharness, not defects:**\n\n  * `h6_deuteron_free_word_chi_lambda_probe.py` — exits **0** once\n    `computations/` is on `PYTHONPATH`. My runner used `cwd=<producer dir>`\n    and supplied no path.\n  * `per_irrep_pole_atom.py` — declares required positionals\n    (`atoms [atoms ...]`). Running it bare is operator error.\n\nSo the honest figure is **12 broken of 152**, not 14. Same failure mode as the\ncensus itself: the harness was measuring itself. Caught before reporting this\ntime, not after.\n\n## The 12, by root cause\n\n**mpf-formatting (3) — known class, known fix, do these first.** AGENTS.md\nalready documents it: a float64 drain makes constants `mpmath.mpf`, and an\nuntouched `print(f\"{k:.7f}\")` becomes a hard `TypeError` because `mpf` has no\n`__format__`. The producer then dies *before* `json.dump`, so its witness can\nnever be regenerated.\n\n    lepton_tower_probe_1_cinquefoil_muon.py    Object of type mpf is not JSON serializable\n    pentagon_rt_torus_knot_higgs_probe.py      unsupported format string passed to mpf.__format__\n    per_knot_density_borromean_q_locality_probe.py   same\n\nFix per AGENTS.md: `float(x)` is permitted **inside an f-string for display\nonly**, or prefer `mp.nstr`. Do not widen a gate to make it pass.\n\n**Silent death (2)** — non-zero exit, no stderr at all. Worse than a traceback:\nnothing to grep for.\n\n    low_isotope_mass_table.py\n    qbeta_braid_nf_sdp_offset_probe.py\n\n**Environment / input (2)**\n\n    alpha_em_b2_bring_period_matrix_probe.py   its own environment guard fires\n    lever1_habiro_element_fit.py               FileNotFoundError on an input\n\n**Genuine import defect (1)** — unlike the two artifacts above, this one still\nfails *with* `PYTHONPATH` set:\n\n    rho_k_h3a_refinement.py                    from codata_constants import ...\n\n**Library/dtype (2)**\n\n    hadron_knot_table.py       no supported conversion (dtype float64 vs object)\n    su4_1111_markov_trace_probe.py   scipy.sparse does not support dtype object\n\n**Domain errors (2)** — these may be correct refusals rather than bugs; check\nthe invariant before \"fixing\" either:\n\n    qbeta_habiro_element_probe.py         NoneType not subscriptable\n    qbeta_habiro_phase5q_dn_refactorize.py  AmDifferenceInvalid: D - n\n\n## Do not\n\nDo not regenerate any of these witnesses in an agent container. Several touch\nq0/anchor machinery, and an environment-stamped regeneration writes a container\nfingerprint into the corpus — see the reverted witnesses in #5333. Fix the\nproducer, and let the witness be regenerated where the environment is right.\n\n## 2026-08-24 — DEFINITIVE: 8 broken, not 14. Four were the harness.\n\nThe census reported 14 crashes. Re-tested properly, **8 are real**. The count\ncorrected downward four times, and each correction was a different defect in my\nown runner — that taxonomy is worth more than the number:\n\n| artifact | producer | why the census was wrong |\n|---|---|---|\n| missing `PYTHONPATH` | `h6_deuteron_free_word_chi_lambda_probe` | needs `computations/` importable; exits 0 with it |\n| required CLI args | `per_irrep_pole_atom` | declares positionals; a bare run is operator error |\n| sweep order-dependence | `lepton_tower_probe_1_cinquefoil_muon` | exits 0 **in isolation**; a sweep that already set PYTHONPATH still called it broken |\n| wrong cwd convention | `lever1_habiro_element_fit` | uses REPO-ROOT-relative paths; exits 0 from root, fails from its own dir |\n\n**A producer-runner is only trustworthy if it does all four:** sets\n`PYTHONPATH` to `computations/` and `computations/substrate/`; skips producers\ndeclaring required positionals; cleans the tree **before** each run as well as\nafter; and tries **both** `cwd=<producer dir>` and `cwd=<repo root>` before\ncalling anything broken.\n\nFixed this session (PR #5615, both now exit 0 either way):\n\n    per_knot_density_borromean_q_locality_probe.py   mpf f-string x5, numerics unchanged\n    pentagon_rt_torus_knot_higgs_probe.py            mpf f-string + _fmt_deep serializer\n\n## The 8 genuinely broken\n\n    alpha_em_b2_bring_period_matrix_probe.py    its own environment guard fires\n    hadron_knot_table.py                        dtype float64 vs object\n    su4_1111_markov_trace_probe.py              scipy.sparse rejects dtype object\n    low_isotope_mass_table.py                   exit 2, NO stderr\n    qbeta_braid_nf_sdp_offset_probe.py          exit 2, NO stderr\n    rho_k_h3a_refinement.py                     import fails even with PYTHONPATH\n    qbeta_habiro_element_probe.py               NoneType not subscriptable\n    qbeta_habiro_phase5q_dn_refactorize.py      AmDifferenceInvalid: D - n\n\nThe two `exit 2, no stderr` cases are the worst to inherit: nothing to grep for.\nThe last two may be **correct refusals** rather than bugs — check the invariant\neach is asserting before \"fixing\" either.\n\n## 2026-08-24, second correction — 4 broken, not 8, and not 14\n\nTwo more of the \"8\" turned out to be guards, and two more had already succeeded.\n**A non-zero exit is not a defect.** The classifier has to look for a traceback.\n\n**Deliberate refusals — working correctly:**\n\n    low_isotope_mass_table.py            refuses: precision below committed target_dps\n                                         (names its own --allow-precision-downgrade flag)\n    qbeta_braid_nf_sdp_offset_probe.py   refuses: mp.lu_solve would NOT raise, returns\n                                         ~1e50 entries at ~1e-3 residual; running on\n                                         \"would publish laundered numbers\"\n\nBoth print their reason to **stdout**. My harness captured stderr only, so it saw\n\"(no stderr)\" and filed them as mysterious crashes. They are the anti-laundering\ndiscipline functioning exactly as designed.\n\n**Succeeded, then exited non-zero:**\n\n    alpha_em_b2_bring_period_matrix_probe.py   writes its witness, then flags an\n                                               environment check\n    rho_k_h3a_refinement.py                    writes rho-k-h3a-refinement.witness.json\n                                               (11275 B, closure error 0.0 MeV), then\n                                               exits 2 on DeprecationWarnings\n\n**The 4 genuinely broken — all carry tracebacks:**\n\n    hadron_knot_table.py                     TypeError: dtype float64 vs object\n    su4_1111_markov_trace_probe.py           ValueError: scipy.sparse rejects dtype object\n    qbeta_habiro_element_probe.py            TypeError: NoneType not subscriptable\n    qbeta_habiro_phase5q_dn_refactorize.py   AmDifferenceInvalid: D - n\n\nThe last two may still be correct refusals raised as exceptions rather than clean\nexits — check the invariant each asserts before \"fixing\" either.\n\n## The full unwind: 14 -> 4\n\n    4  harness artifacts   PYTHONPATH x2, sweep order-dependence, cwd convention\n    4  non-zero by design  2 guards + 2 that wrote their witness first\n    2  real, now fixed     mpf-formatting (PR #5615)\n    4  real, outstanding   tracebacks, listed above\n\nSix requirements for a trustworthy producer-runner, each bought by one of the\nabove: set PYTHONPATH; skip scripts with required positionals; clean the tree\nBEFORE each run as well as after; try both cwd=<producer dir> and cwd=<repo\nroot>; capture stdout as well as stderr; and check for a traceback rather than\ntrusting the exit code.\n\n## 2026-08-24 — re-verified against main: 2 broken, not 4\n\nRebased onto main (+368) and re-ran all four names on the current tree.\n\n| producer | verdict now |\n|---|---|\n| `hadron_knot_table` | **fixed on main** by the sibling `qou-n7ue` arc (`46dcfc62a57`). Runs; slow — the \"honest cost\" that bean records. Not mine to touch. |\n| `qbeta_habiro_phase5q_dn_refactorize` | **NOT a defect.** Raises `AmDifferenceInvalid`, a `ValueError` subclass `habiro/habiro_coefficients_atomic.py:488` defines for \"when a_m-differencing would silently build the wrong object\". Names the correct route and beans `qou-0ndb` / `qou-lnog`. Same class as `qbeta_braid_nf_sdp_offset_probe`'s refusal — a guard, working. |\n| `su4_1111_markov_trace_probe` | real. `ValueError: scipy.sparse does not support dtype object` — an `mpf` reaching a sparse matrix. |\n| `qbeta_habiro_element_probe` | real. `TypeError: 'NoneType' object is not subscriptable` at `main()`. |\n\n### The sixth harness defect — my own checklist misfired\n\nThe five-item checklist I committed said \"check for a **traceback** rather than\ntrusting the exit code\". That rule is what put `phase5q_dn_refactorize` on the\nbroken list: **a traceback is not proof of a defect either.** A refusal\nimplemented as a raised domain exception is indistinguishable from a crash by\nshape alone. The discriminator is whether the exception type is one the\nproducer's own import cone defines — a seventh item, now in AGENTS.md.\n\nWorth naming plainly: this is the *fourth* consecutive downward correction to\nthis count (14 → 12 → 8 → 4 → 2), and every one of them was my measurement, not\nthe corpus. The rate of false \"broken\" verdicts from a naive runner is roughly\n6 in 7.\n\n### Overlap\n\n`qou-n7ue` is actively draining this same backlog and covered five producers\n(`hadron_knot_table`, `parabolic_cylinder_channel_mixing_probe`,\n`vhat_per_crossing_chain`, `derivation_chain_validator`,\n`habiro_interpolate_cross_validator`). Only `hadron_knot_table` overlapped mine.\nThe two remaining real defects above are **not** in that arc's scope.\n\n## 2026-08-24 — both remaining defects addressed; count closes at 0 outstanding\n\n| producer | disposition |\n|---|---|\n| `qbeta_habiro_element_probe` | **FIXED, exits 0.** Two stacked defects — a `check_q`→`u` rename crash masking a mis-scoped guard. Witness held (convention-C→D migration + weaker container env): bean `qou-5nyg`. |\n| `su4_1111_markov_trace_probe` | **RECLASSIFIED to guard.** Exact χ_λ is unaffordable (measured 65.7 s at dim=132 ⇒ ~571 h at dim=4158, one irrep of ten); float64 is banned for probes. Now refuses explicitly. Real fix — sparse-mpf character product — is bean `qou-fmoi`. |\n\n### Final tally, from a census that opened at 14\n\n    14  reported broken\n    -6  harness artifacts (PYTHONPATH ×2, required positionals,\n        order-dependence, cwd convention, stderr-only capture)\n    -5  guards working correctly (4 exiting, 1 raising)\n    -1  fixed on main by the sibling qou-n7ue arc (hadron_knot_table)\n    -2  real, fixed here (mpf f-strings — PR #5615)\n    -2  real, addressed here (habiro fixed; su4 reclassified + beaned)\n    ---\n     0  outstanding\n\nFive corrections, every one downward, every one my measurement rather than the\ncorpus: **14 → 12 → 8 → 4 → 2 → 0**. The generalisable number is the false-positive\nrate of a naive producer-runner, which came out around **6 in 7**.\n\n### The two rules this cost, both now in AGENTS.md\n\n1. A non-zero exit is not a defect — a guard may refuse by design, and it\n   explains itself on **stdout**, which a stderr-only harness never sees.\n2. A **traceback** is not proof of a defect either — a refusal raised as a\n   domain exception is indistinguishable from a crash by shape. The\n   discriminator is whether the exception type is one the producer's own import\n   cone defines. This second rule was learned by watching the *first* one's\n   checklist misfire.\n\n`su4` is the neat closure: the right disposition for it turned out to be\n*joining* the category this bean spent five corrections learning to recognise.\n\n## 2026-08-24, later — RETRACTED: hadron_knot_table is unresolved, not fixed\n\nI wrote above that `hadron_knot_table` \"is **fixed on main** by the sibling\n`qou-n7ue` arc … Runs; slow\". **That was not measured.** What I measured was a\n**timeout** — three `A=1` atoms printed, no traceback, then the 900 s budget\nexpired. I read the absence of a traceback as success.\n\nThe sibling bean `qou-q7lf` (landed on main after my run) reports a **second**\nscipy-sparse boundary, and it is not the one its own title names:\n\n    hecke_core_legacy.py:1435 unified_iterative_correction\n        Msig = sig_sparse.T.dot(M_run.T).T\n    TypeError: no supported conversion for types: (dtype('float64'), dtype('O'))\n\nsparse **multiplication**, not construction. It is reached through\n`binding_energy`, which for `A = 1` returns 0 without engaging the correction\nloop — so the three atoms I saw complete prove nothing about it. My run timed\nout **at deuterium**, the first atom that would have exercised the path.\n\n### The third direction of the same error\n\nThis bean already carries two rules bought the hard way: a non-zero exit is not\nproof of a defect, and a traceback is not proof of a defect. Here is the mirror:\n\n> **A timeout is not proof of success.**\n\nAll three are the same mistake — treating a *process-level signal* as a verdict\nabout the *computation*. The first two cost false negatives (\"broken\" when it\nwas not); this one cost a false **positive**, which is worse, because it removed\na producer from the backlog and put \"fixed\" into AGENTS.md and a PR body.\n\nThat is now 6 corrections on this census, and the first one in the optimistic\ndirection: **14 → 12 → 8 → 4 → 2 → 0 → 1**.\n\n### Consequence for the tally\n\n`hadron_knot_table` returns to **unresolved**, owned by `qou-q7lf` / the\n`qou-n7ue` arc — not by me, and not counted as fixed here. The sibling's bean\nalready scopes it properly: the sparse path is an O(dim·nnz) vs O(dim³)\noptimisation with no scipy.sparse-over-mpf equivalent, so the options are dense\nmpmath (needs measuring), routing off `hecke_core_legacy` (10 live importers),\nor declaring the producer exploratory-only. A scoping decision, not a repair.\n\nNothing else in the tally moves: the four producers this branch touches are\nunaffected, and none of them go through `hecke_core_legacy`.\n\n## 2026-08-24, later still — my RETRACTION was also wrong, in the other direction\n\nSettled from the code, not the clock. `hadron_knot_table` **does not crash at\n`A ≥ 2`**. Two commits landed on `main` on 2026-08-24:\n\n- `da645cf0f32` — *\"the sparse crossing loop died on mpf coefficients\"*\n- `46dcfc62a57` — *\"hadron_knot_table no longer crashes — two defects, and an\n  honest cost\"*\n\nBoth postdate `qou-q7lf`'s last update (2026-08-23T23:08). The live\n`unified_iterative_correction` computes `exact_chain` **before** the loop,\nroutes an exact chain off scipy entirely, and accumulates over σ's nonzeros in\nCOO — `O(dim·nnz)`, the same complexity the float64 branch gets from sparse\nBLAS. Its own comment refuses to coerce `c`/`d` to float, citing AGENTS.md.\n\nMeasured here: three `A=1` atoms complete, then deuterium ran a **full 50\nminutes and was killed by its own timeout** (`exit 124`), with **zero\ntracebacks** in the log. It neither crashed nor finished.\n\n**Keep those two claims apart — this is the very signal that started the\nconfusion.** \"Does not crash\" is established **by the code**: an exact chain\nprovably never reaches a scipy call, so no boundary is left to die at. The\n50-minute run *corroborates* it and is not what proves it — a timeout could not\nhave proved it, and no finite run excludes a crash at minute 51. What the run\ndoes establish on its own is the **cost**: > 50 min for one bound atom of\nnineteen. That is the \"honest cost\" the sibling's commit message names.\n\n### So both of my positions were wrong, and differently\n\n| | claim | why it was wrong |\n|---|---|---|\n| first | \"runs, slowly — fixed by `qou-n7ue`\" | **no evidence.** Read a timeout as success. Happened to be right. |\n| retraction | \"unresolved, still crashes at `A ≥ 2`\" | **stale evidence.** Adopted a sibling bean that `main` had already overtaken. |\n\n### The lesson, and it is not the one I already wrote down\n\nI spent this whole census learning that a process signal is not a verdict, and\napplied it rigorously to my own claims. Then I took a sibling's bean at face\nvalue because it was specific, recent, and written by someone else.\n\n**A sibling's bean is not a primary source.** AGENTS.md's corpus-grep\ndiscipline already says this about source-file `## Status` notes — *\"not\nauthoritative: the corpus is the source of truth\"* — and it applies to beans\nverbatim. A bean is a status note with a nicer filename. The check that would\nhave caught it is one line: `git log origin/main -- <the file the bean names>`.\n\nNote the shape: this is the same error as reading a timeout as a verdict. Both\nsubstitute a *proxy* for the thing itself — there, a process signal for the\ncomputation; here, someone's write-up for the code.\n\n### Consequence for the tally\n\n`hadron_knot_table` leaves the broken list for good. It is **slow**, owned by\n`qou-n7ue`, and its 19-atom table should not be expected to finish. The tally\nreturns to **0 outstanding** — reached, this time, by reading the code.\n\n    14 -> 12 -> 8 -> 4 -> 2 -> 0 -> 1 -> 0\n\nSeven corrections. Six mine.\n\n\n## 2026-09-13 — the count closed at 0, and the class has since REFILLED\n\nNot a correction to anything measured here: this bean's runner was right, and\n\"0 outstanding\" was true on 2026-08-24.\n\n**`binding_ladder_catalog.py` broke on 2026-09-05, eleven days after that\nline was written**, and is a genuine crash of exactly the kind this bean\ncounted — `TypeError: Object of type mpf is not JSON serializable`, exit 1.\nIt is absent from every list above because it was healthy when they were made.\n\n**It is also worse than the crashes counted here, and the difference is\ngeneral.** The corpus witness idiom truncates before it can fail:\n\n    with open(out_path, \"w\") as fp:\n        json.dump(out, fp, indent=2)\n\nso the run does not merely fail to update the witness — it **destroys** it,\n7352 bytes to 491 measured. A crash census that only records exit codes does\nnot distinguish \"did not write\" from \"deleted what was there\".\n\n**The reusable point for whoever re-runs this census: a closed count here\nmeans *drained on that date*, never *fixed*.** Every pass that lifts a\nconstant to `mpf` without re-running its consumers mints new members —\n`70ae502091a` (qou-psjm, 372 literals across 178 files) did exactly that.\nSame shape as `qou-ldwx`'s finding about the ratchet's inherited red being a\nrecurring source rather than one file.\n\nFixed and tracked as `qou-lz8f`, with a **static** detector\n(`computations/audits/mpf_json_encoder_audit.py`) — static because you cannot\nscreen for this one by running the candidates, since running them is what does\nthe damage. 38 candidates from the regression vector; 1 confirmed, 37\nunverified.\n\n## 2026-11-22 — CLOSED: census drained to 0; the refill is tracked by qou-lz8f (bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\nThis bean's census reached \"0 outstanding\" (the tally above). The 2026-09-13 entry records that the class refills, and hands the refill to `qou-lz8f` (in-progress, with the static detector `computations/audits/mpf_json_encoder_audit.py`). Keeping two open beans on one live class splits the record; the live one is `qou-lz8f`.\n\n## 2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Retroactive review of this pass's closure against `docs/coordination/owner-rulings.md` on main `3c4c98fccf3`.\n\n**Verdict: ALREADY-DONE (closure stands).** The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-geqa/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-geqa</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>24 producers on main cannot complete: 14 crash, 10 exceed 240s</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T20:16:11Z">2026-08-23 20:16 UTC</time></span>
+      <span>Updated <time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geqa--24-producers-on-main-cannot-complete-14-crash-10-e.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-geqa--24-producers-on-main-cannot-complete-14-crash-10-e.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-geqa</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T20:16:11Z">2026-08-23 20:16 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What was measured</h2>
+<p>Found while running the substantive census (<a href="https://github.com/litlfred/qou/pull/5577">PR #5577</a>): a git-baselined sweep of
+all <strong>152</strong> producers behind self-stale witnesses. 128 completed. The other
+<strong>24 (16 %) could not run to completion at all</strong> and were excluded from the rate.</p>
+<p>This is a stronger defect class than a drifted number. A producer that cannot
+run can never regenerate its witness, so that witness is frozen at whatever it
+last emitted — and nothing in the corpus currently surfaces the condition. The
+staleness audits read witnesses; they never execute producers.</p>
+<h2>CRASHED (14) — non-zero exit</h2>
+<pre><code>computations/alpha_em_b2_bring_period_matrix_probe.py
+computations/hadron_knot_table.py
+computations/lepton_tower_probe_1_cinquefoil_muon.py
+computations/low_isotope_mass_table.py
+computations/per_irrep_pole_atom.py
+computations/probes/h6_deuteron_free_word_chi_lambda_probe.py
+computations/probes/pentagon_rt_torus_knot_higgs_probe.py
+computations/probes/per_knot_density_borromean_q_locality_probe.py
+computations/probes/qbeta_braid_nf_sdp_offset_probe.py
+computations/probes/qbeta_habiro_element_probe.py
+computations/probes/su4_1111_markov_trace_probe.py
+computations/qbeta/qbeta_habiro_phase5q_dn_refactorize.py
+computations/rho_k_h3a_refinement.py
+computations/substrate/lever1_habiro_element_fit.py
+</code></pre>
+<h2>TIMEOUT (10) — exceeded 240 s</h2>
+<pre><code>computations/atom_mass_derived.py
+computations/bar_pairing_binding_observable.py
+computations/binding_depth_stratified.py
+computations/chi_4he_binding_lossless.py
+computations/chi_at_q_inv_via_native_mpfr.py
+computations/delta_lambda_v_hat_z_transfer_phase5d_4.py
+computations/gram_transfer_quadratic.py
+computations/probes/ground_state_ordering_a3_probe.py
+computations/probes/ksel2id_sw_identification_probe.py
+computations/qbeta/qbeta_c4even_exact_sseries_probe.py
+</code></pre>
+<p>Timeout is a budget artifact, not necessarily a defect: some of these are
+legitimately long-compute (<a href="../qou-mnrd/"><code>qou-mnrd</code></a> records one producer that ran two hours
+without finishing). Re-run them with a real budget before calling any of them
+broken. The 14 crashes are the actionable half.</p>
+<h2>Next step</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_producer_executes_audit.py"><code>computations/witness_producer_executes_audit.py</code></a> (on main via <a href="https://github.com/litlfred/qou/issues/4960">#4960</a>) is the
+right tool — it exists precisely for "can this producer still produce its
+witness?". This bean hands it 14 concrete instances rather than a sweep to
+discover them.</p>
+<h2>Do not</h2>
+<p>Do not "fix" a crash by regenerating its witness in this container. Several of
+these touch the q0 anchor machinery, and an environment-stamped regeneration is
+how a container fingerprint gets written into the corpus — see the reverted
+witnesses in <a href="https://github.com/litlfred/qou/issues/5333">#5333</a>.</p>
+<h2>2026-08-23 — diagnosed, and the count corrects DOWN to 12</h2>
+<p>Re-ran all 14 crashers with the harness defects fixed. <strong>Two were my own
+harness, not defects:</strong></p>
+<ul>
+<li><code>h6_deuteron_free_word_chi_lambda_probe.py</code> — exits <strong>0</strong> once
+<code>computations/</code> is on <code>PYTHONPATH</code>. My runner used <code>cwd=&#x3C;producer dir></code>
+and supplied no path.</li>
+<li><code>per_irrep_pole_atom.py</code> — declares required positionals
+(<code>atoms [atoms ...]</code>). Running it bare is operator error.</li>
+</ul>
+<p>So the honest figure is <strong>12 broken of 152</strong>, not 14. Same failure mode as the
+census itself: the harness was measuring itself. Caught before reporting this
+time, not after.</p>
+<h2>The 12, by root cause</h2>
+<p><strong>mpf-formatting (3) — known class, known fix, do these first.</strong> AGENTS.md
+already documents it: a float64 drain makes constants <code>mpmath.mpf</code>, and an
+untouched <code>print(f"{k:.7f}")</code> becomes a hard <code>TypeError</code> because <code>mpf</code> has no
+<code>__format__</code>. The producer then dies <em>before</em> <code>json.dump</code>, so its witness can
+never be regenerated.</p>
+<pre><code>lepton_tower_probe_1_cinquefoil_muon.py    Object of type mpf is not JSON serializable
+pentagon_rt_torus_knot_higgs_probe.py      unsupported format string passed to mpf.__format__
+per_knot_density_borromean_q_locality_probe.py   same
+</code></pre>
+<p>Fix per AGENTS.md: <code>float(x)</code> is permitted <strong>inside an f-string for display
+only</strong>, or prefer <code>mp.nstr</code>. Do not widen a gate to make it pass.</p>
+<p><strong>Silent death (2)</strong> — non-zero exit, no stderr at all. Worse than a traceback:
+nothing to grep for.</p>
+<pre><code>low_isotope_mass_table.py
+qbeta_braid_nf_sdp_offset_probe.py
+</code></pre>
+<p><strong>Environment / input (2)</strong></p>
+<pre><code>alpha_em_b2_bring_period_matrix_probe.py   its own environment guard fires
+lever1_habiro_element_fit.py               FileNotFoundError on an input
+</code></pre>
+<p><strong>Genuine import defect (1)</strong> — unlike the two artifacts above, this one still
+fails <em>with</em> <code>PYTHONPATH</code> set:</p>
+<pre><code>rho_k_h3a_refinement.py                    from codata_constants import ...
+</code></pre>
+<p><strong>Library/dtype (2)</strong></p>
+<pre><code>hadron_knot_table.py       no supported conversion (dtype float64 vs object)
+su4_1111_markov_trace_probe.py   scipy.sparse does not support dtype object
+</code></pre>
+<p><strong>Domain errors (2)</strong> — these may be correct refusals rather than bugs; check
+the invariant before "fixing" either:</p>
+<pre><code>qbeta_habiro_element_probe.py         NoneType not subscriptable
+qbeta_habiro_phase5q_dn_refactorize.py  AmDifferenceInvalid: D - n
+</code></pre>
+<h2>Do not</h2>
+<p>Do not regenerate any of these witnesses in an agent container. Several touch
+q0/anchor machinery, and an environment-stamped regeneration writes a container
+fingerprint into the corpus — see the reverted witnesses in <a href="https://github.com/litlfred/qou/issues/5333">#5333</a>. Fix the
+producer, and let the witness be regenerated where the environment is right.</p>
+<h2>2026-08-24 — DEFINITIVE: 8 broken, not 14. Four were the harness.</h2>
+<p>The census reported 14 crashes. Re-tested properly, <strong>8 are real</strong>. The count
+corrected downward four times, and each correction was a different defect in my
+own runner — that taxonomy is worth more than the number:</p>
+<table>
+<thead>
+<tr>
+<th>artifact</th>
+<th>producer</th>
+<th>why the census was wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>missing <code>PYTHONPATH</code></td>
+<td><code>h6_deuteron_free_word_chi_lambda_probe</code></td>
+<td>needs <code>computations/</code> importable; exits 0 with it</td>
+</tr>
+<tr>
+<td>required CLI args</td>
+<td><code>per_irrep_pole_atom</code></td>
+<td>declares positionals; a bare run is operator error</td>
+</tr>
+<tr>
+<td>sweep order-dependence</td>
+<td><code>lepton_tower_probe_1_cinquefoil_muon</code></td>
+<td>exits 0 <strong>in isolation</strong>; a sweep that already set PYTHONPATH still called it broken</td>
+</tr>
+<tr>
+<td>wrong cwd convention</td>
+<td><code>lever1_habiro_element_fit</code></td>
+<td>uses REPO-ROOT-relative paths; exits 0 from root, fails from its own dir</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A producer-runner is only trustworthy if it does all four:</strong> sets
+<code>PYTHONPATH</code> to <code>computations/</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>; skips producers
+declaring required positionals; cleans the tree <strong>before</strong> each run as well as
+after; and tries <strong>both</strong> <code>cwd=&#x3C;producer dir></code> and <code>cwd=&#x3C;repo root></code> before
+calling anything broken.</p>
+<p>Fixed this session (<a href="https://github.com/litlfred/qou/pull/5615">PR #5615</a>, both now exit 0 either way):</p>
+<pre><code>per_knot_density_borromean_q_locality_probe.py   mpf f-string x5, numerics unchanged
+pentagon_rt_torus_knot_higgs_probe.py            mpf f-string + _fmt_deep serializer
+</code></pre>
+<h2>The 8 genuinely broken</h2>
+<pre><code>alpha_em_b2_bring_period_matrix_probe.py    its own environment guard fires
+hadron_knot_table.py                        dtype float64 vs object
+su4_1111_markov_trace_probe.py              scipy.sparse rejects dtype object
+low_isotope_mass_table.py                   exit 2, NO stderr
+qbeta_braid_nf_sdp_offset_probe.py          exit 2, NO stderr
+rho_k_h3a_refinement.py                     import fails even with PYTHONPATH
+qbeta_habiro_element_probe.py               NoneType not subscriptable
+qbeta_habiro_phase5q_dn_refactorize.py      AmDifferenceInvalid: D - n
+</code></pre>
+<p>The two <code>exit 2, no stderr</code> cases are the worst to inherit: nothing to grep for.
+The last two may be <strong>correct refusals</strong> rather than bugs — check the invariant
+each is asserting before "fixing" either.</p>
+<h2>2026-08-24, second correction — 4 broken, not 8, and not 14</h2>
+<p>Two more of the "8" turned out to be guards, and two more had already succeeded.
+<strong>A non-zero exit is not a defect.</strong> The classifier has to look for a traceback.</p>
+<p><strong>Deliberate refusals — working correctly:</strong></p>
+<pre><code>low_isotope_mass_table.py            refuses: precision below committed target_dps
+                                     (names its own --allow-precision-downgrade flag)
+qbeta_braid_nf_sdp_offset_probe.py   refuses: mp.lu_solve would NOT raise, returns
+                                     ~1e50 entries at ~1e-3 residual; running on
+                                     "would publish laundered numbers"
+</code></pre>
+<p>Both print their reason to <strong>stdout</strong>. My harness captured stderr only, so it saw
+"(no stderr)" and filed them as mysterious crashes. They are the anti-laundering
+discipline functioning exactly as designed.</p>
+<p><strong>Succeeded, then exited non-zero:</strong></p>
+<pre><code>alpha_em_b2_bring_period_matrix_probe.py   writes its witness, then flags an
+                                           environment check
+rho_k_h3a_refinement.py                    writes rho-k-h3a-refinement.witness.json
+                                           (11275 B, closure error 0.0 MeV), then
+                                           exits 2 on DeprecationWarnings
+</code></pre>
+<p><strong>The 4 genuinely broken — all carry tracebacks:</strong></p>
+<pre><code>hadron_knot_table.py                     TypeError: dtype float64 vs object
+su4_1111_markov_trace_probe.py           ValueError: scipy.sparse rejects dtype object
+qbeta_habiro_element_probe.py            TypeError: NoneType not subscriptable
+qbeta_habiro_phase5q_dn_refactorize.py   AmDifferenceInvalid: D - n
+</code></pre>
+<p>The last two may still be correct refusals raised as exceptions rather than clean
+exits — check the invariant each asserts before "fixing" either.</p>
+<h2>The full unwind: 14 -> 4</h2>
+<pre><code>4  harness artifacts   PYTHONPATH x2, sweep order-dependence, cwd convention
+4  non-zero by design  2 guards + 2 that wrote their witness first
+2  real, now fixed     mpf-formatting (PR #5615)
+4  real, outstanding   tracebacks, listed above
+</code></pre>
+<p>Six requirements for a trustworthy producer-runner, each bought by one of the
+above: set PYTHONPATH; skip scripts with required positionals; clean the tree
+BEFORE each run as well as after; try both cwd= and cwd=; capture stdout as well as stderr; and check for a traceback rather than
+trusting the exit code.</p>
+<h2>2026-08-24 — re-verified against main: 2 broken, not 4</h2>
+<p>Rebased onto main (+368) and re-ran all four names on the current tree.</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>verdict now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hadron_knot_table</code></td>
+<td><strong>fixed on main</strong> by the sibling <a href="../qou-n7ue/"><code>qou-n7ue</code></a> arc (<a href="https://github.com/litlfred/qou/commit/46dcfc62a57"><code>46dcfc62a57</code></a>). Runs; slow — the "honest cost" that bean records. Not mine to touch.</td>
+</tr>
+<tr>
+<td><code>qbeta_habiro_phase5q_dn_refactorize</code></td>
+<td><strong>NOT a defect.</strong> Raises <code>AmDifferenceInvalid</code>, a <code>ValueError</code> subclass <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py#L488"><code>habiro/habiro_coefficients_atomic.py:488</code></a> defines for "when a_m-differencing would silently build the wrong object". Names the correct route and beans <a href="../qou-0ndb/"><code>qou-0ndb</code></a> / <a href="../qou-lnog/"><code>qou-lnog</code></a>. Same class as <code>qbeta_braid_nf_sdp_offset_probe</code>'s refusal — a guard, working.</td>
+</tr>
+<tr>
+<td><code>su4_1111_markov_trace_probe</code></td>
+<td>real. <code>ValueError: scipy.sparse does not support dtype object</code> — an <code>mpf</code> reaching a sparse matrix.</td>
+</tr>
+<tr>
+<td><code>qbeta_habiro_element_probe</code></td>
+<td>real. <code>TypeError: 'NoneType' object is not subscriptable</code> at <code>main()</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>The sixth harness defect — my own checklist misfired</h3>
+<p>The five-item checklist I committed said "check for a <strong>traceback</strong> rather than
+trusting the exit code". That rule is what put <code>phase5q_dn_refactorize</code> on the
+broken list: <strong>a traceback is not proof of a defect either.</strong> A refusal
+implemented as a raised domain exception is indistinguishable from a crash by
+shape alone. The discriminator is whether the exception type is one the
+producer's own import cone defines — a seventh item, now in AGENTS.md.</p>
+<p>Worth naming plainly: this is the <em>fourth</em> consecutive downward correction to
+this count (14 → 12 → 8 → 4 → 2), and every one of them was my measurement, not
+the corpus. The rate of false "broken" verdicts from a naive runner is roughly
+6 in 7.</p>
+<h3>Overlap</h3>
+<p><a href="../qou-n7ue/"><code>qou-n7ue</code></a> is actively draining this same backlog and covered five producers
+(<code>hadron_knot_table</code>, <code>parabolic_cylinder_channel_mixing_probe</code>,
+<code>vhat_per_crossing_chain</code>, <code>derivation_chain_validator</code>,
+<code>habiro_interpolate_cross_validator</code>). Only <code>hadron_knot_table</code> overlapped mine.
+The two remaining real defects above are <strong>not</strong> in that arc's scope.</p>
+<h2>2026-08-24 — both remaining defects addressed; count closes at 0 outstanding</h2>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qbeta_habiro_element_probe</code></td>
+<td><strong>FIXED, exits 0.</strong> Two stacked defects — a <code>check_q</code>→<code>u</code> rename crash masking a mis-scoped guard. Witness held (convention-C→D migration + weaker container env): bean <a href="../qou-5nyg/"><code>qou-5nyg</code></a>.</td>
+</tr>
+<tr>
+<td><code>su4_1111_markov_trace_probe</code></td>
+<td><strong>RECLASSIFIED to guard.</strong> Exact χ_λ is unaffordable (measured 65.7 s at dim=132 ⇒ ~571 h at dim=4158, one irrep of ten); float64 is banned for probes. Now refuses explicitly. Real fix — sparse-mpf character product — is bean <a href="../qou-fmoi/"><code>qou-fmoi</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Final tally, from a census that opened at 14</h3>
+<pre><code>14  reported broken
+-6  harness artifacts (PYTHONPATH ×2, required positionals,
+    order-dependence, cwd convention, stderr-only capture)
+-5  guards working correctly (4 exiting, 1 raising)
+-1  fixed on main by the sibling qou-n7ue arc (hadron_knot_table)
+-2  real, fixed here (mpf f-strings — PR #5615)
+-2  real, addressed here (habiro fixed; su4 reclassified + beaned)
+---
+ 0  outstanding
+</code></pre>
+<p>Five corrections, every one downward, every one my measurement rather than the
+corpus: <strong>14 → 12 → 8 → 4 → 2 → 0</strong>. The generalisable number is the false-positive
+rate of a naive producer-runner, which came out around <strong>6 in 7</strong>.</p>
+<h3>The two rules this cost, both now in AGENTS.md</h3>
+<ol>
+<li>A non-zero exit is not a defect — a guard may refuse by design, and it
+explains itself on <strong>stdout</strong>, which a stderr-only harness never sees.</li>
+<li>A <strong>traceback</strong> is not proof of a defect either — a refusal raised as a
+domain exception is indistinguishable from a crash by shape. The
+discriminator is whether the exception type is one the producer's own import
+cone defines. This second rule was learned by watching the <em>first</em> one's
+checklist misfire.</li>
+</ol>
+<p><code>su4</code> is the neat closure: the right disposition for it turned out to be
+<em>joining</em> the category this bean spent five corrections learning to recognise.</p>
+<h2>2026-08-24, later — RETRACTED: hadron_knot_table is unresolved, not fixed</h2>
+<p>I wrote above that <code>hadron_knot_table</code> "is <strong>fixed on main</strong> by the sibling
+<a href="../qou-n7ue/"><code>qou-n7ue</code></a> arc … Runs; slow". <strong>That was not measured.</strong> What I measured was a
+<strong>timeout</strong> — three <code>A=1</code> atoms printed, no traceback, then the 900 s budget
+expired. I read the absence of a traceback as success.</p>
+<p>The sibling bean <a href="../qou-q7lf/"><code>qou-q7lf</code></a> (landed on main after my run) reports a <strong>second</strong>
+scipy-sparse boundary, and it is not the one its own title names:</p>
+<pre><code>hecke_core_legacy.py:1435 unified_iterative_correction
+    Msig = sig_sparse.T.dot(M_run.T).T
+TypeError: no supported conversion for types: (dtype('float64'), dtype('O'))
+</code></pre>
+<p>sparse <strong>multiplication</strong>, not construction. It is reached through
+<code>binding_energy</code>, which for <code>A = 1</code> returns 0 without engaging the correction
+loop — so the three atoms I saw complete prove nothing about it. My run timed
+out <strong>at deuterium</strong>, the first atom that would have exercised the path.</p>
+<h3>The third direction of the same error</h3>
+<p>This bean already carries two rules bought the hard way: a non-zero exit is not
+proof of a defect, and a traceback is not proof of a defect. Here is the mirror:</p>
+<blockquote>
+<p><strong>A timeout is not proof of success.</strong></p>
+</blockquote>
+<p>All three are the same mistake — treating a <em>process-level signal</em> as a verdict
+about the <em>computation</em>. The first two cost false negatives ("broken" when it
+was not); this one cost a false <strong>positive</strong>, which is worse, because it removed
+a producer from the backlog and put "fixed" into AGENTS.md and a PR body.</p>
+<p>That is now 6 corrections on this census, and the first one in the optimistic
+direction: <strong>14 → 12 → 8 → 4 → 2 → 0 → 1</strong>.</p>
+<h3>Consequence for the tally</h3>
+<p><code>hadron_knot_table</code> returns to <strong>unresolved</strong>, owned by <a href="../qou-q7lf/"><code>qou-q7lf</code></a> / the
+<a href="../qou-n7ue/"><code>qou-n7ue</code></a> arc — not by me, and not counted as fixed here. The sibling's bean
+already scopes it properly: the sparse path is an O(dim·nnz) vs O(dim³)
+optimisation with no scipy.sparse-over-mpf equivalent, so the options are dense
+mpmath (needs measuring), routing off <code>hecke_core_legacy</code> (10 live importers),
+or declaring the producer exploratory-only. A scoping decision, not a repair.</p>
+<p>Nothing else in the tally moves: the four producers this branch touches are
+unaffected, and none of them go through <code>hecke_core_legacy</code>.</p>
+<h2>2026-08-24, later still — my RETRACTION was also wrong, in the other direction</h2>
+<p>Settled from the code, not the clock. <code>hadron_knot_table</code> <strong>does not crash at
+<code>A ≥ 2</code></strong>. Two commits landed on <code>main</code> on 2026-08-24:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/commit/da645cf0f32"><code>da645cf0f32</code></a> — <em>"the sparse crossing loop died on mpf coefficients"</em></li>
+<li><a href="https://github.com/litlfred/qou/commit/46dcfc62a57"><code>46dcfc62a57</code></a> — <em>"hadron_knot_table no longer crashes — two defects, and an
+honest cost"</em></li>
+</ul>
+<p>Both postdate <a href="../qou-q7lf/"><code>qou-q7lf</code></a>'s last update (2026-08-23T23:08). The live
+<code>unified_iterative_correction</code> computes <code>exact_chain</code> <strong>before</strong> the loop,
+routes an exact chain off scipy entirely, and accumulates over σ's nonzeros in
+COO — <code>O(dim·nnz)</code>, the same complexity the float64 branch gets from sparse
+BLAS. Its own comment refuses to coerce <code>c</code>/<code>d</code> to float, citing AGENTS.md.</p>
+<p>Measured here: three <code>A=1</code> atoms complete, then deuterium ran a <strong>full 50
+minutes and was killed by its own timeout</strong> (<code>exit 124</code>), with <strong>zero
+tracebacks</strong> in the log. It neither crashed nor finished.</p>
+<p><strong>Keep those two claims apart — this is the very signal that started the
+confusion.</strong> "Does not crash" is established <strong>by the code</strong>: an exact chain
+provably never reaches a scipy call, so no boundary is left to die at. The
+50-minute run <em>corroborates</em> it and is not what proves it — a timeout could not
+have proved it, and no finite run excludes a crash at minute 51. What the run
+does establish on its own is the <strong>cost</strong>: > 50 min for one bound atom of
+nineteen. That is the "honest cost" the sibling's commit message names.</p>
+<h3>So both of my positions were wrong, and differently</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>claim</th>
+<th>why it was wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first</td>
+<td>"runs, slowly — fixed by <a href="../qou-n7ue/"><code>qou-n7ue</code></a>"</td>
+<td><strong>no evidence.</strong> Read a timeout as success. Happened to be right.</td>
+</tr>
+<tr>
+<td>retraction</td>
+<td>"unresolved, still crashes at <code>A ≥ 2</code>"</td>
+<td><strong>stale evidence.</strong> Adopted a sibling bean that <code>main</code> had already overtaken.</td>
+</tr>
+</tbody>
+</table>
+<h3>The lesson, and it is not the one I already wrote down</h3>
+<p>I spent this whole census learning that a process signal is not a verdict, and
+applied it rigorously to my own claims. Then I took a sibling's bean at face
+value because it was specific, recent, and written by someone else.</p>
+<p><strong>A sibling's bean is not a primary source.</strong> AGENTS.md's corpus-grep
+discipline already says this about source-file <code>## Status</code> notes — <em>"not
+authoritative: the corpus is the source of truth"</em> — and it applies to beans
+verbatim. A bean is a status note with a nicer filename. The check that would
+have caught it is one line: <code>git log origin/main -- &#x3C;the file the bean names></code>.</p>
+<p>Note the shape: this is the same error as reading a timeout as a verdict. Both
+substitute a <em>proxy</em> for the thing itself — there, a process signal for the
+computation; here, someone's write-up for the code.</p>
+<h3>Consequence for the tally</h3>
+<p><code>hadron_knot_table</code> leaves the broken list for good. It is <strong>slow</strong>, owned by
+<a href="../qou-n7ue/"><code>qou-n7ue</code></a>, and its 19-atom table should not be expected to finish. The tally
+returns to <strong>0 outstanding</strong> — reached, this time, by reading the code.</p>
+<pre><code>14 -> 12 -> 8 -> 4 -> 2 -> 0 -> 1 -> 0
+</code></pre>
+<p>Seven corrections. Six mine.</p>
+<h2>2026-09-13 — the count closed at 0, and the class has since REFILLED</h2>
+<p>Not a correction to anything measured here: this bean's runner was right, and
+"0 outstanding" was true on 2026-08-24.</p>
+<p><strong><code>binding_ladder_catalog.py</code> broke on 2026-09-05, eleven days after that
+line was written</strong>, and is a genuine crash of exactly the kind this bean
+counted — <code>TypeError: Object of type mpf is not JSON serializable</code>, exit 1.
+It is absent from every list above because it was healthy when they were made.</p>
+<p><strong>It is also worse than the crashes counted here, and the difference is
+general.</strong> The corpus witness idiom truncates before it can fail:</p>
+<pre><code>with open(out_path, "w") as fp:
+    json.dump(out, fp, indent=2)
+</code></pre>
+<p>so the run does not merely fail to update the witness — it <strong>destroys</strong> it,
+7352 bytes to 491 measured. A crash census that only records exit codes does
+not distinguish "did not write" from "deleted what was there".</p>
+<p><strong>The reusable point for whoever re-runs this census: a closed count here
+means <em>drained on that date</em>, never <em>fixed</em>.</strong> Every pass that lifts a
+constant to <code>mpf</code> without re-running its consumers mints new members —
+<a href="https://github.com/litlfred/qou/commit/70ae502091a"><code>70ae502091a</code></a> (<a href="../qou-psjm/">qou-psjm</a>, 372 literals across 178 files) did exactly that.
+Same shape as <a href="../qou-ldwx/"><code>qou-ldwx</code></a>'s finding about the ratchet's inherited red being a
+recurring source rather than one file.</p>
+<p>Fixed and tracked as <a href="../qou-lz8f/"><code>qou-lz8f</code></a>, with a <strong>static</strong> detector
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a>) — static because you cannot
+screen for this one by running the candidates, since running them is what does
+the damage. 38 candidates from the regression vector; 1 confirmed, 37
+unverified.</p>
+<h2>2026-11-22 — CLOSED: census drained to 0; the refill is tracked by <a href="../qou-lz8f/">qou-lz8f</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>This bean's census reached "0 outstanding" (the tally above). The 2026-09-13 entry records that the class refills, and hands the refill to <a href="../qou-lz8f/"><code>qou-lz8f</code></a> (in-progress, with the static detector <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a>). Keeping two open beans on one live class splits the record; the live one is <a href="../qou-lz8f/"><code>qou-lz8f</code></a>.</p>
+<h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

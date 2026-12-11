@@ -1,0 +1,454 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-0706.3077v2",
+  "title": "arxiv-0706.3077v2",
+  "variant": "pdf",
+  "pages": 5,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 676,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "boltzmann weights",
+          "heading": false
+        },
+        {
+          "term": "faddeev-volkov model",
+          "heading": false
+        },
+        {
+          "term": "square lattice",
+          "heading": false
+        },
+        {
+          "term": "vertical edges",
+          "heading": false
+        },
+        {
+          "term": "thurston discrete",
+          "heading": false
+        },
+        {
+          "term": "rapidity",
+          "heading": false
+        },
+        {
+          "term": "dashed lines",
+          "heading": false
+        },
+        {
+          "term": "modular double",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:0706.3077v2 [cond-mat.stat-mech] 10 Jul 2007 Exact solution of the Faddeev-Volkov model Vladimir V. Bazhanov, Vladimir V. Mangazeev, and Sergey M. Sergeev Department of Theoretical Physics, Research School of Physical Sciences and Engineering, Australian National University, Canberra, ACT 0200, Australia. The Faddeev-Volkov model is an Ising-type lattice model wit h positive Boltzmann weights where the spin",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 750,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "boltzmann weights",
+          "heading": false
+        },
+        {
+          "term": "iηθ",
+          "heading": false
+        },
+        {
+          "term": "star-triangle relation",
+          "heading": false
+        },
+        {
+          "term": "qeπz",
+          "heading": false
+        },
+        {
+          "term": "quasi-classical",
+          "heading": false
+        },
+        {
+          "term": "partition function",
+          "heading": false
+        },
+        {
+          "term": "regimes",
+          "heading": false
+        },
+        {
+          "term": "sinh",
+          "heading": false
+        }
+      ],
+      "extract": "The main physical regimes of the model (i) b> 0, and (ii) |b| = 1, Im(b2)> 0. (3) correspond to real values of η. For the regime (i) it is enough to consider the range 0 < b ≤ 1 (due to the symmetry b ↔ b− 1). Introduce the non-compact quantum dilogarithm [3], ϕ (z) = exp ( 1 4 ∫ R+i0 e− 2izw sinh(wb)sinh(w/ b) dw w ) = (−qe2πz b ; q2)∞ (−˜qe2πz b− 1 ; ˜q 2)∞ , (4) where (x, q)∞ = ∏ ∞ k=0 (1 − qkx). The product",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 740,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "black sites",
+          "heading": false
+        },
+        {
+          "term": "dilatation factors",
+          "heading": false
+        },
+        {
+          "term": "local dilatation",
+          "heading": false
+        },
+        {
+          "term": "square lattice",
+          "heading": false
+        },
+        {
+          "term": "deﬁnes discrete",
+          "heading": false
+        },
+        {
+          "term": "side maxima",
+          "heading": false
+        },
+        {
+          "term": "spin variables",
+          "heading": false
+        },
+        {
+          "term": "diﬀerence equation",
+          "heading": false
+        }
+      ],
+      "extract": "is simply related to the Euler dilogarithm. The station- ary point of the integral (1) is determined by the classical equation of motion fθ(ρW −ρ)fπ − θ(ρN −ρ)fθ(ρE −ρ)fπ − θ(ρS −ρ) = 1, (15) connecting ﬁve neighboring spins ρW,ρ N,ρ E,ρ S and ρ, arranged as in Fig.4 This non-linear diﬀerence equation ρ S ρ ρ Eρ W ρ N ψ N W ψ N E ψ SW ψ SE FIG. 4: Arrangement of the ρ- and ψ -variables around a four-edge star. is a",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 765,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "solu tions",
+          "heading": false
+        },
+        {
+          "term": "boltzmann weight",
+          "heading": false
+        },
+        {
+          "term": "star-triangle relation",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "ﬁshing-net",
+          "heading": false
+        },
+        {
+          "term": "volkov",
+          "heading": false
+        },
+        {
+          "term": "lett",
+          "heading": false
+        },
+        {
+          "term": "zamolodchikov",
+          "heading": false
+        }
+      ],
+      "extract": "where the function, Vθ (n,x ) = 1 (2π ) θ π Γ( 1+θ/π 2 )Γ( 1− n− θ/π +ix 2 )Γ( 1− n− θ/π − ix 2 ) Γ( 1− θ/π 2 )Γ( 1− n+θ/π +ix 2 )Γ( 1− n+θ/π − ix 2 ) (21) is real and positive for n ∈ Z and x ∈ R. This func- tion deﬁnes Boltzmann weights for a new model where each lattice site i is assigned with a pair of ﬂuctuating variables (ni,x i), where ni ∈ Z take integer values and xi ∈ R take continuous values on the real",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 230,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "intersection angles",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "zamolodchikov",
+          "heading": false
+        },
+        {
+          "term": "patterns",
+          "heading": false
+        },
+        {
+          "term": "integrable",
+          "heading": false
+        },
+        {
+          "term": "circle",
+          "heading": false
+        }
+      ],
+      "extract": "(1979) 165–178. [19] Baxter, R. J. The inversion relation method for some two - dimensional exactly solved models in lattice statistics. J . Statist. Phys. 28 (1982) 1–41. [20] Bobenko, A. I. and Suris, Y. B. Integrable systems on quad-graphs. Int. Math. Res. Not. (2002) 573–611. [21] Nijhoﬀ, F. and Capel, H. The discrete Korteweg-de Vries equation. Acta Appl. Math. 39 (1995) 133–158. KdV ’95 (Amsterdam, 1995). [22]",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "boltzmann weights",
+      "heading": true
+    },
+    {
+      "term": "faddeev-volkov model",
+      "heading": false
+    },
+    {
+      "term": "lattice models",
+      "heading": false
+    },
+    {
+      "term": "discrete conformal",
+      "heading": false
+    },
+    {
+      "term": "quantum discrete",
+      "heading": false
+    },
+    {
+      "term": "discrete confor",
+      "heading": false
+    },
+    {
+      "term": "square lattice",
+      "heading": true
+    },
+    {
+      "term": "deﬁnes discrete",
+      "heading": false
+    },
+    {
+      "term": "spin variables",
+      "heading": false
+    },
+    {
+      "term": "star-triangle relation",
+      "heading": true
+    },
+    {
+      "term": "circle patterns",
+      "heading": false
+    },
+    {
+      "term": "thurston discrete",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "The square lattice (solid lines) and its medial “rapidity” lattice (dashed lines)",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Two types of Boltzmann weights",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Star-triangle relation",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "Arrangement of the ρand ψ-variables around a four-edge star",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Types of faces containing white and black sites",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "The function Wπ/2(s) for η = 0.30 and 0.06",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 5,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 5 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-0706.3077v2"
+  }
+}

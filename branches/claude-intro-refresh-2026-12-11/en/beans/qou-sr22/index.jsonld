@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sr22",
+  "dcterms:title": "Front 2b: bridge rightAdjointMate = LinearMap.dualMap in FGModuleCat",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T16:22:42Z",
+  "dcterms:modified": "2026-08-26T16:38:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sr22--front-2b-bridge-rightadjointmate-linearmapdualmap.md"
+  },
+  "dcterms:description": "SCRAPPED for the same reason as qou-gsdb: the instance it was a step toward landed\nvia qou-knsx, and this bridge is not needed for it.\n\nStill a genuine Mathlib gap: (rightAdjointMate f).hom = LinearMap.dualMap f.hom is\nnowhere in Algebra/Category/FGModuleCat/. The statement typechecks (the carriers\nunify -- Vdual.obj is defeq to Module.Dual K V) and simp [rightAdjointMate] reduces\nit to the five-step mate composite before stalling on qou-gsdb's wall."
+}

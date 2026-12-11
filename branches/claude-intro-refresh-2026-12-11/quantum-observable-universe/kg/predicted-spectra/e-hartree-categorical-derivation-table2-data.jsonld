@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-e-hartree-categorical-derivation-table2-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:e-hartree-categorical-derivation-table2-data",
+  "kind": "table",
+  "title": "Numerical scales of $h$, $h^4$, and $\\alpha_{\\mathrm{EM}}^2$ at the aether parameter $q_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "e-hartree-categorical-derivation-table2-data.md",
+  "provenance": "authored"
+}

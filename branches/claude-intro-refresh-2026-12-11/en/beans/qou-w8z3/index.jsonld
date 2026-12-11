@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w8z3",
+  "dcterms:title": "Formalise in Lean the bounding-cycle residue theorem used by prop:sw-period-residue-sum (cited forster1981 Thm 10.21)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:10:00Z",
+  "dcterms:modified": "2026-12-11T19:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8z3--formalise-residue-theorem-sw-period.md"
+  },
+  "dcterms:description": "Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\".\n\n## Done when\n\nA Lean statement, from Mathlib's Cauchy integral / circle integral API, that the integral of a meromorphic form over the boundary of a region containing finitely many poles equals 2πi times the sum of the enclosed residues (at least for circles and a finite pole set), applied in place of the structure field."
+}

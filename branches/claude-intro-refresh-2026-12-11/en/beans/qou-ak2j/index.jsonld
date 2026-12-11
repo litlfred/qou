@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ak2j",
+  "dcterms:title": "Prove (H1) and (H2) of conj:reeb-u1-chart-swap for SU_q(2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T00:56:48Z",
+  "dcterms:modified": "2026-12-11T00:56:48Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ak2j--prove-h1-and-h2-for-su-q-2-chart-swap-and-reeb-to.md"
+  },
+  "dcterms:description": "Owner card 2026-12-11 (verbatim): \"Yes, full conjectures (Recommended)\". prop:reeb-u1-chart-swap was the transitivity of its hypotheses (H1) (chart-swap subgroup = T_q) and (H2) (Reeb-flow subgroup = T_q). It is now conj:reeb-u1-chart-swap, which asserts (H1) and (H2).\n\n## Task\n\nFormalise SU_q(2), its projective quotient G_q/T_q and the image of T_q in Aut(P(V)), and derive (H1) and (H2). The heuristic in the block uses the classical torus weights ±1/2 of x and y.\n\n## Done when\n\n(H1) and (H2) are proved with a narrative proof and Lean, and the block returns to a proposition by owner card."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nxh8",
+  "dcterms:title": "Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T20:00:00Z",
+  "dcterms:modified": "2026-12-10T20:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxh8--witness-spectral-decomposition-qvalue-literals.md"
+  },
+  "dcterms:description": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predicted-spectra/spectral-decomposition-qvalue-*` carry 26 decimal literals with no witness, template or `:val`.\n\n**Producer candidate.** `computations/spectral_decomposition_qvalue_d.py`.\n\n**Done when.** The producer (≥ 80 dps, no float64) emits a witness carrying each literal, the blocks cite it (template or `computation`), and any literal that disagrees is listed with before/after in a draft PR."
+}

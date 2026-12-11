@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:post-landing-sm-class-discharges</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:post-landing-sm-class-discharges",
+  "kind": "theorem",
+  "title": "Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, hook boundary counterterm signs, and generic-parameter exclusions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/conj-borromean-diquark-quadrupole-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-post-landing-sm-class-discharges"
+  ],
+  "cites": [
+    "references/koide1983prd",
+    "references/wigner1937",
+    "references/kashiwara1990",
+    "references/pusz-woronowicz1978",
+    "references/bigelow2001",
+    "references/deligne1990",
+    "references/jones1987",
+    "references/rozansky1995",
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "koide-formula",
+    "burau-representation",
+    "wigner-su4",
+    "proton-stability",
+    "type-b-hecke",
+    "mueger-centre"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package",
+  "text": "post-landing-sm-class-discharges.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:post-landing-sm-class-discharges</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:post-landing-sm-class-discharges">en/quantum-observable-universe/#thm:post-landing-sm-class-discharges</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, hook boundary counterterm signs, and generic-parameter exclusions.</strong> <strong>Theorem (conditional on <a href="../../../../../en/quantum-observable-universe/#conj:borromean-diquark-quadrupole-split">the Borromean diquark--quadrupole split conjecture</a> for item 3; unconditional for items 1, 2, 4, and 5).</strong> Let <code class="language-math math-inline">R</code> be a strictly linearly ordered integral domain equipped with invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">Aether Parameter</a>) units <code class="language-math math-inline">q, q_{1/2} \in R^\times</code> satisfying <code class="language-math math-inline">q_{1/2}^2 = q</code> and <code class="language-math math-inline">1 &#x3C; q_{1/2}</code>, and write <code class="language-math math-inline">h := q - q^{-1} \in R</code>. The Standard Model sector of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>) satisfies five algebraic reductions and exclusions:</p>
+<ol>
+<li>
+<p><strong>Rank-two open-strand Koide sector equipartition and quartic mass polynomial.</strong> For every natural number <code class="language-math math-inline">n_{\mathrm{rank}}</code> satisfying the exterior-square condition <code class="language-math math-inline">\binom{n_{\mathrm{rank}}}{2} = 1</code>, every positive trace scale <code class="language-math math-inline">c > 0</code> in <code class="language-math math-inline">R</code>, and every charged-lepton root-mass triple <code class="language-math math-inline">u = (u_0, u_1, u_2) \in R^3</code> whose <code class="language-math math-inline">S_3</code>-doublet vector <code class="language-math math-inline">3 P_{\mathrm{std}} u = (2u_0 - u_1 - u_2,\; 2u_1 - u_0 - u_2,\; 2u_2 - u_0 - u_1)</code> and <code class="language-math math-inline">S_3</code>-singlet vector <code class="language-math math-inline">3 P_{\mathbf{1}} u = (u_0 + u_1 + u_2)(1, 1, 1)</code> satisfy the three-strand Schur--Weyl dimension balance <span class="cite" data-keys="koide1983prd">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koide1983prd/">Koide 1983</a>]</span></p>
+<pre><code class="language-math math-display">\|3 P_{\mathrm{std}} u\|_3^2 \cdot c(n_{\mathrm{rank}}^3 - 2 n_{\mathrm{rank}}) = \|3 P_{\mathbf{1}} u\|_3^2 \cdot c(2 n_{\mathrm{rank}}),</code></pre>
+<p>the fibre rank is <code class="language-math math-inline">n_{\mathrm{rank}} = 2</code>, the root-mass triple satisfies <code class="language-math math-inline">3(u_0^2 + u_1^2 + u_2^2) = 2(u_0 + u_1 + u_2)^2</code>, the homogeneous quadratic resolvent <code class="language-math math-inline">u_2^2 - 4(u_0 + u_1)u_2 + (u_0^2 + u_1^2 - 4u_0 u_1)</code> vanishes, and the squared masses <code class="language-math math-inline">(m_0, m_1, m_2) = (u_0^2, u_1^2, u_2^2)</code> annihilate the radical-free quartic polynomial <code class="language-math math-inline">\bigl((m_0 + m_1 + m_2)^2 - 4(m_0^2 + m_1^2 + m_2^2)\bigr)^2 - 64\,m_0 m_1 m_2(m_0 + m_1 + m_2)</code>.</p>
+</li>
+<li>
+<p><strong>Coordinate-free reduced-Burau Hecke relations and Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> Casimir extension.</strong> For every dimension <code class="language-math math-inline">m \in \mathbb{N}</code>, deformation element <code class="language-math math-inline">t \in R</code>, adjacent index <code class="language-math math-inline">r + 1 &#x3C; m</code>, and vector <code class="language-math math-inline">v \colon \{0, \dots, m - 1\} \to R</code>, define the coordinate-free reduced-Burau operator <code class="language-math math-inline">B_r(v)_k := v_k</code> for <code class="language-math math-inline">k \neq r</code> and <code class="language-math math-inline">B_r(v)_r := -t v_r + [1 \le r]\,t v_{r-1} + [r + 1 &#x3C; m]\,v_{r+1}</code> <span class="cite" data-keys="jones1987 bigelow2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bigelow2001/">Bigelow 2001</a>]</span>. Then <code class="language-math math-inline">B_r</code> satisfies both the Iwahori--Hecke quadratic relation and the adjacent Artin braid relation identically on every coordinate <code class="language-math math-inline">k</code>,</p>
+<pre><code class="language-math math-display">B_r(B_r v)_k = (1 - t) B_r(v)_k + t v_k, \qquad B_r\bigl(B_{r+1}(B_r v)\bigr)_k = B_{r+1}\bigl(B_r(B_{r+1} v)\bigr)_k,</code></pre>
+<p>while for every coupling <code class="language-math math-inline">\kappa \in \mathbb{Z}</code>, doubled spin <code class="language-math math-inline">s = 2S \in \mathbb{N}</code>, and doubled isospin <code class="language-math math-inline">t_{\mathrm{iso}} = 2T \in \mathbb{N}</code>, the supermultiplet Casimir energy <code class="language-math math-inline">E_\kappa(s, t_{\mathrm{iso}}) := \kappa\bigl(\max(s, t_{\mathrm{iso}})^2 + \min(s, t_{\mathrm{iso}})^2 + 8\max(s, t_{\mathrm{iso}}) + 4\min(s, t_{\mathrm{iso}})\bigr)</code> of Wigner <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span> restricts at <code class="language-math math-inline">s = 0</code> to the linear-cusp isospin energy <code class="language-math math-inline">E_\kappa(0, t_{\mathrm{iso}}) = \kappa(t_{\mathrm{iso}}^2 + 8 t_{\mathrm{iso}})</code>.</p>
+</li>
+<li>
+<p><strong>Baryon-number modulo three superselection and vanishing proton open-channel decay width.</strong> Assume <a href="../../../../../en/quantum-observable-universe/#conj:borromean-diquark-quadrupole-split">the Borromean diquark--quadrupole split conjecture</a> holds for <code class="language-math math-inline">(q, q_{1/2}, m_p, m_n, m_e, \Delta m_{\mathrm{strong}}, \Delta m_{\mathrm{quad}}, \Delta m_{np}, Q_\beta)</code> in <code class="language-math math-inline">R</code> with <code class="language-math math-inline">0 &#x3C; m_p</code>. On any finite channel set <code class="language-math math-inline">\mathcal{I}</code> carrying integer baryon numbers <code class="language-math math-inline">B \colon \mathcal{I} \to \mathbb{Z}</code> from <code class="language-math math-inline">\mathfrak{sl}_3</code> colour-singlet triality <span class="cite" data-keys="kashiwara1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashiwara1990/">Kashiwara 1990</a>]</span>, energies <code class="language-math math-inline">E \colon \mathcal{I} \to R</code>, proton and neutron states <code class="language-math math-inline">p, n \in \mathcal{I}</code> with <code class="language-math math-inline">B(p) = 1</code>, <code class="language-math math-inline">E(p) = m_p</code>, and <code class="language-math math-inline">E(n) = m_n</code>, three-generation electroweak transition selection <code class="language-math math-inline">B(i) - B(p) \in 3\mathbb{Z}</code> on allowed channels, single-baryon floor <code class="language-math math-inline">B(i) = 1 \implies (i = p \lor i = n \lor m_p \le E(i))</code>, and multi-baryon threshold <code class="language-math math-inline">|B(i)| m_p - B_{\max} \le E(i)</code> whenever <code class="language-math math-inline">2 \le |B(i)|</code> with <code class="language-math math-inline">B_{\max} \le m_p</code>, the proton is a ground state of the residue class <code class="language-math math-inline">B \equiv 1 \pmod 3</code> <span class="cite" data-keys="pusz-woronowicz1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pusz-woronowicz1978/">Pusz and Woronowicz 1978</a>]</span>, and for every partial-width assignment <code class="language-math math-inline">\gamma \colon \mathcal{I} \to M</code> into an additive commutative monoid <code class="language-math math-inline">M</code>, the open-channel proton decay width vanishes:</p>
+<pre><code class="language-math math-display">\sum_{\substack{i \in \mathcal{I},\; \mathrm{allowed}(i) \\ E(i) &#x3C; E(p)}} \gamma(i) = 0.</code></pre>
+</li>
+<li>
+<p><strong>Joint <code class="language-math math-inline">(2,1)</code>-hook four-strand boundary equipartition and proton-calibrated muon counterterm signs.</strong> Let <code class="language-math math-inline">z \in R</code> satisfy the canonical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> (<a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form in <code class="language-math math-inline">H_n(q)</code></a>) weight equation <code class="language-math math-inline">z(q^2 + 1) = q^3</code> <span class="cite" data-keys="rozansky1995 kashaev1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rozansky1995/">Rozansky 1995</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span>, define the four-strand boundary Markov polynomial <code class="language-math math-inline">\mathrm{tr}_{M,4}(P_1) := h^5 z(z^2 - h z - 1)</code>, and let <code class="language-math math-inline">\delta k = (\delta k_0, \delta k_1, \delta k_2) \in R^3</code> satisfy three-quark cyclic boundary equipartition <code class="language-math math-inline">\delta k_0 = \delta k_1 = \delta k_2</code> with <code class="language-math math-inline">\delta k_0 + \delta k_1 + \delta k_2 = -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}</code>, strong isospin split <code class="language-math math-inline">\Delta m_{np}^{\mathrm{strong}} = (q^2 - 1)^4 m_p</code>, and Fréchet sensitivity <code class="language-math math-inline">D_\eta\,dM_\mu = -2\,\delta k_0</code>. Whenever <code class="language-math math-inline">0 &#x3C; m_p</code>, <code class="language-math math-inline">0 &#x3C; \Lambda_{\mathrm{Bor}}</code>, and <code class="language-math math-inline">0 &#x3C; D_\eta</code>, one has</p>
+<pre><code class="language-math math-display">3\,\delta k_0 = -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}, \qquad \mathrm{tr}_{M,4}(P_1) &#x3C; 0, \qquad 0 &#x3C; \delta k_0, \qquad dM_\mu &#x3C; 0, \qquad 0 &#x3C; \Delta m_{np}^{\mathrm{strong}}.</code></pre>
+</li>
+<li>
+<p><strong>Generic-parameter exclusions of Müger de-equivariantisation, scaled-flip Hecke matching, and subadditive three-knot fission.</strong> First, for any braided monoidal category <code class="language-math math-inline">\mathcal{C}</code> whose reconstructed Müger-centre group is trivial <span class="cite" data-keys="deligne1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne1990/">Deligne 1990</a>]</span> and any non-trivial observable gauge group <code class="language-math math-inline">G_{\mathrm{obs}}</code> (<code class="language-math math-inline">\exists g \in G_{\mathrm{obs}},\; g \neq 1</code>), no group isomorphism <code class="language-math math-inline">G_{\mathrm{obs}} \simeq G(Z_2(\mathcal{C}))</code> exists. Second, for every unit <code class="language-math math-inline">s \in R^\times</code> with <code class="language-math math-inline">s^4 \neq 1</code> and every non-zero <code class="language-math math-inline">x \in R</code>, the pair <code class="language-math math-inline">(x s,\; -x s^{-3})</code> cannot coincide with either <code class="language-math math-inline">(y, -y)</code> or <code class="language-math math-inline">(-y, y)</code> for any <code class="language-math math-inline">y \in R</code>. Third, any single-braid energy functional <code class="language-math math-inline">E_{\mathrm{tow}} \colon \mathbb{N} \to R</code> satisfying subadditivity <code class="language-math math-inline">E_{\mathrm{tow}}(9) \le 3 E_{\mathrm{tow}}(3)</code> excludes the three-body fission threshold <code class="language-math math-inline">3 E_{\mathrm{tow}}(3) &#x3C; E_{\mathrm{tow}}(9)</code>.</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:post-landing-sm-class-discharges</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, hook boundary counterterm signs, and generic-parameter exclusions</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/conj-borromean-diquark-quadrupole-split</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-post-landing-sm-class-discharges</dd>
+<dt>cites</dt><dd><ul><li>references/koide1983prd</li><li>references/wigner1937</li><li>references/kashiwara1990</li><li>references/pusz-woronowicz1978</li><li>references/bigelow2001</li><li>references/deligne1990</li><li>references/jones1987</li><li>references/rozansky1995</li><li>references/kashaev1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>koide-formula</li><li>burau-representation</li><li>wigner-su4</li><li>proton-stability</li><li>type-b-hecke</li><li>mueger-centre</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package</dd>
+<dt>text</dt><dd>post-landing-sm-class-discharges.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

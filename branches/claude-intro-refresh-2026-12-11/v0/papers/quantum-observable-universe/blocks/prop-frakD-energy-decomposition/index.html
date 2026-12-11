@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:frakD-energy-decomposition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frakD-energy-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frakD-energy-decomposition",
+  "kind": "proposition",
+  "title": "Bar-parity energy decomposition: retained ($\\cosh$) $\\oplus$ emitted ($\\sinh$, the $\\mathfrak{D}$ channel)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-deuteron-fusion-frame"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/jones1987"
+  ],
+  "tags": [
+    "bar-parity",
+    "decay-width",
+    "complex-volume",
+    "binding",
+    "retained-emitted",
+    "involution-projection"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FrakD.bar_parity_decomposition",
+  "text": "frakD-energy-decomposition.md",
+  "leanSource": "frakD-energy-decomposition.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-frakD-energy-decomposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:frakD-energy-decomposition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frakD-energy-decomposition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frakD-energy-decomposition">en/quantum-observable-universe/#prop:frakD-energy-decomposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Bar-parity energy decomposition: retained (<code class="language-math math-inline">\cosh</code>) <code class="language-math math-inline">\oplus</code> emitted (<code class="language-math math-inline">\sinh</code>, the <code class="language-math math-inline">\mathfrak{D}</code> channel).</strong> <em>Let <code class="language-math math-inline">\sigma</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> (the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> <code class="language-math math-inline">q \mapsto q^{-1}</code>, an
+order-2 ring endomorphism) on a field <code class="language-math math-inline">F</code> of characteristic <code class="language-math math-inline">\neq 2</code>. Every
+energy <code class="language-math math-inline">E \in F</code> splits canonically as</em></p>
+<pre><code class="language-math math-display">E \;=\; \underbrace{\tfrac{1}{2}(E + \sigma E)}_{\text{retained } (\cosh)}
+\;+\; \underbrace{\tfrac{1}{2}(E - \sigma E)}_{\text{emitted } (\sinh)},</code></pre>
+<p><em>with the retained part bar-even (<code class="language-math math-inline">\sigma</code>-fixed) and the emitted part
+bar-odd (<code class="language-math math-inline">\sigma</code>-negated). The emitted (bar-odd, <code class="language-math math-inline">\sinh</code>) channel is the
+bar-skew sector <code class="language-math math-inline">P_{\mathrm{skew}}</code>; it vanishes iff <code class="language-math math-inline">E</code> is purely retained.</em></p>
+<p><em>Proof.</em> The decomposition is the eigenspace splitting of an operator whose square is
+the identity. Since <code class="language-math math-inline">\sigma</code> is a ring endomorphism it fixes <code class="language-math math-inline">2</code>, and so it fixes <code class="language-math math-inline">\tfrac12</code>: the
+inverse of a fixed unit is fixed. Adding the two parts gives
+<code class="language-math math-inline">\tfrac12(E+\sigma E) + \tfrac12(E-\sigma E) = \tfrac12\cdot 2E = E</code>, so <code class="language-math math-inline">E</code> is recovered.
+Applying <code class="language-math math-inline">\sigma</code> to the retained part and using <code class="language-math math-inline">\sigma^2 = \mathrm{id}</code> swaps <code class="language-math math-inline">E</code> and
+<code class="language-math math-inline">\sigma E</code> inside the sum, which leaves <code class="language-math math-inline">\tfrac12(E+\sigma E)</code> unchanged; the same swap
+inside the difference changes its sign, so the emitted part is negated. Finally,
+<code class="language-math math-inline">\tfrac12(E-\sigma E) = 0</code> holds exactly when <code class="language-math math-inline">E - \sigma E = 0</code>, because multiplying by the
+unit <code class="language-math math-inline">2</code> undoes the halving; that is, the emitted part vanishes iff <code class="language-math math-inline">\sigma E = E</code>. Only the
+invertibility of <code class="language-math math-inline">2</code> is used, so the argument works over any commutative ring in which <code class="language-math math-inline">2</code> is
+a unit, and in particular over any field of characteristic <code class="language-math math-inline">\neq 2</code>. <code class="language-math math-inline">\square</code></p>
+<h2>The bar-skew reinterpretation of <code class="language-math math-inline">E_{\text{unit}}</code></h2>
+<p>This is the energy-level form of the complex-volume split
+<code class="language-math math-inline">\mathfrak{V} = \mathrm{Vol} + i\,\mathrm{CS}</code>: the retained part is the
+binding-proper (cosh) channel, the emitted part is the radiated
+<code class="language-math math-inline">\gamma\bar\gamma</code> / bar-skew (sinh) channel. Reading the deuteron law
+<code class="language-math math-inline">B({}^2\mathrm{H}) = 5g \cdot E_{\text{unit}}</code> through this split makes the
+"<code class="language-math math-inline">E_{\text{unit}} \in P_{\mathrm{skew}}</code>" reinterpretation precise: <em>if</em> the
+unit is a bar-odd energy, then it is its own emitted part with
+zero retained part — a purely decay-channel energy
+. This keeps <code class="language-math math-inline">E_{\text{unit}}</code> inside the three
+calibrations (the bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> is the CAL-2 datum), rather than a
+fourth calibration.</p>
+<p>One caveat stands: whether the deuteron binding actually carries this bar-odd
+character is empirically open (the available data weakly favour a bar-even unit). The
+proposition formalizes the <em>decomposition itself</em>, which holds regardless;
+the parity assignment of the physical <code class="language-math math-inline">E_{\text{unit}}</code> is the open input.</p>
+<h2>The split across the light nuclei</h2>
+<p>The split has been computed for every light nucleus: the retained energy is
+<code class="language-math math-inline">E_0 \cdot (\cosh\text{-channel})</code> and the emitted energy is
+<code class="language-math math-inline">E_0 \cdot |\sinh\text{-channel}|</code>. The
+emitted/retained ratio rises from <code class="language-math math-inline">0.96</code> at the deuteron — the least
+saturated, most decay-like light binding, matching its <code class="language-math math-inline">\beta</code>-threshold
+character — toward <code class="language-math math-inline">1.00</code> by <code class="language-math math-inline">{}^6\mathrm{Li}</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:frakD-energy-decomposition</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Bar-parity energy decomposition: retained ($\cosh$) $\oplus$ emitted ($\sinh$, the $\mathfrak{D}$ channel)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-deuteron-fusion-frame</dd>
+<dt>cites</dt><dd><ul><li>references/neumann-zagier1985</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bar-parity</li><li>decay-width</li><li>complex-volume</li><li>binding</li><li>retained-emitted</li><li>involution-projection</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.FrakD.bar_parity_decomposition</dd>
+<dt>text</dt><dd>frakD-energy-decomposition.md</dd>
+<dt>leanSource</dt><dd>frakD-energy-decomposition.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

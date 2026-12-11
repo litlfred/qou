@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred (qou-p77d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p77d",
+  "dcterms:title": "GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T02:28:37Z",
+  "dcterms:modified": "2026-11-29T10:24:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p77d--gap-883-non-integral-float64-at-assertionscomputed.md"
+  },
+  "dcterms:description": "## 2 of the 883 are already drained (PR #5952, bean `qou-t39x`) — 2026-08-29\n\nRecorded so the tranche does not re-open them, and because the instance\nreproduces this bean own reasoning from the opposite direction.\n\n`computations/probes/qbeta_exponentiated_per_block_probe.py` had\n`computed = float(results[\"proton\"][\"c\"][2])` and `expected = -1.0` in its\n`scale_fix_c2_minus1_solvable_and_exact` assertion. Both sat in the\nINTEGRAL-EXCUSED majority — the value is exactly -1.0 — and both are now\n`mp.nstr(..., 40)` and the string \"-1\", fixed at the producer and re-run, which\nis the route this bean prescribes for a `computed` field.\n\nIt is a live instance of the \"integral is safe by ACCIDENT OF CURRENT VALUE\"\nwarning, and a sharp one: the cast was discarding a 35-DIGIT agreement (the\nassertion tests |c+1| < 1e-35 at 60 dps) in order to report -1.0. Nothing was\nexcused about it except the current value.\n\nWorth carrying into the sweep design: it surfaced from the OTHER end. The\nraw-float64 ratchet went red on the same assertion tolerance, a bare 1e-35\nliteral — the #5910 declared-threshold class, repairable textually. Fixing that\nput me inside the function, where the `computed` cast was visible three lines\nup. The two classes co-occur in the same assertion dict, so a producer opened\nfor a #5910-style tolerance fix should have its `computed`/`expected` checked in\nthe same pass rather than left for a second visit.\n\nAfter: raw-float64 ratchet NEW dirty 0, REGRESSED 0; integral-float population\ndown by exactly the 2 fields.\n\nMEASURED 2026-08-29 (PR #5996) — A THIRD OF THE 883 MUST NOT BE DRAINED THE\nPRESCRIBED WAY, AND THE RANKING IN THIS BEAN STARTS IN THAT THIRD.\n\nThis bean says the ranked worst-offenders list \"is where it would start\". I\nstarted there, opened the #1 entry, and it is in the bucket where the\nprescribed repair is wrong.\n\n    583  A. producer raises mp.dps -> mpf carries real digits, the float()\n            cast genuinely discards them. Repair as prescribed.\n    291  B. producer NEVER raises mp.dps (or pins <= 15) -> the computation is\n            float64-equivalent however much mpmath it imports.\n      9  C. producer not found.\n\nFor B, float(x) -> mp.nstr(x, 40) prints forty digits of a double. Not a\nrepair; LAUNDERING, against AGENTS.md \"never report a float64 agreement as\nexact / to N digits\".\n\nSIX OF THE TOP EIGHT OFFENDERS ARE B. The largest single entry,\nchannel_product_mass.py at 64 fields (7% of the tranche), imports mpmath,\ncalls mp.log and casts back at :109/:111/:116 — while M_E_MEV, M_P_MEV,\nm_n_derived_3input and Q are all plain floats and mp.dps is never raised off\nits default 15. Its assertion tolerance is 2%, so precision is not the binding\nconstraint there by ~14 orders of magnitude.\n\nB IS NOT \"ALREADY FINE\" — those producers are float64 while PRESENTING as\nmpmath computations. But the fix is upstream (mpf(str(CONST)) + a real dps,\nthe pattern the corpus already uses at binding_link_volumes.py:111 and\noption_e_v8_hecke_involution_isospin_mirror.py:43), not a serialization change\nat the assertion. It changes what the numbers MEAN, not how they are written,\nso it should not ride in on a drain. Wants its own bean.\n\nWORK ORDER, corrected: drain within bucket A, ranked by --by-precision.\nStarts at probe_he4_canonical_tr_m_fingerprint.py (18) and hadron_knot_table.py\n(14). NOT started — #5996 is the measurement that fixes the order, nothing more.\n\nTOOLING: --by-precision on assertion_value_float64_triage.py prints the split\nand warns, in its own output, that the unsplit ranking above it is the wrong\nthing to work. --selftest (7 cases) pins the discriminator on the #1 A and the\n#1 B by name, four synthetic producers (no-dps / 15 / 60 / set_compute_dps),\nand that an unknown producer lands in C rather than silently in A or B.\n\nMEASUREMENT CORRECTION, mine: my first pass said 958 fields / 325 witnesses.\nThe excess is entirely computations/_deprecated (74) and the generated\nqou-mass mirror (1), both out of scope. This bean 883/300 is right and\nreproduces exactly. Recorded rather than quietly dropped — the failure mode all\nsession has been adopting whichever number agreed with me.\n\nBUCKET B MEASURED 2026-08-29 (PR #5996) — IT IS THREE JOBS, AND THE BIGGEST IS\nNOT A PRECISION FIX AT ALL.\n\n291 fields over 58 producers. Split by what the producer actually is:\n\n    15 producers  import mpmath but never raise mp.dps\n                  -> plausibly mechanical: add set_compute_dps(), verify the\n                     mpf actually flows, and they become bucket A.\n    43 producers  NO MPMATH AT ALL — float64 end to end.\n                  -> not a serialization or dps problem. \"Fixing\" one means\n                     RE-DERIVING the computation in mpmath, per producer,\n                     changing values that feed real claims.\n\nThe float64 constants they pull: q_parameter (38), experimental_constants\n(16), codata_constants (12), codata_table (1). Those modules export plain\nfloats BY DESIGN — the corpus pattern for wanting precision is mpf(str(CONST))\nat the call site (binding_link_volumes.py:111,\noption_e_v8_hecke_involution_isospin_mirror.py:43).\n\nFOR THE 43, THE CORPUS ALREADY DEFINES THE HONEST OUTCOMES and none is a\nsweep:\n  1. port to mpf — real work, per producer, moves values;\n  2. declare precision_tier AND deprecate — note the audit is explicit that\n     'precision_tier: \"float64\" alone excuses nothing', so a producer cannot\n     self-excuse (witness_raw_float64_audit.py:311-332). main landed one of\n     these on 2026-08-29: 4f246d4320 'the four H_9 A-operator extracts are\n     float64 by measurement';\n  3. establish float64 is adequate for what the producer claims, and say so.\n\nWorked case for (3): channel_product_mass.py is the #1 offender at 64 fields,\nand its assertion tolerance is 2% of the observed mass. Precision is not the\nbinding constraint there by ~14 orders of magnitude. Draining it would change\n64 numbers and improve nothing that any claim rests on.\n\nRECOMMENDATION (judgement, not a finding): do the 15, and treat the 43 as a\nseparate bean. Folding a mathematical re-derivation into a drain labelled\n'remove float casts' is the same smuggling the zero-gain rule already refuses.\n\n\n## Bucket B has a single upstream cause (measured 2026-08-29)\n\n`computations/substrate/experimental_constants.py` casts every CODATA mass to\nbinary64 at import (`M_E_MEV = float(_M_E_MEV)`, same for M_P/M_N). Every\nbucket-B producer that starts from those constants is float64 end to end no\nmatter how much mpmath it calls afterwards — `channel_product_mass.py`, the\ncorpus's single largest offender at 64 assertion fields, is exactly this.\n\nThe cast's stated reason is HALF STALE. Measured in\n`computations/audits/experimental_constants_float64_rationale_probe.py` (6/6):\n\n  * \"an mpf would break json.dumps\" — TRUE for a bare `json.dumps`, FALSE for\n    the witness path, which is where the bucket-B fields come from.\n    `qou_substrate/witness.py` uses `json.dump(..., default=str)`.\n  * \"importers' float arithmetic stays intact\" — holds for arithmetic,\n    comparison, f-strings. The real hazard is `math.log(mpf)`, which does not\n    raise, it silently downcasts.\n  * \"~266 importers\" — actually 204 live (+4 generated mirror).\n\nDECISION NOT TAKEN — it is the owner's. Flipping three constants changes\nnumbers across the mass sector.\n\n## Retracted this session\n\nClaimed 13 producers / 52 fields were misfiled B→A via a one-hop import-cone\ncheck. WRONG: the inherited `set_compute_dps()` in `mass_at_3A_proper` is\ninside a function. Classifier stays file-local; both wrong versions pinned in\nits selftest.\n\nAlso: \"round-trips through float64\" is NOT proof of laundering. It flagged 55\nof the 302 already-drained fields; all 55 are exact k·2^-235 ULP residuals,\nand a power of two round-trips losslessly. Flag for reading, never decide.\n\n\n## CODATA flip DONE; bucket B does NOT generalise (2026-08-29, PR #6022)\n\nOwner authorised both halves. First half landed, second half largely did not,\nand the reason is the useful part.\n\n### Flip (done)\n`experimental_constants.py` casts removed — the registry already held mpf.\n- No CODATA INPUT moved (rel 0.0 on m_e/m_p/m_n). Only derived quantities\n  changed, by the float64 error they carried: Q_β 4.1e-50, κ=m_e/3 9.8e-17.\n- 204 importers screened both sides, fresh subprocess each: 6 fail before,\n  23 after, **6 after fixing → 0 attributable**.\n- Fixed at cause: 96 `mpf(repr(CONST))` sites (broken for mpf, correct for\n  float — the other 84 in the tree left alone); 2 bare `json.dump` given\n  `default=str`; one silent `math.sqrt(mpf)` downcast in the module itself.\n\n### Bucket B splits on q₀, which is float64 BY DESIGN\n`q_parameter.Q` is a float (17 digits vs a canonical 50). `q_parameter.py`\nheader says do NOT change it; `q_at(dps)` is the accessor. So:\n- 26 q-independent (82 fields) — ran them: **ok=4, reverted=22**\n- 32 q-dependent (209 fields) — BLOCKED on a per-producer proton/muon anchor\n  choice. Layer-straddle hazard; not mechanical. NOT attempted.\n\n### The 22 reverts are diagnoses, not failures\n- 17 \"no gain\", 12 with ZERO casts (`0+0`) — float64 enters by a route neither\n  a dps raise nor a cast removal touches.\n- 5 LAUNDERING — guard caught the value still round-tripping through binary64.\n  Worked case: `codata_reconciliation` emitted\n  `0.782333409309999949776…` = Q_NEUTRON_MEV (exact mpf) pushed through a\n  double downstream and printed at 40 digits.\n\n### Landed\nqbeta_counit_substrate_consistency (17→65 digits), chi_free_via_lr,\nqbeta_5two_tail_law_deep_cn_probe, qbeta_uw_reparam_probe.\nFields 599 → 593; ratchet NEW 0 / REGRESSED 0 / exit 0.\n\n### Process notes for the next agent\n- Pipe a long producer run to a FILE, never through `tail` — buffering swallows\n  every verdict and a kill loses them all. Made this mistake twice today.\n- Scope before running: my first pilot took the 6 LARGEST producers, 4 of them\n  q-dependent and certain to revert.\n\n\n## MERGED 2026-08-29 — 883 → 593 fields, 300 → 208 files\n\nTwo PRs on main: #5996 (`3eb2375`, bucket-A drain) and #6022 (`22b84c2`,\nCODATA constants off float64 + 4 bucket-B producers).\n\n**Bucket A: 139 producers drained.** Of 302 committed float→string fields,\n**258 genuinely gained digits**. Every drain judged against a FRESH UNMODIFIED\nbaseline re-run, never the committed witness — three of the first five targets\nalready drift on an unmodified re-run, so the committed file blames the cast\nremoval for movement that was already there.\n\n**The upstream cause, fixed.** `experimental_constants.py` cast every CODATA\nmass to binary64 at import while `codata_2022_source` already held them as mpf\nat full width. Removed. No input value moved (rel change 0.0 on M_E/M_P/M_N);\nonly `Q_NEUTRON_MEV` (4.1e-50) and `KAPPA` (9.8e-17) changed, by exactly the\nfloat64 error they were carrying. 204 importers screened both sides in fresh\nsubprocesses: **0 new failures**.\n\n## STILL OPEN — three jobs, not one\n\n1. **32 q-dependent producers / 209 fields.** `q_parameter.Q` is a `float`\n   (17 digits vs the canonical 50). DELIBERATE — `q_parameter.py` says not to\n   change `Q`/`Q_50_DIGIT_STR` and provides `q_at(dps)`. So every producer\n   reading `Q` has a float64 ceiling on its q-dependent arithmetic. Fixing\n   them means `Q` → `q_at(dps)` per producer, which forces a PROTON-VS-MUON\n   ANCHOR CHOICE each time — the layer straddle AGENTS.md singles out.\n   **Owner decision, 32 times. Not guessable.**\n2. **22 diagnosed reverts.** 17 \"no gain\" (12 with ZERO casts to remove — the\n   float64 arrives by a route neither a dps raise nor a cast removal touches)\n   and 5 laundering-guard hits (`codata_reconciliation` emitted\n   `0.782333409309999949776…`: an exact mpf round-tripped through a double\n   downstream, printed at 40 digits). Each needs its entry point found.\n3. **The 593 remaining fields.** Re-measure; do not quote this figure.\n\n## Traps established, each pinned by a selftest\n\n- **The A/B split is a STATIC HEURISTIC and cannot settle any single\n  producer.** A one-hop import-cone check reported \"13 misfiled B→A\" —\n  RETRACTED: the inherited `set_compute_dps()` in `mass_at_3A_proper` is\n  INSIDE A FUNCTION, and the hits came from an `ast.walk` descending into\n  `def` bodies. An earlier regex draft was worse — it skipped comments with\n  `line[0] != \"#\"`, letting through a docstring line starting with a backtick,\n  so three producers were reclassified on the strength of PROSE.\n- **\"Round-trips through float64\" does NOT prove laundering.** It flagged 55\n  of 302 drained fields; all 55 are exact `k·2^-235` ULP residuals, and a\n  power of two round-trips losslessly. Flag for reading, never decide.\n- **The flip alone is necessary but NOT sufficient.** mpmath defaults to\n  `mp.dps = 15` (~53 bits), so mpf constants still compute at float64 grade\n  until the producer raises dps. Removing casts without raising dps is WORSE\n  than nothing — it serializes a 53-bit value at full width (the\n  float64-padding defect).\n- **`math.log(mpf)` does not raise, it DOWNCASTS.** This module's own\n  `Q_NEUTRON_MEV_ERR` was quietly the last float64 quantity after the casts\n  came off.\n- **`mpf(repr(x))` is right for a float, broken for an mpf.** `repr(mpf('.78'))`\n  is `\"mpf('0.78')\"`, unparseable. 96 sites unwrapped; the OTHER 84 in the tree\n  lift genuine floats and must stay.\n\n\n## Session 2026-08-30 — the work order in this bean is INVERTED, and two drains landed\n\nPR #6060. Job 3 re-measured, job 1 untouched (owner-blocked), bucket-A drain\nstarted and immediately re-scoped.\n\n### Job 3: re-measured, no drift\n\n    ACTIONABLE fields  593    files 208\n      A. dps raised          304   (153 producers, long-tailed: most carry 2)\n      B. float64-equivalent  284\n      C. producer not found    5\n\nReproduces the merged figure exactly. Re-checked against the 33 commits main\ngained during the session: only 7 touch `computations/`, none in the candidate\nset.\n\n### THE WORK ORDER IS BACKWARDS — pick by BINDING shape, not by edit shape\n\nI selected the 40 producers with an inline `computed=float(...)` because that\nshape is mechanically rewritable. **That criterion selects AGAINST gains.**\n\n    inline `computed=float(...)`     11 tried -> 0 KEEP, 4 REVERT, 5 SKIP\n    local  `x = float(EXPR)` -> x    both confirmed gains are this shape\n\nNot statistical. An inline cast at the assertion is what you write when\nWRAPPING a solver's float; binding to a local first is what you write when\nCARRYING an mpf. **Next agent: work the ~100 local-binding producers first.**\n\n### Bucket A contains producers that are float64 IN FACT\n\nFour confirmed: he4_sdp_compositional_probe, borromean_per_lambda_fr_probe,\nfr_pullback_k1_k2_test, qbeta_c3_phib_pole_seed_sensitivity_probe. Each calls\n`set_compute_dps()` (so the static classifier files it A) while its asserted\nvalue comes from a solver, a helper, or a float accumulation. `_precision.fmt`\n**short-circuits a Python float to `str()`** — its own docstring says so — so\nthe prescribed repair changes the JSON type and NOTHING ELSE.\n\nThis is this bean's own \"the A/B split is a STATIC HEURISTIC\" trap reached\nfrom the OPPOSITE side: a bucket-A file that is float64-valued. So A=304\nOVERSTATES what is drainable; the real boundary is between the two figures.\n\n### Two drains landed\n\n    probe_bring_residue_resolvent.py        8 fields  17 -> 60 digits\n    qbeta_c3_two_route_cross_pin_probe.py   2 fields  17 -> 60 digits\n\nSecond witness: 16 raw float64 fields -> 1 (survivor is `expected: 0.0`).\n\n### Automation ceiling: 2 of 152\n\nWith the only safe guard (the local feeds assertion values and nothing else),\nexactly **2 producers of 152** are auto-rewritable. Everything else reuses the\nlocal in a print or a comparison, where stringifying changes behaviour. This\nCONFIRMS this bean's \"nothing here is a candidate for a textual sweep\", now\nwith a number.\n\n### Traps established this session\n\n- **`f\"{mpf:.4f}\"` raises TypeError.** Dropping a cast is not sufficient on\n  its own; every `:.Nf` print of that value must move to `mp.nstr`. I found\n  the second such print only by RUNNING the producer — it was on a branch the\n  first run did not take.\n- **A cast can hide in a list comprehension.** `dists = [(nm, float(...)) ...]`\n  then `min(dists, ...)`: `min` chooses among values already cut to 17 digits.\n  No rewriter here finds that shape.\n- **The drain driver's `restore()` wipes a previous KEEP.** Batch drains must\n  commit between producers, or run one at a time. (Batch 1's results were only\n  trustworthy because it had 0 KEEPs.)\n- **Re-running a producer in a bare container DOWNGRADES its provenance\n  block** (numpy/scipy/python/pyhecke_native). The witness tooling warns and\n  refuses. Build a venv matching the recorded environment; `pyhecke_native` is\n  not on PyPI and must be built with `maturin build --release`.\n- **precision-gates.sh already exits 1 on a CLEAN tree in a fresh container**\n  (q0-anchor flip, q0-anchor refill, mpf(<float>) source, float64-padding,\n  q0-value drift, CODATA stale-edition, mixed mpf/f64). Measure that baseline\n  before attributing any red to your own change.\n\n### Tooling added (both selftested; both were WRONG first)\n\n- `computations/audits/assertion_drain_verify.py` — the methodology this bean\n  states twice. **Its first version reported phantom gains**: it read a JSON\n  float as the exact BINARY double against a string read as an exact DECIMAL,\n  manufacturing a ~1e-17 difference from nothing (five phantom gains on a\n  producer whose values are byte-identical). The right question is not \"did\n  the string change\" but **does it carry information binary64 cannot hold**.\n- `computations/audits/assertion_value_provenance_audit.py` — predicts\n  DRAIN-NO-OP statically. **Three rule versions, first two pushed:**\n  v1 flagged every sum/min/max (35/152 — wrong: `sum(1 for ...)` is an exact\n  integer count); v2 required a visible float64 argument (3/152 — missed a\n  confirmed case); v3 flags unless the accumuland is provably an int literal\n  (34/152), validated **2 of 3** against the drain batch, negative control\n  clean. Blind spot is structural: it is call-site-local and cannot see a\n  float64 produced INSIDE a helper.\n\n**A green selftest was never evidence about the corpus.** Both tools passed\ntheir selftests through every wrong version; only running them against real\nproducer verdicts corrected them.\n\n### Still open\n\n1. 32 q-dependent producers / 209 fields — owner decision, 32 times. Untouched.\n2. The 22 diagnosed reverts from #6022 — no committed list exists, so the list\n   itself must be re-derived. DRAIN-NO-OP is a candidate explanation for part\n   of the \"no gain\" half.\n3. Bucket A minus the 4 confirmed no-ops and the 2 drained. Work the\n   local-binding shape first, per above.\n4. `computations/witness-raw-float64-audit.witness.json` regenerates with\n   total_fields 35109 -> 34779 and drained_files +3, while this session's\n   drains account for far less. NOT committed — the movement is not\n   established as mine. Regenerate on a clean tree and attribute it.\n\n\n## Continued 2026-08-30 — the binding-shape finding is confirmed, and three new traps\n\n### The shape split, now with numbers\n\n    inline `computed=float(...)`     11 verdicted -> 0 KEEP\n    local  `x = float(EXPR)`          9 verdicted -> 7 KEEP\n\n**Work the local-binding shape.** Not a tendency — 0/11 vs 7/9.\n\n### Drained this session: 21 fields over 8 producers\n\n    probe_bring_residue_resolvent            8\n    qbeta_c3_two_route_cross_pin_probe       2\n    qbeta_habiro_residual_probe              3\n    seifert_volume_meson_n7_extension        2\n    q0_figure_eight_phase_derivation         2\n    binding_endomorphism_deuteron            2\n    binding_per_bond_decomposition           2   (+ a STALE VALUE, see below)\n    difference_knot_volume_extrema_stability 1   (unblocked by snappy)\n\nRatchet drained-since-baseline moved 150 -> 156 files, +623 -> +631 fields.\n\n### THE TRANSFORM: parallel binding, not rewriting the local\n\nRewriting `x = float(EXPR)` to `x = fmt(EXPR)` is WRONG whenever `x` is read\nanywhere else, and it usually is. `fmt` returns a str; `f\"{x:.4f}\"` on a str\nraises, exactly as `f\"{mpf:.4f}\"` raises TypeError. Instead:\n\n    x_exact_mpf = EXPR\n    x = float(x_exact_mpf)      # unchanged; every existing use still works\n    ... computed=fmt(x_exact_mpf)\n\nOnly the witness field moves, so no safety guard is needed at all. (Where\nnothing but the assertion reads the local, the simple rewrite is used so no\ndead line is left.) Driver at /tmp/drain_driver.py — NOT committed; it is\nscaffolding, and the committed instruments are the two audits.\n\n### 🛑 `git checkout -- <file>` DOES NOT give you an unmodified baseline\n\nThe driver now STAGES each KEEP, because its own restore uses\n`git checkout -- <path>` which restores from the INDEX — that is what stops a\nbatch wiping earlier KEEPs. The same fact then makes `git checkout --` useless\nfor reverting: I ran a \"truly unmodified\" producer that was still my drained\nversion, and it reported a 17% VALUE-MOVED that would have been blamed on the\ncast removal. **`git checkout HEAD -- <file>` is the spelling that reverts.**\nVerify with `grep -c 'fmt(' <producer>` before trusting a baseline.\n\n### A committed witness is STALE by 17% (independent of any drain)\n\n`computations/binding-per-bond-decomposition.witness.json`,\n`method_discrepancy_recorded`:\n\n    committed         28.749413293755964\n    fresh unmodified  23.800662623432725      rel 0.172\n\nMeasured on a genuinely unmodified producer (checked out from HEAD, 0\noccurrences of `fmt(`). It is a diagnostic (records the binding_canonical vs\nH_{3A} Δtr gap, tolerance 1) with nothing asserting on it downstream.\nHYPOTHESIS NOT VERIFIED: this bean already records import-cone drift in exactly\nthis cone (`binding_canonical` source-stable while `tr_M_atom` moved 48%\nbecause `tr_m_atom_via_transfer` changed). This producer reads\nbinding_canonical. Plausible mechanism; establishing it needs the import-cone\naudit. Refreshed in a commit that leads with the value change, not with \"drain\".\n\n### 🛑 \"producer exit 1\" is not a producer-health figure\n\n9 of 13 exited 1 on an unmodified run. Triaged, they are three different\nthings and only one is a producer bug:\n\n    ModuleNotFoundError: snappy       ENVIRONMENT — `pip install snappy`\n                                      (SnapPy 3.3.2) and it runs; it then\n                                      drained cleanly\n    FileNotFoundError: jet-knot-...   a missing UPSTREAM WITNESS\n    TypeError: Cannot convert expr    a genuine producer error\n\n\"9 of 13 cannot run\" would have been a wrong headline. Install the optional\ndeps before counting: mpmath, sympy, numpy, scipy, snappy, and\n`pyhecke-native` built locally (`maturin build --release`, it is not on PyPI).\n\n### Recorded environments differ PER WITNESS — one venv cannot match them all\n\nCorrecting my own looser phrasing: `difference-knot-volume-extrema-stability`\nrecords python 3.11.15 / numpy 2.4.6 (bare-container versions), while the venv\nbuilt for the earlier witnesses is 3.13.12 / numpy 2.5.0 / scipy 1.18.0. So\nthat re-run UPGRADES the block rather than matching it. Honest provenance, and\nthe tooling only refuses downgrades — but do not claim a blanket \"matched\nenvironment\" across the corpus.\n\n### Remaining bucket-A map (146 producers, measured on this branch)\n\n     84 producers  173 fields  float() present but not reaching an assertion value\n     34            64          predicted DRAIN-NO-OP (float64-valued)\n     20            33          rewriter finds a cast -> drainable\n      7            12          no float() at all — float64 enters another way\n      1             4          producer file not found\n\nThe 84-producer group is the real remaining body of work and it is NOT\nmechanical: the cast sits in a helper, a dict, or a comprehension. The\n`min(dists, ...)` case in qbeta_c3_two_route_cross_pin is the worked example.\n\n\n### CORRECTION to the count two sections up: 19 fields, not 21\n\nI wrote \"21 fields over 8 producers\". **It is 19.** The 21 summed the drain\nverifier's GAIN rows, which is not the same population as the tranche: a field\ncan be removed from the tranche without gaining digits (NO-DIGITS-RECOVERED is\nstill converted to a string), and a GAIN row can land on a field that was\nintegral and therefore never counted.\n\nMeasured properly — actionable fields in each drained witness, `origin/main`\nvs this branch:\n\n    9 -> 0  bring-residue-resolvent-probe\n    2 -> 0  qbeta-c3-two-route-cross-pin\n    2 -> 0  qbeta-habiro-residual\n    1 -> 0  seifert-volume-meson-n7-extension\n    1 -> 0  q0-figure-eight-phase-derivation\n    1 -> 0  binding-endomorphism-deuteron\n    2 -> 0  binding-per-bond-decomposition\n    2 -> 1  difference-knot-volume-extrema-stability   <- one left undrained\n                                                          in this witness\n\n    20 -> 1, i.e. 19 removed.\n\nCorpus tranche now **574 fields / 201 files** (was 593 / 208). The 19-field\ndelta is entirely attributable — I checked against `origin/main` per witness\nrather than differencing two whole-corpus measurements taken 68 commits apart,\nwhich would have conflated my drains with main's movement.\n\n**Quote the per-witness attribution, not a whole-corpus difference.** This\nbranch merged 68 commits of main mid-session; a before/after of the global\nfigure cannot separate the two.\n\n\n## 2026-08-30 — status at PR #6060 rebase onto `a917f3da1e`\n\n**Done:** Job 3 re-measure reproduced `A=304 / B=284 / C=5` exactly. 20 fields\ndrained over 8 producers, all 17 → 60 digits, attribution measured per-witness\nagainst a `git worktree` of the exact base.\n\n**The bean's work order was backwards and is corrected in the PR body.** The 40\nproducers with an inline `computed=float(...)` are the *mechanically* easiest and\nthe *least* rewarding: 11 tried → 0 KEEP, against 9 tried → 7 KEEP for the\n`x = float(EXPR)` … `computed=x` local-binding shape. Mechanical, not\nstatistical — an inline cast is what you write when wrapping a solver's float; a\nlocal binding is what you write when carrying an `mpf`. **Work the local-binding\nshape first.**\n\n**Bucket A overstates what is drainable.** Four producers call\n`set_compute_dps()` (so the static classifier files them A) while the asserted\nvalue comes from a solver, a helper, or a float accumulation. `_precision.fmt`\nshort-circuits a Python `float` to `str()`, so the prescribed repair changes the\nJSON type and nothing else. `computations/audits/assertion_value_provenance_audit.py`\npredicts this statically — 34 producers / 64 fields of the 152 bucket-A — but it\nis call-site-local and cannot see a float64 produced inside a helper.\n\n**Remaining, unchanged:**\n\n1. **32 q-dependent producers / 209 fields** — each forces a proton-vs-muon\n   anchor choice. Owner decision, 32 times. Untouched.\n2. **84 literal `expected` fields across 69 producers** — mechanically safe\n   fidelity fix, needs 69 producer re-runs.\n\n**Do not run item 2 in a weaker container.** Same constraint recorded on\n`qou-3e5m`: `save()`'s environment guard fires only on the preserve path\n(`_witnesses_substantively_equal`), and a drain is substantive by construction,\nso the rewrite path takes a downgraded `environment` block under a warn-only\ncheck. Match python/mpmath/clarabel to what the target witnesses record first.\n\n\n---\n\n## A float64 in this same probe that your drain could not have seen (found 2026-09-19, bean `qou-ejfy`, status NOT changed)\n\nYour ledger records `probe_bring_residue_resolvent.py  8 fields  17 -> 60 digits`\nand `9 -> 0  bring-residue-resolvent-probe`, which is the\n`.assertions[].computed` class and is done. **One more float64 survives in that\nfile, and no witness-facing detector can reach it**, because it is upstream of\nan **integer**:\n\n```python\nvals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]   # line 85\ndistinct_count = len(set(round(v, 20) for v in vals))\nw.add_assertion(name=\"resolvent_values_distinct\", computed=distinct_count, ...)\n```\n\n`canonical_resolvent` returns an mpf; the cast keeps ~16 digits. The stored\nfield is `distinct_count`, a declared count that correctly stays an `int`, so\nthe raw-float64 ratchet, the padding audit and the `.assertions[].computed`\nsweep are all structurally blind to it — there is no float in the witness. The\ndefect is in the *computation of the count*, not in a stored value.\n\n**`round(v, 20)` is decoration.** `v` is already a binary64, so rounding it to\n20 decimal places is a no-op past ~17 significant digits. The code's shape\nimplies a 1e-20 distinctness bar; the arithmetic can only certify ~1e-16. That\nis the \"never report a float64 agreement as to-N-digits\" rule, reached through\na `round()` rather than through a printed string.\n\n**Measured impact here: NONE — and say so rather than implying a wrong answer.**\nAt the proton pin the four values are\n\n    n= 3  1.40036565495469647382847079723\n    n= 4  1.46486612346572584804175008795\n    n= 9  2.14910999622996260471937011268\n    n=10  2.45999841888754838419214787150\n\nminimum pairwise separation **0.0645**, fourteen orders above the binary64\nfloor. `distinct_count` is 4 under either arithmetic. So this is a false\nprecision *claim* with no effect on the verdict — worth fixing for the same\nreason the rest of the class was, not because a number is wrong.\n\n**Fix**: drop the cast and count at a declared precision, e.g.\n`len({mp.nstr(v, 40) for v in vals})`.\n\n**NOT fixed here, deliberately.** Re-running the producer on this container\nwould commit a WEAKER provenance block than the one on disk — its guard reports\n`python 3.13.12 -> 3.11.15; numpy 2.5.0 -> 2.4.6; scipy 1.18.0 -> 1.17.1`, and\nthe Python version is not installable away. Worth a provenance downgrade only\nif bundled with a run that needs one anyway; it is also a different domain from\nthe PR that found it (#7438, Markov-trace assembly chains). Left to whoever is\non this bean, on a container matching the recorded environment.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## Progress 2026-11-17 (PR #8290)\n\nDrained the remaining binary64 downcast `float(canonical_resolvent(q, n))` and `round(v, 20)` in `computations/probe_bring_residue_resolvent.py` by evaluating distinctness directly in `mpf` via `mp.nstr(v, 40)` and regenerated `computations/bring-residue-resolvent-probe.witness.json` on PR #8290 (`1c907342f24ac048c99eb24f30832b0b87b024b0`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-p77d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-p77d</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T02:28:37Z">2026-08-29 02:28 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:36Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p77d--gap-883-non-integral-float64-at-assertionscomputed.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p77d--gap-883-non-integral-float64-at-assertionscomputed.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-p77d</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:28:37Z">2026-08-29 02:28 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:36Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>2 of the 883 are already drained (<a href="https://github.com/litlfred/qou/pull/5952">PR #5952</a>, bean <a href="../qou-t39x/"><code>qou-t39x</code></a>) — 2026-08-29</h2>
+<p>Recorded so the tranche does not re-open them, and because the instance
+reproduces this bean own reasoning from the opposite direction.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_exponentiated_per_block_probe.py"><code>computations/probes/qbeta_exponentiated_per_block_probe.py</code></a> had
+<code>computed = float(results["proton"]["c"][2])</code> and <code>expected = -1.0</code> in its
+<code>scale_fix_c2_minus1_solvable_and_exact</code> assertion. Both sat in the
+INTEGRAL-EXCUSED majority — the value is exactly -1.0 — and both are now
+<code>mp.nstr(..., 40)</code> and the string "-1", fixed at the producer and re-run, which
+is the route this bean prescribes for a <code>computed</code> field.</p>
+<p>It is a live instance of the "integral is safe by ACCIDENT OF CURRENT VALUE"
+warning, and a sharp one: the cast was discarding a 35-DIGIT agreement (the
+assertion tests |c+1| &#x3C; 1e-35 at 60 dps) in order to report -1.0. Nothing was
+excused about it except the current value.</p>
+<p>Worth carrying into the sweep design: it surfaced from the OTHER end. The
+raw-float64 ratchet went red on the same assertion tolerance, a bare 1e-35
+literal — the <a href="https://github.com/litlfred/qou/issues/5910">#5910</a> declared-threshold class, repairable textually. Fixing that
+put me inside the function, where the <code>computed</code> cast was visible three lines
+up. The two classes co-occur in the same assertion dict, so a producer opened
+for a <a href="https://github.com/litlfred/qou/issues/5910">#5910</a>-style tolerance fix should have its <code>computed</code>/<code>expected</code> checked in
+the same pass rather than left for a second visit.</p>
+<p>After: raw-float64 ratchet NEW dirty 0, REGRESSED 0; integral-float population
+down by exactly the 2 fields.</p>
+<p>MEASURED 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5996">PR #5996</a>) — A THIRD OF THE 883 MUST NOT BE DRAINED THE
+PRESCRIBED WAY, AND THE RANKING IN THIS BEAN STARTS IN THAT THIRD.</p>
+<p>This bean says the ranked worst-offenders list "is where it would start". I
+started there, opened the #1 entry, and it is in the bucket where the
+prescribed repair is wrong.</p>
+<pre><code>583  A. producer raises mp.dps -> mpf carries real digits, the float()
+        cast genuinely discards them. Repair as prescribed.
+291  B. producer NEVER raises mp.dps (or pins &#x3C;= 15) -> the computation is
+        float64-equivalent however much mpmath it imports.
+  9  C. producer not found.
+</code></pre>
+<p>For B, float(x) -> mp.nstr(x, 40) prints forty digits of a double. Not a
+repair; LAUNDERING, against AGENTS.md "never report a float64 agreement as
+exact / to N digits".</p>
+<p>SIX OF THE TOP EIGHT OFFENDERS ARE B. The largest single entry,
+channel_product_mass.py at 64 fields (7% of the tranche), imports mpmath,
+calls mp.log and casts back at :109/:111/:116 — while M_E_MEV, M_P_MEV,
+m_n_derived_3input and Q are all plain floats and mp.dps is never raised off
+its default 15. Its assertion tolerance is 2%, so precision is not the binding
+constraint there by ~14 orders of magnitude.</p>
+<p>B IS NOT "ALREADY FINE" — those producers are float64 while PRESENTING as
+mpmath computations. But the fix is upstream (mpf(str(CONST)) + a real dps,
+the pattern the corpus already uses at binding_link_volumes.py:111 and
+option_e_v8_hecke_involution_isospin_mirror.py:43), not a serialization change
+at the assertion. It changes what the numbers MEAN, not how they are written,
+so it should not ride in on a drain. Wants its own bean.</p>
+<p>WORK ORDER, corrected: drain within bucket A, ranked by --by-precision.
+Starts at probe_he4_canonical_tr_m_fingerprint.py (18) and hadron_knot_table.py
+(14). NOT started — <a href="https://github.com/litlfred/qou/issues/5996">#5996</a> is the measurement that fixes the order, nothing more.</p>
+<p>TOOLING: --by-precision on assertion_value_float64_triage.py prints the split
+and warns, in its own output, that the unsplit ranking above it is the wrong
+thing to work. --selftest (7 cases) pins the discriminator on the #1 A and the
+#1 B by name, four synthetic producers (no-dps / 15 / 60 / set_compute_dps),
+and that an unknown producer lands in C rather than silently in A or B.</p>
+<p>MEASUREMENT CORRECTION, mine: my first pass said 958 fields / 325 witnesses.
+The excess is entirely computations/_deprecated (74) and the generated
+<a href="../qou-mass/">qou-mass</a> mirror (1), both out of scope. This bean 883/300 is right and
+reproduces exactly. Recorded rather than quietly dropped — the failure mode all
+session has been adopting whichever number agreed with me.</p>
+<p>BUCKET B MEASURED 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5996">PR #5996</a>) — IT IS THREE JOBS, AND THE BIGGEST IS
+NOT A PRECISION FIX AT ALL.</p>
+<p>291 fields over 58 producers. Split by what the producer actually is:</p>
+<pre><code>15 producers  import mpmath but never raise mp.dps
+              -> plausibly mechanical: add set_compute_dps(), verify the
+                 mpf actually flows, and they become bucket A.
+43 producers  NO MPMATH AT ALL — float64 end to end.
+              -> not a serialization or dps problem. "Fixing" one means
+                 RE-DERIVING the computation in mpmath, per producer,
+                 changing values that feed real claims.
+</code></pre>
+<p>The float64 constants they pull: q_parameter (38), experimental_constants
+(16), codata_constants (12), codata_table (1). Those modules export plain
+floats BY DESIGN — the corpus pattern for wanting precision is mpf(str(CONST))
+at the call site (binding_link_volumes.py:111,
+option_e_v8_hecke_involution_isospin_mirror.py:43).</p>
+<p>FOR THE 43, THE CORPUS ALREADY DEFINES THE HONEST OUTCOMES and none is a
+sweep:</p>
+<ol>
+<li>port to mpf — real work, per producer, moves values;</li>
+<li>declare precision_tier AND deprecate — note the audit is explicit that
+'precision_tier: "float64" alone excuses nothing', so a producer cannot
+self-excuse (witness_raw_float64_audit.py:311-332). main landed one of
+these on 2026-08-29: 4f246d4320 'the four H_9 A-operator extracts are
+float64 by measurement';</li>
+<li>establish float64 is adequate for what the producer claims, and say so.</li>
+</ol>
+<p>Worked case for (3): channel_product_mass.py is the #1 offender at 64 fields,
+and its assertion tolerance is 2% of the observed mass. Precision is not the
+binding constraint there by ~14 orders of magnitude. Draining it would change
+64 numbers and improve nothing that any claim rests on.</p>
+<p>RECOMMENDATION (judgement, not a finding): do the 15, and treat the 43 as a
+separate bean. Folding a mathematical re-derivation into a drain labelled
+'remove float casts' is the same smuggling the zero-gain rule already refuses.</p>
+<h2>Bucket B has a single upstream cause (measured 2026-08-29)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>computations/substrate/experimental_constants.py</code></a> casts every CODATA mass to
+binary64 at import (<code>M_E_MEV = float(_M_E_MEV)</code>, same for M_P/M_N). Every
+bucket-B producer that starts from those constants is float64 end to end no
+matter how much mpmath it calls afterwards — <code>channel_product_mass.py</code>, the
+corpus's single largest offender at 64 assertion fields, is exactly this.</p>
+<p>The cast's stated reason is HALF STALE. Measured in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/experimental_constants_float64_rationale_probe.py"><code>computations/audits/experimental_constants_float64_rationale_probe.py</code></a> (6/6):</p>
+<ul>
+<li>"an mpf would break json.dumps" — TRUE for a bare <code>json.dumps</code>, FALSE for
+the witness path, which is where the bucket-B fields come from.
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> uses <code>json.dump(..., default=str)</code>.</li>
+<li>"importers' float arithmetic stays intact" — holds for arithmetic,
+comparison, f-strings. The real hazard is <code>math.log(mpf)</code>, which does not
+raise, it silently downcasts.</li>
+<li>"~266 importers" — actually 204 live (+4 generated mirror).</li>
+</ul>
+<p>DECISION NOT TAKEN — it is the owner's. Flipping three constants changes
+numbers across the mass sector.</p>
+<h2>Retracted this session</h2>
+<p>Claimed 13 producers / 52 fields were misfiled B→A via a one-hop import-cone
+check. WRONG: the inherited <code>set_compute_dps()</code> in <code>mass_at_3A_proper</code> is
+inside a function. Classifier stays file-local; both wrong versions pinned in
+its selftest.</p>
+<p>Also: "round-trips through float64" is NOT proof of laundering. It flagged 55
+of the 302 already-drained fields; all 55 are exact k·2^-235 ULP residuals,
+and a power of two round-trips losslessly. Flag for reading, never decide.</p>
+<h2>CODATA flip DONE; bucket B does NOT generalise (2026-08-29, <a href="https://github.com/litlfred/qou/pull/6022">PR #6022</a>)</h2>
+<p>Owner authorised both halves. First half landed, second half largely did not,
+and the reason is the useful part.</p>
+<h3>Flip (done)</h3>
+<p><code>experimental_constants.py</code> casts removed — the registry already held mpf.</p>
+<ul>
+<li>No CODATA INPUT moved (rel 0.0 on m_e/m_p/m_n). Only derived quantities
+changed, by the float64 error they carried: Q_β 4.1e-50, κ=m_e/3 9.8e-17.</li>
+<li>204 importers screened both sides, fresh subprocess each: 6 fail before,
+23 after, <strong>6 after fixing → 0 attributable</strong>.</li>
+<li>Fixed at cause: 96 <code>mpf(repr(CONST))</code> sites (broken for mpf, correct for
+float — the other 84 in the tree left alone); 2 bare <code>json.dump</code> given
+<code>default=str</code>; one silent <code>math.sqrt(mpf)</code> downcast in the module itself.</li>
+</ul>
+<h3>Bucket B splits on q₀, which is float64 BY DESIGN</h3>
+<p><code>q_parameter.Q</code> is a float (17 digits vs a canonical 50). <code>q_parameter.py</code>
+header says do NOT change it; <code>q_at(dps)</code> is the accessor. So:</p>
+<ul>
+<li>26 q-independent (82 fields) — ran them: <strong>ok=4, reverted=22</strong></li>
+<li>32 q-dependent (209 fields) — BLOCKED on a per-producer proton/muon anchor
+choice. Layer-straddle hazard; not mechanical. NOT attempted.</li>
+</ul>
+<h3>The 22 reverts are diagnoses, not failures</h3>
+<ul>
+<li>17 "no gain", 12 with ZERO casts (<code>0+0</code>) — float64 enters by a route neither
+a dps raise nor a cast removal touches.</li>
+<li>5 LAUNDERING — guard caught the value still round-tripping through binary64.
+Worked case: <code>codata_reconciliation</code> emitted
+<code>0.782333409309999949776…</code> = Q_NEUTRON_MEV (exact mpf) pushed through a
+double downstream and printed at 40 digits.</li>
+</ul>
+<h3>Landed</h3>
+<p>qbeta_counit_substrate_consistency (17→65 digits), chi_free_via_lr,
+qbeta_5two_tail_law_deep_cn_probe, qbeta_uw_reparam_probe.
+Fields 599 → 593; ratchet NEW 0 / REGRESSED 0 / exit 0.</p>
+<h3>Process notes for the next agent</h3>
+<ul>
+<li>Pipe a long producer run to a FILE, never through <code>tail</code> — buffering swallows
+every verdict and a kill loses them all. Made this mistake twice today.</li>
+<li>Scope before running: my first pilot took the 6 LARGEST producers, 4 of them
+q-dependent and certain to revert.</li>
+</ul>
+<h2>MERGED 2026-08-29 — 883 → 593 fields, 300 → 208 files</h2>
+<p>Two PRs on main: <a href="https://github.com/litlfred/qou/issues/5996">#5996</a> (<a href="https://github.com/litlfred/qou/commit/3eb2375"><code>3eb2375</code></a>, bucket-A drain) and <a href="https://github.com/litlfred/qou/issues/6022">#6022</a> (<a href="https://github.com/litlfred/qou/commit/22b84c2"><code>22b84c2</code></a>,
+CODATA constants off float64 + 4 bucket-B producers).</p>
+<p><strong>Bucket A: 139 producers drained.</strong> Of 302 committed float→string fields,
+<strong>258 genuinely gained digits</strong>. Every drain judged against a FRESH UNMODIFIED
+baseline re-run, never the committed witness — three of the first five targets
+already drift on an unmodified re-run, so the committed file blames the cast
+removal for movement that was already there.</p>
+<p><strong>The upstream cause, fixed.</strong> <code>experimental_constants.py</code> cast every CODATA
+mass to binary64 at import while <code>codata_2022_source</code> already held them as mpf
+at full width. Removed. No input value moved (rel change 0.0 on M_E/M_P/M_N);
+only <code>Q_NEUTRON_MEV</code> (4.1e-50) and <code>KAPPA</code> (9.8e-17) changed, by exactly the
+float64 error they were carrying. 204 importers screened both sides in fresh
+subprocesses: <strong>0 new failures</strong>.</p>
+<h2>STILL OPEN — three jobs, not one</h2>
+<ol>
+<li><strong>32 q-dependent producers / 209 fields.</strong> <code>q_parameter.Q</code> is a <code>float</code>
+(17 digits vs the canonical 50). DELIBERATE — <code>q_parameter.py</code> says not to
+change <code>Q</code>/<code>Q_50_DIGIT_STR</code> and provides <code>q_at(dps)</code>. So every producer
+reading <code>Q</code> has a float64 ceiling on its q-dependent arithmetic. Fixing
+them means <code>Q</code> → <code>q_at(dps)</code> per producer, which forces a PROTON-VS-MUON
+ANCHOR CHOICE each time — the layer straddle AGENTS.md singles out.
+<strong>Owner decision, 32 times. Not guessable.</strong></li>
+<li><strong>22 diagnosed reverts.</strong> 17 "no gain" (12 with ZERO casts to remove — the
+float64 arrives by a route neither a dps raise nor a cast removal touches)
+and 5 laundering-guard hits (<code>codata_reconciliation</code> emitted
+<code>0.782333409309999949776…</code>: an exact mpf round-tripped through a double
+downstream, printed at 40 digits). Each needs its entry point found.</li>
+<li><strong>The 593 remaining fields.</strong> Re-measure; do not quote this figure.</li>
+</ol>
+<h2>Traps established, each pinned by a selftest</h2>
+<ul>
+<li><strong>The A/B split is a STATIC HEURISTIC and cannot settle any single
+producer.</strong> A one-hop import-cone check reported "13 misfiled B→A" —
+RETRACTED: the inherited <code>set_compute_dps()</code> in <code>mass_at_3A_proper</code> is
+INSIDE A FUNCTION, and the hits came from an <code>ast.walk</code> descending into
+<code>def</code> bodies. An earlier regex draft was worse — it skipped comments with
+<code>line[0] != "#"</code>, letting through a docstring line starting with a backtick,
+so three producers were reclassified on the strength of PROSE.</li>
+<li><strong>"Round-trips through float64" does NOT prove laundering.</strong> It flagged 55
+of 302 drained fields; all 55 are exact <code>k·2^-235</code> ULP residuals, and a
+power of two round-trips losslessly. Flag for reading, never decide.</li>
+<li><strong>The flip alone is necessary but NOT sufficient.</strong> mpmath defaults to
+<code>mp.dps = 15</code> (~53 bits), so mpf constants still compute at float64 grade
+until the producer raises dps. Removing casts without raising dps is WORSE
+than nothing — it serializes a 53-bit value at full width (the
+float64-padding defect).</li>
+<li><strong><code>math.log(mpf)</code> does not raise, it DOWNCASTS.</strong> This module's own
+<code>Q_NEUTRON_MEV_ERR</code> was quietly the last float64 quantity after the casts
+came off.</li>
+<li><strong><code>mpf(repr(x))</code> is right for a float, broken for an mpf.</strong> <code>repr(mpf('.78'))</code>
+is <code>"mpf('0.78')"</code>, unparseable. 96 sites unwrapped; the OTHER 84 in the tree
+lift genuine floats and must stay.</li>
+</ul>
+<h2>Session 2026-08-30 — the work order in this bean is INVERTED, and two drains landed</h2>
+<p><a href="https://github.com/litlfred/qou/pull/6060">PR #6060</a>. Job 3 re-measured, job 1 untouched (owner-blocked), bucket-A drain
+started and immediately re-scoped.</p>
+<h3>Job 3: re-measured, no drift</h3>
+<pre><code>ACTIONABLE fields  593    files 208
+  A. dps raised          304   (153 producers, long-tailed: most carry 2)
+  B. float64-equivalent  284
+  C. producer not found    5
+</code></pre>
+<p>Reproduces the merged figure exactly. Re-checked against the 33 commits main
+gained during the session: only 7 touch <code>computations/</code>, none in the candidate
+set.</p>
+<h3>THE WORK ORDER IS BACKWARDS — pick by BINDING shape, not by edit shape</h3>
+<p>I selected the 40 producers with an inline <code>computed=float(...)</code> because that
+shape is mechanically rewritable. <strong>That criterion selects AGAINST gains.</strong></p>
+<pre><code>inline `computed=float(...)`     11 tried -> 0 KEEP, 4 REVERT, 5 SKIP
+local  `x = float(EXPR)` -> x    both confirmed gains are this shape
+</code></pre>
+<p>Not statistical. An inline cast at the assertion is what you write when
+WRAPPING a solver's float; binding to a local first is what you write when
+CARRYING an mpf. <strong>Next agent: work the ~100 local-binding producers first.</strong></p>
+<h3>Bucket A contains producers that are float64 IN FACT</h3>
+<p>Four confirmed: he4_sdp_compositional_probe, borromean_per_lambda_fr_probe,
+fr_pullback_k1_k2_test, qbeta_c3_phib_pole_seed_sensitivity_probe. Each calls
+<code>set_compute_dps()</code> (so the static classifier files it A) while its asserted
+value comes from a solver, a helper, or a float accumulation. <code>_precision.fmt</code>
+<strong>short-circuits a Python float to <code>str()</code></strong> — its own docstring says so — so
+the prescribed repair changes the JSON type and NOTHING ELSE.</p>
+<p>This is this bean's own "the A/B split is a STATIC HEURISTIC" trap reached
+from the OPPOSITE side: a bucket-A file that is float64-valued. So A=304
+OVERSTATES what is drainable; the real boundary is between the two figures.</p>
+<h3>Two drains landed</h3>
+<pre><code>probe_bring_residue_resolvent.py        8 fields  17 -> 60 digits
+qbeta_c3_two_route_cross_pin_probe.py   2 fields  17 -> 60 digits
+</code></pre>
+<p>Second witness: 16 raw float64 fields -> 1 (survivor is <code>expected: 0.0</code>).</p>
+<h3>Automation ceiling: 2 of 152</h3>
+<p>With the only safe guard (the local feeds assertion values and nothing else),
+exactly <strong>2 producers of 152</strong> are auto-rewritable. Everything else reuses the
+local in a print or a comparison, where stringifying changes behaviour. This
+CONFIRMS this bean's "nothing here is a candidate for a textual sweep", now
+with a number.</p>
+<h3>Traps established this session</h3>
+<ul>
+<li><strong><code>f"{mpf:.4f}"</code> raises TypeError.</strong> Dropping a cast is not sufficient on
+its own; every <code>:.Nf</code> print of that value must move to <code>mp.nstr</code>. I found
+the second such print only by RUNNING the producer — it was on a branch the
+first run did not take.</li>
+<li><strong>A cast can hide in a list comprehension.</strong> <code>dists = [(nm, float(...)) ...]</code>
+then <code>min(dists, ...)</code>: <code>min</code> chooses among values already cut to 17 digits.
+No rewriter here finds that shape.</li>
+<li><strong>The drain driver's <code>restore()</code> wipes a previous KEEP.</strong> Batch drains must
+commit between producers, or run one at a time. (Batch 1's results were only
+trustworthy because it had 0 KEEPs.)</li>
+<li><strong>Re-running a producer in a bare container DOWNGRADES its provenance
+block</strong> (numpy/scipy/python/pyhecke_native). The witness tooling warns and
+refuses. Build a venv matching the recorded environment; <code>pyhecke_native</code> is
+not on PyPI and must be built with <code>maturin build --release</code>.</li>
+<li><strong>precision-gates.sh already exits 1 on a CLEAN tree in a fresh container</strong>
+(q0-anchor flip, q0-anchor refill, mpf() source, float64-padding,
+q0-value drift, CODATA stale-edition, mixed mpf/f64). Measure that baseline
+before attributing any red to your own change.</li>
+</ul>
+<h3>Tooling added (both selftested; both were WRONG first)</h3>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_drain_verify.py"><code>computations/audits/assertion_drain_verify.py</code></a> — the methodology this bean
+states twice. <strong>Its first version reported phantom gains</strong>: it read a JSON
+float as the exact BINARY double against a string read as an exact DECIMAL,
+manufacturing a ~1e-17 difference from nothing (five phantom gains on a
+producer whose values are byte-identical). The right question is not "did
+the string change" but <strong>does it carry information binary64 cannot hold</strong>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_value_provenance_audit.py"><code>computations/audits/assertion_value_provenance_audit.py</code></a> — predicts
+DRAIN-NO-OP statically. <strong>Three rule versions, first two pushed:</strong>
+v1 flagged every sum/min/max (35/152 — wrong: <code>sum(1 for ...)</code> is an exact
+integer count); v2 required a visible float64 argument (3/152 — missed a
+confirmed case); v3 flags unless the accumuland is provably an int literal
+(34/152), validated <strong>2 of 3</strong> against the drain batch, negative control
+clean. Blind spot is structural: it is call-site-local and cannot see a
+float64 produced INSIDE a helper.</li>
+</ul>
+<p><strong>A green selftest was never evidence about the corpus.</strong> Both tools passed
+their selftests through every wrong version; only running them against real
+producer verdicts corrected them.</p>
+<h3>Still open</h3>
+<ol>
+<li>32 q-dependent producers / 209 fields — owner decision, 32 times. Untouched.</li>
+<li>The 22 diagnosed reverts from <a href="https://github.com/litlfred/qou/issues/6022">#6022</a> — no committed list exists, so the list
+itself must be re-derived. DRAIN-NO-OP is a candidate explanation for part
+of the "no gain" half.</li>
+<li>Bucket A minus the 4 confirmed no-ops and the 2 drained. Work the
+local-binding shape first, per above.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> regenerates with
+total_fields 35109 -> 34779 and drained_files +3, while this session's
+drains account for far less. NOT committed — the movement is not
+established as mine. Regenerate on a clean tree and attribute it.</li>
+</ol>
+<h2>Continued 2026-08-30 — the binding-shape finding is confirmed, and three new traps</h2>
+<h3>The shape split, now with numbers</h3>
+<pre><code>inline `computed=float(...)`     11 verdicted -> 0 KEEP
+local  `x = float(EXPR)`          9 verdicted -> 7 KEEP
+</code></pre>
+<p><strong>Work the local-binding shape.</strong> Not a tendency — 0/11 vs 7/9.</p>
+<h3>Drained this session: 21 fields over 8 producers</h3>
+<pre><code>probe_bring_residue_resolvent            8
+qbeta_c3_two_route_cross_pin_probe       2
+qbeta_habiro_residual_probe              3
+seifert_volume_meson_n7_extension        2
+q0_figure_eight_phase_derivation         2
+binding_endomorphism_deuteron            2
+binding_per_bond_decomposition           2   (+ a STALE VALUE, see below)
+difference_knot_volume_extrema_stability 1   (unblocked by snappy)
+</code></pre>
+<p>Ratchet drained-since-baseline moved 150 -> 156 files, +623 -> +631 fields.</p>
+<h3>THE TRANSFORM: parallel binding, not rewriting the local</h3>
+<p>Rewriting <code>x = float(EXPR)</code> to <code>x = fmt(EXPR)</code> is WRONG whenever <code>x</code> is read
+anywhere else, and it usually is. <code>fmt</code> returns a str; <code>f"{x:.4f}"</code> on a str
+raises, exactly as <code>f"{mpf:.4f}"</code> raises TypeError. Instead:</p>
+<pre><code>x_exact_mpf = EXPR
+x = float(x_exact_mpf)      # unchanged; every existing use still works
+... computed=fmt(x_exact_mpf)
+</code></pre>
+<p>Only the witness field moves, so no safety guard is needed at all. (Where
+nothing but the assertion reads the local, the simple rewrite is used so no
+dead line is left.) Driver at /tmp/drain_driver.py — NOT committed; it is
+scaffolding, and the committed instruments are the two audits.</p>
+<h3>🛑 <code>git checkout -- &#x3C;file></code> DOES NOT give you an unmodified baseline</h3>
+<p>The driver now STAGES each KEEP, because its own restore uses
+<code>git checkout -- &#x3C;path></code> which restores from the INDEX — that is what stops a
+batch wiping earlier KEEPs. The same fact then makes <code>git checkout --</code> useless
+for reverting: I ran a "truly unmodified" producer that was still my drained
+version, and it reported a 17% VALUE-MOVED that would have been blamed on the
+cast removal. <strong><code>git checkout HEAD -- &#x3C;file></code> is the spelling that reverts.</strong>
+Verify with <code>grep -c 'fmt(' &#x3C;producer></code> before trusting a baseline.</p>
+<h3>A committed witness is STALE by 17% (independent of any drain)</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-per-bond-decomposition.witness.json"><code>computations/binding-per-bond-decomposition.witness.json</code></a>,
+<code>method_discrepancy_recorded</code>:</p>
+<pre><code>committed         28.749413293755964
+fresh unmodified  23.800662623432725      rel 0.172
+</code></pre>
+<p>Measured on a genuinely unmodified producer (checked out from HEAD, 0
+occurrences of <code>fmt(</code>). It is a diagnostic (records the binding_canonical vs
+H_{3A} Δtr gap, tolerance 1) with nothing asserting on it downstream.
+HYPOTHESIS NOT VERIFIED: this bean already records import-cone drift in exactly
+this cone (<code>binding_canonical</code> source-stable while <code>tr_M_atom</code> moved 48%
+because <code>tr_m_atom_via_transfer</code> changed). This producer reads
+binding_canonical. Plausible mechanism; establishing it needs the import-cone
+audit. Refreshed in a commit that leads with the value change, not with "drain".</p>
+<h3>🛑 "producer exit 1" is not a producer-health figure</h3>
+<p>9 of 13 exited 1 on an unmodified run. Triaged, they are three different
+things and only one is a producer bug:</p>
+<pre><code>ModuleNotFoundError: snappy       ENVIRONMENT — `pip install snappy`
+                                  (SnapPy 3.3.2) and it runs; it then
+                                  drained cleanly
+FileNotFoundError: jet-knot-...   a missing UPSTREAM WITNESS
+TypeError: Cannot convert expr    a genuine producer error
+</code></pre>
+<p>"9 of 13 cannot run" would have been a wrong headline. Install the optional
+deps before counting: mpmath, sympy, numpy, scipy, snappy, and
+<code>pyhecke-native</code> built locally (<code>maturin build --release</code>, it is not on PyPI).</p>
+<h3>Recorded environments differ PER WITNESS — one venv cannot match them all</h3>
+<p>Correcting my own looser phrasing: <code>difference-knot-volume-extrema-stability</code>
+records python 3.11.15 / numpy 2.4.6 (bare-container versions), while the venv
+built for the earlier witnesses is 3.13.12 / numpy 2.5.0 / scipy 1.18.0. So
+that re-run UPGRADES the block rather than matching it. Honest provenance, and
+the tooling only refuses downgrades — but do not claim a blanket "matched
+environment" across the corpus.</p>
+<h3>Remaining bucket-A map (146 producers, measured on this branch)</h3>
+<pre><code> 84 producers  173 fields  float() present but not reaching an assertion value
+ 34            64          predicted DRAIN-NO-OP (float64-valued)
+ 20            33          rewriter finds a cast -> drainable
+  7            12          no float() at all — float64 enters another way
+  1             4          producer file not found
+</code></pre>
+<p>The 84-producer group is the real remaining body of work and it is NOT
+mechanical: the cast sits in a helper, a dict, or a comprehension. The
+<code>min(dists, ...)</code> case in qbeta_c3_two_route_cross_pin is the worked example.</p>
+<h3>CORRECTION to the count two sections up: 19 fields, not 21</h3>
+<p>I wrote "21 fields over 8 producers". <strong>It is 19.</strong> The 21 summed the drain
+verifier's GAIN rows, which is not the same population as the tranche: a field
+can be removed from the tranche without gaining digits (NO-DIGITS-RECOVERED is
+still converted to a string), and a GAIN row can land on a field that was
+integral and therefore never counted.</p>
+<p>Measured properly — actionable fields in each drained witness, <code>origin/main</code>
+vs this branch:</p>
+<pre><code>9 -> 0  bring-residue-resolvent-probe
+2 -> 0  qbeta-c3-two-route-cross-pin
+2 -> 0  qbeta-habiro-residual
+1 -> 0  seifert-volume-meson-n7-extension
+1 -> 0  q0-figure-eight-phase-derivation
+1 -> 0  binding-endomorphism-deuteron
+2 -> 0  binding-per-bond-decomposition
+2 -> 1  difference-knot-volume-extrema-stability   &#x3C;- one left undrained
+                                                      in this witness
+
+20 -> 1, i.e. 19 removed.
+</code></pre>
+<p>Corpus tranche now <strong>574 fields / 201 files</strong> (was 593 / 208). The 19-field
+delta is entirely attributable — I checked against <code>origin/main</code> per witness
+rather than differencing two whole-corpus measurements taken 68 commits apart,
+which would have conflated my drains with main's movement.</p>
+<p><strong>Quote the per-witness attribution, not a whole-corpus difference.</strong> This
+branch merged 68 commits of main mid-session; a before/after of the global
+figure cannot separate the two.</p>
+<h2>2026-08-30 — status at <a href="https://github.com/litlfred/qou/pull/6060">PR #6060</a> rebase onto <a href="https://github.com/litlfred/qou/commit/a917f3da1e"><code>a917f3da1e</code></a></h2>
+<p><strong>Done:</strong> Job 3 re-measure reproduced <code>A=304 / B=284 / C=5</code> exactly. 20 fields
+drained over 8 producers, all 17 → 60 digits, attribution measured per-witness
+against a <code>git worktree</code> of the exact base.</p>
+<p><strong>The bean's work order was backwards and is corrected in the PR body.</strong> The 40
+producers with an inline <code>computed=float(...)</code> are the <em>mechanically</em> easiest and
+the <em>least</em> rewarding: 11 tried → 0 KEEP, against 9 tried → 7 KEEP for the
+<code>x = float(EXPR)</code> … <code>computed=x</code> local-binding shape. Mechanical, not
+statistical — an inline cast is what you write when wrapping a solver's float; a
+local binding is what you write when carrying an <code>mpf</code>. <strong>Work the local-binding
+shape first.</strong></p>
+<p><strong>Bucket A overstates what is drainable.</strong> Four producers call
+<code>set_compute_dps()</code> (so the static classifier files them A) while the asserted
+value comes from a solver, a helper, or a float accumulation. <code>_precision.fmt</code>
+short-circuits a Python <code>float</code> to <code>str()</code>, so the prescribed repair changes the
+JSON type and nothing else. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_value_provenance_audit.py"><code>computations/audits/assertion_value_provenance_audit.py</code></a>
+predicts this statically — 34 producers / 64 fields of the 152 bucket-A — but it
+is call-site-local and cannot see a float64 produced inside a helper.</p>
+<p><strong>Remaining, unchanged:</strong></p>
+<ol>
+<li><strong>32 q-dependent producers / 209 fields</strong> — each forces a proton-vs-muon
+anchor choice. Owner decision, 32 times. Untouched.</li>
+<li><strong>84 literal <code>expected</code> fields across 69 producers</strong> — mechanically safe
+fidelity fix, needs 69 producer re-runs.</li>
+</ol>
+<p><strong>Do not run item 2 in a weaker container.</strong> Same constraint recorded on
+<a href="../qou-3e5m/"><code>qou-3e5m</code></a>: <code>save()</code>'s environment guard fires only on the preserve path
+(<code>_witnesses_substantively_equal</code>), and a drain is substantive by construction,
+so the rewrite path takes a downgraded <code>environment</code> block under a warn-only
+check. Match python/mpmath/clarabel to what the target witnesses record first.</p>
+<hr>
+<h2>A float64 in this same probe that your drain could not have seen (found 2026-09-19, bean <a href="../qou-ejfy/"><code>qou-ejfy</code></a>, status NOT changed)</h2>
+<p>Your ledger records <code>probe_bring_residue_resolvent.py  8 fields  17 -> 60 digits</code>
+and <code>9 -> 0  bring-residue-resolvent-probe</code>, which is the
+<code>.assertions[].computed</code> class and is done. <strong>One more float64 survives in that
+file, and no witness-facing detector can reach it</strong>, because it is upstream of
+an <strong>integer</strong>:</p>
+<pre><code class="language-python">vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]   # line 85
+distinct_count = len(set(round(v, 20) for v in vals))
+w.add_assertion(name="resolvent_values_distinct", computed=distinct_count, ...)
+</code></pre>
+<p><code>canonical_resolvent</code> returns an mpf; the cast keeps ~16 digits. The stored
+field is <code>distinct_count</code>, a declared count that correctly stays an <code>int</code>, so
+the raw-float64 ratchet, the padding audit and the <code>.assertions[].computed</code>
+sweep are all structurally blind to it — there is no float in the witness. The
+defect is in the <em>computation of the count</em>, not in a stored value.</p>
+<p><strong><code>round(v, 20)</code> is decoration.</strong> <code>v</code> is already a binary64, so rounding it to
+20 decimal places is a no-op past ~17 significant digits. The code's shape
+implies a 1e-20 distinctness bar; the arithmetic can only certify ~1e-16. That
+is the "never report a float64 agreement as to-N-digits" rule, reached through
+a <code>round()</code> rather than through a printed string.</p>
+<p><strong>Measured impact here: NONE — and say so rather than implying a wrong answer.</strong>
+At the proton pin the four values are</p>
+<pre><code>n= 3  1.40036565495469647382847079723
+n= 4  1.46486612346572584804175008795
+n= 9  2.14910999622996260471937011268
+n=10  2.45999841888754838419214787150
+</code></pre>
+<p>minimum pairwise separation <strong>0.0645</strong>, fourteen orders above the binary64
+floor. <code>distinct_count</code> is 4 under either arithmetic. So this is a false
+precision <em>claim</em> with no effect on the verdict — worth fixing for the same
+reason the rest of the class was, not because a number is wrong.</p>
+<p><strong>Fix</strong>: drop the cast and count at a declared precision, e.g.
+<code>len({mp.nstr(v, 40) for v in vals})</code>.</p>
+<p><strong>NOT fixed here, deliberately.</strong> Re-running the producer on this container
+would commit a WEAKER provenance block than the one on disk — its guard reports
+<code>python 3.13.12 -> 3.11.15; numpy 2.5.0 -> 2.4.6; scipy 1.18.0 -> 1.17.1</code>, and
+the Python version is not installable away. Worth a provenance downgrade only
+if bundled with a run that needs one anyway; it is also a different domain from
+the PR that found it (<a href="https://github.com/litlfred/qou/issues/7438">#7438</a>, Markov-trace assembly chains). Left to whoever is
+on this bean, on a container matching the recorded environment.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Progress 2026-11-17 (<a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a>)</h2>
+<p>Drained the remaining binary64 downcast <code>float(canonical_resolvent(q, n))</code> and <code>round(v, 20)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe_bring_residue_resolvent.py"><code>computations/probe_bring_residue_resolvent.py</code></a> by evaluating distinctness directly in <code>mpf</code> via <code>mp.nstr(v, 40)</code> and regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/bring-residue-resolvent-probe.witness.json"><code>computations/bring-residue-resolvent-probe.witness.json</code></a> on <a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a> (<a href="https://github.com/litlfred/qou/commit/1c907342f24ac048c99eb24f30832b0b87b024b0"><code>1c907342f24ac048c99eb24f30832b0b87b024b0</code></a>).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

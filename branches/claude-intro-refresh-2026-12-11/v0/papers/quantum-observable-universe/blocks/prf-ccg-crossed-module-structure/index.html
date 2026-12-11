@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:ccg-crossed-module-structure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ccg-crossed-module-structure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ccg-crossed-module-structure",
+  "kind": "proof",
+  "title": "Proof of the crossed-module structure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure"
+  ],
+  "cites": [
+    "references/yekutieli2014-descent"
+  ],
+  "text": "ccg-crossed-module-structure-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-ccg-crossed-module-structure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:ccg-crossed-module-structure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-ccg-crossed-module-structure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:ccg-crossed-module-structure">en/quantum-observable-universe/#prf:ccg-crossed-module-structure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the crossed-module structure.</strong> <strong>Proof.</strong> The lemma is an instance of a general and elementary fact: a homomorphism from an abelian group into the centre of a group, together with the trivial action, is always a crossed module. Both axioms then reduce to commutativity. The work is to see that the data of the lemma have this shape.</p>
+<p>Fix a level <code class="language-math math-inline">n</code> and work sectionwise, writing <code class="language-math math-inline">G = G_n</code> for the group of the statement and <code class="language-math math-inline">H = \mathcal{O}_M^{\times}</code>. Recall <span class="cite" data-keys="yekutieli2014-descent">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2014-descent/">Yekutieli 2014</a>, Def. 1.2, Rem. 1.3]</span> that a crossed module consists of a group homomorphism <code class="language-math math-inline">\partial \colon H \to G</code> and an action of <code class="language-math math-inline">G</code> on <code class="language-math math-inline">H</code> by group automorphisms such that</p>
+<pre><code class="language-math math-display">  \text{(i)}\ \ \partial(g \cdot a) = g\,\partial(a)\,g^{-1},
+  \qquad
+  \text{(ii)}\ \ \partial(a) \cdot b = a b a^{-1}</code></pre>
+<p>for all <code class="language-math math-inline">g \in G</code> and <code class="language-math math-inline">a, b \in H</code>. Axiom (i) says the boundary is equivariant; axiom (ii), the Peiffer identity, says that acting by a boundary is conjugation in <code class="language-math math-inline">H</code>.</p>
+<p><em>The boundary lands in the centre.</em> The boundary sends a unit <code class="language-math math-inline">a</code> to the scalar <code class="language-math math-inline">\partial(a) = a \cdot \mathbf{1}</code>. Scalars multiply as their coefficients do, <code class="language-math math-inline">(ab)\cdot\mathbf{1} = (a\cdot\mathbf{1})(b\cdot\mathbf{1})</code>, so <code class="language-math math-inline">\partial</code> is a homomorphism, and a scalar commutes with every element, so the image of <code class="language-math math-inline">\partial</code> is central in <code class="language-math math-inline">G</code>. For this to make sense, <code class="language-math math-inline">G</code> must contain the scalars <code class="language-math math-inline">a \cdot \mathbf{1}</code>, <code class="language-math math-inline">a \in \mathcal{O}_M^{\times}</code>. The statement takes <code class="language-math math-inline">G</code> to be the group of invertible sections of the level-<code class="language-math math-inline">n</code> algebra <code class="language-math math-inline">\mathrm{SU}_{q_n}(2)</code> and assumes it contains these scalars. The assumption does not hold for the compact matrix group <code class="language-math math-inline">\mathrm{SU}(2)</code> itself, whose only scalars are <code class="language-math math-inline">\pm \mathbf{1}</code>; there the same argument applies to the restriction of <code class="language-math math-inline">\partial</code> to the units with values in <code class="language-math math-inline">\{\pm 1\}</code>.</p>
+<p><em>The action is trivial.</em> The action is conjugation through <code class="language-math math-inline">\partial</code>: <code class="language-math math-inline">g \cdot a</code> is the unit whose scalar is <code class="language-math math-inline">g\,\partial(a)\,g^{-1}</code>. Since <code class="language-math math-inline">\partial(a)</code> is central, <code class="language-math math-inline">g\,\partial(a)\,g^{-1} = \partial(a)</code>, so <code class="language-math math-inline">g \cdot a = a</code>. The trivial action is an action by automorphisms.</p>
+<p><em>The axioms.</em> For (i), the left side is <code class="language-math math-inline">\partial(g \cdot a) = \partial(a)</code> because the action is trivial, and the right side is <code class="language-math math-inline">\partial(a)</code> because <code class="language-math math-inline">\partial(a)</code> is central. For (ii), the left side is <code class="language-math math-inline">b</code> because the action is trivial, and the right side is <code class="language-math math-inline">a b a^{-1} = b</code> because <code class="language-math math-inline">\mathcal{O}_M</code> is commutative, so <code class="language-math math-inline">H</code> is abelian. Both axioms hold, and <code class="language-math math-inline">(G, H, \partial, \cdot)</code> is a crossed module. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:ccg-crossed-module-structure</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the crossed-module structure</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure</dd>
+<dt>cites</dt><dd>references/yekutieli2014-descent</dd>
+<dt>text</dt><dd>ccg-crossed-module-structure-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

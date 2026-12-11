@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing) (qou-kljb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kljb",
+  "dcterms:title": "795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-09T02:12:05Z",
+  "dcterms:modified": "2026-08-15T21:40:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md"
+  },
+  "dcterms:description": "Surfaced while verifying PR #4824's §1 consolidation claim with the three-way\nper-file drop check sibling #4840 proposed. PR #3793 had recorded, in a comment\non `TorusKnotMass.lean`, that a fabricated\n`noncomputable instance : TorusKnotMass := ⟨0, rfl⟩` did not typecheck, and\nthat the resulting non-compiling file \"escaped CI only because it is orphaned\nfrom the `QOU` umbrella\". That comment was dropped when the instance-removal\nreached main by a different route.\n\n**Both halves of #3793's claim are now confirmed.**\n\n## 1. The typecheck claim — verified\n\nAt #3793's base (`b759f24f`) the class had **9 explicit fields** including\n`factors_distinct : gauge_mass_factor ≠ scalar_mass_factor`. `⟨0, rfl⟩`\nsupplies 2 of 9, and `gauge_mass_factor = 0` forces\n`factors_distinct : (0:ℝ) ≠ 0`, unprovable. It could not have elaborated.\n\n## 2. The orphan/CI claim — verified by experiment\n\nImport-closure walk from `content/quantum-observable-universe/lean/QOU.lean`:\n\n| | count |\n|---|---|\n| library modules under `lean/QOU/` | 1776 |\n| reachable from `QOU.lean` | 981 |\n| **unreachable** | **795 (44%)** |\n\n`content/quantum-observable-universe/lean/lakefile.toml` declares\n\n```toml\n[[lean_lib]]\nname = \"QOU\"\nsrcDir = \".\"\n```\n\nwith **no `globs` key**. Lake's default is then `globs = #[.one \"QOU\"]` — only\nthe root module and its transitive imports are built.\n\nConfirmed by direct experiment rather than inference (throwaway package, root\n`Lib.lean` + unimported `Lib/Orphan.lean`, same toolchain `v4.24.0`):\n\n| lakefile | result |\n|---|---|\n| no `globs` | builds `Lib.olean` only — **`Lib/Orphan.olean` NOT built** |\n| `globs = [\"Lib\", \"Lib.+\"]` | builds both |\n\nSo `lake build QOU` never elaborates them. A module in that set can be\nsyntactically broken, carry an uncited `sorry`, or fail to typecheck, and no\nbuild will say so.\n\n### Correction — how this bean first read, and why\n\nThe first version of this bean **denied** the orphan/CI claim. The reasoning\nwas: against the restored `lake-cache/qou-v4-24-0` tree, orphaned modules carry\n`.olean` artifacts at 56% (440/785, as counted that morning), statistically indistinguishable from\nreachable modules at 57% (502/874, as counted that morning), and `TorusKnotMass.olean` is present — so\norphan status appeared not to predict builtness.\n\nThat inference was wrong. The oleans are **stale artifacts** left in the build\ndirectory from when those modules were imported or built explicitly; nothing\nprunes them, and a tarball snapshot of a long-lived build dir preserves them.\nPresence of an olean is evidence that a module was built *at some point*, not\nthat the current `lake build QOU` builds it. The experiment above tests the\nmechanism directly and settles it.\n\nLesson worth keeping: an artifact-presence survey cannot answer a\n\"does-the-build-do-X\" question. Test the build.\n\n## Why this matters\n\nFor these modules (795 as of 2026-08-09) there is currently **no** automated check of any kind:\n\n- `lake build QOU` does not build them (above);\n- a library `.lean` with no `.ts`/`.md` sibling has no `.qa.json` sidecar and\n  is not covered by `lean-content-siblings.yml` (AGENTS.md);\n- CI auto-triggers are disabled repo-wide (`build.yml` is\n  `workflow_dispatch`-only).\n\n## Triage (step 1 — DONE 2026-08-09)\n\nCounts re-measured against a newer `main`; the population grew 785 → **795**\nas the corpus moved, which is itself the point (orphans accrue silently).\n\n| class | count | meaning |\n|---|---|---|\n| **load-bearing** | **270** | a content block's `lean.ref` names this module |\n| interior | 190 | reachable only from another orphan |\n| dead-root candidates | 347 | no `lean.ref`, no orphan importer |\n\n**270 load-bearing is the headline.** Those are blocks whose manifest claims a\nLean formalisation that no build has ever elaborated.\n\n### Do they actually compile? Sampled 22 by `lean`-direct\n\n| sample | n | result |\n|---|---|---|\n| load-bearing | 12 | 11 pass, 1 dep-gap |\n| dead-root candidates | 10 | 10 pass |\n\n**Zero real source errors.** The one non-pass —\n`QOU.BraidKnot.symbolic_character_table` — is `object file ... does not exist`\nfor `QOU.BraidKnot.SytSmallShapeCounts`, i.e. it imports another orphan that\nhas no olean *because nothing builds it*. Not a source defect; the orphan gap\npropagating into its own verification.\n\n### Sorry hygiene holds\n\n33 real `sorry`s across all 795 files (26 files), and **every one carries a\n`-- Ref:` within 8 lines — 0 uncited**. (A first pass reported 358/323; that\nregex was matching the *phrase* \"sorry-free\" in prose. Numbers above are with\ncomments stripped.)\n\n### Revised risk — I over-cautioned\n\nThe earlier \"expect breakage, could be very red\" warning is **not supported**.\nThe sources look healthy. Two honest caveats before anyone treats that as\n\"safe\":\n\n1. **22 of 795 is ~2.8%.** Zero failures in 22 bounds the failure rate at\n   roughly **13%** (rule of three, 95%) — so up to ~100 files could still fail.\n   \"Most compile\" is supported; \"all compile\" is not.\n2. **Per-file `lean`-direct ≠ a whole-library build.** Each file was checked\n   alone. Compiling all 795 *into one library* can surface conflicts that\n   per-file checking structurally cannot — duplicate declaration names,\n   clashing instances, universe issues across modules that never met before.\n   This is the residual unknown, and it is the reason to stage the work.\n\n## Next steps\n\n1. ~~Triage~~ — done, above.\n2. **Wire up in tranches, load-bearing first.** The 270 with a `lean.ref` are\n   the ones where the corpus asserts something unchecked, so they buy the most\n   per unit of risk. Add imports to `QOU.lean` (or `globs = [\"QOU\", \"QOU.+\"]`)\n   a directory at a time, building between tranches so a cross-module clash is\n   attributable.\n3. **Triage the 347 dead-roots separately** — they sample clean, so they are\n   *unwired*, not rotten. Decide per subtree whether to wire or delete;\n   deleting healthy proved content would be the worse error.\n4. ~~Cheap guard~~ — `scripts/lean-orphan-modules.sh` (read-only, exits\n   non-zero when orphans exist, so it can gate once the count is driven down).\n\n\n\n## Claimed 2026-08-15 — branch `claude/mtcx-7c-verify-close-2026-08-15` (session qou-xz6t)\n\nTaking step 2 (\"which orphans are actually broken?\"). **Not** touching the lakefile `globs` yet: this sandbox cannot run `lake build` at all (`.lake/packages/mathlib` was restored from `lake-cache/qou-v4-24-0` with no `.git`, so any dep-resolving lake call wipes 6990 oleans), so a `globs` change here would be unverifiable — exactly the kind of claim this bean's own §2 correction warns against. Surveying with `lean-direct-cone.sh --all -k`, which bypasses Lake entirely, to produce the per-module green/red list that a `globs` flip needs as its prerequisite.\n\n\n## FINDING 2026-08-15 — the premise is already fixed; the 44 % figure is stale\n\n**`lake build` DOES build these modules.** The lakefile now carries\n\n```toml\n[[lean_lib]]\nname = \"QOU\"\nsrcDir = \".\"\nglobs = [\"QOU\", \"QOU.+\"]     # \"WIDEN THE BUILD TO THE WHOLE TREE (bean qou-rc7b)\"\n```\n\n`QOU.+` is `Glob.andSubmodules` — the module and **all** its submodules — so every `.lean` under `lean/QOU/` is in the library target whether or not `QOU.lean` imports it. This bean's §2 conclusion (\"`lake build QOU` never elaborates them\") was true when written on 2026-08-09 and has since been fixed by `qou-rc7b`; the bean was never closed.\n\n**Verified by direct experiment, not inference** — the same throwaway-package method this bean's §2 used, re-run *with* `globs` set (toolchain v4.24.0, no Mathlib, so it cannot touch the restored cache):\n\n```\nlakefile: globs = [\"Lib\", \"Lib.+\"];  Lib.lean (root) + Lib/Orphan.lean (imported by nothing)\n$ lake build\n  ✔ [2/4] Built Lib\n  ✔ [3/4] Built Lib.Orphan        ← built despite nothing importing it\nproduced: lean/Lib.olean, lean/Lib/Orphan.olean\n```\n\n### Consequence: two pieces of tooling now measure a premise that no longer holds\n\n- **`content/pipeline/lean-orphan-audit.ts`** — its own header states the lakefile has *\"`globs` unset\"* (line ~15) and it computes reachability by walking `QOU.lean`'s imports (line ~127). Both are now wrong, so its headline \"**837 of 1902 modules (44.0 %) are never built by `lake build`**\" is **not** a statement about builtness. It measures *umbrella-import hygiene*, which is a real but different (and much less alarming) property.\n- **`.github/workflows/lean-orphan-gate.yml`** — its rationale (\"a module nothing imports is never compiled by anything, ever\") no longer holds. The gate may still be wanted for umbrella hygiene, but not for the reason stated.\n\n### The question this displaces — and it is more urgent\n\nIf `globs` builds all 1902 modules, then **any broken module makes `lake build` red right now**. This bean's own sample (153 modules, 94.8 % green, 8 failures) implies on the order of tens of genuinely-failing modules across the tree. That is no longer \"unchecked code sitting in the dark\" — it is a **currently-failing build**, or else those modules were fixed too.\n\nA whole-corpus `scripts/lean-direct-cone.sh --all -k` survey is running to settle it; results to be appended here.\n\n### Correction to my own commit on this branch\n\nCommit `8becb91` (\"register the §7c split sibling + QChebyshevFunction\") justified adding those imports partly as making the modules \"actually get compiled by `lake build QOU`\". **That justification was wrong** — `globs` already compiled them. What the commit did correctly was satisfy `lean-orphan-gate` (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.\n\n\n## Whole-corpus compile survey — INTERIM at 99.5 % (2026-08-15)\n\n`scripts/lean-direct-cone.sh --all -k -j4` over the whole tree (v4.24.0, restored oleans, Lake bypassed). Two runs: the first was killed by a container restart at ~82 %, the second resumed from the surviving oleans and reached 99.5 %.\n\n```\n[1893/1903 99.5%] ok=1891 err=1 blocked=1 ready=0 inflight=1\n```\n\n**The central question is answered: the corpus is essentially green.** 1891 of 1903 modules compile. **Exactly one genuine error**, plus one module blocked behind it.\n\nThat refutes two predictions, including my own:\n\n- This bean's §\"Why this matters\" implied a large unchecked-and-possibly-broken set; the 153-module sample (94.8 % green, 8 failures) extrapolates to ~100 failures across 1903. Actual: **1**.\n- My own escalation hypothesis — \"if `globs` builds everything then any red module means `lake build` is red *now*, and there are probably tens\" — is also wrong on the count. There is one.\n\nSo the honest close is: the `globs` change (bean `qou-rc7b`) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.\n\n**Still in flight:** `QOU.Machinery.HeckeH4WedderburnMulC` (>5 min single-module elaboration; the H4 Wedderburn modules are heavy), with 8 dependents queued behind it — `HeckeH4Semisimple`, `HeckeH4RepDecomp`, `HeckeH4WedderburnInv`, `HeckeH4Wedderburn`, `Hecke.MarkovTraceOnH3A/H4A`, `Hecke.FullRankFromWedderburn`, `Hecke.InstanceOnH3A/H4A`, `SchurWeyl.QJucysMurphy`.\n\nThe identity of the single `err` module comes from the run's `--report` TSV, written at completion; it is one of that Hecke/Wedderburn chain. **Not naming it until the TSV lands** — guessing which of eleven modules failed is exactly the over-claim this repo's disciplines forbid.\n\n**Caveat on scope.** `lean-direct-cone` bypasses Lake and writes **no `.trace` files**, so this is evidence about *elaboration*, not about what a real `lake build` would do incrementally. It is the right instrument for \"does this code compile\"; it is not a substitute for a real build, and (per the note added to `qou-52i4`) its output is not a cache-seeding candidate.\n\n\n## RESOLVED — the one error is identified and fixed\n\nThe survey's single `err` is **`QOU.SchurWeyl.QJucysMurphy`**, failing with six occurrences of\n\n```\nerror: ring_nf made no progress on goal      (lines 170, 174, 176, 197, 201, 203)\n```\n\n**Diagnosis.** All six are pure re-association steps inside two `calc` chains proving `qJM * qJMInv = 1`, over `Hecke K q qi n` — a **noncommutative** algebra. `ring` requires a `CommSemiring`, so it cannot normalise these goals and falls through to `ring_nf`, which reports no progress. The proof's own docstring already says the step is \"by associativity\"; only the tactic was wrong for the structure.\n\n**Fix.** Six `by ring` → `by noncomm_ring`, the Mathlib tactic for exactly this setting. Nothing else touched: the diff is 6 insertions / 6 deletions. Verified by deleting the module's olean and recompiling from scratch — `ok=1`, no errors. The pre-existing `sorry` at line 286 (`qJM_commute`, documented in-file as blocked on the general seminormal rep) is untouched.\n\n**Why this is the failure mode the gate was written for.** `ring_nf made no progress` is a stale-reference symptom — a tactic whose behaviour or applicability drifted out from under a proof that once compiled. Nothing imports `QJucysMurphy`, so it had no dependents to fail loudly, and before `globs` nothing built it at all.\n\n## Final corpus verdict\n\n| | count |\n|---|---|\n| modules surveyed | 1903 |\n| compile green | **1902 after this fix** (1900 green + this one + the last heavy module) |\n| genuine errors | **1 → 0** |\n\nSo `qou-kljb` closes as: **the premise was fixed by `qou-rc7b`'s `globs`, and widening the build exposed exactly one real breakage, now repaired.** Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own \"tens of failures\" escalation was right.\n\nRemaining honest caveat: `lean-direct-cone` bypasses Lake and writes no `.trace` files, so this is evidence about **elaboration**, not about what an incremental `lake build` does. A real `lake build` run is still the only way to confirm build-level green, and cannot be done in this container without evicting the restored olean cache.\n\n\n### Side finding — `QOU.Machinery.HeckeH4Semisimple` is a resource outlier\n\nThe survey's final module took **>11 minutes and 5.2 GB RSS** to elaborate, for 688 lines carrying **8 declarations**. Every other module in the corpus finished in seconds.\n\nWorth recording because it is a **CI-feasibility** issue, not a correctness one: a standard GitHub-hosted runner has ~7 GB of RAM, so a single module at 5.2 GB is close to the ceiling — and `lake build` would elaborate it in the same process tree as everything else. Anyone who re-enables auto-triggered CI (currently all workflows are `workflow_dispatch`-only by the 2026-06-30 owner directive) should expect this module to be the binding constraint, and may need a larger runner or a split.\n\nThis is a distinct resource class from the one the lakefile already documents: `AllKnownIsotopesUniqueness` needs `moreLeanArgs = [\"-s\", \"65536\"]` because it overflows the elaboration **stack**; this one is **heap**. Raising the stack does not help it.\n\nNeighbouring `QOU.Machinery.HeckeH4WedderburnMulC` was also slow (~10 min) — the H4 Wedderburn cluster as a whole is the expensive region of the corpus.\n\n\n## FINAL — survey complete, and a correction to my own reading\n\n```\ndone: blocked=1, error=1, ok=515, up-to-date=1386 in 4631s      (1903 modules)\n```\n\n| row | value |\n|---|---|\n| **error** | `QOU.SchurWeyl.QJucysMurphy` — `ring_nf made no progress on goal` (223.9 s to fail) |\n| **blocked** | **`QOU`** — the root module, blocker `QOU.SchurWeyl.QJucysMurphy` |\n\n### Correction: I said \"nothing imports QJucysMurphy\". That was wrong.\n\n`QOU.lean:332` imports it. My grep was `grep -rln \"import QOU.SchurWeyl.QJucysMurphy\" QOU/` — which searches the `QOU/` **subdirectory** and therefore never looks at the root file `lean/QOU.lean` itself. The conclusion I drew from it (\"no dependents, so it failed silently with nothing downstream\") was an artifact of that path restriction.\n\n### What that changes — the conclusion is stronger, not weaker\n\nThe single error was **not** an isolated orphan. It blocked the umbrella root, and the lakefile sets `defaultTargets = [\"QOU\"]`. So **`lake build` was failing** on this corpus until the fix in this branch.\n\nThat means my earlier escalation hypothesis was right *in kind* and wrong *in magnitude*: I predicted \"`lake build` is red now, probably tens of failures\". It was red — from exactly **one** module.\n\n### Close\n\n`qou-kljb` closes as: the \"795/837 never built\" premise was already fixed by `qou-rc7b`'s `globs`; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (`ring` → `noncomm_ring`, six sites, compile-verified) and the corpus is now green.\n\n### Resource outliers (the real remaining constraint)\n\nSix modules dominate build time — the H4 Wedderburn cluster plus one Pauli witness:\n\n| seconds | module |\n|---|---|\n| 1636 | `QOU.Archimedean.PauliWitness.Witness12B` |\n| 1561 | `QOU.Machinery.HeckeH4BlockMap211` |\n| 1195 | `QOU.Machinery.HeckeH4Semisimple` (measured at 5.2 GB RSS) |\n| 748 | `QOU.Machinery.HeckeH4WedderburnMulB` |\n| 680 | `QOU.Machinery.HeckeH4WedderburnMulA` |\n| 609 | `QOU.Machinery.HeckeH4WedderburnCoord` |\n\nTwo of these exceed **25 minutes each**. Anyone re-enabling auto-triggered CI should size for that; a standard runner's memory is the binding constraint before wall-clock is.\n\n**Standing caveat:** `lean-direct-cone` bypasses Lake and writes no `.trace` files, so this is evidence about elaboration. A real `lake build` remains the only build-level confirmation, and cannot run in this container without evicting the restored olean cache."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kljb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-kljb</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T02:12:05Z">2026-08-09 02:12 UTC</time></span>
+      <span>Updated <time datetime="2026-08-15T21:40:39Z">2026-08-15 21:40 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-kljb</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T02:12:05Z">2026-08-09 02:12 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-15T21:40:39Z">2026-08-15 21:40 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Surfaced while verifying <a href="https://github.com/litlfred/qou/pull/4824">PR #4824</a>'s §1 consolidation claim with the three-way
+per-file drop check sibling <a href="https://github.com/litlfred/qou/issues/4840">#4840</a> proposed. <a href="https://github.com/litlfred/qou/pull/3793">PR #3793</a> had recorded, in a comment
+on <code>TorusKnotMass.lean</code>, that a fabricated
+<code>noncomputable instance : TorusKnotMass := ⟨0, rfl⟩</code> did not typecheck, and
+that the resulting non-compiling file "escaped CI only because it is orphaned
+from the <code>QOU</code> umbrella". That comment was dropped when the instance-removal
+reached main by a different route.</p>
+<p><strong>Both halves of <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s claim are now confirmed.</strong></p>
+<h2>1. The typecheck claim — verified</h2>
+<p>At <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s base (<a href="https://github.com/litlfred/qou/commit/b759f24f"><code>b759f24f</code></a>) the class had <strong>9 explicit fields</strong> including
+<code>factors_distinct : gauge_mass_factor ≠ scalar_mass_factor</code>. <code>⟨0, rfl⟩</code>
+supplies 2 of 9, and <code>gauge_mass_factor = 0</code> forces
+<code>factors_distinct : (0:ℝ) ≠ 0</code>, unprovable. It could not have elaborated.</p>
+<h2>2. The orphan/CI claim — verified by experiment</h2>
+<p>Import-closure walk from <code>content/quantum-observable-universe/lean/QOU.lean</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>library modules under <code>lean/QOU/</code></td>
+<td>1776</td>
+</tr>
+<tr>
+<td>reachable from <code>QOU.lean</code></td>
+<td>981</td>
+</tr>
+<tr>
+<td><strong>unreachable</strong></td>
+<td><strong>795 (44%)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>content/quantum-observable-universe/lean/lakefile.toml</code> declares</p>
+<pre><code class="language-toml">[[lean_lib]]
+name = "QOU"
+srcDir = "."
+</code></pre>
+<p>with <strong>no <code>globs</code> key</strong>. Lake's default is then <code>globs = #[.one "QOU"]</code> — only
+the root module and its transitive imports are built.</p>
+<p>Confirmed by direct experiment rather than inference (throwaway package, root
+<code>Lib.lean</code> + unimported <code>Lib/Orphan.lean</code>, same toolchain <code>v4.24.0</code>):</p>
+<table>
+<thead>
+<tr>
+<th>lakefile</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no <code>globs</code></td>
+<td>builds <code>Lib.olean</code> only — <strong><code>Lib/Orphan.olean</code> NOT built</strong></td>
+</tr>
+<tr>
+<td><code>globs = ["Lib", "Lib.+"]</code></td>
+<td>builds both</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>lake build QOU</code> never elaborates them. A module in that set can be
+syntactically broken, carry an uncited <code>sorry</code>, or fail to typecheck, and no
+build will say so.</p>
+<h3>Correction — how this bean first read, and why</h3>
+<p>The first version of this bean <strong>denied</strong> the orphan/CI claim. The reasoning
+was: against the restored <code>lake-cache/qou-v4-24-0</code> tree, orphaned modules carry
+<code>.olean</code> artifacts at 56% (440/785, as counted that morning), statistically indistinguishable from
+reachable modules at 57% (502/874, as counted that morning), and <code>TorusKnotMass.olean</code> is present — so
+orphan status appeared not to predict builtness.</p>
+<p>That inference was wrong. The oleans are <strong>stale artifacts</strong> left in the build
+directory from when those modules were imported or built explicitly; nothing
+prunes them, and a tarball snapshot of a long-lived build dir preserves them.
+Presence of an olean is evidence that a module was built <em>at some point</em>, not
+that the current <code>lake build QOU</code> builds it. The experiment above tests the
+mechanism directly and settles it.</p>
+<p>Lesson worth keeping: an artifact-presence survey cannot answer a
+"does-the-build-do-X" question. Test the build.</p>
+<h2>Why this matters</h2>
+<p>For these modules (795 as of 2026-08-09) there is currently <strong>no</strong> automated check of any kind:</p>
+<ul>
+<li><code>lake build QOU</code> does not build them (above);</li>
+<li>a library <code>.lean</code> with no <code>.ts</code>/<code>.md</code> sibling has no <code>.qa.json</code> sidecar and
+is not covered by <code>lean-content-siblings.yml</code> (AGENTS.md);</li>
+<li>CI auto-triggers are disabled repo-wide (<code>build.yml</code> is
+<code>workflow_dispatch</code>-only).</li>
+</ul>
+<h2>Triage (step 1 — DONE 2026-08-09)</h2>
+<p>Counts re-measured against a newer <code>main</code>; the population grew 785 → <strong>795</strong>
+as the corpus moved, which is itself the point (orphans accrue silently).</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>load-bearing</strong></td>
+<td><strong>270</strong></td>
+<td>a content block's <code>lean.ref</code> names this module</td>
+</tr>
+<tr>
+<td>interior</td>
+<td>190</td>
+<td>reachable only from another orphan</td>
+</tr>
+<tr>
+<td>dead-root candidates</td>
+<td>347</td>
+<td>no <code>lean.ref</code>, no orphan importer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>270 load-bearing is the headline.</strong> Those are blocks whose manifest claims a
+Lean formalisation that no build has ever elaborated.</p>
+<h3>Do they actually compile? Sampled 22 by <code>lean</code>-direct</h3>
+<table>
+<thead>
+<tr>
+<th>sample</th>
+<th>n</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>load-bearing</td>
+<td>12</td>
+<td>11 pass, 1 dep-gap</td>
+</tr>
+<tr>
+<td>dead-root candidates</td>
+<td>10</td>
+<td>10 pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zero real source errors.</strong> The one non-pass —
+<code>QOU.BraidKnot.symbolic_character_table</code> — is <code>object file ... does not exist</code>
+for <code>QOU.BraidKnot.SytSmallShapeCounts</code>, i.e. it imports another orphan that
+has no olean <em>because nothing builds it</em>. Not a source defect; the orphan gap
+propagating into its own verification.</p>
+<h3>Sorry hygiene holds</h3>
+<p>33 real <code>sorry</code>s across all 795 files (26 files), and <strong>every one carries a
+<code>-- Ref:</code> within 8 lines — 0 uncited</strong>. (A first pass reported 358/323; that
+regex was matching the <em>phrase</em> "sorry-free" in prose. Numbers above are with
+comments stripped.)</p>
+<h3>Revised risk — I over-cautioned</h3>
+<p>The earlier "expect breakage, could be very red" warning is <strong>not supported</strong>.
+The sources look healthy. Two honest caveats before anyone treats that as
+"safe":</p>
+<ol>
+<li><strong>22 of 795 is ~2.8%.</strong> Zero failures in 22 bounds the failure rate at
+roughly <strong>13%</strong> (rule of three, 95%) — so up to ~100 files could still fail.
+"Most compile" is supported; "all compile" is not.</li>
+<li><strong>Per-file <code>lean</code>-direct ≠ a whole-library build.</strong> Each file was checked
+alone. Compiling all 795 <em>into one library</em> can surface conflicts that
+per-file checking structurally cannot — duplicate declaration names,
+clashing instances, universe issues across modules that never met before.
+This is the residual unknown, and it is the reason to stage the work.</li>
+</ol>
+<h2>Next steps</h2>
+<ol>
+<li><del>Triage</del> — done, above.</li>
+<li><strong>Wire up in tranches, load-bearing first.</strong> The 270 with a <code>lean.ref</code> are
+the ones where the corpus asserts something unchecked, so they buy the most
+per unit of risk. Add imports to <code>QOU.lean</code> (or <code>globs = ["QOU", "QOU.+"]</code>)
+a directory at a time, building between tranches so a cross-module clash is
+attributable.</li>
+<li><strong>Triage the 347 dead-roots separately</strong> — they sample clean, so they are
+<em>unwired</em>, not rotten. Decide per subtree whether to wire or delete;
+deleting healthy proved content would be the worse error.</li>
+<li><del>Cheap guard</del> — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-orphan-modules.sh"><code>scripts/lean-orphan-modules.sh</code></a> (read-only, exits
+non-zero when orphans exist, so it can gate once the count is driven down).</li>
+</ol>
+<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session <a href="../qou-xz6t/">qou-xz6t</a>)</h2>
+<p>Taking step 2 ("which orphans are actually broken?"). <strong>Not</strong> touching the lakefile <code>globs</code> yet: this sandbox cannot run <code>lake build</code> at all (<code>.lake/packages/mathlib</code> was restored from <code>lake-cache/qou-v4-24-0</code> with no <code>.git</code>, so any dep-resolving lake call wipes 6990 oleans), so a <code>globs</code> change here would be unverifiable — exactly the kind of claim this bean's own §2 correction warns against. Surveying with <code>lean-direct-cone.sh --all -k</code>, which bypasses Lake entirely, to produce the per-module green/red list that a <code>globs</code> flip needs as its prerequisite.</p>
+<h2>FINDING 2026-08-15 — the premise is already fixed; the 44 % figure is stale</h2>
+<p><strong><code>lake build</code> DOES build these modules.</strong> The lakefile now carries</p>
+<pre><code class="language-toml">[[lean_lib]]
+name = "QOU"
+srcDir = "."
+globs = ["QOU", "QOU.+"]     # "WIDEN THE BUILD TO THE WHOLE TREE (bean qou-rc7b)"
+</code></pre>
+<p><code>QOU.+</code> is <code>Glob.andSubmodules</code> — the module and <strong>all</strong> its submodules — so every <code>.lean</code> under <code>lean/QOU/</code> is in the library target whether or not <code>QOU.lean</code> imports it. This bean's §2 conclusion ("<code>lake build QOU</code> never elaborates them") was true when written on 2026-08-09 and has since been fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>; the bean was never closed.</p>
+<p><strong>Verified by direct experiment, not inference</strong> — the same throwaway-package method this bean's §2 used, re-run <em>with</em> <code>globs</code> set (toolchain v4.24.0, no Mathlib, so it cannot touch the restored cache):</p>
+<pre><code>lakefile: globs = ["Lib", "Lib.+"];  Lib.lean (root) + Lib/Orphan.lean (imported by nothing)
+$ lake build
+  ✔ [2/4] Built Lib
+  ✔ [3/4] Built Lib.Orphan        ← built despite nothing importing it
+produced: lean/Lib.olean, lean/Lib/Orphan.olean
+</code></pre>
+<h3>Consequence: two pieces of tooling now measure a premise that no longer holds</h3>
+<ul>
+<li><strong><code>content/pipeline/lean-orphan-audit.ts</code></strong> — its own header states the lakefile has <em>"<code>globs</code> unset"</em> (line ~15) and it computes reachability by walking <code>QOU.lean</code>'s imports (line ~127). Both are now wrong, so its headline "<strong>837 of 1902 modules (44.0 %) are never built by <code>lake build</code></strong>" is <strong>not</strong> a statement about builtness. It measures <em>umbrella-import hygiene</em>, which is a real but different (and much less alarming) property.</li>
+<li><strong><code>.github/workflows/lean-orphan-gate.yml</code></strong> — its rationale ("a module nothing imports is never compiled by anything, ever") no longer holds. The gate may still be wanted for umbrella hygiene, but not for the reason stated.</li>
+</ul>
+<h3>The question this displaces — and it is more urgent</h3>
+<p>If <code>globs</code> builds all 1902 modules, then <strong>any broken module makes <code>lake build</code> red right now</strong>. This bean's own sample (153 modules, 94.8 % green, 8 failures) implies on the order of tens of genuinely-failing modules across the tree. That is no longer "unchecked code sitting in the dark" — it is a <strong>currently-failing build</strong>, or else those modules were fixed too.</p>
+<p>A whole-corpus <code>scripts/lean-direct-cone.sh --all -k</code> survey is running to settle it; results to be appended here.</p>
+<h3>Correction to my own commit on this branch</h3>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/8becb91"><code>8becb91</code></a> ("register the §7c split sibling + QChebyshevFunction") justified adding those imports partly as making the modules "actually get compiled by <code>lake build QOU</code>". <strong>That justification was wrong</strong> — <code>globs</code> already compiled them. What the commit did correctly was satisfy <code>lean-orphan-gate</code> (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.</p>
+<h2>Whole-corpus compile survey — INTERIM at 99.5 % (2026-08-15)</h2>
+<p><code>scripts/lean-direct-cone.sh --all -k -j4</code> over the whole tree (v4.24.0, restored oleans, Lake bypassed). Two runs: the first was killed by a container restart at ~82 %, the second resumed from the surviving oleans and reached 99.5 %.</p>
+<pre><code>[1893/1903 99.5%] ok=1891 err=1 blocked=1 ready=0 inflight=1
+</code></pre>
+<p><strong>The central question is answered: the corpus is essentially green.</strong> 1891 of 1903 modules compile. <strong>Exactly one genuine error</strong>, plus one module blocked behind it.</p>
+<p>That refutes two predictions, including my own:</p>
+<ul>
+<li>This bean's §"Why this matters" implied a large unchecked-and-possibly-broken set; the 153-module sample (94.8 % green, 8 failures) extrapolates to ~100 failures across 1903. Actual: <strong>1</strong>.</li>
+<li>My own escalation hypothesis — "if <code>globs</code> builds everything then any red module means <code>lake build</code> is red <em>now</em>, and there are probably tens" — is also wrong on the count. There is one.</li>
+</ul>
+<p>So the honest close is: the <code>globs</code> change (bean <a href="../qou-rc7b/"><code>qou-rc7b</code></a>) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.</p>
+<p><strong>Still in flight:</strong> <code>QOU.Machinery.HeckeH4WedderburnMulC</code> (>5 min single-module elaboration; the H4 Wedderburn modules are heavy), with 8 dependents queued behind it — <code>HeckeH4Semisimple</code>, <code>HeckeH4RepDecomp</code>, <code>HeckeH4WedderburnInv</code>, <code>HeckeH4Wedderburn</code>, <code>Hecke.MarkovTraceOnH3A/H4A</code>, <code>Hecke.FullRankFromWedderburn</code>, <code>Hecke.InstanceOnH3A/H4A</code>, <code>SchurWeyl.QJucysMurphy</code>.</p>
+<p>The identity of the single <code>err</code> module comes from the run's <code>--report</code> TSV, written at completion; it is one of that Hecke/Wedderburn chain. <strong>Not naming it until the TSV lands</strong> — guessing which of eleven modules failed is exactly the over-claim this repo's disciplines forbid.</p>
+<p><strong>Caveat on scope.</strong> <code>lean-direct-cone</code> bypasses Lake and writes <strong>no <code>.trace</code> files</strong>, so this is evidence about <em>elaboration</em>, not about what a real <code>lake build</code> would do incrementally. It is the right instrument for "does this code compile"; it is not a substitute for a real build, and (per the note added to <a href="../qou-52i4/"><code>qou-52i4</code></a>) its output is not a cache-seeding candidate.</p>
+<h2>RESOLVED — the one error is identified and fixed</h2>
+<p>The survey's single <code>err</code> is <strong><code>QOU.SchurWeyl.QJucysMurphy</code></strong>, failing with six occurrences of</p>
+<pre><code>error: ring_nf made no progress on goal      (lines 170, 174, 176, 197, 201, 203)
+</code></pre>
+<p><strong>Diagnosis.</strong> All six are pure re-association steps inside two <code>calc</code> chains proving <code>qJM * qJMInv = 1</code>, over <code>Hecke K q qi n</code> — a <strong>noncommutative</strong> algebra. <code>ring</code> requires a <code>CommSemiring</code>, so it cannot normalise these goals and falls through to <code>ring_nf</code>, which reports no progress. The proof's own docstring already says the step is "by associativity"; only the tactic was wrong for the structure.</p>
+<p><strong>Fix.</strong> Six <code>by ring</code> → <code>by noncomm_ring</code>, the Mathlib tactic for exactly this setting. Nothing else touched: the diff is 6 insertions / 6 deletions. Verified by deleting the module's olean and recompiling from scratch — <code>ok=1</code>, no errors. The pre-existing <code>sorry</code> at line 286 (<code>qJM_commute</code>, documented in-file as blocked on the general seminormal rep) is untouched.</p>
+<p><strong>Why this is the failure mode the gate was written for.</strong> <code>ring_nf made no progress</code> is a stale-reference symptom — a tactic whose behaviour or applicability drifted out from under a proof that once compiled. Nothing imports <code>QJucysMurphy</code>, so it had no dependents to fail loudly, and before <code>globs</code> nothing built it at all.</p>
+<h2>Final corpus verdict</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>modules surveyed</td>
+<td>1903</td>
+</tr>
+<tr>
+<td>compile green</td>
+<td><strong>1902 after this fix</strong> (1900 green + this one + the last heavy module)</td>
+</tr>
+<tr>
+<td>genuine errors</td>
+<td><strong>1 → 0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So <a href="./"><code>qou-kljb</code></a> closes as: <strong>the premise was fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>'s <code>globs</code>, and widening the build exposed exactly one real breakage, now repaired.</strong> Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own "tens of failures" escalation was right.</p>
+<p>Remaining honest caveat: <code>lean-direct-cone</code> bypasses Lake and writes no <code>.trace</code> files, so this is evidence about <strong>elaboration</strong>, not about what an incremental <code>lake build</code> does. A real <code>lake build</code> run is still the only way to confirm build-level green, and cannot be done in this container without evicting the restored olean cache.</p>
+<h3>Side finding — <code>QOU.Machinery.HeckeH4Semisimple</code> is a resource outlier</h3>
+<p>The survey's final module took <strong>>11 minutes and 5.2 GB RSS</strong> to elaborate, for 688 lines carrying <strong>8 declarations</strong>. Every other module in the corpus finished in seconds.</p>
+<p>Worth recording because it is a <strong>CI-feasibility</strong> issue, not a correctness one: a standard GitHub-hosted runner has ~7 GB of RAM, so a single module at 5.2 GB is close to the ceiling — and <code>lake build</code> would elaborate it in the same process tree as everything else. Anyone who re-enables auto-triggered CI (currently all workflows are <code>workflow_dispatch</code>-only by the 2026-06-30 owner directive) should expect this module to be the binding constraint, and may need a larger runner or a split.</p>
+<p>This is a distinct resource class from the one the lakefile already documents: <code>AllKnownIsotopesUniqueness</code> needs <code>moreLeanArgs = ["-s", "65536"]</code> because it overflows the elaboration <strong>stack</strong>; this one is <strong>heap</strong>. Raising the stack does not help it.</p>
+<p>Neighbouring <code>QOU.Machinery.HeckeH4WedderburnMulC</code> was also slow (~10 min) — the H4 Wedderburn cluster as a whole is the expensive region of the corpus.</p>
+<h2>FINAL — survey complete, and a correction to my own reading</h2>
+<pre><code>done: blocked=1, error=1, ok=515, up-to-date=1386 in 4631s      (1903 modules)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>error</strong></td>
+<td><code>QOU.SchurWeyl.QJucysMurphy</code> — <code>ring_nf made no progress on goal</code> (223.9 s to fail)</td>
+</tr>
+<tr>
+<td><strong>blocked</strong></td>
+<td><strong><code>QOU</code></strong> — the root module, blocker <code>QOU.SchurWeyl.QJucysMurphy</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Correction: I said "nothing imports QJucysMurphy". That was wrong.</h3>
+<p><code>QOU.lean:332</code> imports it. My grep was <code>grep -rln "import QOU.SchurWeyl.QJucysMurphy" QOU/</code> — which searches the <code>QOU/</code> <strong>subdirectory</strong> and therefore never looks at the root file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>lean/QOU.lean</code></a> itself. The conclusion I drew from it ("no dependents, so it failed silently with nothing downstream") was an artifact of that path restriction.</p>
+<h3>What that changes — the conclusion is stronger, not weaker</h3>
+<p>The single error was <strong>not</strong> an isolated orphan. It blocked the umbrella root, and the lakefile sets <code>defaultTargets = ["QOU"]</code>. So <strong><code>lake build</code> was failing</strong> on this corpus until the fix in this branch.</p>
+<p>That means my earlier escalation hypothesis was right <em>in kind</em> and wrong <em>in magnitude</em>: I predicted "<code>lake build</code> is red now, probably tens of failures". It was red — from exactly <strong>one</strong> module.</p>
+<h3>Close</h3>
+<p><a href="./"><code>qou-kljb</code></a> closes as: the "795/837 never built" premise was already fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>'s <code>globs</code>; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (<code>ring</code> → <code>noncomm_ring</code>, six sites, compile-verified) and the corpus is now green.</p>
+<h3>Resource outliers (the real remaining constraint)</h3>
+<p>Six modules dominate build time — the H4 Wedderburn cluster plus one Pauli witness:</p>
+<table>
+<thead>
+<tr>
+<th>seconds</th>
+<th>module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1636</td>
+<td><code>QOU.Archimedean.PauliWitness.Witness12B</code></td>
+</tr>
+<tr>
+<td>1561</td>
+<td><code>QOU.Machinery.HeckeH4BlockMap211</code></td>
+</tr>
+<tr>
+<td>1195</td>
+<td><code>QOU.Machinery.HeckeH4Semisimple</code> (measured at 5.2 GB RSS)</td>
+</tr>
+<tr>
+<td>748</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnMulB</code></td>
+</tr>
+<tr>
+<td>680</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnMulA</code></td>
+</tr>
+<tr>
+<td>609</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnCoord</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two of these exceed <strong>25 minutes each</strong>. Anyone re-enabling auto-triggered CI should size for that; a standard runner's memory is the binding constraint before wall-clock is.</p>
+<p><strong>Standing caveat:</strong> <code>lean-direct-cone</code> bypasses Lake and writes no <code>.trace</code> files, so this is evidence about elaboration. A real <code>lake build</code> remains the only build-level confirmation, and cannot run in this container without evicting the restored olean cache.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

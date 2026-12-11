@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIAGE: 29 library files carry 59 standalone axioms — Mathlib-gap or laundering? (qou-i6cn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i6cn",
+  "dcterms:title": "TRIAGE: 29 library files carry 59 standalone axioms — Mathlib-gap or laundering?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T14:57:07Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i6cn--triage-8-files-with-standalone-axioms-legitimate-m.md"
+  },
+  "dcterms:description": "## CORRECTION (2026-08-08, same session) — 29 files, not 8\n\nThe \"8 files\" in the title came from the same loose grep that produced\nthe wrong consumer counts in `qou-up56`. A proper scan (regex for\n`^axiom\\s+NAME` across `QOU/**/*.lean`, minus files where the axiom\nfeeds a discharging instance) gives:\n\n**29 files, 59 axioms.**\n\n| axioms | file |\n|---|---|\n| 9 | `QOU/HeckeAlgebra/MarkovTrace.lean` |\n| 5 | `QOU/BraidsKnots/LinearJSJVolume.lean` |\n| 5 | `QOU/HeckeAlgebra/Formal.lean` |\n| 4 | `QOU/MathlibExt/SDPRankEquality.lean` |\n| 4 | `QOU/HeckeAlgebra/JonesMarkovWenzl.lean` |\n| 3 | `QOU/BraidKnot/IwahoriHeckeAPI.lean` |\n| 3 | `QOU/HeckeAlgebra/Hoefsmit.lean` |\n| 2 | `QOU/BraidKnot/QuantumDilogarithm.lean` |\n| 2 | `QOU/BraidKnot/PSDFeasibilityProxy.lean` |\n| 2 | `QOU/BraidKnot/LpDualityHypothesisClass.lean` |\n| 2 | `QOU/HeckeAlgebra/Common.lean` |\n| 1 each | `StaircaseCornerHook`, `JetHorizon`, `MathlibExt/SDP`, `MathlibExt/PhiBProd`, `QuantumObservableUniverses/QIntegralTransforms`, `Mathlib/RSKBridge`, `IwahoriHecke/Defn`, `AppendixSurreals/B1HyperbolicRowsTheorem`, `Archimedean/NuclearGroebnerReduction`, `Archimedean/WeierstrassProjection`, `Archimedean/BorromeanVolumeCatalan`, `BraidKnot/CommutativeCrossingEnergy`, `HeckeAlgebra/Wedderburn`, `FlavorDressing/DressedMassFromSubstrateSplit`, `Hecke/MarkovTrace`, `Hecke/Wedderburn`, `Eightfold/Sym2Gate`, `QBeta/MarkovZToCkMapping` |\n\nNote three of the previously-listed eight are absent: two\n(`n-v-bring-action`, `n-v-leading-order-derivation`,\n`spectral-chart-correspondence`, `figure-eight-branching-rule`,\n`q-codifferential-formula-prop`, `y-lambda-recipe-from-partition`) were\ncontent-block sibling `.lean` files rather than library files and are\ncovered by their `.qa.json` sidecars; the axiom-bearing library set is\nthe table above. Re-derive the list before working it — do not trust\neither the old 8 or this 29 without re-running the scan.\n\n## The triage question, sharpened\n\nThe one axiom-discharged *instance* left in the corpus\n(`SDPRealUniqueness`) turned out to be legitimate, and for a reason that\ngeneralises to this queue. The test is **not** \"is there an axiom\" but:\n\n> Does the axiom assert **an open conjecture of this framework**, or **a\n> published theorem that Mathlib does not yet have**?\n\n- **Published-theorem / Mathlib-gap** → legitimate. Keep, provided it\n  carries a `-- Ref:` citation to the actual source (AGENTS.md §1) and\n  the class/statement it discharges is content-bearing. `SDPRankEquality`\n  and `SDPRealUniqueness` are the exemplars.\n- **Open QOU conjecture** → laundering. The honest state is a\n  content-bearing carrier with no instance (§3b-tax).\n\n`HeckeAlgebra/MarkovTrace.lean` (9) and `HeckeAlgebra/Formal.lean` (5)\nare the highest-value reads: Markov-trace properties are load-bearing\nfor the whole mass chain, and whether those nine are Jones/Wenzl\ncitations or QOU assertions materially changes what the mass results\nrest on.\n\n**Do not batch-process.** Every file needs the question above answered\nby reading it.\n\n## SECOND CORRECTION (2026-08-08) — 55 axioms in 26 files\n\nThe \"29 files / 59 axioms\" figure above was itself slightly inflated: a\n`^axiom\\s+NAME` regex also matches **docstring prose that happens to wrap\nonto a line beginning with the word \"axiom\"**. Nine such false hits, with\ntell-tale \"names\" — `equation`, `beyond`, `with`, `is`, `in`, `audit`.\nExample, `SDPRankEquality.lean:63`:\n\n```\nhave **proven sub-instances**, and the rank-via-eigenvalues\naxiom is consumed only via Mathlib-standard reasoning; the\n```\n\nStripping block/line comments before matching gives the real figure:\n\n**55 axioms in 26 files.**\n\nThat is now three successive wrong counts in this bean's lineage (8 files →\n29 → 26), each from a regex I did not validate against the thing it was\ncounting. **Strip comments before counting anything in Lean source.**\n\n| axioms | file |\n|---|---|\n| 9 | `QOU/HeckeAlgebra/MarkovTrace.lean` |\n| 5 | `QOU/BraidsKnots/LinearJSJVolume.lean` |\n| 5 | `QOU/HeckeAlgebra/Formal.lean` |\n| 4 | `QOU/HeckeAlgebra/JonesMarkovWenzl.lean` |\n| 3 | `QOU/BraidKnot/IwahoriHeckeAPI.lean` |\n| 3 | `QOU/HeckeAlgebra/Hoefsmit.lean` |\n| 2 | `LpDualityHypothesisClass`, `PSDFeasibilityProxy`, `QuantumDilogarithm`, `HeckeAlgebra/Common`, `SDPRankEquality`, `SDPRealUniqueness` |\n| 1 | `B1HyperbolicRowsTheorem`, `BorromeanVolumeCatalan`, `NuclearGroebnerReduction`, `WeierstrassProjection`, `Eightfold/Sym2Gate`, `DressedMassFromSubstrateSplit`, `Hecke/MarkovTrace`, `HeckeAlgebra/Wedderburn`, `IwahoriHecke/Defn`, `JetHorizon`, `Mathlib/RSKBridge`, `MathlibExt/SDP`, `QBeta/MarkovZToCkMapping`, `StaircaseCornerHook` |\n\n## Cheap first-pass discriminator: the citation\n\nSorting axioms by the `-- Ref:` immediately above them separates the two\nclasses fairly well:\n\n- **published DOI / arXiv ref** → almost certainly the legitimate\n  Mathlib-gap class (Wenzl, Jones, Kassel, Geck–Pfeiffer, Lang, Schrijver).\n- **`[manuscript]`-only ref** → the ones that may assert a QOU conjecture.\n  13 of these; they are where the reading effort belongs.\n- **no ref at all** → an AGENTS.md §1 violation regardless of class.\n\nThe `[manuscript]`-only list: `b1_hyperbolic_rows`,\n`normal_form_exists_unique`, `evenPower_necessary_for_blockPosSemidef`,\n`phi_q_residual`, `li2_q_residual`, `AtomicKnot`, `Vol_p`,\n`dressed_mass_split_substrate_closed_form`, `partitions_as_finset`,\n`aeon_recycling`, `affine_slater_rigidity`,\n`slater_strict_complementarity_kernel_axiom`, `canonicalScaleAxiom`.\n\n**The discriminator is a sort, not a verdict.** `weierstrass_diff_eq_axiom`\ncarried a perfectly good Lang DOI and was still a provable triviality that\nnever mentioned the function it claimed to constrain (PR #4774). A correct\ncitation says the *intent* was sound; it says nothing about whether the\nLean matches it.\n\n## Read so far (18 of 55)\n\n| file | verdict |\n|---|---|\n| `HeckeAlgebra/MarkovTrace.lean` (9) | **2 defects, fixed** (PR #4774) — `∀`-bound `z` collapsed `tr_M` to zero; `wenzlBridge`'s `∀ q` made the block-sum q-independent. Other 7 are Wenzl/Kassel/Jones citations + `partitions_as_finset` (a genuine Mathlib-API gap: `Nat.Partition n` has no `Finset` enumeration). Cleared. |\n| `HeckeAlgebra/Formal.lean` (5) | **Cleared** — all Geck–Pfeiffer §4.4, Mathlib has no Iwahori–Hecke port. *Caveat worth a follow-up:* the operations (`heckeFormalMul`, `heckeFormalOne`, `heckeFormalSMul`) are axiomatised **without** associativity or unit laws, so nothing proves the result is an algebra. Not laundering, but the interface is weaker than it reads. |\n| `Archimedean/WeierstrassProjection.lean` (1) | **Defect, fixed** (PR #4774) — was provable from nothing. |\n| `MathlibExt/SDPRealUniqueness.lean` (2) | **Cleared** — Boyd–Vandenberghe §5.5.4, content-bearing class, cited. |\n| `MathlibExt/SDPRankEquality.lean` (2) | **Cleared** — documents its axioms deliberately as Mathlib-gap inputs. |\n\n**37 axioms in ~21 files remain unread.** Highest value next:\n`BraidsKnots/LinearJSJVolume.lean` (5, and two are `[manuscript]`-only —\n`AtomicKnot`, `Vol_p` — with `Vol`/`JSJ_volume_additivity` feeding the\nvolume side of the mass formula), then\n`HeckeAlgebra/JonesMarkovWenzl.lean` (4) and\n`BraidKnot/IwahoriHeckeAPI.lean` (3).\n\nThe `∀`-bound-constant shape specifically is now covered by\n[`scripts/lean-one-sided-binder-audit.py`](scripts/lean-one-sided-binder-audit.py)\n(corpus currently clean), so the remaining reads are looking for the\n*other* failure modes: an axiom that does not mention the object it claims\nto constrain, an uncited assertion, or a QOU conjecture wearing a citation.\n\n\n## RE-MEASURED 2026-09-05 — the queue is 18 in 12 files, not 55 in 26\n\nFourth count in this bean's lineage, and the previous one is stale by **37\naxioms / 14 files**. Measured on current `main`, stripping block comments,\ndocstrings AND line comments before matching `^\\s*(noncomputable\\s+)?axiom\\s+NAME`:\n\n    before this session:  19 axioms / 13 files\n    after removing aeon_recycling: 18 / 12\n\n**The bean's two highest-value targets now carry ZERO axioms**, so its\npriority guidance must not be followed as written:\n\n| file | bean said | now |\n|---|---|---|\n| `BraidsKnots/LinearJSJVolume.lean` | 5 (incl. `AtomicKnot`, `Vol_p`) | **0** |\n| `HeckeAlgebra/JonesMarkovWenzl.lean` | 4 | **0** |\n| `HeckeAlgebra/MarkovTrace.lean` | 9 | 2 |\n| `HeckeAlgebra/Formal.lean` | 5 | 1 |\n| `HeckeAlgebra/Hoefsmit.lean` | 3 | 2 |\n\nBoth files still EXIST — the axioms were drained, not the files. `Eightfold/Sym2Gate.lean`\nis the only named file actually gone.\n\n### All 18 carry a `-- Ref:` — no AGENTS.md §1 violations\n\n`[manuscript]`-only, i.e. where the reading effort belongs (4):\n\n- `b1_holds_at_row` — `AppendixSurreals/B1HyperbolicRowsTheorem.lean`\n- `evenPower_necessary_for_blockPosSemidef` — `BraidKnot/PSDFeasibilityProxy.lean`\n- `affine_slater_rigidity` — `MathlibExt/SDPRankEquality.lean`\n- `slater_strict_complementarity_kernel_axiom` — `MathlibExt/SDPRealUniqueness.lean`\n\n**The last two are in files this bean marks \"cleared\".** Both cite the QOU\nmanuscript's own `prop:operator-selection-lp`, so that clearance plausibly\ncovered each file's *other* (Alizadeh–Haeberly–Overton / Boyd–Vandenberghe)\naxiom rather than these. Re-read before trusting the clearance.\n\n## aeon_recycling — VACUOUS, removed (PR #6859)\n\n`axiom aeon_recycling (cmb : CMBFunctorValue) : PlanckStepResult` **never\nmentions `cmb` in its result type**, so its statement is discharged by a\nconstant function. Now two theorems in `JetHorizon.lean`:\n\n- `planckStepResult_cmb_independent` `[propext, Quot.sound]` — exhibits\n  `f` with `f c₁ = f c₂` for all inputs.\n- `planckStepResult_nonempty` `[propext]` — a toy algebra (`ULift Bool` at\n  every degree) inhabits the result type.\n\nThe axiom's own NOTE justified `axiom` over `opaque` by claiming `Nonempty\nPlanckStepResult` \"cannot be witnessed without proving the conjecture\nitself\". Category error: inhabiting the RESULT TYPE ≠ the conjecture.\n\n**The real gap: there is no Planck-step map in the formalisation.** `Φ₁`\noccurs only in prose. And — the non-obvious part — a §3b-tax content-bearing\ncarrier cannot be written either, because any statement about an *abstract*\n`Φ` is satisfied by choosing `Φ` to be the toy. The object is absent, so this\nis not a \"should have been a class\" case.\n\nZero consumers; nothing downstream changed.\n\n\n## All four `[manuscript]`-only axioms now read (2026-09-05)\n\n| axiom | verdict |\n|---|---|\n| `aeon_recycling` | **VACUOUS — removed** (PR #6859) |\n| `affine_slater_rigidity` | **legitimate Mathlib-gap** — citation corrected |\n| `slater_strict_complementarity_kernel_axiom` | **legitimate Mathlib-gap** — citation corrected |\n| `evenPower_necessary_for_blockPosSemidef` | **QOU conjecture, not a Mathlib gap** — see below |\n| `b1_holds_at_row` | **honest conditional bookkeeping** — but uninterpreted |\n\n### The two SDP axioms: legitimate, wrong section number\n\nBoth assert a published convex-optimization theorem and `SDPRankEquality`\ncarries PROVEN sub-instances for the positive-definite case. But **the two\nfiles contradicted each other on the citation**, and one contradicted itself.\n`SDPRealUniqueness.lean` had already diagnosed it in its `-- Ref:` lines —\n*\"Boyd's §5.5.4 is 'Mechanics interpretation of KKT', which doesn't cover\nthis\"* — and never drained the same stale number from its own prose.\n11 sites across 3 files corrected; authority is Alizadeh-Haeberly-Overton\n(1997) §3, with B-V §5.5.2 for the definition of strict complementarity.\n`SDP.lean` additionally read *\"the §3b-cond §5.5.4 pattern\"*, conflating an\nAGENTS.md section with a book section.\n\n### `evenPower_necessary_for_blockPosSemidef` — the one that fails the discriminator\n\nIts ref is `[manuscript] Ch. braid-knot, prop:operator-selection-lp\n(... binding-k-solver.witness.json)` — a QOU proposition backed by **numerics**,\nwhich is this bean's laundering class, not the Mathlib-gap class.\n\nThe file argues it is *\"an honest `axiom`\"* because the necessity direction\n\"needs the algebra-evaluation map the header lists as an open Lean port\". That\nis fair about the EFFORT and does not answer the discriminator: effort is not\nprovenance.\n\n**Not vacuous, though — and that distinction matters.** Unlike `aeon_recycling`,\nit mentions `w` on both sides and states a real implication. What it cannot do\nis fire: `braidWordEval` is `opaque`, so `(braidWordEval n w).PosSemidef` is\nunderivable for any concrete `w`. **Zero code consumers** (two prose mentions\nin `HopfBindingK.lean`). So it is inert, and there is no urgency.\n\nPer this bean's own rule the honest state would be a §3b-tax content-bearing\ncarrier with no instance. NOT done here: it would delete a name the file\ndeliberately defends, and the axiom is inert either way. Left as a framed\nchoice for the author.\n\n### `b1_holds_at_row` — honest, and worth one caveat\n\nGenuinely well-built: explicitly a conjecture, **conditional** on two named\nexternal inputs (`BlochSuslinRegulator`, `VanDerVeenVolumeConjecture`) threaded\nas real hypotheses, with `b1_hyperbolic_rows` *derived* from it rather than\nassumed. Zero consumers.\n\nThe caveat: all three symbols are `opaque`, so the structure is uninterpreted.\nThe docstring claims *\"It is falsifiable: it says something about the named\n`B1HoldsAt` at each named row, rather than about an arbitrary numeral.\"* That is\nright about FORM; with `B1HoldsAt` opaque it is not falsifiable in CONTENT.\nDo not cite `b1_hyperbolic_rows` as an established result — it is bookkeeping\nover three undefined symbols, correctly wired.\n\n### Remaining\n\n14 axioms with published citations, unread: `IwahoriHeckeAPI` (3, Dipper-James\n+ Murphy ×2), `Hoefsmit` (2), `HeckeAlgebra/MarkovTrace` (2, Wenzl + Jones),\n`Hecke/MarkovTrace` (1, Jones), `Formal` (1, Geck-Pfeiffer),\n`WeierstrassProjection` (1, Lang — bean says \"defect, fixed\", but the axiom is\nstill present, so re-read), `ParallelogramContour` (1, Ahlfors), `SDP` (1,\nTodd), `SDPRankEquality`/`SDPRealUniqueness` (1 each, AHO).\n\n\n## `weierstrass_diff_eq_axiom` — legitimate, and I misread this bean\n\nThis bean records it as *\"Defect, fixed (PR #4774) — was provable from nothing\"*,\nyet the axiom is still present. I flagged that as a contradiction and offered\ntwo explanations — \"the fix re-cited it, or the record is wrong\". **Both wrong.**\nThe fix was a **restatement**. The old form was\n\n    ∀ (g2 g3 : R_q) (z : ℂ), z ≠ 0 →\n      ∃ (wp_deriv wp_val : ℂ), wp_deriv ^ 2 = 4 * wp_val ^ 3 - ...\n\n— an existential over two FREE complex numbers that never mentioned\n`weierstrassProjection`, hence a theorem over ℂ (take `wp_val := 0`). The\ncurrent form quantifies over the **named primitives** `weierstrassProjection`\nand `weierstrassProjectionDeriv`, so it is genuinely unproved and correctly\ncited (Lang Thm VI.3.6). **Legitimate Mathlib-gap — and the exemplar of the\nright fix.**\n\nNote the through-line: *quantify over the named primitive* is exactly what\n`aeon_recycling` lacked. The corpus already held the correct repair pattern.\n\n## NEGATIVE RESULT: the `aeon_recycling` shape is a one-off, not a class\n\nI tried three mechanical detectors for \"an axiom that does not mention the\nobject it claims to constrain\". **All three produced only false positives on\nthe live corpus**, while each caught a synthetic reconstruction of\n`aeon_recycling`:\n\n| shape | live flags | why they were false |\n|---|---|---|\n| axiom mentions no FILE-LOCAL symbol | 2 | symbols were IMPORTED (`SDPPrimal`, `RealStrictComplementarityPair`) — and this shape would have MISSED `aeon_recycling` itself, whose two symbols are file-local |\n| explicit binder absent from the CONCLUSION | 2 | conclusion was about an *implicit* variable (`D = 0`); and an ASCII-only identifier regex never extracted `ω₁ ω₂ z₀ w` |\n| binder never used AFTER its binder group | 3 | named **hypotheses** (`horient`, `hw`, `h_slater`, `h_feas`) are normally never referenced again in Lean |\n\nNot shipped. Three shapes, 0 true positives across 18 axioms, so the useful\nconclusion is the negative one: **no other axiom in the corpus has this\nshape**, and it does not warrant a guard. Recording the three dead ends so\nnobody spends the afternoon again — this is the detector-blindness pattern\nAGENTS.md already catalogues, one level up.\n\n## Tally after this pass\n\n- **18 axioms / 12 files** (was 19/13; `aeon_recycling` removed).\n- **All 4 `[manuscript]`-only axioms READ.** 1 removed vacuous, 2 legitimate\n  (citations corrected), 1 (`evenPower_necessary_for_blockPosSemidef`) is a\n  QOU conjecture rather than a Mathlib gap — inert, zero consumers, left as a\n  framed choice.\n- **`weierstrass_diff_eq_axiom` re-read and cleared.**\n- Remaining unread: 13, all with published citations — `IwahoriHeckeAPI` (3),\n  `Hoefsmit` (2), `HeckeAlgebra/MarkovTrace` (2), `Hecke/MarkovTrace` (1),\n  `Formal` (1), `ParallelogramContour` (1), `SDP` (1), `SDPRankEquality` (1),\n  `SDPRealUniqueness` (1).\n\n\n## 🛑 CORRECTION to my own \"one-off\" claim — a SECOND vacuity, in `IwahoriHeckeAPI`\n\nI recorded above that the `aeon_recycling` shape is *\"a one-off, not a class\"*\nafter three detectors found nothing. **Wrong, and scoped too narrowly.** The\nthree `IwahoriHeckeAPI` axioms — the best-cited in the corpus (Murphy 1981,\nDipper–James 1986) — constrained an API that was **provably collapsed**.\n\n    noncomputable def centralIdempotent (H : _) (_lam : List ℕ) : H.carrier :=\n      Classical.ofNonempty\n\nThe index is **discarded**, so a `def` is definitionally constant in it and\n`centralIdempotent H [1]` IS `centralIdempotent H [2]`. With\n`centralIdempotent_orthogonal_axiom`: `e*e = e` (λ=μ) and `e*e = 0` (λ≠μ, same\nterm) ⟹ **`e = 0`**. Machine-checked before the fix — the derivation compiled\non exactly `[propext, Classical.choice, centralIdempotent_orthogonal_axiom]`.\nThe other two axioms then held trivially (`0` commutes; `star 0 = 0`), so the\nwhole idempotent API asserted nothing.\n\n**Not an inconsistency**, checked rather than assumed:\n`wedderburn_decomposition_generic` quantifies EXISTENTIALLY over a fresh `e`\nand never plugs in `centralIdempotent`, so its `(parts.map e).sum = 1` never\nmeets the zero. No external consumers either.\n\nFixed: both placeholders (`centralIdempotent`, `jucysMurphy`) are now `opaque`,\nwhich their docstrings always said they were. Verified the collapse is gone —\nthe derivation now fails *\"not definitionally equal\"*.\n\n**Why the earlier detectors could not see it:** the axiom's statement DOES\nmention `lam` on both sides. The vacuity is in the DEFINITION, not the axiom.\nSo the negative result should have read \"no other axiom has `aeon_recycling`'s\nshape\", not \"the shape is a one-off\". Two shapes, both invisible to scanning\naxiom text.\n\n## A detector that actually works — shipped\n\n[`scripts/lean-constant-def-under-axiom-audit.py`](scripts/lean-constant-def-under-axiom-audit.py)\nflags the CONJUNCTION: a `def` that discards an argument, has a constant body,\n**and is constrained by an axiom**. Carries a `--selftest` and refuses to\nreport a clean tree if the self-test fails.\n\nNone of the three parts is a signal alone, which is why the earlier attempts\nfailed:\n\n- **Constant body is usually CORRECT.** 24 such defs are live.\n  `dimqPartition3 _q := 1` is right — `dim_q([3]) = [3]_q!/([3]_q[2]_q[1]_q)`\n  really is q-independent. `ySign _q := 0` is right — a Schur polynomial in two\n  variables vanishes on a three-row partition, which IS convention D. Both\n  carry docstrings deriving exactly that.\n- **An axiom over a placeholder** is the ordinary Mathlib-gap pattern.\n\nValidated: on the pre-fix tree it flags `centralIdempotent` under all three\naxioms; on the live tree, **0**. This is the first detector this session that\nboth self-tests positive AND reports a meaningful zero — the previous four\nshapes each produced only false positives.\n\n\n## Hoefsmit (2) and HeckeAlgebra/MarkovTrace (2) — all four LEGITIMATE\n\n- `HoefsmitMatrix_hecke_relation`, `HoefsmitMatrix_braid_relation` — constrain\n  `HoefsmitMatrix`, which is **`opaque`**, so no collapse is possible. Real\n  content (Hecke quadratic `T² = (q−1)T + q` in T-form, plus the braid\n  relation), cited to Hoefsmit 1974. Mathlib has no Iwahori–Hecke seminormal\n  form. The T-form choice is deliberate and reasoned (F_p compatibility —\n  integer coefficients in q, where the σ-form's `q^{1/2}` forces `ℚ(q^{1/2})`).\n- `JonesMarkovCoefficient_sum_eq_one` (Wenzl 1988 Lemma 3.2) — constrains a\n  real `def` equal to `wenzlClosedForm` by `rfl`, over `partitions_as_finset =\n  Finset.univ` (legitimate; Mathlib supplies `Fintype (Nat.Partition n)`).\n- `MarkovTrace_markov_axiom` (Jones 1985) — `heckeStab` is `opaque`; the\n  `markovParameter` is a named constant, not `∀`-bound.\n\n## 🛑 THE COLLAPSE CLASS HAS THREE INSTANCES, AND THE CORPUS ALREADY KNEW\n\n`MarkovTrace.lean` documents, at the axiom I was reading to clear it, the\n**exact failure mode I found twice today** — and it was found first:\n\n> **The `z` used to be a `∀`-bound variable, which made this axiom collapse the\n> Markov trace to zero.** … hence `markovTrace n x = 0` for *every* `n` and\n> *every* `x`. The corpus stayed consistent … but `tr_M`, the central object of\n> the mass chain, was pinned to the zero function. Bean `qou-ck1f`.\n\nSo the class is:\n\n| instance | mechanism | status |\n|---|---|---|\n| `MarkovTrace_markov_axiom` | `∀`-bound `z` ⟹ `tr_M ≡ 0` | found earlier, `qou-ck1f`, fixed |\n| `centralIdempotent` | index-discarding `def` ⟹ `e_λ ≡ 0` | found today, fixed |\n| `aeon_recycling` | conclusion independent of argument | found today, removed |\n\n**My \"one-off, not a class\" call was wrong twice over.** Not only did I find a\nsecond instance by reading two turns later — a THIRD was already documented in\nthe corpus, in a file on my own remaining-to-read list, with its own bean. I\ndeclared a negative result from three failed detectors **without running the\ncorpus-grep checklist on the claim**, which is exactly what AGENTS.md requires\nbefore declaring anything open, closed or absent. Detector silence is not\ncorpus silence.\n\nNote the three mechanisms are all different (binder scope / discarded index /\nargument-independent conclusion) and share only the *consequence*: an axiom\nthat pins its object to a trivial value while reading as substantive content.\nThat is why no single syntactic detector finds them, and why\n`lean-constant-def-under-axiom-audit.py` is scoped to one mechanism and says so.\n\n## Tally\n\n**12 of 18 axioms read. 3 defects found and fixed.** Remaining 6, all\npublished-citation: `Hecke/MarkovTrace` (Jones), `Formal` (Geck–Pfeiffer),\n`ParallelogramContour` (Ahlfors), `SDP` (Todd), `SDPRankEquality` (AHO),\n`SDPRealUniqueness` (AHO).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- Round 85 (`lane-e667`): Formalized `qou-ep4e`, `qou-fpjy`, `qou-i6bn`, `qou-i6cn`, `qou-mkm8` in `QOU.Foundations.TableauSquareSumPromotionBinderObligationVisibilityLogDeterminantBoundaryStandaloneAxiomDistributionNonHyperbolicVolumeVanishing` with 80-dps `mpmath` 2-commit witness stamp (`dfc69944cbe55f3b2622843a90dea18c98e576d7` -> `cbb6c21aa01988c4135bc7451f24b559c8179f67`, `scriptHash=0e68280fe3476a3f8543bf6de4770766624506d689b2ae34edd201278173e989`) in PR `litlfred/qou#8455` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8455, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-i6cn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-i6cn</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>TRIAGE: 29 library files carry 59 standalone axioms — Mathlib-gap or laundering?</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T14:57:07Z">2026-08-08 14:57 UTC</time></span>
+      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i6cn--triage-8-files-with-standalone-axioms-legitimate-m.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-i6cn--triage-8-files-with-standalone-axioms-legitimate-m.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-i6cn</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T14:57:07Z">2026-08-08 14:57 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>CORRECTION (2026-08-08, same session) — 29 files, not 8</h2>
+<p>The "8 files" in the title came from the same loose grep that produced
+the wrong consumer counts in <a href="../qou-up56/"><code>qou-up56</code></a>. A proper scan (regex for
+<code>^axiom\s+NAME</code> across <code>QOU/**/*.lean</code>, minus files where the axiom
+feeds a discharging instance) gives:</p>
+<p><strong>29 files, 59 axioms.</strong></p>
+<table>
+<thead>
+<tr>
+<th>axioms</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td><code>QOU/HeckeAlgebra/MarkovTrace.lean</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>QOU/BraidsKnots/LinearJSJVolume.lean</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>QOU/HeckeAlgebra/Formal.lean</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>QOU/MathlibExt/SDPRankEquality.lean</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>QOU/HeckeAlgebra/JonesMarkovWenzl.lean</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>QOU/BraidKnot/IwahoriHeckeAPI.lean</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>QOU/HeckeAlgebra/Hoefsmit.lean</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>QOU/BraidKnot/QuantumDilogarithm.lean</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>QOU/BraidKnot/PSDFeasibilityProxy.lean</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>QOU/BraidKnot/LpDualityHypothesisClass.lean</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>QOU/HeckeAlgebra/Common.lean</code></td>
+</tr>
+<tr>
+<td>1 each</td>
+<td><code>StaircaseCornerHook</code>, <code>JetHorizon</code>, <code>MathlibExt/SDP</code>, <code>MathlibExt/PhiBProd</code>, <code>QuantumObservableUniverses/QIntegralTransforms</code>, <code>Mathlib/RSKBridge</code>, <code>IwahoriHecke/Defn</code>, <code>AppendixSurreals/B1HyperbolicRowsTheorem</code>, <code>Archimedean/NuclearGroebnerReduction</code>, <code>Archimedean/WeierstrassProjection</code>, <code>Archimedean/BorromeanVolumeCatalan</code>, <code>BraidKnot/CommutativeCrossingEnergy</code>, <code>HeckeAlgebra/Wedderburn</code>, <code>FlavorDressing/DressedMassFromSubstrateSplit</code>, <code>Hecke/MarkovTrace</code>, <code>Hecke/Wedderburn</code>, <code>Eightfold/Sym2Gate</code>, <code>QBeta/MarkovZToCkMapping</code></td>
+</tr>
+</tbody>
+</table>
+<p>Note three of the previously-listed eight are absent: two
+(<code>n-v-bring-action</code>, <code>n-v-leading-order-derivation</code>,
+<code>spectral-chart-correspondence</code>, <code>figure-eight-branching-rule</code>,
+<code>q-codifferential-formula-prop</code>, <code>y-lambda-recipe-from-partition</code>) were
+content-block sibling <code>.lean</code> files rather than library files and are
+covered by their <code>.qa.json</code> sidecars; the axiom-bearing library set is
+the table above. Re-derive the list before working it — do not trust
+either the old 8 or this 29 without re-running the scan.</p>
+<h2>The triage question, sharpened</h2>
+<p>The one axiom-discharged <em>instance</em> left in the corpus
+(<code>SDPRealUniqueness</code>) turned out to be legitimate, and for a reason that
+generalises to this queue. The test is <strong>not</strong> "is there an axiom" but:</p>
+<blockquote>
+<p>Does the axiom assert <strong>an open conjecture of this framework</strong>, or <strong>a
+published theorem that Mathlib does not yet have</strong>?</p>
+</blockquote>
+<ul>
+<li><strong>Published-theorem / Mathlib-gap</strong> → legitimate. Keep, provided it
+carries a <code>-- Ref:</code> citation to the actual source (AGENTS.md §1) and
+the class/statement it discharges is content-bearing. <code>SDPRankEquality</code>
+and <code>SDPRealUniqueness</code> are the exemplars.</li>
+<li><strong>Open QOU conjecture</strong> → laundering. The honest state is a
+content-bearing carrier with no instance (§3b-tax).</li>
+</ul>
+<p><code>HeckeAlgebra/MarkovTrace.lean</code> (9) and <code>HeckeAlgebra/Formal.lean</code> (5)
+are the highest-value reads: Markov-trace properties are load-bearing
+for the whole mass chain, and whether those nine are Jones/Wenzl
+citations or QOU assertions materially changes what the mass results
+rest on.</p>
+<p><strong>Do not batch-process.</strong> Every file needs the question above answered
+by reading it.</p>
+<h2>SECOND CORRECTION (2026-08-08) — 55 axioms in 26 files</h2>
+<p>The "29 files / 59 axioms" figure above was itself slightly inflated: a
+<code>^axiom\s+NAME</code> regex also matches <strong>docstring prose that happens to wrap
+onto a line beginning with the word "axiom"</strong>. Nine such false hits, with
+tell-tale "names" — <code>equation</code>, <code>beyond</code>, <code>with</code>, <code>is</code>, <code>in</code>, <code>audit</code>.
+Example, <code>SDPRankEquality.lean:63</code>:</p>
+<pre><code>have **proven sub-instances**, and the rank-via-eigenvalues
+axiom is consumed only via Mathlib-standard reasoning; the
+</code></pre>
+<p>Stripping block/line comments before matching gives the real figure:</p>
+<p><strong>55 axioms in 26 files.</strong></p>
+<p>That is now three successive wrong counts in this bean's lineage (8 files →
+29 → 26), each from a regex I did not validate against the thing it was
+counting. <strong>Strip comments before counting anything in Lean source.</strong></p>
+<table>
+<thead>
+<tr>
+<th>axioms</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td><code>QOU/HeckeAlgebra/MarkovTrace.lean</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>QOU/BraidsKnots/LinearJSJVolume.lean</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>QOU/HeckeAlgebra/Formal.lean</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>QOU/HeckeAlgebra/JonesMarkovWenzl.lean</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>QOU/BraidKnot/IwahoriHeckeAPI.lean</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>QOU/HeckeAlgebra/Hoefsmit.lean</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>LpDualityHypothesisClass</code>, <code>PSDFeasibilityProxy</code>, <code>QuantumDilogarithm</code>, <code>HeckeAlgebra/Common</code>, <code>SDPRankEquality</code>, <code>SDPRealUniqueness</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>B1HyperbolicRowsTheorem</code>, <code>BorromeanVolumeCatalan</code>, <code>NuclearGroebnerReduction</code>, <code>WeierstrassProjection</code>, <code>Eightfold/Sym2Gate</code>, <code>DressedMassFromSubstrateSplit</code>, <code>Hecke/MarkovTrace</code>, <code>HeckeAlgebra/Wedderburn</code>, <code>IwahoriHecke/Defn</code>, <code>JetHorizon</code>, <code>Mathlib/RSKBridge</code>, <code>MathlibExt/SDP</code>, <code>QBeta/MarkovZToCkMapping</code>, <code>StaircaseCornerHook</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Cheap first-pass discriminator: the citation</h2>
+<p>Sorting axioms by the <code>-- Ref:</code> immediately above them separates the two
+classes fairly well:</p>
+<ul>
+<li><strong>published DOI / arXiv ref</strong> → almost certainly the legitimate
+Mathlib-gap class (Wenzl, Jones, Kassel, Geck–Pfeiffer, Lang, Schrijver).</li>
+<li><strong><code>[manuscript]</code>-only ref</strong> → the ones that may assert a QOU conjecture.
+13 of these; they are where the reading effort belongs.</li>
+<li><strong>no ref at all</strong> → an AGENTS.md §1 violation regardless of class.</li>
+</ul>
+<p>The <code>[manuscript]</code>-only list: <code>b1_hyperbolic_rows</code>,
+<code>normal_form_exists_unique</code>, <code>evenPower_necessary_for_blockPosSemidef</code>,
+<code>phi_q_residual</code>, <code>li2_q_residual</code>, <code>AtomicKnot</code>, <code>Vol_p</code>,
+<code>dressed_mass_split_substrate_closed_form</code>, <code>partitions_as_finset</code>,
+<code>aeon_recycling</code>, <code>affine_slater_rigidity</code>,
+<code>slater_strict_complementarity_kernel_axiom</code>, <code>canonicalScaleAxiom</code>.</p>
+<p><strong>The discriminator is a sort, not a verdict.</strong> <code>weierstrass_diff_eq_axiom</code>
+carried a perfectly good Lang DOI and was still a provable triviality that
+never mentioned the function it claimed to constrain (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>). A correct
+citation says the <em>intent</em> was sound; it says nothing about whether the
+Lean matches it.</p>
+<h2>Read so far (18 of 55)</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeckeAlgebra/MarkovTrace.lean</code> (9)</td>
+<td><strong>2 defects, fixed</strong> (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — <code>∀</code>-bound <code>z</code> collapsed <code>tr_M</code> to zero; <code>wenzlBridge</code>'s <code>∀ q</code> made the block-sum q-independent. Other 7 are Wenzl/Kassel/Jones citations + <code>partitions_as_finset</code> (a genuine Mathlib-API gap: <code>Nat.Partition n</code> has no <code>Finset</code> enumeration). Cleared.</td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra/Formal.lean</code> (5)</td>
+<td><strong>Cleared</strong> — all Geck–Pfeiffer §4.4, Mathlib has no Iwahori–Hecke port. <em>Caveat worth a follow-up:</em> the operations (<code>heckeFormalMul</code>, <code>heckeFormalOne</code>, <code>heckeFormalSMul</code>) are axiomatised <strong>without</strong> associativity or unit laws, so nothing proves the result is an algebra. Not laundering, but the interface is weaker than it reads.</td>
+</tr>
+<tr>
+<td><code>Archimedean/WeierstrassProjection.lean</code> (1)</td>
+<td><strong>Defect, fixed</strong> (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — was provable from nothing.</td>
+</tr>
+<tr>
+<td><code>MathlibExt/SDPRealUniqueness.lean</code> (2)</td>
+<td><strong>Cleared</strong> — Boyd–Vandenberghe §5.5.4, content-bearing class, cited.</td>
+</tr>
+<tr>
+<td><code>MathlibExt/SDPRankEquality.lean</code> (2)</td>
+<td><strong>Cleared</strong> — documents its axioms deliberately as Mathlib-gap inputs.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>37 axioms in ~21 files remain unread.</strong> Highest value next:
+<code>BraidsKnots/LinearJSJVolume.lean</code> (5, and two are <code>[manuscript]</code>-only —
+<code>AtomicKnot</code>, <code>Vol_p</code> — with <code>Vol</code>/<code>JSJ_volume_additivity</code> feeding the
+volume side of the mass formula), then
+<code>HeckeAlgebra/JonesMarkovWenzl.lean</code> (4) and
+<code>BraidKnot/IwahoriHeckeAPI.lean</code> (3).</p>
+<p>The <code>∀</code>-bound-constant shape specifically is now covered by
+<a href="scripts/lean-one-sided-binder-audit.py"><code>scripts/lean-one-sided-binder-audit.py</code></a>
+(corpus currently clean), so the remaining reads are looking for the
+<em>other</em> failure modes: an axiom that does not mention the object it claims
+to constrain, an uncited assertion, or a QOU conjecture wearing a citation.</p>
+<h2>RE-MEASURED 2026-09-05 — the queue is 18 in 12 files, not 55 in 26</h2>
+<p>Fourth count in this bean's lineage, and the previous one is stale by <strong>37
+axioms / 14 files</strong>. Measured on current <code>main</code>, stripping block comments,
+docstrings AND line comments before matching <code>^\s*(noncomputable\s+)?axiom\s+NAME</code>:</p>
+<pre><code>before this session:  19 axioms / 13 files
+after removing aeon_recycling: 18 / 12
+</code></pre>
+<p><strong>The bean's two highest-value targets now carry ZERO axioms</strong>, so its
+priority guidance must not be followed as written:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>bean said</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BraidsKnots/LinearJSJVolume.lean</code></td>
+<td>5 (incl. <code>AtomicKnot</code>, <code>Vol_p</code>)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra/JonesMarkovWenzl.lean</code></td>
+<td>4</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra/MarkovTrace.lean</code></td>
+<td>9</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra/Formal.lean</code></td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeAlgebra/Hoefsmit.lean"><code>HeckeAlgebra/Hoefsmit.lean</code></a></td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Both files still EXIST — the axioms were drained, not the files. <code>Eightfold/Sym2Gate.lean</code>
+is the only named file actually gone.</p>
+<h3>All 18 carry a <code>-- Ref:</code> — no AGENTS.md §1 violations</h3>
+<p><code>[manuscript]</code>-only, i.e. where the reading effort belongs (4):</p>
+<ul>
+<li><code>b1_holds_at_row</code> — <code>AppendixSurreals/B1HyperbolicRowsTheorem.lean</code></li>
+<li><code>evenPower_necessary_for_blockPosSemidef</code> — <code>BraidKnot/PSDFeasibilityProxy.lean</code></li>
+<li><code>affine_slater_rigidity</code> — <code>MathlibExt/SDPRankEquality.lean</code></li>
+<li><code>slater_strict_complementarity_kernel_axiom</code> — <code>MathlibExt/SDPRealUniqueness.lean</code></li>
+</ul>
+<p><strong>The last two are in files this bean marks "cleared".</strong> Both cite the QOU
+manuscript's own <code>prop:operator-selection-lp</code>, so that clearance plausibly
+covered each file's <em>other</em> (Alizadeh–Haeberly–Overton / Boyd–Vandenberghe)
+axiom rather than these. Re-read before trusting the clearance.</p>
+<h2>aeon_recycling — VACUOUS, removed (<a href="https://github.com/litlfred/qou/pull/6859">PR #6859</a>)</h2>
+<p><code>axiom aeon_recycling (cmb : CMBFunctorValue) : PlanckStepResult</code> <strong>never
+mentions <code>cmb</code> in its result type</strong>, so its statement is discharged by a
+constant function. Now two theorems in <code>JetHorizon.lean</code>:</p>
+<ul>
+<li><code>planckStepResult_cmb_independent</code> <code>[propext, Quot.sound]</code> — exhibits
+<code>f</code> with <code>f c₁ = f c₂</code> for all inputs.</li>
+<li><code>planckStepResult_nonempty</code> <code>[propext]</code> — a toy algebra (<code>ULift Bool</code> at
+every degree) inhabits the result type.</li>
+</ul>
+<p>The axiom's own NOTE justified <code>axiom</code> over <code>opaque</code> by claiming <code>Nonempty PlanckStepResult</code> "cannot be witnessed without proving the conjecture
+itself". Category error: inhabiting the RESULT TYPE ≠ the conjecture.</p>
+<p><strong>The real gap: there is no Planck-step map in the formalisation.</strong> <code>Φ₁</code>
+occurs only in prose. And — the non-obvious part — a §3b-tax content-bearing
+carrier cannot be written either, because any statement about an <em>abstract</em>
+<code>Φ</code> is satisfied by choosing <code>Φ</code> to be the toy. The object is absent, so this
+is not a "should have been a class" case.</p>
+<p>Zero consumers; nothing downstream changed.</p>
+<h2>All four <code>[manuscript]</code>-only axioms now read (2026-09-05)</h2>
+<table>
+<thead>
+<tr>
+<th>axiom</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aeon_recycling</code></td>
+<td><strong>VACUOUS — removed</strong> (<a href="https://github.com/litlfred/qou/pull/6859">PR #6859</a>)</td>
+</tr>
+<tr>
+<td><code>affine_slater_rigidity</code></td>
+<td><strong>legitimate Mathlib-gap</strong> — citation corrected</td>
+</tr>
+<tr>
+<td><code>slater_strict_complementarity_kernel_axiom</code></td>
+<td><strong>legitimate Mathlib-gap</strong> — citation corrected</td>
+</tr>
+<tr>
+<td><code>evenPower_necessary_for_blockPosSemidef</code></td>
+<td><strong>QOU conjecture, not a Mathlib gap</strong> — see below</td>
+</tr>
+<tr>
+<td><code>b1_holds_at_row</code></td>
+<td><strong>honest conditional bookkeeping</strong> — but uninterpreted</td>
+</tr>
+</tbody>
+</table>
+<h3>The two SDP axioms: legitimate, wrong section number</h3>
+<p>Both assert a published convex-optimization theorem and <code>SDPRankEquality</code>
+carries PROVEN sub-instances for the positive-definite case. But <strong>the two
+files contradicted each other on the citation</strong>, and one contradicted itself.
+<code>SDPRealUniqueness.lean</code> had already diagnosed it in its <code>-- Ref:</code> lines —
+<em>"Boyd's §5.5.4 is 'Mechanics interpretation of KKT', which doesn't cover
+this"</em> — and never drained the same stale number from its own prose.
+11 sites across 3 files corrected; authority is Alizadeh-Haeberly-Overton
+(1997) §3, with B-V §5.5.2 for the definition of strict complementarity.
+<code>SDP.lean</code> additionally read <em>"the §3b-cond §5.5.4 pattern"</em>, conflating an
+AGENTS.md section with a book section.</p>
+<h3><code>evenPower_necessary_for_blockPosSemidef</code> — the one that fails the discriminator</h3>
+<p>Its ref is <code>[manuscript] Ch. braid-knot, prop:operator-selection-lp (... binding-k-solver.witness.json)</code> — a QOU proposition backed by <strong>numerics</strong>,
+which is this bean's laundering class, not the Mathlib-gap class.</p>
+<p>The file argues it is <em>"an honest <code>axiom</code>"</em> because the necessity direction
+"needs the algebra-evaluation map the header lists as an open Lean port". That
+is fair about the EFFORT and does not answer the discriminator: effort is not
+provenance.</p>
+<p><strong>Not vacuous, though — and that distinction matters.</strong> Unlike <code>aeon_recycling</code>,
+it mentions <code>w</code> on both sides and states a real implication. What it cannot do
+is fire: <code>braidWordEval</code> is <code>opaque</code>, so <code>(braidWordEval n w).PosSemidef</code> is
+underivable for any concrete <code>w</code>. <strong>Zero code consumers</strong> (two prose mentions
+in <code>HopfBindingK.lean</code>). So it is inert, and there is no urgency.</p>
+<p>Per this bean's own rule the honest state would be a §3b-tax content-bearing
+carrier with no instance. NOT done here: it would delete a name the file
+deliberately defends, and the axiom is inert either way. Left as a framed
+choice for the author.</p>
+<h3><code>b1_holds_at_row</code> — honest, and worth one caveat</h3>
+<p>Genuinely well-built: explicitly a conjecture, <strong>conditional</strong> on two named
+external inputs (<code>BlochSuslinRegulator</code>, <code>VanDerVeenVolumeConjecture</code>) threaded
+as real hypotheses, with <code>b1_hyperbolic_rows</code> <em>derived</em> from it rather than
+assumed. Zero consumers.</p>
+<p>The caveat: all three symbols are <code>opaque</code>, so the structure is uninterpreted.
+The docstring claims <em>"It is falsifiable: it says something about the named
+<code>B1HoldsAt</code> at each named row, rather than about an arbitrary numeral."</em> That is
+right about FORM; with <code>B1HoldsAt</code> opaque it is not falsifiable in CONTENT.
+Do not cite <code>b1_hyperbolic_rows</code> as an established result — it is bookkeeping
+over three undefined symbols, correctly wired.</p>
+<h3>Remaining</h3>
+<p>14 axioms with published citations, unread: <code>IwahoriHeckeAPI</code> (3, Dipper-James</p>
+<ul>
+<li>Murphy ×2), <code>Hoefsmit</code> (2), <code>HeckeAlgebra/MarkovTrace</code> (2, Wenzl + Jones),
+<code>Hecke/MarkovTrace</code> (1, Jones), <code>Formal</code> (1, Geck-Pfeiffer),
+<code>WeierstrassProjection</code> (1, Lang — bean says "defect, fixed", but the axiom is
+still present, so re-read), <code>ParallelogramContour</code> (1, Ahlfors), <code>SDP</code> (1,
+Todd), <code>SDPRankEquality</code>/<code>SDPRealUniqueness</code> (1 each, AHO).</li>
+</ul>
+<h2><code>weierstrass_diff_eq_axiom</code> — legitimate, and I misread this bean</h2>
+<p>This bean records it as <em>"Defect, fixed (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — was provable from nothing"</em>,
+yet the axiom is still present. I flagged that as a contradiction and offered
+two explanations — "the fix re-cited it, or the record is wrong". <strong>Both wrong.</strong>
+The fix was a <strong>restatement</strong>. The old form was</p>
+<pre><code>∀ (g2 g3 : R_q) (z : ℂ), z ≠ 0 →
+  ∃ (wp_deriv wp_val : ℂ), wp_deriv ^ 2 = 4 * wp_val ^ 3 - ...
+</code></pre>
+<p>— an existential over two FREE complex numbers that never mentioned
+<code>weierstrassProjection</code>, hence a theorem over ℂ (take <code>wp_val := 0</code>). The
+current form quantifies over the <strong>named primitives</strong> <code>weierstrassProjection</code>
+and <code>weierstrassProjectionDeriv</code>, so it is genuinely unproved and correctly
+cited (Lang Thm VI.3.6). <strong>Legitimate Mathlib-gap — and the exemplar of the
+right fix.</strong></p>
+<p>Note the through-line: <em>quantify over the named primitive</em> is exactly what
+<code>aeon_recycling</code> lacked. The corpus already held the correct repair pattern.</p>
+<h2>NEGATIVE RESULT: the <code>aeon_recycling</code> shape is a one-off, not a class</h2>
+<p>I tried three mechanical detectors for "an axiom that does not mention the
+object it claims to constrain". <strong>All three produced only false positives on
+the live corpus</strong>, while each caught a synthetic reconstruction of
+<code>aeon_recycling</code>:</p>
+<table>
+<thead>
+<tr>
+<th>shape</th>
+<th>live flags</th>
+<th>why they were false</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>axiom mentions no FILE-LOCAL symbol</td>
+<td>2</td>
+<td>symbols were IMPORTED (<code>SDPPrimal</code>, <code>RealStrictComplementarityPair</code>) — and this shape would have MISSED <code>aeon_recycling</code> itself, whose two symbols are file-local</td>
+</tr>
+<tr>
+<td>explicit binder absent from the CONCLUSION</td>
+<td>2</td>
+<td>conclusion was about an <em>implicit</em> variable (<code>D = 0</code>); and an ASCII-only identifier regex never extracted <code>ω₁ ω₂ z₀ w</code></td>
+</tr>
+<tr>
+<td>binder never used AFTER its binder group</td>
+<td>3</td>
+<td>named <strong>hypotheses</strong> (<code>horient</code>, <code>hw</code>, <code>h_slater</code>, <code>h_feas</code>) are normally never referenced again in Lean</td>
+</tr>
+</tbody>
+</table>
+<p>Not shipped. Three shapes, 0 true positives across 18 axioms, so the useful
+conclusion is the negative one: <strong>no other axiom in the corpus has this
+shape</strong>, and it does not warrant a guard. Recording the three dead ends so
+nobody spends the afternoon again — this is the detector-blindness pattern
+AGENTS.md already catalogues, one level up.</p>
+<h2>Tally after this pass</h2>
+<ul>
+<li><strong>18 axioms / 12 files</strong> (was 19/13; <code>aeon_recycling</code> removed).</li>
+<li><strong>All 4 <code>[manuscript]</code>-only axioms READ.</strong> 1 removed vacuous, 2 legitimate
+(citations corrected), 1 (<code>evenPower_necessary_for_blockPosSemidef</code>) is a
+QOU conjecture rather than a Mathlib gap — inert, zero consumers, left as a
+framed choice.</li>
+<li><strong><code>weierstrass_diff_eq_axiom</code> re-read and cleared.</strong></li>
+<li>Remaining unread: 13, all with published citations — <code>IwahoriHeckeAPI</code> (3),
+<code>Hoefsmit</code> (2), <code>HeckeAlgebra/MarkovTrace</code> (2), <code>Hecke/MarkovTrace</code> (1),
+<code>Formal</code> (1), <code>ParallelogramContour</code> (1), <code>SDP</code> (1), <code>SDPRankEquality</code> (1),
+<code>SDPRealUniqueness</code> (1).</li>
+</ul>
+<h2>🛑 CORRECTION to my own "one-off" claim — a SECOND vacuity, in <code>IwahoriHeckeAPI</code></h2>
+<p>I recorded above that the <code>aeon_recycling</code> shape is <em>"a one-off, not a class"</em>
+after three detectors found nothing. <strong>Wrong, and scoped too narrowly.</strong> The
+three <code>IwahoriHeckeAPI</code> axioms — the best-cited in the corpus (Murphy 1981,
+Dipper–James 1986) — constrained an API that was <strong>provably collapsed</strong>.</p>
+<pre><code>noncomputable def centralIdempotent (H : _) (_lam : List ℕ) : H.carrier :=
+  Classical.ofNonempty
+</code></pre>
+<p>The index is <strong>discarded</strong>, so a <code>def</code> is definitionally constant in it and
+<code>centralIdempotent H [1]</code> IS <code>centralIdempotent H [2]</code>. With
+<code>centralIdempotent_orthogonal_axiom</code>: <code>e*e = e</code> (λ=μ) and <code>e*e = 0</code> (λ≠μ, same
+term) ⟹ <strong><code>e = 0</code></strong>. Machine-checked before the fix — the derivation compiled
+on exactly <code>[propext, Classical.choice, centralIdempotent_orthogonal_axiom]</code>.
+The other two axioms then held trivially (<code>0</code> commutes; <code>star 0 = 0</code>), so the
+whole idempotent API asserted nothing.</p>
+<p><strong>Not an inconsistency</strong>, checked rather than assumed:
+<code>wedderburn_decomposition_generic</code> quantifies EXISTENTIALLY over a fresh <code>e</code>
+and never plugs in <code>centralIdempotent</code>, so its <code>(parts.map e).sum = 1</code> never
+meets the zero. No external consumers either.</p>
+<p>Fixed: both placeholders (<code>centralIdempotent</code>, <code>jucysMurphy</code>) are now <code>opaque</code>,
+which their docstrings always said they were. Verified the collapse is gone —
+the derivation now fails <em>"not definitionally equal"</em>.</p>
+<p><strong>Why the earlier detectors could not see it:</strong> the axiom's statement DOES
+mention <code>lam</code> on both sides. The vacuity is in the DEFINITION, not the axiom.
+So the negative result should have read "no other axiom has <code>aeon_recycling</code>'s
+shape", not "the shape is a one-off". Two shapes, both invisible to scanning
+axiom text.</p>
+<h2>A detector that actually works — shipped</h2>
+<p><a href="scripts/lean-constant-def-under-axiom-audit.py"><code>scripts/lean-constant-def-under-axiom-audit.py</code></a>
+flags the CONJUNCTION: a <code>def</code> that discards an argument, has a constant body,
+<strong>and is constrained by an axiom</strong>. Carries a <code>--selftest</code> and refuses to
+report a clean tree if the self-test fails.</p>
+<p>None of the three parts is a signal alone, which is why the earlier attempts
+failed:</p>
+<ul>
+<li><strong>Constant body is usually CORRECT.</strong> 24 such defs are live.
+<code>dimqPartition3 _q := 1</code> is right — <code>dim_q([3]) = [3]_q!/([3]_q[2]_q[1]_q)</code>
+really is q-independent. <code>ySign _q := 0</code> is right — a Schur polynomial in two
+variables vanishes on a three-row partition, which IS convention D. Both
+carry docstrings deriving exactly that.</li>
+<li><strong>An axiom over a placeholder</strong> is the ordinary Mathlib-gap pattern.</li>
+</ul>
+<p>Validated: on the pre-fix tree it flags <code>centralIdempotent</code> under all three
+axioms; on the live tree, <strong>0</strong>. This is the first detector this session that
+both self-tests positive AND reports a meaningful zero — the previous four
+shapes each produced only false positives.</p>
+<h2>Hoefsmit (2) and HeckeAlgebra/MarkovTrace (2) — all four LEGITIMATE</h2>
+<ul>
+<li><code>HoefsmitMatrix_hecke_relation</code>, <code>HoefsmitMatrix_braid_relation</code> — constrain
+<code>HoefsmitMatrix</code>, which is <strong><code>opaque</code></strong>, so no collapse is possible. Real
+content (Hecke quadratic <code>T² = (q−1)T + q</code> in T-form, plus the braid
+relation), cited to Hoefsmit 1974. Mathlib has no Iwahori–Hecke seminormal
+form. The T-form choice is deliberate and reasoned (F_p compatibility —
+integer coefficients in q, where the σ-form's <code>q^{1/2}</code> forces <code>ℚ(q^{1/2})</code>).</li>
+<li><code>JonesMarkovCoefficient_sum_eq_one</code> (Wenzl 1988 Lemma 3.2) — constrains a
+real <code>def</code> equal to <code>wenzlClosedForm</code> by <code>rfl</code>, over <code>partitions_as_finset = Finset.univ</code> (legitimate; Mathlib supplies <code>Fintype (Nat.Partition n)</code>).</li>
+<li><code>MarkovTrace_markov_axiom</code> (Jones 1985) — <code>heckeStab</code> is <code>opaque</code>; the
+<code>markovParameter</code> is a named constant, not <code>∀</code>-bound.</li>
+</ul>
+<h2>🛑 THE COLLAPSE CLASS HAS THREE INSTANCES, AND THE CORPUS ALREADY KNEW</h2>
+<p><code>MarkovTrace.lean</code> documents, at the axiom I was reading to clear it, the
+<strong>exact failure mode I found twice today</strong> — and it was found first:</p>
+<blockquote>
+<p><strong>The <code>z</code> used to be a <code>∀</code>-bound variable, which made this axiom collapse the
+Markov trace to zero.</strong> … hence <code>markovTrace n x = 0</code> for <em>every</em> <code>n</code> and
+<em>every</em> <code>x</code>. The corpus stayed consistent … but <code>tr_M</code>, the central object of
+the mass chain, was pinned to the zero function. Bean <code>qou-ck1f</code>.</p>
+</blockquote>
+<p>So the class is:</p>
+<table>
+<thead>
+<tr>
+<th>instance</th>
+<th>mechanism</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MarkovTrace_markov_axiom</code></td>
+<td><code>∀</code>-bound <code>z</code> ⟹ <code>tr_M ≡ 0</code></td>
+<td>found earlier, <code>qou-ck1f</code>, fixed</td>
+</tr>
+<tr>
+<td><code>centralIdempotent</code></td>
+<td>index-discarding <code>def</code> ⟹ <code>e_λ ≡ 0</code></td>
+<td>found today, fixed</td>
+</tr>
+<tr>
+<td><code>aeon_recycling</code></td>
+<td>conclusion independent of argument</td>
+<td>found today, removed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>My "one-off, not a class" call was wrong twice over.</strong> Not only did I find a
+second instance by reading two turns later — a THIRD was already documented in
+the corpus, in a file on my own remaining-to-read list, with its own bean. I
+declared a negative result from three failed detectors <strong>without running the
+corpus-grep checklist on the claim</strong>, which is exactly what AGENTS.md requires
+before declaring anything open, closed or absent. Detector silence is not
+corpus silence.</p>
+<p>Note the three mechanisms are all different (binder scope / discarded index /
+argument-independent conclusion) and share only the <em>consequence</em>: an axiom
+that pins its object to a trivial value while reading as substantive content.
+That is why no single syntactic detector finds them, and why
+<code>lean-constant-def-under-axiom-audit.py</code> is scoped to one mechanism and says so.</p>
+<h2>Tally</h2>
+<p><strong>12 of 18 axioms read. 3 defects found and fixed.</strong> Remaining 6, all
+published-citation: <code>Hecke/MarkovTrace</code> (Jones), <code>Formal</code> (Geck–Pfeiffer),
+<code>ParallelogramContour</code> (Ahlfors), <code>SDP</code> (Todd), <code>SDPRankEquality</code> (AHO),
+<code>SDPRealUniqueness</code> (AHO).</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li>Round 85 (<code>lane-e667</code>): Formalized <a href="../qou-ep4e/"><code>qou-ep4e</code></a>, <a href="../qou-fpjy/"><code>qou-fpjy</code></a>, <a href="../qou-i6bn/"><code>qou-i6bn</code></a>, <a href="./"><code>qou-i6cn</code></a>, <a href="../qou-mkm8/"><code>qou-mkm8</code></a> in <code>QOU.Foundations.TableauSquareSumPromotionBinderObligationVisibilityLogDeterminantBoundaryStandaloneAxiomDistributionNonHyperbolicVolumeVanishing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/dfc69944cbe55f3b2622843a90dea18c98e576d7"><code>dfc69944cbe55f3b2622843a90dea18c98e576d7</code></a> -> <a href="https://github.com/litlfred/qou/commit/cbb6c21aa01988c4135bc7451f24b559c8179f67"><code>cbb6c21aa01988c4135bc7451f24b559c8179f67</code></a>, <code>scriptHash=0e68280fe3476a3f8543bf6de4770766624506d689b2ae34edd201278173e989</code>) in PR <a href="https://github.com/litlfred/qou/issues/8455"><code>litlfred/qou#8455</code></a> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8455">#8455</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

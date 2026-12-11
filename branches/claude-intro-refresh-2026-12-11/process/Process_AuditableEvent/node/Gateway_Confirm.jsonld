@@ -1,0 +1,34 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/node/Gateway_Confirm.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/node/Gateway_Confirm",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Kind needs the owner's words?",
+      "nodeKind": "exclusive",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "partOf": "https://litlfred.github.io/qou/process/Process_AuditableEvent",
+      "inLane": "https://litlfred.github.io/qou/process/Process_AuditableEvent/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_5",
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_6"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_7",
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_8"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

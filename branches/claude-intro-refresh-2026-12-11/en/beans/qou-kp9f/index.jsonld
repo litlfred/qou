@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kp9f",
+  "dcterms:title": "Quantify KC21/KC22 glyph collision: q*, h*, u~(q*) name two different points",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:13:21Z",
+  "dcterms:modified": "2026-08-14T16:29:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0wj8/",
+    "dcterms:identifier": "qou-0wj8",
+    "dcterms:title": "Session: qb8f close-out — two-S collision, q*/h* glyph split, Phi_b scale is muon-only"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kp9f--quantify-kc21kc22-glyph-collision-q-h-uq-name-two.md"
+  },
+  "dcterms:description": ""
+}

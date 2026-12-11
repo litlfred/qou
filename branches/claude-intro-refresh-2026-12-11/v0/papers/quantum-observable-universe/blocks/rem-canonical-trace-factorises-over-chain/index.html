@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:canonical-trace-factorises-over-chain</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-canonical-trace-factorises-over-chain",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:canonical-trace-factorises-over-chain",
+  "kind": "remark",
+  "title": "The canonical mass trace factorises over the chain: the bond constants are $-\\log(z+d)$ and the canonical closure carries no many-body binding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
+    "papers/quantum-observable-universe/blocks/rem-ks-multiplicativity-via-markov",
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+  "cites": [
+    "references/birman1974",
+    "references/lickorish1997"
+  ],
+  "tags": [
+    "mass-theory",
+    "markov-trace",
+    "connected-sum",
+    "binding-energy",
+    "lean-formalised",
+    "draft"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ChainTraceFactor.twoStrandTrace_eq",
+  "sorryFree": true,
+  "text": "canonical-trace-factorises-over-chain.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-canonical-trace-factorises-over-chain/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:canonical-trace-factorises-over-chain</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-canonical-trace-factorises-over-chain</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:canonical-trace-factorises-over-chain">en/quantum-observable-universe/#rem:canonical-trace-factorises-over-chain</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The canonical mass trace factorises over the chain: the bond constants are <code class="language-math math-inline">-\log(z+d)</code> and the canonical closure carries no many-body binding.</strong> <em>The <a href="../../../../../en/quantum-observable-universe/#prop:canonical-closure-torus-chain">chain form</a> has an algebraic
+consequence that is stronger than the topological one. Write the canonical
+Hecke word as <code class="language-math math-inline">\prod_i p_i(\sigma_i)</code>, one polynomial per generator in Coxeter
+order -- the averaged letters sit inside the power of their own generator, so
+this needs no branch to be chosen. Then the normalised Markov trace on
+<code class="language-math math-inline">H_{3A}</code> is the product of two-strand traces,</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\Bigl(\prod_i p_i(\sigma_i)\Bigr)
+  \;=\;
+  \prod_i \bigl[\,w_+\,p_i(q) + w_-\,p_i(-q^{-1})\,\bigr],
+  \qquad
+  w_+ = \frac{[3]_q}{[3]_q+1},\quad w_- = \frac{1}{[3]_q+1},</code></pre>
+<p><em>because a closed braid whose word is a product of sub-words on strand sets
+overlapping in one strand is <a href="../../../../../en/quantum-observable-universe/#prop:closed-braid-connected-sum">a connected sum</a>,
+and the Markov trace -- like every multiplicative link invariant -- is
+<a href="../../../../../en/quantum-observable-universe/#prop:connected-sum-multiplicativity">multiplicative under connected sum</a>,
+not only under the split union of
+<a href="../../../../../en/quantum-observable-universe/#rem:ks-multiplicativity-via-markov">the KS shortcut</a>. Each interface
+generator carries the single letter <code class="language-math math-inline">\sigma + d</code>, whose two-strand trace is</em></p>
+<pre><code class="language-math math-display">  w_+(q + d) + w_-(-q^{-1} + d) \;=\; z + d,
+  \qquad z = \frac{q^3}{q^2+1},</code></pre>
+<p><em>so the free-minus-atom log-ratio is exactly a sum over the <code class="language-math math-inline">A-1</code> interfaces:</em></p>
+<pre><code class="language-math math-display">  L(Z,N) \;=\; \sum_{\text{interfaces}} -\log(z + d_i),
+  \qquad
+  L_{pp} = -\log z,\quad
+  L_{nn} = -\log(z - h) = \log\bigl(q(q^2+1)\bigr),\quad
+  L_{pn} = -\log(z + d_{pn}).</code></pre>
+<h2>Measured</h2>
+<p>At 200 bits, with <code class="language-math math-inline">q</code> from the fifty-digit aether value, the full
+<code class="language-math math-inline">H_{3A}</code> Markov trace of the canonical word against the product of two-strand
+factors: <code class="language-math math-inline">^2</code>H (<code class="language-math math-inline">n=6</code>) <code class="language-math math-inline">2.3\times10^{-59}</code>, <code class="language-math math-inline">^3</code>H and <code class="language-math math-inline">^3</code>He (<code class="language-math math-inline">n=9</code>)
+<code class="language-math math-inline">3.1\times10^{-59}</code>, <code class="language-math math-inline">^4</code>He (<code class="language-math math-inline">n=12</code>) <code class="language-math math-inline">4.0\times10^{-59}</code>; the Jones
+polynomial of the closure equals <code class="language-math math-inline">\prod_i V(T(2,e_i))</code> exactly on both
+classical branches for <code class="language-math math-inline">A \le 4</code>. The three constants <code class="language-math math-inline">-\log(z+d)</code> reproduce
+the binding arc's bond constants -- measured there in <code class="language-math math-inline">H_6</code> -- to all sixty
+digits.</p>
+<h2>What it means for the binding gap</h2>
+<p>The <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">linear-chain closed form</a>
+<code class="language-math math-inline">B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]</code>, which the proof
+of that result took as its <em>named structural input</em>, is a
+corollary of the topology: connected sum <code class="language-math math-inline">\Rightarrow</code> multiplicative trace
+<code class="language-math math-inline">\Rightarrow</code> additive <code class="language-math math-inline">L</code>. The canonical closure therefore carries <strong>no
+many-body binding at all</strong> -- not by measurement, by theorem. The many-body
+cumulants the binding arc found (<code class="language-math math-inline">c_3 &#x3C; 0</code>, <code class="language-math math-inline">c_4 &#x3C; 0</code>, <code class="language-math math-inline">c_5 > 0</code>, the
+order-six datum) belong to the <em>all-pairs</em> bond model, whose band-routed
+bonds interleave generators across blocks and destroy the chain form. With
+<code class="language-math math-inline">\alpha = m_e/(q_0(q_0-1)) = 4.185981</code> MeV the chain gives <code class="language-math math-inline">^4</code>He
+<code class="language-math math-inline">8.6817</code> MeV against <code class="language-math math-inline">B_{\mathrm{AME}} = 28.2957</code>, namely <code class="language-math math-inline">31\,\%</code>; the missing
+<code class="language-math math-inline">69\,\%</code> is absent from the canonical closure because a connected sum has
+nothing to put there. Any closure that carries genuinely many-body binding
+must fail to be composite -- non-split, prime, with the kind of irreducibly
+multi-component linking the Borromean rings have and this chain does not. That
+is the precise form of "the missing binding is not in the bond graph", and it
+says which topology the search has to move to.</p>
+<p>The affine law also disposes of the obvious repair. Any modification acting as
+an interface offset -- a convention change, a fractional twist insertion
+<code class="language-math math-inline">q^{2c(\lambda)/n}</code> -- has bond constant <code class="language-math math-inline">-\log(z+d)</code> with no trace to run, so
+invert it: closing <code class="language-math math-inline">^4</code>He on the chain with a common offset needs
+<code class="language-math math-inline">-\log(z+d) = 2.253212</code>, i.e. <code class="language-math math-inline">d = -0.507627 = -2.4281\,h</code>. The algebra's
+letters supply <code class="language-math math-inline">d \in \{0, -h/2, d_{pn}, -h\}</code>, so <code class="language-math math-inline">d/h \in [-1, 0]</code>: the
+required offset is <code class="language-math math-inline">2.43\times</code> more negative than the most negative letter
+that exists. No interface offset can close the gap.</p>
+<p>The quantity <code class="language-math math-inline">L</code> itself is a free-energy difference over the Markov state
+sum; that it is the binding energy is a separate and open claim.</p>
+<h2>The stated form assumes the grouped intra ordering; the conclusion does not</h2>
+<p>Writing the word as <code class="language-math math-inline">\prod_i p_i(\sigma_i)</code> — one polynomial per generator —
+requires each generator's letters to be <strong>contiguous</strong>. That is a property of
+how the word is assembled, not of the chain topology. The canonical atom
+word is assembled that way (all of the <code class="language-math math-inline">\sigma_0</code> chain,
+then all of the <code class="language-math math-inline">\sigma_1</code> chain), which is why the identity measures exact
+above. In contrast, the alternating Borromean builder lays each nucleon's six
+<strong>confinement letters</strong> down alternating, as the <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> its
+own source comment always named — the Borromean braid <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>,
+identified against its closed form to <code class="language-math math-inline">5\times10^{-60}</code>. Same letter
+multiset, different order, and it does <strong>not</strong> satisfy the per-generator form:
+that fails by <code class="language-math math-inline">2.8\times</code> at <code class="language-math math-inline">A = 2</code>, rising to <code class="language-math math-inline">13.3\times</code> at <code class="language-math math-inline">A = 4</code>.</p>
+<p><em>A distinction worth keeping.</em> Grouped and
+alternating describe the arrangement of six letters <strong>inside</strong> the eleven-letter
+intra block, not the block itself. That block is not <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>
+under either arrangement and cannot be: two of its eleven letters are averaged,
+<code class="language-math math-inline">\sigma - (h/2)\cdot 1</code>, which is outside the image of
+<code class="language-math math-inline">\rho : B_n \to H_n(q)</code>, so it is not a braid at all and has no single closure to
+name. One proton: <code class="language-math math-inline">1.145759692457300870</code> grouped, <code class="language-math math-inline">0.629328402202921918</code>
+alternating, against <code class="language-math math-inline">0.998562163836787266</code> for the bare six-letter
+<code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> — three distinct objects.</p>
+<p><strong>The factorisation survives this.</strong> The load-bearing step is connected-sum
+multiplicativity, which is blind to letter order inside a summand, and it is
+measured to survive the reordering exactly:
+<code class="language-math math-inline">\mathrm{tr}_M(\text{chain}) = \prod_k \mathrm{tr}_M(\text{intra}_k)\prod_i(z+d_i)</code>.
+So the interface factors, the three bond constants and <code class="language-math math-inline">L</code> itself are
+<strong>identical under both orderings</strong> — to <code class="language-math math-inline">\sim 10^{-60}</code> at <code class="language-math math-inline">A = 2, 3, 4</code> — and
+the "no many-body binding" conclusion holds for either word. What is
+ordering-specific is the stronger per-generator statement.</p>
+<p>The same caveat applies one level up, to the <a href="../../../../../en/quantum-observable-universe/#prop:canonical-closure-torus-chain">chain
+form</a>: "every generator occurs in exactly
+one contiguous run", so that the closure is a linear connected sum of <code class="language-math math-inline">(2,k)</code>
+torus links, is again a property of the assembly. With the confinement core
+alternating, a nucleon's letters no longer form two runs, so that reading of the
+block lapses. It is tempting to go further and say the block therefore satisfies
+this arc's own criterion for where many-body binding could live — "a closure
+that fails to be composite, non-split, prime, with the kind of irreducibly
+multi-component linking the Borromean rings have" — but that would be
+unsupported twice over: the block is a weighted sum of branch closures rather
+than one link, and containing <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> as a subword is not the
+same as being prime. What is actually measured is only that
+<code class="language-math math-inline">L</code> is unchanged to <code class="language-math math-inline">\sim 10^{-60}</code>: the reordering happens <strong>inside</strong> each
+nucleon, the nucleons remain strung on a chain, and no many-body binding
+appears anywhere.</p>
+<p>What <em>moves</em> is every
+<strong>absolute</strong> trace: the intra factor falls by <code class="language-math math-inline">3.8\times</code> at <code class="language-math math-inline">^2</code>H to
+<code class="language-math math-inline">14.3\times</code> at <code class="language-math math-inline">^4</code>He when the confinement core is relaid alternating,
+carrying the difference-based
+<code class="language-math math-inline">B = Q_\beta\bigl(\mathrm{tr}_M(W_{\text{free}}) - \mathrm{tr}_M(W_{\text{atom}})\bigr)</code>
+route with it by the same factor.</p>
+<p>The split is proved. Given the
+connected-sum input — <code class="language-math math-inline">\mathrm{tr}_M(W_{\text{atom}}) = F \prod_i (z + d_i)</code> and
+<code class="language-math math-inline">\mathrm{tr}_M(W_{\text{free}}) = F</code> — the ratio is
+<code class="language-math math-inline">\prod_i (z+d_i)</code> for <strong>any</strong> intra factor <code class="language-math math-inline">F \neq 0</code>, so two orderings with
+factors <code class="language-math math-inline">F_1, F_2</code> give the same ratio with <em>no hypothesis relating them</em>
+, and hence the same <code class="language-math math-inline">L</code>
+. The invariance is
+cancellation, not coincidence. The difference route instead satisfies
+<code class="language-math math-inline">F_1(1-P) = (F_1/F_2)\,F_2(1-P)</code> and genuinely differs
+whenever <code class="language-math math-inline">F_1 \neq F_2</code> and <code class="language-math math-inline">P \neq 1</code>. And the two
+confinement words are different objects: at <code class="language-math math-inline">q = 1</code>, where both are elementary,
+the per-generator product is <code class="language-math math-inline">1/4</code> and the Borromean closed form is <code class="language-math math-inline">1</code>
+, so the <code class="language-math math-inline">82\,\%</code> gap at <code class="language-math math-inline">q_0</code> is not a deformation
+artefact. The connected-sum multiplicativity itself is the classical
+<a href="../../../../../en/quantum-observable-universe/#prop:connected-sum-multiplicativity">multiplicativity of the normalised invariants</a>,
+taken as input. The effect of the reordering on the
+absolute traces, and which word is <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>, are numerical
+measurements.</p>
+<h2>What is proved, what is checked, what is cited</h2>
+<p>The factor algebra is proved: the
+affine law <code class="language-math math-inline">\mathrm{tr}_2(\sigma + d) = z + d</code> from the level-2 Wenzl weights;
+the mirror factor <code class="language-math math-inline">z - h = 1/(q(q^2+1))</code> and
+<code class="language-math math-inline">\mathrm{tr}_2(\sigma)\,\mathrm{tr}_2(\sigma^{-1}) = 1/[2]_q^2</code>, hence
+<code class="language-math math-inline">L_{pp} + L_{nn} = 2\log(q + q^{-1})</code>; positivity of all three factors for
+<code class="language-math math-inline">q \ge 1</code>; and that <code class="language-math math-inline">-\log</code> of a product of positive factors is the sum of the
+<code class="language-math math-inline">-\log</code>s. The factorisation of the <code class="language-math math-inline">H_{3A}</code> trace is checked at <code class="language-math math-inline">A \le 4</code> and
+rests on the chain form (verified through <code class="language-math math-inline">A = 12</code>) plus the
+<a href="../../../../../en/quantum-observable-universe/#prop:connected-sum-multiplicativity">connected-sum multiplicativity</a> of the
+Markov trace, which is classical <span class="cite" data-keys="birman1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span>. Nothing here says which prime closure would carry
+many-body binding, or that one exists in the framework.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/canonical-trace-factorises-over-chain.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/canonical-trace-factorises-over-chain.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:canonical-trace-factorises-over-chain</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The canonical mass trace factorises over the chain: the bond constants are $-\log(z+d)$ and the canonical closure carries no many-body binding</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-factorization</li><li>papers/quantum-observable-universe/blocks/rem-ks-multiplicativity-via-markov</li><li>papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain</dd>
+<dt>cites</dt><dd><ul><li>references/birman1974</li><li>references/lickorish1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mass-theory</li><li>markov-trace</li><li>connected-sum</li><li>binding-energy</li><li>lean-formalised</li><li>draft</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.ChainTraceFactor.twoStrandTrace_eq</dd>
+<dt>sorryFree</dt><dd>true</dd>
+<dt>text</dt><dd>canonical-trace-factorises-over-chain.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

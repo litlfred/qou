@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:light-nuclei-v3-bond-deficit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-light-nuclei-v3-bond-deficit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:light-nuclei-v3-bond-deficit",
+  "kind": "proof",
+  "title": "Proof of the closed-form two-core $V^3$ Markov bond deficit and $0.0021\\,E$ ceiling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-light-nuclei-v3-bond-deficit",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-markov-stabilisation-needs-a-fresh-generator",
+    "papers/quantum-observable-universe/blocks/prop-binding-functional-is-the-log"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package",
+  "text": "light-nuclei-v3-bond-deficit-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-light-nuclei-v3-bond-deficit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:light-nuclei-v3-bond-deficit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-light-nuclei-v3-bond-deficit</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:light-nuclei-v3-bond-deficit">en/quantum-observable-universe/#prf:light-nuclei-v3-bond-deficit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the closed-form two-core <code class="language-math math-inline">V^3</code> Markov bond deficit and <code class="language-math math-inline">0.0021\,E</code> ceiling.</strong> <em>Item 1.</em> In the permutation basis <code class="language-math math-inline">\{T_w : w \in S_N\}</code> of <code class="language-math math-inline">H_N(q)</code> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>, <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">categorical mass identity</a>), right multiplication by <code class="language-math math-inline">\sigma_i</code> sends <code class="language-math math-inline">T_w</code> to <code class="language-math math-inline">T_{w s_i}</code> if <code class="language-math math-inline">w(i) &#x3C; w(i + 1)</code> and to <code class="language-math math-inline">h T_w + T_{w s_i}</code> if <code class="language-math math-inline">w(i) > w(i + 1)</code>, while the recursive Ocneanu--Markov peel <code class="language-math math-inline">\mathrm{tr}_N</code> strips the top letter via <a href="../../../../../en/quantum-observable-universe/#prop:markov-stabilisation-needs-a-fresh-generator">Markov stabilisation</a> (<code class="language-math math-inline">\mathrm{tr}_{m+1}(T_w) = \mathrm{tr}_m(T_{w|_{m}})</code> if <code class="language-math math-inline">w(m) = m</code>, and <code class="language-math math-inline">z\,\mathrm{tr}_m(T_{w'} T_c)</code> otherwise). Collecting like permutation terms after each affine letter <code class="language-math math-inline">\sigma_i + b</code> (<code class="language-math math-inline">b \in \{0, -h\}</code>) preserves the unmerged expansion over arbitrary commutative rings <code class="language-math math-inline">R</code>. Expanding the <code class="language-math math-inline">6</code>-letter word <code class="language-math math-inline">V_0^3 = (\sigma_0(\sigma_1 - h))^3</code> in <code class="language-math math-inline">H_3</code> (<code class="language-math math-inline">6</code> basis permutations) and the <code class="language-math math-inline">12</code>-letter word <code class="language-math math-inline">V_1^3 V_0^3 = (\sigma_1(\sigma_2 - h))^3(\sigma_0(\sigma_1 - h))^3</code> in <code class="language-math math-inline">H_4</code> (<code class="language-math math-inline">24</code> basis permutations) yields <code class="language-math math-inline">t_3(z, h) = 1 - h^4 - h^5 z + h^4 z^2 = 1 + h^4(z^2 - h z - 1)</code> and <code class="language-math math-inline">t_4(z, h) = 1 - 2h^4 - 2h^5 z - h^6 + h^4(2 + h^2)z^2 - h^7 z = 1 + h^4(2 + h^2)(z^2 - h z - 1)</code>; subtracting gives <code class="language-math math-inline">-h^4(1 + h^2)(z^2 - h z - 1)</code>.</p>
+<p><em>Item 2.</em> Given <code class="language-math math-inline">g_1 := q\cdot q^{-1} - 1 = 0</code>, <code class="language-math math-inline">g_2 := z(q^2 + 1) - q^3 = 0</code>, and <code class="language-math math-inline">g_3 := h - (q - q^{-1}) = 0</code> in <code class="language-math math-inline">R</code>, the explicit polynomial identity</p>
+<pre><code class="language-math math-display">\begin{aligned}
+(h^2 + 4)(z^2 - h z - 1) + (3 + h^2) &#x26;= \bigl(h^2 q^2 q^{-1} z - h^2 q q^{-1} z^2 + h^2 q z - h^2 z^2 + h q^2 (q^{-1})^2 z - h q (q^{-1})^2 z^2 + h q q^{-1} z \\
+&#x26;\qquad - 2h q^{-1} z^2 + 2h z + q^2 (q^{-1})^2 + 2q^2 q^{-1} z - q(q^{-1})^2 z - 2q q^{-1} z^2 + q q^{-1} \\
+&#x26;\qquad + 2q z - 2q^{-1} z - 4z^2 + 1\bigr)\,g_1 \\
+&#x26;\quad + (q^{-1})^2(h^2 z + h q^{-1} z + q^{-1} + 2z)\,g_2 + z(-h^2 - h(q^{-1})^2 z + h q^{-1} - (q^{-1})^2 - 2q^{-1} z - 2)\,g_3
+\end{aligned}</code></pre>
+<p>proves <code class="language-math math-inline">(h^2 + 4)(z^2 - h z - 1) = -(3 + h^2)</code> without division. Multiplying the generic-<code class="language-math math-inline">(z, h)</code> identities of Item 1 by <code class="language-math math-inline">h^2 + 4</code> gives <code class="language-math math-inline">(h^2 + 4) t_3 = (h^2 + 4) - h^4(3 + h^2) = 4 + h^2 - 3h^4 - h^6</code> and <code class="language-math math-inline">(h^2 + 4) t_4 = (h^2 + 4) - h^4(2 + h^2)(3 + h^2) = 4 + h^2 - 6h^4 - 5h^6 - h^8</code>. Over a field <code class="language-math math-inline">F</code> where <code class="language-math math-inline">h^2 + 4 = (q^2 + 1)^2 / q^2 \ne 0</code> and <code class="language-math math-inline">4 + h^2 - 3h^4 - h^6 \ne 0</code>, cancelling <code class="language-math math-inline">h^2 + 4</code> in <code class="language-math math-inline">1 - t_4 / t_3 = (t_3 - t_4) / t_3</code> gives <code class="language-math math-inline">h^4(1 + h^2)(3 + h^2) / (4 + h^2 - 3h^4 - h^6)</code>, and clearing <code class="language-math math-inline">4(4 + h^2 - 3h^4 - h^6)</code> establishes the <code class="language-math math-inline">h^6</code> remainder.</p>
+<p><em>Evaluation at the input <code class="language-math math-inline">q_0</code>.</em> The values quoted after the statement are an evaluation at the input <code class="language-math math-inline">q_0</code> and are not part of the proof. They follow from the closed form of item 2 by direct rational arithmetic: at <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">\frac{20904}{100000} &#x3C; h &#x3C; \frac{20907}{100000}</code>, and monotone termwise bounding of <code class="language-math math-inline">N(x) := x^2(1 + x)(3 + x)</code>, <code class="language-math math-inline">D_{\mathrm{free}}(x) := 4 + x - 3x^2 - x^3</code> and <code class="language-math math-inline">D_{\mathrm{bond}}(x) := 4 + x - 6x^2 - 5x^3 - x^4</code> at <code class="language-math math-inline">x = h^2</code> gives the two enclosures; multiplying <code class="language-math math-inline">L(1 / r_2) \le (1 - r_2) / r_2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:binding-functional-is-the-log">logarithmic binding functional</a>) by <code class="language-math math-inline">E > 0</code> gives the ceiling.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:light-nuclei-v3-bond-deficit</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the closed-form two-core $V^3$ Markov bond deficit and $0.0021\,E$ ceiling</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-light-nuclei-v3-bond-deficit</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/prop-markov-stabilisation-needs-a-fresh-generator</li><li>papers/quantum-observable-universe/blocks/prop-binding-functional-is-the-log</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package</dd>
+<dt>text</dt><dd>light-nuclei-v3-bond-deficit-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ny58",
+  "dcterms:title": "Adversarial Audit of GPMTThreeRowCumulantBridge.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-18T21:46:20Z",
+  "dcterms:modified": "2026-11-18T22:02:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-sdls/",
+      "dcterms:identifier": "qou-sdls",
+      "dcterms:title": "Formalize GPMT 3-Row Extensive Cumulant Sign-Window Inversion & A=3 Mirror Binding Bridge"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ny58--adversarial-audit-of-gpmtthreerowcumulantbridgelea.md"
+  },
+  "dcterms:description": "Independent adversarial red-team and vacuity audit of QOU/MassTheory/GPMTThreeRowCumulantBridge.lean (checking zero sorry/axiom, zero borrowed-name/definition-collapsed hits, non-vacuity of all hypotheses, and anti-fitting discipline)."
+}

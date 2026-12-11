@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qm7f",
+  "dcterms:title": "Session: wrap up stalled PRs 4905/4600/4584/4913/4935 + beans x64l/dr1c/0hu2",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T14:56:09Z",
+  "dcterms:modified": "2026-08-10T17:25:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qm7f--session-wrap-up-stalled-prs-49054600458449134935-b.md"
+  },
+  "dcterms:description": ""
+}

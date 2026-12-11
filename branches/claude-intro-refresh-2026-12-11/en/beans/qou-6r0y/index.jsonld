@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6r0y",
+  "dcterms:title": "Clausen atom brick 2a: complex Σwⁿ/n = -log(1-w) for ‖w‖<1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-14T02:34:08Z",
+  "dcterms:modified": "2026-07-14T02:38:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6r0y--clausen-atom-brick-2a-complex-w%E2%81%BFn-log1-w-for-w1.md"
+  },
+  "dcterms:description": ""
+}

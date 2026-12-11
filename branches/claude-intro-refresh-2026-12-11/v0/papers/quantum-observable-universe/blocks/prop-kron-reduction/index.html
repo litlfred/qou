@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:kron-reduction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kron-reduction",
+  "kind": "proposition",
+  "title": "Kron reduction: the Dirichlet problem, the response map and star–mesh elimination",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kron-reduction"
+  ],
+  "cites": [
+    "references/dorfler-bullo2013",
+    "references/kennelly1899",
+    "references/curtis-ingerman-morrow1998",
+    "references/lyons-peres2016"
+  ],
+  "tags": [
+    "electrical-network",
+    "kron-reduction",
+    "schur-complement",
+    "star-mesh",
+    "rayleigh-monotonicity"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.kron_reduction_full",
+  "text": "kron-reduction.md",
+  "leanSource": "kron-reduction.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-kron-reduction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:kron-reduction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-kron-reduction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">en/quantum-observable-universe/#prop:kron-reduction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.2.3</span> <strong>Kron reduction: the Dirichlet problem, the response map and star–mesh elimination.</strong> Let <code class="language-math math-inline">c</code> be a connected network on <code class="language-math math-inline">V</code> (<a href="../../../../../en/quantum-observable-universe/#def:electrical-network">the definition</a>), and let <code class="language-math math-inline">S \subseteq V</code> be nonempty. Call the vertices of <code class="language-math math-inline">S</code> <em>kept</em>.</p>
+<ol>
+<li><em>Dirichlet problem.</em> Every <code class="language-math math-inline">f \colon S \to K</code> has exactly one extension <code class="language-math math-inline">h_f</code> to <code class="language-math math-inline">V</code> that is harmonic off <code class="language-math math-inline">S</code>, meaning <code class="language-math math-inline">(\Delta h_f)(x) = 0</code> for <code class="language-math math-inline">x \notin S</code>. If <code class="language-math math-inline">f \ge 0</code> then <code class="language-math math-inline">h_f \ge 0</code>, and if <code class="language-math math-inline">f \le 1</code> then <code class="language-math math-inline">h_f \le 1</code>.</li>
+<li><em>Kron reduction.</em> For distinct <code class="language-math math-inline">a, b \in S</code> put <code class="language-math math-inline">c_S(a,b) = -(\Delta h_{\mathbf 1_b})(a)</code>. Then <code class="language-math math-inline">c_S</code> is a network on <code class="language-math math-inline">S</code>, the <em>Kron reduction</em> of <code class="language-math math-inline">c</code> onto <code class="language-math math-inline">S</code>. Its Laplacian is the response (Dirichlet-to-Neumann) map</li>
+</ol>
+<pre><code class="language-math math-display">\Delta_S\, g = (\Delta h_g)\big|_S \qquad (g \colon S \to K).</code></pre>
+<p>In matrix form, with <code class="language-math math-inline">U = V \setminus S</code>, the Laplacian matrix of <code class="language-math math-inline">c_S</code> is the Schur complement <code class="language-math math-inline">L_{SS} - L_{SU}\,L_{UU}^{-1}\,L_{US}</code> of the Laplacian matrix <code class="language-math math-inline">L</code> of <code class="language-math math-inline">c</code>; the identity holds with any left inverse of the block <code class="language-math math-inline">L_{UU}</code> in place of <code class="language-math math-inline">L_{UU}^{-1}</code>.
+3. <em>Resistance is kept.</em> The network <code class="language-math math-inline">c_S</code> is connected and has the same effective resistance as <code class="language-math math-inline">c</code>: <code class="language-math math-inline">R_{c_S}(a,b) = R_c(a,b)</code> for <code class="language-math math-inline">a, b \in S</code>. Reduction only adds conductance: <code class="language-math math-inline">c_S(a,b) \ge c(a,b)</code>.
+4. <em>Transitivity.</em> Reducing onto <code class="language-math math-inline">S</code> and then onto <code class="language-math math-inline">S' \subseteq S</code> gives the same network as reducing onto <code class="language-math math-inline">S'</code> directly.
+5. <em>Star–mesh.</em> Eliminating one vertex <code class="language-math math-inline">u</code> with <code class="language-math math-inline">d_u = \sum_{y \ne u} c(u,y) > 0</code> gives</p>
+<pre><code class="language-math math-display">c_{V\setminus\{u\}}(a,b) = c(a,b) + \frac{c(a,u)\,c(u,b)}{d_u}.</code></pre>
+<p>If no two vertices outside <code class="language-math math-inline">S</code> are joined and each of them has positive degree, the reduction onto <code class="language-math math-inline">S</code> adds the star–mesh terms of all eliminated vertices independently: <code class="language-math math-inline">c_S(a,b) = c(a,b) + \sum_{u \notin S} c(a,u)\,c(u,b)/d_u</code>.
+6. <em>Monotonicity.</em> Let <code class="language-math math-inline">\pi \colon V \to W</code> be any map and <code class="language-math math-inline">c'</code> a Liouville network on <code class="language-math math-inline">W</code> such that, for <code class="language-math math-inline">u \ne v</code>, the total conductance of <code class="language-math math-inline">c</code> between the fibres <code class="language-math math-inline">\pi^{-1}(u)</code> and <code class="language-math math-inline">\pi^{-1}(v)</code> is at most <code class="language-math math-inline">c'(u,v)</code>. Then <code class="language-math math-inline">R_{c'}(\pi a, \pi b) \le R_c(a,b)</code>. With <code class="language-math math-inline">\pi</code> the identity this is Rayleigh's law: raising conductances lowers effective resistances. With <code class="language-math math-inline">\pi</code> injective it says that embedding a network in a larger one lowers resistance, and with <code class="language-math math-inline">\pi</code> surjective it covers shorting vertices together. In the same direction, <code class="language-math math-inline">R_c(a,b)</code> is at most the resistance between <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> in the subnetwork induced on <code class="language-math math-inline">S</code>, whenever that subnetwork is Liouville.</p>
+<p>The one-vertex step is a polynomial in the conductances and <code class="language-math math-inline">d_u^{-1}</code>. It makes sense over any ring in which <code class="language-math math-inline">d_u</code> is invertible, and it commutes with every ring homomorphism. Over a ring <code class="language-math math-inline">A[[t]]</code> of power series this means that eliminating a vertex commutes with truncation modulo <code class="language-math math-inline">t^{k+1}</code> whenever the constant term of <code class="language-math math-inline">d_u</code> is a unit of <code class="language-math math-inline">A</code>. Over a noncommutative ring the elimination <code class="language-math math-inline">L_{ab} - L_{au}\,p\,L_{ub}</code>, with <code class="language-math math-inline">p</code> a two-sided inverse of the pivot <code class="language-math math-inline">L_{uu}</code>, is the block Schur complement. If <code class="language-math math-inline">L_{uu}</code>, <code class="language-math math-inline">L_{vv}</code> and the second pivot of one order are invertible, then so is the second pivot of the other order, and eliminating <code class="language-math math-inline">u</code> then <code class="language-math math-inline">v</code> gives the same result as eliminating <code class="language-math math-inline">v</code> then <code class="language-math math-inline">u</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:kron-reduction</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Kron reduction: the Dirichlet problem, the response map and star–mesh elimination</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-electrical-network</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-kron-reduction</dd>
+<dt>cites</dt><dd><ul><li>references/dorfler-bullo2013</li><li>references/kennelly1899</li><li>references/curtis-ingerman-morrow1998</li><li>references/lyons-peres2016</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electrical-network</li><li>kron-reduction</li><li>schur-complement</li><li>star-mesh</li><li>rayleigh-monotonicity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumNetworks.kron_reduction_full</dd>
+<dt>text</dt><dd>kron-reduction.md</dd>
+<dt>leanSource</dt><dd>kron-reduction.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

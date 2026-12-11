@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-trilog-imaginary-tate-rational",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-trilog-imaginary-tate-rational",
+  "kind": "proof",
+  "title": "Proof of Trilogarithm imaginary part at $\\zeta_5$: Tate-rational closed form $4\\pi^3/125$ via Kummer reflection (50-dps verified)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-trilog-imaginary-tate-rational"
+  ],
+  "text": "bring-trilog-imaginary-tate-rational-proof.md",
+  "provenance": "authored"
+}

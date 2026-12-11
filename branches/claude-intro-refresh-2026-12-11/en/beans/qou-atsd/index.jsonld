@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-atsd",
+  "dcterms:title": "Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:32:48Z",
+  "dcterms:modified": "2026-11-29T10:24:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd--epic-atomicity-from-self-duality.md"
+  },
+  "dcterms:description": "Replace the bare TensorGenerationFree premise (#4285) with a derivation: symplectic self-duality of V + dim V=2 => G <= Sp(V)=Sp2=SL2 => rank G <= dim V/2 = 1 => Subsingleton S. Plan: docs/workplans/2026-07-25-atomicity-from-self-duality-attack-plan.md. Children T0-T4.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2\n\n\n## Round 56 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8241 (`f5d60a0cc755a36459696dc679eebd3728acc344`)\n- **Module:** `QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity` (`folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean`), wired into `QOU.lean`.\n- **Theorems:** `symplecticForm2_bilinear`, `symplecticForm2_eq_det2_mul`, `sp2_iff_sl2`, `sp2_preserves_symplecticForm2` — proving non-vacuously over any `CommRing R` that `M^T J_2 M = det(M) J_2` and `Sp(2, R) = SL(2, R)` via genuine 2x2 matrix multiplication.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

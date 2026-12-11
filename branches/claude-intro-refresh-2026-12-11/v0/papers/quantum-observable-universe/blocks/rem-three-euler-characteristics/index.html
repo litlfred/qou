@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:three-euler-characteristics</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-three-euler-characteristics",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:three-euler-characteristics",
+  "kind": "remark",
+  "title": "The three Euler characteristics, and the trace that is not one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/rem-hkr-theorem",
+    "papers/quantum-observable-universe/blocks/conj-wigner-axiom",
+    "papers/quantum-observable-universe/blocks/def-hochschild-homology",
+    "papers/quantum-observable-universe/blocks/def-chern-character"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/def-archimedean-condition",
+    "papers/quantum-observable-universe/blocks/rem-chern-character-and-riemann-roch",
+    "papers/quantum-observable-universe/blocks/rem-euler-characteristic-of-the-regular-representation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
+  "cites": [
+    "references/hartshorne-1977",
+    "references/loday-1998"
+  ],
+  "tags": [
+    "euler-characteristic",
+    "hochschild-homology",
+    "quantum-dimension",
+    "notation",
+    "brings-surface"
+  ],
+  "text": "three-euler-characteristics.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-three-euler-characteristics/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:three-euler-characteristics</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-three-euler-characteristics</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:three-euler-characteristics">en/quantum-observable-universe/#rem:three-euler-characteristics</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.3.10</span> <strong>The three Euler characteristics, and the trace that is not one.</strong> Three quantities in this paper have at one time or another been written <code class="language-math math-inline">\chi</code>, and only two of them are Euler characteristics. They are kept apart by name, and this remark says what each one is, what it depends on, and what it equals for <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>.</p>
+<p><strong>The topological Euler characteristic</strong> <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0)</code> of the base curve is the alternating sum of its Betti numbers: for a closed orientable surface of genus <code class="language-math math-inline">g</code>, <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = 2 - 2g</code>. For Bring's surface <code class="language-math math-inline">g(M_0) = 4</code>, so <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> (<a href="../../../../../en/quantum-observable-universe/#lem:brings-euler-characteristic">Euler characteristic of Bring's surface</a>). Every downstream use of the number <code class="language-math math-inline">-6</code> — the count of torus-knot generators, the Hurwitz bound, the genus-ideal filtration, the Kummer divisibility <code class="language-math math-inline">n \mid 6</code> — consumes the genus, and this is the quantity it consumes. It has a Hochschild reading: by the <a href="../../../../../en/quantum-observable-universe/#rem:hkr-theorem">Hochschild–Kostant–Rosenberg theorem</a> the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hochschild-homology">Hochschild homology</a> of a smooth curve is <code class="language-math math-inline">HH_n(M_0) = \bigoplus_i H^i(M_0, \Omega^{i+n})</code>, so <code class="language-math math-inline">\dim HH_0 = 2</code>, <code class="language-math math-inline">\dim HH_1 = \dim HH_{-1} = g</code>, and the alternating sum <code class="language-math math-inline">\sum_n (-1)^n \dim HH_n(M_0) = 2 - 2g</code> is <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0)</code> again.</p>
+<p><strong>The sheaf Euler characteristic</strong> <code class="language-math math-inline">\chi(M_0, V) = h^0(M_0, V) - h^1(M_0, V)</code> of a vector bundle <code class="language-math math-inline">V</code> on the base always carries two arguments. By Riemann–Roch (<a href="../../../../../en/quantum-observable-universe/#rem:chern-character-and-riemann-roch">Chern character and Riemann–Roch</a>) it equals <code class="language-math math-inline">\deg V + \operatorname{rk} V \cdot (1 - g)</code>, so it depends on the bundle, and it coincides with <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0)</code> exactly when <code class="language-math math-inline">\deg V = (2 - \operatorname{rk} V)(1 - g)</code> — for example for a degree-zero bundle of rank two, which is the case of the state bundle. It is the Euler characteristic of a <em>cohomology</em>, not of a space.</p>
+<p><strong>The quantum dimension</strong> <code class="language-math math-inline">\dim_q(X) = \mathrm{tr}(\mathrm{id}_X) \in \operatorname{End}(\mathbf{1})</code> of an object <code class="language-math math-inline">X</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-monoidal-category">rigid monoidal category</a> is a trace, not an Euler characteristic. For the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-fundamental-object">fundamental object</a> <code class="language-math math-inline">V</code> of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> it is <code class="language-math math-inline">[2]_q = q + q^{-1}</code>, positive and <code class="language-math math-inline">q</code>-dependent. For the Frobenius–Hopf object <code class="language-math math-inline">A</code> the Peter–Weyl sum <code class="language-math math-inline">\sum_{m \geq 1} [m]_q^2</code> diverges at every real <code class="language-math math-inline">q > 1</code>, and what one writes for <code class="language-math math-inline">\dim_q(A)</code> depends on a regularisation; neither of the two schemes measured, <code class="language-math math-inline">\zeta</code>-regularisation (value <code class="language-math math-inline">0</code>) and Hadamard finite part (value <code class="language-math math-inline">-1/(q-q^{-1})^2</code>), gives <code class="language-math math-inline">-6</code> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>. Other schemes are untested, and a scheme chosen so as to give <code class="language-math math-inline">-6</code> would be a fit. Writing <code class="language-math math-inline">\mathrm{tr}(\mathrm{id}_A) = -6</code> identifies a trace with a topological Euler characteristic; the two are different objects, and the equation is a collision of names rather than a theorem.</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>what it is</th>
+<th>depends on</th>
+<th>for Bring's surface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0)</code></td>
+<td>topological Euler characteristic of the base curve</td>
+<td>the genus only</td>
+<td><code class="language-math math-inline">2 - 2 \cdot 4 = -6</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\chi(M_0, V)</code></td>
+<td><code class="language-math math-inline">h^0 - h^1</code> of a bundle <code class="language-math math-inline">V</code> on the base</td>
+<td>the bundle</td>
+<td><code class="language-math math-inline">\deg V + \operatorname{rk} V \cdot (-3)</code>; <code class="language-math math-inline">-6</code> for the rank-two degree-zero state bundle</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\dim_q(X) = \mathrm{tr}(\mathrm{id}_X)</code></td>
+<td>rigid trace of an object of <code class="language-math math-inline">\mathbf{C}</code></td>
+<td>the object and <code class="language-math math-inline">q</code></td>
+<td><code class="language-math math-inline">[2]_q \approx 2.011</code> for <code class="language-math math-inline">V</code>; regularisation-dependent for <code class="language-math math-inline">A</code></td>
+</tr>
+</tbody>
+</table>
+<p>The rule that follows from the table is the one the notation register now enforces: a bare <code class="language-math math-inline">\chi(A)</code> does not occur; an Euler characteristic carries either the roman subscript <code class="language-math math-inline">\mathrm{eu}</code> or two arguments; a trace is written <code class="language-math math-inline">\mathrm{tr}</code> or <code class="language-math math-inline">\dim_q</code>.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/three-euler-characteristics.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/three-euler-characteristics.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:three-euler-characteristics</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The three Euler characteristics, and the trace that is not one</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li><li>papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic</li><li>papers/quantum-observable-universe/blocks/rem-hkr-theorem</li><li>papers/quantum-observable-universe/blocks/conj-wigner-axiom</li><li>papers/quantum-observable-universe/blocks/def-hochschild-homology</li><li>papers/quantum-observable-universe/blocks/def-chern-character</li></ul></dd>
+<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-archimedean-condition</li><li>papers/quantum-observable-universe/blocks/rem-chern-character-and-riemann-roch</li><li>papers/quantum-observable-universe/blocks/rem-euler-characteristic-of-the-regular-representation</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic</dd>
+<dt>cites</dt><dd><ul><li>references/hartshorne-1977</li><li>references/loday-1998</li></ul></dd>
+<dt>tags</dt><dd><ul><li>euler-characteristic</li><li>hochschild-homology</li><li>quantum-dimension</li><li>notation</li><li>brings-surface</li></ul></dd>
+<dt>text</dt><dd>three-euler-characteristics.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

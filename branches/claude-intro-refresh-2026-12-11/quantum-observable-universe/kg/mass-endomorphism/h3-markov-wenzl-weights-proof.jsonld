@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-h3-markov-wenzl-weights",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:h3-markov-wenzl-weights",
+  "kind": "proof",
+  "title": "Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
+  ],
+  "text": "h3-markov-wenzl-weights-proof.md",
+  "provenance": "authored"
+}

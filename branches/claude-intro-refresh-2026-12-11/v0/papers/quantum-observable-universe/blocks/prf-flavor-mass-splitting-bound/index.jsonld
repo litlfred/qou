@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-flavor-mass-splitting-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flavor-mass-splitting-bound",
+  "kind": "proof",
+  "title": "Proof of Two-sided aether bound on the dressed-quark splitting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-flavor-mass-splitting-bound"
+  ],
+  "text": "flavor-mass-splitting-bound-proof.md",
+  "provenance": "authored"
+}

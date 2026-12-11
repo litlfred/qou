@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:otsuka-monopole-tensor-iron-peak-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-otsuka-monopole-tensor-iron-peak-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:otsuka-monopole-tensor-iron-peak-comparison",
+  "kind": "remark",
+  "title": "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron scorecard ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-otsuka-monopole-tensor-iron-peak",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-otsuka-monopole-tensor-iron-peak",
+  "cites": [
+    "references/otsuka2005",
+    "references/teichmann-wigner1952",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "otsuka-tensor-force",
+    "iron-peak",
+    "iron-56",
+    "calcium-40",
+    "nickel-56",
+    "quasideuteron-pairing",
+    "benchmarks"
+  ],
+  "text": "otsuka-monopole-tensor-iron-peak-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-otsuka-monopole-tensor-iron-peak-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:otsuka-monopole-tensor-iron-peak-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-otsuka-monopole-tensor-iron-peak-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:otsuka-monopole-tensor-iron-peak-comparison">en/quantum-observable-universe/#rem:otsuka-monopole-tensor-iron-peak-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Zero-parameter <code class="language-math math-inline">85</code>-dps <code class="language-math math-inline">A = 17\dots 56</code> iron-peak Otsuka monopole tensor and <code class="language-math math-inline">T = 0</code> quasideuteron scorecard (<code class="language-math math-inline">327</code> nuclides, <code class="language-math math-inline">{}^{16}\mathrm{O} / {}^{40}\mathrm{Ca}</code> zero-shift invariants, and <code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> closure).</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#prop:otsuka-monopole-tensor-iron-peak">the Otsuka monopole tensor and Wigner quasideuteron proposition</a> at the proton-calibrated modulus <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">85</code> decimal places, zero fitted parameters; inputs <code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> [@codata2022], and <code class="language-math math-inline">m_{\pi^\pm}</code> [@pdg2024]) fixes every two-body scale from upstream framework invariants: bare axial charge <code class="language-math math-inline">g_A^{(0)}(q_0) = \tfrac{5}{3}[3]_{q_0}/[2]_{q_0}^2 = 1.2545035\dots</code>, Goldberger--Treiman chiral scales <code class="language-math math-inline">f_\pi^{(\hbar_q)}(q_0) = \hbar_{q_0} m_{\mathfrak{p}}(q_0) = 92.9656\;\mathrm{MeV}</code> and <code class="language-math math-inline">f_\pi^{([9]_q)}(q_0) = m_{\mathfrak{p}}(q_0)/[9]_{q_0} = 90.5361\;\mathrm{MeV}</code> yielding dipole one-pion-exchange tensor amplitudes <code class="language-math math-inline">V_0(q_0) = \bigl(g_A^{(0)}(q_0)/(2 f_\pi(q_0))\bigr)^2 m_\pi^3 / (12\pi) = 3.28313\;\mathrm{MeV}</code> (<code class="language-math math-inline">\hbar_q</code>) and <code class="language-math math-inline">3.46170\;\mathrm{MeV}</code> (<code class="language-math math-inline">[9]_q</code>), closed-form dipole-regularised radial volume integrals <code class="language-math math-inline">J_2(\eta) = 3\ln\eta - \tfrac{3}{2}(1 - \eta^{-2}) = 3.82914</code> (bare <code class="language-math math-inline">\Lambda_D^{(0)}</code>) and <code class="language-math math-inline">3.93051</code> (Reeb <code class="language-math math-inline">\Lambda_D^{(q)}</code>), framing Thomas--Dirac spin--orbit unit <code class="language-math math-inline">E_{\mathrm{TD}}(q_0) = 0.453702\;\mathrm{MeV}</code>, and pivotal deuteron pair scale <code class="language-math math-inline">b_{\mathrm{pair}}(q_0) = 2.27828\;\mathrm{MeV}</code>. Across all <code class="language-math math-inline">327</code> measured AME2020 nuclides [@ame2020] in <code class="language-math math-inline">A = 17\dots 56</code> (and the <code class="language-math math-inline">306</code> <code class="language-math math-inline">sd/pf</code> nuclides with <code class="language-math math-inline">Z \ge 8, N \ge 8</code>), adding the spin-unsaturated Otsuka variance <code class="language-math math-inline">\tfrac{V_0 J_2}{2A}(U_p - U_n)^2</code>, orbital-weighted open-subshell correlation, and <code class="language-math math-inline">T = 0</code> quasideuteron condensate [@otsuka2005; @teichmann-wigner1952] yields (Conditional on the dipole-OPE radial-volume and open-subshell <code class="language-math math-inline">T = 0</code> bridge, zero selected arm):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter-free <code class="language-math math-inline">A = 17\dots 56</code> evaluation arm (<code class="language-math math-inline">0</code> fits)</th>
+<th><code class="language-math math-inline">\Delta B({}^{16}\mathrm{O}), \Delta B({}^{40}\mathrm{Ca})</code></th>
+<th align="right"><code class="language-math math-inline">A = 17\dots 56</code> mean (<code class="language-math math-inline">327</code>)</th>
+<th align="right"><code class="language-math math-inline">A = 17\dots 56</code> median</th>
+<th align="right"><code class="language-math math-inline">sd/pf</code> mean (<code class="language-math math-inline">306</code>)</th>
+<th align="right"><code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> residual vs AME2020 <code class="language-math math-inline">492.254\;\mathrm{MeV}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline <code class="language-math math-inline">T_d</code> radial-star <code class="language-math math-inline">+</code> <code class="language-math math-inline">4</code>-hinge colour tube</td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">3.8074\%</code></td>
+<td align="right"><code class="language-math math-inline">3.7915\%</code></td>
+<td align="right"><code class="language-math math-inline">3.8189\%</code></td>
+<td align="right"><code class="language-math math-inline">-17.15\;\mathrm{MeV}</code> (<code class="language-math math-inline">-3.484\%</code>)</td>
+</tr>
+<tr>
+<td>Baseline <code class="language-math math-inline">+</code> one-body framing Thomas--Dirac spin--orbit</td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">2.6218\%</code></td>
+<td align="right"><code class="language-math math-inline">2.4014\%</code></td>
+<td align="right"><code class="language-math math-inline">2.5492\%</code></td>
+<td align="right"><code class="language-math math-inline">-7.17\;\mathrm{MeV}</code> (<code class="language-math math-inline">-1.456\%</code>)</td>
+</tr>
+<tr>
+<td>Arm 1: <code class="language-math math-inline">f_\pi^{(\hbar_q)}</code>, bare <code class="language-math math-inline">\Lambda_D^{(0)}</code>, <code class="language-math math-inline">\exp(-\lvert N - Z\rvert / 2)</code> <code class="language-math math-inline">T = 0</code> condensate</td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">1.7533\%</code></td>
+<td align="right"><code class="language-math math-inline">1.2115\%</code></td>
+<td align="right"><code class="language-math math-inline">1.5003\%</code></td>
+<td align="right"><code class="language-math math-inline">+1.33\;\mathrm{MeV}</code> (<code class="language-math math-inline">+0.269\%</code>)</td>
+</tr>
+<tr>
+<td>Arm 2: <code class="language-math math-inline">f_\pi^{(\hbar_q)}</code>, bare <code class="language-math math-inline">\Lambda_D^{(0)}</code>, rational Wigner <code class="language-math math-inline">8/(8 + 4T(T+1))</code> <code class="language-math math-inline">T = 0</code></td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">1.7740\%</code></td>
+<td align="right"><code class="language-math math-inline">1.2190\%</code></td>
+<td align="right"><code class="language-math math-inline">1.5191\%</code></td>
+<td align="right"><code class="language-math math-inline">+1.72\;\mathrm{MeV}</code> (<code class="language-math math-inline">+0.349\%</code>)</td>
+</tr>
+<tr>
+<td>Arm 3: <code class="language-math math-inline">f_\pi^{([9]_q)}</code>, Reeb <code class="language-math math-inline">\Lambda_D^{(q)}</code>, <code class="language-math math-inline">\exp(-\lvert N - Z\rvert / 2)</code> <code class="language-math math-inline">T = 0</code> condensate</td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">1.7541\%</code></td>
+<td align="right"><code class="language-math math-inline">1.2161\%</code></td>
+<td align="right"><code class="language-math math-inline">1.4949\%</code></td>
+<td align="right"><code class="language-math math-inline">+1.47\;\mathrm{MeV}</code> (<code class="language-math math-inline">+0.299\%</code>)</td>
+</tr>
+<tr>
+<td>Arm 4: <code class="language-math math-inline">f_\pi^{([9]_q)}</code>, Reeb <code class="language-math math-inline">\Lambda_D^{(q)}</code>, rational Wigner <code class="language-math math-inline">8/(8 + 4T(T+1))</code> <code class="language-math math-inline">T = 0</code></td>
+<td><code class="language-math math-inline">0.0, 0.0\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">1.7757\%</code></td>
+<td align="right"><code class="language-math math-inline">1.2234\%</code></td>
+<td align="right"><code class="language-math math-inline">1.5147\%</code></td>
+<td align="right"><code class="language-math math-inline">+1.87\;\mathrm{MeV}</code> (<code class="language-math math-inline">+0.379\%</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>On spin-saturated <code class="language-math math-inline">LS</code>-closed <code class="language-math math-inline">{}^{16}\mathrm{O}</code> (<code class="language-math math-inline">Z = N = 8</code>) and <code class="language-math math-inline">{}^{40}\mathrm{Ca}</code> (<code class="language-math math-inline">Z = N = 20</code>, residual <code class="language-math math-inline">-0.98\%</code>), every Otsuka and open-subshell <code class="language-math math-inline">T = 0</code> contribution vanishes to zero units in the last place (Items 1--2), and mirror-pair charge symmetry <code class="language-math math-inline">\Delta B(Z, N) = \Delta B(N, Z)</code> holds to <code class="language-math math-inline">&#x3C; 10^{-94}\;\mathrm{MeV}</code>. Across spin-unsaturated shells, <code class="language-math math-inline">(U_p - U_n)^2</code> cancels at <code class="language-math math-inline">{}^{56}\mathrm{Ni}</code> (<code class="language-math math-inline">U_p = U_n = 8</code>, leaving <code class="language-math math-inline">+0.916\%</code>) while lifting asymmetric spin-unsaturated <code class="language-math math-inline">{}^{24}\mathrm{O}</code> from <code class="language-math math-inline">-6.10\%</code> to <code class="language-math math-inline">-0.521\%</code> (<code class="language-math math-inline">-0.88\;\mathrm{MeV}</code>), mid-<code class="language-math math-inline">1f_{7/2}</code> <code class="language-math math-inline">N = Z</code> <code class="language-math math-inline">{}^{48}\mathrm{Cr}</code> from <code class="language-math math-inline">-8.68\%</code> to <code class="language-math math-inline">-1.82\%</code>, and iron-peak <code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> (<code class="language-math math-inline">Z = 26, N = 30</code>) <code class="language-math math-inline">12.9</code>-fold from <code class="language-math math-inline">-3.484\%</code> (<code class="language-math math-inline">-17.15\;\mathrm{MeV}</code>) to <code class="language-math math-inline">+0.269\%\dots +0.379\%</code> (<code class="language-math math-inline">+1.33\dots +1.87\;\mathrm{MeV}</code>).</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:otsuka-monopole-tensor-iron-peak-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Zero-parameter $85$-dps $A = 17\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron scorecard ($327$ nuclides, ${}^{16}\mathrm{O} / {}^{40}\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\mathrm{Fe}$ closure)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-otsuka-monopole-tensor-iron-peak</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-otsuka-monopole-tensor-iron-peak</dd>
+<dt>cites</dt><dd><ul><li>references/otsuka2005</li><li>references/teichmann-wigner1952</li><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>otsuka-tensor-force</li><li>iron-peak</li><li>iron-56</li><li>calcium-40</li><li>nickel-56</li><li>quasideuteron-pairing</li><li>benchmarks</li></ul></dd>
+<dt>text</dt><dd>otsuka-monopole-tensor-iron-peak-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

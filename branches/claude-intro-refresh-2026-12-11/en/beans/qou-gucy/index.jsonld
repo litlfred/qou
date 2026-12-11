@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gucy",
+  "dcterms:title": "Conjecture qou-canonical-action-unique: fix the sense in which S_q is unique up to λ ∈ R×, then prove or refute",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:56:49Z",
+  "dcterms:modified": "2026-12-07T23:56:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qx5g/",
+    "dcterms:identifier": "qou-qx5g",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks n–z"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gucy--conjecture-qou-canonical-action-unique-fix-the-sen.md"
+  },
+  "dcterms:description": "Tracks conj:qou-canonical-action-unique (folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action-unique.ts). The three summands need a joint normalisation (tr(D²) does not scale with ∫_A). Related: qou-nt08. Done when: uniqueness is stated precisely and proved in Lean, or refuted."
+}

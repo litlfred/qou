@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-dirac-operator-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-dirac-operator-remark",
+  "kind": "remark",
+  "title": "Limits of the categorical Dirac operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+  "cites": [
+    "references/frohlich-grandjean-recknagel1998"
+  ],
+  "tags": [
+    "dirac",
+    "connection",
+    "q-deformed"
+  ],
+  "text": "categorical-dirac-operator-remark.md",
+  "provenance": "authored"
+}

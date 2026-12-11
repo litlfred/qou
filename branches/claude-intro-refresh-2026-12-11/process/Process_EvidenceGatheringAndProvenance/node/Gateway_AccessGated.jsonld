@@ -1,0 +1,33 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Gateway_AccessGated.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Gateway_AccessGated",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Source gated / needs user PDF?",
+      "nodeKind": "exclusive",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
+      "inLane": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_3"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_DirectIngest",
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_AskOwnerUpload"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

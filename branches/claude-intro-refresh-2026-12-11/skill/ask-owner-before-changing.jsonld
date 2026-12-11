@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/ask-owner-before-changing.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/ask-owner-before-changing",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "ask-owner-before-changing",
+      "title": "Ask the owner before changing things",
+      "description": "\"Owner directive 2026-09-07 that overrides every standing excise, sweep, drain or migrate authorisation: ask before changing content, except for the two narrow exemptions (precision increases and corpus-derived fixes).\"",
+      "instructionsPath": "skills/local/ask-owner-before-changing.md",
+      "instructionLines": 88,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

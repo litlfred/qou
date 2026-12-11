@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/groebner-basis.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/groebner-basis",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "groebner-basis",
+      "title": "Gröbner Basis Skill",
+      "description": "Compute Gröbner bases for non-commutative algebras (Hecke, braid group, TL category) using Singular letterplace or Python hecke_division.py. Reduce nuclear braid words, compute Markov traces, extract Q-values.",
+      "instructionsPath": "skills/local/groebner-basis.md",
+      "instructionLines": 116,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

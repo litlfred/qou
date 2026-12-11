@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vaxh",
+  "dcterms:title": "Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:06:06Z",
+  "dcterms:modified": "2026-12-11T05:06:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vaxh--formalise-jimbo-wenzl-tensor-tower-decomposition-in-lean.md"
+  },
+  "dcterms:description": "prop:knot-eigenbasis-complete (folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.ts) is provedIn jimbo1986 (q-Schur–Weyl duality) and wenzl1988 (semisimplicity and seminormal basis of H_n(q) at generic q). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". The Lean today proves only n = 2 (QOU.Braiding.two_strand_decomposition, over ℝ).\n\n## Done when\n\nA ring-first Lean theorem: for q not a root of unity, H_n(q) is semisimple and V^{⊗n} ≅ ⊕_{ℓ(λ)≤2} V_λ ⊗ S_λ as SU_q(2) × H_n(q)-modules; lean.ref repointed."
+}

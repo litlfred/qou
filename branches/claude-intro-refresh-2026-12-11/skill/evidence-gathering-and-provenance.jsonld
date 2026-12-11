@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/evidence-gathering-and-provenance.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/evidence-gathering-and-provenance",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "evidence-gathering-and-provenance",
+      "title": "Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance",
+      "description": "Mandatory evidence-gathering, multi-database literature/data retrieval, Knowledge Graph ingestion, relevancy assessment, and authoring provenance workflow for QOU research and authoring agents (owner directive 2026-11-28). Use whenever researching an open mathematical or physical topic, surveying prior art, or authoring/updating content blocks grounded in external papers or reference datasets.",
+      "instructionsPath": "skills/local/evidence-gathering-and-provenance.md",
+      "instructionLines": 102,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

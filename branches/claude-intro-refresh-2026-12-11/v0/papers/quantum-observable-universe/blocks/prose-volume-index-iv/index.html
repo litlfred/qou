@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:volume-index-iv</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-volume-index-iv",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:volume-index-iv",
+  "kind": "prose",
+  "title": "Volume IV: Particles and Couplings",
+  "tags": [
+    "notation",
+    "index",
+    "generated",
+    "meqou-volume"
+  ],
+  "text": "volume-index-iv.md",
+  "meta": {
+    "indexType": "volume",
+    "volume": "IV"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-volume-index-iv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:volume-index-iv</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-volume-index-iv</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:volume-index-iv">en/quantum-observable-universe/#prose:volume-index-iv</a>.</p>
+<section class="fa-node-text">
+<p><strong>Volume IV: Particles and Couplings.</strong></p>
+<!-- Generated by scripts/gen-volume-indices.ts. Do not edit by hand; re-run the script. -->
+<p>This volume covers <a href="../../../../../en/quantum-observable-universe/#chap:knots-particles-confinement">Knots, Particles, and Confinement</a>, <a href="../../../../../en/quantum-observable-universe/#chap:eightfold-way">The Eightfold Way and Flavor Structure</a>, <a href="../../../../../en/quantum-observable-universe/#chap:mass-theory">Mass Analysis</a>, <a href="../../../../../en/quantum-observable-universe/#chap:predicted-spectra">Predicted Particle Spectra</a>, <a href="../../../../../en/quantum-observable-universe/#chap:observations">Physical Observations</a>, <a href="../../../../../en/quantum-observable-universe/#app:standard-model">Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</a>. It has 111 definitions and 2 notation blocks. The <a href="../../../../../en/quantum-observable-universe/#sec:glossary-monoidal">glossary</a> and the <a href="../../../../../en/quantum-observable-universe/#sec:definition-index">index of definitions</a> cover the whole paper.</p>
+<h4>Definitions</h4>
+<table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>Title</th>
+<th>Chapter</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:qz-bicompletion">def:qz-bicompletion</a></td>
+<td><code class="language-math math-inline">(q, z)</code>-bicompletion <code class="language-math math-inline">\widehat{\mathbb{Z}[q^{\pm 1}, z]}_{q,z}</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QzBicompletion/QOU.HabiroRing.QZBicompletionElement"><code>QOU.HabiroRing.QZBicompletionElement</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:Q-value-transition">def:Q-value-transition</a></td>
+<td><code class="language-math math-inline">\mathcal{Q}_q</code>-Value as Categorical Action Difference</td>
+<td>Predicted Particle Spectra</td>
+<td><code>QOU.MassTheory.Archimedean.QqValue.value</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:tau-decay-q-value">def:tau-decay-q-value</a></td>
+<td><code class="language-math math-inline">\mathcal{Q}_q</code>-value of <code class="language-math math-inline">\tau</code> decay, with <code class="language-math math-inline">W^{*}</code> as a virtual subword</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.TauDecayQValue/QOU.TauDecay.qValue"><code>QOU.TauDecay.qValue</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:double-slit-q-phase">def:double-slit-q-phase</a></td>
+<td><code class="language-math math-inline">q</code>-deformed path phase</td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.DoubleSlitQPhase/QOU.Experimental.double_slit_q_phase"><code>QOU.Experimental.double_slit_q_phase</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:delta-q-decoration">def:delta-q-decoration</a></td>
+<td><code class="language-math math-inline">q</code>-dimension decoration <code class="language-math math-inline">\delta_q : H_n(q) \to R^{\|\mathrm{Par}(n)\|}</code> of the NF basis</td>
+<td>Mass Analysis</td>
+<td><code>QOU.QResolvent.delta_q</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:q-dimension-layer">def:q-dimension-layer</a></td>
+<td><code class="language-math math-inline">q</code>-dimension layer <code class="language-math math-inline">R^{\|\mathrm{Par}(n)\|}</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QDimensionLayer/QOU.BraidKnot.qDimensionLayer"><code>QOU.BraidKnot.qDimensionLayer</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:q-pochhammer-partial-product">def:q-pochhammer-partial-product</a></td>
+<td><code class="language-math math-inline">q</code>-Pochhammer partial product <code class="language-math math-inline">\Phi_n(x; q)</code></td>
+<td>Mass Analysis</td>
+<td><code>QPochhammer.partialProduct</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:z-habiro-ring">def:z-habiro-ring</a></td>
+<td><code class="language-math math-inline">z</code>-Habiro ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q^{\pm 1}][z]}_z</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ZHabiroRing/QOU.HabiroRing.ZHabiroElement"><code>QOU.HabiroRing.ZHabiroElement</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:alpha-particle">def:alpha-particle</a></td>
+<td>Alpha particle</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.alphaParticle"><code>QOU.StandardModel.Particles.alphaParticle</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:antineutrino-knot">def:antineutrino-knot</a></td>
+<td>Antineutrino as mirror unknot <code class="language-math math-inline">T_{1,0}^{\sigma}</code></td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.Antineutrino"><code>QOU.Archimedean.Antineutrino</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:antiparticle">def:antiparticle</a></td>
+<td>Antiparticle</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.antiparticleCP"><code>QOU.StandardModel.Particles.antiparticleCP</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">def:archimedean-realization-functor</a></td>
+<td>Archimedean realization functor <code class="language-math math-inline">\mathcal{R}_{\mathrm{top}}</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.MotivesArchimedean/QOU.BraidsKnots.ArchimedeanRealizationFunctor"><code>QOU.BraidsKnots.ArchimedeanRealizationFunctor</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:atom-knot">def:atom-knot</a></td>
+<td>Atom as a knot via Gröbner normal form</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AtomKnot/QOU.BraidKnot.AtomKnot"><code>QOU.BraidKnot.AtomKnot</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">def:atomic-braid</a></td>
+<td>Atomic braid <code class="language-math math-inline">H_{A+Z}(q)</code></td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.AtomicBraid/NeutralAtom"><code>NeutralAtom</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:beta-decay-skein">def:beta-decay-skein</a></td>
+<td>Beta decay as a Skein crossing change on the Gröbner normal form</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.BetaDecaySkein/QOU.Archimedean.BetaDecaySkein"><code>QOU.Archimedean.BetaDecaySkein</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">def:borromean-baryon</a></td>
+<td>Borromean baryon</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BorromeanQuark/QOU.Archimedean.BorromeanBaryon"><code>QOU.Archimedean.BorromeanBaryon</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:breit-wheeler-pair-production">def:breit-wheeler-pair-production</a></td>
+<td>Breit--Wheeler pair production (categorical)</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BreitWheelerPairProduction"><code>QOU.MassTheory.BreitWheelerPairProduction</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:canonical-braid-interface-composition">def:canonical-braid-interface-composition</a></td>
+<td>Canonical-braid interface composition <code class="language-math math-inline">(n_{pp}, n_{pn}, n_{nn})</code> for atom <code class="language-math math-inline">(Z, N)</code> in pppnnn ordering</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.InterfaceComposition"><code>QOU.BraidsAndKnots.InterfaceComposition</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:lepton-number-categorical">def:lepton-number-categorical</a></td>
+<td>Categorical Lepton Number</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.LeptonNumberCategorical/QOU.Archimedean.LeptonNumber"><code>QOU.Archimedean.LeptonNumber</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:categorical-transfer-matrix">def:categorical-transfer-matrix</a></td>
+<td>Categorical transfer matrix</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalTransferMatrix/QOU.CategoricalTransferMatrix"><code>QOU.CategoricalTransferMatrix</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:cemetery-group">def:cemetery-group</a></td>
+<td>Cemetery group (subcategory annihilated by <code class="language-math math-inline">\tau</code>)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CemeteryGroup/QOU.BraidKnot.CemeteryGroup"><code>QOU.BraidKnot.CemeteryGroup</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:chebyshev-torus-coefficients">def:chebyshev-torus-coefficients</a></td>
+<td>Chebyshev crossing coefficients of <code class="language-math math-inline">T_{2,n}</code></td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.ChebyshevTorusCoefficients/QOU.Archimedean.chebyshevTorusCoefficients"><code>QOU.Archimedean.chebyshevTorusCoefficients</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:cs-gram-determinant-ratio">def:cs-gram-determinant-ratio</a></td>
+<td>Chern--Simons Gram-determinant ratio <code class="language-math math-inline">\kappa</code></td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.CsGramDeterminantRatio/QOU.Archimedean.csGramDetRatio"><code>QOU.Archimedean.csGramDetRatio</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:collision-transition">def:collision-transition</a></td>
+<td>Collision transition and collision gap</td>
+<td>Knots, Particles, and Confinement</td>
+<td><code>ToricConicOpt.CollisionBarrier.Allowed</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:confined-particle">def:confined-particle</a></td>
+<td>Confined particle</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinedParticle"><code>QOU.BraidsAndKnots.ConfinedParticle</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:confinement-level">def:confinement-level</a></td>
+<td>Confinement level via shadow-price filtration</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel"><code>QOU.BraidsAndKnots.ConfinementLevel</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:constituent-magnetic-moment">def:constituent-magnetic-moment</a></td>
+<td>Constituent magnetic moment of a three-strand state</td>
+<td>The Eightfold Way and Flavor Structure</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.NucleonMagneticMoment/QOU.StandardModel.NucleonMagneticMoment.muP"><code>QOU.StandardModel.NucleonMagneticMoment.muP</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:coulomb-charge">def:coulomb-charge</a></td>
+<td>Coulomb charge of a knot composite</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CoulombCharge/QOU.Braiding.CoulombCharge"><code>QOU.Braiding.CoulombCharge</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">def:crossing-energy</a></td>
+<td>Crossing energy of a knot composite</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CrossingEnergy/QOU.Braiding.CrossingEnergy"><code>QOU.Braiding.CrossingEnergy</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:cyclotomic-principal-part">def:cyclotomic-principal-part</a></td>
+<td>Cyclotomic principal parts of a rational function</td>
+<td>Mass Analysis</td>
+<td><code>QOU.CyclotomicPrincipalPart</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:degree-two-baryon-weight">def:degree-two-baryon-weight</a></td>
+<td>Degree-2 weight <code class="language-math math-inline">\beta_2 = -2[3]_q</code> from baryon quantum number</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.DegreeTwoBaryonWeight/QOU.BaryonWeight.beta2_approx"><code>QOU.BaryonWeight.beta2_approx</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:derived-atom">def:derived-atom</a></td>
+<td>Derived atom <code class="language-math math-inline">\mathcal{A}(Z, N)</code> from pair production</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.DerivedAtom"><code>QOU.Confinement.DerivedAtom</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:derived-mass-formula-light-isotopes">def:derived-mass-formula-light-isotopes</a></td>
+<td>Derived-only mass formula for the light isotopes</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.DerivedMassFormulaLightIsotopes/QOU.WedderburnMass.derivedLightIsotopeFormula"><code>QOU.WedderburnMass.derivedLightIsotopeFormula</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:deuteron">def:deuteron</a></td>
+<td>Deuteron</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.deuteron"><code>QOU.StandardModel.Particles.deuteron</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:down-quark">def:down-quark</a></td>
+<td>Down quark</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.DownQuark"><code>QOU.Archimedean.DownQuark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:dressed-particle">def:dressed-particle</a></td>
+<td>Dressed particle via shell-attachment morphism</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.DressedParticle"><code>QOU.BraidsAndKnots.DressedParticle</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hadron-q-self-correction">def:hadron-q-self-correction</a></td>
+<td>Effective aether parameter: hadron self-deformation of <code class="language-math math-inline">q</code></td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.HadronQSelfCorrection/QOU.Archimedean.hadron_q_self_correction"><code>QOU.Archimedean.hadron_q_self_correction</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:electron-knot">def:electron-knot</a></td>
+<td>Electron</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.Electron"><code>QOU.Archimedean.Electron</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:equivariant-polarised-hodge-datum">def:equivariant-polarised-hodge-datum</a></td>
+<td>Equivariant polarised weight-one Hodge datum on two copies of the standard representation</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.HodgeTheory.EquivariantPolarisedPlane/HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum"><code>HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hadron-fibre-embedding">def:hadron-fibre-embedding</a></td>
+<td>Fibre-compatible hadron embedding</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.HadronFibreEmbedding/QOU.HadronFibreEmbedding"><code>QOU.HadronFibreEmbedding</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:lp-duality-hypothesis-class">def:lp-duality-hypothesis-class</a></td>
+<td>Finite LP strong-duality and complementary-slackness hypothesis class</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ToricConicOpt.LpDualityHypothesisClass/QOU.BraidKnot.HasFiniteLPDuality"><code>QOU.BraidKnot.HasFiniteLPDuality</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:flavor-dressing-functor">def:flavor-dressing-functor</a></td>
+<td>Flavor dressing functor</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.FlavorDressingFunctor"><code>QOU.EightfoldWay.FlavorDressingFunctor</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">def:flavoured-quantum-observable-universe</a></td>
+<td>Flavoured quantum observable universe</td>
+<td>The Eightfold Way and Flavor Structure</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.FlavouredQuantumObservableUniverse/QOU.FlavouredQuantumObservableUniverse"><code>QOU.FlavouredQuantumObservableUniverse</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:fusion-process">def:fusion-process</a></td>
+<td>Fusion process</td>
+<td>Knots, Particles, and Confinement</td>
+<td><code>QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:lepton-meson-torus-knot-dictionary">def:lepton-meson-torus-knot-dictionary</a></td>
+<td>Generation dictionary: leptons vs mesons at <code class="language-math math-inline">H_3</code></td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LeptonMesonTorusKnotDictionary/QOU.ParticleInteractions.lepton_meson_crossing_match"><code>QOU.ParticleInteractions.lepton_meson_crossing_match</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:gluon">def:gluon</a></td>
+<td>Gluon</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Gluon/QOU.StandardModel.Particles.IsGluon"><code>QOU.StandardModel.Particles.IsGluon</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:graviton">def:graviton</a></td>
+<td>Graviton (conjectural)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Graviton/QOU.StandardModel.Particles.IsGraviton"><code>QOU.StandardModel.Particles.IsGraviton</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hadron">def:hadron</a></td>
+<td>Hadron (stable knot composite)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.HadronDisplay/QOU.Hadron"><code>QOU.Hadron</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hadron-half-life">def:hadron-half-life</a></td>
+<td>Hadron half-life from the <code class="language-math math-inline">q</code>-deformed transition amplitude</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.HadronHalfLife/QOU.Archimedean.hadron_half_life"><code>QOU.Archimedean.hadron_half_life</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hecke-mass-element">def:hecke-mass-element</a></td>
+<td>Hecke mass element</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeMassElement/QOU.Braiding.HeckeMassElement"><code>QOU.Braiding.HeckeMassElement</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:helion">def:helion</a></td>
+<td>Helion</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.helion"><code>QOU.StandardModel.Particles.helion</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:higgs-boson">def:higgs-boson</a></td>
+<td>Higgs boson</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsBosonWord"><code>QOU.StandardModel.Particles.higgsBosonWord</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hopf-diquark">def:hopf-diquark</a></td>
+<td>Hopf diquark</td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.HopfDiquark/QOU.Archimedean.HopfDiquark"><code>QOU.Archimedean.HopfDiquark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:inter-shell-operator">def:inter-shell-operator</a></td>
+<td>Inter-shell torus-knot operator <code class="language-math math-inline">\Phi_{\mathrm{shell}}^{(\ell)}</code></td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.InterShellOperator/QOU.Archimedean.InterShellOperator"><code>QOU.Archimedean.InterShellOperator</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:interaction-sector-taxonomy">def:interaction-sector-taxonomy</a></td>
+<td>Interaction-sector taxonomy</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.PairReadoutTensorReduction/QOU.QBeta.PairReadoutTensorReduction.Sector"><code>QOU.QBeta.PairReadoutTensorReduction.Sector</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:isotope-knot">def:isotope-knot</a></td>
+<td>Isotope as a knot variant of fixed proton block</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.IsotopeKnot"><code>QOU.BraidsAndKnots.IsotopeKnot</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:kaon">def:kaon</a></td>
+<td>Kaon</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.kaonPlus"><code>QOU.StandardModel.Particles.kaonPlus</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:hq-bi-filtration">def:hq-bi-filtration</a></td>
+<td>Knot-indexed bi-filtration <code class="language-math math-inline">\mathcal{H}_q^{(n, K)}</code> on the aether convolution algebra</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.HqBiFiltration.BiFiltration"><code>QOU.BringsSurface.HqBiFiltration.BiFiltration</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:knot-particle-generation">def:knot-particle-generation</a></td>
+<td>Knot-particle generation from <code class="language-math math-inline">T_{m,n}</code> torus knot generators</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.KnotParticleGeneration"><code>QOU.LiftingDescent.KnotParticleGeneration</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:lepton">def:lepton</a></td>
+<td>Lepton</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.Lepton"><code>QOU.StandardModel.Particles.Lepton</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:localized-hadron">def:localized-hadron</a></td>
+<td>Localized hadron</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LocalizedHadron/QOU.LocalizedHadron"><code>QOU.LocalizedHadron</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:markov-axiom-recursive-ascent">def:markov-axiom-recursive-ascent</a></td>
+<td>Markov-axiom recursive ascent for atomic <code class="language-math math-inline">\mathrm{tr}_M</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovPeel/QOU.Interactions.markov_peel"><code>QOU.Interactions.markov_peel</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">def:categorical-meson</a></td>
+<td>Meson (categorical)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CategoricalMeson/QOU.Torsion.CategoricalMeson"><code>QOU.Torsion.CategoricalMeson</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:neutron-proton-mass-splitting">def:neutron-proton-mass-splitting</a></td>
+<td>Model neutron--proton mass splitting from the quark crossing change</td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.NeutronProtonMassSplitting/QOU.NeutronProtonSplitting.massSplitting"><code>QOU.NeutronProtonSplitting.massSplitting</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:motivic-mass-measure">def:motivic-mass-measure</a></td>
+<td>Motivic mass measure <code class="language-math math-inline">\mu</code> on the brane arc space</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.MotivesArchimedean/QOU.BraidsKnots.MotivicMassMeasure"><code>QOU.BraidsKnots.MotivicMassMeasure</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:muon">def:muon</a></td>
+<td>Muon</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.muonWord"><code>QOU.StandardModel.Particles.muonWord</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:neutrino-knot">def:neutrino-knot</a></td>
+<td>Neutrino</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.Neutrino"><code>QOU.Archimedean.Neutrino</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:categorical-neutron">def:categorical-neutron</a></td>
+<td>Neutron (categorical)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><code>QOU.LiftingDescent.Torsion.CategoricalNeutron</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:nucleon-hecke-element">def:nucleon-hecke-element</a></td>
+<td>Nucleon Hecke element</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.NucleonHeckeElement/NucleonHeckeElement"><code>NucleonHeckeElement</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:strand-twist-datum">def:strand-twist-datum</a></td>
+<td>Per-strand framing (twist) datum</td>
+<td>Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixStandardModel.StrandTwistDatum/QOU.StandardModel.TwistDatum"><code>QOU.StandardModel.TwistDatum</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:photon-pair-transfer">def:photon-pair-transfer</a></td>
+<td>Photon-pair coefficient triple and transfer matrix</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PhotonPairPolygon/QOU.Confinement.PhotonPairPolygon.photonTransfer"><code>QOU.Confinement.PhotonPairPolygon.photonTransfer</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:pion">def:pion</a></td>
+<td>Pion</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.pionPlus"><code>QOU.StandardModel.Particles.pionPlus</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:positron-knot">def:positron-knot</a></td>
+<td>Positron</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.Positron"><code>QOU.Archimedean.Positron</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">def:categorical-proton</a></td>
+<td>Proton (categorical)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><code>QOU.LiftingDescent.Torsion.CategoricalProton</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:quantum-dilogarithm-disambiguation">def:quantum-dilogarithm-disambiguation</a></td>
+<td>Quantum dilogarithm disambiguation</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.BraidKnot.QuantumDilogarithm"><code>QCalculus.BraidKnot.QuantumDilogarithm</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:quantum-dilogarithm-volume">def:quantum-dilogarithm-volume</a></td>
+<td>Quantum dilogarithm volume of the Markov trace</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.QuantumDilogarithmVolume/QOU.Archimedean.quantumDilogarithmVolume"><code>QOU.Archimedean.quantumDilogarithmVolume</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:quark">def:quark</a></td>
+<td>Quark</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.Quark"><code>QOU.StandardModel.Particles.Quark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:quark-antiquark-production">def:quark-antiquark-production</a></td>
+<td>Quark--antiquark production from pair creation</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.QuarkAntiquarkProduction"><code>QOU.MassTheory.QuarkAntiquarkProduction</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:borromean-quark">def:borromean-quark</a></td>
+<td>Quarks as Borromean-linked unknots in the exceptional divisor</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.neutron_qvalue_symbolic/QOU.ParticleInteractions.BorromeanQuark"><code>QOU.ParticleInteractions.BorromeanQuark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:gs-quotient-ideals-I8-I9">def:gs-quotient-ideals-I8-I9</a></td>
+<td>Quotient ideals <code class="language-math math-inline">I_8</code> (adjacency correlation) and <code class="language-math math-inline">I_9</code> (closed-shell chain collapse)</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.GsQuotientIdealsI8I9/QOU.OptimalNF.GSQuotientIdealsI8I9"><code>QOU.OptimalNF.GSQuotientIdealsI8I9</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:schwinger-measure-unit">def:schwinger-measure-unit</a></td>
+<td>Schwinger proper-time measure and its unit <code class="language-math math-inline">\varsigma</code></td>
+<td>Predicted Particle Spectra</td>
+<td><code>QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:nucleon-elements-gamma-gamma-base">def:nucleon-elements-gamma-gamma-base</a></td>
+<td>Selection: the nucleon elements of the β-decay functional are the two-photon base <code class="language-math math-inline">V^3</code></td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.BetaDecayConjectureAudit/QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def"><code>QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:six-term-mass-expression">def:six-term-mass-expression</a></td>
+<td>Six-term mass expression</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.six_term_mass_formula_complete"><code>BraidKnotOctonion.six_term_mass_formula_complete</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:spin-involution">def:spin-involution</a></td>
+<td>Spin involution on a Frobenius <code class="language-math math-inline">*</code>-algebra</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.SpinInvolution/QOU.BraidKnot.SpinInvolution"><code>QOU.BraidKnot.SpinInvolution</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:stable-atom">def:stable-atom</a></td>
+<td>Stable atom (Frobenius positivity of the normal form)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.StableAtom/QOU.BraidKnot.StableAtom"><code>QOU.BraidKnot.StableAtom</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:stable-nucleus">def:stable-nucleus</a></td>
+<td>Stable nucleus (Skein energy minimum)</td>
+<td>Predicted Particle Spectra</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.StableNucleus/QOU.Torsion.StableNucleus"><code>QOU.Torsion.StableNucleus</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:staircase-partition">def:staircase-partition</a></td>
+<td>Staircase partition <code class="language-math math-inline">\rho_k = (k, k-1, \ldots, 1)</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.Staircase/QOU.Hecke.staircasePartition"><code>QOU.Hecke.staircasePartition</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:strange-quark">def:strange-quark</a></td>
+<td>Strange quark</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.strangeQuark"><code>QOU.StandardModel.Particles.strangeQuark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:weak-symmetric-normalization">def:weak-symmetric-normalization</a></td>
+<td>Symmetric-channel polynomial <code class="language-math math-inline">\mathcal{N}_{\rm sym}(q)</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WeakSymmetricNormalization/QOU.BraidsAndKnots.weak_symmetric_normalization"><code>QOU.BraidsAndKnots.weak_symmetric_normalization</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:tau-lepton">def:tau-lepton</a></td>
+<td>Tau lepton</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.tauWord"><code>QOU.StandardModel.Particles.tauWord</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:confinement-category">def:confinement-category</a></td>
+<td>The confinement category <code class="language-math math-inline">\mathbf{Conf}</code></td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementCategory"><code>QOU.BraidsAndKnots.ConfinementCategory</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:magic-shell-coupling-kappa">def:magic-shell-coupling-kappa</a></td>
+<td>The expression <code class="language-math math-inline">\kappa_{\mathrm{closed}} = -E_0 \log(1/h) / [3]_q!</code></td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.MagicShellCouplingKappa"><code>QOU.BraidsAndKnots.MagicShellCouplingKappa</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:mtower-slot-ratio">def:mtower-slot-ratio</a></td>
+<td>The Markov-tower slot ratios <code class="language-math math-inline">R_k</code> and the pairing fidelity <code class="language-math math-inline">Z</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MTower.Links12/QOU.MTowerF3e.MarkovTower.ratio"><code>QOU.MTowerF3e.MarkovTower.ratio</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:mass-tower-su-q2-valued">def:mass-tower-su-q2-valued</a></td>
+<td>The mass tower as an element of <code class="language-math math-inline">K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MTower.SuqStates/QOU.MTower.SuqStates.massK0"><code>QOU.MTower.SuqStates.massK0</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:mass-tower-colour-fidelity">def:mass-tower-colour-fidelity</a></td>
+<td>The mass tower in the colour--fidelity chart</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.ColourFidelityReal/QOU.MTower.ColourFidelity.towerMassS"><code>QOU.MTower.ColourFidelity.towerMassS</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:octonion-algebra">def:octonion-algebra</a></td>
+<td>The octonion algebra <code class="language-math math-inline">\mathbb{O}</code></td>
+<td>The Eightfold Way and Flavor Structure</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.OctonionDerivations/QOU.MathlibExt.OctonionDerivations.octMul"><code>QOU.MathlibExt.OctonionDerivations.octMul</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:q-normal">def:q-normal</a></td>
+<td>The q-normal of the photon vertex</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PhotonPairPolygon/QOU.Confinement.PhotonPairPolygon.qNormal"><code>QOU.Confinement.PhotonPairPolygon.qNormal</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:linking-operations">def:linking-operations</a></td>
+<td>The two geometric linking operations</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LinkingOperations/QOU.Torsion.LinkingOperation"><code>QOU.Torsion.LinkingOperation</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:decay-functional-weight-trace">def:decay-functional-weight-trace</a></td>
+<td>The β-decay functional</td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.BetaDecayConjectureAudit/QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"><code>QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">def:three-calibration-discipline</a></td>
+<td>Three-calibration discipline (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_\mu/m_e</code>, <code class="language-math math-inline">m_\pi</code>) and the calibrated aether parameter <code class="language-math math-inline">q_0</code></td>
+<td>Physical Observations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.ThreeCalibrationDiscipline/QOU.Observations.CalibrationTriple"><code>QOU.Observations.CalibrationTriple</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:torus-knot-top-channel-decoration">def:torus-knot-top-channel-decoration</a></td>
+<td>Top-channel decoration <code class="language-math math-inline">\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}</code> of a torus knot</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.TorusKnotTopChannelDecoration/QOU.TorusKnotTopChannel.topChannelDecoration"><code>QOU.TorusKnotTopChannel.topChannelDecoration</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">def:transfer-matrix-operator</a></td>
+<td>Transfer Matrix Operator for Nuclear Braid Interactions</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.TransferMatrixOperator"><code>QOU.MassTheory.TransferMatrixOperator</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:triton">def:triton</a></td>
+<td>Triton</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.triton"><code>QOU.StandardModel.Particles.triton</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:two-row-projection">def:two-row-projection</a></td>
+<td>Two-row projection <code class="language-math math-inline">\pi_{\mathrm{2-row}}</code> onto the two-row Wedderburn subalgebra</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.TwoRowStratum/QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection"><code>QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:two-row-stratum">def:two-row-stratum</a></td>
+<td>Two-row Wedderburn stratum <code class="language-math math-inline">\Lambda^2(n) := \{\lambda \vdash n : \ell(\lambda) \le 2\}</code></td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.TwoRowStratum/QOU.BraidKnot.TwoRowStratum.TwoRowStratum"><code>QOU.BraidKnot.TwoRowStratum.TwoRowStratum</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:typed-crossing-operator">def:typed-crossing-operator</a></td>
+<td>Typed crossing operator</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.TypedCrossingOperator/TypedCrossingOperator"><code>TypedCrossingOperator</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:unstable-atom">def:unstable-atom</a></td>
+<td>Unstable atom (failure of normal-form positivity)</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.UnstableAtom/QOU.BraidKnot.UnstableAtom"><code>QOU.BraidKnot.UnstableAtom</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:up-quark">def:up-quark</a></td>
+<td>Up quark</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.UpQuark"><code>QOU.Archimedean.UpQuark</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:w-boson">def:w-boson</a></td>
+<td>W boson</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.wBosonWord"><code>QOU.StandardModel.Particles.wBosonWord</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:wenzl-A-operator">def:wenzl-A-operator</a></td>
+<td>Wenzl A-operator <code class="language-math math-inline">A^\lambda_{\mu\nu}(I)</code>: the <code class="language-math math-inline">(\mu, \nu)</code>-block of an interface generator</td>
+<td>Mass Analysis</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator"><code>QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:z-boson">def:z-boson</a></td>
+<td>Z boson</td>
+<td>Knots, Particles, and Confinement</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.zBosonWord"><code>QOU.StandardModel.Particles.zBosonWord</code></a></td>
+</tr>
+</tbody>
+</table>
+<h4>Notation</h4>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Where</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:jet-prefix-gb-filtration-evidence">rem:jet-prefix-gb-filtration-evidence</a></td>
+<td>Mass Analysis</td>
+</tr>
+<tr>
+<td>Topological knot formulas for fundamental and composite particles</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:knot-formula-table">rem:knot-formula-table</a></td>
+<td>Predicted Particle Spectra</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/volume-index-iv.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/volume-index-iv.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:volume-index-iv</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Volume IV: Particles and Couplings</dd>
+<dt>tags</dt><dd><ul><li>notation</li><li>index</li><li>generated</li><li>meqou-volume</li></ul></dd>
+<dt>text</dt><dd>volume-index-iv.md</dd>
+<dt>meta</dt><dd><code>{&quot;indexType&quot;:&quot;volume&quot;,&quot;volume&quot;:&quot;IV&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bnge",
+  "dcterms:title": "E5c-1: rising uniform deviation — |h·S(k) − F(kh)| ≤ E₁(N) for (k+1)π/N ≤ π/2 (E4e-i + F-bridge + cell bound)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:34:18Z",
+  "dcterms:modified": "2026-07-25T20:40:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bnge--e5c-1-rising-uniform-deviation-hsk-fkh-en-for-k1%CF%80.md"
+  },
+  "dcterms:description": ""
+}

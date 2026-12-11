@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g1f4",
+  "dcterms:title": "check-sidecars canonical-mass guard fires on binding_hbarq_rung_forward_test.py (pre-existing on main)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T19:53:43Z",
+  "dcterms:modified": "2026-08-23T21:56:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g1f4--check-sidecars-canonical-mass-guard-fires-on-bindi.md"
+  },
+  "dcterms:description": "scripts/check-sidecars.sh reports:\n\n    canonical-mass status guard: 1 possible deprecated m_p-status citation(s):\n      computations/binding_hbarq_rung_forward_test.py:30:\n        mass:  m_p/(m_e*Vol(B_3)) = rho_p/hbar_q^2  ~= 258\n               (rho_p = linking_weight ~= 2.53, O(1))\n\nPRE-EXISTING, NOT MINE. `git diff origin/main...HEAD` for that file is empty;\nit landed in 137e6161d8 \"probe(binding): hbar_q-rung forward test -- re-scopes\nLane 2\". Recorded rather than fixed because it is out of scope for the branch\nthat found it (frakv-fibre-workplan) and the right disposition is a judgement\ncall, not a mechanical edit.\n\nTWO POSSIBLE DISPOSITIONS, and someone who knows the probe should pick:\n\n 1. ALLOWLIST. The line is arguably a legitimate deprecation mention -- it\n    writes m_p/(m_e*Vol(B_3)) explicitly as the Vol(B_3)*rho FORM, which is\n    exactly the deprecated shape the guard exists to catch, and the probe's\n    point is to re-scope Lane 2 rather than to assert a live m_p. If so, add\n    the substring to ALLOWLIST_SUBSTR in check-sidecars.sh.\n 2. RE-WORD. If the line reads as a live status claim rather than a named\n    deprecated form, route it through the canonical_mass facade or mark it\n    historical.\n\nWHY IT MATTERS EITHER WAY: while it fires, check-sidecars.sh exits with\n\"action needed\" on EVERY branch that touches anything, so every agent running\nthe documented pre-commit preflight sees a red they did not cause and must\nre-verify by hand that it is not theirs. I did exactly that today. A guard\nthat cries wolf on every run is the mechanism by which a real hit gets waved\nthrough."
+}

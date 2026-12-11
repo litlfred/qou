@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:strangelet-witten-stability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strangelet-witten-stability",
+  "kind": "remark",
+  "title": "Witten's strange matter hypothesis as a crossing-energy inequality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skein-generation",
+    "papers/quantum-observable-universe/blocks/rem-skein-generation-hadron-reading",
+    "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy",
+    "papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy",
+  "cites": [
+    "references/witten1984"
+  ],
+  "tags": [
+    "strangelet",
+    "witten",
+    "strange-quark-matter",
+    "stability",
+    "ground-state",
+    "genus"
+  ],
+  "text": "strangelet-witten-stability.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:strangelet-witten-stability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:strangelet-witten-stability">en/quantum-observable-universe/#rem:strangelet-witten-stability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Witten's strange matter hypothesis as a crossing-energy inequality.</strong> Witten <span class="cite" data-keys="witten1984">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/witten1984/">Witten 1984</a>]</span> conjectured that strange quark matter (SQM)—bulk matter with equal numbers of up, down, and strange quarks—is the absolute ground state of hadronic matter at zero pressure.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#prop:strangelet-crossing-energy">strangelet crossing energy</a> provides a translation of Witten's hypothesis.</p>
+<p><strong>Crossing-energy argument.</strong>
+The strangelet proposition and <a href="../../../../../en/quantum-observable-universe/#rem:strangelet-quark-charges">its model reading</a> yield three facts.</p>
+<ol>
+<li>Each baryon-number unit has writhe <code class="language-math math-inline">0</code>, so its Coulomb charge vanishes (<code class="language-math math-inline">Q = 0</code>).</li>
+<li>Its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a> is purely antisymmetric.</li>
+<li>In the model reading, its strong binding per baryon exceeds <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> matter by a factor of <code class="language-math math-inline">4/3</code>.</li>
+</ol>
+<p>Replacing down quarks (lepton partner <code class="language-math math-inline">T_{2,3}^{\sigma}</code>, <code class="language-math math-inline">3</code> negative crossings) with strange quarks (lepton partner <code class="language-math math-inline">T_{2,5}^{\sigma}</code>, <code class="language-math math-inline">5</code> negative crossings) grants each baryon <code class="language-math math-inline">2q^{-1}</code> additional strong binding. At <code class="language-math math-inline">q = q_0</code>, this gives <code class="language-math math-inline">1.802</code> Skein units per baryon.</p>
+<p><strong>Jones polynomial obstruction.</strong>
+If crossing energy dominated, strange matter would be the ground state. However, all torus knots have zero hyperbolic volume. The mass of a baryon derives entirely from the Borromean linking, not the constituent knots (<a href="../../../../../en/quantum-observable-universe/#rem:building-block-knots">building block knots</a>). The strange quark is heavier because of its Jones polynomial.</p>
+<p>The skein resolution (<a href="../../../../../en/quantum-observable-universe/#prop:skein-generation">skein generation</a>), read through fundamental knots and the Hopf link (<a href="../../../../../en/quantum-observable-universe/#rem:skein-generation-hadron-reading">hadron reading of skein generation</a>), writes each hadronic link in terms of unknots and Hopf links. These are weighted by coefficients dependent on the constituent Jones polynomials. At <code class="language-math math-inline">q = q_0</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Quark</th>
+<th>Lepton partner</th>
+<th>Jones polynomial</th>
+<th align="center"><code class="language-math math-inline">\lvert J(q_0)\rvert</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up <code class="language-math math-inline">\mathfrak{u}</code></td>
+<td><code class="language-math math-inline">T_{2,3}</code></td>
+<td><code class="language-math math-inline">-q^{-4} + q^{-3} + q^{-1}</code></td>
+<td align="center"><code class="language-math math-inline">0.973</code></td>
+</tr>
+<tr>
+<td>Down <code class="language-math math-inline">\mathfrak{d}</code></td>
+<td><code class="language-math math-inline">T_{2,3}^{\sigma}</code></td>
+<td><code class="language-math math-inline">-q^{4} + q^{3} + q</code></td>
+<td align="center"><code class="language-math math-inline">0.960</code></td>
+</tr>
+<tr>
+<td>Strange <code class="language-math math-inline">\mathfrak{s}</code></td>
+<td><code class="language-math math-inline">T_{2,5}^{\sigma}</code></td>
+<td><code class="language-math math-inline">-q^{10} + q^{9} - q^{8} + q^{7} + q^{5}</code></td>
+<td align="center"><code class="language-math math-inline">1.176</code></td>
+</tr>
+</tbody>
+</table>
+<p>The strange quark Jones polynomial evaluates <code class="language-math math-inline">22\%</code> higher than the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-down-quark">down quark</a> Jones polynomial. The Skein polynomial cost per strange quark (replacing <code class="language-math math-inline">\mathfrak{d} \to \mathfrak{s}</code>) is:</p>
+<pre><code class="language-math math-display">  \delta M_{\mathrm{Skein}}
+   \approx 
+  \frac{|J_{\mathfrak{s}}| - |J_{\mathfrak{d}}|}{|J_{\mathfrak{d}}|}
+   \times 
+  \frac{V_B}{\hbar_q^2}
+   \approx 
+  0.225 \times 749
+   \approx  168  \text{Skein units}.</code></pre>
+<p>The Skein polynomial cost exceeds the crossing-energy gain (<code class="language-math math-inline">1.80</code> Skein units) by a factor of <code class="language-math math-inline">93</code>. At zero pressure, strange matter is not the ground state.</p>
+<p><strong>Competition at finite density.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>SQM (uds)</th>
+<th>Ordinary (udd)</th>
+<th>Advantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong binding</td>
+<td><code class="language-math math-inline">8 q^{-1}</code></td>
+<td><code class="language-math math-inline">6 q^{-1}</code></td>
+<td>SQM by <code class="language-math math-inline">4/3</code></td>
+</tr>
+<tr>
+<td>Coulomb correction</td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">Q \cdot (q - q^{-1})</code></td>
+<td>SQM (no EM drag)</td>
+</tr>
+<tr>
+<td>Jones polynomial cost</td>
+<td><code class="language-math math-inline">\lvert J_{\mathfrak{s}}\rvert = 1.176</code></td>
+<td><code class="language-math math-inline">\lvert J_{\mathfrak{d}}\rvert = 0.960</code></td>
+<td>Ordinary (<code class="language-math math-inline">22\%</code> lighter)</td>
+</tr>
+<tr>
+<td>Borromean volume</td>
+<td><code class="language-math math-inline">V_B = 7.328</code></td>
+<td><code class="language-math math-inline">V_B = 7.328</code></td>
+<td>Tie</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Neutron star cores.</strong>
+At finite baryon density <code class="language-math math-inline">\rho</code>, the Fermi energy <code class="language-math math-inline">E_F</code> adds energy per baryon. When <code class="language-math math-inline">E_F</code> exceeds <code class="language-math math-inline">\delta M_{\mathrm{Skein}} \approx 168</code> Skein units, strange quarks become accessible. Scaling by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> mass gives:</p>
+<pre><code class="language-math math-display">  E_F^{(\mathrm{threshold})}
+   \approx 
+  \frac{168}{749} \times 938  \mathrm{MeV}
+   \approx  210  \mathrm{MeV}.</code></pre>
+<p>This corresponds to <code class="language-math math-inline">\rho_{\mathrm{hyp}} \approx 2\text{--}3\rho_0</code>. Above this density:</p>
+<ol>
+<li>Strange baryons (<code class="language-math math-inline">\Lambda</code>, <code class="language-math math-inline">\Sigma</code>, <code class="language-math math-inline">\Xi</code>, <code class="language-math math-inline">\Omega</code>) appear.</li>
+<li>The <code class="language-math math-inline">4/3</code> crossing-energy advantage creates a positive feedback. This lowers the Fermi energy and admits more strange quarks.</li>
+<li>At <code class="language-math math-inline">\rho \gtrsim 5\rho_0</code>, the matter approaches equal <code class="language-math math-inline">(\mathfrak{u}, \mathfrak{d}, \mathfrak{s})</code> composition.</li>
+</ol>
+<p>The inner cores of massive neutron stars are strangelets. These are electromagnetically neutral, color-confined lumps of strange quark matter, stabilized by gravity and Fermi pressure.</p>
+<p><strong>Parameter space.</strong>
+Strangelets require hadrons (confinement) and accessible strange quarks. This limits <code class="language-math math-inline">q</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th><code class="language-math math-inline">q</code> range</th>
+<th align="left">Strangelets?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deconfined</td>
+<td><code class="language-math math-inline">q &#x3C; q_{\mathrm{gold}} \approx 0.382</code></td>
+<td align="left"><strong>No</strong></td>
+<td>No hadrons; elliptic fiber degenerate, <code class="language-math math-inline">S_5</code> broken, quarks free</td>
+</tr>
+<tr>
+<td>Sub-classical</td>
+<td><code class="language-math math-inline">q_{\mathrm{gold}} &#x3C; q &#x3C; 1</code></td>
+<td align="left"><strong>No</strong></td>
+<td>Hadrons exist, but <code class="language-math math-inline">\lvert J_{\mathfrak{s}}\rvert/\lvert J_{\mathfrak{d}}\rvert</code> diverges as <code class="language-math math-inline">q \to q_{\mathrm{gold}}</code></td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">Classical limit</a></td>
+<td><code class="language-math math-inline">q = 1</code></td>
+<td align="left"><strong>Trivial</strong></td>
+<td>All Jones polynomials evaluate to <code class="language-math math-inline">1</code>; no mass differences</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td><code class="language-math math-inline">q > 1</code> (observed: <code class="language-math math-inline">q_0</code>)</td>
+<td align="left"><strong>Yes, at high density</strong></td>
+<td>Jones polynomial cost finite; Fermi energy overcomes it at <code class="language-math math-inline">\rho \gtrsim 2\rho_0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Strangelets are a high-density phenomenon at the physical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>.</p>
+<p><strong>Strange force.</strong>
+Witten posited a "strange force" mediating attraction between strangelets. In QOU, this is the <code class="language-math math-inline">5</code>-crossing component of the strong channel. The cinquefoil braiding generates stronger <code class="language-math math-inline">R</code>-matrix binding than the trefoil. The "strange force" is the strong force evaluated at higher crossing number.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strangelet-witten-stability.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strangelet-witten-stability.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:strangelet-witten-stability</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Witten's strange matter hypothesis as a crossing-energy inequality</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-skein-generation</li><li>papers/quantum-observable-universe/blocks/rem-skein-generation-hadron-reading</li><li>papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy</li><li>papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy</dd>
+<dt>cites</dt><dd>references/witten1984</dd>
+<dt>tags</dt><dd><ul><li>strangelet</li><li>witten</li><li>strange-quark-matter</li><li>stability</li><li>ground-state</li><li>genus</li></ul></dd>
+<dt>text</dt><dd>strangelet-witten-stability.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

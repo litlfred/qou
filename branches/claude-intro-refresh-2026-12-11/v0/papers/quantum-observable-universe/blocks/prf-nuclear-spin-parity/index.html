@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nuclear-spin-parity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nuclear-spin-parity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nuclear-spin-parity",
+  "kind": "proof",
+  "title": "Proof of Nuclear spin is integral for even $A$ and half-integral for odd $A$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity"
+  ],
+  "text": "nuclear-spin-parity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-nuclear-spin-parity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nuclear-spin-parity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nuclear-spin-parity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nuclear-spin-parity">en/quantum-observable-universe/#prf:nuclear-spin-parity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Nuclear spin is integral for even <code class="language-math math-inline">A</code> and half-integral for odd <code class="language-math math-inline">A</code>.</strong> The reason is a counting of half-units. Each nucleon contributes spin <code class="language-math math-inline">\tfrac{1}{2}</code>, and coupling one more spin <code class="language-math math-inline">\tfrac{1}{2}</code> to a total <code class="language-math math-inline">J</code> gives <code class="language-math math-inline">J + \tfrac{1}{2}</code> or <code class="language-math math-inline">J - \tfrac{1}{2}</code>, so each added nucleon moves the total by one half-unit. After <code class="language-math math-inline">A</code> nucleons the total differs from <code class="language-math math-inline">0</code> by <code class="language-math math-inline">A</code> half-units up to whole units, so it is a whole number exactly when <code class="language-math math-inline">A</code> is even. The argument takes place in the representation theory of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>, for <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> (and classically at <code class="language-math math-inline">q = 1</code>), where finite-dimensional modules are semisimple and decompose by weight.</p>
+<p><strong>The input.</strong> The premise of the proposition is that each nucleon, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> <code class="language-math math-inline">\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})</code> or the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})</code>, carries the spin-<code class="language-math math-inline">\tfrac{1}{2}</code> representation <code class="language-math math-inline">V_{1/2}</code>. This assignment is an input: it is the nucleon's assignment as a fermion. The nuclear state space is then <code class="language-math math-inline">V_{1/2}^{\otimes A}</code>, and its total spin <code class="language-math math-inline">J</code> ranges over the summands <code class="language-math math-inline">V_J</code> that occur in it.</p>
+<p><strong>Weights.</strong> The module <code class="language-math math-inline">V_{1/2}</code> has the two weights <code class="language-math math-inline">+\tfrac{1}{2}</code> and <code class="language-math math-inline">-\tfrac{1}{2}</code>. A weight of the tensor product is a sum of one weight from each factor, so every weight of <code class="language-math math-inline">V_{1/2}^{\otimes A}</code> is a sum of <code class="language-math math-inline">A</code> terms <code class="language-math math-inline">\pm\tfrac{1}{2}</code>, which is congruent to <code class="language-math math-inline">A/2</code> modulo <code class="language-math math-inline">1</code>. Each summand <code class="language-math math-inline">V_J</code> has highest weight <code class="language-math math-inline">J</code>, which is one of these weights. Hence <code class="language-math math-inline">J \equiv A/2 \pmod 1</code> for every summand: <code class="language-math math-inline">J</code> is an integer when <code class="language-math math-inline">A</code> is even and a half-integer when <code class="language-math math-inline">A</code> is odd.</p>
+<p><strong>Both values occur.</strong> The highest weight <code class="language-math math-inline">A/2</code> occurs, so <code class="language-math math-inline">V_{A/2}</code> is a summand. Repeated use of the <code class="language-math math-inline">q</code>-Clebsch--Gordan rule <code class="language-math math-inline">V_{1/2} \otimes V_J \cong V_{J+1/2} \oplus V_{J-1/2}</code> (for <code class="language-math math-inline">J \geq \tfrac{1}{2}</code>) shows that the summands run from <code class="language-math math-inline">A/2</code> down to <code class="language-math math-inline">0</code> for even <code class="language-math math-inline">A</code> and down to <code class="language-math math-inline">\tfrac{1}{2}</code> for odd <code class="language-math math-inline">A</code>:</p>
+<pre><code class="language-math math-display">  V_{1/2}^{\otimes A} \cong \bigoplus_{J = J_{\min}}^{A/2} V_J^{\oplus m_J}.</code></pre>
+<p>So every allowed <code class="language-math math-inline">J</code> has the parity of <code class="language-math math-inline">A/2</code>, and the converse directions of the two equivalences hold too: an integral <code class="language-math math-inline">J</code> forces <code class="language-math math-inline">A</code> even, a half-integral <code class="language-math math-inline">J</code> forces <code class="language-math math-inline">A</code> odd.</p>
+<p><strong>Braiding does not change the parity.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_A</code> acts on <code class="language-math math-inline">V_{1/2}^{\otimes A}</code> through the <code class="language-math math-inline">R</code>-matrix by module endomorphisms. A module endomorphism maps each isotypic summand <code class="language-math math-inline">V_J^{\oplus m_J}</code> to itself, so no braid, and hence no choice of how the nucleons are linked, can move a state between integral and half-integral <code class="language-math math-inline">J</code>. The parity is fixed by the number of strands <code class="language-math math-inline">A</code> alone. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nuclear-spin-parity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Nuclear spin is integral for even $A$ and half-integral for odd $A$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity</dd>
+<dt>text</dt><dd>nuclear-spin-parity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

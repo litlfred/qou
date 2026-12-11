@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:aether-period-mass-resolvent</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-aether-period-mass-resolvent",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:aether-period-mass-resolvent",
+  "kind": "algorithm",
+  "title": "Archimedean Aether Period, Borromean Ratio, and Inhomogeneous Lepton-Resolvent Evaluation ($\\mathcal{L}_1$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-mass-identity-unique",
+    "papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form"
+  ],
+  "cites": [
+    "references/martelli2016",
+    "references/codata2022"
+  ],
+  "tags": [
+    "mba",
+    "substrate-period",
+    "borromean-ratio",
+    "lepton-resolvent",
+    "calibration-discipline"
+  ],
+  "leanRef": "qou:QOU.Observations.InhomogeneousLeptonLoopResolvent.tauFigureEight_closed_form",
+  "text": "substrate-period-mass-resolvent.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-aether-period-mass-resolvent/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:aether-period-mass-resolvent</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-aether-period-mass-resolvent</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:aether-period-mass-resolvent">en/quantum-observable-universe/#alg:aether-period-mass-resolvent</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Archimedean Aether Period, Borromean Ratio, and Inhomogeneous Lepton-Resolvent Evaluation (<code class="language-math math-inline">\mathcal{L}_1</code>).</strong> <strong>Prior-art reduction.</strong> Evaluation of the hyperbolic volume of the figure-eight complement <code class="language-math math-inline">S^3 \setminus 4_1</code> as two regular ideal tetrahedra via the Clausen dilogarithm <code class="language-math math-inline">\mathrm{Vol}(4_1) = 6\,\Lambda(\pi/3) = 2\,\mathrm{Cl}_2(\pi/3)</code> follows <strong>Bruno Martelli</strong> <span class="cite" data-keys="martelli2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/martelli2016/">Martelli 2016</a>, Thm. 13.1.3, Cor. 13.1.4]</span>, while empirical mass-ratio comparisons use CODATA-2022 (<strong>Peter J. Mohr</strong>, <strong>David B. Newell</strong>, <strong>Barry N. Taylor</strong>, and <strong>Eite Tiesinga</strong> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>) (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">Mass integrand</a>, <a href="../../../../../en/quantum-observable-universe/#prop:mass-identity-unique">Uniqueness of the mass identity</a>, <a href="../../../../../en/quantum-observable-universe/#conj:knot-mass-formula-unified">Unified mass formula</a>, <a href="../../../../../en/quantum-observable-universe/#prop:borromean-markov-trace-closed-form">Borromean Markov trace</a>).</p>
+<ul>
+<li><strong>Input:</strong> Physical calibration observables <code class="language-math math-inline">(m_e, \mathfrak{D}_\beta, m_\pi)</code> (<a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">Three-calibration discipline</a>), supplying the leptonic energy unit <code class="language-math math-inline">m_e</code>, the real <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> modulus <code class="language-math math-inline">q_0 > 1</code> (<code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1}</code>) pinned by <code class="language-math math-inline">\mathfrak{D}_\beta</code> via either the primary proton-to-electron ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> or the comparison muon-to-electron ratio <code class="language-math math-inline">m_\mu/m_e</code>, and the orthogonal <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> scale <code class="language-math math-inline">m_\pi</code>.</li>
+<li><strong>Output:</strong> Aether parameters <code class="language-math math-inline">(q_0^{(p)}, q_0^{(\mu)})</code>, dimensionless ratios <code class="language-math math-inline">m_\mu/m_e</code> and <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code>, inhomogeneous loop-resolvent shift between the two anchor arms, and intranucleon electromagnetic splitting contribution at 80 decimal places.</li>
+<li><strong>QOU delta (Borromean ratio root and inhomogeneous <code class="language-math math-inline">4_1</code> loop resolvent):</strong> Evaluate the exact Borromean Markov trace <code class="language-math math-inline">|\tau_q(\beta_{\mathrm{Bor}})| = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code> (<code class="language-math math-inline">h = q - q^{-1}</code>, under <code class="language-math math-inline">z = q^3/(q^2+1)</code>) and assemble</li>
+</ul>
+<pre><code class="language-math math-display">  F_{\mathrm{Bor}}(q) \;=\; \frac{|\tau_q(\beta_{\mathrm{Bor}})| \cdot [3]_q!}{q^3},
+  \qquad
+  \Phi_p(q) \;=\; 2\,\frac{\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12,</code></pre>
+<p>where <code class="language-math math-inline">\dim V_{(2,1)} = 2</code>, <code class="language-math math-inline">|S_3| = 6</code>, and the factor <code class="language-math math-inline">q^{-3}</code> in <code class="language-math math-inline">F_{\mathrm{Bor}}(q)</code> is an asserted writhe-normalization convention of the model rather than a derived identity, and the offset <code class="language-math math-inline">12</code> in <code class="language-math math-inline">\Phi_p</code> is a fitted input, not yet derived. Solving <code class="language-math math-inline">\Phi_p(q_0^{(p)}) = m_{\mathfrak{p}}/m_e</code> by Newton iteration on the analytic Clausen/rational graph yields <code class="language-math math-inline">q_0^{(p)}</code>, while <code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_{q_0^{(\mu)}}^2 = m_\mu/m_e</code> yields <code class="language-math math-inline">q_0^{(\mu)}</code>. Because the homogeneous trace ratio <code class="language-math math-inline">\tau_e(q)/\hbar_q^2 > 6</code> for all <code class="language-math math-inline">q > 1</code>, reconciling the toroidal Hopf <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> (<code class="language-math math-inline">\mathrm{Vol} = 0</code>) with the hyperbolic <code class="language-math math-inline">4_1</code> muon (<code class="language-math math-inline">\mathrm{Vol}(4_1) > 0</code>) evaluates the inhomogeneous Borel-resummed loop resolvent <code class="language-math math-inline">W(X; q) = W_{\mathrm{alg}}(X; q) + \hbar_q^{-2}\mathrm{Vol}(X)(1 + c_{\mathrm{tors}}(X)\hbar_q + c_2(X)\hbar_q^2)</code>, separating the zero-volume algebraic contact branch (<code class="language-math math-inline">\tau_{4_1}(q) = (h^4 + 3h^2 + 1)/(q + q^{-1})^2</code>) from the <code class="language-math math-inline">4_1</code> Riley--Reidemeister torsion saddle branch without auxiliary fitted loop factors.</p>
+<ul>
+<li><strong>Complexity and precision:</strong> <code class="language-math math-inline">\mathcal{O}(D \log D)</code> bit complexity at <code class="language-math math-inline">D = 80</code> decimal digits via rapid Clausen series acceleration and quadratic Newton refinement with truncation bound <code class="language-math math-inline">\le 10^{-60}</code>.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-algorithm" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:aether-period-mass-resolvent</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Archimedean Aether Period, Borromean Ratio, and Inhomogeneous Lepton-Resolvent Evaluation ($\mathcal{L}_1$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/prop-mass-identity-unique</li><li>papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified</li><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li><li>papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/martelli2016</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>substrate-period</li><li>borromean-ratio</li><li>lepton-resolvent</li><li>calibration-discipline</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.InhomogeneousLeptonLoopResolvent.tauFigureEight_closed_form</dd>
+<dt>text</dt><dd>substrate-period-mass-resolvent.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

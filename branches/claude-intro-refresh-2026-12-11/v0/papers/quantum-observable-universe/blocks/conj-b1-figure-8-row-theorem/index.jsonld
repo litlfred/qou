@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:b1-figure-8-row-theorem",
+  "kind": "conjecture",
+  "title": "The depth correspondence at the figure-8 row, given the trace evaluation (Bloch--Suslin + Murakami--Murakami)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-b1-figure-8-row-theorem"
+  ],
+  "cites": [
+    "references/murakami-murakami2001",
+    "references/andersen-hansen2006",
+    "references/murakami2008-acta-vietnam",
+    "references/bloch2000",
+    "references/suslin1991",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "B1-discharge",
+    "figure-8-knot",
+    "volume-conjecture-discharged",
+    "bloch-suslin",
+    "murakami-murakami",
+    "graded-mikusinski"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.B1Figure8RowTheorem.b1_figure_8_row",
+  "text": "b1-figure-8-row-theorem.md",
+  "provenance": "authored"
+}

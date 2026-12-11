@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iz5k",
+  "dcterms:title": "CONTRADICTION: trichotomy says content is NON-algebraic (undecidable, not cut by an ideal) vs reduction thm says all 3 legs restrict one 1-dim ALGEBRAIC class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:03:37Z",
+  "dcterms:modified": "2026-08-15T15:23:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iz5k--contradiction-trichotomy-says-content-is-non-algeb.md"
+  },
+  "dcterms:description": ""
+}

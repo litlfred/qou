@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/qou-gg-core/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="qou_gg_core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/qou_gg_core/lib.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">qou_gg_core/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![forbid(unsafe_code)]
+<a href=#2 id=2 data-nosnippet>2</a>#![warn(missing_docs)]
+<a href=#3 id=3 data-nosnippet>3</a>
+<a href=#4 id=4 data-nosnippet>4</a></span><span class="doccomment">//! # `qou-gg-core` — Pure-Rust Zero-FFI $\gamma\gamma$, 4-Photon &amp; Atomic-Chart Core
+<a href=#5 id=5 data-nosnippet>5</a>//!
+<a href=#6 id=6 data-nosnippet>6</a>//! Lightweight foundational algebra crate built exclusively on [`gs_basis`], `num-*`, and `serde`
+<a href=#7 id=7 data-nosnippet>7</a>//! (`wasm32`-compatible, zero C-FFI dependencies).
+<a href=#8 id=8 data-nosnippet>8</a>//!
+<a href=#9 id=9 data-nosnippet>9</a>//! ## Modules
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! - [`photon`]: Signed Artin [`BraidWord`]s, ruled 4-term [`Photon4Term&lt;R&gt;`]
+<a href=#12 id=12 data-nosnippet>12</a>//!   $\gamma^{(s)}(\phi) = \mathbf{1} + \phi_0\sigma_s + \phi_1\sigma_{s+1} + \phi_{01}\sigma_s\sigma_{s+1}^{-1}$,
+<a href=#13 id=13 data-nosnippet>13</a>//!   chiral eigen-photons $\gamma_\pm$, and general $k$-photon products through 4-photon
+<a href=#14 id=14 data-nosnippet>14</a>//!   ([`four_photon_product`], $4^4 = 256$ monomials).
+<a href=#15 id=15 data-nosnippet>15</a>//! - [`u1_neutral`]: Whole-word linking-neutrality cut (`QOU/StandardModel/PhotonU1NeutralCut.lean`)
+<a href=#16 id=16 data-nosnippet>16</a>//!   on arbitrary strand counts $n \ge 2$.
+<a href=#17 id=17 data-nosnippet>17</a>//! - [`hadron`]: Bare Borromean baryon $\beta_{\mathrm{Bor}} = V^3$, typed `uud`/`udd` flavours,
+<a href=#18 id=18 data-nosnippet>18</a>//!   $\pi^\pm$ ($\sigma_0^2 \in H_2(q)$), electron Hopf word ($\sigma_0\sigma_1\sigma_0$), and
+<a href=#19 id=19 data-nosnippet>19</a>//!   crossing-local quark-charge-dressed $3\times 3$ matrices $L_p, L_n, M_p, M_n$
+<a href=#20 id=20 data-nosnippet>20</a>//!   (`QOU/Nuclear/NucleonChargeDressedWords.lean`).
+<a href=#21 id=21 data-nosnippet>21</a>//! - [`atomic_chart`]: Deterministic $O(A)$ `T3` proper 3-edge-coloured inter-nucleon bond graph
+<a href=#22 id=22 data-nosnippet>22</a>//!   (`QOU/MassTheory/NucleusBondValence.lean`) and canonical $(Z, N)$ [`AtomicDatum`] generator
+<a href=#23 id=23 data-nosnippet>23</a>//!   across $Z = 0\ldots 118$.
+<a href=#24 id=24 data-nosnippet>24</a>//!
+<a href=#25 id=25 data-nosnippet>25</a>//! ## Example: Exact Borromean Pair Identity $\gamma_+ \gamma_- = V^3$ in $H_3(q)$
+<a href=#26 id=26 data-nosnippet>26</a>//!
+<a href=#27 id=27 data-nosnippet>27</a>//! ```rust
+<a href=#28 id=28 data-nosnippet>28</a>//! use gs_basis::{BokutShiaoHecke, LaurentPoly, NormalFormBasis, RingScalar};
+<a href=#29 id=29 data-nosnippet>29</a>//! use qou_gg_core::{BraidWord, Photon4Term, two_photon_product};
+<a href=#30 id=30 data-nosnippet>30</a>//!
+<a href=#31 id=31 data-nosnippet>31</a>//! type L = LaurentPoly&lt;i64&gt;;
+<a href=#32 id=32 data-nosnippet>32</a>//! let h = L::h();
+<a href=#33 id=33 data-nosnippet>33</a>//! let hecke3 = BokutShiaoHecke::new(3, h.clone());
+<a href=#34 id=34 data-nosnippet>34</a>//!
+<a href=#35 id=35 data-nosnippet>35</a>//! let gp = Photon4Term::&lt;L&gt;::gamma_plus(0);
+<a href=#36 id=36 data-nosnippet>36</a>//! let gm = Photon4Term::&lt;L&gt;::gamma_minus(0);
+<a href=#37 id=37 data-nosnippet>37</a>//! let pair_nf = two_photon_product(&amp;gp, &amp;gm, &amp;hecke3);
+<a href=#38 id=38 data-nosnippet>38</a>//!
+<a href=#39 id=39 data-nosnippet>39</a>//! let v3_nf = hecke3.reduce(&amp;BraidWord::borromean_v3(0).to_free_alg(&amp;h));
+<a href=#40 id=40 data-nosnippet>40</a>//! assert_eq!(pair_nf, v3_nf);
+<a href=#41 id=41 data-nosnippet>41</a>//! // Zero electron Hopf-word (sigma_0 sigma_1 sigma_0) coefficient:
+<a href=#42 id=42 data-nosnippet>42</a>//! assert_eq!(pair_nf.coeff(&amp;[0, 1, 0]), L::zero());
+<a href=#43 id=43 data-nosnippet>43</a>//! ```
+<a href=#44 id=44 data-nosnippet>44</a>
+<a href=#45 id=45 data-nosnippet>45</a></span><span class="kw">pub mod </span>atomic_chart;
+<a href=#46 id=46 data-nosnippet>46</a><span class="kw">pub mod </span>hadron;
+<a href=#47 id=47 data-nosnippet>47</a><span class="kw">pub mod </span>photon;
+<a href=#48 id=48 data-nosnippet>48</a><span class="kw">pub mod </span>u1_neutral;
+<a href=#49 id=49 data-nosnippet>49</a>
+<a href=#50 id=50 data-nosnippet>50</a><span class="kw">pub use </span>atomic_chart::{
+<a href=#51 id=51 data-nosnippet>51</a>    build_atomic_datum, canonical_atomic_chart_0_to_118, construct_t3_bond_graph, element_symbol,
+<a href=#52 id=52 data-nosnippet>52</a>    max_t3_bonds, verify_t3_bond_graph, AtomicDatum, ColourChannel, ElectronShellPlacement,
+<a href=#53 id=53 data-nosnippet>53</a>    NucleonBondEdge, NucleonPlacement, T3BondGraph, ELEMENT_SYMBOLS, MADELUNG_SHELL_CAPACITIES,
+<a href=#54 id=54 data-nosnippet>54</a>};
+<a href=#55 id=55 data-nosnippet>55</a><span class="kw">pub use </span>hadron::{
+<a href=#56 id=56 data-nosnippet>56</a>    borromean_baryon_word, charged_pion_word, electron_hopf_word, g_cofactor_poly, ln_matrix,
+<a href=#57 id=57 data-nosnippet>57</a>    lp_matrix, mat3_mul, mat3_sub, mat3_trace, mn_matrix, mp_matrix, photon_pair_matrix, Mat3,
+<a href=#58 id=58 data-nosnippet>58</a>    NucleonKind, QuarkFlavour,
+<a href=#59 id=59 data-nosnippet>59</a>};
+<a href=#60 id=60 data-nosnippet>60</a><span class="kw">pub use </span>photon::{
+<a href=#61 id=61 data-nosnippet>61</a>    four_photon_product, k_photon_braid_expansion, k_photon_linking_neutral_projection,
+<a href=#62 id=62 data-nosnippet>62</a>    k_photon_product, three_photon_product, two_photon_product, BraidCrossing, BraidWord,
+<a href=#63 id=63 data-nosnippet>63</a>    Photon4Term,
+<a href=#64 id=64 data-nosnippet>64</a>};
+<a href=#65 id=65 data-nosnippet>65</a><span class="kw">pub use </span>u1_neutral::{
+<a href=#66 id=66 data-nosnippet>66</a>    closure_components, component_pair_count, is_linking_neutral, is_u1_neutral,
+<a href=#67 id=67 data-nosnippet>67</a>    pairwise_linkings_twice, self_writhes, writhe,
+<a href=#68 id=68 data-nosnippet>68</a>};
+</code></pre></div></section></main></body></html>

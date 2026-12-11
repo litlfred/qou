@@ -1,0 +1,746 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-0407113v3",
+  "title": "arxiv-math-0407113v3",
+  "variant": "pdf",
+  "pages": 25,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "§1. Basic deﬁnitions",
+      "number": null,
+      "page": 2,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-000-1-basic-deﬁnitions"
+    },
+    {
+      "level": 1,
+      "title": "§2. Fundamental Exact Sequences",
+      "number": null,
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-2-fundamental-exact-sequences"
+    },
+    {
+      "level": 1,
+      "title": "§3. Formally ´Etale Algebras",
+      "number": null,
+      "page": 7,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-3-formally-etale-algebras"
+    },
+    {
+      "level": 1,
+      "title": "§4. Jet Schemes",
+      "number": null,
+      "page": 9,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-4-jet-schemes"
+    },
+    {
+      "level": 1,
+      "title": "§5. Functorial Properties of HSm",
+      "number": null,
+      "page": 14,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-004-5-functorial-properties-of-hsm"
+    },
+    {
+      "level": 1,
+      "title": "§6. Green-Griﬃths Projective Jet Spaces",
+      "number": null,
+      "page": 19,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-005-6-green-griﬃths-projective-jet-spaces"
+    },
+    {
+      "level": 1,
+      "title": "§7. Logarithmic jets",
+      "number": null,
+      "page": 22,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-006-7-logarithmic-jets"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 751,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "projectivized jet",
+          "heading": false
+        },
+        {
+          "term": "jet spaces",
+          "heading": false
+        },
+        {
+          "term": "hasse-schmidt derivations",
+          "heading": false
+        },
+        {
+          "term": "higher diﬀerentials",
+          "heading": false
+        },
+        {
+          "term": "algebra hsm",
+          "heading": false
+        },
+        {
+          "term": "paul vojta",
+          "heading": false
+        },
+        {
+          "term": "jets",
+          "heading": false
+        },
+        {
+          "term": "g-g",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:math/0407113v3 [math.AG] 9 Jan 2013 JETS VIA HASSE-SCHMIDT DERIVATIONS Paul Vojta University of California, Berkeley 8 January 2013 Abstract. This paper is intended to provide a general reference for jet spaces and jet diﬀerentials, valid in maximal generality (at the level of EGA). The approach is rather concrete, using Hasse-Schmidt (divided) higher diﬀerentials. Discussion of projectivized jet spaces (as in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-basic-deﬁnitions",
+      "number": null,
+      "title": "§1. Basic deﬁnitions",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1260,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hasse-schmidt derivations",
+          "heading": false
+        },
+        {
+          "term": "hsm",
+          "heading": false
+        },
+        {
+          "term": "higher derivation",
+          "heading": false
+        },
+        {
+          "term": "a-algebra homomorphism",
+          "heading": false
+        },
+        {
+          "term": "paul vojta",
+          "heading": false
+        },
+        {
+          "term": "a-module homomorphisms",
+          "heading": false
+        },
+        {
+          "term": "universal derivation",
+          "heading": false
+        },
+        {
+          "term": "homa",
+          "heading": false
+        }
+      ],
+      "extract": "We begin with a deﬁnition. Deﬁnition 1.1. Let A be a ring, let f : A →B and A →R be A-algebras, and let m ∈N ∪{∞} . Then a higher derivation of order m from B to R over A is a sequence (D0, . . . , Dm) (or (D0, D1, . . . ) if m = ∞), where D0 : B →R is an A-algebra homomorphism and D1, . . . , Dm : B →R (or D1, D2, . . . if m = ∞) are homomorphisms of (additive) abelian groups, such that: (i). Di(f(a)) = 0 for all a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-fundamental-exact-sequences",
+      "number": null,
+      "title": "§2. Fundamental Exact Sequences",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 559,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hsm",
+          "heading": false
+        },
+        {
+          "term": "fundamental exact",
+          "heading": true
+        },
+        {
+          "term": "exact sequence",
+          "heading": false
+        },
+        {
+          "term": "vertical arrow",
+          "heading": false
+        },
+        {
+          "term": "middle vertical",
+          "heading": false
+        },
+        {
+          "term": "dix",
+          "heading": false
+        },
+        {
+          "term": "surjective",
+          "heading": false
+        },
+        {
+          "term": "kernel",
+          "heading": false
+        }
+      ],
+      "extract": "The fundamental exact sequences carry over almost directly from the case of diﬀerentials of order 1 ; the only diﬀerences stem from the fact that we are now working with algebras instead of modules. Theorem 2.1 (First fundamental exact sequence). Let A →B →C be a sequence of ring homomorphisms, and let m ∈N ∪{∞} . Then the sequence 0 −→ \u0000HSm B/A \u0001+ HSm C/A −→HSm C/A −→HSm C/B −→0 is an exact sequence of graded",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-formally-etale-algebras",
+      "number": null,
+      "title": "§3. Formally ´Etale Algebras",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 833,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "b-algebra homomorphism",
+          "heading": false
+        },
+        {
+          "term": "hsm",
+          "heading": false
+        },
+        {
+          "term": "graded c-algebras",
+          "heading": false
+        },
+        {
+          "term": "nilpotent kernels",
+          "heading": false
+        },
+        {
+          "term": "etale",
+          "heading": true
+        },
+        {
+          "term": "homb",
+          "heading": false
+        },
+        {
+          "term": "unramiﬁed",
+          "heading": false
+        },
+        {
+          "term": "fij",
+          "heading": false
+        }
+      ],
+      "extract": "We recall the following deﬁnition: Deﬁnition 3.1. Let C be an algebra over B . Then: (a). C is formally unramiﬁed over B if, for each B-algebra homomorphism p: D →E with nilpotent kernel, and for each B-algebra homomorphism v: C →E , there exists at most one B-algebra homomorphism u: C →D such that p ◦u = v : C E B D v p u (b). C is formally smooth over B if, for each surjective B-algebra homomorphism p: D →E with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-4-jet-schemes",
+      "number": null,
+      "title": "§4. Jet Schemes",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1651,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "spec hsm",
+          "heading": false
+        },
+        {
+          "term": "sheaf hsm",
+          "heading": false
+        },
+        {
+          "term": "schemes",
+          "heading": true
+        },
+        {
+          "term": "homy",
+          "heading": false
+        },
+        {
+          "term": "paul vojta",
+          "heading": false
+        },
+        {
+          "term": "d1x",
+          "heading": false
+        },
+        {
+          "term": "formal schemes",
+          "heading": false
+        },
+        {
+          "term": "hasse-schmidt derivations",
+          "heading": false
+        }
+      ],
+      "extract": "Two localization properties of the algebras HSm B/A allow one to deﬁne HSm X/Y for an arbitrary morphism of schemes X →Y . Lemma 4.1. Let f : A →B be a ring homomorphism, and let m ∈N ∪{∞} . Let S is a multiplicative subset of A . If f factors through the canonical morphism A →S−1A , then the identity map on B[x(i)]x∈B, i=1,...,m induces an isomorphism HSm B/A ∼ →HSm B/S−1A . Proof. Let f ′ : S−1A →B be the factored",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-5-functorial-properties-of-hsm",
+      "number": null,
+      "title": "§5. Functorial Properties of HSm",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 19,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1469,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hsm",
+          "heading": true
+        },
+        {
+          "term": "graded ox-algebras",
+          "heading": false
+        },
+        {
+          "term": "hasse-schmidt derivations",
+          "heading": false
+        },
+        {
+          "term": "homa",
+          "heading": false
+        },
+        {
+          "term": "paul vojta",
+          "heading": false
+        },
+        {
+          "term": "etale morphisms",
+          "heading": false
+        },
+        {
+          "term": "smooth morphism",
+          "heading": false
+        },
+        {
+          "term": "a-algebra",
+          "heading": false
+        }
+      ],
+      "extract": "X/Y and Jm(X/Y ) Polynomial Algebras Proposition 5.1. Let A be a ring, let B be the polynomial algebra B = A[xi]i∈I , and let m ∈N ∪{∞} . Then HSm B/A is the polynomial algebra B[djxi]i∈I, j=1,...,m . Proof. By Corollary 1.8, HomA(HSm B/A, R) = HomA(A[xi]i∈I, R[[t]]/(tm+1)) = Y i∈I R[[t]]/(tm+1) = Y i∈I j=0,...,m R = HomA(A[x(j) i ]i∈I, j=0,...,m, R) JETS VIA HASSE-SCHMIDT DERIVATIONS 15 for all A-algebras R .",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-6-green-griﬃths-projective-jet-spaces",
+      "number": null,
+      "title": "§6. Green-Griﬃths Projective Jet Spaces",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 22,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1038,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jet spaces",
+          "heading": true
+        },
+        {
+          "term": "proj hsm",
+          "heading": false
+        },
+        {
+          "term": "projectivized jet",
+          "heading": false
+        },
+        {
+          "term": "πji",
+          "heading": false
+        },
+        {
+          "term": "paul vojta",
+          "heading": false
+        },
+        {
+          "term": "green-griﬃths",
+          "heading": true
+        },
+        {
+          "term": "structural morphism",
+          "heading": false
+        },
+        {
+          "term": "closed immersion",
+          "heading": false
+        }
+      ],
+      "extract": "Green and Griﬃths [G-G] deﬁned projectivized jet spaces by deﬁning an action of Gm on Jm(X/Y ) \\ Im sm and constructing a quotient space Pm(X/Y ) . (They did the construction only for manifolds over C , but the construction readily generalizes.) We repeat the construction here, in full generality. Deﬁnition 6.1. Let A →B be a ring homomorphism and let m ∈N∪{∞} . By (1.3.1) there is a unique graded B-homomorphism φm",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-7-logarithmic-jets",
+      "number": null,
+      "title": "§7. Logarithmic jets",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 25,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1596,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jets",
+          "heading": true
+        },
+        {
+          "term": "etale a-algebra",
+          "heading": false
+        },
+        {
+          "term": "iah",
+          "heading": false
+        },
+        {
+          "term": "log jets",
+          "heading": false
+        },
+        {
+          "term": "etale topology",
+          "heading": false
+        },
+        {
+          "term": "johns hopkins",
+          "heading": false
+        },
+        {
+          "term": "ega",
+          "heading": false
+        },
+        {
+          "term": "crossings divisor",
+          "heading": false
+        }
+      ],
+      "extract": "As a general rule, whenever something is true in Nevanlinna theory for holomorphic maps to complex manifolds X , its (appropriately stated) counterpart for holomorphic maps to complex manifolds X relative to a normal crossings divisor D also holds. For this reason, it would be useful to deﬁne jets in the above context. For normal crossings divisors on complex manifolds, the appropriate notion is jets with",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "map hsm",
+      "heading": false
+    },
+    {
+      "term": "sheaf hsm",
+      "heading": false
+    },
+    {
+      "term": "spec hsm",
+      "heading": false
+    },
+    {
+      "term": "algebra hsm",
+      "heading": false
+    },
+    {
+      "term": "deﬁne hsm",
+      "heading": false
+    },
+    {
+      "term": "proj hsm",
+      "heading": false
+    },
+    {
+      "term": "hasse-schmidt derivations",
+      "heading": false
+    },
+    {
+      "term": "paul vojta",
+      "heading": false
+    },
+    {
+      "term": "deﬁne jets",
+      "heading": false
+    },
+    {
+      "term": "map homa",
+      "heading": false
+    },
+    {
+      "term": "log jets",
+      "heading": false
+    },
+    {
+      "term": "graded b-algebra",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 7,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 8,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p22); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 8 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-0407113v3"
+  }
+}

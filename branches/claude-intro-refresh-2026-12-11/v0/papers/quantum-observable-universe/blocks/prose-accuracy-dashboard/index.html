@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:accuracy-dashboard</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-accuracy-dashboard",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:accuracy-dashboard",
+  "kind": "prose",
+  "title": "Accuracy dashboard",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-estimate-status"
+  ],
+  "defines": [
+    "row-m-mu",
+    "row-m-p",
+    "row-m-mu-type-b",
+    "row-m-e",
+    "row-m-tau-over-m-e",
+    "row-m-k",
+    "row-mk-over-mpi",
+    "row-m-pi",
+    "row-m-n",
+    "row-q-beta-free-neutron",
+    "row-delta-m-np",
+    "row-delta-m-np-strong-type-b",
+    "row-m-n-borromean-quadrupole",
+    "row-delta-m-np-borromean-quadrupole",
+    "row-binding-pauli-ladder",
+    "row-tetrahedral-3d-simplicial",
+    "row-binding-pauli-ladder-edge-share",
+    "row-binding-one-cell-edge-share",
+    "row-binding-edge-share-unknown-mechanism",
+    "row-q-beta-pauli-ladder",
+    "row-q-beta-pauli-pairing",
+    "row-nuclear-rest-mass-3d",
+    "row-alpha-form-b",
+    "row-alpha-form-c",
+    "row-rydberg-form-b",
+    "row-rydberg-form-c",
+    "row-q-beta-borromean-quadrupole",
+    "row-q-beta-tritium-15-strand",
+    "row-coulomb-3h-3he-watson-fcc",
+    "row-v-weak",
+    "row-mu-p-mu-n",
+    "row-g-a-zero",
+    "row-tau-n-bare",
+    "row-v-ud-cayley",
+    "row-tau-n-coulomb",
+    "row-tau-n-outer",
+    "row-ft-00-superallowed",
+    "row-t-half-3h-mirror",
+    "row-t-half-137cs-1u",
+    "row-be8-wkb-width"
+  ],
+  "text": "accuracy-dashboard.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-accuracy-dashboard/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:accuracy-dashboard</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-accuracy-dashboard</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:accuracy-dashboard">en/quantum-observable-universe/#prose:accuracy-dashboard</a>.</p>
+<section class="fa-node-text">
+<p><strong>Accuracy dashboard.</strong></p>
+<p>The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes <code class="language-math math-inline">q_0</code>), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a href="https://github.com/litlfred/qou/blob/main/ACCURACY.md">ACCURACY.md</a> in the repository; this table is generated from the same computations and changes when they do.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Model</th>
+<th>Experiment</th>
+<th>Difference</th>
+<th>How it was made</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muon mass (MeV)</td>
+<td><code class="language-math math-inline">105.6583978</code></td>
+<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">+211</code> ppb (<code class="language-math math-inline">9.7\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:muon-lepton-relation">muon-lepton-relation</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Muon mass, Type-B boundary pole (MeV)</td>
+<td><code class="language-math math-inline">105.6583754</code></td>
+<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-1.025</code> ppb (<code class="language-math math-inline">0.047\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-derived">derived</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Tau-to-electron mass ratio</td>
+<td><code class="language-math math-inline">3477.44</code></td>
+<td><code class="language-math math-inline">3477.23</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">+61</code> ppm (<code class="language-math math-inline">0.9\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-derived">derived</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-mu">muon mass</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Kaon-to-pion mass ratio</td>
+<td><code class="language-math math-inline">3.5371186</code></td>
+<td><code class="language-math math-inline">3.5371184</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+51</code> ppb</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Inverse fine-structure constant</td>
+<td><code class="language-math math-inline">137.035999127</code></td>
+<td><code class="language-math math-inline">137.035999177</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-0.37</code> ppb (<code class="language-math math-inline">2.4\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:alpha-em-two-loop-bloch-schwinger">alpha-em-two-loop-bloch-schwinger</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-c">fine-structure constant, Form C</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-3-sigma">within 3σ</a></td>
+</tr>
+<tr>
+<td>Electroweak scale (GeV)</td>
+<td><code class="language-math math-inline">246.21964</code></td>
+<td><code class="language-math math-inline">246.21965</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-29</code> ppb (<code class="language-math math-inline">0.1\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (presumed)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Nucleon axial coupling <code class="language-math math-inline">g_A^{(0)}</code> (vs lattice; Reading)</td>
+<td><code class="language-math math-inline">1.25450</code></td>
+<td><code class="language-math math-inline">1.263</code> <span class="cite" data-keys="flag2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/flag2024/">Flavour Lattice Averaging Group (FLAG) 2024</a>]</span></td>
+<td><code class="language-math math-inline">-0.7\%</code> (<code class="language-math math-inline">0.8\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Cabibbo angle <code class="language-math math-inline">\|V_{ud}\|</code></td>
+<td><code class="language-math math-inline">0.97906</code></td>
+<td><code class="language-math math-inline">0.97373</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+0.5\%</code> (<code class="language-math math-inline">17.2\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Free-neutron lifetime <code class="language-math math-inline">\tau_n^{f_C}</code> (s)</td>
+<td><code class="language-math math-inline">929.82</code></td>
+<td><code class="language-math math-inline">878.4</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+5.9\%</code> (<code class="language-math math-inline">102.8\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>, <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">neutron-lifetime-weak-bridge</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Free-neutron lifetime <code class="language-math math-inline">\tau_n^{f_C,\mathrm{out}}</code> (s)</td>
+<td><code class="language-math math-inline">916.04</code></td>
+<td><code class="language-math math-inline">878.4</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+4.3\%</code> (<code class="language-math math-inline">75.3\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>, <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">neutron-lifetime-weak-bridge</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-outer-radiative-dressing">neutron-outer-radiative-dressing</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-coulomb">neutron lifetime, Coulomb phase space</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (presumed)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron mass (MeV)</td>
+<td><code class="language-math math-inline">939.5482</code></td>
+<td><code class="language-math math-inline">939.5654</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-18</code> ppm</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">decay-energy-scale</a> and an unstated hypothesis; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron mass, Borromean diquark–quadrupole split (MeV)</td>
+<td><code class="language-math math-inline">939.5735</code></td>
+<td><code class="language-math math-inline">939.5654</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">+8.58</code> ppm</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:borromean-diquark-quadrupole-split">borromean-diquark-quadrupole-split</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron–proton mass difference (MeV)</td>
+<td><code class="language-math math-inline">1.2761</code></td>
+<td><code class="language-math math-inline">1.2933</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-1.3\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">decay-energy-scale</a> and an unstated hypothesis; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron–proton mass difference, Borromean diquark–quadrupole split (MeV)</td>
+<td><code class="language-math math-inline">1.3014</code></td>
+<td><code class="language-math math-inline">1.2933</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">+0.62\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:borromean-diquark-quadrupole-split">borromean-diquark-quadrupole-split</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Strong neutron–proton split, Type-B <code class="language-math math-inline">(3,1)</code> pole (MeV)</td>
+<td><code class="language-math math-inline">2.7207</code></td>
+<td><code class="language-math math-inline">+2.52 \pm 0.17</code> <span class="cite" data-keys="borsanyi-et-al-2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/">Borsanyi et al. 2015</a>]</span></td>
+<td><code class="language-math math-inline">+7.96\%</code> (<code class="language-math math-inline">0.68\sigma_{\mathrm{comb}}</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:type-b-higgs-pole-split">type-b-higgs-pole-split</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Neutron <code class="language-math math-inline">\beta</code>-decay <code class="language-math math-inline">Q</code>-value (MeV)</td>
+<td><code class="language-math math-inline">0.7651</code></td>
+<td><code class="language-math math-inline">0.7823</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-2.2\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">decay-energy-scale</a> and an unstated hypothesis</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron <code class="language-math math-inline">\beta</code>-decay <code class="language-math math-inline">Q</code>-value, Borromean diquark–quadrupole split (MeV)</td>
+<td><code class="language-math math-inline">0.7904</code></td>
+<td><code class="language-math math-inline">0.7823</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">+1.03\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:borromean-diquark-quadrupole-split">borromean-diquark-quadrupole-split</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Neutron <code class="language-math math-inline">\beta</code>-decay <code class="language-math math-inline">Q</code>-value, 9-strand amplitude (MeV)</td>
+<td><code class="language-math math-inline">0.2887</code></td>
+<td><code class="language-math math-inline">0.7823</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-63.10\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:nine-strand-saddle-factorises">nine-strand-saddle-factorises</a>, <a href="../../../../../en/quantum-observable-universe/#conj:nine-strand-hopf-quantum">nine-strand-hopf-quantum</a>, <a href="../../../../../en/quantum-observable-universe/#conj:nine-strand-electron-anchor">nine-strand-electron-anchor</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Triton <code class="language-math math-inline">\beta^-</code> half-life, <code class="language-math math-inline">D</code>-state &#x26; <code class="language-math math-inline">\Delta(1232)</code> axial exchange (<code class="language-math math-inline">10^8\;\mathrm{s}</code>)</td>
+<td><code class="language-math math-inline">3.9005</code></td>
+<td><code class="language-math math-inline">3.8878</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">+0.33\%</code> (<code class="language-math math-inline">18.1\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis">triton-axial-mec-and-zerofit-h2o-lvap-hypothesis</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Water vaporization enthalpy, polar-covalent <code class="language-math math-inline">\mathrm{O\text{-}H}</code> (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td><code class="language-math math-inline">40.10</code></td>
+<td><code class="language-math math-inline">40.66</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-1.36\%</code> (<code class="language-math math-inline">27.7\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis">triton-axial-mec-and-zerofit-h2o-lvap-hypothesis</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Differential-<code class="language-math math-inline">q</code> Hecke-minus-Rydberg redshift lever arm</td>
+<td><code class="language-math math-inline">+23.2855</code></td>
+<td><code class="language-math math-inline">\lvert\Delta\alpha/\alpha\rvert &#x3C; 10^{-5}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">\delta z_{\mathrm{H}}/\delta z_{\mathrm{B}} = -0.7038</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:three-phase-balmer-cutoff">three-phase-balmer-cutoff</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+<tr>
+<td>Organic <code class="language-math math-inline">\mathrm{C\text{-}C}/\mathrm{C{=}C}/\mathrm{C{\equiv}C}</code> bond energies &#x26; homologous <code class="language-math math-inline">\mathrm{CH_2}</code> increment (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td><code class="language-math math-inline">378.07 / 718.67 / 968.45</code> (<code class="language-math math-inline">\mathrm{CH_2}: -20.49</code>)</td>
+<td><code class="language-math math-inline">377 / 728 / 965</code> (<code class="language-math math-inline">-20.6 \pm 0.3</code>) <span class="cite" data-keys="pauling1931">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pauling1931/">Pauling 1931</a>]</span></td>
+<td><code class="language-math math-inline">+0.28\% / -1.28\% / +0.36\%</code> (<code class="language-math math-inline">142.41</code> benzene stabilization, <code class="language-math math-inline">753.57</code> <code class="language-math math-inline">\mathrm{C{=}O}</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:organic-gb-confinement-toolbox-hypothesis">organic-gb-confinement-toolbox-hypothesis</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Bottom-quark mass <code class="language-math math-inline">\overline{m}_b(\overline{m}_b)</code>, two-stage Sweedler <code class="language-math math-inline">M_{H_2}^{(k_H=2)}</code> running (GeV)</td>
+<td><code class="language-math math-inline">4.1758</code></td>
+<td><code class="language-math math-inline">4.183 \pm 0.007</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">-0.17\%</code> (<code class="language-math math-inline">1.0\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-3-sigma">within 3σ</a></td>
+</tr>
+<tr>
+<td>Nucleon magnetic-moment ratio <code class="language-math math-inline">\mu_p/\mu_n</code>, two-pion <code class="language-math math-inline">G</code>-parity Miyazawa exchange</td>
+<td><code class="language-math math-inline">-1.48808</code></td>
+<td><code class="language-math math-inline">-1.45990</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-1.93\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Pion-Compton <code class="language-math math-inline">NN</code> scattering lengths <code class="language-math math-inline">(a_t, a_s)</code> &#x26; proton polarizabilities <code class="language-math math-inline">(\alpha_E^{(p)}, \beta_M^{(p)})</code></td>
+<td><code class="language-math math-inline">+5.4171 / -23.698\;\mathrm{fm}</code>; <code class="language-math math-inline">10.79 / 2.41</code></td>
+<td><code class="language-math math-inline">+5.419 / -23.740\;\mathrm{fm}</code>; <code class="language-math math-inline">11.2 / 2.5</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">a_t\;-0.04\%</code>, <code class="language-math math-inline">a_s\;+0.18\%</code>; <code class="language-math math-inline">\alpha_E\;-1.02\sigma</code>, <code class="language-math math-inline">\beta_M\;-0.22\sigma</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-3-sigma">within 3σ</a></td>
+</tr>
+<tr>
+<td>Hadron deconfinement crossover <code class="language-math math-inline">T_c</code> at <code class="language-math math-inline">(q_D, q_N)</code> (MeV)</td>
+<td><code class="language-math math-inline">150.96 / 151.81</code></td>
+<td><code class="language-math math-inline">156.5 \pm 1.5</code> <span class="cite" data-keys="borsanyi-et-al-2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/">Borsanyi et al. 2015</a>]</span></td>
+<td><code class="language-math math-inline">-3.54\% / -3.00\%</code> (<code class="language-math math-inline">3.1\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Exhausted <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> operator catalog vs <code class="language-math math-inline">27</code>-term massive-<code class="language-math math-inline">\nu</code> Standard Model</td>
+<td><code class="language-math math-inline">27</code> flat <code class="language-math math-inline">d\le 4</code> (<code class="language-math math-inline">35</code> active)</td>
+<td><code class="language-math math-inline">27</code> (<code class="language-math math-inline">16</code> Weyl/gen, <code class="language-math math-inline">\Gamma_p = 0</code>) <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">0</code> flat <code class="language-math math-inline">d\le 4</code> diff.; <code class="language-math math-inline">+8</code> UV/curved + open <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou">physics-sm-completeness-against-qou</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+<tr>
+<td>Coupled 3-stage <code class="language-math math-inline">M_{H_2}^{(k_H=2)} + M_{4C}^{(k_U=7)} + M_R^{(k_R=14)}</code> <code class="language-math math-inline">\sin^2\theta_W</code>, <code class="language-math math-inline">\overline{m}_b</code> &#x26; <code class="language-math math-inline">\sqrt{\Delta m_{31}^2}</code></td>
+<td><code class="language-math math-inline">0.230992</code>; <code class="language-math math-inline">4.1758\;\mathrm{GeV}</code>; <code class="language-math math-inline">51.25\;\mathrm{meV}</code></td>
+<td><code class="language-math math-inline">0.23122</code>; <code class="language-math math-inline">4.183\;\mathrm{GeV}</code>; <code class="language-math math-inline">50.13\;\mathrm{meV}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">-0.13\%</code>; <code class="language-math math-inline">-0.17\%</code> (<code class="language-math math-inline">1.0\sigma</code>); <code class="language-math math-inline">+2.24\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:two-stage-weinberg-chiral-threshold-rg">two-stage-weinberg-chiral-threshold-rg</a>, <a href="../../../../../en/quantum-observable-universe/#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-3-sigma">within 3σ</a></td>
+</tr>
+<tr>
+<td>Deuteron binding (MeV)</td>
+<td><code class="language-math math-inline">2.265</code></td>
+<td><code class="language-math math-inline">2.225</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">+1.8\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Deuteron binding, ruled trace pipeline (MeV)</td>
+<td><code class="language-math math-inline">0.00684</code></td>
+<td><code class="language-math math-inline">2.22457</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">-99.7\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:ruled-trace-deuteron-bond">ruled-trace-deuteron-bond</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Deuteron binding, counit skein through <code class="language-math math-inline">\sigma^3</code> (MeV)</td>
+<td><code class="language-math math-inline">2.22376</code></td>
+<td><code class="language-math math-inline">2.22457</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">0.0\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:deuteron-counit-skein-binding">deuteron-counit-skein-binding</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Deuteron binding, derived colour-fidelity tower, backup (retired 2026-12-04; MeV)</td>
+<td><code class="language-math math-inline">1.1118</code></td>
+<td><code class="language-math math-inline">2.2246</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">-50.0\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-unclassified">unclassified</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Helium-4 binding (MeV)</td>
+<td><code class="language-math math-inline">29.33</code></td>
+<td><code class="language-math math-inline">28.30</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">+3.7\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV)</td>
+<td><code class="language-math math-inline">0.7578</code></td>
+<td><code class="language-math math-inline">0.7638</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">-0.8\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:watson-fcc-thomson-blob-coulomb">watson-fcc-thomson-blob-coulomb</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Binding, all <code class="language-math math-inline">2{,}548</code> measured nuclides, production arm</td>
+<td>Lipkin--Nogami + shared-<code class="language-math math-inline">A</code>-core + Pauli <code class="language-math math-inline">4N</code></td>
+<td>AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td>median <code class="language-math math-inline">0.556\%</code> (<code class="language-math math-inline">1.126\%</code> mean)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a>, selected constants <a href="../../../../../en/quantum-observable-universe/#named-choice-n50">N50</a>–<a href="../../../../../en/quantum-observable-universe/#named-choice-n54">N54</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+<tr>
+<td>Nuclear rest masses, all <code class="language-math math-inline">2{,}548</code> measured nuclides, production arm</td>
+<td><code class="language-math math-inline">Z m_p + N m_n - B</code></td>
+<td>AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td>median <code class="language-math math-inline">0.0057\%</code> (<code class="language-math math-inline">0.0081\%</code> mean)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a>, selected constants <a href="../../../../../en/quantum-observable-universe/#named-choice-n50">N50</a>–<a href="../../../../../en/quantum-observable-universe/#named-choice-n54">N54</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\beta^-</code> decays of nuclei, production arm</td>
+<td><code class="language-math math-inline">1006</code> of <code class="language-math math-inline">1{,}013</code> exothermic</td>
+<td><code class="language-math math-inline">1{,}009</code> <code class="language-math math-inline">Q_{\beta^-}</code> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td>median <code class="language-math math-inline">9.63\%</code> in <code class="language-math math-inline">Q</code> (<code class="language-math math-inline">447\;\mathrm{keV}</code> median)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a>, selected constants <a href="../../../../../en/quantum-observable-universe/#named-choice-n50">N50</a>–<a href="../../../../../en/quantum-observable-universe/#named-choice-n54">N54</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\alpha</code>-decays of <code class="language-math math-inline">1{,}051</code> nuclei &#x26; <code class="language-math math-inline">6</code>-emitter WKB half-lives, production arm</td>
+<td><code class="language-math math-inline">^{208}\mathrm{Pb}</code> stable (<code class="language-math math-inline">-0.164\;\mathrm{MeV}</code>)</td>
+<td>AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td>median <code class="language-math math-inline">18.44\%</code> in <code class="language-math math-inline">Q_\alpha</code> (<code class="language-math math-inline">1.003\;\mathrm{dex}</code> <code class="language-math math-inline">6</code>-emitter WKB)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a>, selected constants <a href="../../../../../en/quantum-observable-universe/#named-choice-n50">N50</a>–<a href="../../../../../en/quantum-observable-universe/#named-choice-n54">N54</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+</tbody>
+</table>
+<p><em>Diagnostic, unscored.</em> 5 further routes to light-nuclear binding have been tried and recorded with their verdicts in the full scorecard; all are negative: whole-word bound under cluster decomposition; ports per nucleon and per pair (stretch sign); Nahm multi-slot sum (pentagon / quantum exponential); glued modes (PSD glue between nucleon modes); cable full-twist couplers T1/T2 on the whole nucleus word.</p>
+<p>A row can be built on another row: an inherited value, a pin, or a product of two entries. Its <em>How it was made</em> cell then lists the rows it depends on, each linked to this table. A dependency marked <em>presumed</em> was inferred from the row's definition and is not named in the row's own basis.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Key</th>
+<th>Status</th>
+<th>Depends on rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-row-m-mu">muon mass</dfn></td>
+<td><code>m_mu</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (the proton calibration fixes the base point q0)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-p">proton-to-electron mass ratio</dfn></td>
+<td><code>m_p</code></td>
+<td>Calibration</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-mu-type-b">muon mass with Type-B boundary pole</dfn></td>
+<td><code>m_mu_type_b</code></td>
+<td>Derived</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (the Type-B pole-corrected proton calibration fixes q0^TypeB); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (electron mass sets the overall MeV scale)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-e">electron mass</dfn></td>
+<td><code>m_e</code></td>
+<td>Calibration</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-tau-over-m-e">tau-to-electron mass ratio</dfn></td>
+<td><code>m_tau_over_m_e</code></td>
+<td>Derived</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (welded to the electron mass); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-mu">muon mass</a> (welded to the model muon mass)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-k">charged-kaon mass</dfn></td>
+<td><code>m_k</code></td>
+<td>Selected</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-mk-over-mpi">kaon-to-pion mass ratio</a> (kaon mass is the kaon-to-pion ratio times the pion mass); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-pi">charged-pion mass</a> (the pion mass is the multiplier)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-mk-over-mpi">kaon-to-pion mass ratio</dfn></td>
+<td><code>mk_over_mpi</code></td>
+<td>Selected</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-pi">charged-pion mass</dfn></td>
+<td><code>m_pi</code></td>
+<td>Calibration</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-n">neutron mass</dfn></td>
+<td><code>m_n</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (proton mass plus electron mass plus the beta-decay Q-value); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (proton mass plus electron mass plus the beta-decay Q-value); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a> (inherits the conditional beta-decay Q-value)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-q-beta-free-neutron">neutron beta-decay Q-value</dfn></td>
+<td><code>q_beta_free_neutron</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-delta-m-np">neutron-proton mass difference</dfn></td>
+<td><code>delta_m_np</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a> (inherits the conditional beta-decay Q-value)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-delta-m-np-strong-type-b">strong neutron-proton mass split, Type-B boundary pole</dfn></td>
+<td><code>delta_m_np_strong_type_b</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (proton mass multiplies the fourth-order <span class="fa-cite" id="cite-1">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>,<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> pole character)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-n-borromean-quadrupole">neutron mass, Borromean diquark-quadrupole split</dfn></td>
+<td><code>m_n_borromean_quadrupole</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (neutron mass is proton mass plus the Borromean diquark-quadrupole split); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</a> (adds the Borromean diquark-quadrupole nucleon mass split)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</dfn></td>
+<td><code>delta_m_np_borromean_quadrupole</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (proton calibration fixes q0 and sets the hadronic rest-mass scale)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</dfn></td>
+<td><code>delta_m_np_borromean_quadrupole</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (proton calibration fixes q0 and sets the hadronic rest-mass scale)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-binding-pauli-ladder">binding with Pauli ladder</dfn></td>
+<td><code>binding_pauli_ladder</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tetrahedral-3d-simplicial">3D tetrahedral production binding</a> (production binding minus the ladder energy)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tetrahedral-3d-simplicial">3D tetrahedral production binding</dfn></td>
+<td><code>tetrahedral_3d_simplicial</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-binding-pauli-ladder-edge-share">binding with Pauli ladder and edge share</dfn></td>
+<td><code>binding_pauli_ladder_edge_share</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tetrahedral-3d-simplicial">3D tetrahedral production binding</a> (production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-binding-one-cell-edge-share">binding with one-cell edge share</dfn></td>
+<td><code>binding_one_cell_edge_share</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tetrahedral-3d-simplicial">3D tetrahedral production binding</a> (production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-binding-edge-share-unknown-mechanism">binding with unknown-mechanism bulk share</dfn></td>
+<td><code>binding_edge_share_unknown_mechanism</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-binding-one-cell-edge-share">binding with one-cell edge share</a> (same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-q-beta-pauli-ladder">beta-decay Q-values with Pauli ladder</dfn></td>
+<td><code>q_beta_pauli_ladder</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-binding-pauli-ladder">binding with Pauli ladder</a> (composite Q-value computed on the Pauli-ladder binding)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-q-beta-pauli-pairing">beta-decay Q-values with Pauli ladder and pairing</dfn></td>
+<td><code>q_beta_pauli_pairing</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-pauli-ladder">beta-decay Q-values with Pauli ladder</a> (adds one isospin-one pair bonus to the Pauli-ladder composite)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-nuclear-rest-mass-3d">nuclear rest masses</dfn></td>
+<td><code>nuclear_rest_mass_3d</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (Z proton masses plus N neutron masses minus the 3D binding); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-n">neutron mass</a> (Z proton masses plus N neutron masses minus the 3D binding); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tetrahedral-3d-simplicial">3D tetrahedral production binding</a> (the 3D binding is presumed to be this row; the basis does not name it; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-alpha-form-b">fine-structure constant, Form B</dfn></td>
+<td><code>alpha_form_b</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-c">fine-structure constant, Form C</a> (one-loop truncation of Form C)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-alpha-form-c">fine-structure constant, Form C</dfn></td>
+<td><code>alpha_form_c</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-rydberg-form-b">Rydberg energy, Form B</dfn></td>
+<td><code>rydberg_form_b</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (uses the Form B alpha)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-rydberg-form-c">Rydberg energy, Form C</dfn></td>
+<td><code>rydberg_form_c</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-c">fine-structure constant, Form C</a> (uses the Form C alpha)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-q-beta-borromean-quadrupole">neutron beta-decay Q-value, Borromean diquark-quadrupole split</dfn></td>
+<td><code>q_beta_borromean_quadrupole</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-delta-m-np-borromean-quadrupole">neutron-proton mass difference, Borromean diquark-quadrupole split</a> (free-neutron Q-value is the Borromean diquark-quadrupole split minus the electron mass); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (subtracts the electron rest mass)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-q-beta-tritium-15-strand">tritium beta-decay Q-value</dfn></td>
+<td><code>q_beta_tritium_15_strand</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a> (tritium Q-value is the neutron Q-value minus a Coulomb term); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-coulomb-3h-3he-watson-fcc">helium-3 to tritium Coulomb split</a> (the Coulomb term is presumed to be this row; the basis does not name it; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-coulomb-3h-3he-watson-fcc">helium-3 to tritium Coulomb split</dfn></td>
+<td><code>coulomb_3h_3he_watson_fcc</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-v-weak">electroweak scale</dfn></td>
+<td><code>v_weak</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-mu-p-mu-n">proton-to-neutron moment ratio</dfn></td>
+<td><code>mu_p_mu_n</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (shares the coupling G with the axial coupling)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-g-a-zero">nucleon axial coupling</dfn></td>
+<td><code>g_a_zero</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tau-n-bare">neutron lifetime, bare phase space</dfn></td>
+<td><code>tau_n_bare</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (axial coupling at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-v-ud-cayley">Cabibbo matrix element</dfn></td>
+<td><code>v_ud_cayley</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tau-n-coulomb">neutron lifetime, Coulomb phase space</dfn></td>
+<td><code>tau_n_coulomb</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (axial coupling at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tau-n-outer">neutron lifetime with outer correction</dfn></td>
+<td><code>tau_n_outer</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-coulomb">neutron lifetime, Coulomb phase space</a> (the Coulomb-phase-space lifetime divided by the outer correction); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (the basis says 'the model alpha' without naming the form; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-ft-00-superallowed">ft_00_superallowed</dfn></td>
+<td><code>ft_00_superallowed</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-t-half-3h-mirror">t_half_3h_mirror</dfn></td>
+<td><code>t_half_3h_mirror</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (axial coupling at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (Dirac-Coulomb phase space uses the one-loop Form B alpha; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-t-half-137cs-1u">t_half_137cs_1u</dfn></td>
+<td><code>t_half_137cs_1u</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (axial coupling at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-be8-wkb-width">beryllium-8 width</dfn></td>
+<td><code>be8_wkb_width</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (uses the Form B fine-structure constant)</td>
+</tr>
+</tbody>
+</table>
+<p>Each row carries two statuses, defined in the <a href="../../../../../en/quantum-observable-universe/#rem:glossary-estimate-status">estimate-status glossary</a>. <em>How it was made</em> is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-calibration">calibration</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-derived">derived</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a> (a fit) or <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-unclassified">unclassified</a>; <em>agreement</em> is the pull against the measurement's stated uncertainty. A close agreement does not make a value derived, and a derived value can still be <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a>; a quantity the model does not yet reproduce is one whose agreement is discrepant. An aggregate row counts its members by agreement. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about <code class="language-math math-inline">6\;\mathrm{keV}</code>, <code class="language-math math-inline">99.7\%</code> short. Across all <code class="language-math math-inline">2{,}548</code> measured nuclides with <code class="language-math math-inline">A \ge 2</code>, the production arm — Lipkin–Nogami number projection, shared-<code class="language-math math-inline">A</code>-core shape relaxation and Pauli <code class="language-math math-inline">4N</code>-core blocking, evaluated at <code class="language-math math-inline">(m_e, q_0)</code> with no fitted parameter and conditional on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a> — reproduces nuclear binding energies within a median of <code class="language-math math-inline">0.556\%</code> (<code class="language-math math-inline">1.126\%</code> mean), composite nuclear rest masses within a median of <code class="language-math math-inline">0.0057\%</code> (<code class="language-math math-inline">0.0081\%</code> mean), <code class="language-math math-inline">\beta^-</code>-decay energies within <code class="language-math math-inline">9.63\%</code> and <code class="language-math math-inline">\alpha</code>-decay energies within <code class="language-math math-inline">18.44\%</code> (medians), leaving sub-MeV <code class="language-math math-inline">\beta</code>-decay and <code class="language-math math-inline">\alpha</code>-decay differences open. Earlier nuclear models are compared in the full scorecard.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/accuracy-dashboard.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/accuracy-dashboard.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:accuracy-dashboard</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Accuracy dashboard</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-glossary-estimate-status</dd>
+<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-type-b</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-m-n-borromean-quadrupole</li><li>row-delta-m-np-borromean-quadrupole</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-borromean-quadrupole</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-outer</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
+<dt>text</dt><dd>accuracy-dashboard.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

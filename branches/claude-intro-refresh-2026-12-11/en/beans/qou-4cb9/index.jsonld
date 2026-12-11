@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4cb9",
+  "dcterms:title": "Probe: q-Möbius contact tower Borel action vs Vol(4₁)/π",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:46:57Z",
+  "dcterms:modified": "2026-07-19T17:57:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4cb9--probe-q-m%C3%B6bius-contact-tower-borel-action-vs-vol4.md"
+  },
+  "dcterms:description": ""
+}

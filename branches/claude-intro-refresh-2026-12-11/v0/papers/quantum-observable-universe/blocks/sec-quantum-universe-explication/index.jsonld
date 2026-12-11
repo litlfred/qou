@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-quantum-universe-explication",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:quantum-universe-explication",
+  "kind": "prose",
+  "title": "Deformation parameter and quantum gauge group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "deformation",
+    "quantum-group"
+  ],
+  "text": "quantum-universe-explication.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:two-filtration-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:two-filtration-bridge",
+  "kind": "conjecture",
+  "title": "Two-filtration bridge: iterated-integral depth $\\leftrightarrow$ partition-cellular GB-depth via $e_\\lambda$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
+    "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
+  ],
+  "cites": [
+    "references/bloch2000"
+  ],
+  "tags": [
+    "tier:S",
+    "two-filtration-bridge",
+    "iterated-integral-depth",
+    "partition-cellular-depth",
+    "central-idempotent",
+    "graded-mikusinski",
+    "open-problem"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.TwoFiltrationBridge",
+  "text": "two-filtration-bridge.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-two-filtration-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:two-filtration-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-two-filtration-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:two-filtration-bridge">en/quantum-observable-universe/#conj:two-filtration-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Two-filtration bridge: iterated-integral depth <code class="language-math math-inline">\leftrightarrow</code> partition-cellular GB-depth via <code class="language-math math-inline">e_\lambda</code>.</strong> <em>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> convolution Hopf algebra <code class="language-math math-inline">\mathcal{H}_q</code> carries
+two distinct filtrations:</em></p>
+<ul>
+<li><em>the <strong>iterated-integral depth</strong> on grouplikes,
+<code class="language-math math-inline">G^{(0)} \subseteq G^{(1)} \subseteq \cdots</code> with <code class="language-math math-inline">G^{(n)}</code>
+generated by <code class="language-math math-inline">\{\exp_q, \log_q, \mathrm{Li}_2^q, \ldots, \mathrm{Li}_n^q\}</code>;</em></li>
+<li><em>the <strong>partition max-hook filtration</strong> on the centre <code class="language-math math-inline">Z(H_n(q))</code>,
+<code class="language-math math-inline">Z^{(0)}(A) \subseteq Z^{(1)}(A) \subseteq \cdots</code> generated by the
+central idempotents <code class="language-math math-inline">e_\lambda</code> with
+<code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}(\lambda) := \max_{\square \in \lambda} h(\square)</code>
+(a partition-level filtration distinct from the word-level <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature-rank</a>
+filtration of <a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">curvature-rank GB stratification</a>
+used in <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">stratified <code class="language-math math-inline">\Phi_q</code></a>;
+identifying word rewrite depth with partition hook length remains
+unestablished).</em></li>
+</ul>
+<p><em>Terminology.</em> The statistic <code class="language-math math-inline">\max_\square h(\square) =
+\lambda_1+\lambda'_1-1</code> used above is called the <strong>max-hook
+depth</strong>, whereas "GB-depth" denotes Lusztig's <code class="language-math math-inline">a</code>-function
+<code class="language-math math-inline">a(\lambda)=\sum_i\binom{\lambda_i}{2}</code>; see
+<a href="../../../../../en/quantum-observable-universe/#prop:cellular-depth-filtration">Cell-depth filtration of <code class="language-math math-inline">Z(H_n(q))</code></a>, which also
+shows that either choice gives a filtration of <code class="language-math math-inline">Z(H_n(q))</code> by ideals, not a
+unital algebra filtration. Below, <code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}</code> should be read
+as the max-hook depth.</p>
+<p><em>These are different numbers</em> — for the figure-8 self-conjugate cell
+<code class="language-math math-inline">\lambda = (2, 2)</code>, iterated-integral depth <code class="language-math math-inline">= 2</code> but partition
+GB-depth <code class="language-math math-inline">= 3</code> (max hook length). <em>The conjecture: they are
+related, and the bridge is via the central primitive idempotents
+<code class="language-math math-inline">e_\lambda</code>.</em></p>
+<h3>Statement</h3>
+<p><em>For each <code class="language-math math-inline">\lambda \vdash n</code>, the central idempotent <code class="language-math math-inline">e_\lambda
+\in Z(H_n(q))</code> has a <strong>canonical iterated-integral depth lift</strong>
+<code class="language-math math-inline">\hat{e}_\lambda \in G^{(d_{\mathrm{II}}(\lambda))}(\mathcal{H}_q)</code>
+where the depth <code class="language-math math-inline">d_{\mathrm{II}}(\lambda)</code> is given by:</em></p>
+<pre><code class="language-math math-display">  d_{\mathrm{II}}(\lambda) \;=\;
+  \begin{cases}
+    2 &#x26; \text{if } \lambda \text{ is self-conjugate (amphichiral cell)} \\
+    3 &#x26; \text{if } \lambda, \lambda' \text{ form a chiral pair} \\
+    \min(\mathrm{depth}_{\mathrm{GB}}(\lambda), 2\,\lceil n/2 \rceil) &#x26; \text{otherwise}
+  \end{cases}</code></pre>
+<p><em>The third branch is empty:</em> every partition is either self-conjugate or one
+half of the two-element orbit <code class="language-math math-inline">\{\lambda,\lambda'\}</code>. So <code class="language-math math-inline">d_{\mathrm{II}}</code> is
+the indicator of <code class="language-math math-inline">\lambda=\lambda'</code> recoded as <code class="language-math math-inline">\{2,3\}</code>, and the content of the
+conjecture is the existence of the lift <code class="language-math math-inline">\hat e_\lambda</code>. Under the
+hypotheses (H-match) and (H-parity) of
+<a href="../../../../../en/quantum-observable-universe/#prop:cellular-depth-filtration">Cell-depth filtration of <code class="language-math math-inline">Z(H_n(q))</code></a> item 4,
+such a realisation forces odd-depth components to vanish on self-conjugate
+cells and to be antisymmetric on chiral pairs; non-vanishing is the remaining
+conjectural input.</p>
+<p><em>and the bridge map is given by the action of <code class="language-math math-inline">e_\lambda</code> on the
+depth-<code class="language-math math-inline">d_{\mathrm{II}}(\lambda)</code> component of <code class="language-math math-inline">\mathrm{Li}_n^q</code> at
+the canonical Bring shape parameter for cell <code class="language-math math-inline">\lambda</code>.</em></p>
+<h3>Structural justification of the statement</h3>
+<p>The two filtrations have orthogonal information:</p>
+<ul>
+<li><strong>Iterated-integral depth</strong> counts <em>how many polylogarithm
+factors</em> are needed to express a grouplike — equivalently, the
+Goncharov motivic-Galois weight.</li>
+<li><strong>Max-hook depth</strong> is a statistic of the partition labelling a cell.
+It is not the Bruhat length of any element.</li>
+</ul>
+<p>They cannot be equal in general (different units; one counts
+"transcendental complexity," the other counts "algebraic combinatorial
+complexity"). But they are <em>bridged</em> by the central idempotents,
+which simultaneously:</p>
+<ul>
+<li>live in <code class="language-math math-inline">Z(H_n(q))</code> at a specific max-hook depth, and</li>
+<li>pair under Markov trace with grouplikes at a specific iterated-
+integral depth.</li>
+</ul>
+<p>The bridge map <code class="language-math math-inline">\lambda \mapsto d_{\mathrm{II}}(\lambda)</code> is what
+the conjecture predicts.</p>
+<h3>Concrete predictions</h3>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">\lambda</code></th>
+<th><code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}</code></th>
+<th><code class="language-math math-inline">d_{\mathrm{II}}</code></th>
+<th>Period type witnessed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">(2,2)</code> self-conj.</td>
+<td>3</td>
+<td><strong>2</strong></td>
+<td><code class="language-math math-inline">\mathrm{Vol}(4_1) \in \mathcal{P}_2^+</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(3), (1,1,1)</code> chiral pair</td>
+<td>3</td>
+<td><strong>3</strong></td>
+<td><code class="language-math math-inline">\mathrm{CS}(3_1) \in \mathcal{P}_3^-</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(2, 1)</code> self-conj.</td>
+<td>3</td>
+<td><strong>2</strong></td>
+<td>hyperbolic vol if 3-mfd (not <code class="language-math math-inline">T(2,3) = 3_1</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(4), (1^4)</code> chiral pair</td>
+<td>4</td>
+<td><strong>3</strong></td>
+<td>(none assigned)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(2, 2, 1, \ldots)</code></td>
+<td>depends</td>
+<td><strong>2</strong> if self-conj, <strong>3</strong> if pair</td>
+<td><code class="language-math math-inline">\ldots</code></td>
+</tr>
+</tbody>
+</table>
+<p>The period column is a comparison: the cell-to-knot assignment is chosen,
+not derived, and is not part of the conjecture.</p>
+<p>The general pattern: <strong>self-conjugacy under partition transpose
+<code class="language-math math-inline">\Rightarrow</code> even iterated-integral depth (real period); chiral
+pair <code class="language-math math-inline">\Rightarrow</code> odd depth (Tate-twisted period)</strong>. Verifies
+<a href="../../../../../en/quantum-observable-universe/#rem:chirality-period-pairing">Chirality structure on Goncharov period classes via the bar involution</a>.</p>
+<h3>Reduction to known structure</h3>
+<p>At <code class="language-math math-inline">n = 2, 3, 4</code>: the table above can be checked exhaustively against
+the Hecke-cell structure. Self-conjugate partitions of small <code class="language-math math-inline">n</code> are
+<code class="language-math math-inline">(1)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(2,2)</code>, <code class="language-math math-inline">(3,1,1)</code>, <code class="language-math math-inline">(3,2,1)</code>, <code class="language-math math-inline">\ldots</code> (these are the partitions equal to their transpose, called
+<em>self-conjugate</em>). The bridge map gives them depth-<code class="language-math math-inline">2</code> witnesses;
+chiral pairs split into depth-<code class="language-math math-inline">3</code> witnesses.</p>
+<p>At <code class="language-math math-inline">n \geq 5</code>: the partition combinatorics gets richer; Hoefsmit
+seminormal form
+(<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal matrices as <code class="language-math math-inline">R</code>-matrix evaluations in <code class="language-math math-inline">H_n(q)</code></a>)
+and the explicit <code class="language-math math-inline">e_\lambda</code> formula
+(<a href="../../../../../en/quantum-observable-universe/#prop:explicit-central-idempotent">Explicit central primitive idempotents <code class="language-math math-inline">e_\lambda</code> via Jucys–Murphy elements</a>)
+allow the bridge to be computed cell-by-cell.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/two-filtration-bridge.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/two-filtration-bridge.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:two-filtration-bridge</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent</li><li>papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration</li></ul></dd>
+<dt>cites</dt><dd>references/bloch2000</dd>
+<dt>tags</dt><dd><ul><li>tier:S</li><li>two-filtration-bridge</li><li>iterated-integral-depth</li><li>partition-cellular-depth</li><li>central-idempotent</li><li>graded-mikusinski</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:BraidKnotOctonion.TwoFiltrationBridge</dd>
+<dt>text</dt><dd>two-filtration-bridge.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

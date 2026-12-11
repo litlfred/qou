@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vjyz",
+  "dcterms:title": "[SKILLS2 S16] Reduce AGENTS.md to the bootstrap pointer (≤150 lines, outline in §1)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:53Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7vh1/",
+    "dcterms:identifier": "qou-7vh1",
+    "dcterms:title": "Migration: skills, processes, rulings and agent guidance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vjyz--skills2-s16-8-s16-reduce-agentsmd-to-the-bootstrap.md"
+  },
+  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S16. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n8. S16 Reduce AGENTS.md to the bootstrap pointer (≤150 lines, outline in §1). Done when: every one of the 101 sections in `SKILLS2_agents_sections.tsv` has a resolvable target, the STALE removals are owner-confirmed, and the RULING-MATH text exists byte-identical at its new home. Size L. Depends on S11–S15.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Measured: `AGENTS.md` is **6,413** lines today (target ≤150). Depends on S11–S15, none landed. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.\n\n## 2026-12-03 — re-measured: the size target is met; the done-when is not yet verified\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n- `AGENTS.md` on main is **105 lines** (it was 6,413 on 2026-11-21). The break-up landed in #10342, and §5 of AGENTS.md maps every old section to its new skill.\n- Not verified here: that each of the 101 rows of `SKILLS2_agents_sections.tsv` resolves, and that the STALE removals are owner-confirmed. Recommendation: one agent pass checks the TSV against AGENTS.md §5, then the owner closes this. Until then the default is that it stays todo and nothing breaks."
+}

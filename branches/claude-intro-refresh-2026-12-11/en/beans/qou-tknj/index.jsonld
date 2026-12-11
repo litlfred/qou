@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tknj",
+  "dcterms:title": "hardcoded_literal_audit harvests the float64-padding audit's own fixture, turning a blocking gate red",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T10:09:44Z",
+  "dcterms:modified": "2026-11-24T09:20:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tknj--hardcoded-literal-audit-harvests-the-float64-paddi.md"
+  },
+  "dcterms:description": "Two audits reference each other's example data, and the pair trips a BLOCKING gate.\n\n`witness_float64_padding_audit.py` carries, as its own documentation and test\nfixture, the canonical example of the defect it detects:\n\n    witness_float64_padding_audit.py:12    \"B_AME_MeV\": \"8.48179620000000156210262503009289503097534179687500...\"\n    witness_float64_padding_audit.py:194   (\"8.4817962000000015621026250300928950309753417968750...\", True)\n    strip_float64_padding.py:10            same string, documenting the same defect\n\n`hardcoded_literal_audit.py` scans `computations/` for numerical literals matching\nregistered constants. It harvests that fixture string, matches it against\n`AME_B_TRITIUM_MEV_VALIDATION` at rel_err 1.8e-16, and records it in\n`hardcoded-literal-audit.witness.json`. The padding audit then flags THAT recorded\nvalue as NEW fake precision, turning the `float64-padding ratchet` red.\n\nNothing is actually wrong: no producer is emitting fabricated precision. One\naudit's illustration of a bug is being read as an instance of the bug.\n\n## Repro\n\nRun `python3 computations/audits/hardcoded_literal_audit.py`, then\n`python3 computations/witness_float64_padding_audit.py --strict` — the latter\nreports 1 NEW, naming `data.rows[*].hits[0].literal`.\n\n## Why it surfaced now\n\nThe row is absent from the witness at HEAD and appears after a re-run. Neither\n`witness_float64_padding_audit.py` nor `strip_float64_padding.py` was modified by\nthe dps sweep (bean qou-fl9i) that prompted the re-run, so the trigger is the\nre-run itself rather than a source change — the committed witness simply predates\nthe fixture, or predates a change in what the literal scan covers. Worth pinning\ndown before fixing, since it decides whether other audit witnesses are similarly\nstale-but-green.\n\n## Fix, at the producer — NOT by baselining\n\n`hardcoded_literal_audit.py` should not harvest literals from files whose purpose\nis to *document* bad literals. Add the two self-referential audit sources to its\nexclusion set (it already has `EXCLUSION_LINE_RX` / `ASSERTION_KW_RX` machinery\nfor exactly this class), or teach it to skip any file under a `*_audit.py` /\n`strip_*.py` name whose match is inside a test fixture.\n\nDo NOT silence it by adding the witness to the padding baseline — both gates say\nso in their own output, and the finding would then be hidden rather than fixed.\n\n## Interim state\n\n`computations/audits/hardcoded-literal-audit.witness.json` was reverted to HEAD so\nthe blocking gate stays green. That witness is therefore knowingly stale against\nits producer until this is fixed.\n\n\n## Round 55 Update (2026-11-17, PR #8307)\n\nExcluded `witness_float64_padding_audit.py` and `strip_float64_padding.py` in `computations/audits/hardcoded_literal_audit.py` so the audit does not harvest the float64-padding audit's own documentation/test fixture strings (PR #8307, commit `cf8ca11962518083f27bc0a2ce60447359b28381`).\n\n## 2026-11-22 — note (bean-hygiene wave 2): the fix is NOT on main\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\nThe Round 55 entry cites PR #8307 (commit `cf8ca11962`), a batch PR. `computations/audits/hardcoded_literal_audit.py` on main does not mention `witness_float64_padding_audit.py` or `strip_float64_padding.py`, so the exclusion did not land. Left open.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}

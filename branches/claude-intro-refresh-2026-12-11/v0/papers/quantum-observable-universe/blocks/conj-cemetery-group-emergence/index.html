@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:cemetery-group-emergence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-cemetery-group-emergence",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:cemetery-group-emergence",
+  "kind": "conjecture",
+  "title": "Cemetery group as the kernel of the observation functor",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-cemetery-group",
+    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization",
+    "papers/quantum-observable-universe/blocks/conj-gs-spectral-sum-finite"
+  ],
+  "cites": [
+    "references/khovanovlauda2009",
+    "references/brundankleshchev2009"
+  ],
+  "tags": [
+    "tier:S",
+    "cemetery-group",
+    "decoupling",
+    "homological-filter",
+    "kill-switch",
+    "computational-shortcut"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupEmergence",
+  "text": "cemetery-group-emergence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-cemetery-group-emergence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:cemetery-group-emergence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-cemetery-group-emergence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:cemetery-group-emergence">en/quantum-observable-universe/#conj:cemetery-group-emergence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Cemetery group as the kernel of the observation functor.</strong> <em>Let <code class="language-math math-inline">T_w \in H_n(R, q)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> and let <code class="language-math math-inline">\beta</code> be the corresponding crystal path. If the prefix <code class="language-math math-inline">\beta_{\leq k}</code> of <code class="language-math math-inline">\beta</code> lifts to a graded projective KLR module that lies in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-cemetery-group">cemetery group</a> <code class="language-math math-inline">\mathcal{Z}_n = \ker \tau</code>, then every extension of <code class="language-math math-inline">\beta</code> also lies in <code class="language-math math-inline">\mathcal{Z}_n</code>, and its image under the observation functor vanishes:</em></p>
+<pre><code class="language-math math-display">  M_{\beta_{\leq k}} \in \mathcal{Z}_n
+  \;\Longrightarrow\;
+  \tau\bigl(M_{\beta_{\leq k} \cdot w'}\bigr) = 0
+  \quad \text{for every continuation } w'.</code></pre>
+<p><strong>Algorithmic role (kill switch).</strong>
+<em>The Gröbner–Shirshov engine uses <code class="language-math math-inline">\mathcal{Z}_n</code> as a dynamic pruning filter. At each crystal step, it tests whether the current state lies in the kernel of <code class="language-math math-inline">\tau</code>. If so, the branch is dropped immediately, bypassing all downstream polynomial cancellations. This converts long chains of crossing-graded expansions into an <code class="language-math math-inline">O(1)</code> truncation step.</em></p>
+<p><strong>Relation to the spectral-sum cutoff.</strong>
+<em>This conjecture supplies the structural reason for the cutoff. The residue strata above the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-level">confinement level</a> <code class="language-math math-inline">\ell(K, q_0)</code> correspond precisely to the crystal extensions that fall into <code class="language-math math-inline">\mathcal{Z}_n</code>. They vanish under <code class="language-math math-inline">\tau</code> rather than via term-by-term cancellation.</em></p>
+<p><strong>Conjectural status.</strong>
+<em>The defining property of <code class="language-math math-inline">\mathcal{Z}_n</code> as the kernel of <code class="language-math math-inline">\tau</code> is true by construction. What is conjectural is monotonicity under crystal extensions. Monotonicity follows from the localising-Serre property of <code class="language-math math-inline">\mathcal{Z}_n</code> inside <code class="language-math math-inline">\mathcal{K}_n</code> together with the action of Kashiwara operators on graded projectives. Both are standard for KLR algebras. The residual content is the QOU-specific instantiation.</em></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/cemetery-group-emergence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/cemetery-group-emergence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:cemetery-group-emergence</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Cemetery group as the kernel of the observation functor</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-cemetery-group</li><li>papers/quantum-observable-universe/blocks/conj-crystal-graph-realization</li><li>papers/quantum-observable-universe/blocks/conj-gs-spectral-sum-finite</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/khovanovlauda2009</li><li>references/brundankleshchev2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:S</li><li>cemetery-group</li><li>decoupling</li><li>homological-filter</li><li>kill-switch</li><li>computational-shortcut</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.CemeteryGroupEmergence</dd>
+<dt>text</dt><dd>cemetery-group-emergence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

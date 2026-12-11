@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:decay-energy-scale",
+  "kind": "conjecture",
+  "title": "C3: the nucleon mass-split scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+  "text": "decay-energy-scale.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w4la",
+  "dcterms:title": "Push QOU Lean decls to generic R (§7c base-ring)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:07:46Z",
+  "dcterms:modified": "2026-12-07T03:47:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w4la--push-qou-lean-decls-to-generic-r-7c-base-ring.md"
+  },
+  "dcterms:description": "## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), wired into `QOU.lean`.\n- **Theorem:** `balanced_gen_two_sided_inverse_and_eigen_factor` — `§7c` base-ring minimal derivation over `GenericRingOps R` proving explicit two-sided inverse `s⁻¹ = s - (q - q⁻¹)` and eigenvalue factorization `(s - q)(s + q⁻¹) = 0` from `s² = (q - q⁻¹) · s + 1` and `q · q⁻¹ = 1`, verified at 80 dps in `ocneanu-tower-convention-d-ribbon-clebsch-gordan.witness.json`.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\nProgress update (post-merge): Constructive Algebra Package A landed in PR #10734 (70b948354d4f) — retired Formal.lean heckeFormalGenerator_T_relation axiom + 2 opaques, de-opaquified dimLambda & jonesAt, and inhabited 7 [CommRing R] Hecke/Specht/KL carriers (HeckeCarrierInstancesAndFormalDischarge.lean); remaining epic/feature slices stay open.\n\nProgress update (post-merge): Batch S1 (QDividedPowerFamily lam_pow_mul_qIntBal_eq_qInt + 8 algebraic modules retargeted to [CommRing R], 0 [Field], 0 field_simp, closing qou-6a2z & qou-cpgt) landed in PR #10739 (c613e247981f); remaining §7c slices stay open.\n\nProgress update (post-merge, 2026-12-01T20:22:32Z): HabiroAdicCutAndHahnTransseriesError & Batch S3 [CommRing R] divided-power pentagon / pexp / QCltTouchardRiordanMarkovTower landed in PR #10810 (51f588bb0b1b).\n\n\n## 2026-12-03 — measured (PR #10918, docs/audits/2026-12-03-dk7p-volume-baseRing-triage.md)\nbase-ring-audit after a trial --shrink (not kept): 399 algebraic-side files above baseline (MassTheory 71, Nuclear 41, Observations 37, BraidsAndKnots 33, FluidDynamics 27, MathlibExt/Electrical 23). Baseline last changed 2026-12-02. --shrink + drain by directory is mechanical but belongs to the post-merge QA lane; not changed here.\n\n- **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):** StrongCP: Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension restated over CommRing R without fractions, per-theorem debt 12 → 0 (PR #12715 merged; PR #12733 with ThetaQcdFramingCp.IsPurePhase as bar x · x = 1, ColorSectorCPEven over CommRing; base-ring ThetaQcdFramingCp field-class 5 → 1)."
+}

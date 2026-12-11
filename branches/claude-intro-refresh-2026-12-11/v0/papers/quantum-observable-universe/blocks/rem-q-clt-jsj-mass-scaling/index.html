@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:q-clt-jsj-mass-scaling</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-clt-jsj-mass-scaling",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-clt-jsj-mass-scaling",
+  "kind": "remark",
+  "title": "q-CLT / JSJ volume scaling for heavy isotopes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity",
+  "tags": [
+    "q-clt",
+    "jsj",
+    "mass-scaling",
+    "heavy-isotopes",
+    "binding"
+  ],
+  "text": "q-clt-jsj-mass-scaling.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-q-clt-jsj-mass-scaling/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:q-clt-jsj-mass-scaling</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-clt-jsj-mass-scaling</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-clt-jsj-mass-scaling">en/quantum-observable-universe/#rem:q-clt-jsj-mass-scaling</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>q-CLT / JSJ volume scaling for heavy isotopes.</strong> When modeling the macroscopic atomic mass of heavy <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-isotope-knot">isotopes</a> up to Oganesson (<code class="language-math math-inline">A=294</code>), evaluating the absolute topological Hecke trace of the <code class="language-math math-inline">A</code>-nucleon knot becomes computationally intractable. The Jaco–Shalen–Johannson (JSJ) decomposition glues the atomic knot complement along essential (inter-nucleon) tori, and hyperbolic volume is additive under torus gluing. The <em>leading</em> mass term is therefore volume-additive — linear in the nucleon counts:</p>
+<pre><code class="language-math math-display">\mathfrak{m}_{\text{qCLT,lead}}(Z, N) = Z\,\mathfrak{m}_{\mathfrak{p}} + N\,\mathfrak{m}_{\mathfrak{n}}.</code></pre>
+<p>Accordingly the absolute mass prediction splits into two computational channels:</p>
+<ol>
+<li><strong>Symbolic channel</strong>: the exact closed-form evaluation of the Hecke matrix traces, computationally constrained to light isotopes (<code class="language-math math-inline">A \le 8</code>).</li>
+<li><strong>q-CLT channel</strong>: the JSJ-additive estimator <code class="language-math math-inline">Z\,\mathfrak{m}_{\mathfrak{p}} + N\,\mathfrak{m}_{\mathfrak{n}} - B(Z,N)</code>, where <code class="language-math math-inline">B</code> is the binding energy (the <code class="language-math math-inline">\Delta_\lambda</code> correction).</li>
+</ol>
+<p>The additive <strong>structure</strong> is exact: the inter-nucleon tori make the volume — hence the leading mass term — linear in <code class="language-math math-inline">(Z,N)</code>. The <em>absolute</em> prediction depends on two residuals: the binding fraction <code class="language-math math-inline">B/\mathfrak{m}</code> (which plateaus near <code class="language-math math-inline">0.9\%</code> under nuclear saturation, so it does <strong>not</strong> vanish for heavy <code class="language-math math-inline">A</code>) and the nucleon-mass gap. The nucleon-mass gap is <code class="language-math math-inline">+2.89\%</code> in the <em>proved</em> pipeline (the production linking weight); the derived, no-fit spectral-phase correction <code class="language-math math-inline">\theta/(8\hbar_q^2)\approx 0.9711</code> reduces it <code class="language-math math-inline">\sim 35\times</code> to <code class="language-math math-inline">-819</code> ppm, but is <strong>exploratory and not part of the production route</strong> (its "why <code class="language-math math-inline">\theta/(8\hbar_q^2)</code>" step is unproved). Validated on the three light compound nuclei where <code class="language-math math-inline">B</code> is available (D, T, <code class="language-math math-inline">{}^3\mathrm{He}</code>), the binding-corrected channel reproduces the CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> atomic mass to within the nucleon-mass gap, <em>uniformly</em> across isotopes — production residual <code class="language-math math-inline">\approx 2.89\%</code> (cross-isotope spread <code class="language-math math-inline">0.014\%</code>), spectral residual <code class="language-math math-inline">\approx -800</code> ppm. The uniformity is the signature that the additive structure is sound; the asymptotic claim is about the linear <strong>structure</strong>, not absolute exactness.</p>
+<p>The binding <code class="language-math math-inline">B</code> admits two evaluations in this channel: the framework's per-isotope <code class="language-math math-inline">\Delta_\lambda</code> prediction, and a self-contained <strong>factorised log-trace chain proxy</strong> <code class="language-math math-inline">B = \alpha \sum_i \ln\lvert V_i\rvert</code>, which is Conditional on the factorised-log-sum ansatz and is not a central limit theorem. Its scale <code class="language-math math-inline">\alpha = \mathfrak{m}_e/\!\left(q_0(q_0-1)\right)</code> is fixed by <code class="language-math math-inline">q_0</code> and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> mass alone — not <code class="language-math math-inline">Q_\beta</code>, not a fit — but it is not derived: the map from categorical energy to MeV is still open and each <code class="language-math math-inline">V_i</code> the Markov-trace ratio of a two-nucleon sub-braid for one bond type (<code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code>, <code class="language-math math-inline">p</code>–<code class="language-math math-inline">n</code>, <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code>). Because the <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond is more suppressing than the <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond, this form gives the <code class="language-math math-inline">{}^3\mathrm{H}/{}^3\mathrm{He}</code> isospin splitting the correct sign, which the isospin-blind leading term cannot, with no fit. Its size is not reproduced: with the chain bond count the miss <code class="language-math math-inline">B_{\mathrm{AME}}/B</code> is <code class="language-math math-inline">1.34</code> (<code class="language-math math-inline">{}^3\mathrm{H}</code>) and <code class="language-math math-inline">1.50</code> (<code class="language-math math-inline">{}^3\mathrm{He}</code>), so the chain test fails its <code class="language-math math-inline">1 \pm 0.25</code> tolerance; with the all-pairs count it is <code class="language-math math-inline">0.90</code> and <code class="language-math math-inline">1.00</code>; and both counts overestimate the splitting itself (<code class="language-math math-inline">1.17</code> and <code class="language-math math-inline">1.75</code> MeV against the AME <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> <code class="language-math math-inline">0.76</code> MeV). The bond-count scaling (chain versus all-pairs) is a modeling choice rather than a derived quantity, and <code class="language-math math-inline">A \ge 4</code> undershoots, so this remains a structural estimator: the absolute mass still carries the nucleon-mass gap above. The binding-form diagram is given in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-standard-part-functor">standard-part map</a> appendix.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:q-clt-jsj-mass-scaling</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>q-CLT / JSJ volume scaling for heavy isotopes</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity</dd>
+<dt>tags</dt><dd><ul><li>q-clt</li><li>jsj</li><li>mass-scaling</li><li>heavy-isotopes</li><li>binding</li></ul></dd>
+<dt>text</dt><dd>q-clt-jsj-mass-scaling.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

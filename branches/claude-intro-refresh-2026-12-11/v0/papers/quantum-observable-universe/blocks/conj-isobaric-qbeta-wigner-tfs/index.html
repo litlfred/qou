@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:isobaric-qbeta-wigner-tfs</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-isobaric-qbeta-wigner-tfs",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:isobaric-qbeta-wigner-tfs",
+  "kind": "conjecture",
+  "title": "Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement",
+    "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "cites": [
+    "references/cottingham1963",
+    "references/walker-loud-carlson-miller2012",
+    "references/thomas1927",
+    "references/wigner1937",
+    "references/nilsson1955",
+    "references/bohr-wheeler1939"
+  ],
+  "tags": [
+    "beta-decay",
+    "cottingham-formula",
+    "thomas-fermi",
+    "wigner-su4",
+    "nilsson-model",
+    "isobaric-perturbation"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass",
+  "text": "isobaric-qbeta-wigner-tfs-conjecture.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-isobaric-qbeta-wigner-tfs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:isobaric-qbeta-wigner-tfs</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-isobaric-qbeta-wigner-tfs</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:isobaric-qbeta-wigner-tfs">en/quantum-observable-universe/#conj:isobaric-qbeta-wigner-tfs</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-<code class="language-math math-inline">A</code> Hellmann--Feynman Nilsson--Wigner isobaric operator.</strong> <strong>Conjecture.</strong> At the proton-anchored substrate modulus <code class="language-math math-inline">q_0 > 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>), electron rest-energy scale <code class="language-math math-inline">m_e</code>, fine-structure root <code class="language-math math-inline">\alpha_{\mathrm{EM}}(q_0)</code>, and pion Compton range <code class="language-math math-inline">\bar\lambda_\pi = \hbar c / m_{\pi^\pm}</code>:</p>
+<ol>
+<li><em>Unit-exact inelastic Cottingham free-neutron endpoint and categorical Hartree--Thomas--Fermi--Scott atomic shift.</em> Neutral-atom <code class="language-math math-inline">\beta^-</code> release evaluates the once-subtracted <code class="language-math math-inline">\mathrm{SU}(6)</code> Reeb-dipole Cottingham plus Foldy--Darwin recoil neutron--proton splitting <code class="language-math math-inline">Q_n(q_0) = \Delta m_{np}(q_0) - m_e</code> (<a href="../../../../../en/quantum-observable-universe/#prop:cottingham-np-split">Pell-hyperbola Euclidean Cottingham reduction</a>) <span class="cite" data-keys="cottingham1963 walker-loud-carlson-miller2012">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cottingham1963/">Cottingham 1963</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/walker-loud-carlson-miller2012/">Walker-Loud et al. 2012</a>]</span> together with the neutral-atom Thomas--Fermi--Scott electron-shell binding <code class="language-math math-inline">B_e^{\mathrm{TFS}}(Z) = E_h(q_0)\bigl(c_{\mathrm{TF}}^{\mathrm{Rob}} Z^{7/3} - \tfrac{1}{2} Z^2\bigr)</code> at Hartree scale <code class="language-math math-inline">E_h(q_0) = m_e c^2\,\alpha_{\mathrm{EM}}(q_0)^2</code> and Roberts constant <code class="language-math math-inline">c_{\mathrm{TF}}^{\mathrm{Rob}} = \frac{1225}{144(12\pi)^{2/3}}</code> (<code class="language-math math-inline">144\,c_{\mathrm{num}} = 1225\,c_{\mathrm{den}}</code>) <span class="cite" data-keys="thomas1927">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thomas1927/">Thomas 1927</a>]</span>.</li>
+<li><em>Shared-<code class="language-math math-inline">A</code> Hellmann--Feynman Nilsson--Wigner--single-Yukawa isobaric fiber.</em> On the three-dimensional <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> bulk honeycomb phase (<a href="../../../../../en/quantum-observable-universe/#prop:simplicial-jm4-topological-regime-boundary">simplicial four-row Jucys--Murphy topological regime boundary</a>), fixed-<code class="language-math math-inline">A</code> isobaric nuclear binding differences <code class="language-math math-inline">\Delta_{\beta^-} B(Z, N)</code> evaluate on the midpoint quadrupole deformation <code class="language-math math-inline">\bar\beta_2 = \tfrac{1}{2}(\beta_2^{\mathrm{eff}}(Z, N) + \beta_2^{\mathrm{eff}}(Z + 1, N - 1))</code> <span class="cite" data-keys="nilsson1955 bohr-wheeler1939">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nilsson1955/">Nilsson 1955</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-wheeler1939/">Bohr and Wheeler 1939</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:nilsson-deformed-shell-and-oddodd-pairing">Nilsson quadrupole trace-zero law</a>) with virial Fermi-kinetic <code class="language-math math-inline">I^2</code> plus the linear-kink form <code class="language-math math-inline">|I|(|I| + 4) = 4T(T+2)</code> (not the <code class="language-math math-inline">\mathrm{SU}(4)</code> Casimir <code class="language-math math-inline">T(T+4)</code>), with symmetry sum <code class="language-math math-inline">|I|(|I| + 2)</code> <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>, deformed Lipkin--Nogami pairing gap <code class="language-math math-inline">\Delta_{\mathrm{LN}}(A, \bar\theta_{\mathrm{eff}}) = \tfrac{1}{2}(7 - \bar\theta_{\mathrm{eff}}^2)\,w_{\mathrm{tet}}(q_0) / \sqrt{A}</code>, and single-folded Yukawa sphere electrostatic factor <code class="language-math math-inline">F_{\mathrm{Y1}}(\xi) = 1 - \tfrac{5}{2}\xi^2 + \tfrac{15}{4}\xi^3 - \tfrac{15}{4}\xi^5 + \tfrac{15}{4}\xi^3(1 + \xi)^2 e^{-2/\xi}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb">framing spin--orbit and single-Yukawa mirror-Coulomb proposition</a>).</li>
+</ol>
+<p>The shared-<code class="language-math math-inline">A</code> core cancellation, Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> <code class="language-math math-inline">\alpha</code>-step invariance and <code class="language-math math-inline">\beta^-</code> linear kink, Racah--Lipkin--Nogami deformed gap bounds, and neutral-atom Thomas--Fermi--Scott positivity are proved in <a href="../../../../../en/quantum-observable-universe/#thm:isobaric-perturbation-wigner-and-atomic-rearrangement">the pre-Archimedean shared-<code class="language-math math-inline">A</code> isobaric perturbation, Wigner supermultiplet, and atomic rearrangement theorem</a>; no unconditional identification of these physical scale parameters is assumed.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:isobaric-qbeta-wigner-tfs</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement</li><li>papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing</li><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</li><li>papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/cottingham1963</li><li>references/walker-loud-carlson-miller2012</li><li>references/thomas1927</li><li>references/wigner1937</li><li>references/nilsson1955</li><li>references/bohr-wheeler1939</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>cottingham-formula</li><li>thomas-fermi</li><li>wigner-su4</li><li>nilsson-model</li><li>isobaric-perturbation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass</dd>
+<dt>text</dt><dd>isobaric-qbeta-wigner-tfs-conjecture.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJECTION: F(P1,P2) needs TWO distinct slopes, but C1 at infinity has ONE - is the 'two Stokes multipliers' target well-posed? (qou-qbp5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qbp5",
+  "dcterms:title": "OBJECTION: F(P1,P2) needs TWO distinct slopes, but C1 at infinity has ONE - is the 'two Stokes multipliers' target well-posed?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T09:05:00Z",
+  "dcterms:modified": "2026-08-08T11:35:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbp5--objection-f-p1-p2-needs-two-distinct-slopes-but-c1-a.md"
+  },
+  "dcterms:description": "**Raised 2026-08-08 while doing S2. This may invalidate the S3 target as framed;\nresolve BEFORE any further work on `qou-qbs4`.**\n\n## The objection\n\nRSZ (`library/arxiv-0903.0853v3/0903.0853v3.pdf` p.21, Def 2.3.1 setup; text extracted from the\nFlateDecode streams since this sandbox has no pdftotext):\n\n  \"Let us fix a formal class, that is, a pure module: M0 := P1 (+) ... (+) Pk.\n   Here, each Pi is pure isoclinic of slope mu_i in Q and rank r_i in N and we\n   assume that mu_1 < ... < mu_k.\"\n\nSo `P1,...,Pk` are the graded pieces of the **slope filtration** -- one per\n**DISTINCT** slope, strictly increasing. `F(P1,P2)` therefore presupposes **two\ndistinct slopes**.\n\nBut C1's Newton polygon at infinity is a **single edge** (2,0)->(0,1) of slope\n1/2 -- verified independently this session by computing deg_x of the coefficients\n(see `QOU/QBeta/C1NewtonRamification.lean`). One edge = one slope = **pure\nisoclinic**, i.e. `k = 1`. A pure module has no extension data to classify:\n`F(P1)` is trivial.\n\nWorse (RSZ p.19): for non-integral slope `mu = d/r` in lowest terms -- here\n`1/2`, so `d=1, r=2` -- van der Put-Reversat's classification says such a module\nis **irreducible**. An irreducible module has no proper filtration at all.\n\n**If this reading is right, C1's infinity singularity carries NO local Stokes\ndata, and \"two Stokes multipliers U in C^2\" is a category error at that site.**\n\n## What could rescue the original framing (check each)\n\n1. **The multipliers are GLOBAL, not local at infinity.** C1 is Fuchsian at 0\n   (slope 0) and irregular at infinity (slope 1/2). The 0-vs-infinity connection\n   datum is the **Birkhoff matrix** -- which is exactly what W2 is named for\n   (\"the Birkhoff-matrix infinity-side of the C1 module\"). Local isoformal\n   classification at infinity and the global connection problem are DIFFERENT\n   objects; the C^2 may belong to the latter. **This is the most likely\n   resolution and should be checked first.**\n2. **The slope data is not what the 08-01 audit recorded.** If the polygon at\n   infinity actually has two edges (e.g. slopes 0 and 1/2), then k=2 and\n   F(P1,P2) is well-posed with r1=r2=1. My computation says one edge, but it\n   depends on the valuation convention at infinity -- re-derive independently.\n3. **Post-ramification splitting.** After `z = zeta^2` the slope becomes integral\n   (1) and the rank-2 piece may split into two rank-1 pieces -- but they would\n   share the SAME slope, so k=1 still and F(...) is still trivial. This does NOT\n   rescue it on its own; noted so it is not re-proposed.\n\n## Scope discipline\n\nThis is an **objection, not a refutation**. I read ~3 pages of a 174-page\nmonograph; the `r1 = r2 = 1` and `F(P1,P2) = C^2` claims in\n`2026-08-01-c1-inf-slope-half-rsz-stokes.md` may rest on context I have not read.\nDo NOT write \"refuted\" anywhere on the basis of this bean. What is warranted is:\n**the target needs re-derivation before more effort goes into extracting it.**\n\n## Lit that would settle it\n\n- RSZ §3.3 in full (LOCAL: `library/arxiv-0903.0853v3/0903.0853v3.pdf`) -- specifically whether the\n  Stokes/Birkhoff data at a single irregular point is being conflated with the\n  isoformal classification of a multi-slope module.\n- **van der Put-Reversat [56]** (pure-module classification; NOT in `library/`) --\n  needed to confirm the irreducibility claim for slope `d/r` coprime. This is the\n  one genuine external ask.\n\n## CONFIRMED 2026-08-08 by RSZ's own text — and it is worse than the objection\n\nRead §3.3 in full. Three direct quotes settle it.\n\n**1. §3.3 is only about INTEGRAL slopes.** Its title:\n\n    \"3.3. EXPLICIT DESCRIPTION OF F(P1,...,Pk) IN THE CASE OF INTEGRAL SLOPES\"\n\nC1's slope is 1/2. Not integral. §3.3 does not apply to it at all.\n\n**2. The \"level d\" is the SLOPE DIFFERENCE, not a denominator.** RSZ p.38,\nExample 3.3.3, deriving the very recurrence we formalized:\n\n    \"... where we denoted d := mu_2 - mu_1 in N the level of the above\n     inhomogeneous equation.\"\n\nSo `d` is the gap between two consecutive slopes of the filtration, and it is a\nNATURAL NUMBER because §3.3 assumes integral slopes. The 08-01 audit's\n\"slope 1/2 => level d = 2 (the denominator of the slope)\" is a **misreading**.\nThere is no level without two slopes.\n\n**3. Dimension count confirms k=1 is trivial.** Theorem 3.3.5: `F(P1,...,Pk)` is\nan affine space of dimension `sum_{i<j} r_i r_j (mu_j - mu_i)`. With `k = 1` the\nsum is empty: **dimension 0**. A single-slope module has no isoformal moduli.\n\n**4. The correct reference for non-integral slopes exists and is NOT in uploads:**\n\n    \"A generalisation of Birkhoff-Guenther normal form to the case of arbitrary\n     slopes has recently been obtained by Virginie Bugeaud [14].\"\n\n## Consequence\n\nThe chain \"C1 has slope 1/2 => level d=2 => q-Borel B_{q,2} => F(P1,P2) = C^2 =>\ntwo Stokes multipliers\" is **not RSZ's**. Each link misreads a §3.3 that is\nexplicitly restricted to integral slopes, and the pivotal one (`d` = denominator\nvs `d` = slope difference) inverts the meaning of the central parameter.\n\n**This is a mis-citation, not a mathematical refutation.** C1's infinity residual\nmay well be genuinely wild and interesting; what is wrong is the mapping onto\n§3.3. The right frame for a single non-integral slope is Bugeaud [14], or the\nglobal 0-vs-infinity Birkhoff connection problem (rescue 1, still live and now\nthe most likely home of any C^2).\n\n## What this does NOT invalidate\n\n- **S0** (`qou-qbk1`): the level-`d` kernel is correctly formalized for arbitrary\n  `d` from the recurrence RSZ states. The math stands; only the claim that\n  `d = 2` is C1's level is withdrawn.\n- **S2's Newton work** (`qou-qbr3`): the polygon, the edge, the characteristic\n  equation and the proved non-removability of `sqrt(q-1)` are computed from the\n  operator itself and are independent of RSZ's framing.\n- **S1's arithmetic** (`qou-qbg2`): `ramified_qBorel_budget` (m^2 = m(m-1) + m)\n  is a true theorem. But **its INTERPRETATION is withdrawn** -- see that bean.\n\n## Bugeaud [14] OBTAINED — and it does NOT rescue the framing\n\nOwner uploaded it 2026-08-08 (commit 733a88b8):\n`library/crmath-2011-349-19-20-1037-0/CRMATH_2011__349_19-20_1037_0.pdf`. Identity metadata-verified from the\nPDF's own `/Title`, `/Author` and `dc:description` (the body text is a\nfont-subset encoding and does not extract, but the metadata is plain):\n\n  Virginie Bugeaud, \"Classification analytique et theorie de Galois locales des\n  modules aux q-differences a pentes non entieres\",\n  C. R. Acad. Sci. Paris, Ser. I, 349 (2011) 1037-1039, doi 10.1016/j.crma.2011.09.002\n\nExactly RSZ's [14]. Registered in `content/schema/references.ts` as `bugeaud2011`.\n\n**Its section bookmarks settle the last open possibility:**\n\n  1 Introduction\n  2 Classification analytique isoformelle a DEUX PENTES\n  3 Operateurs de Stokes\n  4 Groupe de Galois formel\n\nSo the non-integral generalisation is **still a two-slope theory**. Combined with\nRSZ §3.3 (integral, also two-slope) this closes the gap: **no version of the\napparatus -- integral or ramified -- supplies Stokes data for a module that is\npure isoclinic at the point in question.** Bugeaud lifts the integrality\nrestriction, not the two-slope requirement.\n\n**Status of the three candidate rescues from the original objection:**\n\n1. **Global 0-vs-infinity (Birkhoff) rather than local at infinity** -- STILL LIVE,\n   and now the only survivor. C1 is Fuchsian at 0 and irregular at infinity; a\n   connection datum between two singular points is a different object from the\n   local isoformal class at one of them, and W2 is literally named for the\n   Birkhoff matrix. **This is where any C^2 must come from, if anywhere.**\n2. **The polygon actually has two edges** -- would need the 08-01 slope data to be\n   wrong. My independent computation says one edge. Cheap to re-derive; do that\n   before trusting rescue 1.\n3. **Post-ramification splitting** -- DEAD, as recorded: same slope, k=1 still.\n\n**Remaining lit gap:** none for this question. RSZ and Bugeaud are both local and\nboth need two slopes. If rescue 1 is pursued, the relevant literature is the\nq-analogue of the Birkhoff connection problem, not §3.3.\n\n## CLOSED 2026-08-08 — objection UPHELD, written up\n\nFull write-up: `docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md`. RSZ's own\ntext (§3.3 title; `d := mu_2 - mu_1` p.38; Thm 3.3.5 dim 0 at k=1; p.21 Def 2.3.1)\nplus Bugeaud [14]'s two-slope §2 close it. Mis-citation, not refutation of the\nphysics. Dependent beans qbg2/qbr3/qbq6/qbs4 marked void."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qbp5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-qbp5</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>OBJECTION: F(P1,P2) needs TWO distinct slopes, but C1 at infinity has ONE - is the 'two Stokes multipliers' target well-posed?</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T09:05:00Z">2026-08-08 09:05 UTC</time></span>
+      <span>Updated <time datetime="2026-08-08T11:35:00Z">2026-08-08 11:35 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbp5--objection-f-p1-p2-needs-two-distinct-slopes-but-c1-a.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qbp5--objection-f-p1-p2-needs-two-distinct-slopes-but-c1-a.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-qbp5</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:05:00Z">2026-08-08 09:05 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-08T11:35:00Z">2026-08-08 11:35 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><strong>Raised 2026-08-08 while doing S2. This may invalidate the S3 target as framed;
+resolve BEFORE any further work on <a href="../qou-qbs4/"><code>qou-qbs4</code></a>.</strong></p>
+<h2>The objection</h2>
+<p>RSZ (<code>library/arxiv-0903.0853v3/0903.0853v3.pdf</code> p.21, Def 2.3.1 setup; text extracted from the
+FlateDecode streams since this sandbox has no pdftotext):</p>
+<p>"Let us fix a formal class, that is, a pure module: M0 := P1 (+) ... (+) Pk.
+Here, each Pi is pure isoclinic of slope mu_i in Q and rank r_i in N and we
+assume that mu_1 &#x3C; ... &#x3C; mu_k."</p>
+<p>So <code>P1,...,Pk</code> are the graded pieces of the <strong>slope filtration</strong> -- one per
+<strong>DISTINCT</strong> slope, strictly increasing. <code>F(P1,P2)</code> therefore presupposes <strong>two
+distinct slopes</strong>.</p>
+<p>But C1's Newton polygon at infinity is a <strong>single edge</strong> (2,0)->(0,1) of slope
+1/2 -- verified independently this session by computing deg_x of the coefficients
+(see <code>QOU/QBeta/C1NewtonRamification.lean</code>). One edge = one slope = <strong>pure
+isoclinic</strong>, i.e. <code>k = 1</code>. A pure module has no extension data to classify:
+<code>F(P1)</code> is trivial.</p>
+<p>Worse (RSZ p.19): for non-integral slope <code>mu = d/r</code> in lowest terms -- here
+<code>1/2</code>, so <code>d=1, r=2</code> -- van der Put-Reversat's classification says such a module
+is <strong>irreducible</strong>. An irreducible module has no proper filtration at all.</p>
+<p><strong>If this reading is right, C1's infinity singularity carries NO local Stokes
+data, and "two Stokes multipliers U in C^2" is a category error at that site.</strong></p>
+<h2>What could rescue the original framing (check each)</h2>
+<ol>
+<li><strong>The multipliers are GLOBAL, not local at infinity.</strong> C1 is Fuchsian at 0
+(slope 0) and irregular at infinity (slope 1/2). The 0-vs-infinity connection
+datum is the <strong>Birkhoff matrix</strong> -- which is exactly what W2 is named for
+("the Birkhoff-matrix infinity-side of the C1 module"). Local isoformal
+classification at infinity and the global connection problem are DIFFERENT
+objects; the C^2 may belong to the latter. <strong>This is the most likely
+resolution and should be checked first.</strong></li>
+<li><strong>The slope data is not what the 08-01 audit recorded.</strong> If the polygon at
+infinity actually has two edges (e.g. slopes 0 and 1/2), then k=2 and
+F(P1,P2) is well-posed with r1=r2=1. My computation says one edge, but it
+depends on the valuation convention at infinity -- re-derive independently.</li>
+<li><strong>Post-ramification splitting.</strong> After <code>z = zeta^2</code> the slope becomes integral
+(1) and the rank-2 piece may split into two rank-1 pieces -- but they would
+share the SAME slope, so k=1 still and F(...) is still trivial. This does NOT
+rescue it on its own; noted so it is not re-proposed.</li>
+</ol>
+<h2>Scope discipline</h2>
+<p>This is an <strong>objection, not a refutation</strong>. I read ~3 pages of a 174-page
+monograph; the <code>r1 = r2 = 1</code> and <code>F(P1,P2) = C^2</code> claims in
+<code>2026-08-01-c1-inf-slope-half-rsz-stokes.md</code> may rest on context I have not read.
+Do NOT write "refuted" anywhere on the basis of this bean. What is warranted is:
+<strong>the target needs re-derivation before more effort goes into extracting it.</strong></p>
+<h2>Lit that would settle it</h2>
+<ul>
+<li>RSZ §3.3 in full (LOCAL: <code>library/arxiv-0903.0853v3/0903.0853v3.pdf</code>) -- specifically whether the
+Stokes/Birkhoff data at a single irregular point is being conflated with the
+isoformal classification of a multi-slope module.</li>
+<li><strong>van der Put-Reversat [56]</strong> (pure-module classification; NOT in <code>library/</code>) --
+needed to confirm the irreducibility claim for slope <code>d/r</code> coprime. This is the
+one genuine external ask.</li>
+</ul>
+<h2>CONFIRMED 2026-08-08 by RSZ's own text — and it is worse than the objection</h2>
+<p>Read §3.3 in full. Three direct quotes settle it.</p>
+<p><strong>1. §3.3 is only about INTEGRAL slopes.</strong> Its title:</p>
+<pre><code>"3.3. EXPLICIT DESCRIPTION OF F(P1,...,Pk) IN THE CASE OF INTEGRAL SLOPES"
+</code></pre>
+<p>C1's slope is 1/2. Not integral. §3.3 does not apply to it at all.</p>
+<p><strong>2. The "level d" is the SLOPE DIFFERENCE, not a denominator.</strong> RSZ p.38,
+Example 3.3.3, deriving the very recurrence we formalized:</p>
+<pre><code>"... where we denoted d := mu_2 - mu_1 in N the level of the above
+ inhomogeneous equation."
+</code></pre>
+<p>So <code>d</code> is the gap between two consecutive slopes of the filtration, and it is a
+NATURAL NUMBER because §3.3 assumes integral slopes. The 08-01 audit's
+"slope 1/2 => level d = 2 (the denominator of the slope)" is a <strong>misreading</strong>.
+There is no level without two slopes.</p>
+<p><strong>3. Dimension count confirms k=1 is trivial.</strong> Theorem 3.3.5: <code>F(P1,...,Pk)</code> is
+an affine space of dimension <code>sum_{i&#x3C;j} r_i r_j (mu_j - mu_i)</code>. With <code>k = 1</code> the
+sum is empty: <strong>dimension 0</strong>. A single-slope module has no isoformal moduli.</p>
+<p><strong>4. The correct reference for non-integral slopes exists and is NOT in uploads:</strong></p>
+<pre><code>"A generalisation of Birkhoff-Guenther normal form to the case of arbitrary
+ slopes has recently been obtained by Virginie Bugeaud [14]."
+</code></pre>
+<h2>Consequence</h2>
+<p>The chain "C1 has slope 1/2 => level d=2 => q-Borel B_{q,2} => F(P1,P2) = C^2 =>
+two Stokes multipliers" is <strong>not RSZ's</strong>. Each link misreads a §3.3 that is
+explicitly restricted to integral slopes, and the pivotal one (<code>d</code> = denominator
+vs <code>d</code> = slope difference) inverts the meaning of the central parameter.</p>
+<p><strong>This is a mis-citation, not a mathematical refutation.</strong> C1's infinity residual
+may well be genuinely wild and interesting; what is wrong is the mapping onto
+§3.3. The right frame for a single non-integral slope is Bugeaud [14], or the
+global 0-vs-infinity Birkhoff connection problem (rescue 1, still live and now
+the most likely home of any C^2).</p>
+<h2>What this does NOT invalidate</h2>
+<ul>
+<li><strong>S0</strong> (<a href="../qou-qbk1/"><code>qou-qbk1</code></a>): the level-<code>d</code> kernel is correctly formalized for arbitrary
+<code>d</code> from the recurrence RSZ states. The math stands; only the claim that
+<code>d = 2</code> is C1's level is withdrawn.</li>
+<li><strong>S2's Newton work</strong> (<a href="../qou-qbr3/"><code>qou-qbr3</code></a>): the polygon, the edge, the characteristic
+equation and the proved non-removability of <code>sqrt(q-1)</code> are computed from the
+operator itself and are independent of RSZ's framing.</li>
+<li><strong>S1's arithmetic</strong> (<a href="../qou-qbg2/"><code>qou-qbg2</code></a>): <code>ramified_qBorel_budget</code> (m^2 = m(m-1) + m)
+is a true theorem. But <strong>its INTERPRETATION is withdrawn</strong> -- see that bean.</li>
+</ul>
+<h2>Bugeaud [14] OBTAINED — and it does NOT rescue the framing</h2>
+<p>Owner uploaded it 2026-08-08 (commit 733a88b8):
+<code>library/crmath-2011-349-19-20-1037-0/CRMATH_2011__349_19-20_1037_0.pdf</code>. Identity metadata-verified from the
+PDF's own <code>/Title</code>, <code>/Author</code> and <code>dc:description</code> (the body text is a
+font-subset encoding and does not extract, but the metadata is plain):</p>
+<p>Virginie Bugeaud, "Classification analytique et theorie de Galois locales des
+modules aux q-differences a pentes non entieres",
+C. R. Acad. Sci. Paris, Ser. I, 349 (2011) 1037-1039, doi 10.1016/j.crma.2011.09.002</p>
+<p>Exactly RSZ's [14]. Registered in <code>content/schema/references.ts</code> as <code>bugeaud2011</code>.</p>
+<p><strong>Its section bookmarks settle the last open possibility:</strong></p>
+<p>1 Introduction
+2 Classification analytique isoformelle a DEUX PENTES
+3 Operateurs de Stokes
+4 Groupe de Galois formel</p>
+<p>So the non-integral generalisation is <strong>still a two-slope theory</strong>. Combined with
+RSZ §3.3 (integral, also two-slope) this closes the gap: <strong>no version of the
+apparatus -- integral or ramified -- supplies Stokes data for a module that is
+pure isoclinic at the point in question.</strong> Bugeaud lifts the integrality
+restriction, not the two-slope requirement.</p>
+<p><strong>Status of the three candidate rescues from the original objection:</strong></p>
+<ol>
+<li><strong>Global 0-vs-infinity (Birkhoff) rather than local at infinity</strong> -- STILL LIVE,
+and now the only survivor. C1 is Fuchsian at 0 and irregular at infinity; a
+connection datum between two singular points is a different object from the
+local isoformal class at one of them, and W2 is literally named for the
+Birkhoff matrix. <strong>This is where any C^2 must come from, if anywhere.</strong></li>
+<li><strong>The polygon actually has two edges</strong> -- would need the 08-01 slope data to be
+wrong. My independent computation says one edge. Cheap to re-derive; do that
+before trusting rescue 1.</li>
+<li><strong>Post-ramification splitting</strong> -- DEAD, as recorded: same slope, k=1 still.</li>
+</ol>
+<p><strong>Remaining lit gap:</strong> none for this question. RSZ and Bugeaud are both local and
+both need two slopes. If rescue 1 is pursued, the relevant literature is the
+q-analogue of the Birkhoff connection problem, not §3.3.</p>
+<h2>CLOSED 2026-08-08 — objection UPHELD, written up</h2>
+<p>Full write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md"><code>docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md</code></a>. RSZ's own
+text (§3.3 title; <code>d := mu_2 - mu_1</code> p.38; Thm 3.3.5 dim 0 at k=1; p.21 Def 2.3.1)
+plus Bugeaud [14]'s two-slope §2 close it. Mis-citation, not refutation of the
+physics. Dependent beans qbg2/qbr3/qbq6/qbs4 marked void.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

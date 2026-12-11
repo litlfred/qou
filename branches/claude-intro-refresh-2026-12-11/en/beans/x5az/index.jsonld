@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "x5az",
+  "dcterms:title": "λ_A: re-examine refuted binding/shell closures vs per-knot tr_M (artifact hypothesis)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T01:21:10Z",
+  "dcterms:modified": "2026-06-24T01:49:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/x5az--%CE%BB-a-re-examine-refuted-bindingshell-closures-vs-p.md"
+  },
+  "dcterms:description": ""
+}

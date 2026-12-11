@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>QOU Visualizer | Quantum Observable Universe</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="QOU Visualizer" />
+<meta property="og:locale" content="zh" />
+<meta name="description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<meta name="twitter:description" property="og:description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<link rel="canonical" href="https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/zh/visualizer/" />
+<meta property="og:url" content="https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/zh/visualizer/" />
+<meta property="og:site_name" content="Quantum Observable Universe" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="QOU Visualizer" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories","headline":"QOU Visualizer","url":"https://litlfred.github.io/qou/branches/claude-intro-refresh-2026-12-11/zh/visualizer/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "zh",
+  "translationStatus": "unverified",
+  "translationSource": "QOU Visualizer",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": ["en","ar","es","fr","ru","zh"],
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "QOU Visualizer",
+    "src": "../../assets/qa/QOU%20Visualizer/page.translation.json",
+    "index": "../../assets/qa/QOU%20Visualizer/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "qou publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/qou/","jsonld":"https://litlfred.github.io/folio-assistant/qou/qou.jsonld","source":"https://github.com/litlfred/qou"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-search-exclude" content="true">
+
+<meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=33c9c412bc43"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=156f2296372b" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
+
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/zh/visualizer/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#h-chap:viz-overview","label":"Overview","icon":"1","children":[{"href":"#h-sec:viz-intro","label":"Introduction","icon":"1.1","depth":1},{"href":"#h-sec:viz-brings","label":"Bring's Surface","icon":"1.2","depth":1},{"href":"#h-sec:viz-knots","label":"Knot Complements","icon":"1.3","depth":1},{"href":"#h-sec:viz-double-slit","label":"Double-Slit Interferometry","icon":"1.4","depth":1},{"href":"#h-sec:viz-particle-network","label":"Networks and Braid Reconnection","icon":"1.5","depth":1},{"href":"#h-sec:viz-ring-mesh","label":"Ring Mesh","icon":"1.6","depth":1}],"fold":"6 sub-sections"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search Quantum Observable Universe" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search Quantum Observable Universe</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            
+<style>
+.fa-doc :target, .fa-doc [id] { scroll-margin-top: 4rem; }
+.fa-doc .katex-display { overflow-x: auto; overflow-y: hidden; }
+.fa-doc dfn.defterm { font-style: italic; font-weight: inherit; }
+.fa-doc .cite { opacity: .72; }
+.fa-doc .fa-blk:empty { min-height: 3rem; }
+.fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+.fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+.fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
+.fa-doc .fa-blk-lost { padding: .75rem 0; opacity: .75; font-size: .9rem; }
+.fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
+.fa-doc .fa-downloads { font-size: .9rem; }
+.fa-doc .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.fa-doc .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+.fa-doc .fa-contents ol > li::before { content: none; display: none; }
+.fa-doc .fa-contents ol > li { counter-increment: none; }
+.fa-doc .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+.fa-doc .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+.fa-doc .fa-contents li { margin: .05rem 0; }
+.fa-doc .fa-contents summary { cursor: pointer; }
+.fa-doc .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+.fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+.fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+
+.fa-doc .pc-bar { position: static; background: none; }
+
+  .fa-doc table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  .fa-doc th, .fa-doc td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  .fa-doc thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  .fa-doc tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  .fa-doc table a { color: #0b5cad; }
+  .fa-doc table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+.fa-doc { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+.fa-doc .katex { font-size: 1em; }
+.fa-doc main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+.fa-doc p, .fa-doc li { text-align: justify; hyphens: auto; }
+.fa-doc h1, .fa-doc h2, .fa-doc h3, .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+.fa-doc h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+.fa-doc h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+.fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+.fa-doc h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+.fa-doc h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+.fa-doc .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+.fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+.fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
+.fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-author-mail { text-decoration: none; display: inline-block; vertical-align: -.1em; margin-inline-start: .15em; }
+.fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+.fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+.fa-doc .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+.fa-doc .fa-front-grid .fa-front { margin-bottom: 0; }
+.fa-doc .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+.fa-doc .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+.fa-doc .fa-front-grid + .fa-abstract { margin-inline: 0; }
+@media (max-width: 52rem) {
+.fa-doc .fa-front-grid { grid-template-columns: minmax(0, 1fr); }
+.fa-doc .fa-front-grid .fa-contents { margin-top: 0; }
+}
+.fa-doc a.fa-block-kind, .fa-doc .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+.fa-doc a.fa-block-title { color: inherit; text-decoration: none; }
+.fa-doc a.fa-block-title:hover, .fa-doc a.fa-block-title:focus-visible { text-decoration: underline; color: var(--link, #2c84fa); }
+.fa-doc .cite, .fa-doc .cite a { color: inherit; opacity: 1; }
+.fa-doc :is(p, li) a:not(.fa-block-kind, .fa-block-title, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.fa-doc :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+.fa-doc .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+.fa-doc .fa-downloads, .fa-doc .fa-one-page, .fa-doc .fa-translation-badges, .fa-doc .fa-chap-open, .fa-doc .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+.fa-doc .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+.fa-doc table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+.fa-doc th, .fa-doc td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+.fa-doc thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+.fa-doc tbody tr:nth-child(even) > td { background: none; }
+.fa-doc table a { color: inherit; }
+.fa-doc .fa-block-theorem, .fa-doc .fa-block-proposition, .fa-doc .fa-block-lemma, .fa-doc .fa-block-corollary, .fa-doc .fa-block-conjecture, .fa-doc .fa-block-claim, .fa-doc .fa-block-axiom, .fa-doc .fa-block-hypothesis, .fa-doc .fa-block-definition, .fa-doc .fa-block-proof, .fa-doc .fa-block-remark, .fa-doc .fa-block-example, .fa-doc .fa-block-notation, .fa-doc .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+.fa-doc .fa-block-theorem p, .fa-doc .fa-block-theorem li, .fa-doc .fa-block-proposition p, .fa-doc .fa-block-proposition li, .fa-doc .fa-block-lemma p, .fa-doc .fa-block-lemma li, .fa-doc .fa-block-corollary p, .fa-doc .fa-block-corollary li, .fa-doc .fa-block-conjecture p, .fa-doc .fa-block-conjecture li, .fa-doc .fa-block-claim p, .fa-doc .fa-block-claim li, .fa-doc .fa-block-axiom p, .fa-doc .fa-block-axiom li, .fa-doc .fa-block-hypothesis p, .fa-doc .fa-block-hypothesis li { font-style: italic; }
+.fa-doc .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+.fa-doc .fa-block-theorem .fa-block-kind, .fa-doc .fa-block-proposition .fa-block-kind, .fa-doc .fa-block-lemma .fa-block-kind, .fa-doc .fa-block-corollary .fa-block-kind, .fa-doc .fa-block-conjecture .fa-block-kind, .fa-doc .fa-block-claim .fa-block-kind, .fa-doc .fa-block-axiom .fa-block-kind, .fa-doc .fa-block-hypothesis .fa-block-kind, .fa-doc .fa-block-definition .fa-block-kind, .fa-doc .fa-block-proof .fa-block-kind, .fa-doc .fa-block-remark .fa-block-kind, .fa-doc .fa-block-example .fa-block-kind, .fa-doc .fa-block-notation .fa-block-kind, .fa-doc .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+.fa-doc .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+.fa-doc .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+.fa-doc .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+.fa-doc .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+.fa-doc .fa-block pre { overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; }
+.fa-doc .fa-tex .tex-ph { text-align: start; }
+.fa-doc .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+.fa-doc .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+.fa-doc .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+.fa-doc .fa-untranslated-mark, .fa-doc .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/visualizer/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/visualizer/index.html">
+<link rel="alternate" hreflang="es" href="../../es/visualizer/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/visualizer/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/visualizer/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/visualizer/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/visualizer/index.html">
+<div class="fa-doc">
+<h1>
+  
+  
+    QOU Visualizer
+  
+  
+</h1>
+    
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/visualizer/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/visualizer/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/visualizer/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/visualizer/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/visualizer/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/visualizer/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 6 of 7 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-downloads">Download the current version: <a href="../../en/visualizer/export/visualizer-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/visualizer/export/visualizer-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/visualizer/export/">all formats</a></p>
+<div class="fa-front">
+<p class="fa-authors">litlfred</p>
+<p class="fa-date">2026-12-11 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/0e0ab63e1809125cc559cd4bfc7e204415669202"><code>0e0ab63e180</code></a>)</span></p>
+</div>
+
+<p><a id="chap:viz-overview"></a></p>
+<h2 id="h-chap:viz-overview">
+  
+  
+    <a href="#h-chap:viz-overview" class="anchor-heading" aria-labelledby="h-chap:viz-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1</span> Overview
+  
+  
+</h2>
+    
+<p><a id="sec:viz-intro"></a></p>
+<h3 id="h-sec:viz-intro">
+  
+  
+    <a href="#h-sec:viz-intro" class="anchor-heading" aria-labelledby="h-sec:viz-intro"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.1</span> Introduction
+  
+  
+</h3>
+    
+<p><a id="viz:intro"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The QOU Visualizer provides interactive views of the mathematical structures
+described in the Quantum Observable Universe paper. Rather than duplicating
+content, it references definitions and theorems from the main paper via
+cross-references and renders them through specialized visualization modes:</p>
+<ul>
+<li>
+<p><strong>Bring's surface</strong> — quaternionic spectral resolvents rendered as 3D
+surfaces, with controls for the torsion parameter <code class="language-math math-inline">q</code>, projection mode,
+and camera orbit.</p>
+</li>
+<li>
+<p><strong>Knot complements</strong> — hyperbolic 3-manifold computations via the SnapPea
+kernel (compiled to WebAssembly), providing volumes, Dehn fillings,
+fundamental group presentations, and homology for knot complements in
+the particle registry.</p>
+</li>
+<li>
+<p><strong>Double-slit interferometry</strong> — controlled single-particle buildup,
+piezoelectric single-slit/double-slit masking (<code class="language-math math-inline">P_1 \to P_{12} \to P_2</code>),
+evanescent wall-grazing <code class="language-math math-inline">q_{\mathrm{local}}(y)</code> boundary layers, cylindrical
+Jackson <code class="language-math math-inline">q</code>-Bessel diffraction, photonic Golden–Julia fractal envelopes, and
+secondary Huygens wavelet rings compiled to WebAssembly.</p>
+</li>
+<li>
+<p><strong>Evolving particle and vortex networks</strong> — symplectic Velocity–Verlet
+simulation of deformable double-slit atomic lattices, multi-generation
+2-component lepton link clusters, quantized vortex-filament <code class="language-math math-inline">q^{-2}</code>
+reconnection conserving categorical helicity <code class="language-math math-inline">\mathcal{H}</code>, and Huygens's
+1673 cycloid tautochrone with evolute cheek constraints.</p>
+</li>
+<li>
+<p><strong>Dependency graph</strong> — the content-object DAG, showing how definitions,
+theorems, and conjectures depend on each other, with formal verification status overlaid on each node.</p>
+</li>
+</ul>
+</div>
+<p><a id="sec:viz-brings"></a></p>
+<h3 id="h-sec:viz-brings">
+  
+  
+    <a href="#h-sec:viz-brings" class="anchor-heading" aria-labelledby="h-sec:viz-brings"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.2</span> Bring's Surface
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:viz-brings-surface"></a>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every 定义 1.1 in this document">定义 1.1</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/def-viz-brings-surface/" title="This block on its own page">Bring's surface viewport.</a></strong> The <strong>Bring's surface visualizer</strong> renders quaternionic spectral resolvents as
+interactive 3D surfaces. The viewport state is fully serialisable and can be embedded in URLs or
+Markdown to reproduce a specific view.</p>
+<p><strong>Viewport parameters:</strong></p>
+<ul>
+<li><code class="language-math math-inline">q</code> — torsion/chirality parameter. <code class="language-math math-inline">q = 0</code> is classical; <code class="language-math math-inline">q > 0</code>
+introduces chiral twist in the colour-sector coordinates
+<code class="language-math math-inline">(\mathfrak{r}, \mathfrak{g}, \mathfrak{b})</code>.</li>
+<li><strong>Mode</strong> — <code>CP1</code> shows the <code class="language-math math-inline">\mathbb{C}P^1</code> exceptional fibre;
+<code>cone</code> shows the outgoing chiral tube cones.</li>
+<li><strong>Camera</strong> — spherical coordinates <code class="language-math math-inline">(\theta, \phi, r)</code> with configurable
+look-at target.</li>
+</ul>
+<pre><code class="language-math math-display">\rho(s) = s \cdot \ell_P \cdot \sigma \cdot \Xi_q, \qquad
+\psi_i(s) = \frac{2\pi i}{3} + q \cdot 2\pi s \cdot Q \cdot \gamma</code></pre>
+</div>
+<p><a id="sec:viz-knots"></a></p>
+<h3 id="h-sec:viz-knots">
+  
+  
+    <a href="#h-sec:viz-knots" class="anchor-heading" aria-labelledby="h-sec:viz-knots"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.3</span> Knot Complements
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:viz-knot-complement"></a>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every 定义 1.2 in this document">定义 1.2</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/def-viz-knot-complement/" title="This block on its own page">Knot complement (SnapPea).</a></strong> A <strong>knot complement</strong> <code class="language-math math-inline">S^3 \setminus K</code> is the 3-manifold obtained by
+removing a tubular neighbourhood of a knot <code class="language-math math-inline">K</code> from the 3-sphere. When
+<code class="language-math math-inline">K</code> is hyperbolic, the complement admits a unique complete hyperbolic
+structure (by Mostow rigidity), and its volume is a topological invariant.</p>
+<p>The SnapPea kernel (<code>@snappea/kernel</code>, compiled to WebAssembly) computes:</p>
+<ul>
+<li><strong>Hyperbolic volume</strong> via ideal triangulations</li>
+<li><strong>Dehn filling</strong> coefficients <code class="language-math math-inline">(m, l)</code> on cusps</li>
+<li><strong>Fundamental group</strong> presentations <code class="language-math math-inline">\pi_1(S^3 \setminus K)</code></li>
+<li><strong>Homology</strong> <code class="language-math math-inline">H_1(S^3 \setminus K; \mathbb{Z})</code> via Smith normal form</li>
+<li><strong>Chern–Simons invariant</strong> (when defined)</li>
+<li><strong>Canonical form</strong> for isometry detection</li>
+</ul>
+<p>In the QOU particle registry, each knot <code class="language-math math-inline">K</code> (indexed by Alexander–Briggs
+notation) corresponds to a particle, with the hyperbolic volume encoding
+the particle's mass scale.</p>
+</div>
+<p><a id="sec:viz-double-slit"></a></p>
+<h3 id="h-sec:viz-double-slit">
+  
+  
+    <a href="#h-sec:viz-double-slit" class="anchor-heading" aria-labelledby="h-sec:viz-double-slit"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.4</span> Double-Slit Interferometry
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-simulator" markdown="1">
+<p><a id="sim:viz-double-slit"></a>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every 模拟器 in this document">模拟器</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-viz-double-slit/" title="This block on its own page">Double slit on a finite-ring mesh (Rust/WASM).</a></strong> Interactive view of a double slit on a finite mesh. The screen is a grid with a wall row and two openings; amplitudes are residues in the integers mod <code class="language-math math-inline">N</code>, and each step applies the discrete quantum pressure exactly in that ring. The screen strip counts how many steps each screen site has carried a non-zero amplitude. The same mesh can be read as an electrical network, with currents and effective resistances computed over the same ring.</p>
+</div>
+<p><a id="sec:viz-particle-network"></a></p>
+<h3 id="h-sec:viz-particle-network">
+  
+  
+    <a href="#h-sec:viz-particle-network" class="anchor-heading" aria-labelledby="h-sec:viz-particle-network"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.5</span> Networks and Braid Reconnection
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-simulator" markdown="1">
+<p><a id="sim:viz-particle-network"></a>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every 模拟器 in this document">模拟器</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-viz-particle-network/" title="This block on its own page">Networks and braid-word reconnection on a finite ring (Rust/WASM).</a></strong> Interactive view of networks and vortex reconnection over a finite ring. Graphs (a grid, the complete graph on four vertices, Bring's graph) are Kirchhoff networks over the integers mod <code class="language-math math-inline">N</code>: a unit current enters at one site and leaves at another, and the page shows potentials, edge currents, effective resistance (exact as a fraction when the graph is small) and Foster's sum. A braid word is run strand by strand to give the signed crossing count of each pair of strands; flipping one letter is the reconnection move, which changes one pair's linking number by one. The two Hecke crossing projectors are shown as residues.</p>
+</div>
+<p><a id="sec:viz-ring-mesh"></a></p>
+<h3 id="h-sec:viz-ring-mesh">
+  
+  
+    <a href="#h-sec:viz-ring-mesh" class="anchor-heading" aria-labelledby="h-sec:viz-ring-mesh"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.6</span> Ring Mesh
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-simulator" markdown="1">
+<p><a id="sim:ring-mesh-stepper"></a>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every 模拟器 in this document">模拟器</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-ring-mesh-stepper/" title="This block on its own page">Ring Mesh Stepper.</a></strong> <strong>Simulator (Ring Mesh Stepper).</strong> A mesh carries one amplitude per site, a residue in the integers modulo <code class="language-math math-inline">N</code>. A step replaces each amplitude by a ring expression in its neighbours and <code class="language-math math-inline">q</code>; there is no clock, no decimal arithmetic and no measured constant. The scenes are a square grid, the fold ribbon of tetrahedra, a double slit, the tetrahedron and the Bring map graph. In the electrical model each scene is a Kirchhoff network over the same ring, and a site can be eliminated by the star-mesh (Kron) rule of <a href="#prop:kron-reduction">Kron reduction</a>. The two step rules offered are readings, not theorems.</p>
+<p>The page exports the canvas together with its provenance record. <a href="#fig:ring-mesh-slit-steps">Figure</a> was made this way.</p>
+</div>
+<div class="fa-numbered fa-numbered-diagram" markdown="1">
+<p><a id="fig:ring-mesh-slit-steps"></a></p>
+<p><strong>Figure (ring mesh double slit).</strong> A frame of the <a href="#sim:ring-mesh-stepper">Ring Mesh Stepper</a>, exported with its provenance record. The live panel reproduces it from the same view; the screen counts shown below the canvas there are not part of the figure.</p>
+<p><em>Double-slit scene of the Ring Mesh Stepper in the integers modulo 101 after 60 steps of the pressure rule, <code class="language-math math-inline">q = 3</code>. Colour is the distance of each residue from <code class="language-math math-inline">0</code>; a ringed site has an amplitude that is not a unit, where the pressure is undefined. The step rule is a reading, not a theorem. Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 6ea0854 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07.</em></p>
+<p><strong>图 1.</strong> <em>Double slit in the integers mod 101 after 60 pressure steps (a reading)</em> <a href="#fig:ring-mesh-slit-steps" class="block-anchor" aria-label="Link to 图 1" title="Link to 图 1"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+</div>
+
+</div>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<!-- fa-doc:end -->
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">Quantum Observable Universe — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/hecke-engine/src/matrix_m_mpfr.rs`."><title>matrix_m_mpfr.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="hecke_engine" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/hecke_engine/matrix_m_mpfr.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">hecke_engine/</div>matrix_m_mpfr.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Matrix-M block-restricted χ^λ at substrate q_0 — Rust port of the
+<a href=#2 id=2 data-nosnippet>2</a>//! mpmath backend ([PR #1993](https://github.com/litlfred/qou/pull/1993))
+<a href=#3 id=3 data-nosnippet>3</a>//! and the consumer wire-in ([PR #2000](https://github.com/litlfred/qou/pull/2000)).
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Per the optimization audit
+<a href=#6 id=6 data-nosnippet>6</a>//! `docs/audits/2026-06-08-matrix-m-optimization-A-8-9-path.md` Tier 2,
+<a href=#7 id=7 data-nosnippet>7</a>//! porting the Phase-1.2 μ_p decomposition path to Rust gives a
+<a href=#8 id=8 data-nosnippet>8</a>//! ~100-1000× per-multiply speedup over `mpmath.mpf` (replaces Python
+<a href=#9 id=9 data-nosnippet>9</a>//! object dispatch with native `rug::Float` arithmetic), bringing ⁹Be
+<a href=#10 id=10 data-nosnippet>10</a>//! from minutes to seconds.
+<a href=#11 id=11 data-nosnippet>11</a>//!
+<a href=#12 id=12 data-nosnippet>12</a>//! ## What this module does
+<a href=#13 id=13 data-nosnippet>13</a>//!
+<a href=#14 id=14 data-nosnippet>14</a>//! For an atom braid β = β_left · σ_{k_split}^{bridge_sign} · β_right
+<a href=#15 id=15 data-nosnippet>15</a>//! (parabolic-shaped, see Python `chi_lambda_via_mu_p_decomposition`):
+<a href=#16 id=16 data-nosnippet>16</a>//!
+<a href=#17 id=17 data-nosnippet>17</a>//! 1. **Precompute per-μ_p block tables** at the substrate q_0:
+<a href=#18 id=18 data-nosnippet>18</a>//!    - For each μ_p ⊢ k_split grouping of the SYT basis of V_λ
+<a href=#19 id=19 data-nosnippet>19</a>//!    - Extract σ_g restricted to the block, for g = 1..k_split-1
+<a href=#20 id=20 data-nosnippet>20</a>//!      (left H_{k_split} generators preserve μ_p)
+<a href=#21 id=21 data-nosnippet>21</a>//!    - Extract σ_g restricted to the block, for g = k_split+1..n-1
+<a href=#22 id=22 data-nosnippet>22</a>//!      (right H_{n-k_split} generators preserve μ_p)
+<a href=#23 id=23 data-nosnippet>23</a>//!    - Extract the DIAGONAL block of σ_{k_split} (the bridge — off-
+<a href=#24 id=24 data-nosnippet>24</a>//!      diagonals don't enter the trace)
+<a href=#25 id=25 data-nosnippet>25</a>//!    - Full dim_V_λ × dim_V_λ matrices are built ONCE then dropped.
+<a href=#26 id=26 data-nosnippet>26</a>//!
+<a href=#27 id=27 data-nosnippet>27</a>//! 2. **At call time**: per μ_p, build
+<a href=#28 id=28 data-nosnippet>28</a>//!      B_p = ∏ block_σ_left[g]^{sign}   (signs encode inverse via h)
+<a href=#29 id=29 data-nosnippet>29</a>//!      B_n = ∏ block_σ_right[g]^{sign}
+<a href=#30 id=30 data-nosnippet>30</a>//!      M = block_σ_{k_split}^{bridge_sign}
+<a href=#31 id=31 data-nosnippet>31</a>//!    Sum Tr[B_p · M · B_n] over μ_p — that's χ^λ(T_β)(q_0).
+<a href=#32 id=32 data-nosnippet>32</a>//!
+<a href=#33 id=33 data-nosnippet>33</a>//! ## NO f64 in compute path
+<a href=#34 id=34 data-nosnippet>34</a>//!
+<a href=#35 id=35 data-nosnippet>35</a>//! `rug::Float` at `dps_to_bits(dps)` precision throughout. Mirrors
+<a href=#36 id=36 data-nosnippet>36</a>//! `seminormal_mpfr.rs` conventions exactly. The substrate q comes in
+<a href=#37 id=37 data-nosnippet>37</a>//! as a decimal string (no f64 round-trip at the boundary).
+<a href=#38 id=38 data-nosnippet>38</a>//!
+<a href=#39 id=39 data-nosnippet>39</a>//! ## Δ_λ-gate
+<a href=#40 id=40 data-nosnippet>40</a>//!
+<a href=#41 id=41 data-nosnippet>41</a>//! Pure Rust port of the trace identity from PR #1980/#1985/#1987/
+<a href=#42 id=42 data-nosnippet>42</a>//! #1993/#2000. No new ansatz, no fit, no calibration parameter.
+<a href=#43 id=43 data-nosnippet>43</a>
+<a href=#44 id=44 data-nosnippet>44</a></span><span class="kw">use </span>std::collections::HashMap;
+<a href=#45 id=45 data-nosnippet>45</a>
+<a href=#46 id=46 data-nosnippet>46</a><span class="kw">use </span>rug::Float;
+<a href=#47 id=47 data-nosnippet>47</a>
+<a href=#48 id=48 data-nosnippet>48</a><span class="kw">use </span><span class="kw">crate</span>::seminormal::standard_young_tableaux;
+<a href=#49 id=49 data-nosnippet>49</a><span class="kw">use </span><span class="kw">crate</span>::seminormal_mpfr::{dps_to_bits, seminormal_matrices_mpfr, SparseMatrixMpfr};
+<a href=#50 id=50 data-nosnippet>50</a>
+<a href=#51 id=51 data-nosnippet>51</a><span class="doccomment">/// Dense block matrix at mpfr precision — row-major `Vec&lt;Vec&lt;Float&gt;&gt;`.
+<a href=#52 id=52 data-nosnippet>52</a>/// Block sizes here are small (≤ dim V_λ for parabolic, ≤ ~100 in
+<a href=#53 id=53 data-nosnippet>53</a>/// practice for the deuteron through ⁴He range). For the per-(μ_p)
+<a href=#54 id=54 data-nosnippet>54</a>/// blocks the typical size is ≤ ~25.
+<a href=#55 id=55 data-nosnippet>55</a></span><span class="kw">pub type </span>DenseBlockMpfr = Vec&lt;Vec&lt;Float&gt;&gt;;
+<a href=#56 id=56 data-nosnippet>56</a>
+<a href=#57 id=57 data-nosnippet>57</a><span class="doccomment">/// Per-μ_p block data for the matrix-M trace formula at substrate q.
+<a href=#58 id=58 data-nosnippet>58</a></span><span class="attr">#[derive(Clone, Debug)]
+<a href=#59 id=59 data-nosnippet>59</a></span><span class="kw">pub struct </span>BlockDataMpfr {
+<a href=#60 id=60 data-nosnippet>60</a>    <span class="kw">pub </span>mu_p: Vec&lt;usize&gt;,
+<a href=#61 id=61 data-nosnippet>61</a>    <span class="kw">pub </span>indices: Vec&lt;usize&gt;,
+<a href=#62 id=62 data-nosnippet>62</a>    <span class="kw">pub </span>size: usize,
+<a href=#63 id=63 data-nosnippet>63</a>    <span class="doccomment">/// `sigmas_left[g]` = σ_g restricted to this μ_p-block, for
+<a href=#64 id=64 data-nosnippet>64</a>    /// `g = 1..k_split-1` (left parabolic generators preserve μ_p).
+<a href=#65 id=65 data-nosnippet>65</a>    </span><span class="kw">pub </span>sigmas_left: HashMap&lt;usize, DenseBlockMpfr&gt;,
+<a href=#66 id=66 data-nosnippet>66</a>    <span class="doccomment">/// `sigmas_right[g]` = σ_g restricted to this μ_p-block, for
+<a href=#67 id=67 data-nosnippet>67</a>    /// `g = k_split+1..n-1` (right parabolic generators also preserve μ_p).
+<a href=#68 id=68 data-nosnippet>68</a>    </span><span class="kw">pub </span>sigmas_right: HashMap&lt;usize, DenseBlockMpfr&gt;,
+<a href=#69 id=69 data-nosnippet>69</a>    <span class="doccomment">/// Diagonal-μ_p block of σ_{k_split} (the bridge). Only the
+<a href=#70 id=70 data-nosnippet>70</a>    /// diagonal block contributes to the trace formula.
+<a href=#71 id=71 data-nosnippet>71</a>    </span><span class="kw">pub </span>m_pp: DenseBlockMpfr,
+<a href=#72 id=72 data-nosnippet>72</a>}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a><span class="doccomment">/// Top-level matrix-M cache for one (shape, k_split, q) configuration.
+<a href=#75 id=75 data-nosnippet>75</a></span><span class="attr">#[derive(Clone, Debug)]
+<a href=#76 id=76 data-nosnippet>76</a></span><span class="kw">pub struct </span>MatrixMCacheMpfr {
+<a href=#77 id=77 data-nosnippet>77</a>    <span class="kw">pub </span>shape: Vec&lt;usize&gt;,
+<a href=#78 id=78 data-nosnippet>78</a>    <span class="kw">pub </span>k_split: usize,
+<a href=#79 id=79 data-nosnippet>79</a>    <span class="kw">pub </span>dim: usize,
+<a href=#80 id=80 data-nosnippet>80</a>    <span class="kw">pub </span>prec: u32,
+<a href=#81 id=81 data-nosnippet>81</a>    <span class="kw">pub </span>h: Float,
+<a href=#82 id=82 data-nosnippet>82</a>    <span class="kw">pub </span>blocks: HashMap&lt;Vec&lt;usize&gt;, BlockDataMpfr&gt;,
+<a href=#83 id=83 data-nosnippet>83</a>}
+<a href=#84 id=84 data-nosnippet>84</a>
+<a href=#85 id=85 data-nosnippet>85</a><span class="comment">// ── SYT grouping by μ_p ────────────────────────────────────────────
+<a href=#86 id=86 data-nosnippet>86</a>
+<a href=#87 id=87 data-nosnippet>87</a></span><span class="doccomment">/// Group SYT indices of `shape` by μ_p = shape of first-k_split cells.
+<a href=#88 id=88 data-nosnippet>88</a>///
+<a href=#89 id=89 data-nosnippet>89</a>/// Returns a map μ_p (as partition tuple) → sorted Vec of SYT indices
+<a href=#90 id=90 data-nosnippet>90</a>/// whose first `k_split` entries form a sub-tableau of shape μ_p.
+<a href=#91 id=91 data-nosnippet>91</a>///
+<a href=#92 id=92 data-nosnippet>92</a>/// `k_split = 0` is rejected: a 0-cell μ_p has no meaning under the
+<a href=#93 id=93 data-nosnippet>93</a>/// parabolic split (and would silently drop every SYT into the empty-
+<a href=#94 id=94 data-nosnippet>94</a>/// partition group, masking caller bugs).
+<a href=#95 id=95 data-nosnippet>95</a></span><span class="kw">pub fn </span>group_syts_by_mu_p(shape: <span class="kw-2">&amp;</span>[usize], k_split: usize) -&gt; HashMap&lt;Vec&lt;usize&gt;, Vec&lt;usize&gt;&gt; {
+<a href=#96 id=96 data-nosnippet>96</a>    <span class="macro">assert!</span>(
+<a href=#97 id=97 data-nosnippet>97</a>        k_split &gt;= <span class="number">1</span>,
+<a href=#98 id=98 data-nosnippet>98</a>        <span class="string">"group_syts_by_mu_p: k_split must be ≥ 1 (the 1-based bridge index); got 0 — every SYT would silently drop into an empty μ_p group"</span>,
+<a href=#99 id=99 data-nosnippet>99</a>    );
+<a href=#100 id=100 data-nosnippet>100</a>    <span class="kw">let </span>n: usize = shape.iter().sum();
+<a href=#101 id=101 data-nosnippet>101</a>    <span class="macro">assert!</span>(
+<a href=#102 id=102 data-nosnippet>102</a>        k_split &lt;= n,
+<a href=#103 id=103 data-nosnippet>103</a>        <span class="string">"group_syts_by_mu_p: k_split={} &gt; shape sum {}: no SYT has that many cells to restrict to"</span>,
+<a href=#104 id=104 data-nosnippet>104</a>        k_split,
+<a href=#105 id=105 data-nosnippet>105</a>        n,
+<a href=#106 id=106 data-nosnippet>106</a>    );
+<a href=#107 id=107 data-nosnippet>107</a>    <span class="kw">let </span>syts = standard_young_tableaux(shape);
+<a href=#108 id=108 data-nosnippet>108</a>    <span class="kw">let </span><span class="kw-2">mut </span>groups: HashMap&lt;Vec&lt;usize&gt;, Vec&lt;usize&gt;&gt; = HashMap::new();
+<a href=#109 id=109 data-nosnippet>109</a>    <span class="kw">for </span>(i, syt) <span class="kw">in </span>syts.iter().enumerate() {
+<a href=#110 id=110 data-nosnippet>110</a>        <span class="comment">// Count cells per row among the first k_split SYT entries.
+<a href=#111 id=111 data-nosnippet>111</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>row_counts: HashMap&lt;usize, usize&gt; = HashMap::new();
+<a href=#112 id=112 data-nosnippet>112</a>        <span class="kw">for </span>k <span class="kw">in </span><span class="number">0</span>..k_split.min(syt.len()) {
+<a href=#113 id=113 data-nosnippet>113</a>            <span class="kw">let </span>row = syt[k].<span class="number">0</span>;
+<a href=#114 id=114 data-nosnippet>114</a>            <span class="kw-2">*</span>row_counts.entry(row).or_insert(<span class="number">0</span>) += <span class="number">1</span>;
+<a href=#115 id=115 data-nosnippet>115</a>        }
+<a href=#116 id=116 data-nosnippet>116</a>        <span class="comment">// With k_split ≥ 1 (asserted above) and syt.len() ≥ k_split
+<a href=#117 id=117 data-nosnippet>117</a>        // (every SYT of a partition of n ≥ k_split has at least k_split
+<a href=#118 id=118 data-nosnippet>118</a>        // cells), row_counts is always non-empty here.
+<a href=#119 id=119 data-nosnippet>119</a>        </span><span class="macro">debug_assert!</span>(!row_counts.is_empty());
+<a href=#120 id=120 data-nosnippet>120</a>        <span class="kw">let </span>max_row = row_counts.keys().max().copied().unwrap_or(<span class="number">0</span>);
+<a href=#121 id=121 data-nosnippet>121</a>        <span class="comment">// max_row is the highest row index that received an entry,
+<a href=#122 id=122 data-nosnippet>122</a>        // so row_counts[max_row] ≥ 1 — no trailing-zero strip needed.
+<a href=#123 id=123 data-nosnippet>123</a>        </span><span class="kw">let </span>mu_p: Vec&lt;usize&gt; = (<span class="number">0</span>..=max_row)
+<a href=#124 id=124 data-nosnippet>124</a>            .map(|r| row_counts.get(<span class="kw-2">&amp;</span>r).copied().unwrap_or(<span class="number">0</span>))
+<a href=#125 id=125 data-nosnippet>125</a>            .collect();
+<a href=#126 id=126 data-nosnippet>126</a>        groups.entry(mu_p).or_default().push(i);
+<a href=#127 id=127 data-nosnippet>127</a>    }
+<a href=#128 id=128 data-nosnippet>128</a>    groups
+<a href=#129 id=129 data-nosnippet>129</a>}
+<a href=#130 id=130 data-nosnippet>130</a>
+<a href=#131 id=131 data-nosnippet>131</a><span class="comment">// ── Dense matrix helpers (mpfr) ────────────────────────────────────
+<a href=#132 id=132 data-nosnippet>132</a>
+<a href=#133 id=133 data-nosnippet>133</a></span><span class="kw">fn </span>dense_zero(size: usize, prec: u32) -&gt; DenseBlockMpfr {
+<a href=#134 id=134 data-nosnippet>134</a>    (<span class="number">0</span>..size)
+<a href=#135 id=135 data-nosnippet>135</a>        .map(|<span class="kw">_</span>| (<span class="number">0</span>..size).map(|<span class="kw">_</span>| Float::with_val(prec, <span class="number">0</span>)).collect())
+<a href=#136 id=136 data-nosnippet>136</a>        .collect()
+<a href=#137 id=137 data-nosnippet>137</a>}
+<a href=#138 id=138 data-nosnippet>138</a>
+<a href=#139 id=139 data-nosnippet>139</a><span class="kw">fn </span>dense_eye(size: usize, prec: u32) -&gt; DenseBlockMpfr {
+<a href=#140 id=140 data-nosnippet>140</a>    <span class="kw">let </span><span class="kw-2">mut </span>m = dense_zero(size, prec);
+<a href=#141 id=141 data-nosnippet>141</a>    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..size {
+<a href=#142 id=142 data-nosnippet>142</a>        m[i][i] = Float::with_val(prec, <span class="number">1</span>);
+<a href=#143 id=143 data-nosnippet>143</a>    }
+<a href=#144 id=144 data-nosnippet>144</a>    m
+<a href=#145 id=145 data-nosnippet>145</a>}
+<a href=#146 id=146 data-nosnippet>146</a>
+<a href=#147 id=147 data-nosnippet>147</a><span class="doccomment">/// Extract sub-matrix at `indices × indices` from a sparse mpfr
+<a href=#148 id=148 data-nosnippet>148</a>/// representation. Result is dense.
+<a href=#149 id=149 data-nosnippet>149</a>///
+<a href=#150 id=150 data-nosnippet>150</a>/// Uses a `Vec&lt;Option&lt;usize&gt;&gt;` lookup sized to `sparse.len()` (the
+<a href=#151 id=151 data-nosnippet>151</a>/// full dim) for the (full-col → sub-col) map. The sparse rows have
+<a href=#152 id=152 data-nosnippet>152</a>/// only 1–2 entries each (per `seminormal_matrices_mpfr`), so the
+<a href=#153 id=153 data-nosnippet>153</a>/// inner loop is cheap; HashMap probing per cell would dominate.
+<a href=#154 id=154 data-nosnippet>154</a></span><span class="kw">fn </span>extract_block_from_sparse(
+<a href=#155 id=155 data-nosnippet>155</a>    sparse: <span class="kw-2">&amp;</span>SparseMatrixMpfr,
+<a href=#156 id=156 data-nosnippet>156</a>    indices: <span class="kw-2">&amp;</span>[usize],
+<a href=#157 id=157 data-nosnippet>157</a>    prec: u32,
+<a href=#158 id=158 data-nosnippet>158</a>) -&gt; DenseBlockMpfr {
+<a href=#159 id=159 data-nosnippet>159</a>    <span class="kw">let </span>size = indices.len();
+<a href=#160 id=160 data-nosnippet>160</a>    <span class="kw">let </span>dim = sparse.len();
+<a href=#161 id=161 data-nosnippet>161</a>    <span class="comment">// Build a (full-col index → sub-col index) lookup as a Vec keyed by
+<a href=#162 id=162 data-nosnippet>162</a>    // full index. Allocation-predictable, no hashing per cell.
+<a href=#163 id=163 data-nosnippet>163</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>inv: Vec&lt;<span class="prelude-ty">Option</span>&lt;usize&gt;&gt; = <span class="macro">vec!</span>[<span class="prelude-val">None</span>; dim];
+<a href=#164 id=164 data-nosnippet>164</a>    <span class="kw">for </span>(sub_i, <span class="kw-2">&amp;</span>full_i) <span class="kw">in </span>indices.iter().enumerate() {
+<a href=#165 id=165 data-nosnippet>165</a>        inv[full_i] = <span class="prelude-val">Some</span>(sub_i);
+<a href=#166 id=166 data-nosnippet>166</a>    }
+<a href=#167 id=167 data-nosnippet>167</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = dense_zero(size, prec);
+<a href=#168 id=168 data-nosnippet>168</a>    <span class="kw">for </span>(sub_i, <span class="kw-2">&amp;</span>full_i) <span class="kw">in </span>indices.iter().enumerate() {
+<a href=#169 id=169 data-nosnippet>169</a>        <span class="kw">for </span>(full_j, val) <span class="kw">in </span><span class="kw-2">&amp;</span>sparse[full_i] {
+<a href=#170 id=170 data-nosnippet>170</a>            <span class="kw">if let </span><span class="prelude-val">Some</span>(sub_j) = inv[<span class="kw-2">*</span>full_j] {
+<a href=#171 id=171 data-nosnippet>171</a>                out[sub_i][sub_j] = Float::with_val(prec, val);
+<a href=#172 id=172 data-nosnippet>172</a>            }
+<a href=#173 id=173 data-nosnippet>173</a>        }
+<a href=#174 id=174 data-nosnippet>174</a>    }
+<a href=#175 id=175 data-nosnippet>175</a>    out
+<a href=#176 id=176 data-nosnippet>176</a>}
+<a href=#177 id=177 data-nosnippet>177</a>
+<a href=#178 id=178 data-nosnippet>178</a><span class="kw">fn </span>matmul(a: <span class="kw-2">&amp;</span>DenseBlockMpfr, b: <span class="kw-2">&amp;</span>DenseBlockMpfr, prec: u32) -&gt; DenseBlockMpfr {
+<a href=#179 id=179 data-nosnippet>179</a>    <span class="kw">let </span>n = a.len();
+<a href=#180 id=180 data-nosnippet>180</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = dense_zero(n, prec);
+<a href=#181 id=181 data-nosnippet>181</a>    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..n {
+<a href=#182 id=182 data-nosnippet>182</a>        <span class="kw">for </span>k <span class="kw">in </span><span class="number">0</span>..n {
+<a href=#183 id=183 data-nosnippet>183</a>            <span class="kw">let </span>aik = <span class="kw-2">&amp;</span>a[i][k];
+<a href=#184 id=184 data-nosnippet>184</a>            <span class="kw">if </span>aik.is_zero() {
+<a href=#185 id=185 data-nosnippet>185</a>                <span class="kw">continue</span>;
+<a href=#186 id=186 data-nosnippet>186</a>            }
+<a href=#187 id=187 data-nosnippet>187</a>            <span class="kw">for </span>j <span class="kw">in </span><span class="number">0</span>..n {
+<a href=#188 id=188 data-nosnippet>188</a>                <span class="kw">let </span>term = Float::with_val(prec, aik) * <span class="kw-2">&amp;</span>b[k][j];
+<a href=#189 id=189 data-nosnippet>189</a>                <span class="kw">let </span>new_val = Float::with_val(prec, <span class="kw-2">&amp;</span>out[i][j]) + <span class="kw-2">&amp;</span>term;
+<a href=#190 id=190 data-nosnippet>190</a>                out[i][j] = new_val;
+<a href=#191 id=191 data-nosnippet>191</a>            }
+<a href=#192 id=192 data-nosnippet>192</a>        }
+<a href=#193 id=193 data-nosnippet>193</a>    }
+<a href=#194 id=194 data-nosnippet>194</a>    out
+<a href=#195 id=195 data-nosnippet>195</a>}
+<a href=#196 id=196 data-nosnippet>196</a>
+<a href=#197 id=197 data-nosnippet>197</a><span class="doccomment">/// Compute `M - h·I` in place (used for the Hecke-inverse formula
+<a href=#198 id=198 data-nosnippet>198</a>/// σ_g⁻¹ = σ_g - h · I extending linearly to blocks).
+<a href=#199 id=199 data-nosnippet>199</a></span><span class="kw">fn </span>dense_sub_h_eye(m: <span class="kw-2">&amp;</span>DenseBlockMpfr, h: <span class="kw-2">&amp;</span>Float, prec: u32) -&gt; DenseBlockMpfr {
+<a href=#200 id=200 data-nosnippet>200</a>    <span class="kw">let </span>n = m.len();
+<a href=#201 id=201 data-nosnippet>201</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = m.clone();
+<a href=#202 id=202 data-nosnippet>202</a>    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..n {
+<a href=#203 id=203 data-nosnippet>203</a>        out[i][i] = Float::with_val(prec, <span class="kw-2">&amp;</span>out[i][i]) - h;
+<a href=#204 id=204 data-nosnippet>204</a>    }
+<a href=#205 id=205 data-nosnippet>205</a>    out
+<a href=#206 id=206 data-nosnippet>206</a>}
+<a href=#207 id=207 data-nosnippet>207</a>
+<a href=#208 id=208 data-nosnippet>208</a><span class="kw">fn </span>trace(m: <span class="kw-2">&amp;</span>DenseBlockMpfr, prec: u32) -&gt; Float {
+<a href=#209 id=209 data-nosnippet>209</a>    <span class="kw">let </span><span class="kw-2">mut </span>total = Float::with_val(prec, <span class="number">0</span>);
+<a href=#210 id=210 data-nosnippet>210</a>    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..m.len() {
+<a href=#211 id=211 data-nosnippet>211</a>        total += <span class="kw-2">&amp;</span>m[i][i];
+<a href=#212 id=212 data-nosnippet>212</a>    }
+<a href=#213 id=213 data-nosnippet>213</a>    total
+<a href=#214 id=214 data-nosnippet>214</a>}
+<a href=#215 id=215 data-nosnippet>215</a>
+<a href=#216 id=216 data-nosnippet>216</a><span class="comment">// ── Top-level: precompute + chi compute ────────────────────────────
+<a href=#217 id=217 data-nosnippet>217</a>
+<a href=#218 id=218 data-nosnippet>218</a></span><span class="doccomment">/// Build the matrix-M cache for (shape, k_split) at substrate q.
+<a href=#219 id=219 data-nosnippet>219</a>///
+<a href=#220 id=220 data-nosnippet>220</a>/// The full dim_V_λ × dim_V_λ seminormal matrices are built ONCE then
+<a href=#221 id=221 data-nosnippet>221</a>/// dropped after sub-block extraction; only the small per-μ_p blocks
+<a href=#222 id=222 data-nosnippet>222</a>/// are retained.
+<a href=#223 id=223 data-nosnippet>223</a></span><span class="kw">pub fn </span>precompute_block_tables_mpfr(
+<a href=#224 id=224 data-nosnippet>224</a>    shape: <span class="kw-2">&amp;</span>[usize],
+<a href=#225 id=225 data-nosnippet>225</a>    k_split: usize,
+<a href=#226 id=226 data-nosnippet>226</a>    q_str: <span class="kw-2">&amp;</span>str,
+<a href=#227 id=227 data-nosnippet>227</a>    dps: u32,
+<a href=#228 id=228 data-nosnippet>228</a>) -&gt; MatrixMCacheMpfr {
+<a href=#229 id=229 data-nosnippet>229</a>    <span class="kw">let </span>n: usize = shape.iter().sum();
+<a href=#230 id=230 data-nosnippet>230</a>    <span class="comment">// k_split is the 1-based bridge generator index; valid range is
+<a href=#231 id=231 data-nosnippet>231</a>    // 1 ≤ k_split &lt; n (so σ_{k_split} = sigmas[k_split - 1] exists).
+<a href=#232 id=232 data-nosnippet>232</a>    // Without the lower bound, k_split = 0 underflows `sigmas[k_split - 1]`
+<a href=#233 id=233 data-nosnippet>233</a>    // in the bridge extraction below.
+<a href=#234 id=234 data-nosnippet>234</a>    </span><span class="macro">assert!</span>(
+<a href=#235 id=235 data-nosnippet>235</a>        k_split &gt;= <span class="number">1</span>,
+<a href=#236 id=236 data-nosnippet>236</a>        <span class="string">"k_split must be ≥ 1 (it is the 1-based bridge generator index), got {}"</span>,
+<a href=#237 id=237 data-nosnippet>237</a>        k_split,
+<a href=#238 id=238 data-nosnippet>238</a>    );
+<a href=#239 id=239 data-nosnippet>239</a>    <span class="macro">assert!</span>(
+<a href=#240 id=240 data-nosnippet>240</a>        k_split &lt; n,
+<a href=#241 id=241 data-nosnippet>241</a>        <span class="string">"k_split = {} ≥ shape sum {} — no σ_{{k_split}} generator (need k_split &lt; n)"</span>,
+<a href=#242 id=242 data-nosnippet>242</a>        k_split,
+<a href=#243 id=243 data-nosnippet>243</a>        n,
+<a href=#244 id=244 data-nosnippet>244</a>    );
+<a href=#245 id=245 data-nosnippet>245</a>    <span class="kw">let </span>prec = dps_to_bits(dps);
+<a href=#246 id=246 data-nosnippet>246</a>    <span class="kw">let </span>q = Float::parse(q_str)
+<a href=#247 id=247 data-nosnippet>247</a>        .map(|p| Float::with_val(prec, p))
+<a href=#248 id=248 data-nosnippet>248</a>        .unwrap_or_else(|e| <span class="macro">panic!</span>(<span class="string">"invalid q_str {q_str:?}: {e}"</span>));
+<a href=#249 id=249 data-nosnippet>249</a>    <span class="kw">let </span>h: Float = Float::with_val(prec, <span class="kw-2">&amp;</span>q) - q.clone().recip();
+<a href=#250 id=250 data-nosnippet>250</a>
+<a href=#251 id=251 data-nosnippet>251</a>    <span class="kw">let </span>sigmas = seminormal_matrices_mpfr(shape, q_str, dps);
+<a href=#252 id=252 data-nosnippet>252</a>    <span class="kw">let </span>groups = group_syts_by_mu_p(shape, k_split);
+<a href=#253 id=253 data-nosnippet>253</a>
+<a href=#254 id=254 data-nosnippet>254</a>    <span class="kw">let </span><span class="kw-2">mut </span>blocks: HashMap&lt;Vec&lt;usize&gt;, BlockDataMpfr&gt; = HashMap::new();
+<a href=#255 id=255 data-nosnippet>255</a>    <span class="kw">for </span>(mu_p, indices) <span class="kw">in </span>groups.into_iter() {
+<a href=#256 id=256 data-nosnippet>256</a>        <span class="kw">let </span>size = indices.len();
+<a href=#257 id=257 data-nosnippet>257</a>        <span class="kw">let </span><span class="kw-2">mut </span>sigmas_left: HashMap&lt;usize, DenseBlockMpfr&gt; = HashMap::new();
+<a href=#258 id=258 data-nosnippet>258</a>        <span class="kw">for </span>g <span class="kw">in </span><span class="number">1</span>..k_split {
+<a href=#259 id=259 data-nosnippet>259</a>            <span class="comment">// σ_g is sigmas[g-1] (1-based index).
+<a href=#260 id=260 data-nosnippet>260</a>            </span>sigmas_left.insert(g, extract_block_from_sparse(<span class="kw-2">&amp;</span>sigmas[g - <span class="number">1</span>], <span class="kw-2">&amp;</span>indices, prec));
+<a href=#261 id=261 data-nosnippet>261</a>        }
+<a href=#262 id=262 data-nosnippet>262</a>        <span class="kw">let </span><span class="kw-2">mut </span>sigmas_right: HashMap&lt;usize, DenseBlockMpfr&gt; = HashMap::new();
+<a href=#263 id=263 data-nosnippet>263</a>        <span class="kw">for </span>g <span class="kw">in </span>(k_split + <span class="number">1</span>)..n {
+<a href=#264 id=264 data-nosnippet>264</a>            sigmas_right.insert(g, extract_block_from_sparse(<span class="kw-2">&amp;</span>sigmas[g - <span class="number">1</span>], <span class="kw-2">&amp;</span>indices, prec));
+<a href=#265 id=265 data-nosnippet>265</a>        }
+<a href=#266 id=266 data-nosnippet>266</a>        <span class="kw">let </span>m_pp = extract_block_from_sparse(<span class="kw-2">&amp;</span>sigmas[k_split - <span class="number">1</span>], <span class="kw-2">&amp;</span>indices, prec);
+<a href=#267 id=267 data-nosnippet>267</a>        blocks.insert(
+<a href=#268 id=268 data-nosnippet>268</a>            mu_p.clone(),
+<a href=#269 id=269 data-nosnippet>269</a>            BlockDataMpfr {
+<a href=#270 id=270 data-nosnippet>270</a>                mu_p,
+<a href=#271 id=271 data-nosnippet>271</a>                indices,
+<a href=#272 id=272 data-nosnippet>272</a>                size,
+<a href=#273 id=273 data-nosnippet>273</a>                sigmas_left,
+<a href=#274 id=274 data-nosnippet>274</a>                sigmas_right,
+<a href=#275 id=275 data-nosnippet>275</a>                m_pp,
+<a href=#276 id=276 data-nosnippet>276</a>            },
+<a href=#277 id=277 data-nosnippet>277</a>        );
+<a href=#278 id=278 data-nosnippet>278</a>    }
+<a href=#279 id=279 data-nosnippet>279</a>
+<a href=#280 id=280 data-nosnippet>280</a>    <span class="kw">let </span>dim = sigmas[<span class="number">0</span>].len();
+<a href=#281 id=281 data-nosnippet>281</a>    MatrixMCacheMpfr {
+<a href=#282 id=282 data-nosnippet>282</a>        shape: shape.to_vec(),
+<a href=#283 id=283 data-nosnippet>283</a>        k_split,
+<a href=#284 id=284 data-nosnippet>284</a>        dim,
+<a href=#285 id=285 data-nosnippet>285</a>        prec,
+<a href=#286 id=286 data-nosnippet>286</a>        h,
+<a href=#287 id=287 data-nosnippet>287</a>        blocks,
+<a href=#288 id=288 data-nosnippet>288</a>    }
+<a href=#289 id=289 data-nosnippet>289</a>}
+<a href=#290 id=290 data-nosnippet>290</a>
+<a href=#291 id=291 data-nosnippet>291</a><span class="doccomment">/// Compute χ^λ(T_β)(q_0) via the matrix-M trace formula on the
+<a href=#292 id=292 data-nosnippet>292</a>/// pre-computed per-μ_p block tables.
+<a href=#293 id=293 data-nosnippet>293</a>///
+<a href=#294 id=294 data-nosnippet>294</a>/// `word_left` and `word_right` are slices of `(sign, gen_1based)`
+<a href=#295 id=295 data-nosnippet>295</a>/// pairs:
+<a href=#296 id=296 data-nosnippet>296</a>///   - `sign = +1`  → σ_g (the generator)
+<a href=#297 id=297 data-nosnippet>297</a>///   - `sign = -1`  → σ_g⁻¹ = σ_g - h·I (Hecke inverse, extends to blocks)
+<a href=#298 id=298 data-nosnippet>298</a>///
+<a href=#299 id=299 data-nosnippet>299</a>/// `word_left` generators must satisfy `g &lt; k_split`; `word_right`
+<a href=#300 id=300 data-nosnippet>300</a>/// must satisfy `g &gt; k_split`. The bridge is `σ_{k_split}^{bridge_sign}`.
+<a href=#301 id=301 data-nosnippet>301</a>///
+<a href=#302 id=302 data-nosnippet>302</a>/// **Sign convention** (matters because `seminormal.rs` /
+<a href=#303 id=303 data-nosnippet>303</a>/// `seminormal_mpfr.rs` define `sign == 0` to mean "averaged crossing
+<a href=#304 id=304 data-nosnippet>304</a>/// σ_g − h/2·I"): this API uses sign-only crossings and explicitly
+<a href=#305 id=305 data-nosnippet>305</a>/// REJECTS `sign == 0` (and any value other than ±1) with an assert.
+<a href=#306 id=306 data-nosnippet>306</a>/// Averaged crossings are not part of the matrix-M parabolic trace
+<a href=#307 id=307 data-nosnippet>307</a>/// identity proved in PR #1980/#1985/#1987/#1993/#2000. If you need
+<a href=#308 id=308 data-nosnippet>308</a>/// averaged-crossing characters, use `chi_lambda_braid_mpfr` instead.
+<a href=#309 id=309 data-nosnippet>309</a></span><span class="kw">pub fn </span>chi_via_matrix_m_mpfr(
+<a href=#310 id=310 data-nosnippet>310</a>    cache: <span class="kw-2">&amp;</span>MatrixMCacheMpfr,
+<a href=#311 id=311 data-nosnippet>311</a>    word_left: <span class="kw-2">&amp;</span>[(i32, usize)],
+<a href=#312 id=312 data-nosnippet>312</a>    bridge_sign: i32,
+<a href=#313 id=313 data-nosnippet>313</a>    word_right: <span class="kw-2">&amp;</span>[(i32, usize)],
+<a href=#314 id=314 data-nosnippet>314</a>) -&gt; Float {
+<a href=#315 id=315 data-nosnippet>315</a>    <span class="kw">let </span>prec = cache.prec;
+<a href=#316 id=316 data-nosnippet>316</a>    <span class="kw">let </span>h = <span class="kw-2">&amp;</span>cache.h;
+<a href=#317 id=317 data-nosnippet>317</a>    <span class="macro">assert!</span>(
+<a href=#318 id=318 data-nosnippet>318</a>        bridge_sign == <span class="number">1 </span>|| bridge_sign == -<span class="number">1</span>,
+<a href=#319 id=319 data-nosnippet>319</a>        <span class="string">"chi_via_matrix_m_mpfr: bridge_sign must be +1 or -1 (sign-only convention); got {} — averaged crossings (sign=0, σ_g − h/2·I) are NOT supported by the matrix-M parabolic identity"</span>,
+<a href=#320 id=320 data-nosnippet>320</a>        bridge_sign,
+<a href=#321 id=321 data-nosnippet>321</a>    );
+<a href=#322 id=322 data-nosnippet>322</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(sign, g) <span class="kw">in </span>word_left {
+<a href=#323 id=323 data-nosnippet>323</a>        <span class="macro">assert!</span>(
+<a href=#324 id=324 data-nosnippet>324</a>            sign == <span class="number">1 </span>|| sign == -<span class="number">1</span>,
+<a href=#325 id=325 data-nosnippet>325</a>            <span class="string">"chi_via_matrix_m_mpfr: word_left sign at σ_{} must be +1 or -1; got {} — averaged (sign=0) NOT supported"</span>,
+<a href=#326 id=326 data-nosnippet>326</a>            g, sign,
+<a href=#327 id=327 data-nosnippet>327</a>        );
+<a href=#328 id=328 data-nosnippet>328</a>    }
+<a href=#329 id=329 data-nosnippet>329</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(sign, g) <span class="kw">in </span>word_right {
+<a href=#330 id=330 data-nosnippet>330</a>        <span class="macro">assert!</span>(
+<a href=#331 id=331 data-nosnippet>331</a>            sign == <span class="number">1 </span>|| sign == -<span class="number">1</span>,
+<a href=#332 id=332 data-nosnippet>332</a>            <span class="string">"chi_via_matrix_m_mpfr: word_right sign at σ_{} must be +1 or -1; got {} — averaged (sign=0) NOT supported"</span>,
+<a href=#333 id=333 data-nosnippet>333</a>            g, sign,
+<a href=#334 id=334 data-nosnippet>334</a>        );
+<a href=#335 id=335 data-nosnippet>335</a>    }
+<a href=#336 id=336 data-nosnippet>336</a>    <span class="kw">let </span><span class="kw-2">mut </span>total = Float::with_val(prec, <span class="number">0</span>);
+<a href=#337 id=337 data-nosnippet>337</a>
+<a href=#338 id=338 data-nosnippet>338</a>    <span class="comment">// Iterate blocks in deterministic μ_p-key order. `HashMap::values()`
+<a href=#339 id=339 data-nosnippet>339</a>    // has nondeterministic iteration order; combined with non-associative
+<a href=#340 id=340 data-nosnippet>340</a>    // mpfr `Float` addition this would make `total` vary by a few ULPs
+<a href=#341 id=341 data-nosnippet>341</a>    // across runs (last few digits of the decimal string), breaking
+<a href=#342 id=342 data-nosnippet>342</a>    // witness reproducibility. Sorting by the partition tuple is O(B log B)
+<a href=#343 id=343 data-nosnippet>343</a>    // for B ≤ p(k_split) blocks (B ≤ 3 for the deuteron split, ≤ ~30 for
+<a href=#344 id=344 data-nosnippet>344</a>    // larger atoms) — trivial overhead next to the matrix products.
+<a href=#345 id=345 data-nosnippet>345</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>sorted_blocks: Vec&lt;<span class="kw-2">&amp;</span>BlockDataMpfr&gt; = cache.blocks.values().collect();
+<a href=#346 id=346 data-nosnippet>346</a>    sorted_blocks.sort_by(|a, b| a.mu_p.cmp(<span class="kw-2">&amp;</span>b.mu_p));
+<a href=#347 id=347 data-nosnippet>347</a>    <span class="kw">for </span>block <span class="kw">in </span>sorted_blocks {
+<a href=#348 id=348 data-nosnippet>348</a>        <span class="kw">let </span>size = block.size;
+<a href=#349 id=349 data-nosnippet>349</a>
+<a href=#350 id=350 data-nosnippet>350</a>        <span class="kw">let </span><span class="kw-2">mut </span>b_p = dense_eye(size, prec);
+<a href=#351 id=351 data-nosnippet>351</a>        <span class="kw">for </span><span class="kw-2">&amp;</span>(sign, g) <span class="kw">in </span>word_left {
+<a href=#352 id=352 data-nosnippet>352</a>            <span class="kw">let </span>sigma = block
+<a href=#353 id=353 data-nosnippet>353</a>                .sigmas_left
+<a href=#354 id=354 data-nosnippet>354</a>                .get(<span class="kw-2">&amp;</span>g)
+<a href=#355 id=355 data-nosnippet>355</a>                .expect(<span class="string">"word_left generator not in sigmas_left"</span>);
+<a href=#356 id=356 data-nosnippet>356</a>            <span class="comment">// sign is asserted ±1 above, so sign == 1 means positive
+<a href=#357 id=357 data-nosnippet>357</a>            // and sign == -1 means the Hecke inverse. Using ` &gt; 0`
+<a href=#358 id=358 data-nosnippet>358</a>            // explicitly (not &gt;= 0) so an off-spec sign=0 would have
+<a href=#359 id=359 data-nosnippet>359</a>            // been caught by the assert above rather than silently
+<a href=#360 id=360 data-nosnippet>360</a>            // taking the positive branch here.
+<a href=#361 id=361 data-nosnippet>361</a>            </span><span class="kw">let </span>sigma_signed = <span class="kw">if </span>sign &gt; <span class="number">0 </span>{
+<a href=#362 id=362 data-nosnippet>362</a>                sigma.clone()
+<a href=#363 id=363 data-nosnippet>363</a>            } <span class="kw">else </span>{
+<a href=#364 id=364 data-nosnippet>364</a>                dense_sub_h_eye(sigma, h, prec)
+<a href=#365 id=365 data-nosnippet>365</a>            };
+<a href=#366 id=366 data-nosnippet>366</a>            b_p = matmul(<span class="kw-2">&amp;</span>b_p, <span class="kw-2">&amp;</span>sigma_signed, prec);
+<a href=#367 id=367 data-nosnippet>367</a>        }
+<a href=#368 id=368 data-nosnippet>368</a>
+<a href=#369 id=369 data-nosnippet>369</a>        <span class="kw">let </span><span class="kw-2">mut </span>b_n = dense_eye(size, prec);
+<a href=#370 id=370 data-nosnippet>370</a>        <span class="kw">for </span><span class="kw-2">&amp;</span>(sign, g) <span class="kw">in </span>word_right {
+<a href=#371 id=371 data-nosnippet>371</a>            <span class="kw">let </span>sigma = block
+<a href=#372 id=372 data-nosnippet>372</a>                .sigmas_right
+<a href=#373 id=373 data-nosnippet>373</a>                .get(<span class="kw-2">&amp;</span>g)
+<a href=#374 id=374 data-nosnippet>374</a>                .expect(<span class="string">"word_right generator not in sigmas_right"</span>);
+<a href=#375 id=375 data-nosnippet>375</a>            <span class="comment">// See word_left branch above for why ` &gt; 0` not `&gt;= 0`.
+<a href=#376 id=376 data-nosnippet>376</a>            </span><span class="kw">let </span>sigma_signed = <span class="kw">if </span>sign &gt; <span class="number">0 </span>{
+<a href=#377 id=377 data-nosnippet>377</a>                sigma.clone()
+<a href=#378 id=378 data-nosnippet>378</a>            } <span class="kw">else </span>{
+<a href=#379 id=379 data-nosnippet>379</a>                dense_sub_h_eye(sigma, h, prec)
+<a href=#380 id=380 data-nosnippet>380</a>            };
+<a href=#381 id=381 data-nosnippet>381</a>            b_n = matmul(<span class="kw-2">&amp;</span>b_n, <span class="kw-2">&amp;</span>sigma_signed, prec);
+<a href=#382 id=382 data-nosnippet>382</a>        }
+<a href=#383 id=383 data-nosnippet>383</a>
+<a href=#384 id=384 data-nosnippet>384</a>        <span class="kw">let </span>m = <span class="kw">if </span>bridge_sign &gt; <span class="number">0 </span>{
+<a href=#385 id=385 data-nosnippet>385</a>            block.m_pp.clone()
+<a href=#386 id=386 data-nosnippet>386</a>        } <span class="kw">else </span>{
+<a href=#387 id=387 data-nosnippet>387</a>            dense_sub_h_eye(<span class="kw-2">&amp;</span>block.m_pp, h, prec)
+<a href=#388 id=388 data-nosnippet>388</a>        };
+<a href=#389 id=389 data-nosnippet>389</a>
+<a href=#390 id=390 data-nosnippet>390</a>        <span class="kw">let </span>prod = matmul(<span class="kw-2">&amp;</span>matmul(<span class="kw-2">&amp;</span>b_p, <span class="kw-2">&amp;</span>m, prec), <span class="kw-2">&amp;</span>b_n, prec);
+<a href=#391 id=391 data-nosnippet>391</a>        total += trace(<span class="kw-2">&amp;</span>prod, prec);
+<a href=#392 id=392 data-nosnippet>392</a>    }
+<a href=#393 id=393 data-nosnippet>393</a>    total
+<a href=#394 id=394 data-nosnippet>394</a>}
+<a href=#395 id=395 data-nosnippet>395</a>
+<a href=#396 id=396 data-nosnippet>396</a><span class="attr">#[cfg(test)]
+<a href=#397 id=397 data-nosnippet>397</a></span><span class="kw">mod </span>tests {
+<a href=#398 id=398 data-nosnippet>398</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#399 id=399 data-nosnippet>399</a>    <span class="kw">use </span><span class="kw">crate</span>::seminormal_mpfr::chi_lambda_braid_mpfr;
+<a href=#400 id=400 data-nosnippet>400</a>    <span class="kw">use </span>rug::ops::Pow;
+<a href=#401 id=401 data-nosnippet>401</a>
+<a href=#402 id=402 data-nosnippet>402</a>    <span class="doccomment">/// 50 dps q ≈ 1.11 substrate string (matches `Q_50_DIGIT_STR`).
+<a href=#403 id=403 data-nosnippet>403</a>    </span><span class="kw">const </span>Q_50: <span class="kw-2">&amp;</span>str = <span class="string">"1.1099785827513808075916690956107688798744991218736"</span>;
+<a href=#404 id=404 data-nosnippet>404</a>
+<a href=#405 id=405 data-nosnippet>405</a>    <span class="doccomment">/// Deuteron-shape probe on n=6: β = σ_1 · σ_3 · σ_5.
+<a href=#406 id=406 data-nosnippet>406</a>    /// This is the same shape used in `derived_chi_catalogue_matrix_m`
+<a href=#407 id=407 data-nosnippet>407</a>    /// Test 4 (PR #1980), so the matrix-M output must reproduce the
+<a href=#408 id=408 data-nosnippet>408</a>    /// existing chi_lambda_braid_mpfr value.
+<a href=#409 id=409 data-nosnippet>409</a>    </span><span class="attr">#[test]
+<a href=#410 id=410 data-nosnippet>410</a>    </span><span class="kw">fn </span>matrix_m_matches_seminormal_chi_deuteron_probe() {
+<a href=#411 id=411 data-nosnippet>411</a>        <span class="kw">let </span>dps: u32 = <span class="number">50</span>;
+<a href=#412 id=412 data-nosnippet>412</a>        <span class="kw">let </span>prec = dps_to_bits(dps);
+<a href=#413 id=413 data-nosnippet>413</a>        <span class="comment">// Word in seminormal_mpfr convention: (sign, gen_1based).
+<a href=#414 id=414 data-nosnippet>414</a>        </span><span class="kw">let </span>word: Vec&lt;(i32, u32)&gt; = <span class="macro">vec!</span>[(<span class="number">1</span>, <span class="number">1</span>), (<span class="number">1</span>, <span class="number">3</span>), (<span class="number">1</span>, <span class="number">5</span>)];
+<a href=#415 id=415 data-nosnippet>415</a>        <span class="comment">// Word in matrix_m convention is the same; the bridge is σ_3
+<a href=#416 id=416 data-nosnippet>416</a>        // (k_split=3), so left = [(1,1)], right = [(1,5)], bridge_sign = +1.
+<a href=#417 id=417 data-nosnippet>417</a>        </span><span class="kw">let </span>left: Vec&lt;(i32, usize)&gt; = <span class="macro">vec!</span>[(<span class="number">1</span>, <span class="number">1</span>)];
+<a href=#418 id=418 data-nosnippet>418</a>        <span class="kw">let </span>right: Vec&lt;(i32, usize)&gt; = <span class="macro">vec!</span>[(<span class="number">1</span>, <span class="number">5</span>)];
+<a href=#419 id=419 data-nosnippet>419</a>
+<a href=#420 id=420 data-nosnippet>420</a>        <span class="comment">// Test on every partition of 6.
+<a href=#421 id=421 data-nosnippet>421</a>        </span><span class="kw">let </span>shapes: Vec&lt;Vec&lt;usize&gt;&gt; = <span class="macro">vec!</span>[
+<a href=#422 id=422 data-nosnippet>422</a>            <span class="macro">vec!</span>[<span class="number">6</span>],
+<a href=#423 id=423 data-nosnippet>423</a>            <span class="macro">vec!</span>[<span class="number">5</span>, <span class="number">1</span>],
+<a href=#424 id=424 data-nosnippet>424</a>            <span class="macro">vec!</span>[<span class="number">4</span>, <span class="number">2</span>],
+<a href=#425 id=425 data-nosnippet>425</a>            <span class="macro">vec!</span>[<span class="number">4</span>, <span class="number">1</span>, <span class="number">1</span>],
+<a href=#426 id=426 data-nosnippet>426</a>            <span class="macro">vec!</span>[<span class="number">3</span>, <span class="number">3</span>],
+<a href=#427 id=427 data-nosnippet>427</a>            <span class="macro">vec!</span>[<span class="number">3</span>, <span class="number">2</span>, <span class="number">1</span>],
+<a href=#428 id=428 data-nosnippet>428</a>            <span class="macro">vec!</span>[<span class="number">3</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>],
+<a href=#429 id=429 data-nosnippet>429</a>            <span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">2</span>, <span class="number">2</span>],
+<a href=#430 id=430 data-nosnippet>430</a>            <span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">1</span>],
+<a href=#431 id=431 data-nosnippet>431</a>            <span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>],
+<a href=#432 id=432 data-nosnippet>432</a>            <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>],
+<a href=#433 id=433 data-nosnippet>433</a>        ];
+<a href=#434 id=434 data-nosnippet>434</a>        <span class="kw">let </span>tol = Float::with_val(prec, <span class="number">10</span>).pow(-(dps <span class="kw">as </span>i32 - <span class="number">5</span>));
+<a href=#435 id=435 data-nosnippet>435</a>
+<a href=#436 id=436 data-nosnippet>436</a>        <span class="kw">for </span>shape <span class="kw">in </span><span class="kw-2">&amp;</span>shapes {
+<a href=#437 id=437 data-nosnippet>437</a>            <span class="comment">// Reference: existing seminormal-direct path. Returns
+<a href=#438 id=438 data-nosnippet>438</a>            // String (decimal at the working precision).
+<a href=#439 id=439 data-nosnippet>439</a>            </span><span class="kw">let </span>chi_ref_str = chi_lambda_braid_mpfr(shape, <span class="kw-2">&amp;</span>word, Q_50, dps);
+<a href=#440 id=440 data-nosnippet>440</a>            <span class="kw">let </span>chi_ref = Float::parse(<span class="kw-2">&amp;</span>chi_ref_str)
+<a href=#441 id=441 data-nosnippet>441</a>                .map(|p| Float::with_val(prec, p))
+<a href=#442 id=442 data-nosnippet>442</a>                .expect(<span class="string">"chi_lambda_braid_mpfr returned an unparsable Float"</span>);
+<a href=#443 id=443 data-nosnippet>443</a>            <span class="comment">// New: matrix-M block path.
+<a href=#444 id=444 data-nosnippet>444</a>            </span><span class="kw">let </span>cache = precompute_block_tables_mpfr(shape, <span class="number">3</span>, Q_50, dps);
+<a href=#445 id=445 data-nosnippet>445</a>            <span class="kw">let </span>chi_m = chi_via_matrix_m_mpfr(<span class="kw-2">&amp;</span>cache, <span class="kw-2">&amp;</span>left, <span class="number">1</span>, <span class="kw-2">&amp;</span>right);
+<a href=#446 id=446 data-nosnippet>446</a>            <span class="kw">let </span>delta: Float =
+<a href=#447 id=447 data-nosnippet>447</a>                Float::with_val(prec, <span class="kw-2">&amp;</span>chi_ref) - Float::with_val(prec, <span class="kw-2">&amp;</span>chi_m);
+<a href=#448 id=448 data-nosnippet>448</a>            <span class="kw">let </span>delta_abs = delta.abs();
+<a href=#449 id=449 data-nosnippet>449</a>            <span class="macro">assert!</span>(
+<a href=#450 id=450 data-nosnippet>450</a>                delta_abs &lt;= tol,
+<a href=#451 id=451 data-nosnippet>451</a>                <span class="string">"shape={:?}: chi_ref={} chi_matrix_m={} delta={} &gt; tol={}"</span>,
+<a href=#452 id=452 data-nosnippet>452</a>                shape,
+<a href=#453 id=453 data-nosnippet>453</a>                chi_ref,
+<a href=#454 id=454 data-nosnippet>454</a>                chi_m,
+<a href=#455 id=455 data-nosnippet>455</a>                delta_abs,
+<a href=#456 id=456 data-nosnippet>456</a>                tol,
+<a href=#457 id=457 data-nosnippet>457</a>            );
+<a href=#458 id=458 data-nosnippet>458</a>        }
+<a href=#459 id=459 data-nosnippet>459</a>    }
+<a href=#460 id=460 data-nosnippet>460</a>
+<a href=#461 id=461 data-nosnippet>461</a>    <span class="attr">#[test]
+<a href=#462 id=462 data-nosnippet>462</a>    </span><span class="kw">fn </span>mu_p_grouping_sums_to_full_dim() {
+<a href=#463 id=463 data-nosnippet>463</a>        <span class="comment">// λ ⊢ 6 with several shapes — total SYT count per shape should
+<a href=#464 id=464 data-nosnippet>464</a>        // equal the sum of μ_p-block sizes at k_split = 3.
+<a href=#465 id=465 data-nosnippet>465</a>        </span><span class="kw">for </span>shape <span class="kw">in </span><span class="kw-2">&amp;</span>[<span class="macro">vec!</span>[<span class="number">6</span>], <span class="macro">vec!</span>[<span class="number">4</span>, <span class="number">2</span>], <span class="macro">vec!</span>[<span class="number">3</span>, <span class="number">2</span>, <span class="number">1</span>], <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>]] {
+<a href=#466 id=466 data-nosnippet>466</a>            <span class="kw">let </span>syts = standard_young_tableaux(shape);
+<a href=#467 id=467 data-nosnippet>467</a>            <span class="kw">let </span>groups = group_syts_by_mu_p(shape, <span class="number">3</span>);
+<a href=#468 id=468 data-nosnippet>468</a>            <span class="kw">let </span>group_total: usize = groups.values().map(|g| g.len()).sum();
+<a href=#469 id=469 data-nosnippet>469</a>            <span class="macro">assert_eq!</span>(
+<a href=#470 id=470 data-nosnippet>470</a>                group_total,
+<a href=#471 id=471 data-nosnippet>471</a>                syts.len(),
+<a href=#472 id=472 data-nosnippet>472</a>                <span class="string">"shape={:?}: group_total={} != #SYT={}"</span>,
+<a href=#473 id=473 data-nosnippet>473</a>                shape,
+<a href=#474 id=474 data-nosnippet>474</a>                group_total,
+<a href=#475 id=475 data-nosnippet>475</a>                syts.len(),
+<a href=#476 id=476 data-nosnippet>476</a>            );
+<a href=#477 id=477 data-nosnippet>477</a>        }
+<a href=#478 id=478 data-nosnippet>478</a>    }
+<a href=#479 id=479 data-nosnippet>479</a>
+<a href=#480 id=480 data-nosnippet>480</a>    <span class="doccomment">/// Determinism: calling `chi_via_matrix_m_mpfr` on the same input
+<a href=#481 id=481 data-nosnippet>481</a>    /// must return bit-identical results across calls. The pre-fix
+<a href=#482 id=482 data-nosnippet>482</a>    /// implementation iterated `HashMap::values()` (nondeterministic
+<a href=#483 id=483 data-nosnippet>483</a>    /// order); combined with non-associative mpfr addition the last
+<a href=#484 id=484 data-nosnippet>484</a>    /// few digits could shift across runs, breaking witness
+<a href=#485 id=485 data-nosnippet>485</a>    /// reproducibility. The fix sorts blocks by μ_p key before
+<a href=#486 id=486 data-nosnippet>486</a>    /// iterating. This test catches a regression of either piece.
+<a href=#487 id=487 data-nosnippet>487</a>    </span><span class="attr">#[test]
+<a href=#488 id=488 data-nosnippet>488</a>    </span><span class="kw">fn </span>chi_via_matrix_m_is_deterministic_across_calls() {
+<a href=#489 id=489 data-nosnippet>489</a>        <span class="kw">let </span>dps: u32 = <span class="number">50</span>;
+<a href=#490 id=490 data-nosnippet>490</a>        <span class="kw">let </span>left: Vec&lt;(i32, usize)&gt; = <span class="macro">vec!</span>[(<span class="number">1</span>, <span class="number">1</span>)];
+<a href=#491 id=491 data-nosnippet>491</a>        <span class="kw">let </span>right: Vec&lt;(i32, usize)&gt; = <span class="macro">vec!</span>[(<span class="number">1</span>, <span class="number">5</span>)];
+<a href=#492 id=492 data-nosnippet>492</a>        <span class="comment">// λ = (3,2,1) at k_split=3 has &gt; 1 μ_p block so the sort
+<a href=#493 id=493 data-nosnippet>493</a>        // order actually matters across iteration.
+<a href=#494 id=494 data-nosnippet>494</a>        </span><span class="kw">let </span>shape: Vec&lt;usize&gt; = <span class="macro">vec!</span>[<span class="number">3</span>, <span class="number">2</span>, <span class="number">1</span>];
+<a href=#495 id=495 data-nosnippet>495</a>        <span class="kw">let </span><span class="kw-2">mut </span>prev: <span class="prelude-ty">Option</span>&lt;String&gt; = <span class="prelude-val">None</span>;
+<a href=#496 id=496 data-nosnippet>496</a>        <span class="kw">for _ in </span><span class="number">0</span>..<span class="number">5 </span>{
+<a href=#497 id=497 data-nosnippet>497</a>            <span class="comment">// Re-precompute the cache each iteration: the HashMap
+<a href=#498 id=498 data-nosnippet>498</a>            // construction order is run-dependent (depends on hasher
+<a href=#499 id=499 data-nosnippet>499</a>            // seed); the sort-then-iterate happens INSIDE
+<a href=#500 id=500 data-nosnippet>500</a>            // chi_via_matrix_m_mpfr so the result must be stable.
+<a href=#501 id=501 data-nosnippet>501</a>            </span><span class="kw">let </span>cache = precompute_block_tables_mpfr(<span class="kw-2">&amp;</span>shape, <span class="number">3</span>, Q_50, dps);
+<a href=#502 id=502 data-nosnippet>502</a>            <span class="kw">let </span>chi = chi_via_matrix_m_mpfr(<span class="kw-2">&amp;</span>cache, <span class="kw-2">&amp;</span>left, <span class="number">1</span>, <span class="kw-2">&amp;</span>right);
+<a href=#503 id=503 data-nosnippet>503</a>            <span class="kw">let </span>s = chi.to_string_radix(<span class="number">10</span>, <span class="prelude-val">Some</span>(dps <span class="kw">as </span>usize));
+<a href=#504 id=504 data-nosnippet>504</a>            <span class="kw">if let </span><span class="prelude-val">Some</span>(p) = <span class="kw-2">&amp;</span>prev {
+<a href=#505 id=505 data-nosnippet>505</a>                <span class="macro">assert_eq!</span>(
+<a href=#506 id=506 data-nosnippet>506</a>                    p, <span class="kw-2">&amp;</span>s,
+<a href=#507 id=507 data-nosnippet>507</a>                    <span class="string">"chi_via_matrix_m_mpfr returned different decimals \
+<a href=#508 id=508 data-nosnippet>508</a>                     across calls — HashMap iteration is no longer \
+<a href=#509 id=509 data-nosnippet>509</a>                     deterministic. Previous: {}, current: {}"</span>,
+<a href=#510 id=510 data-nosnippet>510</a>                    p, s,
+<a href=#511 id=511 data-nosnippet>511</a>                );
+<a href=#512 id=512 data-nosnippet>512</a>            }
+<a href=#513 id=513 data-nosnippet>513</a>            prev = <span class="prelude-val">Some</span>(s);
+<a href=#514 id=514 data-nosnippet>514</a>        }
+<a href=#515 id=515 data-nosnippet>515</a>    }
+<a href=#516 id=516 data-nosnippet>516</a>}
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:grothendieck-period-proton-pin-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-grothendieck-period-proton-pin-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:grothendieck-period-proton-pin-bridge",
+  "kind": "proof",
+  "title": "Proof of the transcendence transfer and the conditional period discharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-grothendieck-period-proton-pin-bridge",
+    "papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action"
+  ],
+  "text": "grothendieck-period-proton-pin-bridge-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-grothendieck-period-proton-pin-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:grothendieck-period-proton-pin-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-grothendieck-period-proton-pin-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:grothendieck-period-proton-pin-bridge">en/quantum-observable-universe/#prf:grothendieck-period-proton-pin-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the transcendence transfer and the conditional period discharge.</strong> <strong>Proof.</strong> Part 1 is field theory: the relation of the statement makes <code class="language-math math-inline">V</code> and <code class="language-math math-inline">q_0</code> rational functions of each other up to an algebraic equation, and algebraicity over <code class="language-math math-inline">\mathbb{Q}</code> passes through such a link in both directions. Part 2 collects four special cases in which no conjecture is needed, each for its own classical reason. Part 3 adds the Grothendieck period conjecture as a hypothesis and feeds its conclusion into part 1. Nothing in the argument uses the value of <code class="language-math math-inline">r_p</code>; it is an arbitrary rational number.</p>
+<p><em>Part 1, from <code class="language-math math-inline">q_0</code> to <code class="language-math math-inline">V</code>.</em> Solving the relation for <code class="language-math math-inline">V</code> gives <code class="language-math math-inline">V = (r_p + 12)(1 - q_0^{-1})^2 Q(q_0) / \bigl(2 P(q_0)\bigr)</code>, which is defined because <code class="language-math math-inline">q_0 \ne 0</code> and <code class="language-math math-inline">P(q_0) \ne 0</code>. This is a rational function of <code class="language-math math-inline">q_0</code> with rational coefficients, so if <code class="language-math math-inline">q_0</code> is algebraic over <code class="language-math math-inline">\mathbb{Q}</code>, so is <code class="language-math math-inline">V</code>.</p>
+<p><em>Part 1, from <code class="language-math math-inline">V</code> to <code class="language-math math-inline">q_0</code>.</em> Multiplying the relation by <code class="language-math math-inline">(1 - q_0^{-1})^2 q_0^2 Q(q_0) = (q_0 - 1)^2 Q(q_0)</code> shows that <code class="language-math math-inline">q_0</code> is a root of <code class="language-math math-inline">\Psi(X) = (r_p + 12)(X - 1)^2 Q(X) - 2 V X^2 P(X)</code>, whose coefficients lie in <code class="language-math math-inline">\mathbb{Q}(V)</code>. The hypothesis <code class="language-math math-inline">\Psi \ne 0</code> makes <code class="language-math math-inline">q_0</code> algebraic over <code class="language-math math-inline">\mathbb{Q}(V)</code>. If <code class="language-math math-inline">V</code> is algebraic over <code class="language-math math-inline">\mathbb{Q}</code>, then <code class="language-math math-inline">\mathbb{Q}(V)</code> is a finite extension of <code class="language-math math-inline">\mathbb{Q}</code>, and algebraic over a finite extension means algebraic over <code class="language-math math-inline">\mathbb{Q}</code>. The two implications give the equivalence and, by contraposition, its transcendental form. The exclusions follow: a root of unity <code class="language-math math-inline">\zeta</code> is algebraic, hence so are <code class="language-math math-inline">A(\zeta)/B(\zeta)</code> and <code class="language-math math-inline">\cos(2\pi k/N) = (\zeta + \zeta^{-1})/2</code> with <code class="language-math math-inline">\zeta = e^{2\pi i k/N}</code>, so if <code class="language-math math-inline">V</code> is transcendental then <code class="language-math math-inline">q_0</code> is transcendental and cannot equal any of them.</p>
+<p><em>Part 2, weight <code class="language-math math-inline">0</code> and logarithms.</em> The gluing root satisfies <code class="language-math math-inline">\omega^2 - \omega + 1 = 0</code> and <code class="language-math math-inline">3/4</code> is rational, so both are algebraic. For distinct primes, a relation <code class="language-math math-inline">\sum a_i \ln p_i = 0</code> with rational <code class="language-math math-inline">a_i</code> can be cleared to integers and exponentiated to <code class="language-math math-inline">\prod p_i^{a_i} = 1</code>, which forces every <code class="language-math math-inline">a_i = 0</code> by unique factorisation. In particular <code class="language-math math-inline">\tfrac12 \ln 3 - \ln 2 \ne 0</code>.</p>
+<p><em>Part 2, pure Tate periods.</em> Each listed period is a rational multiple of a power of <code class="language-math math-inline">\pi</code>: <code class="language-math math-inline">A_0 = \pi^2/5</code> by the golden-ratio dilogarithm evaluation of the <code class="language-math math-inline">4_1</code> Habiro-tail action, <code class="language-math math-inline">\zeta(2) = \pi^2/6</code> by Euler, and <code class="language-math math-inline">S_3(2\pi/5) = \sum_k \sin(2\pi k/5)/k^3 = 4\pi^3/125</code> by the Bernoulli-polynomial formula <code class="language-math math-inline">\sum_k \sin(k\theta)/k^3 = \pi^2\theta/6 - \pi\theta^2/4 + \theta^3/12</code> on <code class="language-math math-inline">[0, 2\pi]</code>. Hence the generated algebra is <code class="language-math math-inline">\mathbb{Q}[\pi]</code>, and its transcendence degree is <code class="language-math math-inline">1</code> because <code class="language-math math-inline">\pi</code> is transcendental (Lindemann). Lindemann's theorem is taken as a classical hypothesis.</p>
+<p><em>Part 2, formal jets.</em> In <code class="language-math math-inline">\mathbb{Q}[[X]]</code> put <code class="language-math math-inline">L = -\ln(1 - X)</code>, so that <code class="language-math math-inline">\tfrac{d}{dX} L = 1/(1 - X)</code> and <code class="language-math math-inline">\tfrac{d}{dX}\mathrm{Li}_2 = L/X</code>. If <code class="language-math math-inline">L</code> were algebraic over <code class="language-math math-inline">\mathbb{Q}(X)</code>, differentiating its minimal polynomial and comparing the coefficient of the second-highest power would produce a rational function whose derivative is a non-zero rational multiple of <code class="language-math math-inline">1/(1-X)</code>; that is impossible because <code class="language-math math-inline">1/(1-X)</code> has a simple pole with non-zero residue. In the same way, an algebraic relation for <code class="language-math math-inline">\mathrm{Li}_2</code> over <code class="language-math math-inline">\mathbb{Q}(X, L)</code> would produce an element of <code class="language-math math-inline">\mathbb{Q}(X)[L]</code> with derivative a non-zero multiple of <code class="language-math math-inline">L/X</code>; matching powers of <code class="language-math math-inline">L</code> forces a rational primitive of <code class="language-math math-inline">1/X</code>, again impossible. So <code class="language-math math-inline">X</code>, <code class="language-math math-inline">L</code>, <code class="language-math math-inline">\mathrm{Li}_2</code> are algebraically independent over <code class="language-math math-inline">\mathbb{Q}</code>. The derivation <code class="language-math math-inline">d/dX</code> is what makes this unconditional; at a numerical point such as <code class="language-math math-inline">X = \zeta_6</code> it is no longer available, which is why the analogous statement for volumes needs part 3.</p>
+<p><em>Part 3.</em> The Grothendieck period conjecture, in the Kontsevich--Zagier form <span class="cite" data-keys="kontsevich1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kontsevich1995/">Kontsevich 1995</a>]</span>, says that the transcendence degree of the periods of a motive equals the dimension of its motivic Galois group. Applied, as a hypothesis, to the four-dimensional Kummer--Bloch motive with periods <code class="language-math math-inline">(\pi, \mathrm{Vol}(4_1), G, \mathrm{Vol}(5_2))</code>, it gives transcendence degree <code class="language-math math-inline">4</code>, so the four are algebraically independent and each is transcendental. With <code class="language-math math-inline">V = \mathrm{Vol}(4_1)</code> transcendental, part 1 gives that <code class="language-math math-inline">q_0</code> is transcendental. For the Schanuel statement at <code class="language-math math-inline">n = 1</code>: if <code class="language-math math-inline">z_0 \ne 0</code>, Schanuel's conjecture gives <code class="language-math math-inline">\mathrm{tr.deg}_{\mathbb{Q}}\,\mathbb{Q}(z_0, e^{z_0}) \ge 1</code>, so <code class="language-math math-inline">z_0</code> and <code class="language-math math-inline">e^{z_0}</code> are not both algebraic. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/grothendieck-period-proton-pin-bridge-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/grothendieck-period-proton-pin-bridge-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:grothendieck-period-proton-pin-bridge</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the transcendence transfer and the conditional period discharge</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-grothendieck-period-proton-pin-bridge</li><li>papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action</li></ul></dd>
+<dt>text</dt><dd>grothendieck-period-proton-pin-bridge-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

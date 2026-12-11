@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j0j8",
+  "dcterms:title": "PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:09Z",
+  "dcterms:modified": "2026-11-29T10:25:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qqyb/",
+    "dcterms:identifier": "qou-qqyb",
+    "dcterms:title": "PROVE(lean) queue (P1.BIND)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j0j8--provelean-neutron-proton-splitting-theorem-neutron.md"
+  },
+  "dcterms:description": "**File:** `QOU/Torsion/neutron_proton_splitting.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Torsion/neutron_proton_splitting.lean\n\n### `neutron_proton_splitting`  —  line 96  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_p = ctx.α * |ctx.Φ_udd - ctx.Φ_uud|) ∧ (|ctx.m_n - ctx.m_p - codataNeutronProtonSplittingMeV| ≤ 0.01 * codataNeutronProtonSplittingMeV) `\n- **Cited:** `[manuscript]`, `[faddeev1994]`, `[manuscript]`\n  - [manuscript] quantum-observable-universe/particle-interactions/neutron-proton-splitting.md\n  - [faddeev1994] Faddeev, Kashaev (1994), *Current-like variables in massive and massless integrable models* — https://doi.org/10.1007/BF02101594\n- **Tractability:** m_n−m_p = α·|Φ_udd−Φ_uud| within 1% of CODATA; compute-backed numeric (Faddeev current variables), not a pure Lean theorem.\n- **Next step:** Compute-backed numeric — the value lives in the Hecke/GS engine (witness JSON). Needs that compute formalized in Lean before the goal is provable; not a Mathlib gap.\n\n## Round 82 Progress (PR #8389)\n- Branch: `feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1`\n- Commit 1 (code + probe): `9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21`\n- Commit 2 (witness): `4a084d4105014f8457a64297f35613ebb0f95d6b` (`scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

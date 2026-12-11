@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:a2-from-three-strands</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:a2-from-three-strands",
+  "kind": "proposition",
+  "title": "The $A_2$ root system from the Hecke algebra $H_3(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+  ],
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "leanRef": "qou:QOU.Eightfold.A2.a2_from_three_strands",
+  "text": "a2-from-three-strands.md",
+  "leanSource": "a2-from-three-strands.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-a2-from-three-strands/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:a2-from-three-strands</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:a2-from-three-strands">en/quantum-observable-universe/#prop:a2-from-three-strands</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The <code class="language-math math-inline">A_2</code> root system from the Hecke algebra <code class="language-math math-inline">H_3(q)</code>.</strong> <em>The Iwahori--Hecke algebra <code class="language-math math-inline">H_3(q)</code> has Coxeter type <code class="language-math math-inline">A_2</code>, and the
+associated weight lattice supplies the <code class="language-math math-inline">(I_3, Y)</code> coordinates of the
+<code class="language-math math-inline">A_2</code> weight lattice.</em></p>
+<blockquote>
+<p><strong>Scope.</strong> This is a statement about the <code class="language-math math-inline">A_2</code> of the Coxeter group
+<code class="language-math math-inline">W(A_2) \cong S_3</code> acting on the three <em>strands</em>, and it holds <strong>by
+construction</strong>: the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> on <code class="language-math math-inline">n</code> strands has Coxeter type
+<code class="language-math math-inline">A_{n-1}</code>, so <code class="language-math math-inline">n = 3</code> puts <code class="language-math math-inline">A_2</code> here by definition. Nothing about the
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> is derived from it. In particular this is <strong>not</strong> the
+<code class="language-math math-inline">A_2 = \mathfrak{sl}_3</code> of flavour <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code>, which is the
+Schur--Weyl partner acting on the fibre <code class="language-math math-inline">V</code> and requires <code class="language-math math-inline">\dim V = 3</code>. Items 1--3 below are the standard
+braid/Coxeter dictionary, recorded for reference; item 4 and the
+weight-lattice paragraph are what later chapters use.</p>
+<p><strong>What is machine-checked.</strong> A <code class="language-math math-inline">6 \times 6</code> matrix model in which both
+relations of item 1 hold (a representation of the relations, not a
+presentation of <code class="language-math math-inline">H_3(q)</code>), with both generators involutions when
+<code class="language-math math-inline">q = q^{-1}</code>; the six roots
+of item 3, as exactly the integer vectors of Cartan norm <code class="language-math math-inline">2</code>; and the
+quantum Killing entries <code class="language-math math-inline">[2]_q</code>, <code class="language-math math-inline">[-1]_q</code> of item 4, which return <code class="language-math math-inline">2</code>
+and <code class="language-math math-inline">-1</code> at <code class="language-math math-inline">q = 1</code>. The Cartan matrix of item 2 enters the Lean as a
+definition, so its derivation from <code class="language-math math-inline">m_{12} = 3</code> is part of the cosine
+input. The reading <code class="language-math math-inline">a_{ij} = -2\cos(\pi/m_{ij})</code>, the root
+angles, and the weight-lattice paragraph below (the <code class="language-math math-inline">(I_3, Y)</code>
+coordinates and the weight diagrams of <code class="language-math math-inline">\mathbf{3}</code> and <code class="language-math math-inline">\mathbf{8}</code>)
+are standard Lie theory <span class="cite" data-keys="humphreys1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>]</span>, stated here as inputs and
+not formalised.</p>
+</blockquote>
+<p><em>Concretely:</em></p>
+<ol>
+<li>
+<p><em>The generators <code class="language-math math-inline">T_1, T_2</code> of <code class="language-math math-inline">H_3(q)</code> satisfy the braid relation
+<code class="language-math math-inline">T_1 T_2 T_1 = T_2 T_1 T_2</code> and the quadratic Hecke relation
+<code class="language-math math-inline">(T_i - q)(T_i + q^{-1}) = 0</code>.  The braid relation is the defining
+relation of the Coxeter group <code class="language-math math-inline">W(A_2) \cong S_3</code>.</em></p>
+</li>
+<li>
+<p><em>The Cartan matrix of <code class="language-math math-inline">A_2</code> is</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  a_{ij}
+  = \begin{pmatrix} 2 &#x26; -1 \\ -1 &#x26; 2 \end{pmatrix}.</code></pre>
+<p><em>This is read off from the Coxeter presentation in the usual way: the
+braid relation <code class="language-math math-inline">T_1 T_2 T_1 = T_2 T_1 T_2</code> has length <code class="language-math math-inline">m_{12} = 3</code>, and
+<code class="language-math math-inline">a_{ij} = -2\cos(\pi/m_{ij})</code> gives <code class="language-math math-inline">a_{12} = a_{21} = -1</code>, with
+<code class="language-math math-inline">a_{ii} = 2</code> by normalisation.  For <code class="language-math math-inline">|i - j| > 1</code> the generators commute
+(<code class="language-math math-inline">m_{ij} = 2</code>) and <code class="language-math math-inline">a_{ij} = 0</code>.  A counting formula of the shape
+<code class="language-math math-inline">a_{ij} = 2\delta_{ij} - |\{T_iT_jT_i = T_jT_iT_j\}|</code> would only re-encode
+the presentation; it is not an independent derivation of the Cartan data.</em></p>
+<ol start="3">
+<li>
+<p><em>The six roots of <code class="language-math math-inline">A_2</code> are the elements <code class="language-math math-inline">\{\pm\alpha_1,
+\pm\alpha_2, \pm(\alpha_1 + \alpha_2)\}</code>, where <code class="language-math math-inline">\alpha_1, \alpha_2</code>
+are the simple roots associated to <code class="language-math math-inline">T_1, T_2</code>.  Adjacent roots are
+<code class="language-math math-inline">\pi/3</code> apart, and the simple roots <code class="language-math math-inline">\alpha_1, \alpha_2</code> meet at
+<code class="language-math math-inline">2\pi/3</code> (<code class="language-math math-inline">120°</code>), reflecting the Coxeter number <code class="language-math math-inline">h = 3</code> of <code class="language-math math-inline">A_2</code>.  The Weyl
+group <code class="language-math math-inline">W(A_2) \cong S_3</code> acts by permuting the three strands.</em></p>
+</li>
+<li>
+<p><em>At <code class="language-math math-inline">q = 1</code> (the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a>), <code class="language-math math-inline">H_3(q)</code> reduces to the group
+algebra <code class="language-math math-inline">\mathbb{C}[S_3]</code>, and the <code class="language-math math-inline">A_2</code> root system is the standard
+one.  For <code class="language-math math-inline">q \neq 1</code> (the aether-deformed case), the root system
+acquires a <code class="language-math math-inline">q</code>-deformed inner product: the quantum Killing form
+<code class="language-math math-inline">\langle \alpha_i, \alpha_j \rangle_q = [a_{ij}]_q</code>, where
+<code class="language-math math-inline">[n]_q = (q^n - q^{-n})/(q - q^{-1})</code> is the <code class="language-math math-inline">q</code>-integer.</em></p>
+</li>
+</ol>
+<p>The hexagonal weight lattice of <code class="language-math math-inline">A_2</code> is the 2-dimensional lattice
+generated by the fundamental weights <code class="language-math math-inline">\omega_1, \omega_2</code> dual to the
+simple roots.  Each irreducible representation of the Schur--Weyl partner
+<code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> is labelled by a dominant integral weight, and the
+weights of the representation sit at the vertices of a hexagonal pattern in
+the <code class="language-math math-inline">(I_3, Y)</code> plane.  Recording a weight in the coordinates
+<code class="language-math math-inline">(\lambda_1, \lambda_2) = (n_1 - n_3,\; n_2 - n_3)</code>, where <code class="language-math math-inline">n_i</code> counts the basis vector <code class="language-math math-inline">e_i</code> of the three-dimensional fibre, the coordinates are</p>
+<pre><code class="language-math math-display">  I_3 = \tfrac{1}{2}(\lambda_1 - \lambda_2),
+  \qquad
+  Y   = \tfrac{1}{3}(\lambda_1 + \lambda_2).</code></pre>
+<p>The fundamental representation <code class="language-math math-inline">\mathbf{3}</code> has weights
+<code class="language-math math-inline">\{(1,0), (0,1), (-1,-1)\}</code>, forming an equilateral triangle.
+The adjoint representation <code class="language-math math-inline">\mathbf{8}</code> has weights forming
+a regular hexagon with multiplicity <code class="language-math math-inline">2</code> at the origin.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:a2-from-three-strands</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $A_2$ root system from the Hecke algebra $H_3(q)$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-braid-group</li><li>papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding</li></ul></dd>
+<dt>cites</dt><dd>references/humphreys1990</dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.A2.a2_from_three_strands</dd>
+<dt>text</dt><dd>a2-from-three-strands.md</dd>
+<dt>leanSource</dt><dd>a2-from-three-strands.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

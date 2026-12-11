@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:few-body-tensor-hall-post-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-few-body-tensor-hall-post-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:few-body-tensor-hall-post-comparison",
+  "kind": "remark",
+  "title": "Zero-fit dipole-regularized ${}^3S_1\\text{--}{}^3D_1$ deuteron observables, exclusion of the dressed charge-radius hard-wall trap, and Hall--Post $K_3$ triton and helion envelopes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/prop-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body",
+  "cites": [
+    "references/hall-post1967",
+    "references/machleidt-holinde-elster1987",
+    "references/ericson-weise1988",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "deuteron",
+    "triton",
+    "helium-3",
+    "tensor-force",
+    "one-pion-exchange",
+    "hall-post",
+    "comparison-boundary"
+  ],
+  "text": "few-body-tensor-hall-post-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-few-body-tensor-hall-post-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:few-body-tensor-hall-post-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-few-body-tensor-hall-post-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:few-body-tensor-hall-post-comparison">en/quantum-observable-universe/#rem:few-body-tensor-hall-post-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Zero-fit dipole-regularized <code class="language-math math-inline">{}^3S_1\text{--}{}^3D_1</code> deuteron observables, exclusion of the dressed charge-radius hard-wall trap, and Hall--Post <code class="language-math math-inline">K_3</code> triton and helion envelopes.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#prop:deuteron-and-hall-post-three-body">the coupled <code class="language-math math-inline">{}^3S_1\text{--}{}^3D_1</code> deuteron and Hall--Post <code class="language-math math-inline">K_3</code> three-body proposition</a> at the proton-calibrated parameter <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">85</code> decimal places, zero fitted parameters; inputs <code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_p / m_e</code> [@codata2022], and <code class="language-math math-inline">m_{\pi^\pm}</code> [@pdg2024], together with the pre-fibre Borromean diquark--quadrupole neutron mass <code class="language-math math-inline">m_n = 939.5735\;\mathrm{MeV}</code>, reduced mass <code class="language-math math-inline">\mu_{np} = 469.4612\;\mathrm{MeV}</code>, Hall--Post three-body effective reduced mass <code class="language-math math-inline">\mu_{\mathrm{eff}}^{(3)} = \tfrac{3}{2}\mu_{np} = 704.1918\;\mathrm{MeV}</code>, Form-B <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.035999127\dots</code>, and axial coupling <code class="language-math math-inline">g_A^{(0)}(q_0) = \tfrac{5}{3}[3]_{q_0}/[2]_{q_0}^2 = 1.254504</code>) against <code>AME2020</code> [@ame2020] and <code>CODATA 2022</code> [@codata2022] separates short-range core geometry, self-adjoint Reeb <code class="language-math math-inline">q</code>-grid discretization, and three-body kinetic rescaling without violating the proved cluster-decomposition and submodularity bounds:</p>
+<ol>
+<li>
+<p><em>Exclusion of the dressed charge-radius hard-wall trap versus smooth Machleidt--Bonn dipole regularization.</em> At <code class="language-math math-inline">\bar\lambda_p = \hbar c / m_p = 0.210309\;\mathrm{fm}</code>, the dressed electromagnetic proton charge radius <code class="language-math math-inline">r_p(q_0) = 4\bar\lambda_p = 0.841236\;\mathrm{fm}</code> (<code class="language-math math-inline">+0.058\%</code> vs <code>CODATA 2022</code> <code class="language-math math-inline">0.84075(64)\;\mathrm{fm}</code>) includes the peripheral pion cloud, whereas the bare nucleon Compton core sits at half that radius, <code class="language-math math-inline">r_{\mathrm{core}}(q_0) = 2\bar\lambda_p = 0.420618\;\mathrm{fm}</code> (Item 2). Placing an infinite hard wall at <code class="language-math math-inline">r_p(q_0) = 0.841236\;\mathrm{fm}</code> amputates the <code class="language-math math-inline">0.42\text{--}0.84\;\mathrm{fm}</code> tensor attraction well [@ericson-weise1988] and yields zero negative Sylvester pivots of the <code class="language-math math-inline">G = \mathrm{diag}(8, 1)</code> Sturm--Liouville pencil at <code class="language-math math-inline">E = 0</code> (strictly unbound), whereas a point-like one-pion-exchange cut off at <code class="language-math math-inline">r_{\mathrm{core}}(q_0) = 0.420618\;\mathrm{fm}</code> binds strongly (<code class="language-math math-inline">B({}^2\mathrm{H}) = 7.7208\;\mathrm{MeV}</code>, <code class="language-math math-inline">P_D = 10.91\%</code>). Identifying <code class="language-math math-inline">r_p(q_0)</code> instead with the two-vertex monopole pion--nucleon form-factor scale <code class="language-math math-inline">\Lambda_D^{(0)}(q_0) = \sqrt{12}\hbar c / r_p(q_0) = \tfrac{\sqrt{3}}{2} m_p = 812.5675\;\mathrm{MeV}</code> (<code class="language-math math-inline">\eta^{(0)} = \Lambda_D^{(0)} / m_{\pi^\pm} = 5.82192</code>) and its unimodular Reeb-contracted counterpart <code class="language-math math-inline">\Lambda_D^{(q)}(q_0) = q_0^{1/3}\Lambda_D^{(0)}(q_0) = 841.3260\;\mathrm{MeV}</code> (<code class="language-math math-inline">\eta^{(q)} = 6.02797</code>) regularizes <code class="language-math math-inline">1/x</code> and <code class="language-math math-inline">1/x^3</code> smoothly down to <code class="language-math math-inline">r = 0</code> with zero hard wall [@machleidt-holinde-elster1987].</p>
+</li>
+<li>
+<p><em>Self-adjoint Reeb <code class="language-math math-inline">q</code>-grid discretization and zero-fit <code class="language-math math-inline">{}^2\mathrm{H}</code> and <code class="language-math math-inline">A = 3</code> (<code class="language-math math-inline">{}^3\mathrm{H}, {}^3\mathrm{He}</code>) envelopes.</em> Discretizing the rational <code class="language-math math-inline">G = \mathrm{diag}(8, 1)</code> coupled <code class="language-math math-inline">{}^3S_1\text{--}{}^3D_1</code> operator on the shifted geometric Reeb mesh <code class="language-math math-inline">r_k = r_{\mathrm{scale}}(q_{\mathrm{grid}}^k - 1)</code> (<code class="language-math math-inline">r_0 = 0</code>, <code class="language-math math-inline">r_{M+1} = 32\;\mathrm{fm}</code>, <code class="language-math math-inline">M = 400</code>, exact step-conductance product <code class="language-math math-inline">h_k c_k = h_0 c_0</code>, bilinear symmetry defect <code class="language-math math-inline">2.30 \times 10^{-92}</code>, shifted inverse-iteration residual <code class="language-math math-inline">2.34 \times 10^{-92}</code>, sub-kiloelectronvolt <code class="language-math math-inline">0.66\;\mathrm{keV}</code> agreement with <code class="language-math math-inline">M = 280</code>, Item 3) across both parameter-free Goldberger--Treiman chiral scales <code class="language-math math-inline">f_\pi^{(\hbar_q)}(q_0) = \hbar_q m_p = 92.9656\;\mathrm{MeV}</code> (<code class="language-math math-inline">V_0 = 9.8494\;\mathrm{MeV}</code>) and <code class="language-math math-inline">f_\pi^{([9]_q)}(q_0) = m_p / [9]_{q_0} = 90.5361\;\mathrm{MeV}</code> (<code class="language-math math-inline">V_0 = 10.3851\;\mathrm{MeV}</code>), with and without the finite Coester core floor <code class="language-math math-inline">V_{\mathrm{core}} = -\tfrac{1}{2} h_0 m_p = -98.0777\;\mathrm{MeV}</code> inside <code class="language-math math-inline">r &#x3C; 2\bar\lambda_p</code>, yields the complete zero-selection conditional comparison matrix (with <code class="language-math math-inline">{}^3\mathrm{He}</code> shifted by the continuum-matched Watson--FCC Thomson--blob Coulomb energy <code class="language-math math-inline">\Delta E_C^{\mathrm{Watson\text{-}FCC}}(q_0) = 0.7578\;\mathrm{MeV}</code>, <code class="language-math math-inline">-0.78\%</code> vs <code>AME2020</code> <code class="language-math math-inline">0.7638\;\mathrm{MeV}</code>; discrete lattice Green value <code class="language-math math-inline">0.7736\;\mathrm{MeV}</code>, <code class="language-math math-inline">+1.29\%</code>):</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Zero-fit <code class="language-math math-inline">{}^3S_1\text{--}{}^3D_1</code> &#x26; Hall--Post prescription (<code class="language-math math-inline">0</code> fits, no arm selected)</th>
+<th align="right"><code class="language-math math-inline">B({}^2\mathrm{H})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>) [<code>Err</code>]</th>
+<th align="right"><code class="language-math math-inline">P_D</code> (<code>%</code>)</th>
+<th align="right"><code class="language-math math-inline">r_m</code> (<code class="language-math math-inline">\mathrm{fm}</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_d^{\mathrm{IA}}</code> (<code class="language-math math-inline">\mathrm{fm}^2</code>)</th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{sym}}^{\mathrm{Fesh,OPE}}({}^3\mathrm{H})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{HP}}^{\mathrm{Fesh}}({}^3\mathrm{H} / {}^3\mathrm{He})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{HP}}^{\mathrm{upper}}({}^3\mathrm{H} / {}^3\mathrm{He})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AME2020</code> / <code>CODATA</code> / <code>Bonn</code> empirical reference</td>
+<td align="right"><code class="language-math math-inline">2.2246</code> [<code>ref</code>]</td>
+<td align="right"><code class="language-math math-inline">4.3\text{--}5.8</code></td>
+<td align="right"><code class="language-math math-inline">1.975</code></td>
+<td align="right"><code class="language-math math-inline">0.2859</code></td>
+<td align="right"><code class="language-math math-inline">8.4818</code> (<code>3H ref</code>)</td>
+<td align="right"><code class="language-math math-inline">8.4818 / 7.7180</code></td>
+<td align="right"><code class="language-math math-inline">8.4818 / 7.7180</code></td>
+</tr>
+<tr>
+<td>Hard wall at dressed <code class="language-math math-inline">r_p(q_0) = 4\bar\lambda_p = 0.8412\;\mathrm{fm}</code> (excluded trap)</td>
+<td align="right"><code>unbound</code> (<code class="language-math math-inline">0</code> states)</td>
+<td align="right">n/a</td>
+<td align="right">n/a</td>
+<td align="right">n/a</td>
+<td align="right"><code>unbound</code></td>
+<td align="right"><code>unbound</code></td>
+<td align="right"><code>unbound</code></td>
+</tr>
+<tr>
+<td>Bare dipole <code class="language-math math-inline">\Lambda_D^{(0)} = 812.6\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = \hbar_q m_p</code>, smooth to <code class="language-math math-inline">r = 0</code></td>
+<td align="right"><code class="language-math math-inline">0.6101</code> [<code class="language-math math-inline">-72.58\%</code>]</td>
+<td align="right"><code class="language-math math-inline">3.10</code></td>
+<td align="right"><code class="language-math math-inline">3.175</code></td>
+<td align="right"><code class="language-math math-inline">0.3417</code></td>
+<td align="right"><code class="language-math math-inline">0.1211</code></td>
+<td align="right"><code class="language-math math-inline">7.6500 / 6.8922</code></td>
+<td align="right"><code class="language-math math-inline">16.7271 / 15.9693</code></td>
+</tr>
+<tr>
+<td>Bare dipole <code class="language-math math-inline">\Lambda_D^{(0)} = 812.6\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = \hbar_q m_p</code>, + Coester core (<code class="language-math math-inline">&#x3C; 2\bar\lambda_p</code>)</td>
+<td align="right"><code class="language-math math-inline">1.2721</code> [<code class="language-math math-inline">-42.82\%</code>]</td>
+<td align="right"><code class="language-math math-inline">4.03</code></td>
+<td align="right"><code class="language-math math-inline">2.365</code></td>
+<td align="right"><code class="language-math math-inline">0.2804</code></td>
+<td align="right"><code class="language-math math-inline">1.3556</code></td>
+<td align="right"><code class="language-math math-inline">11.3213 / 10.5636</code></td>
+<td align="right"><code class="language-math math-inline">21.8691 / 21.1113</code></td>
+</tr>
+<tr>
+<td>Bare dipole <code class="language-math math-inline">\Lambda_D^{(0)} = 812.6\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = m_p / [9]_{q_0}</code>, smooth to <code class="language-math math-inline">r = 0</code></td>
+<td align="right"><code class="language-math math-inline">1.3573</code> [<code class="language-math math-inline">-38.99\%</code>]</td>
+<td align="right"><code class="language-math math-inline">4.38</code></td>
+<td align="right"><code class="language-math math-inline">2.318</code></td>
+<td align="right"><code class="language-math math-inline">0.2882</code></td>
+<td align="right"><code class="language-math math-inline">0.7580</code></td>
+<td align="right"><code class="language-math math-inline">10.5316 / 9.7738</code></td>
+<td align="right"><code class="language-math math-inline">21.0359 / 20.2782</code></td>
+</tr>
+<tr>
+<td>Bare dipole <code class="language-math math-inline">\Lambda_D^{(0)} = 812.6\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = m_p / [9]_{q_0}</code>, + Coester core (<code class="language-math math-inline">&#x3C; 2\bar\lambda_p</code>)</td>
+<td align="right"><code class="language-math math-inline">2.2971</code> [<code class="language-math math-inline">+3.26\%</code>]</td>
+<td align="right"><code class="language-math math-inline">5.15</code></td>
+<td align="right"><code class="language-math math-inline">1.856</code></td>
+<td align="right"><code class="language-math math-inline">0.2382</code></td>
+<td align="right"><code class="language-math math-inline">2.6904</code></td>
+<td align="right"><code class="language-math math-inline">14.7889 / 14.0311</code></td>
+<td align="right"><code class="language-math math-inline">26.7774 / 26.0197</code></td>
+</tr>
+<tr>
+<td>Unimodular dipole <code class="language-math math-inline">\Lambda_D^{(q)} = 841.3\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = \hbar_q m_p</code>, smooth to <code class="language-math math-inline">r = 0</code></td>
+<td align="right"><code class="language-math math-inline">1.2292</code> [<code class="language-math math-inline">-44.75\%</code>]</td>
+<td align="right"><code class="language-math math-inline">4.13</code></td>
+<td align="right"><code class="language-math math-inline">2.405</code></td>
+<td align="right"><code class="language-math math-inline">0.2870</code></td>
+<td align="right"><code class="language-math math-inline">0.5666</code></td>
+<td align="right"><code class="language-math math-inline">10.4015 / 9.6437</code></td>
+<td align="right"><code class="language-math math-inline">21.2492 / 20.4914</code></td>
+</tr>
+<tr>
+<td>Unimodular dipole <code class="language-math math-inline">\Lambda_D^{(q)} = 841.3\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = \hbar_q m_p</code>, + Coester core (<code class="language-math math-inline">&#x3C; 2\bar\lambda_p</code>)</td>
+<td align="right"><code class="language-math math-inline">2.1830</code> [<code class="language-math math-inline">-1.87\%</code>]</td>
+<td align="right"><code class="language-math math-inline">4.96</code></td>
+<td align="right"><code class="language-math math-inline">1.885</code></td>
+<td align="right"><code class="language-math math-inline">0.2346</code></td>
+<td align="right"><code class="language-math math-inline">2.4306</code></td>
+<td align="right"><code class="language-math math-inline">14.8811 / 14.1233</code></td>
+<td align="right"><code class="language-math math-inline">27.3568 / 26.5990</code></td>
+</tr>
+<tr>
+<td>Unimodular dipole <code class="language-math math-inline">\Lambda_D^{(q)} = 841.3\;\mathrm{MeV}</code>, <code class="language-math math-inline">f_\pi = m_p / [9]_{q_0}</code>, smooth to <code class="language-math math-inline">r = 0</code></td>
+<td align="right"><code class="language-math math-inline">2.2959</code> [<code class="language-math math-inline">+3.21\%</code>]</td>
+<td align="right"><code class="language-math math-inline">5.36</code></td>
+<td align="right"><code class="language-math math-inline">1.862</code></td>
+<td align="right"><code class="language-math math-inline">0.2418</code></td>
+<td align="right"><code class="language-math math-inline">1.5498</code></td>
+<td align="right"><code class="language-math math-inline">13.9315 / 13.1737</code></td>
+<td align="right"><code class="language-math math-inline">26.3625 / 25.6048</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><em>Nonlinear Hall--Post <code class="language-math math-inline">A = 3</code> deepening and two-pion scalar-isoscalar boundary.</em> In <code class="language-math math-inline">{}^2\mathrm{H}</code>, weak net binding (<code class="language-math math-inline">B({}^2\mathrm{H}) = 2.1830\text{--}2.2971\;\mathrm{MeV}</code>, within <code class="language-math math-inline">-1.87\%</code> to <code class="language-math math-inline">+3.26\%</code> of <code>AME2020</code> <code class="language-math math-inline">2.2246\;\mathrm{MeV}</code>, with <code class="language-math math-inline">P_D = 4.96\%\text{--}5.36\%</code>, <code class="language-math math-inline">r_m = 1.856\text{--}1.885\;\mathrm{fm}</code>, and impulse-approximation <code class="language-math math-inline">Q_d^{\mathrm{IA}} = 0.2346\text{--}0.2418\;\mathrm{fm}^2</code> prior to two-body meson-exchange quadrupole currents [@ericson-weise1988]) emerges from near-cancellation between kinetic repulsion <code class="language-math math-inline">\langle T_{\mathrm{rel}}\rangle = +21.40\text{--}21.57\;\mathrm{MeV}</code> and coupled attraction <code class="language-math math-inline">\langle V\rangle = -23.70\text{--}23.80\;\mathrm{MeV}</code>. Rescaling <code class="language-math math-inline">T_{\mathrm{rel}} \to \tfrac{2}{3} T_{\mathrm{rel}}</code> (<code class="language-math math-inline">\mu_{\mathrm{eff}}^{(3)} = \tfrac{3}{2}\mu_{np}</code>, Item 4) nonlinearly deepens the spin-triplet pair energy far past the additive pairwise ceiling <code class="language-math math-inline">B_3 / B_2 \le 3</code>: across every arm, the empirical triton and helion bindings (<code class="language-math math-inline">8.4818</code> and <code class="language-math math-inline">7.7180\;\mathrm{MeV}</code>) lie strictly inside the rigorous Hall--Post spin--isospin upper envelope <code class="language-math math-inline">B_{\mathrm{HP}}^{\mathrm{upper}}({}^3\mathrm{H}) = 16.73\text{--}27.36\;\mathrm{MeV}</code> (<code class="language-math math-inline">7.65\text{--}14.88\;\mathrm{MeV}</code> under Schur-complement Feshbach <code class="language-math math-inline">S</code>-wave projection [@hall-post1967]) and above the spatially symmetric <code class="language-math math-inline">(0s)^3</code> pure one-pion-exchange Feshbach lower envelope <code class="language-math math-inline">B_{\mathrm{sym}}^{\mathrm{Fesh,OPE}}({}^3\mathrm{H}) = 0.12\text{--}2.69\;\mathrm{MeV}</code>, isolating the intermediate-range two-pion scalar-isoscalar attraction required to bring the unbound <code class="language-math math-inline">{}^1S_0</code> singlet channel (<code class="language-math math-inline">0</code> bound states at both <code class="language-math math-inline">\mu_{np}</code> and <code class="language-math math-inline">\tfrac{3}{2}\mu_{np}</code>) to its virtual threshold [@machleidt-holinde-elster1987]. Because the proton Compton dipole scale and Goldberger--Treiman chiral identifications remain conditional hypotheses, all rows are recorded as conditional with no arm selected against data.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:few-body-tensor-hall-post-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Zero-fit dipole-regularized ${}^3S_1\text{--}{}^3D_1$ deuteron observables, exclusion of the dressed charge-radius hard-wall trap, and Hall--Post $K_3$ triton and helion envelopes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li><li>papers/quantum-observable-universe/blocks/prop-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body</dd>
+<dt>cites</dt><dd><ul><li>references/hall-post1967</li><li>references/machleidt-holinde-elster1987</li><li>references/ericson-weise1988</li><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>deuteron</li><li>triton</li><li>helium-3</li><li>tensor-force</li><li>one-pion-exchange</li><li>hall-post</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>few-body-tensor-hall-post-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

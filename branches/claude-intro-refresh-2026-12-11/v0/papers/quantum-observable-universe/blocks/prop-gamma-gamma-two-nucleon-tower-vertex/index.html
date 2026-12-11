@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gamma-gamma-two-nucleon-tower-vertex</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gamma-gamma-two-nucleon-tower-vertex",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gamma-gamma-two-nucleon-tower-vertex",
+  "kind": "proposition",
+  "title": "Iterated $\\gamma\\gamma$ tower descent, linking-neutral chiral-vertex reduction, and the $H_{12} \\to H_6 \\to H_3$ two-nucleon Ocneanu factorisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation",
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gamma-gamma-two-nucleon-tower-vertex"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "pair-production",
+    "two-photon",
+    "hecke-tower",
+    "ocneanu-trace",
+    "two-nucleon",
+    "chiral-vertex"
+  ],
+  "leanRef": "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete",
+  "text": "gamma-gamma-two-nucleon-tower-vertex.md",
+  "leanSource": "gamma-gamma-two-nucleon-tower-vertex.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-gamma-gamma-two-nucleon-tower-vertex/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gamma-gamma-two-nucleon-tower-vertex</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-gamma-gamma-two-nucleon-tower-vertex</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:gamma-gamma-two-nucleon-tower-vertex">en/quantum-observable-universe/#prop:gamma-gamma-two-nucleon-tower-vertex</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Iterated <code class="language-math math-inline">\gamma\gamma</code> tower descent, linking-neutral chiral-vertex reduction, and the <code class="language-math math-inline">H_{12} \to H_6 \to H_3</code> two-nucleon Ocneanu factorisation.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring equipped with an invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code>, Hecke difference <code class="language-math math-inline">h = q - q^{-1}</code>, and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">q \mapsto q^{-1}</code>. On <code class="language-math math-inline">N \ge 3</code> strands, let</p>
+<pre><code class="language-math math-display">\gamma_i(\varphi_0, \varphi_1, \varphi_{01}) \;=\; \mathbf{1} + \varphi_0\,\sigma_i + \varphi_1\,\sigma_{i+1} + \varphi_{01}\,V_i,
+\qquad
+V_i \;=\; \sigma_i\sigma_{i+1}^{-1}
+\qquad (0 \le i \le N - 3)</code></pre>
+<p>denote the four-term <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> placed on the adjacent strand triple <code class="language-math math-inline">(i, i+1, i+2)</code> <span class="cite" data-keys="jones1985 jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1985/">Jones 1985</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. Multi-strand pair-creation products and their Jones--Ocneanu conditional expectations across the twelve-, six-, and three-strand Hecke tower satisfy four exact identities:</p>
+<ol>
+<li>
+<p><strong>Arbitrary-strand linking-neutral reduction and cabled climbing exclusion.</strong> Expanding a product <code class="language-math math-inline">\gamma_{i_1}\cdots\gamma_{i_m}</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> algebra yields monomials whose total writhe equals the number of factors contributing <code class="language-math math-inline">\sigma_i</code> or <code class="language-math math-inline">\sigma_{i+1}</code>. Because total writhe is the sum of self-writhes and pairwise crossing counts over all <code class="language-math math-inline">\binom{N+1}{2}</code> unordered closure-component pairs, every linking-neutral monomial has writhe <code class="language-math math-inline">0</code> and therefore belongs to the submonoid generated solely by the chiral vertices <code class="language-math math-inline">\{V_0, \dots, V_{N-3}\}</code>. Conversely, in the four-strand cabled family <code class="language-math math-inline">(q\mathbf{1} - \sigma_0)(q\mathbf{1} - \sigma_2)\,\Sigma_1^c</code> with <code class="language-math math-inline">\Sigma_1 = \sigma_1\sigma_0\sigma_2\sigma_1</code>, every support word has writhe in <code class="language-math math-inline">[4c, 4c + 2]</code>, so no support word has writhe <code class="language-math math-inline">0</code> for any <code class="language-math math-inline">c \ge 1</code>.</p>
+</li>
+<li>
+<p><strong>Upward <code class="language-math math-inline">+1</code>-staircase telescoping.</strong> In any group with generators <code class="language-math math-inline">\{g_j\}_{j \ge 0}</code>, the rigid single-strand shift <code class="language-math math-inline">W_k^{(+1)} = \prod_{j=0}^{k-1} (g_j g_{j+1}^{-1})</code> telescopes for every <code class="language-math math-inline">k \ge 1</code> to the two-crossing endpoint element</p>
+<pre><code class="language-math math-display">\prod_{j=0}^{k-1} \bigl(g_j g_{j+1}^{-1}\bigr) \;=\; g_0\,g_k^{-1}.</code></pre>
+</li>
+<li>
+<p><strong>Three-strand Hecke vertex trace and quark-parity decomposition.</strong> In any <code class="language-math math-inline">R</code>-algebra generated by <code class="language-math math-inline">s_1, s_2</code> satisfying the quadratic Hecke relation <code class="language-math math-inline">s_a^2 = h\,s_a + \mathbf{1}</code> (so that <code class="language-math math-inline">s_a^{-1} = s_a - h\,\mathbf{1}</code>) and equipped with the six-word normal-form Markov functional <code class="language-math math-inline">\mathrm{tr}_{H_3} : \{\mathbf{1}, s_1, s_2, s_1 s_2, s_2 s_1, s_1 s_2 s_1\} \to \{1, z, z, z^2, z^2, h z^2 + z\}</code> <span class="cite" data-keys="jones1987 wenzl1988 hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span>, the chiral vertex expands as <code class="language-math math-inline">V = s_1 s_2^{-1} = s_1 s_2 - h\,s_1</code> with</p>
+<pre><code class="language-math math-display">\mathrm{tr}_{H_3}(V) \;=\; z^2 - h z,</code></pre>
+<p>while the three single-generator quark-parity letters <code class="language-math math-inline">\sigma_g</code>, <code class="language-math math-inline">\sigma_g^{-1} = \sigma_g - h\,\mathbf{1}</code>, and <code class="language-math math-inline">\sigma_g + \sigma_g^{-1} = 2\sigma_g - h\,\mathbf{1}</code> satisfy <code class="language-math math-inline">\sigma_g - \sigma_g^{-1} = h\,\mathbf{1}</code>.</p>
+</li>
+<li>
+<p><strong>Iterated <code class="language-math math-inline">H_{12} \to H_6 \to H_3</code> two-nucleon Ocneanu factorisation.</strong> Let <code class="language-math math-inline">B_3 \subseteq B_6 \subseteq B_9 \subseteq A</code> be <code class="language-math math-inline">R</code>-subalgebras representing the three-, six-, nine-, and twelve-strand tower levels, equipped with shifted three-strand generator pairs <code class="language-math math-inline">(s_3, s_4)</code> (strands <code class="language-math math-inline">3..5</code>, inside <code class="language-math math-inline">B_6</code>), <code class="language-math math-inline">(s_6, s_7)</code> (strands <code class="language-math math-inline">6..8</code>, inside <code class="language-math math-inline">B_9</code>), and <code class="language-math math-inline">(s_9, s_{10})</code> (strands <code class="language-math math-inline">9..11</code>, inside <code class="language-math math-inline">A</code>) satisfying <code class="language-math math-inline">s_3^2 = h\,s_3 + \mathbf{1}</code>, <code class="language-math math-inline">s_6^2 = h\,s_6 + \mathbf{1}</code>, <code class="language-math math-inline">s_9^2 = h\,s_9 + \mathbf{1}</code>, together with two-step <code class="language-math math-inline">R</code>-linear Ocneanu conditional expectations <code class="language-math math-inline">\mathcal{P}_{12 \to 9}, \mathcal{P}_{9 \to 6}, \mathcal{P}_{6 \to 3} : A \to A</code> at Markov parameter <code class="language-math math-inline">z \in R</code>. Then for every six-strand two-nucleon element <code class="language-math math-inline">w_{12} \in B_6</code> (including two <a href="../../../../../en/quantum-observable-universe/#prop:borromean-two-photon-factorisation">Borromean photon-factorised cores</a> dressed by arbitrary quark-parity tails and an internucleon chiral vertex word on strands <code class="language-math math-inline">0..5</code>) and every pair of shifted three-strand elements <code class="language-math math-inline">y^{(3)} \in \mathrm{span}_R(\mathrm{word}(s_6, s_7)) \subseteq B_9</code>, <code class="language-math math-inline">y^{(4)} \in \mathrm{span}_R(\mathrm{word}(s_9, s_{10}))</code>,</p>
+<pre><code class="language-math math-display">\mathcal{P}_{9 \to 6}\!\bigl(\mathcal{P}_{12 \to 9}(w_{12}\,y^{(3)}\,y^{(4)})\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,w_{12} \;\in\; B_6.</code></pre>
+<p>When <code class="language-math math-inline">w_{12} = x_1\,y^{(2)}</code> factors into <code class="language-math math-inline">x_1 \in B_3</code> and a disjoint second-block element <code class="language-math math-inline">y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6</code> under <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">two-row Markov weights</a>, full descent to <code class="language-math math-inline">B_3</code> yields</p>
+<pre><code class="language-math math-display">\mathcal{P}_{6 \to 3}\!\bigl(\mathcal{P}_{9 \to 6}(\mathcal{P}_{12 \to 9}(x_1\,y^{(2)}\,y^{(3)}\,y^{(4)}))\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(2)})\,\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,x_1 \;\in\; B_3.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gamma-gamma-two-nucleon-tower-vertex</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Iterated $\gamma\gamma$ tower descent, linking-neutral chiral-vertex reduction, and the $H_{12} \to H_6 \to H_3$ two-nucleon Ocneanu factorisation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/def-braid-group</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation</li><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gamma-gamma-two-nucleon-tower-vertex</dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>pair-production</li><li>two-photon</li><li>hecke-tower</li><li>ocneanu-trace</li><li>two-nucleon</li><li>chiral-vertex</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete</dd>
+<dt>text</dt><dd>gamma-gamma-two-nucleon-tower-vertex.md</dd>
+<dt>leanSource</dt><dd>gamma-gamma-two-nucleon-tower-vertex.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

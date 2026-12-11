@@ -1,0 +1,139 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-cond-mat-9802013v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:cond-mat/9802013v1  2 Feb 1998\nBurgers’ Flows as Markovian Diﬀusion Processes\nPiotr Garbaczewski, Grzegorz Kondrat, Robert Olkiewicz\nInstitute of Theoretical Physics, University of Wroc/suppress law,pl. M. Borna 9,\nPL-50 204 Wroc/suppress law, Poland\nNovember 14, 2018\nPACS numbers: 02.50-r, 05.20+j, 03.65-w, 47.27.-i\nAbstract\nWe analyze the unforced and deterministically forced Burge rs equation in\nthe framework of the (diﬀusive) interpolating dynamics that solves the so-\ncalled Schr¨ odinger boundary data problem for the random ma tter transport.\nThis entails an exploration of the consi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Burgers velocity ﬁelds and the related stochastic transport processes",
+      "pageStart": 2,
+      "pageEnd": 9,
+      "target": "../sections/sec-000-1-burgers-velocity-ﬁelds-and-the-related-stochas.md",
+      "narrative": null,
+      "content": "tic transport processes\nThe Burgers equation, [1, 2], recently has acquired a considerable p opularity in the\nvariety of physical contexts, [3]-[20]. An exhaustive discussion of its role in accoustic\nturbulence and gravitational contexts, where the emergence of shock pressure fronts\nis crucial, can be found in the monograph [17].\nAs is well known, the logarithmic Hopf-Cole transformation, [2], allows to replace\nthe nonlinear problem (”nonlinear diﬀusion equation”, [1]) by a linear pa rabolic\nequation. Because of this equivalence all gradient-type solutions o f the Burgers\nequation are known ex",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The problem of nonconservative forcing of Burgers velocity ﬁelds",
+      "pageStart": 9,
+      "pageEnd": 13,
+      "target": "../sections/sec-001-2-the-problem-of-nonconservative-forcing-of-burg.md",
+      "narrative": null,
+      "content": "ers velocity ﬁelds\nBy embedding the Burgers equation in the Schr¨ odinger’s interpolation framework,\nwe could consistently handle random transport that is governed by gradient velocity\nﬁelds and gradient-type external conservative forces. The nat ural question at this\npoint is how to incorporate the the non-gradient (rotational for e xample) velocity\nﬁelds and especially the nonconservative forces. This question may be addressed\nwithout reservations only in the context of the forced Burgers eq uation. Recall that\nthe Hopf-Cole transformation is applicable only in case of gradient ve locity ﬁel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Forcing via Feynman-Kac semigroups",
+      "pageStart": 13,
+      "pageEnd": 18,
+      "target": "../sections/sec-002-3-forcing-via-feynman-kac-semigroups.md",
+      "narrative": null,
+      "content": "The conditional Wiener measure dµ(⃗ y,s)\n(⃗ x,t)(⃗ ω), appearing in the Feynman-Kac kernel\ndeﬁnition (17), if unweighted (set c(⃗ ω(τ),τ ) = 0) gives rise to the familiar heat\nkernel. This, in turn, induces the Wiener measure PW of the set of all sample\npaths,which originate from ⃗ yat time s and terminate (can be located) in the Borel\nsetA ∈R3 after timet−s: PW[A] =\n∫\nAd3x\n∫\ndµ(⃗ y,s)\n(⃗ x,t)(⃗ ω) =\n∫\nAdµ where, for simplicity\nof notation, the (⃗ y,t−s) labels are omitted and µ(⃗ y,s)\n(⃗ x,t) stands for the heat kernel.\nHaving deﬁned an Itˆ o diﬀusion⃗X(t) =\n∫ t\n0⃗b(⃗ x,u)du +\n√\n2ν⃗W(t) we ar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Schr¨odinger’s interpolation in a constant magnetic ﬁeld and quantally inspired generalisations",
+      "pageStart": 18,
+      "pageEnd": 22,
+      "target": "../sections/sec-003-4-schrodingers-interpolation-in-a-constant-magne.md",
+      "narrative": null,
+      "content": "netic ﬁeld and quantally inspired generalisations\nPresently, we shall conﬁne our attention to the simplest case of a constant magnetic\nﬁeld, deﬁned by the vector potential ⃗A = {− B\n2x2, + B\n2x1, 0}. Here, ⃗B = {0, 0,B },\n∇⃗A = 0 and curl ⃗B =⃗0 which signiﬁcantly simpliﬁes formulas (32)-(42).\nAs emphasized before, most of our discussion was based on the existence assump-\ntion for fundamental solutions of the (adjoint) parabolic equation s (33), (37). For\nmagnetic ﬁelds, which do not vanish at spatial inﬁnities (hence for ou r ”simplest”\nchoice), the situation becomes rather complicated. Namel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Outlook",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "../sections/sec-004-5-outlook.md",
+      "narrative": null,
+      "content": "Our discussion, albeit motivated by the issue of diﬀusive matter tran sport that is\nconsistently driven by Burgers velocity ﬁelds (this extends both to the compressible\nand incompressible cases), has little to do with classical ﬂuids. The em ergence of\nshock pressure fronts is more natural in the compressible situation. This shock proﬁle\npossibility (inherent to the Burgers equation) has been imported to the nonequilib-\nrium statistical physics of random phenomena by exploring the idea of Schr¨ odinger’s\n22\ninterpolation problem and revealing its connection with the Burgers dynamics. That\nhas",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-9802013v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 23,
+      "pageEnd": 27,
+      "target": "../sections/sec-005-references.md",
+      "narrative": null,
+      "content": "[1] J. M. Burgers, ”The Nonlinear Diﬀusion Equation”, Reidel, Dordre cht, 1974\n[2] E. Hopf, Commun. Pure Appl. Math., 3, (1950), 201\n[3] S. F. Shandarin, B. Z. Zeldovich, Rev. Mod. Phys. 61, (1989), 1 85\n[4] S. Albeverio, A. A. Molchanov, D. Surgailis, Prob. Theory Relat. F ields,\n100, (1994), 457\n23\n[5] Y. Hu, W. A. Woyczynski, pp. 135, in: ”Chaos-The Interplay Bet ween\nStochastic and Deterministic Behaviour”, eds. P. Garbaczewski, M . Wolf,\nA. Weron, LNP vol. 457, Springer-Verlag, Berlin, 1995\n[6] S. N. Gurbatov, A. I. Saichev, Soviet JETP (Russian Edition), 80 , (1981), 689\n[7] Z. She, E. A",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/intro-setting",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "intro-setting",
+  "kind": "prose",
+  "title": "Overview",
+  "cites": [
+    "references/leitner2005",
+    "references/hazewinkel1978",
+    "references/demazuregabriel1980",
+    "references/dieudonne1973"
+  ],
+  "tags": [
+    "formal-groups",
+    "positive-characteristic"
+  ],
+  "text": "intro-setting.md",
+  "provenance": "authored"
+}

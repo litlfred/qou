@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-connection-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-connection-unique",
+  "kind": "proof",
+  "title": "Proof of uniqueness of categorical connections up to gauge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+  ],
+  "text": "categorical-connection-unique-proof.md",
+  "provenance": "authored"
+}

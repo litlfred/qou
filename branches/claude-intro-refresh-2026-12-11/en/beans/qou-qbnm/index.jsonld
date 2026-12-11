@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qbnm",
+  "dcterms:title": "Rename the misnamed E0 = 0.78233 MeV constant to Q_beta(n) in producers and witnesses",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-11-30T22:22:00Z",
+  "dcterms:modified": "2026-12-07T14:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbnm--rename-e0-qbeta.md"
+  },
+  "dcterms:description": "The MeV multiplier 0.78233340931 used by the M_tower probes is Q_beta(n), the CAL-2 proxy, not E0 = m_e/(q0(q0-1)) ~ 4.186 MeV (computations/binding_canonical.py l.240-262). Docs and blocks were fixed in PR #10535 (F9) and #10529 (F10). Remaining: the .out.txt headers 'E0 = 0.7823...' in f11, f11b, f8 and f3b probes, and the constant name E_0_CALIBRATION_MEV in binding_3A_tower. Fix at the producers and rerun them (precision gates: no float64). Numbers are unchanged.\n\n## 2026-12-07 — claimed (thread \"Fix the mass formula\", milestone sibling qou-mfx1)\n\nClaimed by https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV. Branch claude/project-thread-8p0ex6.\n\n## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)"
+}

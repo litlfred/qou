@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-von8",
+  "dcterms:title": "Cite [dgkmsv2013] at conj:borromean-quark",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:45Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-von8--cite-dgkmsv2013-at-conjborromean-quark.md"
+  },
+  "dcterms:description": "conj:borromean-quark makes the same Brunnian / triple-invariant assertion unsourced; the same reference applies, and its integral formula gives the conjecture a geometric representative.\n\n**From the source**\n- abstract / §1 — The pairwise linking numbers together with the triple linking number classify a three-component link in the 3-sphere up to link homotopy, corresponding to the Pontryagin invariants of an associated characteristic map from the 3-torus to the 2-sphere.\n  Use here: Sources the classification statement that ex:hadron-proton and conj:borromean-quark currently assert with no reference, and supplies the homotopy-theoretic reading of the triple invariant the confinement argument implicitly uses.\n- abstract (integral formula) — When all pairwise linking numbers vanish the triple linking number is given by an integral formula, invariant under orientation-preserving rigid motions of the 3-sphere and expressible as the helicity of a related vector field on the 3-torus.\n  Use here: A geometric/analytic representative for the triple linking invariant, in the same helicity register the framework already uses for linking weights.\n\nSource: `library/arxiv-1101.3374v1/1101.3374v1.pdf` (`dgkmsv2013`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

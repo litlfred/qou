@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-seniority-alpha-preformation-and-qalpha-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:seniority-alpha-preformation-and-qalpha-split",
+  "kind": "proof",
+  "title": "Ring expansion, Kramers-pair algebra, and rational subshell evaluation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SeniorityAlphaPreformation.seniority_alpha_preformation_and_qalpha_split_package",
+  "text": "seniority-alpha-preformation-and-qalpha-split-proof.md",
+  "provenance": "authored"
+}

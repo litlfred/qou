@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n7c8",
+  "dcterms:title": "Formalise leitner2006 Thm 3.7 in Lean (prop:skew-poisson-integration, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:06:06Z",
+  "dcterms:modified": "2026-12-11T05:06:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n7c8--formalise-leitner2006-thm-3-7-in-lean.md"
+  },
+  "dcterms:description": "prop:skew-poisson-integration (folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.ts) is provedIn leitner2006 Thm 3.7 (#13419). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". The Lean today covers the PBW basis and formal group law for one-dimensional H_i (FormalGroups.PBW.formalGroup_of_splay); missing: U = Dist(G) for general H_i and that {H_i, G} is geometric.\n\n## Done when\n\nLean proves Thm 3.7 as stated, and lean.ref points at it."
+}

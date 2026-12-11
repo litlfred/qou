@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eke1",
+  "dcterms:title": "Sorry: volume_perturbation sorry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:49:55Z",
+  "dcterms:modified": "2026-10-04T15:24:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eke1--sorry-volume-perturbation-sorry.md"
+  },
+  "dcterms:description": "QOU/BraidKnot/volume_perturbation.lean: 1 sorry. Needs categorical Frobenius perturbation infrastructure.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-brt1` (work-plan reorganisation 2026-10-04). Evidence: same decl\nContent is untouched; only this work item is closed."
+}

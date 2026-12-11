@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "8z8k",
+  "dcterms:title": "Session: exotic-signed Lusztig (owner-authorized Subgoal-2) — formalize-first preflight",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T12:16:23Z",
+  "dcterms:modified": "2026-07-07T12:20:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/8z8k--session-exotic-signed-lusztig-owner-authorized-sub.md"
+  },
+  "dcterms:description": ""
+}

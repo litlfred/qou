@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9w2m",
+  "dcterms:title": "Citations at mass-endomorphism chapter blocks: six references.ts keys cited in no block",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T07:00:16Z",
+  "dcterms:modified": "2026-10-10T07:26:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d8c7/",
+    "dcterms:identifier": "qou-d8c7",
+    "dcterms:title": "Mass endomorphism"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9w2m--citations-at-mass-endomorphism-chapter-blocks-six.md"
+  },
+  "dcterms:description": "Carrier M14 of the mass-endomorphism epic: one batch for citation work on chapter blocks.\n\nVerified on `main` 2026-10-10: the \"Add reference for X\" beans (`qou-byu8`, `qou-7fhj`,\n`qou-wpyh`) added entries to `folio/schema/references.ts` only. None of the six keys\n`neumann-cspaper`, `murakami-h2011`, `gelca-nagasato`, `terashima-yamazaki2013`,\n`hikami2001`, `baseilhac-benedetti2007` appears in any `.md` or `.ts` under\n`folio/quantum-observable-universe/mass-endomorphism/`.\n\nOpen items, each still its own bean:\n\n- `qou-ghg3` — cite `[neumann-cspaper]` at `conj:binding-qbeta-complex-volume`.\n- `qou-7ji4` — cite `[terashima-yamazaki2013]` beside `ponsot-teschner2001` in\n  `rem:channel-rotation-askey-lit` item 2.\n- `qou-3fe9` — cite `[murakami-h2011]` at `rem:complex-volume-character-variety-path`.\n- `qou-7ldu` — remark on `[hikami2001]` at a complex-volume block.\n- `qou-u62r` — remark on `[baseilhac-benedetti2007]` at the binding conjecture.\n- `qou-ki4u` — the `[Proposition 5.3, yekutieli2015]` locator in\n  `topological-mass-eigenspace-decomp-proof.md:38` does not exist (5.3.3 says something else).\n- `qou-11p0` — `halverson-1998-markov-weights` at `prop:hecke-branching-trace-decomposition`\n  is tangential; branching content is in Ram / Hoefsmit.\n- `qou-hkaq` — `jing-liu-2021` is in the `.ts` cites but the `.md` has no Thm 2.9 / 3.1 locator.\n- Untracked until now: `gelca-nagasato` (gn2.pdf) is cited at no block; only `qou-t579`\n  (a witness cross-check) mentions it.\n\nCitation edits to math-bearing `.md` need the render-QA battery before commit.\n\n## 2026-10-10 — Applied in issue litlfred/qou#7552: ghg3, 7ji4, 3fe9, 7ldu, u62r, ki4u, hkaq completed; 11p0 half done (stays open for the orellana1998 call). `gelca-nagasato`: no mass-endomorphism block discusses skein modules or twist knots, so it stays uncited by decision. Bibliography defect found and fixed: `terashima-yamazaki2013` is Teschner-Vartanov."
+}

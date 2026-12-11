@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:chi-per-irrep-cyclotomic-closed-forms</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-chi-per-irrep-cyclotomic-closed-forms",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chi-per-irrep-cyclotomic-closed-forms",
+  "kind": "remark",
+  "title": "All three $V_\\lambda$ per-irrep character difference closed forms with cyclotomic factor pattern: $V_{(3)}, V_{(1,1,1)}$ → $\\Phi_4^2$; $V_{(2,1)}$ → $\\Phi_8$; denominator powers $q, q^3, q^5$ track content sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-chi-v3-closed-form-proof"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-chi-v3-closed-form-proof",
+  "cites": [
+    "references/jones1985",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "lean-infrastructure",
+    "per-wedderburn-block",
+    "closed-form",
+    "cyclotomic",
+    "v21-hoefsmit-matrix",
+    "conjugate-partition-symmetry"
+  ],
+  "text": "chi-per-irrep-cyclotomic-closed-forms.md",
+  "leanSource": "chi-per-irrep-cyclotomic-closed-forms.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-chi-per-irrep-cyclotomic-closed-forms/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:chi-per-irrep-cyclotomic-closed-forms</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-chi-per-irrep-cyclotomic-closed-forms</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:chi-per-irrep-cyclotomic-closed-forms">en/quantum-observable-universe/#rem:chi-per-irrep-cyclotomic-closed-forms</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>All three <code class="language-math math-inline">V_\lambda</code> per-irrep character difference closed forms with cyclotomic factor pattern: <code class="language-math math-inline">V_{(3)}, V_{(1,1,1)}</code> → <code class="language-math math-inline">\Phi_4^2</code>; <code class="language-math math-inline">V_{(2,1)}</code> → <code class="language-math math-inline">\Phi_8</code>; denominator powers <code class="language-math math-inline">q, q^3, q^5</code> track content sum.</strong> <strong>All three <code class="language-math math-inline">V_\lambda</code> per-irrep character-difference closed forms — cyclotomic-factor pattern.</strong></p>
+<p>One extends <a href="../../../../../en/quantum-observable-universe/#rem:chi-v3-closed-form-proof">Formal proof of the V_(3) per-irrep character difference closed form</a> to all three Wedderburn blocks of <code class="language-math math-inline">H_3(q)</code>, exposing the unified cyclotomic-factor pattern.</p>
+<h2>Three closed forms</h2>
+<p>For the canonical typed-<code class="language-math math-inline">\mathbf{B}_3</code> braids
+<code class="language-math math-inline">\mathcal{B}_p</code> (uud, <code class="language-math math-inline">6\sigma + 3\sigma^{-1} + 2\ \mathrm{averaged}</code>)
+and <code class="language-math math-inline">\mathcal{B}_n</code> (udd, <code class="language-math math-inline">5\sigma + 4\sigma^{-1} + 2\ \mathrm{averaged}</code>),
+the per-Wedderburn-block character differences are:</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  \chi_{(3)}(\mathcal{B}_n) - \chi_{(3)}(\mathcal{B}_p)
+   &#x26;= -\dfrac{(q^2 + 1)^2 (q^2 - 1)}{4 q}, \\[6pt]
+  \chi_{(2,1)}(\mathcal{B}_n) - \chi_{(2,1)}(\mathcal{B}_p)
+   &#x26;= -\dfrac{(q^4 + 1)(q^2 - 1)}{4 q^3}, \\[6pt]
+  \chi_{(1,1,1)}(\mathcal{B}_n) - \chi_{(1,1,1)}(\mathcal{B}_p)
+   &#x26;= -\dfrac{(q^2 + 1)^2 (q^2 - 1)}{4 q^5}.
+\end{aligned}</code></pre>
+<p>All three have the common prefactor <code class="language-math math-inline">-\frac{(q^2 - 1)}{4 \cdot q^{?}}</code>
+where the denominator power is <code class="language-math math-inline">1, 3, 5</code> for <code class="language-math math-inline">\lambda = (3), (2,1), (1,1,1)</code>.</p>
+<h2>Cyclotomic factorisation</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data">Table 1</a>.</p>
+<p>Recall: <code class="language-math math-inline">\Phi_1(q) = q-1</code>, <code class="language-math math-inline">\Phi_2(q) = q+1</code>, <code class="language-math math-inline">\Phi_4(q) = q^2+1</code>,
+<code class="language-math math-inline">\Phi_8(q) = q^4+1</code>.</p>
+<p><strong>Two observations</strong>:</p>
+<ol>
+<li>
+<p><strong><code class="language-math math-inline">V_{(3)}</code> and <code class="language-math math-inline">V_{(1,1,1)}</code> share the identical numerator polynomial</strong> — only the denominator differs (<code class="language-math math-inline">q</code> vs <code class="language-math math-inline">q^5</code>). The denominator-power gap of <code class="language-math math-inline">4</code> exactly matches the factor by which the closed forms differ:</p>
+<pre><code class="language-math math-display">\chi_{(1,1,1)}\text{-diff}(q) = \frac{\chi_{(3)}\text{-diff}(q)}{q^4}.</code></pre>
+<p>This manifests the conjugate-partition symmetry: <code class="language-math math-inline">(1,1,1)</code> forms the conjugate (transpose) of <code class="language-math math-inline">(3)</code>. The corresponding sign-rep <code class="language-math math-inline">\leftrightarrow</code> trivial-rep duality (<code class="language-math math-inline">\sigma_i \mapsto q</code> vs <code class="language-math math-inline">\sigma_i \mapsto -q^{-1}</code>) produces the <code class="language-math math-inline">q \leftrightarrow -q^{-1}</code> substitution that maps the two characters into each other.</p>
+</li>
+<li>
+<p><strong><code class="language-math math-inline">V_{(2,1)}</code> involves 8th roots of unity</strong> (<code class="language-math math-inline">\Phi_8 = q^4 + 1</code>, whose roots form the primitive 8th roots). <code class="language-math math-inline">V_{(3)}</code> and <code class="language-math math-inline">V_{(1,1,1)}</code> involve 4th roots (<code class="language-math math-inline">\Phi_4 = q^2 + 1</code>). This structure aligns with the Clifford depth of the <code class="language-math math-inline">H_3</code> representations: <code class="language-math math-inline">V_{(2,1)}</code> forms the 2-d Hoefsmit irrep (Cl(3) depth), while the 1-d irreps <code class="language-math math-inline">V_{(3)}, V_{(1,1,1)}</code> form Cl(2) depth.</p>
+</li>
+<li>
+<p><strong>Denominator power tracks the content sum</strong>:</p>
+<ul>
+<li><code class="language-math math-inline">c(\lambda) = \sum_{(i,j) \in \lambda} (j - i)</code></li>
+<li><code class="language-math math-inline">c((3)) = 0+1+2 = 3</code>, denominator <code class="language-math math-inline">q</code></li>
+<li><code class="language-math math-inline">c((2,1)) = 0+1-1 = 0</code>, denominator <code class="language-math math-inline">q^3</code></li>
+<li><code class="language-math math-inline">c((1,1,1)) = 0-1-2 = -3</code>, denominator <code class="language-math math-inline">q^5</code></li>
+</ul>
+<p>The denominator exponent obeys <code class="language-math math-inline">p = 3 - \frac{2}{3} c(\lambda)</code>, mapping <code class="language-math math-inline">c \in \{3, 0, -3\}</code> to <code class="language-math math-inline">p \in \{1, 3, 5\}</code> exactly.</p>
+</li>
+</ol>
+<h2>Origin of the V_(2,1) closed form</h2>
+<p>V_(2,1) is the <strong>2-dimensional Hoefsmit irrep</strong>. Each typed crossing
+acts as a 2<code class="language-math math-inline">\times</code>2 matrix on the SYT basis <code class="language-math math-inline">\{v_{T_1}, v_{T_2}\}</code>:</p>
+<ul>
+<li><code class="language-math math-inline">\sigma_0 \mapsto \mathrm{diag}(q, -q^{-1})</code> (diagonal, eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>)</li>
+<li><code class="language-math math-inline">\sigma_1 \mapsto \begin{pmatrix} d_1 &#x26; b \\ b &#x26; d_2 \end{pmatrix}</code> with <code class="language-math math-inline">d_1 = q^3/(q^2 + 1), d_2 = -q^{-1}/(q^2 + 1), b = \sqrt{d_1 d_2 + 1}</code></li>
+<li><code class="language-math math-inline">\sigma_i^{-1} \mapsto \sigma_i - (q - q^{-1}) I</code></li>
+<li>averaged <code class="language-math math-inline">\mapsto \frac{1}{2}(\sigma_i + \sigma_i^{-1})</code></li>
+</ul>
+<p>The character <code class="language-math math-inline">\chi_{(2,1)}(\beta) = \mathrm{Tr}\bigl(\prod_{c \in \beta} M_c\bigr)</code>
+where <code class="language-math math-inline">M_c</code> is the matrix for each crossing in the canonical word order
+of the atomic braid.</p>
+<h2>Literature pointers</h2>
+<p>The canonical values are rigorously evaluated via formal trace definitions.</p>
+<h2>Proved identities</h2>
+<p>All are proved by clearing denominators after unfolding the definitions:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data">Table 2</a>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:chi-per-irrep-cyclotomic-closed-forms</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>All three $V_\lambda$ per-irrep character difference closed forms with cyclotomic factor pattern: $V_{(3)}, V_{(1,1,1)}$ → $\Phi_4^2$; $V_{(2,1)}$ → $\Phi_8$; denominator powers $q, q^3, q^5$ track content sum</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-chi-v3-closed-form-proof</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-chi-v3-closed-form-proof</dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lean-infrastructure</li><li>per-wedderburn-block</li><li>closed-form</li><li>cyclotomic</li><li>v21-hoefsmit-matrix</li><li>conjugate-partition-symmetry</li></ul></dd>
+<dt>text</dt><dd>chi-per-irrep-cyclotomic-closed-forms.md</dd>
+<dt>leanSource</dt><dd>chi-per-irrep-cyclotomic-closed-forms.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

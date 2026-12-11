@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uv1k",
+  "dcterms:title": "T1: exact kappa5 Richardson >=17-digit extraction -> C2 PSLQ Q(sqrt3)pi^5",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T23:09:44Z",
+  "dcterms:modified": "2026-07-12T23:09:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vh7f/",
+    "dcterms:identifier": "qou-vh7f",
+    "dcterms:title": "Session: PR-3683 pickup — exact κ5 + el8w Lean + C6 Phi_b transseries"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uv1k--t1-exact-kappa5-richardson-17-digit-extraction-c2.md"
+  },
+  "dcterms:description": ""
+}

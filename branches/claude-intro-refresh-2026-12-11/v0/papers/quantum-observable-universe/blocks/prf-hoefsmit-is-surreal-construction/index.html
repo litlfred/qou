@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hoefsmit-is-surreal-construction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hoefsmit-is-surreal-construction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hoefsmit-is-surreal-construction",
+  "kind": "proof",
+  "title": "Proof of Hoefsmit seminormal form is Conway's $\\{L \\mid R\\}$ construction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-is-surreal-construction",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
+  ],
+  "text": "hoefsmit-is-surreal-construction-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hoefsmit-is-surreal-construction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hoefsmit-is-surreal-construction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hoefsmit-is-surreal-construction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hoefsmit-is-surreal-construction">en/quantum-observable-universe/#prf:hoefsmit-is-surreal-construction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Hoefsmit seminormal form is Conway's <code class="language-math math-inline">\{L \mid R\}</code> construction.</strong> <strong>Proof.</strong></p>
+<p>The idea is that both sides of the correspondence are binary trees grown one step at a time, and <code class="language-math math-inline">\Phi</code> is the map that reads off which branch was taken at each step.</p>
+<p><em>The tableau side.</em> A standard tableau <code class="language-math math-inline">t</code> with at most two rows and <code class="language-math math-inline">n</code> boxes is the same thing as the order in which its boxes were added: box <code class="language-math math-inline">1</code> always opens row 1, and each later box <code class="language-math math-inline">k = 2, \dots, n</code> goes either into row 1 or into row 2. Record this as a word <code class="language-math math-inline">s(t) \in \{+, -\}^{n-1}</code>, with <code class="language-math math-inline">+</code> for row 1 and <code class="language-math math-inline">-</code> for row 2. Standardness says that row 2 never becomes longer than row 1, that is, every prefix of <code class="language-math math-inline">s(t)</code> satisfies the ballot inequality <code class="language-math math-inline">\#\{-\} \le \#\{+\} + 1</code>; conversely every word with this prefix property is the record of exactly one standard two-row tableau. The Young--Jucys--Murphy chain <code class="language-math math-inline">H_1(q) \subset \cdots \subset H_n(q)</code> underlying the <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a> is indexed by exactly these paths in Young's lattice <span class="cite" data-keys="hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span>, so a YJM edge <code class="language-math math-inline">t \to t'</code> is the addition of one box to row 1 or to row 2, which appends <code class="language-math math-inline">+</code> or <code class="language-math math-inline">-</code> to <code class="language-math math-inline">s(t)</code>. This is item 2, together with the length count <code class="language-math math-inline">|s(t)| = n - 1</code>.</p>
+<p><em>The surreal side.</em> Conway's construction <span class="cite" data-keys="conway1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span> builds each new number on day <code class="language-math math-inline">k+1</code> as <code class="language-math math-inline">\{L \mid R\}</code> immediately to the right or to the left of an existing one, and Gonshor's sign-sequence description <span class="cite" data-keys="gonshor1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span> encodes a surreal by the word of rights (<code class="language-math math-inline">+</code>) and lefts (<code class="language-math math-inline">-</code>) taken from <code class="language-math math-inline">0</code>. For finite words this is completely explicit: start at <code class="language-math math-inline">0</code> with no bounds; a <code class="language-math math-inline">+</code> moves up by <code class="language-math math-inline">1</code> while no upper bound has been met and otherwise to the midpoint of the current value and the upper bound, and symmetrically for <code class="language-math math-inline">-</code>. Finite words land exactly on the dyadic rationals, and a word of length <code class="language-math math-inline">m</code> gives a number of birthday <code class="language-math math-inline">m</code> <span class="cite" data-keys="gonshor1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span>.</p>
+<p><em>The map.</em> Set <code class="language-math math-inline">\Phi(t) = g(s(t))</code>, the value of the walk driven by the sign sequence <code class="language-math math-inline">s(t)</code>. The two halves fit because the same alphabet <code class="language-math math-inline">\{+,-\}</code> drives both trees: a YJM edge and a Conway day are each a single binary choice. Injectivity follows in two stages. First <code class="language-math math-inline">t \mapsto s(t)</code> is injective because the word records where every box went. Second, Gonshor's evaluation is injective on words: along the walk the current value always lies strictly between its active bounds, so after the first position where two words differ, the one that went right stays strictly above the one that went left, and the two values cannot coincide.</p>
+<p><em>Items 1 and 3.</em> For <code class="language-math math-inline">n = 0</code> and <code class="language-math math-inline">n = 1</code> the word is empty, so both tableaux go to <code class="language-math math-inline">0</code>. For <code class="language-math math-inline">n \ge 2</code> the one-row tableau has word <code class="language-math math-inline">+^{\,n-1}</code>, which never meets an upper bound and so evaluates to <code class="language-math math-inline">n - 1 > 0</code>. For <code class="language-math math-inline">n \ge 3</code> the word <code class="language-math math-inline">-\,-\,+^{\,n-3}</code> has length <code class="language-math math-inline">n - 1</code> and violates the ballot inequality at its second letter (two boxes in row 2 while row 1 has one), so no tableau produces it. The sign-sequence map is therefore not onto the words of length <code class="language-math math-inline">n - 1</code>, and the words outside its image are exactly those that break the ballot condition somewhere. Read through Gonshor's theorem, which gives the value of a word of length <code class="language-math math-inline">n - 1</code> birthday <code class="language-math math-inline">n - 1</code>, this is the birthday picture of the <a href="../../../../../en/quantum-observable-universe/#rem:hoefsmit-is-surreal-construction-context">context note</a>; the proposition is the statement about the rational values.</p>
+<p><em>Rows, not eigenvalues.</em> The two letters record the row that receives the new box, not an eigenvalue of a generator. The eigenvalue of <code class="language-math math-inline">\sigma_k</code> on the seminormal vector <code class="language-math math-inline">v_{t'}</code> is <code class="language-math math-inline">q</code> or <code class="language-math math-inline">-q^{-1}</code> only when boxes <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k+1</code> of <code class="language-math math-inline">t'</code> share a row or a column; when they share neither, <code class="language-math math-inline">\sigma_k</code> mixes <code class="language-math math-inline">v_{t'}</code> with the vector of the tableau obtained by swapping <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k+1</code> <span class="cite" data-keys="hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span>. The map <code class="language-math math-inline">\Phi</code> uses only the row choice, so the argument does not depend on these eigenvalues. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/hoefsmit-is-surreal-construction-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/hoefsmit-is-surreal-construction-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hoefsmit-is-surreal-construction</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Hoefsmit seminormal form is Conway's $\{L \mid R\}$ construction</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-is-surreal-construction</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li><li>papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid</li></ul></dd>
+<dt>text</dt><dd>hoefsmit-is-surreal-construction-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

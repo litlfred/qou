@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:genus-filtration-ideal</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-genus-filtration-ideal",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:genus-filtration-ideal",
+  "kind": "proof",
+  "title": "Proof of genus-filtration ideal characterisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
+    "papers/quantum-observable-universe/blocks/lem-genus-from-hecke-completeness",
+    "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus",
+    "papers/quantum-observable-universe/blocks/lem-genus-ideal-characterisation",
+    "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient"
+  ],
+  "tags": [
+    "chebyshev",
+    "yekutieli",
+    "hecke-algebra",
+    "ideal"
+  ],
+  "text": "genus-filtration-ideal-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-genus-filtration-ideal/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:genus-filtration-ideal</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-genus-filtration-ideal</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:genus-filtration-ideal">en/quantum-observable-universe/#prf:genus-filtration-ideal</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of genus-filtration ideal characterisation.</strong> <strong>Proof.</strong> The idea is that two tests for whether <code class="language-math math-inline">T_{2,p}</code> fits on <code class="language-math math-inline">\Sigma_4</code> are the same test. The topological one compares the Seifert genus <code class="language-math math-inline">(p-1)/2</code> with <code class="language-math math-inline">4</code>. The algebraic one asks whether the Hecke coefficient <code class="language-math math-inline">a_p</code>, written as a polynomial in <code class="language-math math-inline">u=s^2</code>, has any part in the ideal <code class="language-math math-inline">\mathfrak{I}_4=(u^5)</code>. Both come down to the <code class="language-math math-inline">u</code>-degree of <code class="language-math math-inline">a_p</code>, and the ideal sees that degree because the top coefficient of <code class="language-math math-inline">a_p</code> never vanishes.</p>
+<p><em>The genus is an input.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:genus-from-hecke-completeness">genus from Hecke completeness</a>, <code class="language-math math-inline">g=4</code> is the least genus at which the torus knots with <code class="language-math math-inline">r\in\{2,3\}</code> number at least five, the count of irreducibles of <code class="language-math math-inline">H_2(q)\oplus H_3(q)</code>. A count is not a spanning statement: <a href="../../../../../en/quantum-observable-universe/#rem:torus-evaluation-block-rank">the block-rank remark</a> shows the six evaluations at <code class="language-math math-inline">g=4</code> have rank at most <code class="language-math math-inline">4</code>. So nothing here derives <code class="language-math math-inline">g=4</code>; the argument fixes <code class="language-math math-inline">g=4</code> and asks which <code class="language-math math-inline">T_{2,p}</code> it admits.</p>
+<p><em>Degree equals genus.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:chebyshev-degree-genus">Chebyshev degree = Seifert genus</a>, the recurrence <code class="language-math math-inline">a_{n+1}=s\,a_n+a_{n-1}</code> with <code class="language-math math-inline">a_0=0</code>, <code class="language-math math-inline">a_1=1</code> gives, for odd <code class="language-math math-inline">p</code>, a polynomial in <code class="language-math math-inline">s</code> with only even powers, of degree <code class="language-math math-inline">p-1</code> and leading coefficient <code class="language-math math-inline">1</code>. In <code class="language-math math-inline">u=s^2</code> it has degree <code class="language-math math-inline">(p-1)/2=g(T_{2,p})</code> and is monic. The coefficients are integers and do not involve <code class="language-math math-inline">q</code>, so this holds for every <code class="language-math math-inline">q</code>.</p>
+<p><em>The ideal test.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:genus-ideal-characterisation">the genus-ideal characterisation</a>, <code class="language-math math-inline">\mathfrak{I}_4=(u^5)</code> is the kernel of <code class="language-math math-inline">\pi_4\colon\mathbb{Z}[u]\to\mathbb{Z}[u]/(u^5)</code>. Every polynomial splits uniquely as <code class="language-math math-inline">f=f_{\le4}+f_{\ge5}</code>, a part of degree at most <code class="language-math math-inline">4</code> and a part in <code class="language-math math-inline">\mathfrak{I}_4</code>, and <code class="language-math math-inline">f_{\ge5}</code> is exactly what <code class="language-math math-inline">\pi_4</code> discards. The ideal does not annihilate <code class="language-math math-inline">a_p</code>: its low part <code class="language-math math-inline">(a_p)_{\le4}</code> survives, with constant term <code class="language-math math-inline">1</code> for odd <code class="language-math math-inline">p</code>. What the ideal detects is whether <code class="language-math math-inline">(a_p)_{\ge5}</code> is nonzero, that is, whether <code class="language-math math-inline">\pi_4</code> loses information about <code class="language-math math-inline">a_p</code>. Since <code class="language-math math-inline">a_p</code> is monic of <code class="language-math math-inline">u</code>-degree <code class="language-math math-inline">(p-1)/2</code>, its top monomial <code class="language-math math-inline">u^{(p-1)/2}</code> has coefficient <code class="language-math math-inline">1</code>, and that monomial lies in <code class="language-math math-inline">\mathfrak{I}_4</code> exactly when <code class="language-math math-inline">(p-1)/2\ge5</code>. So <code class="language-math math-inline">(a_p)_{\ge5}\neq0</code> if and only if <code class="language-math math-inline">(p-1)/2\ge5</code>, and because the top coefficient is <code class="language-math math-inline">1</code> there is no cancellation that could make the tail vanish.</p>
+<p><em>The two tests agree.</em> <code class="language-math math-inline">T_{2,p}</code> fits on <code class="language-math math-inline">\Sigma_4</code> exactly when <code class="language-math math-inline">(p-1)/2\le4</code>, that is <code class="language-math math-inline">p\le9</code>; and <code class="language-math math-inline">a_p</code> has no part in <code class="language-math math-inline">\mathfrak{I}_4</code> exactly when its degree <code class="language-math math-inline">(p-1)/2</code> is at most <code class="language-math math-inline">4</code>, the same condition. For every prime <code class="language-math math-inline">p\ge11</code> both fail: the Seifert genus is at least <code class="language-math math-inline">5</code>, and <code class="language-math math-inline">(a_p)_{\ge5}</code> contains <code class="language-math math-inline">u^{(p-1)/2}</code> with coefficient <code class="language-math math-inline">1</code>. This is the obstruction of the statement. <a href="../../../../../en/quantum-observable-universe/#lem:yekutieli-leading-coefficient">The Yekutieli leading coefficient</a> further identifies the level-<code class="language-math math-inline">5</code> lifting obstruction <code class="language-math math-inline">\kappa(T_{2,p})</code> with this top coefficient; that identification is the content of that lemma, and the present argument uses only the degree comparison. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-filtration-ideal-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-filtration-ideal-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:genus-filtration-ideal</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of genus-filtration ideal characterisation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal</li><li>papers/quantum-observable-universe/blocks/lem-genus-from-hecke-completeness</li><li>papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank</li><li>papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus</li><li>papers/quantum-observable-universe/blocks/lem-genus-ideal-characterisation</li><li>papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient</li></ul></dd>
+<dt>tags</dt><dd><ul><li>chebyshev</li><li>yekutieli</li><li>hecke-algebra</li><li>ideal</li></ul></dd>
+<dt>text</dt><dd>genus-filtration-ideal-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

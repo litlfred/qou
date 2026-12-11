@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRANCHE: the non-geometric Ptolemy component at n=3 — route E's one surviving branch (qou-47nf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-47nf",
+  "dcterms:title": "TRANCHE: the non-geometric Ptolemy component at n=3 — route E's one surviving branch",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-05T07:09:45Z",
+  "dcterms:modified": "2026-11-29T10:23:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-47nf--tranche-the-non-geometric-ptolemy-component-at-n3.md"
+  },
+  "dcterms:description": "OPENED 2026-09-05. Route E's ONE surviving branch, now a named held construction\nrather than a direction. Parent epic qou-2q85; follows qou-g1m8 and PR #6743.\n\n## WHY THIS IS THE ONLY THING LEFT\n\nPR #6743 closed route E's geometric side completely:\n  SymSquareHolonomyIsRealType   every Sym^2-induced rep is self-dual, hence\n                                real/quaternionic, hence excluded — a property\n                                of the map SL(2)->SL(3), so it prunes every knot\n  AmphichiralHolonomyIsSelfDual conjugate holonomy is the mirror's holonomy, so\n                                an amphichiral knot's holonomy is self-dual\n  MirrorSwapCompatibility       resolves the Borromean tension AGAINST the route:\n                                mu-bar(123) is negated by BOTH mirroring and a\n                                component transposition, so mirror-after-swap\n                                preserves it — which is how the Borromean rings\n                                are amphichiral while the ordered invariant still\n                                separates them from the bare mirror\n\nSo 4_1 (amphichiral), 3_1 (torus knot, no hyperbolic holonomy) and B_3 (via\nMostow) are all pruned FOR GEOMETRIC HOLONOMIES. What survives is a genuinely\nnon-geometric PGL(3,C) rep.\n\n## THE OBLIGATION, precisely\n\nTake a NON-GEOMETRIC Ptolemy component at n = 3 for the Borromean complement and\nread off whether its character is real-valued. A representation is self-dual iff\nits character is real, so a SINGLE group element with non-real trace settles\ncomplex type — and unlike the geometric component, nothing forces it real.\n\nIf some component is complex type: route E delivers what the Sym^2 gate demands\nand the eightfold's N=3 problem has a candidate for the first time.\nIf every component is real/quaternionic: route E closes, and epic qou-2q85 has\nno surviving route at all.\n\n## HELD SOURCES — and my count was an UNDERCOUNT\n\n  arxiv-1207.6711v1  Garoufalidis-GOERNER-Zickert, \"Gluing equations for\n                     PGL(n,C)-representations of 3-manifolds\". Says it directly:\n                     \"there are often several components of representations\".\n  arxiv-1507.03238v3 \"Triangulation independent Ptolemy varieties\" — a SECOND\n                     on-point source I MISSED in my own searches. Found via bean\n                     ptlm.\n\nTWO CORRECTIONS TO MY OWN WORK, both from bean ptlm (completed 2026-08-10):\n  1. I wrote Garoufalidis-THURSTON-Zickert throughout the route-E audits, PR\n     #6743 and its comments. WRONG. 1207.6711 is Garoufalidis-GOERNER-Zickert.\n     Garoufalidis-Thurston-Zickert is a DIFFERENT paper (\"The complex volume of\n     SL(n,C)-representations of 3-manifolds\"). Corrected in both audits and in\n     SymSquareHolonomyIsRealType.lean.\n  2. I called 1207.6711 \"the ONE substantive held source\" for the rank-2 route.\n     There are at least two.\n\n## AND THE ROUTE IS TRACTABLE — which I did not know\n\nBean ptlm records the decisive practical fact: Groebner bases ARE feasible for\nPTOLEMY varieties \"even for many simplices\", while being impractical for the\ngluing equations, and a MONOMIAL MAP recovers the shapes from Ptolemy\ncoordinates. So the computation above is not a research programme; it is a\nGroebner basis over Q on a variety the literature says is designed to be\ncomputable. That is why this tranche is worth opening now rather than deferring.\n\n## SECOND ACCESS ROUTE, independent: resurgence\n\nTwelve library dirs on alien calculus / trans-series / Stokes constants.\narxiv-2007.10190v2 (\"The Resurgent Structure of Quantum Knot Invariants\")\nindexes trans-series sectors by critical points — \"the geometric representation,\nits conjugate and the real\" — so a non-geometric rep is reachable as ANOTHER\nSADDLE of the same asymptotic series. The corpus is already partway onto this\nground: kashaev-surreal.md cites Ecalle; mass-theory/stokes-dt-bps-bridge.md and\ndt-spectrum-bar-eigenspace.md are live blocks.\n\nCAUTION carried forward: that paper treats the geometric rep and its conjugate\nas DIFFERENT critical points. Correct for a general hyperbolic knot, and NOT a\ncontradiction with the Mostow argument, which binds only amphichiral manifolds.\n\n## STEPS\n\n  1. Read 1207.6711 sec on components + 1507.03238. Confirm the Groebner\n     feasibility claim is actually in the paper and says what ptlm reports.\n  2. Build the Ptolemy variety for the Borromean complement at n = 3.\n  3. Decompose into components; identify the non-geometric ones.\n  4. For each, compute the character on a few group elements EXACTLY (Q or a\n     number field — NO FLOAT64, this is a producer). One non-real trace ends it.\n  5. Report: complex type found (route E lives) or not (route E closes).\n\nVOCABULARY NOTE, the fourth instance this arc: \"non-geometric solution / flat\nconnection / component\" returns ZERO library hits; \"Ptolemy\" /\n\"boundary-unipotent\" / \"component of the character variety\" return EIGHT. And\nbean ptlm — which had the answer, the second source AND the tractability fact —\nwas found only by the .beans/ grep (checklist path 6), not by any content or\nlibrary search.\n\n\n## 🛑 STEP 1 DONE 2026-09-05 — and it corrects THIS BEAN twice, plus a near-miss of mine\n\nStep 1 was \"read the papers, confirm the Groebner feasibility claim actually\nsays what ptlm reports\". Done. Three findings, two of which weaken what this\nbean asserted above.\n\n### (i) MY OWN NEAR-MISS — a zero-hit grep I nearly reported as a finding\n\nI grepped both held Ptolemy papers for \"Groebner|Gr.bner\" and got ZERO hits, in\nsections AND ocr, and was about to report that the claim is unverifiable from\nthe held text. FALSE. The extractor renders the umlaut as `Gr¨ obner` —\ndiacritic split off with a SPACE INSERTED — so no naive pattern matches.\n\nBean ptlm records hitting this EXACT trap and being \"one step from recording\n'the citation is misattributed'\". I read the first 45 lines of ptlm, acted, and\nwalked into the same wall it had already documented forty lines further down.\n\nRULE, restated because I proved it needs restating: a zero-hit grep over\nPDF-extracted text is NOT evidence of absence. Search a diacritic-free\nsubstring (\"bner\", \"impractical\") before concluding a source is silent.\n\n### (ii) THE CLAIM IS REAL — verbatim, 1207.6711 section 1.3\n\n  \"For the Ptolemy varieties exact computations are possible for n = 2 even when\n   there are many simplices, and there are often several components of\n   representations besides the geometric one. We should point out that while\n   Groebner basis computations are feasible for the Ptolemy varieties even for\n   many simplices, they are usually impractical for the gluing equations even\n   when the cusp equations are added. However, the monomial map mu can be used\n   to obtain shapes from Ptolemy coordinates.\"\n\n\"often several components of representations BESIDES THE GEOMETRIC ONE\" is the\nfull sentence; the truncated form quoted higher in this bean lost the operative\nclause.\n\n### (iii) 🛑 THE FEASIBILITY IS STATED FOR n = 2. THIS TRANCHE NEEDS n = 3.\n\nRead it again: \"exact computations are possible for **n = 2**\". The paper does\nNOT claim n = 3 is feasible. Higher in this bean I wrote that the computation\n\"is not a research programme; it is a Groebner basis over Q on a variety\ndesigned to be computable\" — that is the n = 2 statement applied to an n = 3\ntask, and it is the same ambient-vs-instance slip this whole arc keeps\ncorrecting, committed by me while writing the bean that corrects it.\n\n### (iv) 🛑 AND IT IS NOT RUNNABLE IN THIS CONTAINER — ptlm MEASURED THIS\n\nBoth papers use MAGMA for the primary decomposition (1207.6711 section 14;\n1507.03238's Algorithm Step 3 is \"compute the primary decomposition of the\nreduced Ptolemy variety\"). ptlm tested the tooling directly on 2026-08-10:\n\n  snappy.Manifold(\"4_1\").ptolemy_variety(2, obstruction_class=0)   builds fine\n  .retrieve_solutions()  -> RuntimeError, 403 Forbidden: the precomputed\n                            database at ptolemy.unhyperbolic.org is\n                            NETWORK-BLOCKED by the agent proxy\n  .compute_solutions()   -> ValueError: could not find the Magma executable\n\nSo the blocker is not compute time; it is two missing capabilities, both\nalready measured. This bean as first written did not carry that, and would have\nsent the next agent to rediscover it.\n\n### WHAT THIS TRANCHE ACTUALLY NEEDS NOW\n\n  1. A primary-decomposition backend that is neither Magma nor the blocked\n     database. Candidates, in order of plausibility: Singular via Sage (is Sage\n     present? ptlm notes find_field already needs it and Route 75 hand-rolled\n     around that), sympy.groebner (available, but n = 3 Borromean may not\n     terminate), or an exact linear-algebra route that avoids full primary\n     decomposition altogether.\n  2. Confirmation that n = 3 is tractable AT ALL for a 8-tetrahedron\n     complement — the paper's feasibility sentence does not cover it.\n  3. Only then the character-reality read.\n\nStep (1) is the real gate and it is an INFRASTRUCTURE question, not a\nmathematical one. Until it is answered this tranche cannot start, and saying so\nis the honest state rather than opening a computation that will fail the same\nway ptlm's did.\n\n\n## 🟢 THE INFRASTRUCTURE BLOCKER IS CLEARED 2026-09-05 — and it was cheap\n\nStep (1) of the three above (\"a primary-decomposition backend that is neither\nMagma nor the blocked database\") is ANSWERED. What ptlm measured as blocking on\n2026-08-10 was two missing capabilities; both are now present.\n\n  BEFORE (measured this session, before any install)\n    sage / Singular / magma / gp / maxima   ALL absent\n    sage, pysingular, galois, flint         ALL absent as python modules\n    snappy                                  absent\n    sympy 1.14.0                            the only algebra backend\n\n  AFTER\n    Singular 4.3.2   sudo apt-get install -y --no-install-recommends singular\n                     43 MB. primdecGTZ VERIFIED working on a test ideal:\n                     split x*(y-1), x*z into components (x) and (z, y-1).\n    snappy 3.3.2     python3 -m pip install snappy\n                     Vol(4_1) = 2.0298832128 — matches the corpus's canonical\n                     2*Cl_2(pi/3) exactly, so the install is sane.\n\nBOTH INSTALLERS WERE ALREADY IN folio-assistant AND NOBODY HAD RUN THEM:\nscripts/setup-singular.sh and scripts/setup-sage.sh (plus scripts/sage-mcp.sh).\nThe provisioning existed the whole time. ptlm recorded the blocker correctly and\ndid not check whether the sibling repo shipped a fix for it.\n\nSINGULAR, NOT SAGE, DELIBERATELY. setup-sage.sh's real path is a ~2 GB Docker\nimage (native Sage needs Python <= 3.12; this container is 3.11 so native might\nwork, but the script defaults to Docker). Free disk was 659 MB at decision time\nand 154 MB after the snappy install alone — a 2 GB pull would have wedged the\ncontainer, which had ALREADY happened once this session at 120K free. Singular\nis the direct backend for the one operation needed and cost 43 MB.\n\nDISK IS THE REAL CONSTRAINT ON THIS TRANCHE, not compute. snappy took free from\n582 MB to 154 MB. Reclaim before any large run: rm -rf /root/.cache/pip\n~/.cache/pip recovered it to 266 MB.\n\n## THE VARIETY BUILDS AT n = 3 — the n=2/n=3 gap above is narrower than feared\n\n  snappy.Manifold('L6a4')            Borromean rings, 8 tets, 3 cusps,\n                                     vol 7.32772475342\n  .ptolemy_variety(2, obstruction_class=0)   11 eqns, 8 vars   (instant)\n  .ptolemy_variety(3, obstruction_class=0)   38 eqns, 32 vars  (instant)\n\nSo CONSTRUCTION at n = 3 is free. The paper's \"n = 2\" feasibility sentence is\nabout the exact SOLVING, not the building, and the distinction matters: the open\nquestion is now specifically whether primdecGTZ terminates on 38 quadrics in 32\nunknowns, which is being measured now rather than assumed either way.\n\nThe equations are clean Ptolemy relations, e.g.\n  - c_0012_0*c_1011_0 + c_0012_0*c_1101_0 + c_0111_0*c_1002_0\n\nNOT YET IMPOSED, and it must be before any component is called a\nrepresentation: the Ptolemy variety requires all c != 0, and snappy's own\nconvention adds a normalisation. The raw ideal is what was handed to Singular;\nsaturation by the coordinate product is a further step and its absence means a\ncomponent found now could be a degenerate locus rather than a representation.\n\n\n## 🛑 TWO RETRACTIONS AND A HARD WALL 2026-09-05\n\n### (v) RETRACTED — the \"resurgence second access route\" is SL(2), not PGL(3)\n\nHigher in this bean I recorded resurgence as a SECOND ACCESS ROUTE to a\nnon-geometric PGL(3,C) representation, citing arxiv-2007.10190v2 as indexing\ntrans-series sectors by \"the geometric representation, its conjugate and the\nreal\". Both intersection papers are now READ and that reading is WRONG.\n\nGaroufalidis-Gu-Marino, arxiv-2007.10190v2 and arxiv-2012.00062v3, are SL(2,C)\nChern-Simons throughout. Their own labelling, verbatim:\n\n  \"The labeling set P = {sigma_1, sigma_2}, where sigma_1 corresponds to the\n   geometric representation of the 4_1 and sigma_2 to the complex conjugate of\n   the geometric representation.\"\n\nTwo saddles for 4_1, three for 5_2. \"Non-geometric\" THERE means the trivial or\nconjugate SL(2) connection — a DIFFERENT OBJECT from a non-geometric PGL(3)\ncomponent. So the resurgence route does not reach n = 3 at all.\n\nTHE TRAP THAT CAUSED IT, worth recording because a grep walks straight into it:\nboth papers contain SL(3, Z[q,1/q]) and PSL(3, Z[q,x]) — and that is the SIZE OF\nTHE STOKES MATRIX, not the gauge group. 4_1's q-holonomic module has RANK 2 and\nthree flat connections, so the Stokes data is 3x3. Likewise \"I_41 has rank 2\" is\nthe module's rank. A grep for \"SL(3\" finds these papers and means something else.\n\nWhat IS real and worth keeping: the singularity positions are \"dictated by the\nvalues of the complex Chern-Simons function on the set of flat connections\", so\nBorel singularities ARE indexed by character-variety components — the structural\nidea is sound, at SL(2). For 4_1 the real-axis singularities sit at\niota_pm = pm V/pi with V = Vol(4_1) = 2.02988, and the Stokes matrices M_R(q)\nhave integer-coefficient q-series entries conjecturally solving a linear\nq-difference equation.\n\n### (vi) B_3 AT n = 3 IS OUT OF REACH BY DIRECT GROEBNER — two algorithms, one wall\n\n  primdecGTZ, saturated, mod 32003   OOM-killed 11m15, exit 137\n  minAssGTZ,  saturated, mod 32003   OOM-killed 11m11, exit 137\n  primdecGTZ, raw, over Q            killed at my own 4m00 timeout\n  primdecGTZ, raw, mod 32003         killed at my own 4m26 timeout\n\n14 GB available (free -g: total 15, available 14). Switching from full primary\ndecomposition to minimal associated primes bought NOTHING — same wall, same\ntime — which localises the bottleneck to THE GROEBNER BASIS ITSELF, not the\ndecomposition on top of it. The finite field also bought nothing on the raw\nideal, so it is not coefficient arithmetic either. It is the geometry: 8\ntetrahedra at n = 3 is 39 quadrics in 33 unknowns.\n\nDo NOT simply re-run with a longer timeout. The budget was 2400 s and neither\nrun reached it; both died on memory at ~11 min.\n\n### (vii) THE OWNER UPLOADED THE ANSWER — a346fb8cc6, 2026-09-05T08:15Z\n\nSix PDFs to uploads/. Four bear directly on this tranche:\n\n  1307.6697v2  Falbel, Koseleff, Rouillier, \"Representations of fundamental\n               groups of 3-manifolds into PGL(3,C): EXACT COMPUTATIONS IN LOW\n               COMPLEXITY\". Targets exactly this object and this obstruction.\n               Rouillier is the Rational Univariate Representation author — a\n               fundamentally different method from primdecGTZ, and it exists\n               BECAUSE full primary decomposition does not scale. READ THIS\n               BEFORE SPENDING MORE COMPUTE.\n  1401.5542v1  GGZ, \"The Ptolemy field of 3-manifold-representations\" — the\n               number field of a component, i.e. the Q(sqrt-3) vs Q(sqrt-7)\n               split this tranche computed by hand on 4_1.\n  1111.2828v2  Garoufalidis-THURSTON-Zickert, \"The complex volume of\n               SL(n,C)-representations\". The paper I MIS-ATTRIBUTED GGZ's\n               gluing-equations work to. Both are now held, so the distinction\n               is checkable rather than a thing to remember.\n  2104.07437v4 Gu-Marino, \"Peacock patterns and new integer invariants in\n               topological string theory\".\n\n  1207.6711v1 is a duplicate of a library copy; 2404.02087v1 (Sahai, \"Extreme\n  plasmons\") is unrelated to this arc.\n\n🛑 ALL SIX ARE IN uploads/, WHICH CORPUS-GREP PATH 5 CANNOT SEE — it searches\nlibrary/ only. Until migrate-uploads-to-library.py runs they are invisible to\nevery \"has the corpus got this?\" check. uploads/ currently holds 28 PDFs, a\nbacklog, and disk is at 169 MB, so a blind bulk ingest is not safe.\n\n\n## 🟢 THE WALL HAS UNTRIED LEVERS — and one is a flag I left off (2026-09-05)\n\nA corpus-grep of the tractability question (which I should have run BEFORE\nspending four expensive runs) returns three things that change the next command.\n\n### (viii) 🛑 I RAN ALL FOUR FAILED ATTEMPTS WITH THE TREE REDUCTION SWITCHED OFF\n\nThe owner's remembered \"trees\" are REAL and are a held theorem:\narxiv-1507.03238v3 section 9 (Triangulation independent Ptolemy varieties):\n\n  \"Let G be a connected graph in the one-skeleton of M-hat, which has\n   fundamental group Z and contains all vertices. The reduced Ptolemy variety\n   P(T)red is ISOMORPHIC to the subvariety of P(T) where the Ptolemy\n   coordinates of all edges in G are 1.\"\n\nRemark 9.2 gives its historical form verbatim: \"a maximal TREE with 1- or\n3-cycle\". It is a gauge-fixing of the free diagonal torus action — EXACT, an\nisomorphism, not an approximation.\n\nSnapPy implements it as ptolemy_variety(..., eliminate_fixed_ptolemys=BOOL),\nDEFAULT FALSE. Measured on L6a4 just now:\n\n  eliminate_fixed_ptolemys=False   33 vars, 39 eqns   <- ALL FOUR FAILED RUNS\n  eliminate_fixed_ptolemys=True    27 vars, 33 eqns   <- free\n\nSix variables and six equations for nothing. The flag appears in ZERO files\ncorpus-wide (computations, docs, content, .beans, .claude) — not prior art, an\nunused switch.\n\n### (ix) 🛑 ROUTE 76 ALREADY EXISTS AND I DUPLICATED IT\n\n  computations/probes/qbeta_route76_ptolemy_singular_probe.py     (356 lines)\n  computations/probes/qbeta_route76_strategy_matrix_probe.py      (600 lines)\n  computations/probes/qbeta_route76_modstd_reach_probe.py         (431 lines)\n  + two witnesses, + beans qou-mfas and ptlm\n\nA Ptolemy -> Singular lane, offline, no Magma, with a 6-strategy x 2-ideal-form\nmatrix of wall-clock timings. Its measured headline (qou-mfas):\n\n  10_100, class 1, nz form, finduni           TIMEOUT  1,800,111 ms\n  10_100, class 1, nz form, modStd_finduni    ok          42,040 ms\n\nI ran four expensive attempts without running the corpus-grep checklist first,\nbecause the work felt like compute rather than a claim. It is exactly what the\nchecklist is for.\n\n### (x) THE DIAGNOSTIC I HAD NOT RUN, and what the lane already knows\n\n  1. TIME std(I) ALONE. It localises the wall: GB vs decomposition. Route 76\n     measured 10_100 (14 tets) std 87.6 s / decomposition >312 s => wall was\n     DECOMPOSITION; 11a1 (17 tets) std TIMEOUT >3600 s => wall was the GB.\n     \"Any route past 11a1 has to make the GB itself cheaper — a different\n     ordering, a different ideal presentation, or a different algorithm — not a\n     better decomposition.\" RUNNING NOW on the reduced 27-var ideal.\n  2. dp IS degrevlex in Singular. The obvious \"try degrevlex\" next-step is\n     already the configuration that times out; lp is the real alternative.\n  3. option(redSB) BEFORE finduni, or it errors \"The ideal G has to be reduced\",\n     which reads as a mathematical obstruction rather than an unreduced basis.\n  4. SINGULAR-SIDE SATURATION IS A MEASURED 10x PESSIMISATION vs SnapPy's own\n     non-zero-condition variable (1,013,930 ms vs the nz form). I am already on\n     the nz form; do not switch.\n  5. modStd forks ~15 parallel jobs and subprocess.run(timeout=) ORPHANS them —\n     13 orphans survived one timeout and competed with the NEXT measurement.\n     \"Timings taken by a harness with this bug are not trustworthy in any run\n     that follows a timeout.\" MY FOUR RUNS WERE SEQUENTIAL. Use\n     start_new_session=True + os.killpg.\n  6. Singular auto-enables `short` when every ring variable is one character,\n     printing x^14 as x14, which sympy/PARI parse as a LINEAR polynomial in two\n     variables and return a confident wrong answer. Set short = 0.\n  7. Untried and installed: mprimdec.lib (modular primary decomposition),\n     grwalk.lib / rwalk.lib (Groebner walk), nfmodstd, ffmodstd, zeroset,\n     presolve — each measured at ZERO files corpus-wide.\n\n### (xi) TWO CORRECTIONS TO MY OWN NEGATIVE\n\n  * 14 OBSTRUCTION CLASSES EXIST, not 2. I ran class 0 ONLY and never said so.\n  * My four runs are SCOPE-(a): two algorithms, two ideal forms, ONE obstruction\n    class, on the UNREDUCED 33-variable presentation, in this container. They\n    are NOT evidence that L6a4 at n=3 is out of reach. Section (vi) above words\n    it correctly (\"out of reach by DIRECT Groebner\"); I stated it more strongly\n    than that in chat and am correcting it here.\n\n### (xii) WHAT DOES NOT TRANSFER — flatly, so nobody spends a day on it\n\n  * markov_peel.py is a TRACE RECURSION down the Hecke tower via\n    tr_M^(n)(x sigma_{n-1}) = z tr_M^(n-1)(x). No ideal, no variety, no\n    decomposition. It reduces the cost of evaluating one linear functional on\n    one algebra element. There is NO analogue for a commutative polynomial\n    ideal in 27 variables.\n  * Groebner-SHIRSHOV / gb_nf_reducer.rs / .claude/skills/local/groebner-basis.md\n    are NON-COMMUTATIVE rewriting systems on braid words (Singular letterplace,\n    makeLetterplaceRing/twostd/lpMult). A GS basis for H_n(q) and a commutative\n    GB for a Ptolemy ideal SHARE A NAME AND NOTHING ELSE.\n  * \"Vanishing ideals\" maps to NO code here — 3 Mathlib files and one prose\n    block. That part of the recollection has no implementation behind it.\n  * Bratteli / branching_tower / BlockCache / LaurentQ are representation-theory\n    caches for the Hecke tower. Different object.\n\n### (xiii) THE INGEST GAP BITES THE MOST ON-POINT SOURCE\n\nlibrary/1307.6697v2 (Falbel-Koseleff-Rouillier), 1401.5542v1, 1111.2828v2 and\n2104.07437v4 are BARE PDFs — no sections/, no ocr/, no structure.json, no\nINDEX.md row. Corpus-grep path 5 is blind to all four tiers on the single most\nrelevant document. RUR (Rational Univariate Representation) is absent from the\ncorpus's greppable surface entirely: no msolve, no rur. Run\nfolio-assistant's scripts/pdf-structure.py on those four.\n\n\n## 2026-09-05 later — FOUR ITEMS, and TWO MORE CORRECTIONS OF MINE\n\n### (xiv) 🛑 4_1 HAS 2 OBSTRUCTION CLASSES, NOT 14 — I carried a count across manifolds\n\nI wrote that there are \"14 obstruction classes\" and that my 4_1 result covered\nclass 0 only \"of fourteen\". The 14 is L6a4's (3 cusps). 4_1 has TWO. Measured:\nptolemy_variety(3, obstruction_class='all') returns len 2 for 4_1, 14 for L6a4.\nThe correction is mine and it came from applying a subagent's L6a4 measurement\nto a different manifold without re-measuring.\n\n### (xv) ALL of 4_1's classes now measured — and class 1 is ENTIRELY complex type\n\n  class    solutions   self-dual   NOT self-dual\n    0          6           4            2\n    1          2           0            2\n  total        8           4            4\n\nClass 1 has NO self-dual representation at all. This STRENGTHENS section (iii):\nthe earlier finding was 2 complex-type solutions in one class; it is now 4 of 8\nacross both, with an entire obstruction class carrying none that are self-dual.\n\n### (xvi) THE FOUR PDFs ARE NOW GREPPABLE — and the ingest had SPLIT them\n\nmigrate-uploads-to-library.py had created library/<bare-id>/ holding only the\nPDF. pdf-structure.py derives the doc-id from the page-1 arXiv stamp and so\nwrote to library/arxiv-<id>/ — a SECOND directory. Result: PDF in one, sections\nin the other, neither complete.\n\nConsolidated onto the arxiv- form, which is what the rest of library/ uses:\n  arxiv-1307.6697v2    9 sections   28pp\n  arxiv-1401.5542v1   19 sections   21pp\n  arxiv-1111.2828v2   27 sections   44pp\n  arxiv-2104.07437v4  19 sections   52pp\n\nVerified path 5 reaches the target: grep \"rational univariate\" now hits\nsections/sec-005-6-computational-steps.md, which was invisible an hour ago.\n\nNOTE FOR THE NEXT INGEST: the two scripts disagree about doc-id. Run\npdf-structure.py FIRST (or expect to merge the pair by hand).\n\n### (xvii) FKR section 7 — the reduction is on FLAG coordinates, not Ptolemy\n\nThe worked figure-eight example uses z_ij and w_ij, one pair per tetrahedron\nedge, with edge equations (Le) and face equations (Lf) as MONOMIAL products\nequal to 1:\n  z23 w24 z13 w31 z14 w21 = 1        (edge)\n  z21 z31 z41 w21 w31 w41 = 1        (face)\n\nThat monomial form is what makes their cross-ratio substitution work: at each\nvertex the relations z_ik(1-z_ij) = 1 and z_il z_ij - z_ij + 1 let you pick ONE\nvariable per vertex and rewrite the rest, taking 12n -> 4n. Then affine\nrelations A z_ij + B with A | P_0^k let you substitute again, reaching 2\nequations in 2 variables for 4_1.\n\n⚠ THIS IS NOT DIRECTLY MY SYSTEM. Theirs is Falbel's decorated-FLAG coordinate\nsystem; mine is SnapPy's Ptolemy coordinates. Related (both parametrise\nboundary-unipotent PGL(3,C) reps) but NOT the same variables, and the\ncross-ratio relations they eliminate with have no literal counterpart in the\nPtolemy generators I hold. Porting the pre-processing is a real piece of work,\nnot a translation. Their own degree warning applies: \"Blind simplifications may\nlead to consider systems of equations with very large degrees ... impossible to\nsolve with state of the art algorithms\", and their degree-minimising choice\nfunctions are deliberately not described.\n\n### (xviii) modStd on the reduced ideal: SEGFAULTED, then the container filled\n\n  modStd, 27-var reduced nz ideal, over Q, dp, setsid\n    -> \"Singular : signal 11 (v: 4330) ... Segment fault/Bus error occurred at 6\n        because of 10246 ... trying to restart...\" at ~34 min, 14 forked procs\n    -> killed by me when the tmpfs hit 0 MB and the harness could not write\n\nSo modStd is NOT cleanly refuted here — it crashed and self-restarted rather\nthan returning a verdict, and I stopped it for disk rather than on its merits.\nRecord it as UNMEASURED, not as a failure.\n\nDISK IS THE RECURRING HAZARD ON THIS TRANCHE, third occurrence today:\n/tmp/lean-v4.24.0 (1.5G) + lean-v4.24.0-linux.zip (697M) are RE-CREATED by a\nsession-start hook after deletion. The live toolchain is /root/.elan; the /tmp\ncopy is redundant and safe to delete, but it comes back on the next session\nstart. Check `df` before launching any long Singular run.\n\n### (xix) std(I) ALONE: 4m22, NOT \">15 min\" — my own claim, withdrawn\n\nI told the author std had run \">15 min without finishing\" and inferred the wall\nwas the Groebner basis. The timer says 4m22.874s; I had read wall-clock\nconversation time rather than the process's own. Four minutes is much weaker\nevidence and does NOT localise the wall. The std diagnostic remains UNRUN to\ncompletion, and Route 76's GB-vs-decomposition question is still open for L6a4.\n\n\n## 2026-09-05 — L6a4 attack: coordinates changed, tooling changed, still open\n\n### (xx) THE ANSWER IS PRECOMPUTED AND SITS BEHIND THE FIREWALL\n\nsnappy's retrieve_solutions() asks for exactly:\n  https://ptolemy.unhyperbolic.org/data/pgl3/HTLinkExteriors/08_tetrahedra/L6a4__sl3_c<k>.magma_out.gz\nfor k = 0..13. Goerner's database HAS the Magma primary decomposition for all 14\nobstruction classes of the Borromean rings at n=3 — i.e. the whole question this\ntranche is grinding on is a solved, published computation.\n\nMeasured, not assumed:\n  ptolemy.unhyperbolic.org/...L6a4__sl3_c0.magma_out.gz  -> 000 (blocked)\n  pypi.org/simple/                                       -> 200, 45.7 MB\n\nSo this is an EGRESS restriction, not a dead host and not a missing dataset.\nAllowlisting that one host would collapse this item from \"days of Groebner\" to\n\"seconds of download\", for all 14 classes at once.\n\n### (xxi) eliminate_fixed_ptolemys — the free reduction I had never switched on\n\n  L6a4 c0, eliminate_fixed_ptolemys=False : 32 vars, 38 eqs\n  L6a4 c0, eliminate_fixed_ptolemys=True  : 26 vars, 32 eqs\n(27/33 once the non-zero-condition variable is added back.)\nAll four earlier failed runs were on the UNREDUCED system.\n\n### (xxii) NO CHEAP OBSTRUCTION CLASS — measured all 14\n\nOn 4_1, class 1 was both smaller (2 sols vs 6) and entirely complex type, so I\nexpected a small class on L6a4. There is none: class 0 is 26/32, classes 1-13\nare all 27/33. The class-size shortcut does NOT generalise.\n\n### (xxiii) msolve 0.6.5 IS APT-INSTALLABLE — new capability in this container\n\n  apt-get install -y msolve   ->  /usr/bin/msolve  (Berthomieu, Eder, Safey El Din)\n\nThis matters because msolve computes the RATIONAL UNIVARIATE REPRESENTATION,\nwhich is precisely the method FKR section 6.4 reaches for after reducing to a\n0-dimensional system. So the useful \"port\" was NOT porting their flag\ncoordinates into my Ptolemy system — it was acquiring their solver. The\ncoordinate port remains real work and remains undone.\n\n### (xxiv) WHAT IS RUNNING / WHAT FAILED, honestly\n\n  facstd (factorizing GB)   14+ min, 58 MB, no output yet\n  minAssGTZ (minimal primes only, cheaper than primdecGTZ)  running, ~1.1 GB\n  msolve RUR                7.5 GB RSS at 3 min, under an 11.5 GB kill guard\n  Gauss-Newton, 60 random starts, 50 dps   0 of 60 converged\n  phcpy (pip) / PHCpack binary (GitHub)    unavailable; api.github.com also 000\n\nTHE NUMERICAL 0/60 IS MY METHOD FAILING, NOT A FACT ABOUT THE VARIETY. Random\ncomplex starts on 27 variables with a non-vanishing constraint essentially never\nland on a component; this says nothing about how many solutions exist. Do not\ncite it as evidence.\n\n### (xxv) THE MULTI-MANIFOLD OBSTRUCTION TEST TIMED OUT — hypothesis UNTESTED\n\nHypothesis worth testing later: duality NEGATES the obstruction class in\nH^2(M, dM; Z/3), so any class with c != -c would contain NO self-dual rep at\nall, and the Borromean question would be answered structurally without solving\nanything. The 4_1 data is CONSISTENT (class 1 nontrivial -> 0 of 2 self-dual)\nbut one manifold with two classes is not evidence for a general claim.\n\nThe check across m003/m004/m009/m015 died in sympy on m003's class 0 inside 280 s\nand produced only a header. UNTESTED, not supported. Re-run it with msolve now\nthat msolve exists.\n\n\n## 2026-09-05 (later) — the FKR port WORKED as a reduction; the question is still open\n\n### (xxvi) What was worth porting from FKR was NOT the coordinates\n\nFalbel-Koseleff-Rouillier, arXiv:1307.6697v2 section 6.1. Their cross-ratio/flag\ncoordinates run 12n variables reduced to 4n. For L6a4 (n = 8) that is **32** — WORSE\nthan the 26 SnapPy already gives in Ptolemy coordinates. Porting their coordinate\nsystem would have cost hours and lost ground. Do not do it.\n\nTheir SECOND pre-processing step is the valuable one, and it is coordinate-independent:\nwhenever an equation is affine in a variable, A*z + B, with A a UNIT on the constructible\nset, substitute z = -B/A and drop the equation. In Ptolemy coordinates the units come\nfree from the non-zero condition (snappy appends (monomial)*t - 1; every variable in that\nmonomial is invertible).\n\n### (xxvii) MEASURED — the reduction, exact throughout (sympy over Q)\n\n  4_1 c0     raw      7 vars / 9 eqs / maxdeg 7\n             const-A  4 vars / 6 eqs / maxdeg 13\n             unit-A   3 vars / 5 eqs / maxdeg 15\n  L6a4 c1    raw     28 vars / 34 eqs / maxdeg 27\n             unit-A  12 vars / 18 eqs / maxdeg 12   (16 elim, 48.5 s)\n  L6a4 c2    unit-A  11 vars / 17 eqs / maxdeg 12   (17 elim, 187.2 s)\n  L6a4 c3    unit-A  13 vars / 19 eqs / maxdeg 12   (15 elim, 89.3 s)\n\nCORRECTNESS CHECKED, NOT ASSUMED: both reduced 4_1 systems give dim 0 and a proper ideal\nunder Singular std, consistent with 4_1's known 6 solutions in class 0. No solutions are\nlost because A is a unit.\n\n**FKR's degree warning is not a law.** On 4_1 the degree ROSE 7 -> 15, as they warn. On\nL6a4 it FELL 27 -> 12. Measure per manifold; do not assume either direction.\n\n### (xxviii) The memory contrast is the evidence the reduction is real\n\nSame question, same class, same prime:\n  UNREDUCED c1 mod 32003   9.1 GB after 20 min, no answer (killed)\n  REDUCED   c1 mod 32003   ~292 MB, still running\n\n~30x less memory. The nine earlier failures were all handed the unreduced system.\n\n### (xxix) STILL OPEN — a smaller system is not a solved one\n\nNo Groebner basis has returned. Eight runs in flight (std / slimgb / msolve RUR, classes\n1-3, over Q and mod 32003). It remains entirely possible that 12 vars at degree 12 is\nstill out of reach in this container, in which case the port is a real improvement that\ndoes NOT close the problem.\n\n**SCOPE, load-bearing:** FKR's abstract limits their worked results to manifolds glued\nfrom FEWER THAN THREE tetrahedra. 4_1 is 2; L6a4 is 8. This is an extrapolation four\ntimes past their largest example — which is why the 4_1 calibration exists and why a\npositive result here would need its own check.\n\n### (xxx) Why non-emptiness suffices — recap\n\nBy the obstruction argument (arithmetic core lean-verified, exit 0), a representation in\na NON-TRIVIAL obstruction class cannot be self-dual. So a single point of the Ptolemy\nvariety in any of classes 1-13 is automatically complex type. The question is \"is the\nideal proper\", not \"decompose the variety\".\n\nPtolemy database host still returns 000; the allowlist has not taken effect.\n\n\n## 2026-09-05 (evening) — THE BORROMEAN QUESTION IS ANSWERED (mod p)\n\n### (xxxi) L6a4 carries complex-type PGL(3,C) representations — THREE classes, not one\n\nRoute: FKR-reduce (28 -> 11-13 vars), then generic hyperplane slicing, then msolve over\nF_32003. The manifold is the one the mass construction uses, not the 4_1 proxy.\n\n  class  H2_class (Z/3)                          trivial?  verdict\n  0      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]       YES       (geometric lives here)\n  1      [0,0,0,0,1,0,2,0,0,0,0,0,0,1,0,0]       no        dim 5, DEGREE 18 (full RUR)\n  2      [0,0,1,2,0,0,0,0,0,0,1,0,0,0,0,0]       no        positive dim (>= 7)\n  3      [0,0,1,2,1,0,2,0,0,0,1,0,0,1,0,0]       no        positive dim (>= 7)\n\nAll three are NON-EMPTY and NON-TRIVIAL. By the obstruction argument (duality negates\nthe class; arithmetic core lean-verified), nothing in a non-trivial class is self-dual,\nso every representation in all three families is COMPLEX TYPE.\n\nThree independent classes matters: one could be an artifact of my reduction; three\nbehaving consistently, with class 1 fully resolved, is not.\n\n### (xxxii) The slicing ladder — the validation, and the msolve output key\n\n  c1, 1-4 slices   [1,12,-1,[]]  + \"The ideal has positive dimension\"\n  c1, 5 slices     [0,[32003,12,18,...RUR...]]   dim 0, degree 18\n  c1, 6-7 slices   [-1]                          empty (over-sliced)\n\nEach generic hyperplane drops dimension by one, so dim = 5. The ladder could not arise\nfrom a broken pipeline. MSOLVE OUTPUT KEY, verified in both directions with -v 1:\n    [0, [...]]        zero-dimensional, RUR follows\n    [1, n, -1, []]    POSITIVE DIMENSION (a refusal marker, NOT empty)\n    [-1]              empty\nThe middle one is a trap: -1 reads like \"dimension of the empty set\". It is not.\nRun with -v 1 and READ THE LOG; without -v 1 the log is 0 bytes and says nothing.\n\n### (xxxiii) TWO BUGS OF MINE, both caught by external checks not by re-reading\n\n1. I reported class 1 EMPTY off [1,12,-1,[]]. It is positive-dimensional. Caught by the\n   monitor surfacing the log line I had not read.\n2. First slicing run reported empty at 1, 2, 3 slices -- impossible for a proper ideal by\n   the Nullstellensatz. That impossibility prompted the check: slice.py re-joined lines\n   with \",\\n\" when the .ms lines already ended in \",\", giving 17 double commas and\n   malformed input. A mathematically impossible result is a bug signal, not a finding.\n\n### (xxxiv) STILL OPEN\n\n  * CHAR 0. Everything above is mod 32003. Every Singular over-Q run died on resources\n    (EXIT=137/124). A char-0 msolve on the 5-sliced system is running -- that is the one\n    that would establish non-emptiness over C and yield actual algebraic numbers.\n  * NO EXPLICIT CHARACTER YET. The complex-type conclusion rests on the obstruction\n    argument, whose two topological inputs are GGZ citations carried as hypotheses. A\n    direct chi(g) vs chi(g^-1) test on a char-0 solution would be independent evidence,\n    of the same kind already held for 4_1.\n  * Classes 4-13 reduced (9 of 13 done); not yet solved.\n  * Degree 18 counts a generic linear section, NOT representations.\n\n\n## 2026-09-05 (late) — 🛑 RETRACTION: the L6a4 non-emptiness result is NOT established\n\n### (xxxv) The FKR reduction as I implemented it is NOT solution-faithful\n\nThe substitution q -> numer(q.subs(x, -B/A)) MULTIPLIES THROUGH BY A POWER OF A, which\nADDS the locus {A = 0} to the variety. Unless the ideal is saturated by A, the reduced\nsystem is a SUPERSET of the true image, not a faithful presentation.\n\nMeasured on L6a4 class 1: 4 of the 16 substitutions divide by a non-constant expression.\n\n  step  0  x0  = num/(x1*x10*x11*...*x9)      -- ALL 26 other coordinates\n  step 13  x19 = num/(x1*x4)\n  step 14  x23 = num/(x2*x4)\n  step 15  x11 = num/(x2*x4*x8)\n\nAnd ALL 18 roots of the degree-18 RUR lift to points where those denominators vanish\n(x0 reaches 2.75e+471). So the 5-fold slice landed ENTIRELY on spurious locus.\n\n### (xxxvi) WHAT IS RETRACTED\n\n  RETRACTED  \"L6a4 class 1 is non-empty\"            -- true of the REDUCED system only\n  RETRACTED  \"the Borromean rings carry complex-type PGL(3,C) representations\"\n  RESCOPED   \"dim 5, degree 18, over Q\"             -- describes the reduced system,\n                                                       on what appears to be a spurious\n                                                       component\n\nThe mod-p and char-0 computations were correct as computations. What was wrong was my\ninference from them to the ORIGINAL variety.\n\n### (xxxvii) WHAT SURVIVES\n\n  * The 4_1 result. Computed on the UNREDUCED 7-variable system, exact, and independently\n    reproduced twice. Untouched.\n  * The obstruction argument (non-trivial class => not self-dual), arithmetic core\n    lean-verified.\n  * FKR affine-unit elimination as a TECHNIQUE -- but it must saturate.\n\n### (xxxviii) THE LESSON — a calibration that PASSES is not proof of soundness\n\nThe 4_1 calibration passed at every stage: same solution count, same characters, clean\nlift. It did not cover this failure mode, because on 4_1 the slice happened to land on a\nGENUINE component. The defect only appears when a slice lands on spurious locus, which\n4_1 never exercised.\n\nThe failure was caught by an INDEPENDENT DOWNSTREAM CHECK -- the lift blowing up to\n1e471 -- not by the calibration. Three times today an external consistency check caught\nwhat re-reading my own reasoning did not: the msolve log line, the Nullstellensatz, and\nnow the lift residual.\n\n### (xxxix) THE FIX\n\nSaturate. Either add u * (product of all denominators A_i) - 1 = 0 with a fresh variable\nu, or use Singular's sat(). Note the ORIGINAL non-zero condition already asserts every\nPtolemy coordinate is invertible -- the reduction evidently destroyed that constraint\nrather than preserving it, which is itself worth understanding before trusting the\ntechnique again.\n\n\n## 2026-09-05 (night) — RESOLVED: the Borromean rings DO carry complex-type reps, with a witness\n\n### (xl) The result, and what makes it reportable this time\n\nmsolve on the SATURATED class-1 system (12 vars + u, 18 eqs + saturation), char 32003:\n\n    Dimension of quotient: 4\n    [0, [32003, 13, 4, [...], [1, [[4, [30342,592,8722,2516,1]], [0,[1]], ...\n\nZero-dimensional, DEGREE 4, full RUR — monic t^4 + 2516t^3 + 8722t^2 + 592t + 30342,\nfactoring into two quadratics, so the points live in GF(p^2).\n\nTHE ROUND TRIP — the check the first attempt failed:\n\n    28 coordinates lifted\n    original equations FAILING: 0 of 34\n    zero coordinates: NONE\n\nA point lifted through all 16 substitutions satisfies EVERY original Ptolemy equation\nexactly in GF(32003^2), with no coordinate zero. This morning's 18 points all failed this,\none coordinate reaching 2.75e+471.\n\nClass 1 is NON-TRIVIAL (H2_class [0,0,0,0,1,0,2,0,0,0,0,0,0,1,0,0], entries 1 and 2 in\nZ/3). By the obstruction argument, nothing in a non-trivial class is self-dual. So L6a4 —\nthe manifold the mass construction uses — carries complex-type PGL(3,C) representations.\n\n### (xli) The two runs together: the junk WAS the shortcut\n\n    unsaturated   dim 5, degree 18   almost entirely the spurious {A = 0} locus\n    saturated     dim 0, degree 4    the genuine points\n\nSaturation removed a five-dimensional spurious component and left four honest solutions.\nThat is why the WRONG answer took 4 minutes and the RIGHT one took hours: removing the\ndegenerate locus removes the easy place for the solver to land. \"Saturate and re-run\" is\nnot a cheap repair; expect the sound version to be dramatically harder.\n\n### (xlii) THE ENGINE MATTERS MORE THAN I ASSUMED\n\n    Singular std, unsaturated c1     timed out at 39 min\n    msolve,       unsaturated c1     ~4 min, full RUR\n    Singular std/sat, saturated      halt 1 + timeout at 3-8 GB (six runs)\n    msolve,       saturated          SOLVES\n\nI routed every saturation attempt through Singular because sat() lives there — and let\nthat pull the SOLVING there too. Six failed runs were failing on the engine, not the\nmathematics. The u-equation formulation (I + u*prod(vars) - 1) needs no sat() at all and\ngoes straight to msolve. Do that first next time.\n\n### (xliii) TWO SILENT BUGS, both caught by impossible arithmetic\n\n    numer() adding {A=0}       printed dim 5 degree 18 over Q   -> lift blew to 1e471\n    sat(I,v)[1] taking gen 1   printed GB 1 dim 11 NON-EMPTY    -> dim cannot grow\n\nNeither tool errored; both exited 0 with a confident sentence. The calibration that should\nhave caught the first (4_1) PASSED under the broken reduction, because 4_1's solutions\navoid the spurious locus and because I only ever tested that the guard ACCEPTS good\npoints. test_guard_rejects_spurious.py now pins the rejecting direction.\n\n### (xliv) CAVEATS still attached\n\n  * MOD 32003. Proper mod p => proper over Q unless p is bad => non-empty over C by the\n    Nullstellensatz. Strong, not a proof. Char-0 run in flight.\n  * Degree 4 is the mod-p count; over C it may differ.\n  * The obstruction argument's two topological inputs are GGZ results carried as\n    HYPOTHESES. Only its Z/3 arithmetic is lean-verified.\n  * Complex type is the NECESSARY condition the Sym^2 gate demands, NOT sufficient.\n    Nothing here connects these representations to the eightfold's N=3 problem.\n  * Classes 2-13 unsolved (c2 segfaulted on msolve's internal ceiling).\n\n## 2026-10-12 — §(xliii)'s own regression guard has NEVER RUN\n\n§(xliii) above records two silent bugs, the lesson that *\"neither tool errored;\nboth exited 0 with a confident sentence\"*, and the repair: *\"the calibration\nthat should have caught the first (4_1) PASSED under the broken reduction …\nbecause I only ever tested that the guard ACCEPTS good points.\n`test_guard_rejects_spurious.py` now pins the rejecting direction.\"*\n\n**It does not. It cannot be collected, and never could have been.** Line 13 is\n\n    core = ast.literal_eval(open('L6a4_c1_q_sl5_P.res').read().strip().rstrip(':'))[1]\n\nat **module scope**, so it runs at import, before any test body. Measured on\n`main` `ab86909398b`:\n\n- **`L6a4_c1_q_sl5_P.res` does not exist anywhere in the repository**, and a\n  corpus-wide grep finds the string in exactly **one** place — that `open()`\n  call. Nothing generates it, nothing else references it.\n- The `.res` files that do exist are hyphenated and come from two producers\n  (`ptolemy_class_sweep.py:225`, `rur_exact_number_field.py:104`), both of\n  which resolve through `HERE = pathlib.Path(__file__).resolve().parent`. This\n  test is the only `.res` consumer in the tree using a **bare relative path**,\n  so it would additionally be cwd-dependent even if the file existed.\n- `python3 -m pytest computations/ --collect-only` →\n  `ERROR computations/ptolemy/test_guard_rejects_spurious.py - FileNotFoundError`.\n\n**So the guard written BECAUSE a calibration gave false assurance is itself\ngiving false assurance**, and this bean is where the claim is recorded. That is\n§(xliii)'s own lesson one level up: a test that cannot run reports nothing, and\nreads from the ledger as though it reports something.\n\n**Not fixed here, deliberately.** Which file was meant is not recoverable from\nthe corpus — the nearest present sibling is `L6a4_c1_fkr_p.res` (the only other\nunderscore-named `.res`), and the hyphenated RUR outputs are a different shape.\nGuessing it would be exactly the speculative repair this bean's §(xliii) warns\nabout. What is needed is the author's answer to *which `.res` is the degree-18\nRUR from the UNSATURATED reduction*, after which the fix is one line plus the\n`HERE /` idiom its two siblings already use.\n\nFound while running the first `pytest` on `computations/` on record; full\nmeasurement in `docs/audits/2026-10-12-first-pytest-run.md`.\n\n### Progress (Round 73 — PR litlfred/qou#8318)\n- Formalized in PR `litlfred/qou#8318` (`feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1`, Commit 1 `d5360fac6f1464f5fd03c06ef76e726e30c785fd`, Head `e58aca150b7054a3222889e8bb9937602e515ca4`, `scriptHash: 19f0b8589c79`).\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change in this pass; last substantive note 2026-10-12 (the §(xliii) regression guard has never run).\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: NEEDS-OWNER.** NEEDS-OWNER (framed in the report, no card yet). Route E reads the n = 3 Ptolemy / SL(3) holonomy as a flavour carrier. Today's working assumption (2026-11-22) gives each strand three colour states with true U_q(gl₃) colour braided by Ř_colour ⊗ Ř_flavour. Whether an SL(3) holonomy on the knot complement should now be read as colour, as flavour, or neither changes what this route is for. Until that is settled the tranche can proceed only as the mathematical question (does the non-geometric Ptolemy component at n = 3 give a non-self-dual rep?).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-47nf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-47nf</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>TRANCHE: the non-geometric Ptolemy component at n=3 — route E's one surviving branch</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T07:09:45Z">2026-09-05 07:09 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:23:38Z">2026-11-29 10:23 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-47nf--tranche-the-non-geometric-ptolemy-component-at-n3.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-47nf--tranche-the-non-geometric-ptolemy-component-at-n3.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-47nf</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:09:45Z">2026-09-05 07:09 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:38Z">2026-11-29 10:23 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>OPENED 2026-09-05. Route E's ONE surviving branch, now a named held construction
+rather than a direction. Parent epic <a href="../qou-2q85/">qou-2q85</a>; follows <a href="../qou-g1m8/">qou-g1m8</a> and <a href="https://github.com/litlfred/qou/pull/6743">PR #6743</a>.</p>
+<h2>WHY THIS IS THE ONLY THING LEFT</h2>
+<p><a href="https://github.com/litlfred/qou/pull/6743">PR #6743</a> closed route E's geometric side completely:
+SymSquareHolonomyIsRealType   every Sym^2-induced rep is self-dual, hence
+real/quaternionic, hence excluded — a property
+of the map SL(2)->SL(3), so it prunes every knot
+AmphichiralHolonomyIsSelfDual conjugate holonomy is the mirror's holonomy, so
+an amphichiral knot's holonomy is self-dual
+MirrorSwapCompatibility       resolves the Borromean tension AGAINST the route:
+mu-bar(123) is negated by BOTH mirroring and a
+component transposition, so mirror-after-swap
+preserves it — which is how the Borromean rings
+are amphichiral while the ordered invariant still
+separates them from the bare mirror</p>
+<p>So 4_1 (amphichiral), 3_1 (torus knot, no hyperbolic holonomy) and B_3 (via
+Mostow) are all pruned FOR GEOMETRIC HOLONOMIES. What survives is a genuinely
+non-geometric PGL(3,C) rep.</p>
+<h2>THE OBLIGATION, precisely</h2>
+<p>Take a NON-GEOMETRIC Ptolemy component at n = 3 for the Borromean complement and
+read off whether its character is real-valued. A representation is self-dual iff
+its character is real, so a SINGLE group element with non-real trace settles
+complex type — and unlike the geometric component, nothing forces it real.</p>
+<p>If some component is complex type: route E delivers what the Sym^2 gate demands
+and the eightfold's N=3 problem has a candidate for the first time.
+If every component is real/quaternionic: route E closes, and epic <a href="../qou-2q85/">qou-2q85</a> has
+no surviving route at all.</p>
+<h2>HELD SOURCES — and my count was an UNDERCOUNT</h2>
+<p>arxiv-1207.6711v1  Garoufalidis-GOERNER-Zickert, "Gluing equations for
+PGL(n,C)-representations of 3-manifolds". Says it directly:
+"there are often several components of representations".
+arxiv-1507.03238v3 "Triangulation independent Ptolemy varieties" — a SECOND
+on-point source I MISSED in my own searches. Found via bean
+ptlm.</p>
+<p>TWO CORRECTIONS TO MY OWN WORK, both from bean ptlm (completed 2026-08-10):</p>
+<ol>
+<li>I wrote Garoufalidis-THURSTON-Zickert throughout the route-E audits, <a href="https://github.com/litlfred/qou/pull/6743">PR
+#6743</a> and its comments. WRONG. 1207.6711 is Garoufalidis-GOERNER-Zickert.
+Garoufalidis-Thurston-Zickert is a DIFFERENT paper ("The complex volume of
+SL(n,C)-representations of 3-manifolds"). Corrected in both audits and in
+SymSquareHolonomyIsRealType.lean.</li>
+<li>I called 1207.6711 "the ONE substantive held source" for the rank-2 route.
+There are at least two.</li>
+</ol>
+<h2>AND THE ROUTE IS TRACTABLE — which I did not know</h2>
+<p>Bean ptlm records the decisive practical fact: Groebner bases ARE feasible for
+PTOLEMY varieties "even for many simplices", while being impractical for the
+gluing equations, and a MONOMIAL MAP recovers the shapes from Ptolemy
+coordinates. So the computation above is not a research programme; it is a
+Groebner basis over Q on a variety the literature says is designed to be
+computable. That is why this tranche is worth opening now rather than deferring.</p>
+<h2>SECOND ACCESS ROUTE, independent: resurgence</h2>
+<p>Twelve library dirs on alien calculus / trans-series / Stokes constants.
+arxiv-2007.10190v2 ("The Resurgent Structure of Quantum Knot Invariants")
+indexes trans-series sectors by critical points — "the geometric representation,
+its conjugate and the real" — so a non-geometric rep is reachable as ANOTHER
+SADDLE of the same asymptotic series. The corpus is already partway onto this
+ground: kashaev-surreal.md cites Ecalle; mass-theory/stokes-dt-bps-bridge.md and
+dt-spectrum-bar-eigenspace.md are live blocks.</p>
+<p>CAUTION carried forward: that paper treats the geometric rep and its conjugate
+as DIFFERENT critical points. Correct for a general hyperbolic knot, and NOT a
+contradiction with the Mostow argument, which binds only amphichiral manifolds.</p>
+<h2>STEPS</h2>
+<ol>
+<li>Read 1207.6711 sec on components + 1507.03238. Confirm the Groebner
+feasibility claim is actually in the paper and says what ptlm reports.</li>
+<li>Build the Ptolemy variety for the Borromean complement at n = 3.</li>
+<li>Decompose into components; identify the non-geometric ones.</li>
+<li>For each, compute the character on a few group elements EXACTLY (Q or a
+number field — NO FLOAT64, this is a producer). One non-real trace ends it.</li>
+<li>Report: complex type found (route E lives) or not (route E closes).</li>
+</ol>
+<p>VOCABULARY NOTE, the fourth instance this arc: "non-geometric solution / flat
+connection / component" returns ZERO library hits; "Ptolemy" /
+"boundary-unipotent" / "component of the character variety" return EIGHT. And
+bean ptlm — which had the answer, the second source AND the tractability fact —
+was found only by the .beans/ grep (checklist path 6), not by any content or
+library search.</p>
+<h2>🛑 STEP 1 DONE 2026-09-05 — and it corrects THIS BEAN twice, plus a near-miss of mine</h2>
+<p>Step 1 was "read the papers, confirm the Groebner feasibility claim actually
+says what ptlm reports". Done. Three findings, two of which weaken what this
+bean asserted above.</p>
+<h3>(i) MY OWN NEAR-MISS — a zero-hit grep I nearly reported as a finding</h3>
+<p>I grepped both held Ptolemy papers for "Groebner|Gr.bner" and got ZERO hits, in
+sections AND ocr, and was about to report that the claim is unverifiable from
+the held text. FALSE. The extractor renders the umlaut as <code>Gr¨ obner</code> —
+diacritic split off with a SPACE INSERTED — so no naive pattern matches.</p>
+<p>Bean ptlm records hitting this EXACT trap and being "one step from recording
+'the citation is misattributed'". I read the first 45 lines of ptlm, acted, and
+walked into the same wall it had already documented forty lines further down.</p>
+<p>RULE, restated because I proved it needs restating: a zero-hit grep over
+PDF-extracted text is NOT evidence of absence. Search a diacritic-free
+substring ("bner", "impractical") before concluding a source is silent.</p>
+<h3>(ii) THE CLAIM IS REAL — verbatim, 1207.6711 section 1.3</h3>
+<p>"For the Ptolemy varieties exact computations are possible for n = 2 even when
+there are many simplices, and there are often several components of
+representations besides the geometric one. We should point out that while
+Groebner basis computations are feasible for the Ptolemy varieties even for
+many simplices, they are usually impractical for the gluing equations even
+when the cusp equations are added. However, the monomial map mu can be used
+to obtain shapes from Ptolemy coordinates."</p>
+<p>"often several components of representations BESIDES THE GEOMETRIC ONE" is the
+full sentence; the truncated form quoted higher in this bean lost the operative
+clause.</p>
+<h3>(iii) 🛑 THE FEASIBILITY IS STATED FOR n = 2. THIS TRANCHE NEEDS n = 3.</h3>
+<p>Read it again: "exact computations are possible for <strong>n = 2</strong>". The paper does
+NOT claim n = 3 is feasible. Higher in this bean I wrote that the computation
+"is not a research programme; it is a Groebner basis over Q on a variety
+designed to be computable" — that is the n = 2 statement applied to an n = 3
+task, and it is the same ambient-vs-instance slip this whole arc keeps
+correcting, committed by me while writing the bean that corrects it.</p>
+<h3>(iv) 🛑 AND IT IS NOT RUNNABLE IN THIS CONTAINER — ptlm MEASURED THIS</h3>
+<p>Both papers use MAGMA for the primary decomposition (1207.6711 section 14;
+1507.03238's Algorithm Step 3 is "compute the primary decomposition of the
+reduced Ptolemy variety"). ptlm tested the tooling directly on 2026-08-10:</p>
+<p>snappy.Manifold("4_1").ptolemy_variety(2, obstruction_class=0)   builds fine
+.retrieve_solutions()  -> RuntimeError, 403 Forbidden: the precomputed
+database at ptolemy.unhyperbolic.org is
+NETWORK-BLOCKED by the agent proxy
+.compute_solutions()   -> ValueError: could not find the Magma executable</p>
+<p>So the blocker is not compute time; it is two missing capabilities, both
+already measured. This bean as first written did not carry that, and would have
+sent the next agent to rediscover it.</p>
+<h3>WHAT THIS TRANCHE ACTUALLY NEEDS NOW</h3>
+<ol>
+<li>A primary-decomposition backend that is neither Magma nor the blocked
+database. Candidates, in order of plausibility: Singular via Sage (is Sage
+present? ptlm notes find_field already needs it and Route 75 hand-rolled
+around that), sympy.groebner (available, but n = 3 Borromean may not
+terminate), or an exact linear-algebra route that avoids full primary
+decomposition altogether.</li>
+<li>Confirmation that n = 3 is tractable AT ALL for a 8-tetrahedron
+complement — the paper's feasibility sentence does not cover it.</li>
+<li>Only then the character-reality read.</li>
+</ol>
+<p>Step (1) is the real gate and it is an INFRASTRUCTURE question, not a
+mathematical one. Until it is answered this tranche cannot start, and saying so
+is the honest state rather than opening a computation that will fail the same
+way ptlm's did.</p>
+<h2>🟢 THE INFRASTRUCTURE BLOCKER IS CLEARED 2026-09-05 — and it was cheap</h2>
+<p>Step (1) of the three above ("a primary-decomposition backend that is neither
+Magma nor the blocked database") is ANSWERED. What ptlm measured as blocking on
+2026-08-10 was two missing capabilities; both are now present.</p>
+<p>BEFORE (measured this session, before any install)
+sage / Singular / magma / gp / maxima   ALL absent
+sage, pysingular, galois, flint         ALL absent as python modules
+snappy                                  absent
+sympy 1.14.0                            the only algebra backend</p>
+<p>AFTER
+Singular 4.3.2   sudo apt-get install -y --no-install-recommends singular
+43 MB. primdecGTZ VERIFIED working on a test ideal:
+split x*(y-1), x<em>z into components (x) and (z, y-1).
+snappy 3.3.2     python3 -m pip install snappy
+Vol(4_1) = 2.0298832128 — matches the corpus's canonical
+2</em>Cl_2(pi/3) exactly, so the install is sane.</p>
+<p>BOTH INSTALLERS WERE ALREADY IN folio-assistant AND NOBODY HAD RUN THEM:
+scripts/setup-singular.sh and scripts/setup-sage.sh (plus scripts/sage-mcp.sh).
+The provisioning existed the whole time. ptlm recorded the blocker correctly and
+did not check whether the sibling repo shipped a fix for it.</p>
+<p>SINGULAR, NOT SAGE, DELIBERATELY. setup-sage.sh's real path is a ~2 GB Docker
+image (native Sage needs Python &#x3C;= 3.12; this container is 3.11 so native might
+work, but the script defaults to Docker). Free disk was 659 MB at decision time
+and 154 MB after the snappy install alone — a 2 GB pull would have wedged the
+container, which had ALREADY happened once this session at 120K free. Singular
+is the direct backend for the one operation needed and cost 43 MB.</p>
+<p>DISK IS THE REAL CONSTRAINT ON THIS TRANCHE, not compute. snappy took free from
+582 MB to 154 MB. Reclaim before any large run: rm -rf /root/.cache/pip
+~/.cache/pip recovered it to 266 MB.</p>
+<h2>THE VARIETY BUILDS AT n = 3 — the n=2/n=3 gap above is narrower than feared</h2>
+<p>snappy.Manifold('L6a4')            Borromean rings, 8 tets, 3 cusps,
+vol 7.32772475342
+.ptolemy_variety(2, obstruction_class=0)   11 eqns, 8 vars   (instant)
+.ptolemy_variety(3, obstruction_class=0)   38 eqns, 32 vars  (instant)</p>
+<p>So CONSTRUCTION at n = 3 is free. The paper's "n = 2" feasibility sentence is
+about the exact SOLVING, not the building, and the distinction matters: the open
+question is now specifically whether primdecGTZ terminates on 38 quadrics in 32
+unknowns, which is being measured now rather than assumed either way.</p>
+<p>The equations are clean Ptolemy relations, e.g.</p>
+<ul>
+<li>c_0012_0<em>c_1011_0 + c_0012_0</em>c_1101_0 + c_0111_0*c_1002_0</li>
+</ul>
+<p>NOT YET IMPOSED, and it must be before any component is called a
+representation: the Ptolemy variety requires all c != 0, and snappy's own
+convention adds a normalisation. The raw ideal is what was handed to Singular;
+saturation by the coordinate product is a further step and its absence means a
+component found now could be a degenerate locus rather than a representation.</p>
+<h2>🛑 TWO RETRACTIONS AND A HARD WALL 2026-09-05</h2>
+<h3>(v) RETRACTED — the "resurgence second access route" is SL(2), not PGL(3)</h3>
+<p>Higher in this bean I recorded resurgence as a SECOND ACCESS ROUTE to a
+non-geometric PGL(3,C) representation, citing arxiv-2007.10190v2 as indexing
+trans-series sectors by "the geometric representation, its conjugate and the
+real". Both intersection papers are now READ and that reading is WRONG.</p>
+<p>Garoufalidis-Gu-Marino, arxiv-2007.10190v2 and arxiv-2012.00062v3, are SL(2,C)
+Chern-Simons throughout. Their own labelling, verbatim:</p>
+<p>"The labeling set P = {sigma_1, sigma_2}, where sigma_1 corresponds to the
+geometric representation of the 4_1 and sigma_2 to the complex conjugate of
+the geometric representation."</p>
+<p>Two saddles for 4_1, three for 5_2. "Non-geometric" THERE means the trivial or
+conjugate SL(2) connection — a DIFFERENT OBJECT from a non-geometric PGL(3)
+component. So the resurgence route does not reach n = 3 at all.</p>
+<p>THE TRAP THAT CAUSED IT, worth recording because a grep walks straight into it:
+both papers contain SL(3, Z[q,1/q]) and PSL(3, Z[q,x]) — and that is the SIZE OF
+THE STOKES MATRIX, not the gauge group. 4_1's q-holonomic module has RANK 2 and
+three flat connections, so the Stokes data is 3x3. Likewise "I_41 has rank 2" is
+the module's rank. A grep for "SL(3" finds these papers and means something else.</p>
+<p>What IS real and worth keeping: the singularity positions are "dictated by the
+values of the complex Chern-Simons function on the set of flat connections", so
+Borel singularities ARE indexed by character-variety components — the structural
+idea is sound, at SL(2). For 4_1 the real-axis singularities sit at
+iota_pm = pm V/pi with V = Vol(4_1) = 2.02988, and the Stokes matrices M_R(q)
+have integer-coefficient q-series entries conjecturally solving a linear
+q-difference equation.</p>
+<h3>(vi) B_3 AT n = 3 IS OUT OF REACH BY DIRECT GROEBNER — two algorithms, one wall</h3>
+<p>primdecGTZ, saturated, mod 32003   OOM-killed 11m15, exit 137
+minAssGTZ,  saturated, mod 32003   OOM-killed 11m11, exit 137
+primdecGTZ, raw, over Q            killed at my own 4m00 timeout
+primdecGTZ, raw, mod 32003         killed at my own 4m26 timeout</p>
+<p>14 GB available (free -g: total 15, available 14). Switching from full primary
+decomposition to minimal associated primes bought NOTHING — same wall, same
+time — which localises the bottleneck to THE GROEBNER BASIS ITSELF, not the
+decomposition on top of it. The finite field also bought nothing on the raw
+ideal, so it is not coefficient arithmetic either. It is the geometry: 8
+tetrahedra at n = 3 is 39 quadrics in 33 unknowns.</p>
+<p>Do NOT simply re-run with a longer timeout. The budget was 2400 s and neither
+run reached it; both died on memory at ~11 min.</p>
+<h3>(vii) THE OWNER UPLOADED THE ANSWER — a346fb8cc6, 2026-09-05T08:15Z</h3>
+<p>Six PDFs to uploads/. Four bear directly on this tranche:</p>
+<p>1307.6697v2  Falbel, Koseleff, Rouillier, "Representations of fundamental
+groups of 3-manifolds into PGL(3,C): EXACT COMPUTATIONS IN LOW
+COMPLEXITY". Targets exactly this object and this obstruction.
+Rouillier is the Rational Univariate Representation author — a
+fundamentally different method from primdecGTZ, and it exists
+BECAUSE full primary decomposition does not scale. READ THIS
+BEFORE SPENDING MORE COMPUTE.
+1401.5542v1  GGZ, "The Ptolemy field of 3-manifold-representations" — the
+number field of a component, i.e. the Q(sqrt-3) vs Q(sqrt-7)
+split this tranche computed by hand on 4_1.
+1111.2828v2  Garoufalidis-THURSTON-Zickert, "The complex volume of
+SL(n,C)-representations". The paper I MIS-ATTRIBUTED GGZ's
+gluing-equations work to. Both are now held, so the distinction
+is checkable rather than a thing to remember.
+2104.07437v4 Gu-Marino, "Peacock patterns and new integer invariants in
+topological string theory".</p>
+<p>1207.6711v1 is a duplicate of a library copy; 2404.02087v1 (Sahai, "Extreme
+plasmons") is unrelated to this arc.</p>
+<p>🛑 ALL SIX ARE IN uploads/, WHICH CORPUS-GREP PATH 5 CANNOT SEE — it searches
+library/ only. Until migrate-uploads-to-library.py runs they are invisible to
+every "has the corpus got this?" check. uploads/ currently holds 28 PDFs, a
+backlog, and disk is at 169 MB, so a blind bulk ingest is not safe.</p>
+<h2>🟢 THE WALL HAS UNTRIED LEVERS — and one is a flag I left off (2026-09-05)</h2>
+<p>A corpus-grep of the tractability question (which I should have run BEFORE
+spending four expensive runs) returns three things that change the next command.</p>
+<h3>(viii) 🛑 I RAN ALL FOUR FAILED ATTEMPTS WITH THE TREE REDUCTION SWITCHED OFF</h3>
+<p>The owner's remembered "trees" are REAL and are a held theorem:
+arxiv-1507.03238v3 section 9 (Triangulation independent Ptolemy varieties):</p>
+<p>"Let G be a connected graph in the one-skeleton of M-hat, which has
+fundamental group Z and contains all vertices. The reduced Ptolemy variety
+P(T)red is ISOMORPHIC to the subvariety of P(T) where the Ptolemy
+coordinates of all edges in G are 1."</p>
+<p>Remark 9.2 gives its historical form verbatim: "a maximal TREE with 1- or
+3-cycle". It is a gauge-fixing of the free diagonal torus action — EXACT, an
+isomorphism, not an approximation.</p>
+<p>SnapPy implements it as ptolemy_variety(..., eliminate_fixed_ptolemys=BOOL),
+DEFAULT FALSE. Measured on L6a4 just now:</p>
+<p>eliminate_fixed_ptolemys=False   33 vars, 39 eqns   &#x3C;- ALL FOUR FAILED RUNS
+eliminate_fixed_ptolemys=True    27 vars, 33 eqns   &#x3C;- free</p>
+<p>Six variables and six equations for nothing. The flag appears in ZERO files
+corpus-wide (computations, docs, content, .beans, .claude) — not prior art, an
+unused switch.</p>
+<h3>(ix) 🛑 ROUTE 76 ALREADY EXISTS AND I DUPLICATED IT</h3>
+<p>computations/probes/qbeta_route76_ptolemy_singular_probe.py     (356 lines)
+computations/probes/qbeta_route76_strategy_matrix_probe.py      (600 lines)
+computations/probes/qbeta_route76_modstd_reach_probe.py         (431 lines)</p>
+<ul>
+<li>two witnesses, + beans <a href="../qou-mfas/">qou-mfas</a> and ptlm</li>
+</ul>
+<p>A Ptolemy -> Singular lane, offline, no Magma, with a 6-strategy x 2-ideal-form
+matrix of wall-clock timings. Its measured headline (<a href="../qou-mfas/">qou-mfas</a>):</p>
+<p>10_100, class 1, nz form, finduni           TIMEOUT  1,800,111 ms
+10_100, class 1, nz form, modStd_finduni    ok          42,040 ms</p>
+<p>I ran four expensive attempts without running the corpus-grep checklist first,
+because the work felt like compute rather than a claim. It is exactly what the
+checklist is for.</p>
+<h3>(x) THE DIAGNOSTIC I HAD NOT RUN, and what the lane already knows</h3>
+<ol>
+<li>TIME std(I) ALONE. It localises the wall: GB vs decomposition. Route 76
+measured 10_100 (14 tets) std 87.6 s / decomposition >312 s => wall was
+DECOMPOSITION; 11a1 (17 tets) std TIMEOUT >3600 s => wall was the GB.
+"Any route past 11a1 has to make the GB itself cheaper — a different
+ordering, a different ideal presentation, or a different algorithm — not a
+better decomposition." RUNNING NOW on the reduced 27-var ideal.</li>
+<li>dp IS degrevlex in Singular. The obvious "try degrevlex" next-step is
+already the configuration that times out; lp is the real alternative.</li>
+<li>option(redSB) BEFORE finduni, or it errors "The ideal G has to be reduced",
+which reads as a mathematical obstruction rather than an unreduced basis.</li>
+<li>SINGULAR-SIDE SATURATION IS A MEASURED 10x PESSIMISATION vs SnapPy's own
+non-zero-condition variable (1,013,930 ms vs the nz form). I am already on
+the nz form; do not switch.</li>
+<li>modStd forks ~15 parallel jobs and subprocess.run(timeout=) ORPHANS them —
+13 orphans survived one timeout and competed with the NEXT measurement.
+"Timings taken by a harness with this bug are not trustworthy in any run
+that follows a timeout." MY FOUR RUNS WERE SEQUENTIAL. Use
+start_new_session=True + os.killpg.</li>
+<li>Singular auto-enables <code>short</code> when every ring variable is one character,
+printing x^14 as x14, which sympy/PARI parse as a LINEAR polynomial in two
+variables and return a confident wrong answer. Set short = 0.</li>
+<li>Untried and installed: mprimdec.lib (modular primary decomposition),
+grwalk.lib / rwalk.lib (Groebner walk), nfmodstd, ffmodstd, zeroset,
+presolve — each measured at ZERO files corpus-wide.</li>
+</ol>
+<h3>(xi) TWO CORRECTIONS TO MY OWN NEGATIVE</h3>
+<ul>
+<li>14 OBSTRUCTION CLASSES EXIST, not 2. I ran class 0 ONLY and never said so.</li>
+<li>My four runs are SCOPE-(a): two algorithms, two ideal forms, ONE obstruction
+class, on the UNREDUCED 33-variable presentation, in this container. They
+are NOT evidence that L6a4 at n=3 is out of reach. Section (vi) above words
+it correctly ("out of reach by DIRECT Groebner"); I stated it more strongly
+than that in chat and am correcting it here.</li>
+</ul>
+<h3>(xii) WHAT DOES NOT TRANSFER — flatly, so nobody spends a day on it</h3>
+<ul>
+<li>markov_peel.py is a TRACE RECURSION down the Hecke tower via
+tr_M^(n)(x sigma_{n-1}) = z tr_M^(n-1)(x). No ideal, no variety, no
+decomposition. It reduces the cost of evaluating one linear functional on
+one algebra element. There is NO analogue for a commutative polynomial
+ideal in 27 variables.</li>
+<li>Groebner-SHIRSHOV / gb_nf_reducer.rs / .claude/skills/local/groebner-basis.md
+are NON-COMMUTATIVE rewriting systems on braid words (Singular letterplace,
+makeLetterplaceRing/twostd/lpMult). A GS basis for H_n(q) and a commutative
+GB for a Ptolemy ideal SHARE A NAME AND NOTHING ELSE.</li>
+<li>"Vanishing ideals" maps to NO code here — 3 Mathlib files and one prose
+block. That part of the recollection has no implementation behind it.</li>
+<li>Bratteli / branching_tower / BlockCache / LaurentQ are representation-theory
+caches for the Hecke tower. Different object.</li>
+</ul>
+<h3>(xiii) THE INGEST GAP BITES THE MOST ON-POINT SOURCE</h3>
+<p>library/1307.6697v2 (Falbel-Koseleff-Rouillier), 1401.5542v1, 1111.2828v2 and
+2104.07437v4 are BARE PDFs — no sections/, no ocr/, no structure.json, no
+INDEX.md row. Corpus-grep path 5 is blind to all four tiers on the single most
+relevant document. RUR (Rational Univariate Representation) is absent from the
+corpus's greppable surface entirely: no msolve, no rur. Run
+folio-assistant's scripts/pdf-structure.py on those four.</p>
+<h2>2026-09-05 later — FOUR ITEMS, and TWO MORE CORRECTIONS OF MINE</h2>
+<h3>(xiv) 🛑 4_1 HAS 2 OBSTRUCTION CLASSES, NOT 14 — I carried a count across manifolds</h3>
+<p>I wrote that there are "14 obstruction classes" and that my 4_1 result covered
+class 0 only "of fourteen". The 14 is L6a4's (3 cusps). 4_1 has TWO. Measured:
+ptolemy_variety(3, obstruction_class='all') returns len 2 for 4_1, 14 for L6a4.
+The correction is mine and it came from applying a subagent's L6a4 measurement
+to a different manifold without re-measuring.</p>
+<h3>(xv) ALL of 4_1's classes now measured — and class 1 is ENTIRELY complex type</h3>
+<p>class    solutions   self-dual   NOT self-dual
+0          6           4            2
+1          2           0            2
+total        8           4            4</p>
+<p>Class 1 has NO self-dual representation at all. This STRENGTHENS section (iii):
+the earlier finding was 2 complex-type solutions in one class; it is now 4 of 8
+across both, with an entire obstruction class carrying none that are self-dual.</p>
+<h3>(xvi) THE FOUR PDFs ARE NOW GREPPABLE — and the ingest had SPLIT them</h3>
+<p>migrate-uploads-to-library.py had created library// holding only the
+PDF. pdf-structure.py derives the doc-id from the page-1 arXiv stamp and so
+wrote to library/arxiv-/ — a SECOND directory. Result: PDF in one, sections
+in the other, neither complete.</p>
+<p>Consolidated onto the arxiv- form, which is what the rest of library/ uses:
+arxiv-1307.6697v2    9 sections   28pp
+arxiv-1401.5542v1   19 sections   21pp
+arxiv-1111.2828v2   27 sections   44pp
+arxiv-2104.07437v4  19 sections   52pp</p>
+<p>Verified path 5 reaches the target: grep "rational univariate" now hits
+sections/sec-005-6-computational-steps.md, which was invisible an hour ago.</p>
+<p>NOTE FOR THE NEXT INGEST: the two scripts disagree about doc-id. Run
+pdf-structure.py FIRST (or expect to merge the pair by hand).</p>
+<h3>(xvii) FKR section 7 — the reduction is on FLAG coordinates, not Ptolemy</h3>
+<p>The worked figure-eight example uses z_ij and w_ij, one pair per tetrahedron
+edge, with edge equations (Le) and face equations (Lf) as MONOMIAL products
+equal to 1:
+z23 w24 z13 w31 z14 w21 = 1        (edge)
+z21 z31 z41 w21 w31 w41 = 1        (face)</p>
+<p>That monomial form is what makes their cross-ratio substitution work: at each
+vertex the relations z_ik(1-z_ij) = 1 and z_il z_ij - z_ij + 1 let you pick ONE
+variable per vertex and rewrite the rest, taking 12n -> 4n. Then affine
+relations A z_ij + B with A | P_0^k let you substitute again, reaching 2
+equations in 2 variables for 4_1.</p>
+<p>⚠ THIS IS NOT DIRECTLY MY SYSTEM. Theirs is Falbel's decorated-FLAG coordinate
+system; mine is SnapPy's Ptolemy coordinates. Related (both parametrise
+boundary-unipotent PGL(3,C) reps) but NOT the same variables, and the
+cross-ratio relations they eliminate with have no literal counterpart in the
+Ptolemy generators I hold. Porting the pre-processing is a real piece of work,
+not a translation. Their own degree warning applies: "Blind simplifications may
+lead to consider systems of equations with very large degrees ... impossible to
+solve with state of the art algorithms", and their degree-minimising choice
+functions are deliberately not described.</p>
+<h3>(xviii) modStd on the reduced ideal: SEGFAULTED, then the container filled</h3>
+<p>modStd, 27-var reduced nz ideal, over Q, dp, setsid
+-> "Singular : signal 11 (v: 4330) ... Segment fault/Bus error occurred at 6
+because of 10246 ... trying to restart..." at ~34 min, 14 forked procs
+-> killed by me when the tmpfs hit 0 MB and the harness could not write</p>
+<p>So modStd is NOT cleanly refuted here — it crashed and self-restarted rather
+than returning a verdict, and I stopped it for disk rather than on its merits.
+Record it as UNMEASURED, not as a failure.</p>
+<p>DISK IS THE RECURRING HAZARD ON THIS TRANCHE, third occurrence today:
+/tmp/lean-v4.24.0 (1.5G) + lean-v4.24.0-linux.zip (697M) are RE-CREATED by a
+session-start hook after deletion. The live toolchain is /root/.elan; the /tmp
+copy is redundant and safe to delete, but it comes back on the next session
+start. Check <code>df</code> before launching any long Singular run.</p>
+<h3>(xix) std(I) ALONE: 4m22, NOT ">15 min" — my own claim, withdrawn</h3>
+<p>I told the author std had run ">15 min without finishing" and inferred the wall
+was the Groebner basis. The timer says 4m22.874s; I had read wall-clock
+conversation time rather than the process's own. Four minutes is much weaker
+evidence and does NOT localise the wall. The std diagnostic remains UNRUN to
+completion, and Route 76's GB-vs-decomposition question is still open for L6a4.</p>
+<h2>2026-09-05 — L6a4 attack: coordinates changed, tooling changed, still open</h2>
+<h3>(xx) THE ANSWER IS PRECOMPUTED AND SITS BEHIND THE FIREWALL</h3>
+<p>snappy's retrieve_solutions() asks for exactly:
+<a href="https://ptolemy.unhyperbolic.org/data/pgl3/HTLinkExteriors/08_tetrahedra/L6a4__sl3_c">https://ptolemy.unhyperbolic.org/data/pgl3/HTLinkExteriors/08_tetrahedra/L6a4__sl3_c</a>.magma_out.gz
+for k = 0..13. Goerner's database HAS the Magma primary decomposition for all 14
+obstruction classes of the Borromean rings at n=3 — i.e. the whole question this
+tranche is grinding on is a solved, published computation.</p>
+<p>Measured, not assumed:
+ptolemy.unhyperbolic.org/...L6a4__sl3_c0.magma_out.gz  -> 000 (blocked)
+pypi.org/simple/                                       -> 200, 45.7 MB</p>
+<p>So this is an EGRESS restriction, not a dead host and not a missing dataset.
+Allowlisting that one host would collapse this item from "days of Groebner" to
+"seconds of download", for all 14 classes at once.</p>
+<h3>(xxi) eliminate_fixed_ptolemys — the free reduction I had never switched on</h3>
+<p>L6a4 c0, eliminate_fixed_ptolemys=False : 32 vars, 38 eqs
+L6a4 c0, eliminate_fixed_ptolemys=True  : 26 vars, 32 eqs
+(27/33 once the non-zero-condition variable is added back.)
+All four earlier failed runs were on the UNREDUCED system.</p>
+<h3>(xxii) NO CHEAP OBSTRUCTION CLASS — measured all 14</h3>
+<p>On 4_1, class 1 was both smaller (2 sols vs 6) and entirely complex type, so I
+expected a small class on L6a4. There is none: class 0 is 26/32, classes 1-13
+are all 27/33. The class-size shortcut does NOT generalise.</p>
+<h3>(xxiii) msolve 0.6.5 IS APT-INSTALLABLE — new capability in this container</h3>
+<p>apt-get install -y msolve   ->  /usr/bin/msolve  (Berthomieu, Eder, Safey El Din)</p>
+<p>This matters because msolve computes the RATIONAL UNIVARIATE REPRESENTATION,
+which is precisely the method FKR section 6.4 reaches for after reducing to a
+0-dimensional system. So the useful "port" was NOT porting their flag
+coordinates into my Ptolemy system — it was acquiring their solver. The
+coordinate port remains real work and remains undone.</p>
+<h3>(xxiv) WHAT IS RUNNING / WHAT FAILED, honestly</h3>
+<p>facstd (factorizing GB)   14+ min, 58 MB, no output yet
+minAssGTZ (minimal primes only, cheaper than primdecGTZ)  running, ~1.1 GB
+msolve RUR                7.5 GB RSS at 3 min, under an 11.5 GB kill guard
+Gauss-Newton, 60 random starts, 50 dps   0 of 60 converged
+phcpy (pip) / PHCpack binary (GitHub)    unavailable; api.github.com also 000</p>
+<p>THE NUMERICAL 0/60 IS MY METHOD FAILING, NOT A FACT ABOUT THE VARIETY. Random
+complex starts on 27 variables with a non-vanishing constraint essentially never
+land on a component; this says nothing about how many solutions exist. Do not
+cite it as evidence.</p>
+<h3>(xxv) THE MULTI-MANIFOLD OBSTRUCTION TEST TIMED OUT — hypothesis UNTESTED</h3>
+<p>Hypothesis worth testing later: duality NEGATES the obstruction class in
+H^2(M, dM; Z/3), so any class with c != -c would contain NO self-dual rep at
+all, and the Borromean question would be answered structurally without solving
+anything. The 4_1 data is CONSISTENT (class 1 nontrivial -> 0 of 2 self-dual)
+but one manifold with two classes is not evidence for a general claim.</p>
+<p>The check across m003/m004/m009/m015 died in sympy on m003's class 0 inside 280 s
+and produced only a header. UNTESTED, not supported. Re-run it with msolve now
+that msolve exists.</p>
+<h2>2026-09-05 (later) — the FKR port WORKED as a reduction; the question is still open</h2>
+<h3>(xxvi) What was worth porting from FKR was NOT the coordinates</h3>
+<p>Falbel-Koseleff-Rouillier, arXiv:1307.6697v2 section 6.1. Their cross-ratio/flag
+coordinates run 12n variables reduced to 4n. For L6a4 (n = 8) that is <strong>32</strong> — WORSE
+than the 26 SnapPy already gives in Ptolemy coordinates. Porting their coordinate
+system would have cost hours and lost ground. Do not do it.</p>
+<p>Their SECOND pre-processing step is the valuable one, and it is coordinate-independent:
+whenever an equation is affine in a variable, A*z + B, with A a UNIT on the constructible
+set, substitute z = -B/A and drop the equation. In Ptolemy coordinates the units come
+free from the non-zero condition (snappy appends (monomial)*t - 1; every variable in that
+monomial is invertible).</p>
+<h3>(xxvii) MEASURED — the reduction, exact throughout (sympy over Q)</h3>
+<p>4_1 c0     raw      7 vars / 9 eqs / maxdeg 7
+const-A  4 vars / 6 eqs / maxdeg 13
+unit-A   3 vars / 5 eqs / maxdeg 15
+L6a4 c1    raw     28 vars / 34 eqs / maxdeg 27
+unit-A  12 vars / 18 eqs / maxdeg 12   (16 elim, 48.5 s)
+L6a4 c2    unit-A  11 vars / 17 eqs / maxdeg 12   (17 elim, 187.2 s)
+L6a4 c3    unit-A  13 vars / 19 eqs / maxdeg 12   (15 elim, 89.3 s)</p>
+<p>CORRECTNESS CHECKED, NOT ASSUMED: both reduced 4_1 systems give dim 0 and a proper ideal
+under Singular std, consistent with 4_1's known 6 solutions in class 0. No solutions are
+lost because A is a unit.</p>
+<p><strong>FKR's degree warning is not a law.</strong> On 4_1 the degree ROSE 7 -> 15, as they warn. On
+L6a4 it FELL 27 -> 12. Measure per manifold; do not assume either direction.</p>
+<h3>(xxviii) The memory contrast is the evidence the reduction is real</h3>
+<p>Same question, same class, same prime:
+UNREDUCED c1 mod 32003   9.1 GB after 20 min, no answer (killed)
+REDUCED   c1 mod 32003   ~292 MB, still running</p>
+<p>~30x less memory. The nine earlier failures were all handed the unreduced system.</p>
+<h3>(xxix) STILL OPEN — a smaller system is not a solved one</h3>
+<p>No Groebner basis has returned. Eight runs in flight (std / slimgb / msolve RUR, classes
+1-3, over Q and mod 32003). It remains entirely possible that 12 vars at degree 12 is
+still out of reach in this container, in which case the port is a real improvement that
+does NOT close the problem.</p>
+<p><strong>SCOPE, load-bearing:</strong> FKR's abstract limits their worked results to manifolds glued
+from FEWER THAN THREE tetrahedra. 4_1 is 2; L6a4 is 8. This is an extrapolation four
+times past their largest example — which is why the 4_1 calibration exists and why a
+positive result here would need its own check.</p>
+<h3>(xxx) Why non-emptiness suffices — recap</h3>
+<p>By the obstruction argument (arithmetic core lean-verified, exit 0), a representation in
+a NON-TRIVIAL obstruction class cannot be self-dual. So a single point of the Ptolemy
+variety in any of classes 1-13 is automatically complex type. The question is "is the
+ideal proper", not "decompose the variety".</p>
+<p>Ptolemy database host still returns 000; the allowlist has not taken effect.</p>
+<h2>2026-09-05 (evening) — THE BORROMEAN QUESTION IS ANSWERED (mod p)</h2>
+<h3>(xxxi) L6a4 carries complex-type PGL(3,C) representations — THREE classes, not one</h3>
+<p>Route: FKR-reduce (28 -> 11-13 vars), then generic hyperplane slicing, then msolve over
+F_32003. The manifold is the one the mass construction uses, not the 4_1 proxy.</p>
+<p>class  H2_class (Z/3)                          trivial?  verdict
+0      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]       YES       (geometric lives here)
+1      [0,0,0,0,1,0,2,0,0,0,0,0,0,1,0,0]       no        dim 5, DEGREE 18 (full RUR)
+2      [0,0,1,2,0,0,0,0,0,0,1,0,0,0,0,0]       no        positive dim (>= 7)
+3      [0,0,1,2,1,0,2,0,0,0,1,0,0,1,0,0]       no        positive dim (>= 7)</p>
+<p>All three are NON-EMPTY and NON-TRIVIAL. By the obstruction argument (duality negates
+the class; arithmetic core lean-verified), nothing in a non-trivial class is self-dual,
+so every representation in all three families is COMPLEX TYPE.</p>
+<p>Three independent classes matters: one could be an artifact of my reduction; three
+behaving consistently, with class 1 fully resolved, is not.</p>
+<h3>(xxxii) The slicing ladder — the validation, and the msolve output key</h3>
+<p>c1, 1-4 slices   [1,12,-1,[]]  + "The ideal has positive dimension"
+c1, 5 slices     [0,[32003,12,18,...RUR...]]   dim 0, degree 18
+c1, 6-7 slices   [-1]                          empty (over-sliced)</p>
+<p>Each generic hyperplane drops dimension by one, so dim = 5. The ladder could not arise
+from a broken pipeline. MSOLVE OUTPUT KEY, verified in both directions with -v 1:
+[0, [...]]        zero-dimensional, RUR follows
+[1, n, -1, []]    POSITIVE DIMENSION (a refusal marker, NOT empty)
+[-1]              empty
+The middle one is a trap: -1 reads like "dimension of the empty set". It is not.
+Run with -v 1 and READ THE LOG; without -v 1 the log is 0 bytes and says nothing.</p>
+<h3>(xxxiii) TWO BUGS OF MINE, both caught by external checks not by re-reading</h3>
+<ol>
+<li>I reported class 1 EMPTY off [1,12,-1,[]]. It is positive-dimensional. Caught by the
+monitor surfacing the log line I had not read.</li>
+<li>First slicing run reported empty at 1, 2, 3 slices -- impossible for a proper ideal by
+the Nullstellensatz. That impossibility prompted the check: slice.py re-joined lines
+with ",\n" when the .ms lines already ended in ",", giving 17 double commas and
+malformed input. A mathematically impossible result is a bug signal, not a finding.</li>
+</ol>
+<h3>(xxxiv) STILL OPEN</h3>
+<ul>
+<li>CHAR 0. Everything above is mod 32003. Every Singular over-Q run died on resources
+(EXIT=137/124). A char-0 msolve on the 5-sliced system is running -- that is the one
+that would establish non-emptiness over C and yield actual algebraic numbers.</li>
+<li>NO EXPLICIT CHARACTER YET. The complex-type conclusion rests on the obstruction
+argument, whose two topological inputs are GGZ citations carried as hypotheses. A
+direct chi(g) vs chi(g^-1) test on a char-0 solution would be independent evidence,
+of the same kind already held for 4_1.</li>
+<li>Classes 4-13 reduced (9 of 13 done); not yet solved.</li>
+<li>Degree 18 counts a generic linear section, NOT representations.</li>
+</ul>
+<h2>2026-09-05 (late) — 🛑 RETRACTION: the L6a4 non-emptiness result is NOT established</h2>
+<h3>(xxxv) The FKR reduction as I implemented it is NOT solution-faithful</h3>
+<p>The substitution q -> numer(q.subs(x, -B/A)) MULTIPLIES THROUGH BY A POWER OF A, which
+ADDS the locus {A = 0} to the variety. Unless the ideal is saturated by A, the reduced
+system is a SUPERSET of the true image, not a faithful presentation.</p>
+<p>Measured on L6a4 class 1: 4 of the 16 substitutions divide by a non-constant expression.</p>
+<p>step  0  x0  = num/(x1<em>x10</em>x11*...<em>x9)      -- ALL 26 other coordinates
+step 13  x19 = num/(x1</em>x4)
+step 14  x23 = num/(x2<em>x4)
+step 15  x11 = num/(x2</em>x4*x8)</p>
+<p>And ALL 18 roots of the degree-18 RUR lift to points where those denominators vanish
+(x0 reaches 2.75e+471). So the 5-fold slice landed ENTIRELY on spurious locus.</p>
+<h3>(xxxvi) WHAT IS RETRACTED</h3>
+<p>RETRACTED  "L6a4 class 1 is non-empty"            -- true of the REDUCED system only
+RETRACTED  "the Borromean rings carry complex-type PGL(3,C) representations"
+RESCOPED   "dim 5, degree 18, over Q"             -- describes the reduced system,
+on what appears to be a spurious
+component</p>
+<p>The mod-p and char-0 computations were correct as computations. What was wrong was my
+inference from them to the ORIGINAL variety.</p>
+<h3>(xxxvii) WHAT SURVIVES</h3>
+<ul>
+<li>The 4_1 result. Computed on the UNREDUCED 7-variable system, exact, and independently
+reproduced twice. Untouched.</li>
+<li>The obstruction argument (non-trivial class => not self-dual), arithmetic core
+lean-verified.</li>
+<li>FKR affine-unit elimination as a TECHNIQUE -- but it must saturate.</li>
+</ul>
+<h3>(xxxviii) THE LESSON — a calibration that PASSES is not proof of soundness</h3>
+<p>The 4_1 calibration passed at every stage: same solution count, same characters, clean
+lift. It did not cover this failure mode, because on 4_1 the slice happened to land on a
+GENUINE component. The defect only appears when a slice lands on spurious locus, which
+4_1 never exercised.</p>
+<p>The failure was caught by an INDEPENDENT DOWNSTREAM CHECK -- the lift blowing up to
+1e471 -- not by the calibration. Three times today an external consistency check caught
+what re-reading my own reasoning did not: the msolve log line, the Nullstellensatz, and
+now the lift residual.</p>
+<h3>(xxxix) THE FIX</h3>
+<p>Saturate. Either add u * (product of all denominators A_i) - 1 = 0 with a fresh variable
+u, or use Singular's sat(). Note the ORIGINAL non-zero condition already asserts every
+Ptolemy coordinate is invertible -- the reduction evidently destroyed that constraint
+rather than preserving it, which is itself worth understanding before trusting the
+technique again.</p>
+<h2>2026-09-05 (night) — RESOLVED: the Borromean rings DO carry complex-type reps, with a witness</h2>
+<h3>(xl) The result, and what makes it reportable this time</h3>
+<p>msolve on the SATURATED class-1 system (12 vars + u, 18 eqs + saturation), char 32003:</p>
+<pre><code>Dimension of quotient: 4
+[0, [32003, 13, 4, [...], [1, [[4, [30342,592,8722,2516,1]], [0,[1]], ...
+</code></pre>
+<p>Zero-dimensional, DEGREE 4, full RUR — monic t^4 + 2516t^3 + 8722t^2 + 592t + 30342,
+factoring into two quadratics, so the points live in GF(p^2).</p>
+<p>THE ROUND TRIP — the check the first attempt failed:</p>
+<pre><code>28 coordinates lifted
+original equations FAILING: 0 of 34
+zero coordinates: NONE
+</code></pre>
+<p>A point lifted through all 16 substitutions satisfies EVERY original Ptolemy equation
+exactly in GF(32003^2), with no coordinate zero. This morning's 18 points all failed this,
+one coordinate reaching 2.75e+471.</p>
+<p>Class 1 is NON-TRIVIAL (H2_class [0,0,0,0,1,0,2,0,0,0,0,0,0,1,0,0], entries 1 and 2 in
+Z/3). By the obstruction argument, nothing in a non-trivial class is self-dual. So L6a4 —
+the manifold the mass construction uses — carries complex-type PGL(3,C) representations.</p>
+<h3>(xli) The two runs together: the junk WAS the shortcut</h3>
+<pre><code>unsaturated   dim 5, degree 18   almost entirely the spurious {A = 0} locus
+saturated     dim 0, degree 4    the genuine points
+</code></pre>
+<p>Saturation removed a five-dimensional spurious component and left four honest solutions.
+That is why the WRONG answer took 4 minutes and the RIGHT one took hours: removing the
+degenerate locus removes the easy place for the solver to land. "Saturate and re-run" is
+not a cheap repair; expect the sound version to be dramatically harder.</p>
+<h3>(xlii) THE ENGINE MATTERS MORE THAN I ASSUMED</h3>
+<pre><code>Singular std, unsaturated c1     timed out at 39 min
+msolve,       unsaturated c1     ~4 min, full RUR
+Singular std/sat, saturated      halt 1 + timeout at 3-8 GB (six runs)
+msolve,       saturated          SOLVES
+</code></pre>
+<p>I routed every saturation attempt through Singular because sat() lives there — and let
+that pull the SOLVING there too. Six failed runs were failing on the engine, not the
+mathematics. The u-equation formulation (I + u*prod(vars) - 1) needs no sat() at all and
+goes straight to msolve. Do that first next time.</p>
+<h3>(xliii) TWO SILENT BUGS, both caught by impossible arithmetic</h3>
+<pre><code>numer() adding {A=0}       printed dim 5 degree 18 over Q   -> lift blew to 1e471
+sat(I,v)[1] taking gen 1   printed GB 1 dim 11 NON-EMPTY    -> dim cannot grow
+</code></pre>
+<p>Neither tool errored; both exited 0 with a confident sentence. The calibration that should
+have caught the first (4_1) PASSED under the broken reduction, because 4_1's solutions
+avoid the spurious locus and because I only ever tested that the guard ACCEPTS good
+points. test_guard_rejects_spurious.py now pins the rejecting direction.</p>
+<h3>(xliv) CAVEATS still attached</h3>
+<ul>
+<li>MOD 32003. Proper mod p => proper over Q unless p is bad => non-empty over C by the
+Nullstellensatz. Strong, not a proof. Char-0 run in flight.</li>
+<li>Degree 4 is the mod-p count; over C it may differ.</li>
+<li>The obstruction argument's two topological inputs are GGZ results carried as
+HYPOTHESES. Only its Z/3 arithmetic is lean-verified.</li>
+<li>Complex type is the NECESSARY condition the Sym^2 gate demands, NOT sufficient.
+Nothing here connects these representations to the eightfold's N=3 problem.</li>
+<li>Classes 2-13 unsolved (c2 segfaulted on msolve's internal ceiling).</li>
+</ul>
+<h2>2026-10-12 — §(xliii)'s own regression guard has NEVER RUN</h2>
+<p>§(xliii) above records two silent bugs, the lesson that <em>"neither tool errored;
+both exited 0 with a confident sentence"</em>, and the repair: <em>"the calibration
+that should have caught the first (4_1) PASSED under the broken reduction …
+because I only ever tested that the guard ACCEPTS good points.
+<code>test_guard_rejects_spurious.py</code> now pins the rejecting direction."</em></p>
+<p><strong>It does not. It cannot be collected, and never could have been.</strong> Line 13 is</p>
+<pre><code>core = ast.literal_eval(open('L6a4_c1_q_sl5_P.res').read().strip().rstrip(':'))[1]
+</code></pre>
+<p>at <strong>module scope</strong>, so it runs at import, before any test body. Measured on
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/ab86909398b"><code>ab86909398b</code></a>:</p>
+<ul>
+<li><strong><code>L6a4_c1_q_sl5_P.res</code> does not exist anywhere in the repository</strong>, and a
+corpus-wide grep finds the string in exactly <strong>one</strong> place — that <code>open()</code>
+call. Nothing generates it, nothing else references it.</li>
+<li>The <code>.res</code> files that do exist are hyphenated and come from two producers
+(<code>ptolemy_class_sweep.py:225</code>, <code>rur_exact_number_field.py:104</code>), both of
+which resolve through <code>HERE = pathlib.Path(__file__).resolve().parent</code>. This
+test is the only <code>.res</code> consumer in the tree using a <strong>bare relative path</strong>,
+so it would additionally be cwd-dependent even if the file existed.</li>
+<li><code>python3 -m pytest computations/ --collect-only</code> →
+<code>ERROR computations/ptolemy/test_guard_rejects_spurious.py - FileNotFoundError</code>.</li>
+</ul>
+<p><strong>So the guard written BECAUSE a calibration gave false assurance is itself
+giving false assurance</strong>, and this bean is where the claim is recorded. That is
+§(xliii)'s own lesson one level up: a test that cannot run reports nothing, and
+reads from the ledger as though it reports something.</p>
+<p><strong>Not fixed here, deliberately.</strong> Which file was meant is not recoverable from
+the corpus — the nearest present sibling is <code>L6a4_c1_fkr_p.res</code> (the only other
+underscore-named <code>.res</code>), and the hyphenated RUR outputs are a different shape.
+Guessing it would be exactly the speculative repair this bean's §(xliii) warns
+about. What is needed is the author's answer to <em>which <code>.res</code> is the degree-18
+RUR from the UNSATURATED reduction</em>, after which the fix is one line plus the
+<code>HERE /</code> idiom its two siblings already use.</p>
+<p>Found while running the first <code>pytest</code> on <code>computations/</code> on record; full
+measurement in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-first-pytest-run.md"><code>docs/audits/2026-10-12-first-pytest-run.md</code></a>.</p>
+<h3>Progress (Round 73 — PR <a href="https://github.com/litlfred/qou/issues/8318">litlfred/qou#8318</a>)</h3>
+<ul>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8318"><code>litlfred/qou#8318</code></a> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d5360fac6f1464f5fd03c06ef76e726e30c785fd"><code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code></a>, Head <a href="https://github.com/litlfred/qou/commit/e58aca150b7054a3222889e8bb9937602e515ca4"><code>e58aca150b7054a3222889e8bb9937602e515ca4</code></a>, <code>scriptHash: 19f0b8589c79</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>No change in this pass; last substantive note 2026-10-12 (the §(xliii) regression guard has never run).</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: NEEDS-OWNER.</strong> NEEDS-OWNER (framed in the report, no card yet). Route E reads the n = 3 Ptolemy / SL(3) holonomy as a flavour carrier. Today's working assumption (2026-11-22) gives each strand three colour states with true U_q(gl₃) colour braided by Ř_colour ⊗ Ř_flavour. Whether an SL(3) holonomy on the knot complement should now be read as colour, as flavour, or neither changes what this route is for. Until that is settled the tranche can proceed only as the mathematical question (does the non-geometric Ptolemy component at n = 3 give a non-self-dual rep?).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

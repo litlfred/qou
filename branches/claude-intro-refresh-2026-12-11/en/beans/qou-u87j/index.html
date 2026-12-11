@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref (qou-u87j)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u87j",
+  "dcterms:title": "46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T07:55:37Z",
+  "dcterms:modified": "2026-11-29T10:26:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"
+  },
+  "dcterms:description": "## Measured 2026-08-23, branch `claude/n1dj-volume-iso-reading-2026-08-22`\n\n> **Every count in this section is superseded.** Read §Final figures at the\n> bottom, not this one: on `main` it is 147 / 101 / **46** / 39, and on the\n> `qou-n1dj` branch 148 / 103 / **45** / 38. The middle §Correction section is\n> also one revision behind. The filename still carries the old `43-` slug\n> because a beans title change does not rename the file; resolve this bean by\n> `ls .beans/ | grep u87j`, never by slugifying the title.\n\nFound while doing `qou-n1dj` item 3, where **one** instance of this appeared:\n`quantum-observable-universes/quantum-observable-universe.lean` turned out to be\na second definition of `QuantumObservableUniverse`, not a stub importing the\nlibrary one — and its field set had drifted, carrying a `volumeForm_epi` the\nlibrary never had. That looked like a one-off. It is not.\n\n### The population\n\nOver `folio/quantum-observable-universe/**/*.lean`, comparing every\n`structure`/`class` declared in a co-located sibling against a library\ndeclaration of the **same name under the same namespace**:\n\n| | count |\n|---|---|\n| same-namespace duplicate definitions (sibling mirrors library) | **167** |\n| field lists identical — faithful mirrors | 117 |\n| field lists **drifted** | **50** |\n| distinct sibling *files* carrying at least one drifted mirror | **43** |\n| of those, files that are a content-block sibling (`<stem>.ts` exists) | **43 — all of them** |\n\nThe last row is the finding. A co-located `<block>.lean` wins **candidate 1** of\n`lean.ref` resolution in `walkBlocks`, unconditionally and before the Lake-tree\ncandidates. So for all 43, the block's checkers audit the drifted copy and never\nlook at the declaration `lake build` actually compiles.\n\n### Mirroring is deliberate; drift is not\n\n`su2-emergence.lean` states the reason in its own docstring: *\"content-sibling\n`.lean` files compile standalone and cannot import one another\"*, so a sibling\nthat needs a library type restates it. 117 of the 167 do that faithfully. This\nbean is about the 50 that no longer do.\n\n### It is not cosmetic — worked example\n\n`QOU.CRManifoldData`, library `lean/QOU/QuantumObservableUniverse/CRRealisation.lean`\nvs siblings `c-quantum-observable-universe.lean` and `c-quantum-universe.lean`:\n\n- **library only:** `n_pos : 0 < n`\n- **sibling only:** `contact_nondeg : ∃ p, contactForm p ≠ 0`,\n  `reeb_preserves_contact : ∀ p, contactForm (reebField p) = contactForm p`\n\nEach side carries an anti-vacuity condition the other lacks. The library's\nversion admits a contact form that is identically zero; the sibling's admits\n`n = 0`. Whichever one a reader or a checker happens to reach, it is not the\none the other half of the corpus is talking about.\n\nHand-verified against both files — this is not a parser artifact.\n\n### Method and its limits\n\nRegex scan (`structure|class` head, then indented `field :` lines until\ndedent), namespace tracked via `namespace`/`end`. Limits, stated so the number\nis not over-read:\n\n- Fields whose type spans lines before the `:` are missed; a `where`-clause\n  default on its own line is not counted as a field.\n- Name+namespace collision is treated as \"same declaration\". Two genuinely\n  unrelated declarations that happen to share a fully-qualified name would be\n  counted as drift — but that is itself a defect worth the same bean.\n- **117/167 identical is the control.** A parser that mis-read fields at random\n  would not produce a 70 % exact-match rate, so the 50 are drift rather than\n  noise.\n\n### Notable entries\n\n`quantum-universes/quantum-universe.lean` (`def:quantum-universe`),\n`c-quantum-observable-universe.lean`, `c-quantum-universe.lean`,\n`lifting-and-descent/motivic-galois-character.lean` (the class `qou-s0ip` is\nabout), `spin-labels.lean`, `substrate-parameter.lean`,\n`quantum-observable-universes/quantum-gauge-group.lean`.\n\nA **44th** existed on `main`: `quantum-observable-universes/quantum-observable-universe.lean`,\nresynced by the `qou-n1dj` branch. Re-measure against `main` if that PR has not\nlanded.\n\n### Relation to neighbouring beans\n\n- **`cscb`** (epic, content-sibling compile breakage) and **`qou-lsib`** are\n  about siblings that *do not compile*. These 43 compile fine. Different defect:\n  a file can be green and still be the wrong definition.\n- **`qou-cu0a`** / **`qou-2u26`** are about `lean.ref`s that resolve to the wrong\n  place or nowhere. This is the inverse: the ref resolves *successfully*, to a\n  file that disagrees with the library.\n\n### Options, for an owner call\n\n1. **Gate it.** A checker comparing each sibling mirror's field set against the\n   same-named library declaration, erroring on drift. Cheapest durable fix, and\n   it is the only one that stops the 117 faithful mirrors from becoming the next\n   50. Belongs in folio-assistant next to `check-wall-side`.\n2. **Reorder `lean.ref` resolution** so the Lake tree wins over a co-located\n   sibling when both exist. Removes the masking outright, but changes resolution\n   for every block in the corpus and would need its own measurement first.\n3. **Resync the 50 by hand.** Fixes today and not tomorrow.\n4. **Stop mirroring** — give siblings a way to import library modules. Addresses\n   the root cause; much the largest change.\n\nOptions 1 and 2 are complementary, not alternatives. Not started.\n\n## Correction 2026-08-23 — the figures above are from an ad-hoc scan; use the checker's\n\nThe counts in the previous section (167 / 117 / 50 / 43) came from a throwaway\nscript written to test whether the `QuantumObservableUniverse` case was isolated.\nIt answered that question and should not be quoted further. There is now a real\nchecker — **folio-assistant `scripts/check-mirror-drift.ts`** — and its numbers\nsupersede them:\n\n| | ad-hoc scan | `check-mirror-drift.ts` |\n|---|---|---|\n| declarations, Lake trees / block siblings | — | 1214 / 841 |\n| same-FQN pairs | 167 | **148** |\n| identical (faithful mirrors) | 117 | **102** |\n| **drifted** | 50 | **46** |\n| distinct sibling files carrying drift | 43 | **39** |\n| drifted pairs that mask a block's `lean.ref` | 43 (= all) | **46 (= all)** |\n| duplicate FQNs inside the Lake tree | not measured | **0** |\n\nFour mistakes the ad-hoc scan made, each now a test case in\n`scripts/tests/check-mirror-drift.test.ts`:\n\n1. **Named sections.** `section Foo … end Foo` is indistinguishable from a\n   namespace at the regex level. The old scan only popped on `end <name>` and\n   kept one stack for namespaces alone, so every declaration after the first\n   named section got the wrong namespace — inventing collisions and hiding real\n   ones. An anonymous `section` did the same damage through a bare `end`. The\n   checker keeps namespaces and sections on one stack and pops whichever is on\n   top.\n2. **Docstrings and comments.** The old scan read `field :` lines inside `/-- … -/`\n   as fields. The checker tracks docstring state.\n3. **`extends`.** Not parsed before, so a pair differing only in whether it\n   inherits or inlines a parent looked like field drift; a clause wrapped onto\n   its own line was dropped entirely. Now compared separately and reported as\n   `extends differs` (1 case).\n4. **A lowercase-only field pattern.** `M : Type*`, `C : Type u` and\n   `Target : Place → Type*` are all real fields here, and both scans dropped\n   them at first — so a pair differing *only* in such a field read as\n   \"identical\". This one moved the count **up**, 45 → 46, and it is the reason\n   the first run of the checker was still slightly wrong.\n\nThree of those four surfaced only because the tests were written; the checker's\nfirst run reported 45 / 103 / 38. Numbers from a parser nobody tested are worth\nabout what the ad-hoc scan's were.\n\n**What does not change** is the finding. `46 / 46` of the drifted pairs sit in a\nfile that is a content-block sibling, so every one of them masks a `lean.ref`.\nThe faithful-mirror rate is 69 %, essentially unchanged, and that ratio remains\nthe parser's control. The `QOU.CRManifoldData` example is reproduced verbatim by the checker,\nincluding both anti-vacuity fields.\n\n**Reproduce:** `bun run <folio-assistant>/scripts/check-mirror-drift.ts --package qou`\nfrom the qou repo root. `--tsv` for one row per pair, `--json` for the totals.\n\n### Option 1 is now built, not proposed\n\n`check-mirror-drift.ts` exists on folio-assistant branch\n`claude/gracious-dijkstra-0ijp2l`. It exits 0 by default — a gate that fails CI\non a 46-item backlog only teaches people to pass `--warn-only`. Wire it as\n`--baseline 46` so it fires on *growth*, which is what keeps the 102 faithful\nmirrors from becoming the next 46. `--max 0` is the end state once the backlog\nis drained.\n\nVerified: exit 2 over `--max`, exit 3 over `--baseline`, 0 with `--warn-only`,\n64 on an unknown package, and 0 with an all-zero report when run from the\nplatform repo with no content injected. `eslint` clean.\n\nOptions 2–4 are untouched.\n\n## Final figures 2026-08-23 — measured on `origin/main`, in a worktree\n\nAn eighth parser bug turned up while checking the baseline, and it is the one\nthat matters most for reading this bean: `EXTENDS` split its clause on commas\n**before** stripping `.{u, v}`, so `extends B.{u, v} R` became the two entries\n`B.{u` and `v} R` and compared unequal against a plain `extends B R`. Every\nmirror that spells its universes explicitly was reported as drift.\n\nThat is a false positive, and it had swallowed a real result: it hid the fact\nthat the `qou-n1dj` branch actually *fixes* one of these. Corrected numbers,\neach measured by running the checker against the tree named:\n\n| | `origin/main` | `claude/n1dj-volume-iso-reading-2026-08-22` |\n|---|---|---|\n| same-FQN pairs | 147 | 148 |\n| identical (faithful mirrors) | 101 | 103 |\n| **drifted** | **46** | **45** |\n| distinct files | 39 | 38 |\n| drifted pairs masking a `lean.ref` | 46 (= all) | 45 (= all) |\n\n`QOU.QuantumObservableUniverse` is the difference. On `main` the sibling carries\na `volumeForm_epi` field the library never had; the `qou-n1dj` branch resyncs\nit, and with universes normalised the pair is now genuinely identical rather\nthan \"identical except `.{u, v}`\". So the earlier note in §Notable entries about\n\"a 44th on main\" was right in substance and wrong in count — it is one of the\n46, not an extra one.\n\nBaseline to use: **46 on `main` today, 45 once #5498 lands.**\n\n### Option 1 is wired, not just built\n\n`.claude/commands/prepare-merge.md` **§4a. Mirror-drift gate (BLOCKING on\ngrowth)** runs it at `--baseline 46`. It sits in `prepare-merge` rather than\n`.github/workflows/` because every workflow in this repo is\n`workflow_dispatch`-only under the 2026-06-30 Actions-billing directive — §4b\nalready says the same thing about the precision gates. Treat the baseline as a\nratchet: lower it as the backlog drains, or the next regressions go unnoticed.\n\nOptions 2–4 remain open, and option 2 (reorder `lean.ref` resolution so the\nLake tree wins) would make most of option 3's hand-resync moot — worth deciding\nbefore anyone spends a day on the 46.\n\n## Option 2 measured 2026-08-23 — and it has to be split in two\n\nOption 2 was written as one thing (\"reorder `lean.ref` resolution so the Lake\ntree wins\"). Measured, it is two, and only one of them is viable.\n\nClassification of every block `walkBlocks` yields under\n`folio/quantum-observable-universe`, with candidates 2–3 resolved through the\n**canonical resolver** (`resolveCanonicalLean`, with a `LakeTreeCache`) rather\nthan a hand-rolled matcher — the `qou-2u26` lesson:\n\n| | blocks |\n|---|---|\n| sibling **and** Lake candidate, resolving to **different** files | **338** |\n| sibling and Lake candidate, same file (reorder is a no-op) | 0 |\n| **sibling only** — no Lake candidate at all | **569** |\n| Lake only, no sibling (unaffected either way) | 353 |\n| neither | 2226 |\n| total walked | 3486 |\n\n- **2a — reorder, sibling demoted to last resort.** The 338 start being audited\n  against the library declaration instead of the sibling; the 569 keep\n  resolving, because the sibling is still in the chain. Viable.\n- **2b — drop candidate 1 outright.** The same 338 move, *and* **569 blocks go\n  unresolved**. Not viable, and worth stating plainly because \"the Lake tree\n  wins\" reads like 2b.\n\n**338 is the review surface, not 46.** The drift checker only compares\n`structure`/`class` declarations that appear on both sides under the same\nfully-qualified name; 46 of those disagree. The other ~292 of the 338 change\nwhich file is audited without a *known* disagreement — and \"no known\ndisagreement\" here means \"no same-FQN structure pair was found\", which is not\nthe same as \"the two files agree\". Several of the 338 point at a Lake file that\nis plainly not a mirror at all: `def:so3-generators`, `def:su2-basis` and\n`prf:knot-eigenbasis-complete` all resolve to `lean/QOU/PathIntegrals.lean`, a\nlarge multi-declaration module, via the basename/decl-name fallback.\n\nSo 2a is not a free win either: it would repoint 338 blocks' audits at files\nnobody has checked are the right target. It fixes the masking and inherits a\ndifferent question.\n\n**Do not read 2226 as a backlog.** `walkBlocks` yields every block kind, and\nprose, remarks, tables and algorithms are not expected to carry Lean. That row\nis \"has no Lean on either route\", not \"is missing Lean it owes\".\n\nReproduce: `scripts/` has no home for this yet — the measurement script is\n`measure-option2.ts` in the session scratchpad. If option 2 goes anywhere it\nshould be re-run and committed alongside the change.\n\n### One documentation bug found on the way\n\n`BlockPaths.root` in `content/pipeline/qa-utils.ts` is documented as\n*\"Root name shared by all sibling files (e.g. `carbon-valence`)\"*. The value is\nthe **full path stem** — `/abs/path/to/carbon-valence`. Joining it onto\n`dirname(b.ts)`, as the docstring invites, doubles the path and matches nothing:\nthe first run of this measurement reported **0 siblings across 3486 blocks** and\nlooked plausible enough to nearly publish. Worth a one-line docstring fix in\nfolio-assistant.\n\n## Option 2a graded 2026-08-23 — **the evidence does not support it. Recommendation withdrawn.**\n\nI wrote above that 2a was \"viable\" and said in session that it was the one I'd\ntake. Grading the 338 says otherwise, and I am withdrawing that.\n\nTwo independent gradings of the 338 blocks whose audited file 2a would change:\n\n**Which candidate produced the Lake target.** Candidate 2 is the direct module\npath spelled in `lean.ref` — an author's deliberate pointer. Candidate 3 is the\nbasename / decl-name fallback the resolver reaches for when that module path\ndoes not exist — a guess.\n\n**The label test.** Does the file carry the block's `\\label{…}` in a docstring?\nThis is the test that found four broken refs earlier in this batch when no\nname-based index could. Presence is strong evidence; absence is weak, because\nplenty of library files carry no labels at all.\n\n| | both | lake-only | sib-only | neither | total |\n|---|---|---|---|---|---|\n| **cand 2** — deliberate module path | 2 | **4** | **4** | 24 | **34** |\n| **cand 3** — basename guess | 33 | 24 | 44 | 203 | **304** |\n| total | 35 | **28** | **48** | 227 | 338 |\n\nThree things follow, and they point the same way:\n\n1. **304 of 338 are candidate-3 guesses.** 2a would repoint nine out of ten of\n   these audits at a file the resolver picked by basename, not at a target\n   anyone chose.\n2. **Where the label test speaks at all, it favours the sibling: 48 to 28.**\n   Those 48 are blocks whose `\\label` appears *only* in the sibling — 2a would\n   move the audit off the one file demonstrably about that block.\n3. **Even the strongest subset is a tie.** Among the 34 deliberate candidate-2\n   refs, lake-only and sib-only are **4 and 4**, with 24 silent. There is no\n   subgroup here where the evidence favours the Lake target — not even the one\n   built out of the author's own pointers.\n\n`cand3 / neither` alone is **203 blocks, 60 % of the population**: a guessed\ntarget, and no label anywhere to adjudicate it.\n\n### So what should happen\n\n**Not a resolution reorder, in any global form.** The masking is real — 46\ndrifted pairs, all masking a `lean.ref` — but reordering treats 338 blocks to\nfix 46, and on the only available evidence it would regress more of them than it\nimproves.\n\n- **Option 1 (the gate) is the right primary fix** and is done: `prepare-merge`\n  §4a, `--baseline 46`. It stops the population growing without touching\n  resolution at all.\n- **Option 3 (resync the 46) is now the natural follow-up**, not the fallback it\n  was written as. It is bounded, it is exactly the defect, and it needs no\n  decision about resolution order.\n- **Option 4 (stop mirroring)** remains the root-cause fix and remains the\n  largest.\n\nThe `cand3 / neither` 203 are worth their own look — a block whose `lean.ref`\nresolves only by basename guess, to a file carrying nobody's label, is a\ndifferent defect from drift and is adjacent to `qou-2u26` / `qou-cu0a`. Not\nopened as a bean here; measured and recorded so whoever wants it has the number.\n\nScripts: `measure-option2.ts` and `sample-338.ts` in the session scratchpad.\nBoth use the canonical resolver; re-run before quoting.\n\n## Option 3 characterised 2026-08-23 — **there is no clerical subset. Do not batch this.**\n\nOption 3 reads as the boring one: copy the right field set across, 46 times.\nStarted it, on the `quantum-observable-universes/` seven where this session\nalready had context, and stopped after two. It is not clerical, and the reason\ngeneralises.\n\n### Direction of drift is not readable from the field diff\n\nClassifying the 45 pairs on this branch by which side has fields the other lacks:\n\n| | pairs |\n|---|---|\n| **both** sides have fields the other lacks | **28** |\n| library-only fields — *looks* like the sibling is behind | 12 |\n| sibling-only fields — *looks* like the library is behind | 4 |\n| order / rename only | 1 |\n\nThe 12 look like the clerical bucket. **They are not**, and\n`QOU.SubstrateParameter` — two of them — shows why.\n\n### Worked case: `QOU.SubstrateParameter`, where the library is the stale side\n\n| | fields |\n|---|---|\n| library `lean/QOU/QuantumObservableUniverse/SubstrateParameter.lean:23` | `field : M → ℝ`, `field_pos`, `field_ge_one`, `not_root_of_unity` |\n| siblings `substrate-parameter.lean:72`, `quantum-gauge-group.lean:44` | `field : M → R_q` |\n\nThe field diff says \"library-only: `field_pos field_ge_one not_root_of_unity`\",\ni.e. sibling behind, add three fields. **The opposite is true.** The sibling's\nown docstring:\n\n> the archimedean properties (`q(p) > 0`, `q(p) ≥ 1`, not a root of unity) live\n> on `ArchimedeanSubstrateField` below, **after the substrate→archimedean wall\n> (AGENTS.md §7c)**.\n\nThe siblings have been migrated to the two-layer §7c shape — categorical\n`SubstrateParameter` over the un-ordered `R_q`, archimedean properties on a\nseparate `ArchimedeanSubstrateField`. The library never was. And the **block is\nthe authority**: `substrate-parameter.md` defines\n`q ∈ End(𝟙)` — categorical, no ordering, no `q ≥ 1`. The siblings match the\nblock; the library does not.\n\nSo \"resync the sibling to the library\" here would **undo a §7c migration**.\n\nNote the checkers do not catch it: `check-wall-side` and `check-base-ring` both\n**PASS** on the library file, because it is *wholly* archimedean rather than\nmixed. Passing the wall gate means \"not mixed\", not \"on the right side of the\nwall\".\n\n### What doing it properly costs\n\nThe same split as `MassIdentity` → `ArchimedeanMassIdentity` (PR #5458), on a\nmuch bigger object: **22 library files mention `SubstrateParameter`, with 85\nfield-access sites**, and it is the carrier of `q₀` — every mass number in the\ncorpus is downstream. Not started. It wants its own bean, its own branch, and a\nnumerical no-change check.\n\n### Consequence for planning\n\n- **No batch pass.** Every one of the 45 needs a judgement about which side is\n  right, and the field-set diff does not supply it. The block's `.md` does, and\n  reading it is the per-case work.\n- **The 12 \"library-only\" are the trap, not the quick win** — that is precisely\n  the bucket the `SubstrateParameter` pair sits in.\n- **Sequence it as: block prose → decide the correct shape → fix whichever side\n  is wrong.** Sometimes that is the library, and then it is not a resync at all.\n- Option 1's gate stands regardless, and is the reason none of this is urgent:\n  the population cannot grow while the baseline holds.\n\n## New axis 2026-08-23 — §7c regime, and 7 pairs the field comparison called faithful\n\n`check-mirror-drift.ts` now also compares which **side of the §7c wall** each\ncopy sits on, judged by the corpus's own `ARCHIMEDEAN_TYPE_RE` applied to field\n*types*. Two mirrors can agree on every field **name** and still be on opposite\nsides. Before this, the checker scored those as faithful mirrors.\n\nOn `main`: 147 pairs, **94** faithful (was 101), **46** drifted, plus\n\n| | count |\n|---|---|\n| **`regime`-only** — same fields, opposite sides of the wall | **7** across 5 files |\n| drifted pairs that **also** cross the wall | **10** |\n| **total pairs with a §7c disagreement** | **17** |\n\nCounted on its own axis, not folded into `drifted`, so the `--baseline 46` gate\nin `prepare-merge` §4a is unchanged and a §7c figure will not move when someone\ndrains the drift backlog.\n\n### The 7 that were invisible\n\n| declaration | sibling | library | direction |\n|---|---|---|---|\n| `QOU.ArchimedeanObservation` | `quantum-observable-universes/observation.lean:74` | `…/GaugeTheory.lean:250` | lib archimedean |\n| `QOU.QReebFlow` | `…/q-torsion-leaf.lean:55` | `…/Particles.lean:93` | lib archimedean |\n| `QOU.QReebFlow` | `…/q-reeb-flow.lean:44` | `…/Particles.lean:93` | lib archimedean |\n| `QOU.QTorsionLeaf` | `…/q-torsion-leaf.lean:65` | `…/Particles.lean:102` | lib archimedean |\n| `QOU.ReebDecomposition` | `models-of-qous/reeb-decomposition.lean:46` | `…/Particles.lean:18` | lib archimedean |\n| `QOU.BraidKnot.GBResidueSpectralSum` | `mass-theory/gb-residue-spectral-sum.lean:74` | `…/GBResidueSpectralSum.lean:67` | **sib** archimedean |\n| `QOU.BraidKnot.RootOfUnity` | `mass-theory/gb-residue-spectral-sum.lean:49` | `…/GBResidueSpectralSum.lean:52` | **sib** archimedean |\n\n**Five have the library on the archimedean side and the sibling algebraic** —\nthe `qou-6ome` shape, where the §7c migration reached the siblings and not the\nlibrary. Two go the other way. Direction is per-case; do not assume.\n\n### The 10 drifted pairs that also cross the wall\n\n`QOU.BraidsKnots.FibreFunctor`, `QOU.CRManifoldData` ×2, `QOU.CategoricalMobiusEnergy`,\n`QOU.CategoricalQExtDeriv`, `QOU.ClassicalMobiusEnergy`, `QOU.KnotEmbedding`,\n`QOU.SubstrateParameter` ×2, `QOU.Torsion.VacuumState`.\n\nFor these a field resync is not the fix, and the checker now says so in the\nfinding: *\"a field resync will not fix this, a wall split will.\"* That is the\ntrap from §Option 3, made machine-visible.\n\n### The good news: 17 pairs, ~9 library files\n\nThey cluster hard:\n\n| library file | pairs |\n|---|---|\n| `QuantumObservableUniverse/Particles.lean` | 4 |\n| `MobiusEnergy.lean` | 3 |\n| `QuantumObservableUniverse/SubstrateParameter.lean` | 2 (`qou-6ome`) |\n| `QuantumObservableUniverse/CRRealisation.lean` | 2 |\n| `BraidKnot/GBResidueSpectralSum.lean` | 2 |\n| `GaugeTheory.lean`, `MotivesArchimedean.lean`, `Instanton.lean`, `Torsion/BraneTower.lean` | 1 each |\n\nSo the §7c backlog is a **file-sized** job, not a pair-sized one — and\n`Particles.lean` alone accounts for four. `SubstrateParameter.lean` is the one\nwith 22 downstream files behind it; the others are much smaller and are the\nsensible place to learn the pattern before touching q₀.\n\n### Why this axis had to be added rather than assumed covered\n\n`check-wall-side` and `check-base-ring` **PASS** on every one of these files.\nThey fire on a file that *mixes* regimes; a declaration wholly on the wrong side\nis not mixed. Passing the wall gate means \"not mixed\", not \"on the right side of\nthe wall\". Recorded at length on `qou-6ome`.\n\n## Drain begun 2026-08-23 — 6 pairs closed, and each needed a different verdict\n\nSix of the §7c pairs are fixed on `claude/n1dj-volume-iso-reading-2026-08-22`.\nEvery one was decided by reading the **block's `.md`**, and no two were decided\nthe same way — which is the §Option 3 finding demonstrated rather than argued.\n\n| # | pairs | verdict | the tell |\n|---|---|---|---|\n| `QReebFlow` ×2, `QTorsionLeaf` | 3 | **library right**, sibling over-generalised into `R_q` | the sibling's `flow_invariant` docstring said `t ∈ ℝ` while its binder said `t : R_q`; another docstring recorded the divergence with the library outright and left it standing |\n| Möbius energy (`KnotEmbedding`, `ClassicalMobiusEnergy`, `CategoricalMobiusEnergy`) | 3 drifted+crossing | **library right**, and the migration had *deleted content* | four conditions commented out as \"(archimedean; not meaningful over `R_q`)\" — including Freedman–He–Wang non-negativity, which the structure cites |\n| `CRManifoldData` ×3 | 3 | **neither** — union of both | library had `n_pos`; siblings had `contact_nondeg`, `reeb_preserves_contact`, `C(M, M)` |\n\nRunning totals, `main` → this branch:\n\n| | main | branch |\n|---|---|---|\n| drifted | 46 | **42** |\n| across files | 39 | 36 |\n| drifted **and** crossing the wall | 10 | **5** |\n| §7c regime-only | 7 | **4** |\n| faithful mirrors | 94 | 102 |\n\n### The sharpest single piece of evidence\n\n`c-quantum-universe.lean` carried, commented out:\n\n```lean\n  -- n_pos : 0 < n  -- (archimedean; not meaningful over R_q)\n```\n\n`n` is a **natural number** — the CR dimension. `0 < n` says nothing about `R_q`\nin either direction. A §7c sweep deleted an anti-vacuity condition it had\nmisread, and left a justification that does not apply to the thing it deleted.\nQuote this one when explaining why the migration cannot be trusted file by file.\n\n### Two method notes for whoever continues\n\n- **Strengthening a library declaration surfaces new mirrors.** Adding\n  `contact_nondeg` and `reeb_preserves_contact` to the library made a *third*\n  `CRManifoldData` mirror (`models-of-qous/instanton.lean`) drift, because it\n  had matched the old weaker version. Fixed in the same change. Expect the count\n  to move both ways during a drain; that is the ratchet working, not a\n  regression.\n- **Check for library consumers before strengthening.** `CRManifoldData` was\n  safe — zero field-access sites, and the one apparent construction\n  (`BraneTower.baseLevel`) is a projection. `SubstrateParameter` is not: 22\n  files, 85 sites, and q₀ downstream. See `qou-6ome`.\n\n### What is left\n\n**42 drifted + 4 regime-only.** The remaining §7c cluster is\n`GBResidueSpectralSum.lean` (2, sibling archimedean / library algebraic —\nthe *other* direction), `GaugeTheory.lean` (1), `MotivesArchimedean.lean` (1),\n`Instanton.lean` (1), `BraneTower.lean` (1), and `SubstrateParameter.lean` (2,\n`qou-6ome`, the expensive one). The plain-drift 42 are unclassified beyond the\n§Option 3 breakdown.\n\n## `CategoricalQExtDeriv` — verdict reached, fix blocked\n\nFifth direction, and the second where the **sibling is ahead**:\n\n| | |\n|---|---|\n| library `QuantumObservableUniverse/Instanton.lean:27` | `q : ℝ`, `q_ne_zero : q ≠ 0` |\n| sibling `categorical-q-ext-deriv.lean:49` | `q : R_q`, `qinv : R_q`, `q_mul_qinv : q * qinv = 1` |\n\nThe sibling is right, and argues it in its own docstring:\n\n> `R_q = ℤ[q, q⁻¹]` is a ring, not a field: it has no `Inv` instance, so `q⁻¹`\n> cannot be *written* even though `q` is invertible in it. Carrying the inverse\n> explicitly … is **strictly stronger** than the `q ≠ 0` it replaces — over a\n> ring, invertible is not implied by nonzero.\n\nThe block agrees: `def:categorical-q-ext-deriv` is `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`,\nwhich needs `q⁻¹` to **exist**, not merely `q ≠ 0`. And `def:substrate-parameter`\nputs `q ∈ End(𝟙)`, i.e. `R_q`, not `ℝ`. The sibling has already carried the\nconsequence through `proj_H`, `dq` and `dq_classical`, including replacing\n`inv_one` with a derivation from `q_mul_qinv`.\n\n**Not fixed.** Porting it needs an `R_q` in `Instanton.lean`, and there is no\ncanonical one to import: five library declarations across three namespaces, two\nof which disagree about the ring. Filed as\n[`qou-kfcl`](qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md) —\n38 `def`/`abbrev` FQNs declared in two modules each, verified by compiling\n(`environment already contains 'QOU.q_param'`). This pair is parked there.\n\n### Running tally\n\n| | main | branch |\n|---|---|---|\n| drifted | 46 | **42** |\n| §7c regime-only | 7 | **0** |\n| drifted **and** crossing the wall | 10 | **5** |\n| faithful mirrors | 94 | **106** |\n\nThe 5 remaining crossers: `SubstrateParameter` ×2 (`qou-6ome`),\n`CategoricalQExtDeriv` (blocked on `qou-kfcl`), `BraidsKnots.FibreFunctor`,\n`Torsion.VacuumState`.\n\nTen pairs closed, and the **five** directions seen so far are:\n\n1. library never made a §7c split — `SubstrateParameter`\n2. sibling over-generalised into `R_q` — `QReebFlow`\n3. sibling over-generalised **and deleted content** — Möbius energy\n4. sibling never picked up a generalisation — `GBResidueSpectralSum`\n5. sibling correctly generalised, library never followed — `CategoricalQExtDeriv`\n\nplus one where **neither** side was right and the answer was the union\n(`CRManifoldData`). Six shapes, ten pairs. The field diff predicted the correct\nside in none of them; the block's `.md` decided every one.\n\n## 2026-08-23 — `CategoricalQExtDeriv` closed; both §7c counters reach 0\n\nThe pair this bean parked on `qou-kfcl` is done (`b9e05bde21`).\n`QOU/GroundRingCore.lean` gave the library one canonical `R_q`, so\n`Instanton.lean` could take the sibling's shape: `q : ℝ` + `q_ne_zero` →\n`q qinv : R_q` + `q_mul_qinv : q * qinv = 1`, and all five `[Linear ℝ C]`\nbinders across `Instanton.lean` and `CategoricalDqSquared.lean` →\n`[Linear R_q C]`. Two proofs that reached `q⁻¹ = 1` via `inv_one` now reach\n`qinv = 1` off the relation.\n\nDirection 5 confirmed once more: the **sibling was ahead**, and its docstring\nhad the argument the library lacked — `R_q` is a ring, not a field, so `q⁻¹`\ncannot be *written*; carrying the inverse as data is strictly stronger than\n`q ≠ 0`, because over a ring invertible is not implied by nonzero. The block\nneeds the stronger form, since `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d` requires\n`q⁻¹` to exist.\n\n### Tally, re-measured against **current** `origin/main` (797db0ebf7)\n\nThe earlier table compared against the merge-base. `main` has since moved 1206\ncommits, so both columns are re-measured with the current parser:\n\n| | main @797db0ebf7 | this branch |\n|---|---|---|\n| pairs | 141 | 148 |\n| faithful mirrors | 91 | **111** |\n| drifted | 43 | **37** |\n| drifted **and** crossing the wall | 7 | **0** |\n| §7c regime-only | 7 | **0** |\n| duplicated FQNs | 66 | **56** |\n| un-importable module pairs | 65 | **61** |\n\n`pairs = faithful + regime-only + drifted` holds in both columns (91+7+43=141,\n111+0+37=148). Note the two 7s on main are **different sets**: `regimeOnly` is\nsame-fields-opposite-wall and is *excluded* from `drifted`, while\n`driftedRegime` is the subset of `drifted` that also crosses. Equal by\ncoincidence, and easy to double-count.\n\n**Both §7c counters are now 0 on this branch.** What remains under this bean is\n37 pairs of plain field drift with no wall component — a different and much\nless urgent problem than the one it was opened for.\n\n## 2026-08-23 — after merging `main` (659 commits)\n\nRe-measured on the merged tree. `main` had been draining the same population\nfrom the other end: it deleted 11 content siblings that shadowed the library,\nso the pair count falls rather than the drift alone.\n\n| | `main` @797db0ebf7 | this branch, pre-merge | merged |\n|---|---|---|---|\n| same-FQN pairs | 141 | 148 | 141 |\n| faithful mirrors | 91 | 111 | 106 |\n| drifted | 43 | 37 | **35** |\n| drifted **and** crossing the §7c wall | 7 | 0 | **0** |\n| §7c regime-only | 7 | 0 | **0** |\n\nBoth §7c counters hold at 0 through the merge. `prepare-merge` §4a baseline\nlowered 37 → 35.\n\nOne of the 11 deletions was ours to adjudicate: `mobius-energy-proof.lean`\nconflicted (we had modified it, `main` deleted it). Accepted the deletion after\nchecking the library rather than trusting the screen — `QOU/MobiusEnergy.lean`\ncarries `unknot_iff`, `energyUnderMobius` and `mobiusInvariant`, none of which\nthe sibling had, and hardcodes `1/4` in `classicalLimit` where the sibling had\na free `classicalLimitCoeff`, which is a weakening rather than a\ngeneralisation. Our §7c fix there — reverting a migration that had deleted four\narchimedean conditions — is subsumed: the library was always `ℝ` on this\nmaterial, so deleting the wrongly-migrated copy removes the defect outright.\n\nWorth recording, because it is the seventh direction-shape and the first that\nresolves by deletion: **sibling wrong, library right, and the sibling should\nnot exist at all.** The previous six all ended with two copies in agreement.\n\n\n## JOINED with qou-kfcl 2026-08-30 — the uncovered cell is bigger than this one\n\n`check-mirror-drift.ts` reads `structure`/`class` heads only (its own\ndocstring says so), so **every `def` and `abbrev` is invisible to it**.\n`lean-duplicate-fqn-audit.py` covers library-vs-library for `def`/`abbrev`.\nNobody covered sibling-vs-library for `def`/`abbrev`.\n\nMeasured with `scripts/lean-name-surface-audit.py` (shares the calibrated\nparser):\n\n| collision | identical | DRIFTED |\n|---|---|---|\n| library ~ library | 0 (was 8, drained) | 7 (was 16) |\n| **library ~ sibling** | 74 | **54** |\n| sibling ~ sibling | 37 | 27 |\n\nLive `check-mirror-drift --package qou` on the same tree: 136 pairs / 103\nidentical / **33 drifted** — so the population this bean tracks is **33**,\nand the uncovered `def`/`abbrev` population is **54**. It also reports\n`duplicatesInLibrary: 0`, which is true for structures and classes and\nwas 26 for defs and abbrevs.\n\nThree of the 54 are not merely drift:\n\n- **`QOU.Archimedean.R_q` is declared in ELEVEN places**, and two siblings\n  (`climax-volume-mass/q-angular-momentum`, `q-energy`) say\n  `abbrev R_q := ℝ` where every other says `LaurentPolynomial ℤ`. One name,\n  two base rings, across the §7c wall.\n- **Two siblings are `:= trivial` stubs shadowing a real library definition**\n  — `signSequenceOfBraid` and `staircasePartition`. The first says so in its\n  own header (\"Sibling stub … the compiled formalisation lives in\n  `QOU/AppendixSurreals/SignSequence.lean`\"), which is exactly what\n  AGENTS.md §0a \"No shadowing stubs (STRICT)\" forbids: the block's `lean.ref`\n  resolves to the stub, not to the five-binder definition Lake compiles.\n- **`T_pp` / `T_nn` / `T_mix`** carry three different formulas across the two\n  library copies and the sibling.\n\nNote the checker lives on unmerged folio-assistant branch\n`claude/gracious-dijkstra-0ijp2l` and is NOT on `main`; running it needs a\nworktree of that branch (one file will not do — it imports\n`ARCHIMEDEAN_TYPE_RE` from `qa-checkers-voice.ts`, which main lacks).\n\n\n## RESOLVED: `R_q` — 11 sites, two rings, now one (2026-08-30)\n\nOwner direction: *\"keep it as a general commutative ring as far as possible.\"*\n\n`QOU.Archimedean.R_q` was declared in **11** places — nine\n`LaurentPolynomial ℤ`, two `ℝ` (`climax-volume-mass/q-angular-momentum`,\n`q-energy`), all in the same namespace. Two further canonical names of that\nnamespace were overloaded the same way in the **same two files**:\n`q_param` (the indeterminate `T 1` vs a numeric `1.1097`) and `hbar_q` (the\nring element `1 - q_inv` vs a function of `q`).\n\n**Resolved by acting on what those two files' own docstrings already\nclaimed** — *\"the underlying combinatorial content stays generic to any\ncommutative ring\"* — and had never acted on:\n\n| layer | contents | ground |\n|---|---|---|\n| generic | the Casimir `[j]_q·[j+1]_q`, the energy total, the rest-energy theorem, `ℏ_q`, both crossing energies | `{R : Type*} [CommRing R]` / `[Field R]`, q-number carried as **data** on the structure |\n| archimedean | the real-exponent bracket (`q ^ n` at real `n` is `Real.rpow`) and the crossing asymmetry (an ordering claim) | `ℝ`, written as `ℝ` |\n\nSo `abbrev R_q := ℝ` and `def q_param := 1.1097` are **gone, not renamed**:\nthe generic layer carries no ground ring at all. Helpers moved into each\nblock's own `QEnergy` / `QAngularMomentum` namespace, which cannot collide\nwith the library's. Both `lean.ref` targets keep their names.\n\n**Measured after:** `R_q` **11 → 9 sites, all one ring**; `q_param` **8 → 6,\nall one meaning**. Verified: three files `lean`-direct exit 0; `#print\naxioms` on all six theorems gives the standard three and **no `sorryAx`**,\nand the generic `qCasimir_zero_of_qNumber_zero` **depends on no axioms at\nall**.\n\nTwo facts the split had been hiding, now stated where they belong: the\ntranslational term needs no non-vanishing side condition on `[n]_q`, because\n`0 / x = 0` in any `DivisionRing`; and `1.1097` is a rounded illustration,\nnot the substrate anchor (live pin `1.1099785827513808`), which\n`def q_param : R_q := 1.1097` read as.\n\n**Residual on this bean:** `hbar_q` still has **three bodies across three\nfiles** — the library's `1 - q_inv : R_q` against `(q - 1) / q : ℝ → ℝ` in\n`observations/eos-borromean-cfl` and\n`predicted-spectra/quantum-dilogarithm-volume`. Same value, different type\nand different form; a smaller version of the same defect.\n\n\n### Correction: `hbar_q` is NOT \"a smaller instance of exactly what `R_q` was\"\n\nI wrote that when recording the `R_q` fix. Measured, it is a different and\nmuch milder defect, and the difference is the part that matters:\n\n| | `R_q` | `hbar_q` |\n|---|---|---|\n| the two bodies denote | **two different rings** (`LaurentPolynomial ℤ`, `ℝ`) | **one quantity** — the library's own docstring reads \"ℏ_q = (q − 1)/q = 1 − q⁻¹\" |\n| both elaborate at a use site? | **yes** — both are types, so a wrong resolution is silent | **no** — the library's takes no argument, the siblings' takes `(q : ℝ)`; misuse is a type error |\n| named by a `.ts` `lean.ref`? | — | **no**; the two blocks ref `eos_borromean_cfl` and `quantum_dilogarithm_volume` |\n| visible together in one compilation? | — | never: siblings cannot be imported |\n\nBoth sibling files (`observations/eos-borromean-cfl`,\n`predicted-spectra/quantum-dilogarithm-volume`) are archimedean throughout\non their own merits — `3 ^ (2/3 : ℝ)` and `Real.log` respectively — so\n`hbar_q (q : ℝ) : ℝ` is the right type there and there is nothing to\ngeneralise.\n\n**Left as-is deliberately**, not overlooked. Renaming two files to move a\ncount would be churn: nothing resolves to the wrong object, and no silent\nfailure is possible. What remains is a readability point — the corpus now\ncarries three spellings of one quantity (`1 - q_inv` in the ground ring,\n`(q - 1) / q` at `ℝ`, and the generic `QEnergy.hbar := 1 - 1 / q` added by\nthe `R_q` fix) — worth a cross-reference if someone is in these files\nanyway, not worth a pass of its own.\n\n\n## 2026-08-30 — PR #6278: the drain's own two regressions, found and fixed\n\nThe def/abbrev half of this bean (#6191 hbarQ consolidation, #6257 the last\nthree collisions) landed **two live breakages on main**, both from checking\nconsumers one level deep and gating on `lean QOU.lean`:\n`Archimedean/MassGapGm.lean` (7 sites) and `BraidKnot/KeystoneMcKayValueMap.lean`\n(19 sites, reached via `open`). Both fixed in #6278, verified against a\n79-module at-risk sweep (2 real, 2 environment gaps, 1 pre-existing timeout,\n74 clean).\n\nThe missing guard is beaned separately as `qou-s63a` — it is not part of this\nbean's scope and should not block it.\n\nAlso fixed in #6278, in the guards this arc produced: the duplicate-FQN\nratchet exited 0 without verifying when `--verify` was absent, and neither\naudit understood `private` (the surface audit was calling a private/public\nsame-name pair a \"hard import error\", which it cannot be). Live instance was\n`QOU.BraidKnot.qIntBal`. Recorded as TRAP 8 in\n`.claude/agent-memory/lean-verifier/verification-harness.md`.\n\n\n## 2026-08-30 — #6278 MERGED (862a98357aa); main verified green\n\nRebase-merged, 5 commits. Verified on the merged `main` with lean-direct:\n`MassGapGm`, `KeystoneMcKayValueMap`, `TransferMatrix`,\n`beta_decay_transfer_matrix` all **exit 0**; duplicate-FQN ratchet 0 proposed /\n0 confirmed; name-surface `L~L` 0/0 with the one private pair reported as\nexcluded. The two live breakages this arc caused are gone from `main`.\n\n**Leftover I introduced, found while verifying the merge:** the `hbar_q` ->\n`hbarQ` rename in #6191 updated `MassGapGm`'s code and ONE docstring line but\nleft FOUR others (28, 35, 56, 65) writing `hbar_q`, one of them in backticks as\nthough it were an identifier. Partial, not absent — which is the harder kind to\nnotice. Fixed on `claude/hbarq-docstring-residue-2026-08-30`.\n\nNote this is a class the guards cannot see: both audits parse `def`/`abbrev`\nheads, so a stale identifier reference inside a docstring is invisible to them\nand to the compiler alike. Not worth a detector; worth knowing that a rename's\nprose half has no gate at all.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 86 Formalization (`litlfred/qou#8463`)\n- Formalized in `QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking` (`folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`8c2d0febf29bb89e22f415f36e99b433db4a6e8c` -> `7db0f2c21353c4c150810bb9822c963b3c0ed80d`, `scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290`).\n- PR: https://github.com/litlfred/qou/pull/8463\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u87j/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-u87j</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T07:55:37Z">2026-08-23 07:55 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:08Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u87j--43-content-block-lean-siblings-redefine-a-library.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u87j--43-content-block-lean-siblings-redefine-a-library.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-u87j</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T07:55:37Z">2026-08-23 07:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:08Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Measured 2026-08-23, branch <code>claude/n1dj-volume-iso-reading-2026-08-22</code></h2>
+<blockquote>
+<p><strong>Every count in this section is superseded.</strong> Read §Final figures at the
+bottom, not this one: on <code>main</code> it is 147 / 101 / <strong>46</strong> / 39, and on the
+<a href="../qou-n1dj/"><code>qou-n1dj</code></a> branch 148 / 103 / <strong>45</strong> / 38. The middle §Correction section is
+also one revision behind. The filename still carries the old <code>43-</code> slug
+because a beans title change does not rename the file; resolve this bean by
+<code>ls .beans/ | grep u87j</code>, never by slugifying the title.</p>
+</blockquote>
+<p>Found while doing <a href="../qou-n1dj/"><code>qou-n1dj</code></a> item 3, where <strong>one</strong> instance of this appeared:
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean"><code>quantum-observable-universes/quantum-observable-universe.lean</code></a> turned out to be
+a second definition of <code>QuantumObservableUniverse</code>, not a stub importing the
+library one — and its field set had drifted, carrying a <code>volumeForm_epi</code> the
+library never had. That looked like a one-off. It is not.</p>
+<h3>The population</h3>
+<p>Over <code>folio/quantum-observable-universe/**/*.lean</code>, comparing every
+<code>structure</code>/<code>class</code> declared in a co-located sibling against a library
+declaration of the <strong>same name under the same namespace</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same-namespace duplicate definitions (sibling mirrors library)</td>
+<td><strong>167</strong></td>
+</tr>
+<tr>
+<td>field lists identical — faithful mirrors</td>
+<td>117</td>
+</tr>
+<tr>
+<td>field lists <strong>drifted</strong></td>
+<td><strong>50</strong></td>
+</tr>
+<tr>
+<td>distinct sibling <em>files</em> carrying at least one drifted mirror</td>
+<td><strong>43</strong></td>
+</tr>
+<tr>
+<td>of those, files that are a content-block sibling (<code>&#x3C;stem>.ts</code> exists)</td>
+<td><strong>43 — all of them</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the finding. A co-located <code>&#x3C;block>.lean</code> wins <strong>candidate 1</strong> of
+<code>lean.ref</code> resolution in <code>walkBlocks</code>, unconditionally and before the Lake-tree
+candidates. So for all 43, the block's checkers audit the drifted copy and never
+look at the declaration <code>lake build</code> actually compiles.</p>
+<h3>Mirroring is deliberate; drift is not</h3>
+<p><code>su2-emergence.lean</code> states the reason in its own docstring: <em>"content-sibling
+<code>.lean</code> files compile standalone and cannot import one another"</em>, so a sibling
+that needs a library type restates it. 117 of the 167 do that faithfully. This
+bean is about the 50 that no longer do.</p>
+<h3>It is not cosmetic — worked example</h3>
+<p><code>QOU.CRManifoldData</code>, library <code>lean/QOU/QuantumObservableUniverse/CRRealisation.lean</code>
+vs siblings <code>c-quantum-observable-universe.lean</code> and <code>c-quantum-universe.lean</code>:</p>
+<ul>
+<li><strong>library only:</strong> <code>n_pos : 0 &#x3C; n</code></li>
+<li><strong>sibling only:</strong> <code>contact_nondeg : ∃ p, contactForm p ≠ 0</code>,
+<code>reeb_preserves_contact : ∀ p, contactForm (reebField p) = contactForm p</code></li>
+</ul>
+<p>Each side carries an anti-vacuity condition the other lacks. The library's
+version admits a contact form that is identically zero; the sibling's admits
+<code>n = 0</code>. Whichever one a reader or a checker happens to reach, it is not the
+one the other half of the corpus is talking about.</p>
+<p>Hand-verified against both files — this is not a parser artifact.</p>
+<h3>Method and its limits</h3>
+<p>Regex scan (<code>structure|class</code> head, then indented <code>field :</code> lines until
+dedent), namespace tracked via <code>namespace</code>/<code>end</code>. Limits, stated so the number
+is not over-read:</p>
+<ul>
+<li>Fields whose type spans lines before the <code>:</code> are missed; a <code>where</code>-clause
+default on its own line is not counted as a field.</li>
+<li>Name+namespace collision is treated as "same declaration". Two genuinely
+unrelated declarations that happen to share a fully-qualified name would be
+counted as drift — but that is itself a defect worth the same bean.</li>
+<li><strong>117/167 identical is the control.</strong> A parser that mis-read fields at random
+would not produce a 70 % exact-match rate, so the 50 are drift rather than
+noise.</li>
+</ul>
+<h3>Notable entries</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.lean"><code>quantum-universes/quantum-universe.lean</code></a> (<code>def:quantum-universe</code>),
+<code>c-quantum-observable-universe.lean</code>, <code>c-quantum-universe.lean</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/motivic-galois-character.lean"><code>lifting-and-descent/motivic-galois-character.lean</code></a> (the class <a href="../qou-s0ip/"><code>qou-s0ip</code></a> is
+about), <code>spin-labels.lean</code>, <code>substrate-parameter.lean</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group.lean"><code>quantum-observable-universes/quantum-gauge-group.lean</code></a>.</p>
+<p>A <strong>44th</strong> existed on <code>main</code>: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean"><code>quantum-observable-universes/quantum-observable-universe.lean</code></a>,
+resynced by the <a href="../qou-n1dj/"><code>qou-n1dj</code></a> branch. Re-measure against <code>main</code> if that PR has not
+landed.</p>
+<h3>Relation to neighbouring beans</h3>
+<ul>
+<li><strong><a href="../cscb/"><code>cscb</code></a></strong> (epic, content-sibling compile breakage) and <strong><a href="../qou-lsib/"><code>qou-lsib</code></a></strong> are
+about siblings that <em>do not compile</em>. These 43 compile fine. Different defect:
+a file can be green and still be the wrong definition.</li>
+<li><strong><a href="../qou-cu0a/"><code>qou-cu0a</code></a></strong> / <strong><a href="../qou-2u26/"><code>qou-2u26</code></a></strong> are about <code>lean.ref</code>s that resolve to the wrong
+place or nowhere. This is the inverse: the ref resolves <em>successfully</em>, to a
+file that disagrees with the library.</li>
+</ul>
+<h3>Options, for an owner call</h3>
+<ol>
+<li><strong>Gate it.</strong> A checker comparing each sibling mirror's field set against the
+same-named library declaration, erroring on drift. Cheapest durable fix, and
+it is the only one that stops the 117 faithful mirrors from becoming the next
+50. Belongs in folio-assistant next to <code>check-wall-side</code>.</li>
+<li><strong>Reorder <code>lean.ref</code> resolution</strong> so the Lake tree wins over a co-located
+sibling when both exist. Removes the masking outright, but changes resolution
+for every block in the corpus and would need its own measurement first.</li>
+<li><strong>Resync the 50 by hand.</strong> Fixes today and not tomorrow.</li>
+<li><strong>Stop mirroring</strong> — give siblings a way to import library modules. Addresses
+the root cause; much the largest change.</li>
+</ol>
+<p>Options 1 and 2 are complementary, not alternatives. Not started.</p>
+<h2>Correction 2026-08-23 — the figures above are from an ad-hoc scan; use the checker's</h2>
+<p>The counts in the previous section (167 / 117 / 50 / 43) came from a throwaway
+script written to test whether the <code>QuantumObservableUniverse</code> case was isolated.
+It answered that question and should not be quoted further. There is now a real
+checker — <strong>folio-assistant <code>scripts/check-mirror-drift.ts</code></strong> — and its numbers
+supersede them:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ad-hoc scan</th>
+<th><code>check-mirror-drift.ts</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declarations, Lake trees / block siblings</td>
+<td>—</td>
+<td>1214 / 841</td>
+</tr>
+<tr>
+<td>same-FQN pairs</td>
+<td>167</td>
+<td><strong>148</strong></td>
+</tr>
+<tr>
+<td>identical (faithful mirrors)</td>
+<td>117</td>
+<td><strong>102</strong></td>
+</tr>
+<tr>
+<td><strong>drifted</strong></td>
+<td>50</td>
+<td><strong>46</strong></td>
+</tr>
+<tr>
+<td>distinct sibling files carrying drift</td>
+<td>43</td>
+<td><strong>39</strong></td>
+</tr>
+<tr>
+<td>drifted pairs that mask a block's <code>lean.ref</code></td>
+<td>43 (= all)</td>
+<td><strong>46 (= all)</strong></td>
+</tr>
+<tr>
+<td>duplicate FQNs inside the Lake tree</td>
+<td>not measured</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Four mistakes the ad-hoc scan made, each now a test case in
+<code>scripts/tests/check-mirror-drift.test.ts</code>:</p>
+<ol>
+<li><strong>Named sections.</strong> <code>section Foo … end Foo</code> is indistinguishable from a
+namespace at the regex level. The old scan only popped on <code>end &#x3C;name></code> and
+kept one stack for namespaces alone, so every declaration after the first
+named section got the wrong namespace — inventing collisions and hiding real
+ones. An anonymous <code>section</code> did the same damage through a bare <code>end</code>. The
+checker keeps namespaces and sections on one stack and pops whichever is on
+top.</li>
+<li><strong>Docstrings and comments.</strong> The old scan read <code>field :</code> lines inside <code>/-- … -/</code>
+as fields. The checker tracks docstring state.</li>
+<li><strong><code>extends</code>.</strong> Not parsed before, so a pair differing only in whether it
+inherits or inlines a parent looked like field drift; a clause wrapped onto
+its own line was dropped entirely. Now compared separately and reported as
+<code>extends differs</code> (1 case).</li>
+<li><strong>A lowercase-only field pattern.</strong> <code>M : Type*</code>, <code>C : Type u</code> and
+<code>Target : Place → Type*</code> are all real fields here, and both scans dropped
+them at first — so a pair differing <em>only</em> in such a field read as
+"identical". This one moved the count <strong>up</strong>, 45 → 46, and it is the reason
+the first run of the checker was still slightly wrong.</li>
+</ol>
+<p>Three of those four surfaced only because the tests were written; the checker's
+first run reported 45 / 103 / 38. Numbers from a parser nobody tested are worth
+about what the ad-hoc scan's were.</p>
+<p><strong>What does not change</strong> is the finding. <code>46 / 46</code> of the drifted pairs sit in a
+file that is a content-block sibling, so every one of them masks a <code>lean.ref</code>.
+The faithful-mirror rate is 69 %, essentially unchanged, and that ratio remains
+the parser's control. The <code>QOU.CRManifoldData</code> example is reproduced verbatim by the checker,
+including both anti-vacuity fields.</p>
+<p><strong>Reproduce:</strong> <code>bun run &#x3C;folio-assistant>/scripts/check-mirror-drift.ts --package qou</code>
+from the qou repo root. <code>--tsv</code> for one row per pair, <code>--json</code> for the totals.</p>
+<h3>Option 1 is now built, not proposed</h3>
+<p><code>check-mirror-drift.ts</code> exists on folio-assistant branch
+<code>claude/gracious-dijkstra-0ijp2l</code>. It exits 0 by default — a gate that fails CI
+on a 46-item backlog only teaches people to pass <code>--warn-only</code>. Wire it as
+<code>--baseline 46</code> so it fires on <em>growth</em>, which is what keeps the 102 faithful
+mirrors from becoming the next 46. <code>--max 0</code> is the end state once the backlog
+is drained.</p>
+<p>Verified: exit 2 over <code>--max</code>, exit 3 over <code>--baseline</code>, 0 with <code>--warn-only</code>,
+64 on an unknown package, and 0 with an all-zero report when run from the
+platform repo with no content injected. <code>eslint</code> clean.</p>
+<p>Options 2–4 are untouched.</p>
+<h2>Final figures 2026-08-23 — measured on <code>origin/main</code>, in a worktree</h2>
+<p>An eighth parser bug turned up while checking the baseline, and it is the one
+that matters most for reading this bean: <code>EXTENDS</code> split its clause on commas
+<strong>before</strong> stripping <code>.{u, v}</code>, so <code>extends B.{u, v} R</code> became the two entries
+<code>B.{u</code> and <code>v} R</code> and compared unequal against a plain <code>extends B R</code>. Every
+mirror that spells its universes explicitly was reported as drift.</p>
+<p>That is a false positive, and it had swallowed a real result: it hid the fact
+that the <a href="../qou-n1dj/"><code>qou-n1dj</code></a> branch actually <em>fixes</em> one of these. Corrected numbers,
+each measured by running the checker against the tree named:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>origin/main</code></th>
+<th><code>claude/n1dj-volume-iso-reading-2026-08-22</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same-FQN pairs</td>
+<td>147</td>
+<td>148</td>
+</tr>
+<tr>
+<td>identical (faithful mirrors)</td>
+<td>101</td>
+<td>103</td>
+</tr>
+<tr>
+<td><strong>drifted</strong></td>
+<td><strong>46</strong></td>
+<td><strong>45</strong></td>
+</tr>
+<tr>
+<td>distinct files</td>
+<td>39</td>
+<td>38</td>
+</tr>
+<tr>
+<td>drifted pairs masking a <code>lean.ref</code></td>
+<td>46 (= all)</td>
+<td>45 (= all)</td>
+</tr>
+</tbody>
+</table>
+<p><code>QOU.QuantumObservableUniverse</code> is the difference. On <code>main</code> the sibling carries
+a <code>volumeForm_epi</code> field the library never had; the <a href="../qou-n1dj/"><code>qou-n1dj</code></a> branch resyncs
+it, and with universes normalised the pair is now genuinely identical rather
+than "identical except <code>.{u, v}</code>". So the earlier note in §Notable entries about
+"a 44th on main" was right in substance and wrong in count — it is one of the
+46, not an extra one.</p>
+<p>Baseline to use: <strong>46 on <code>main</code> today, 45 once <a href="https://github.com/litlfred/qou/issues/5498">#5498</a> lands.</strong></p>
+<h3>Option 1 is wired, not just built</h3>
+<p><code>.claude/commands/prepare-merge.md</code> <strong>§4a. Mirror-drift gate (BLOCKING on
+growth)</strong> runs it at <code>--baseline 46</code>. It sits in <code>prepare-merge</code> rather than
+<code>.github/workflows/</code> because every workflow in this repo is
+<code>workflow_dispatch</code>-only under the 2026-06-30 Actions-billing directive — §4b
+already says the same thing about the precision gates. Treat the baseline as a
+ratchet: lower it as the backlog drains, or the next regressions go unnoticed.</p>
+<p>Options 2–4 remain open, and option 2 (reorder <code>lean.ref</code> resolution so the
+Lake tree wins) would make most of option 3's hand-resync moot — worth deciding
+before anyone spends a day on the 46.</p>
+<h2>Option 2 measured 2026-08-23 — and it has to be split in two</h2>
+<p>Option 2 was written as one thing ("reorder <code>lean.ref</code> resolution so the Lake
+tree wins"). Measured, it is two, and only one of them is viable.</p>
+<p>Classification of every block <code>walkBlocks</code> yields under
+<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe</code></a>, with candidates 2–3 resolved through the
+<strong>canonical resolver</strong> (<code>resolveCanonicalLean</code>, with a <code>LakeTreeCache</code>) rather
+than a hand-rolled matcher — the <a href="../qou-2u26/"><code>qou-2u26</code></a> lesson:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sibling <strong>and</strong> Lake candidate, resolving to <strong>different</strong> files</td>
+<td><strong>338</strong></td>
+</tr>
+<tr>
+<td>sibling and Lake candidate, same file (reorder is a no-op)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>sibling only</strong> — no Lake candidate at all</td>
+<td><strong>569</strong></td>
+</tr>
+<tr>
+<td>Lake only, no sibling (unaffected either way)</td>
+<td>353</td>
+</tr>
+<tr>
+<td>neither</td>
+<td>2226</td>
+</tr>
+<tr>
+<td>total walked</td>
+<td>3486</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>2a — reorder, sibling demoted to last resort.</strong> The 338 start being audited
+against the library declaration instead of the sibling; the 569 keep
+resolving, because the sibling is still in the chain. Viable.</li>
+<li><strong>2b — drop candidate 1 outright.</strong> The same 338 move, <em>and</em> <strong>569 blocks go
+unresolved</strong>. Not viable, and worth stating plainly because "the Lake tree
+wins" reads like 2b.</li>
+</ul>
+<p><strong>338 is the review surface, not 46.</strong> The drift checker only compares
+<code>structure</code>/<code>class</code> declarations that appear on both sides under the same
+fully-qualified name; 46 of those disagree. The other ~292 of the 338 change
+which file is audited without a <em>known</em> disagreement — and "no known
+disagreement" here means "no same-FQN structure pair was found", which is not
+the same as "the two files agree". Several of the 338 point at a Lake file that
+is plainly not a mirror at all: <code>def:so3-generators</code>, <code>def:su2-basis</code> and
+<code>prf:knot-eigenbasis-complete</code> all resolve to <code>lean/QOU/PathIntegrals.lean</code>, a
+large multi-declaration module, via the basename/decl-name fallback.</p>
+<p>So 2a is not a free win either: it would repoint 338 blocks' audits at files
+nobody has checked are the right target. It fixes the masking and inherits a
+different question.</p>
+<p><strong>Do not read 2226 as a backlog.</strong> <code>walkBlocks</code> yields every block kind, and
+prose, remarks, tables and algorithms are not expected to carry Lean. That row
+is "has no Lean on either route", not "is missing Lean it owes".</p>
+<p>Reproduce: <code>scripts/</code> has no home for this yet — the measurement script is
+<code>measure-option2.ts</code> in the session scratchpad. If option 2 goes anywhere it
+should be re-run and committed alongside the change.</p>
+<h3>One documentation bug found on the way</h3>
+<p><code>BlockPaths.root</code> in <code>content/pipeline/qa-utils.ts</code> is documented as
+<em>"Root name shared by all sibling files (e.g. <code>carbon-valence</code>)"</em>. The value is
+the <strong>full path stem</strong> — <code>/abs/path/to/carbon-valence</code>. Joining it onto
+<code>dirname(b.ts)</code>, as the docstring invites, doubles the path and matches nothing:
+the first run of this measurement reported <strong>0 siblings across 3486 blocks</strong> and
+looked plausible enough to nearly publish. Worth a one-line docstring fix in
+folio-assistant.</p>
+<h2>Option 2a graded 2026-08-23 — <strong>the evidence does not support it. Recommendation withdrawn.</strong></h2>
+<p>I wrote above that 2a was "viable" and said in session that it was the one I'd
+take. Grading the 338 says otherwise, and I am withdrawing that.</p>
+<p>Two independent gradings of the 338 blocks whose audited file 2a would change:</p>
+<p><strong>Which candidate produced the Lake target.</strong> Candidate 2 is the direct module
+path spelled in <code>lean.ref</code> — an author's deliberate pointer. Candidate 3 is the
+basename / decl-name fallback the resolver reaches for when that module path
+does not exist — a guess.</p>
+<p><strong>The label test.</strong> Does the file carry the block's <code>\label{…}</code> in a docstring?
+This is the test that found four broken refs earlier in this batch when no
+name-based index could. Presence is strong evidence; absence is weak, because
+plenty of library files carry no labels at all.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>both</th>
+<th>lake-only</th>
+<th>sib-only</th>
+<th>neither</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cand 2</strong> — deliberate module path</td>
+<td>2</td>
+<td><strong>4</strong></td>
+<td><strong>4</strong></td>
+<td>24</td>
+<td><strong>34</strong></td>
+</tr>
+<tr>
+<td><strong>cand 3</strong> — basename guess</td>
+<td>33</td>
+<td>24</td>
+<td>44</td>
+<td>203</td>
+<td><strong>304</strong></td>
+</tr>
+<tr>
+<td>total</td>
+<td>35</td>
+<td><strong>28</strong></td>
+<td><strong>48</strong></td>
+<td>227</td>
+<td>338</td>
+</tr>
+</tbody>
+</table>
+<p>Three things follow, and they point the same way:</p>
+<ol>
+<li><strong>304 of 338 are candidate-3 guesses.</strong> 2a would repoint nine out of ten of
+these audits at a file the resolver picked by basename, not at a target
+anyone chose.</li>
+<li><strong>Where the label test speaks at all, it favours the sibling: 48 to 28.</strong>
+Those 48 are blocks whose <code>\label</code> appears <em>only</em> in the sibling — 2a would
+move the audit off the one file demonstrably about that block.</li>
+<li><strong>Even the strongest subset is a tie.</strong> Among the 34 deliberate candidate-2
+refs, lake-only and sib-only are <strong>4 and 4</strong>, with 24 silent. There is no
+subgroup here where the evidence favours the Lake target — not even the one
+built out of the author's own pointers.</li>
+</ol>
+<p><code>cand3 / neither</code> alone is <strong>203 blocks, 60 % of the population</strong>: a guessed
+target, and no label anywhere to adjudicate it.</p>
+<h3>So what should happen</h3>
+<p><strong>Not a resolution reorder, in any global form.</strong> The masking is real — 46
+drifted pairs, all masking a <code>lean.ref</code> — but reordering treats 338 blocks to
+fix 46, and on the only available evidence it would regress more of them than it
+improves.</p>
+<ul>
+<li><strong>Option 1 (the gate) is the right primary fix</strong> and is done: <code>prepare-merge</code>
+§4a, <code>--baseline 46</code>. It stops the population growing without touching
+resolution at all.</li>
+<li><strong>Option 3 (resync the 46) is now the natural follow-up</strong>, not the fallback it
+was written as. It is bounded, it is exactly the defect, and it needs no
+decision about resolution order.</li>
+<li><strong>Option 4 (stop mirroring)</strong> remains the root-cause fix and remains the
+largest.</li>
+</ul>
+<p>The <code>cand3 / neither</code> 203 are worth their own look — a block whose <code>lean.ref</code>
+resolves only by basename guess, to a file carrying nobody's label, is a
+different defect from drift and is adjacent to <a href="../qou-2u26/"><code>qou-2u26</code></a> / <a href="../qou-cu0a/"><code>qou-cu0a</code></a>. Not
+opened as a bean here; measured and recorded so whoever wants it has the number.</p>
+<p>Scripts: <code>measure-option2.ts</code> and <code>sample-338.ts</code> in the session scratchpad.
+Both use the canonical resolver; re-run before quoting.</p>
+<h2>Option 3 characterised 2026-08-23 — <strong>there is no clerical subset. Do not batch this.</strong></h2>
+<p>Option 3 reads as the boring one: copy the right field set across, 46 times.
+Started it, on the <code>quantum-observable-universes/</code> seven where this session
+already had context, and stopped after two. It is not clerical, and the reason
+generalises.</p>
+<h3>Direction of drift is not readable from the field diff</h3>
+<p>Classifying the 45 pairs on this branch by which side has fields the other lacks:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>both</strong> sides have fields the other lacks</td>
+<td><strong>28</strong></td>
+</tr>
+<tr>
+<td>library-only fields — <em>looks</em> like the sibling is behind</td>
+<td>12</td>
+</tr>
+<tr>
+<td>sibling-only fields — <em>looks</em> like the library is behind</td>
+<td>4</td>
+</tr>
+<tr>
+<td>order / rename only</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The 12 look like the clerical bucket. <strong>They are not</strong>, and
+<code>QOU.SubstrateParameter</code> — two of them — shows why.</p>
+<h3>Worked case: <code>QOU.SubstrateParameter</code>, where the library is the stale side</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>library <code>lean/QOU/QuantumObservableUniverse/SubstrateParameter.lean:23</code></td>
+<td><code>field : M → ℝ</code>, <code>field_pos</code>, <code>field_ge_one</code>, <code>not_root_of_unity</code></td>
+</tr>
+<tr>
+<td>siblings <code>substrate-parameter.lean:72</code>, <code>quantum-gauge-group.lean:44</code></td>
+<td><code>field : M → R_q</code></td>
+</tr>
+</tbody>
+</table>
+<p>The field diff says "library-only: <code>field_pos field_ge_one not_root_of_unity</code>",
+i.e. sibling behind, add three fields. <strong>The opposite is true.</strong> The sibling's
+own docstring:</p>
+<blockquote>
+<p>the archimedean properties (<code>q(p) > 0</code>, <code>q(p) ≥ 1</code>, not a root of unity) live
+on <code>ArchimedeanSubstrateField</code> below, <strong>after the substrate→archimedean wall
+(AGENTS.md §7c)</strong>.</p>
+</blockquote>
+<p>The siblings have been migrated to the two-layer §7c shape — categorical
+<code>SubstrateParameter</code> over the un-ordered <code>R_q</code>, archimedean properties on a
+separate <code>ArchimedeanSubstrateField</code>. The library never was. And the <strong>block is
+the authority</strong>: <code>substrate-parameter.md</code> defines
+<code>q ∈ End(𝟙)</code> — categorical, no ordering, no <code>q ≥ 1</code>. The siblings match the
+block; the library does not.</p>
+<p>So "resync the sibling to the library" here would <strong>undo a §7c migration</strong>.</p>
+<p>Note the checkers do not catch it: <code>check-wall-side</code> and <code>check-base-ring</code> both
+<strong>PASS</strong> on the library file, because it is <em>wholly</em> archimedean rather than
+mixed. Passing the wall gate means "not mixed", not "on the right side of the
+wall".</p>
+<h3>What doing it properly costs</h3>
+<p>The same split as <code>MassIdentity</code> → <code>ArchimedeanMassIdentity</code> (<a href="https://github.com/litlfred/qou/pull/5458">PR #5458</a>), on a
+much bigger object: <strong>22 library files mention <code>SubstrateParameter</code>, with 85
+field-access sites</strong>, and it is the carrier of <code>q₀</code> — every mass number in the
+corpus is downstream. Not started. It wants its own bean, its own branch, and a
+numerical no-change check.</p>
+<h3>Consequence for planning</h3>
+<ul>
+<li><strong>No batch pass.</strong> Every one of the 45 needs a judgement about which side is
+right, and the field-set diff does not supply it. The block's <code>.md</code> does, and
+reading it is the per-case work.</li>
+<li><strong>The 12 "library-only" are the trap, not the quick win</strong> — that is precisely
+the bucket the <code>SubstrateParameter</code> pair sits in.</li>
+<li><strong>Sequence it as: block prose → decide the correct shape → fix whichever side
+is wrong.</strong> Sometimes that is the library, and then it is not a resync at all.</li>
+<li>Option 1's gate stands regardless, and is the reason none of this is urgent:
+the population cannot grow while the baseline holds.</li>
+</ul>
+<h2>New axis 2026-08-23 — §7c regime, and 7 pairs the field comparison called faithful</h2>
+<p><code>check-mirror-drift.ts</code> now also compares which <strong>side of the §7c wall</strong> each
+copy sits on, judged by the corpus's own <code>ARCHIMEDEAN_TYPE_RE</code> applied to field
+<em>types</em>. Two mirrors can agree on every field <strong>name</strong> and still be on opposite
+sides. Before this, the checker scored those as faithful mirrors.</p>
+<p>On <code>main</code>: 147 pairs, <strong>94</strong> faithful (was 101), <strong>46</strong> drifted, plus</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>regime</code>-only</strong> — same fields, opposite sides of the wall</td>
+<td><strong>7</strong> across 5 files</td>
+</tr>
+<tr>
+<td>drifted pairs that <strong>also</strong> cross the wall</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>total pairs with a §7c disagreement</strong></td>
+<td><strong>17</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Counted on its own axis, not folded into <code>drifted</code>, so the <code>--baseline 46</code> gate
+in <code>prepare-merge</code> §4a is unchanged and a §7c figure will not move when someone
+drains the drift backlog.</p>
+<h3>The 7 that were invisible</h3>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>sibling</th>
+<th>library</th>
+<th>direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.ArchimedeanObservation</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/observation.lean#L74"><code>quantum-observable-universes/observation.lean:74</code></a></td>
+<td><code>…/GaugeTheory.lean:250</code></td>
+<td>lib archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.QReebFlow</code></td>
+<td><code>…/q-torsion-leaf.lean:55</code></td>
+<td><code>…/Particles.lean:93</code></td>
+<td>lib archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.QReebFlow</code></td>
+<td><code>…/q-reeb-flow.lean:44</code></td>
+<td><code>…/Particles.lean:93</code></td>
+<td>lib archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.QTorsionLeaf</code></td>
+<td><code>…/q-torsion-leaf.lean:65</code></td>
+<td><code>…/Particles.lean:102</code></td>
+<td>lib archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.ReebDecomposition</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/reeb-decomposition.lean#L46"><code>models-of-qous/reeb-decomposition.lean:46</code></a></td>
+<td><code>…/Particles.lean:18</code></td>
+<td>lib archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.GBResidueSpectralSum</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean#L74"><code>mass-theory/gb-residue-spectral-sum.lean:74</code></a></td>
+<td><code>…/GBResidueSpectralSum.lean:67</code></td>
+<td><strong>sib</strong> archimedean</td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.RootOfUnity</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean#L49"><code>mass-theory/gb-residue-spectral-sum.lean:49</code></a></td>
+<td><code>…/GBResidueSpectralSum.lean:52</code></td>
+<td><strong>sib</strong> archimedean</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Five have the library on the archimedean side and the sibling algebraic</strong> —
+the <a href="../qou-6ome/"><code>qou-6ome</code></a> shape, where the §7c migration reached the siblings and not the
+library. Two go the other way. Direction is per-case; do not assume.</p>
+<h3>The 10 drifted pairs that also cross the wall</h3>
+<p><code>QOU.BraidsKnots.FibreFunctor</code>, <code>QOU.CRManifoldData</code> ×2, <code>QOU.CategoricalMobiusEnergy</code>,
+<code>QOU.CategoricalQExtDeriv</code>, <code>QOU.ClassicalMobiusEnergy</code>, <code>QOU.KnotEmbedding</code>,
+<code>QOU.SubstrateParameter</code> ×2, <code>QOU.Torsion.VacuumState</code>.</p>
+<p>For these a field resync is not the fix, and the checker now says so in the
+finding: <em>"a field resync will not fix this, a wall split will."</em> That is the
+trap from §Option 3, made machine-visible.</p>
+<h3>The good news: 17 pairs, ~9 library files</h3>
+<p>They cluster hard:</p>
+<table>
+<thead>
+<tr>
+<th>library file</th>
+<th>pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QuantumObservableUniverse/Particles.lean</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>MobiusEnergy.lean</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>QuantumObservableUniverse/SubstrateParameter.lean</code></td>
+<td>2 (<a href="../qou-6ome/"><code>qou-6ome</code></a>)</td>
+</tr>
+<tr>
+<td><code>QuantumObservableUniverse/CRRealisation.lean</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>BraidKnot/GBResidueSpectralSum.lean</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>GaugeTheory.lean</code>, <code>MotivesArchimedean.lean</code>, <code>Instanton.lean</code>, <code>Torsion/BraneTower.lean</code></td>
+<td>1 each</td>
+</tr>
+</tbody>
+</table>
+<p>So the §7c backlog is a <strong>file-sized</strong> job, not a pair-sized one — and
+<code>Particles.lean</code> alone accounts for four. <code>SubstrateParameter.lean</code> is the one
+with 22 downstream files behind it; the others are much smaller and are the
+sensible place to learn the pattern before touching q₀.</p>
+<h3>Why this axis had to be added rather than assumed covered</h3>
+<p><code>check-wall-side</code> and <code>check-base-ring</code> <strong>PASS</strong> on every one of these files.
+They fire on a file that <em>mixes</em> regimes; a declaration wholly on the wrong side
+is not mixed. Passing the wall gate means "not mixed", not "on the right side of
+the wall". Recorded at length on <a href="../qou-6ome/"><code>qou-6ome</code></a>.</p>
+<h2>Drain begun 2026-08-23 — 6 pairs closed, and each needed a different verdict</h2>
+<p>Six of the §7c pairs are fixed on <code>claude/n1dj-volume-iso-reading-2026-08-22</code>.
+Every one was decided by reading the <strong>block's <code>.md</code></strong>, and no two were decided
+the same way — which is the §Option 3 finding demonstrated rather than argued.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>pairs</th>
+<th>verdict</th>
+<th>the tell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QReebFlow</code> ×2, <code>QTorsionLeaf</code></td>
+<td>3</td>
+<td><strong>library right</strong>, sibling over-generalised into <code>R_q</code></td>
+<td>the sibling's <code>flow_invariant</code> docstring said <code>t ∈ ℝ</code> while its binder said <code>t : R_q</code>; another docstring recorded the divergence with the library outright and left it standing</td>
+</tr>
+<tr>
+<td>Möbius energy (<code>KnotEmbedding</code>, <code>ClassicalMobiusEnergy</code>, <code>CategoricalMobiusEnergy</code>)</td>
+<td>3 drifted+crossing</td>
+<td><strong>library right</strong>, and the migration had <em>deleted content</em></td>
+<td>four conditions commented out as "(archimedean; not meaningful over <code>R_q</code>)" — including Freedman–He–Wang non-negativity, which the structure cites</td>
+</tr>
+<tr>
+<td><code>CRManifoldData</code> ×3</td>
+<td>3</td>
+<td><strong>neither</strong> — union of both</td>
+<td>library had <code>n_pos</code>; siblings had <code>contact_nondeg</code>, <code>reeb_preserves_contact</code>, <code>C(M, M)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Running totals, <code>main</code> → this branch:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>main</th>
+<th>branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drifted</td>
+<td>46</td>
+<td><strong>42</strong></td>
+</tr>
+<tr>
+<td>across files</td>
+<td>39</td>
+<td>36</td>
+</tr>
+<tr>
+<td>drifted <strong>and</strong> crossing the wall</td>
+<td>10</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>§7c regime-only</td>
+<td>7</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>faithful mirrors</td>
+<td>94</td>
+<td>102</td>
+</tr>
+</tbody>
+</table>
+<h3>The sharpest single piece of evidence</h3>
+<p><code>c-quantum-universe.lean</code> carried, commented out:</p>
+<pre><code class="language-lean">  -- n_pos : 0 &#x3C; n  -- (archimedean; not meaningful over R_q)
+</code></pre>
+<p><code>n</code> is a <strong>natural number</strong> — the CR dimension. <code>0 &#x3C; n</code> says nothing about <code>R_q</code>
+in either direction. A §7c sweep deleted an anti-vacuity condition it had
+misread, and left a justification that does not apply to the thing it deleted.
+Quote this one when explaining why the migration cannot be trusted file by file.</p>
+<h3>Two method notes for whoever continues</h3>
+<ul>
+<li><strong>Strengthening a library declaration surfaces new mirrors.</strong> Adding
+<code>contact_nondeg</code> and <code>reeb_preserves_contact</code> to the library made a <em>third</em>
+<code>CRManifoldData</code> mirror (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/instanton.lean"><code>models-of-qous/instanton.lean</code></a>) drift, because it
+had matched the old weaker version. Fixed in the same change. Expect the count
+to move both ways during a drain; that is the ratchet working, not a
+regression.</li>
+<li><strong>Check for library consumers before strengthening.</strong> <code>CRManifoldData</code> was
+safe — zero field-access sites, and the one apparent construction
+(<code>BraneTower.baseLevel</code>) is a projection. <code>SubstrateParameter</code> is not: 22
+files, 85 sites, and q₀ downstream. See <a href="../qou-6ome/"><code>qou-6ome</code></a>.</li>
+</ul>
+<h3>What is left</h3>
+<p><strong>42 drifted + 4 regime-only.</strong> The remaining §7c cluster is
+<code>GBResidueSpectralSum.lean</code> (2, sibling archimedean / library algebraic —
+the <em>other</em> direction), <code>GaugeTheory.lean</code> (1), <code>MotivesArchimedean.lean</code> (1),
+<code>Instanton.lean</code> (1), <code>BraneTower.lean</code> (1), and <code>SubstrateParameter.lean</code> (2,
+<a href="../qou-6ome/"><code>qou-6ome</code></a>, the expensive one). The plain-drift 42 are unclassified beyond the
+§Option 3 breakdown.</p>
+<h2><code>CategoricalQExtDeriv</code> — verdict reached, fix blocked</h2>
+<p>Fifth direction, and the second where the <strong>sibling is ahead</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>library <code>QuantumObservableUniverse/Instanton.lean:27</code></td>
+<td><code>q : ℝ</code>, <code>q_ne_zero : q ≠ 0</code></td>
+</tr>
+<tr>
+<td>sibling <code>categorical-q-ext-deriv.lean:49</code></td>
+<td><code>q : R_q</code>, <code>qinv : R_q</code>, <code>q_mul_qinv : q * qinv = 1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The sibling is right, and argues it in its own docstring:</p>
+<blockquote>
+<p><code>R_q = ℤ[q, q⁻¹]</code> is a ring, not a field: it has no <code>Inv</code> instance, so <code>q⁻¹</code>
+cannot be <em>written</em> even though <code>q</code> is invertible in it. Carrying the inverse
+explicitly … is <strong>strictly stronger</strong> than the <code>q ≠ 0</code> it replaces — over a
+ring, invertible is not implied by nonzero.</p>
+</blockquote>
+<p>The block agrees: <code>def:categorical-q-ext-deriv</code> is <code>d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d</code>,
+which needs <code>q⁻¹</code> to <strong>exist</strong>, not merely <code>q ≠ 0</code>. And <code>def:substrate-parameter</code>
+puts <code>q ∈ End(𝟙)</code>, i.e. <code>R_q</code>, not <code>ℝ</code>. The sibling has already carried the
+consequence through <code>proj_H</code>, <code>dq</code> and <code>dq_classical</code>, including replacing
+<code>inv_one</code> with a derivation from <code>q_mul_qinv</code>.</p>
+<p><strong>Not fixed.</strong> Porting it needs an <code>R_q</code> in <code>Instanton.lean</code>, and there is no
+canonical one to import: five library declarations across three namespaces, two
+of which disagree about the ring. Filed as
+<a href="qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md"><code>qou-kfcl</code></a> —
+38 <code>def</code>/<code>abbrev</code> FQNs declared in two modules each, verified by compiling
+(<code>environment already contains 'QOU.q_param'</code>). This pair is parked there.</p>
+<h3>Running tally</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>main</th>
+<th>branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drifted</td>
+<td>46</td>
+<td><strong>42</strong></td>
+</tr>
+<tr>
+<td>§7c regime-only</td>
+<td>7</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>drifted <strong>and</strong> crossing the wall</td>
+<td>10</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>faithful mirrors</td>
+<td>94</td>
+<td><strong>106</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The 5 remaining crossers: <code>SubstrateParameter</code> ×2 (<a href="../qou-6ome/"><code>qou-6ome</code></a>),
+<code>CategoricalQExtDeriv</code> (blocked on <a href="../qou-kfcl/"><code>qou-kfcl</code></a>), <code>BraidsKnots.FibreFunctor</code>,
+<code>Torsion.VacuumState</code>.</p>
+<p>Ten pairs closed, and the <strong>five</strong> directions seen so far are:</p>
+<ol>
+<li>library never made a §7c split — <code>SubstrateParameter</code></li>
+<li>sibling over-generalised into <code>R_q</code> — <code>QReebFlow</code></li>
+<li>sibling over-generalised <strong>and deleted content</strong> — Möbius energy</li>
+<li>sibling never picked up a generalisation — <code>GBResidueSpectralSum</code></li>
+<li>sibling correctly generalised, library never followed — <code>CategoricalQExtDeriv</code></li>
+</ol>
+<p>plus one where <strong>neither</strong> side was right and the answer was the union
+(<code>CRManifoldData</code>). Six shapes, ten pairs. The field diff predicted the correct
+side in none of them; the block's <code>.md</code> decided every one.</p>
+<h2>2026-08-23 — <code>CategoricalQExtDeriv</code> closed; both §7c counters reach 0</h2>
+<p>The pair this bean parked on <a href="../qou-kfcl/"><code>qou-kfcl</code></a> is done (<a href="https://github.com/litlfred/qou/commit/b9e05bde21"><code>b9e05bde21</code></a>).
+<code>QOU/GroundRingCore.lean</code> gave the library one canonical <code>R_q</code>, so
+<code>Instanton.lean</code> could take the sibling's shape: <code>q : ℝ</code> + <code>q_ne_zero</code> →
+<code>q qinv : R_q</code> + <code>q_mul_qinv : q * qinv = 1</code>, and all five <code>[Linear ℝ C]</code>
+binders across <code>Instanton.lean</code> and <code>CategoricalDqSquared.lean</code> →
+<code>[Linear R_q C]</code>. Two proofs that reached <code>q⁻¹ = 1</code> via <code>inv_one</code> now reach
+<code>qinv = 1</code> off the relation.</p>
+<p>Direction 5 confirmed once more: the <strong>sibling was ahead</strong>, and its docstring
+had the argument the library lacked — <code>R_q</code> is a ring, not a field, so <code>q⁻¹</code>
+cannot be <em>written</em>; carrying the inverse as data is strictly stronger than
+<code>q ≠ 0</code>, because over a ring invertible is not implied by nonzero. The block
+needs the stronger form, since <code>d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d</code> requires
+<code>q⁻¹</code> to exist.</p>
+<h3>Tally, re-measured against <strong>current</strong> <code>origin/main</code> (797db0ebf7)</h3>
+<p>The earlier table compared against the merge-base. <code>main</code> has since moved 1206
+commits, so both columns are re-measured with the current parser:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>main @797db0ebf7</th>
+<th>this branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pairs</td>
+<td>141</td>
+<td>148</td>
+</tr>
+<tr>
+<td>faithful mirrors</td>
+<td>91</td>
+<td><strong>111</strong></td>
+</tr>
+<tr>
+<td>drifted</td>
+<td>43</td>
+<td><strong>37</strong></td>
+</tr>
+<tr>
+<td>drifted <strong>and</strong> crossing the wall</td>
+<td>7</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>§7c regime-only</td>
+<td>7</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>duplicated FQNs</td>
+<td>66</td>
+<td><strong>56</strong></td>
+</tr>
+<tr>
+<td>un-importable module pairs</td>
+<td>65</td>
+<td><strong>61</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>pairs = faithful + regime-only + drifted</code> holds in both columns (91+7+43=141,
+111+0+37=148). Note the two 7s on main are <strong>different sets</strong>: <code>regimeOnly</code> is
+same-fields-opposite-wall and is <em>excluded</em> from <code>drifted</code>, while
+<code>driftedRegime</code> is the subset of <code>drifted</code> that also crosses. Equal by
+coincidence, and easy to double-count.</p>
+<p><strong>Both §7c counters are now 0 on this branch.</strong> What remains under this bean is
+37 pairs of plain field drift with no wall component — a different and much
+less urgent problem than the one it was opened for.</p>
+<h2>2026-08-23 — after merging <code>main</code> (659 commits)</h2>
+<p>Re-measured on the merged tree. <code>main</code> had been draining the same population
+from the other end: it deleted 11 content siblings that shadowed the library,
+so the pair count falls rather than the drift alone.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>main</code> @797db0ebf7</th>
+<th>this branch, pre-merge</th>
+<th>merged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same-FQN pairs</td>
+<td>141</td>
+<td>148</td>
+<td>141</td>
+</tr>
+<tr>
+<td>faithful mirrors</td>
+<td>91</td>
+<td>111</td>
+<td>106</td>
+</tr>
+<tr>
+<td>drifted</td>
+<td>43</td>
+<td>37</td>
+<td><strong>35</strong></td>
+</tr>
+<tr>
+<td>drifted <strong>and</strong> crossing the §7c wall</td>
+<td>7</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>§7c regime-only</td>
+<td>7</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both §7c counters hold at 0 through the merge. <code>prepare-merge</code> §4a baseline
+lowered 37 → 35.</p>
+<p>One of the 11 deletions was ours to adjudicate: <code>mobius-energy-proof.lean</code>
+conflicted (we had modified it, <code>main</code> deleted it). Accepted the deletion after
+checking the library rather than trusting the screen — <code>QOU/MobiusEnergy.lean</code>
+carries <code>unknot_iff</code>, <code>energyUnderMobius</code> and <code>mobiusInvariant</code>, none of which
+the sibling had, and hardcodes <code>1/4</code> in <code>classicalLimit</code> where the sibling had
+a free <code>classicalLimitCoeff</code>, which is a weakening rather than a
+generalisation. Our §7c fix there — reverting a migration that had deleted four
+archimedean conditions — is subsumed: the library was always <code>ℝ</code> on this
+material, so deleting the wrongly-migrated copy removes the defect outright.</p>
+<p>Worth recording, because it is the seventh direction-shape and the first that
+resolves by deletion: <strong>sibling wrong, library right, and the sibling should
+not exist at all.</strong> The previous six all ended with two copies in agreement.</p>
+<h2>JOINED with <a href="../qou-kfcl/">qou-kfcl</a> 2026-08-30 — the uncovered cell is bigger than this one</h2>
+<p><code>check-mirror-drift.ts</code> reads <code>structure</code>/<code>class</code> heads only (its own
+docstring says so), so <strong>every <code>def</code> and <code>abbrev</code> is invisible to it</strong>.
+<code>lean-duplicate-fqn-audit.py</code> covers library-vs-library for <code>def</code>/<code>abbrev</code>.
+Nobody covered sibling-vs-library for <code>def</code>/<code>abbrev</code>.</p>
+<p>Measured with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-name-surface-audit.py"><code>scripts/lean-name-surface-audit.py</code></a> (shares the calibrated
+parser):</p>
+<table>
+<thead>
+<tr>
+<th>collision</th>
+<th>identical</th>
+<th>DRIFTED</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>library ~ library</td>
+<td>0 (was 8, drained)</td>
+<td>7 (was 16)</td>
+</tr>
+<tr>
+<td><strong>library ~ sibling</strong></td>
+<td>74</td>
+<td><strong>54</strong></td>
+</tr>
+<tr>
+<td>sibling ~ sibling</td>
+<td>37</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<p>Live <code>check-mirror-drift --package qou</code> on the same tree: 136 pairs / 103
+identical / <strong>33 drifted</strong> — so the population this bean tracks is <strong>33</strong>,
+and the uncovered <code>def</code>/<code>abbrev</code> population is <strong>54</strong>. It also reports
+<code>duplicatesInLibrary: 0</code>, which is true for structures and classes and
+was 26 for defs and abbrevs.</p>
+<p>Three of the 54 are not merely drift:</p>
+<ul>
+<li><strong><code>QOU.Archimedean.R_q</code> is declared in ELEVEN places</strong>, and two siblings
+(<code>climax-volume-mass/q-angular-momentum</code>, <code>q-energy</code>) say
+<code>abbrev R_q := ℝ</code> where every other says <code>LaurentPolynomial ℤ</code>. One name,
+two base rings, across the §7c wall.</li>
+<li><strong>Two siblings are <code>:= trivial</code> stubs shadowing a real library definition</strong>
+— <code>signSequenceOfBraid</code> and <code>staircasePartition</code>. The first says so in its
+own header ("Sibling stub … the compiled formalisation lives in
+<code>QOU/AppendixSurreals/SignSequence.lean</code>"), which is exactly what
+AGENTS.md §0a "No shadowing stubs (STRICT)" forbids: the block's <code>lean.ref</code>
+resolves to the stub, not to the five-binder definition Lake compiles.</li>
+<li><strong><code>T_pp</code> / <code>T_nn</code> / <code>T_mix</code></strong> carry three different formulas across the two
+library copies and the sibling.</li>
+</ul>
+<p>Note the checker lives on unmerged folio-assistant branch
+<code>claude/gracious-dijkstra-0ijp2l</code> and is NOT on <code>main</code>; running it needs a
+worktree of that branch (one file will not do — it imports
+<code>ARCHIMEDEAN_TYPE_RE</code> from <code>qa-checkers-voice.ts</code>, which main lacks).</p>
+<h2>RESOLVED: <code>R_q</code> — 11 sites, two rings, now one (2026-08-30)</h2>
+<p>Owner direction: <em>"keep it as a general commutative ring as far as possible."</em></p>
+<p><code>QOU.Archimedean.R_q</code> was declared in <strong>11</strong> places — nine
+<code>LaurentPolynomial ℤ</code>, two <code>ℝ</code> (<code>climax-volume-mass/q-angular-momentum</code>,
+<code>q-energy</code>), all in the same namespace. Two further canonical names of that
+namespace were overloaded the same way in the <strong>same two files</strong>:
+<code>q_param</code> (the indeterminate <code>T 1</code> vs a numeric <code>1.1097</code>) and <code>hbar_q</code> (the
+ring element <code>1 - q_inv</code> vs a function of <code>q</code>).</p>
+<p><strong>Resolved by acting on what those two files' own docstrings already
+claimed</strong> — <em>"the underlying combinatorial content stays generic to any
+commutative ring"</em> — and had never acted on:</p>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>contents</th>
+<th>ground</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generic</td>
+<td>the Casimir <code>[j]_q·[j+1]_q</code>, the energy total, the rest-energy theorem, <code>ℏ_q</code>, both crossing energies</td>
+<td><code>{R : Type*} [CommRing R]</code> / <code>[Field R]</code>, q-number carried as <strong>data</strong> on the structure</td>
+</tr>
+<tr>
+<td>archimedean</td>
+<td>the real-exponent bracket (<code>q ^ n</code> at real <code>n</code> is <code>Real.rpow</code>) and the crossing asymmetry (an ordering claim)</td>
+<td><code>ℝ</code>, written as <code>ℝ</code></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>abbrev R_q := ℝ</code> and <code>def q_param := 1.1097</code> are <strong>gone, not renamed</strong>:
+the generic layer carries no ground ring at all. Helpers moved into each
+block's own <code>QEnergy</code> / <code>QAngularMomentum</code> namespace, which cannot collide
+with the library's. Both <code>lean.ref</code> targets keep their names.</p>
+<p><strong>Measured after:</strong> <code>R_q</code> <strong>11 → 9 sites, all one ring</strong>; <code>q_param</code> <strong>8 → 6,
+all one meaning</strong>. Verified: three files <code>lean</code>-direct exit 0; <code>#print axioms</code> on all six theorems gives the standard three and <strong>no <code>sorryAx</code></strong>,
+and the generic <code>qCasimir_zero_of_qNumber_zero</code> <strong>depends on no axioms at
+all</strong>.</p>
+<p>Two facts the split had been hiding, now stated where they belong: the
+translational term needs no non-vanishing side condition on <code>[n]_q</code>, because
+<code>0 / x = 0</code> in any <code>DivisionRing</code>; and <code>1.1097</code> is a rounded illustration,
+not the substrate anchor (live pin <code>1.1099785827513808</code>), which
+<code>def q_param : R_q := 1.1097</code> read as.</p>
+<p><strong>Residual on this bean:</strong> <code>hbar_q</code> still has <strong>three bodies across three
+files</strong> — the library's <code>1 - q_inv : R_q</code> against <code>(q - 1) / q : ℝ → ℝ</code> in
+<code>observations/eos-borromean-cfl</code> and
+<code>predicted-spectra/quantum-dilogarithm-volume</code>. Same value, different type
+and different form; a smaller version of the same defect.</p>
+<h3>Correction: <code>hbar_q</code> is NOT "a smaller instance of exactly what <code>R_q</code> was"</h3>
+<p>I wrote that when recording the <code>R_q</code> fix. Measured, it is a different and
+much milder defect, and the difference is the part that matters:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>R_q</code></th>
+<th><code>hbar_q</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the two bodies denote</td>
+<td><strong>two different rings</strong> (<code>LaurentPolynomial ℤ</code>, <code>ℝ</code>)</td>
+<td><strong>one quantity</strong> — the library's own docstring reads "ℏ_q = (q − 1)/q = 1 − q⁻¹"</td>
+</tr>
+<tr>
+<td>both elaborate at a use site?</td>
+<td><strong>yes</strong> — both are types, so a wrong resolution is silent</td>
+<td><strong>no</strong> — the library's takes no argument, the siblings' takes <code>(q : ℝ)</code>; misuse is a type error</td>
+</tr>
+<tr>
+<td>named by a <code>.ts</code> <code>lean.ref</code>?</td>
+<td>—</td>
+<td><strong>no</strong>; the two blocks ref <code>eos_borromean_cfl</code> and <code>quantum_dilogarithm_volume</code></td>
+</tr>
+<tr>
+<td>visible together in one compilation?</td>
+<td>—</td>
+<td>never: siblings cannot be imported</td>
+</tr>
+</tbody>
+</table>
+<p>Both sibling files (<code>observations/eos-borromean-cfl</code>,
+<code>predicted-spectra/quantum-dilogarithm-volume</code>) are archimedean throughout
+on their own merits — <code>3 ^ (2/3 : ℝ)</code> and <code>Real.log</code> respectively — so
+<code>hbar_q (q : ℝ) : ℝ</code> is the right type there and there is nothing to
+generalise.</p>
+<p><strong>Left as-is deliberately</strong>, not overlooked. Renaming two files to move a
+count would be churn: nothing resolves to the wrong object, and no silent
+failure is possible. What remains is a readability point — the corpus now
+carries three spellings of one quantity (<code>1 - q_inv</code> in the ground ring,
+<code>(q - 1) / q</code> at <code>ℝ</code>, and the generic <code>QEnergy.hbar := 1 - 1 / q</code> added by
+the <code>R_q</code> fix) — worth a cross-reference if someone is in these files
+anyway, not worth a pass of its own.</p>
+<h2>2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6278">PR #6278</a>: the drain's own two regressions, found and fixed</h2>
+<p>The def/abbrev half of this bean (<a href="https://github.com/litlfred/qou/issues/6191">#6191</a> hbarQ consolidation, <a href="https://github.com/litlfred/qou/issues/6257">#6257</a> the last
+three collisions) landed <strong>two live breakages on main</strong>, both from checking
+consumers one level deep and gating on <code>lean QOU.lean</code>:
+<code>Archimedean/MassGapGm.lean</code> (7 sites) and <code>BraidKnot/KeystoneMcKayValueMap.lean</code>
+(19 sites, reached via <code>open</code>). Both fixed in <a href="https://github.com/litlfred/qou/issues/6278">#6278</a>, verified against a
+79-module at-risk sweep (2 real, 2 environment gaps, 1 pre-existing timeout,
+74 clean).</p>
+<p>The missing guard is beaned separately as <a href="../qou-s63a/"><code>qou-s63a</code></a> — it is not part of this
+bean's scope and should not block it.</p>
+<p>Also fixed in <a href="https://github.com/litlfred/qou/issues/6278">#6278</a>, in the guards this arc produced: the duplicate-FQN
+ratchet exited 0 without verifying when <code>--verify</code> was absent, and neither
+audit understood <code>private</code> (the surface audit was calling a private/public
+same-name pair a "hard import error", which it cannot be). Live instance was
+<code>QOU.BraidKnot.qIntBal</code>. Recorded as TRAP 8 in
+<code>.claude/agent-memory/lean-verifier/verification-harness.md</code>.</p>
+<h2>2026-08-30 — <a href="https://github.com/litlfred/qou/issues/6278">#6278</a> MERGED (862a98357aa); main verified green</h2>
+<p>Rebase-merged, 5 commits. Verified on the merged <code>main</code> with lean-direct:
+<code>MassGapGm</code>, <code>KeystoneMcKayValueMap</code>, <code>TransferMatrix</code>,
+<code>beta_decay_transfer_matrix</code> all <strong>exit 0</strong>; duplicate-FQN ratchet 0 proposed /
+0 confirmed; name-surface <code>L~L</code> 0/0 with the one private pair reported as
+excluded. The two live breakages this arc caused are gone from <code>main</code>.</p>
+<p><strong>Leftover I introduced, found while verifying the merge:</strong> the <code>hbar_q</code> ->
+<code>hbarQ</code> rename in <a href="https://github.com/litlfred/qou/issues/6191">#6191</a> updated <code>MassGapGm</code>'s code and ONE docstring line but
+left FOUR others (28, 35, 56, 65) writing <code>hbar_q</code>, one of them in backticks as
+though it were an identifier. Partial, not absent — which is the harder kind to
+notice. Fixed on <code>claude/hbarq-docstring-residue-2026-08-30</code>.</p>
+<p>Note this is a class the guards cannot see: both audits parse <code>def</code>/<code>abbrev</code>
+heads, so a stale identifier reference inside a docstring is invisible to them
+and to the compiler alike. Not worth a detector; worth knowing that a rename's
+prose half has no gate at all.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 86 Formalization (<a href="https://github.com/litlfred/qou/issues/8463"><code>litlfred/qou#8463</code></a>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<a href="https://github.com/litlfred/qou/commit/8c2d0febf29bb89e22f415f36e99b433db4a6e8c"><code>8c2d0febf29bb89e22f415f36e99b433db4a6e8c</code></a> -> <a href="https://github.com/litlfred/qou/commit/7db0f2c21353c4c150810bb9822c963b3c0ed80d"><code>7db0f2c21353c4c150810bb9822c963b3c0ed80d</code></a>, <code>scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8463">https://github.com/litlfred/qou/pull/8463</a></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

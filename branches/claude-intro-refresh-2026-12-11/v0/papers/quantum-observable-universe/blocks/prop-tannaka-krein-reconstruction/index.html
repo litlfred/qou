@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tannaka-krein-reconstruction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tannaka-krein-reconstruction",
+  "kind": "proposition",
+  "title": "Tannaka--Krein reconstruction of the quantum gauge group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tannaka-krein-reconstruction"
+  ],
+  "cites": [
+    "references/woronowicz1988",
+    "references/deligne1990",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "tannaka-krein",
+    "reconstruction",
+    "hopf-algebra",
+    "fibre-functor"
+  ],
+  "leanRef": "qou:QOU.tannaka_krein_reconstruction",
+  "text": "tannaka-krein-reconstruction.md",
+  "leanSource": "tannaka-krein-reconstruction.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tannaka-krein-reconstruction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:tannaka-krein-reconstruction">en/quantum-observable-universe/#prop:tannaka-krein-reconstruction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.39</span> <strong>Tannaka--Krein reconstruction of the quantum gauge group.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let the fibre functor send the fundamental object to <code class="language-math math-inline">\tau(V) = R^n</code>. Let <code class="language-math math-inline">D</code> be any family of <code class="language-math math-inline">R</code>-linear maps <code class="language-math math-inline">F_f \colon (R^n)^{\otimes a_f} \to (R^n)^{\otimes b_f}</code>, the matrices by which <code class="language-math math-inline">\tau</code> sends morphisms <code class="language-math math-inline">V^{\otimes a_f} \to V^{\otimes b_f}</code>, and let the coend <code class="language-math math-inline">H_D = \mathrm{End}^{\otimes}(\tau)</code> be the <code class="language-math math-inline">R</code>-algebra generated by <code class="language-math math-inline">n^2</code> matrix coefficients <code class="language-math math-inline">u_{ij}</code> subject to the intertwining relations</p>
+<pre><code class="language-math math-display">F_f\, u^{\otimes a_f} = u^{\otimes b_f}\, F_f \qquad \text{for every } f,</code></pre>
+<p>read entrywise, where <code class="language-math math-inline">u = (u_{ij})</code>. Then:</p>
+<ol>
+<li><code class="language-math math-inline">H_D</code> carries an <code class="language-math math-inline">R</code>-bialgebra structure;</li>
+<li>for every <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">B</code>, the <code class="language-math math-inline">R</code>-algebra maps <code class="language-math math-inline">H_D \to B</code> correspond bijectively to the matrices <code class="language-math math-inline">M \in M_n(B)</code> that intertwine <code class="language-math math-inline">D</code>, <code class="language-math math-inline">F_f\, M^{\otimes a_f} = M^{\otimes b_f}\, F_f</code> for every <code class="language-math math-inline">f</code>; these are the tensor-natural endomorphisms of <code class="language-math math-inline">\tau \otimes_R B</code> on the morphisms in <code class="language-math math-inline">D</code>.</li>
+</ol>
+<p><strong>Remark (not part of the proved statement).</strong> Two further statements are related but are not what the proposition asserts. First, for <code class="language-math math-inline">n = 2</code> and <code class="language-math math-inline">D</code> the cup <code class="language-math math-inline">\mathbf{1} \to V \otimes V</code> and cap <code class="language-math math-inline">V \otimes V \to \mathbf{1}</code> of the fundamental representation, both with matrix the <code class="language-math math-inline">q</code>-antisymmetric form <code class="language-math math-inline">\bigl(\begin{smallmatrix} 0 &#x26; 1 \\ -q &#x26; 0 \end{smallmatrix}\bigr)</code>, the intertwining relations are the defining relations of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, so <code class="language-math math-inline">H_D \cong \mathcal{O}_q(\mathrm{SU}(2))</code> as algebras, with the coend coproduct matching the standard one (<a href="../../../../../en/quantum-observable-universe/#def:quantum-su2">quantum SU(2)</a>); this is formalised separately. The parameter <code class="language-math math-inline">q</code> there is fixed by the braiding through its eigenvalue on <code class="language-math math-inline">S^2 V</code> (<a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">braiding eigenvalue extraction</a>). Second, the general reconstruction theorem: for a rigid abelian <code class="language-math math-inline">k</code>-linear tensor category <code class="language-math math-inline">\mathbf{C}</code> over a field <code class="language-math math-inline">k</code> with an exact, faithful tensor functor <code class="language-math math-inline">\tau</code>, the coend <code class="language-math math-inline">H = \int^{X \in \mathbf{C}} \tau(X)^{\vee} \otimes \tau(X)</code> is a Hopf algebra and <code class="language-math math-inline">\tau</code> induces a monoidal equivalence of <code class="language-math math-inline">\mathbf{C}</code> with the finite-dimensional <code class="language-math math-inline">H</code>-comodules, written <code class="language-math math-inline">\mathbf{C} \simeq \mathrm{Rep}(H)</code> <span class="cite" data-keys="deligne1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne1990/">Deligne 1990</a>]</span>; the compact matrix case is <span class="cite" data-keys="woronowicz1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>, the braided Hopf-algebraic form is in <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>, and a braiding on <code class="language-math math-inline">\mathbf{C}</code> becomes a coquasitriangular structure on <code class="language-math math-inline">H</code>. That theorem is cited, not proved here, and its hypotheses (field coefficients, <code class="language-math math-inline">\mathbf{C}</code> abelian, <code class="language-math math-inline">\tau</code> exact and faithful) go beyond the axioms of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> over a general counting ring.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tannaka-krein-reconstruction</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Tannaka--Krein reconstruction of the quantum gauge group</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction</li><li>papers/quantum-observable-universe/blocks/def-quantum-su2</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tannaka-krein-reconstruction</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1988</li><li>references/deligne1990</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tannaka-krein</li><li>reconstruction</li><li>hopf-algebra</li><li>fibre-functor</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.tannaka_krein_reconstruction</dd>
+<dt>text</dt><dd>tannaka-krein-reconstruction.md</dd>
+<dt>leanSource</dt><dd>tannaka-krein-reconstruction.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-urqb",
+  "dcterms:title": "kappa-tilde rungs at both anchors -> KC19 fit-free bridge test",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T20:32:33Z",
+  "dcterms:modified": "2026-07-13T20:40:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-f69k/",
+    "dcterms:identifier": "qou-f69k",
+    "dcterms:title": "Session: c_k leverage tranche 2 — kappa-tilde KC19 test + H4 screening + q* xlink + 5lcg/571x"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-urqb--kappa-tilde-rungs-at-both-anchors-kc19-fit-free-br.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:wedderburn-mass-formula",
+  "kind": "theorem",
+  "title": "Three-invariant Wedderburn functional of a transfer chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.Crossing.three_invariant_readouts",
+  "text": "wedderburn-mass-formula.md",
+  "leanSource": "wedderburn-mass-formula.lean",
+  "provenance": "authored"
+}

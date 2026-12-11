@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/lean-proof-review.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/intro-refresh-2026-12-11",
+    "sha": "0e0ab63e1809125cc559cd4bfc7e204415669202",
+    "pr": "claude/intro-refresh-2026-12-11",
+    "run": "48807646349"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/lean-proof-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "lean-proof-review",
+      "title": "Lean 4 Proof & Reservoir Style Review (`lean-proof-review`)",
+      "description": "Review Lean 4 formalizations for mathematical soundness, statement integrity, vacuity freedom, §7c base-ring generality, and Mathlib4 / Lean Reservoir community style (`#lint`, `BP001`–`BP009`). Records structured verdicts in per-block `.qa.json` sidecars and `docs/audits/lean-vacuity-review-ledger.json`.",
+      "instructionsPath": "skills/local/lean-proof-review.md",
+      "instructionLines": 96,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

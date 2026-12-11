@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ahj2",
+  "dcterms:title": "Categorical: H2 instances + AlgHom inclusion — concrete tower bottom complete",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T02:15:46Z",
+  "dcterms:modified": "2026-07-19T02:15:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ahj2--categorical-h2-instances-alghom-inclusion-concrete.md"
+  },
+  "dcterms:description": ""
+}

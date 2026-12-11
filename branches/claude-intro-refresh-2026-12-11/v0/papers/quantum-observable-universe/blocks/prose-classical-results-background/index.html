@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:classical-results-background</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-classical-results-background",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:classical-results-background",
+  "kind": "prose",
+  "title": "Background theorems cited, not restated",
+  "tags": [
+    "appendix",
+    "classical",
+    "references",
+    "background"
+  ],
+  "text": "classical-results-background.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-classical-results-background/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:classical-results-background</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-classical-results-background</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:classical-results-background">en/quantum-observable-universe/#prose:classical-results-background</a>.</p>
+<section class="fa-node-text">
+<p>Two kinds of classical mathematics appear in this paper. Results that a derivation of the framework rests on are stated in the body as propositions and proved where they enter. The results collected here are of the other kind: standard background that the text uses in passing, where restating a proof would add length without adding to the argument. Each entry names the result, a standard source, and where the paper uses it.</p>
+<p><strong>Hyperbolisation and rigidity.</strong> A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant <span class="cite" data-keys="thurston1978 mostow1968 prasad1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mostow1968/">Mostow 1968</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/prasad1973/">Prasad 1973</a>]</span>. The paper uses this whenever a hyperbolic volume is treated as an invariant of the knot rather than of a chosen geometry, for instance near the exceptional divisor (<a href="../../../../../en/quantum-observable-universe/#sec:approach-to-exceptional-divisor">approach to the exceptional divisor</a>) and in the depth-<code class="language-math math-inline">\omega</code> obstruction (<a href="../../../../../en/quantum-observable-universe/#rem:perpetual-obstruction-depth-omega">perpetual obstruction</a>).</p>
+<p><strong>Kazhdan–Lusztig theory.</strong> The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants <span class="cite" data-keys="kazhdan-lusztig1979">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kazhdan-lusztig1979/">Kazhdan and Lusztig 1979</a>]</span>, are used for the Borromean observable (<a href="../../../../../en/quantum-observable-universe/#def:f-bor-borromean-observable">Borromean observable</a>) and in the modular and positivity conjectures (<a href="../../../../../en/quantum-observable-universe/#conj:on-p-modular-hecke">p-modular Hecke</a>, <a href="../../../../../en/quantum-observable-universe/#conj:wenzl-positivity-implies-aether-positivity">Wenzl positivity</a>).</p>
+<p><strong>The Littlewood–Richardson rule.</strong> Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>]</span>. The fusion process uses the rule in this form (<a href="../../../../../en/quantum-observable-universe/#def:fusion-process">fusion process</a>, <a href="../../../../../en/quantum-observable-universe/#rem:diagrammatic-double-magic-lr-fusion-context">double-magic fusion</a>).</p>
+<p><strong>The Cauchy–Schwarz inequality.</strong> For a positive state, <code class="language-math math-inline">|\omega(a^*b)|^2 \le \omega(a^*a)\,\omega(b^*b)</code> <span class="cite" data-keys="horn-johnson-2013">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/horn-johnson-2013/">Horn and Johnson 2013</a>]</span>. It is used in the GNS embedding (<a href="../../../../../en/quantum-observable-universe/#prf:algebraic-gns-embedding">GNS embedding</a>) and in the Sobolev estimates of the fluid chapter (<a href="../../../../../en/quantum-observable-universe/#rem:q-spectral-sobolev-sketch">spectral Sobolev</a>, <a href="../../../../../en/quantum-observable-universe/#rem:q-ns-proof-details">proof details</a>).</p>
+<p><strong>The Perron–Frobenius theorem.</strong> A nonnegative irreducible matrix has a simple positive eigenvalue of largest modulus with a positive eigenvector <span class="cite" data-keys="horn-johnson-2013">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/horn-johnson-2013/">Horn and Johnson 2013</a>]</span>. It underlies the numerical fallback for the heat kernel (<a href="../../../../../en/quantum-observable-universe/#rem:q-heat-kernel-computational-fallback">computational fallback</a>), the Gaussian obstruction at <code class="language-math math-inline">q_0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:q-gaussian-obstruction-at-q0">Gaussian obstruction</a>) and the fluctuation analysis of the Markov chain (<a href="../../../../../en/quantum-observable-universe/#rem:markov-chain-fluctuations">Markov fluctuations</a>).</p>
+<p><strong>Kirchhoff's matrix-tree theorem.</strong> The number of spanning trees of a graph is any cofactor of its Laplacian, and the weighted version expresses effective conductances through spanning-tree sums <span class="cite" data-keys="biggs1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/biggs1993/">Biggs 1993</a>]</span>. It is used for the electrical network (<a href="../../../../../en/quantum-observable-universe/#def:electrical-network">electrical network</a>), the tree–cotree split on Bring's surface (<a href="../../../../../en/quantum-observable-universe/#rem:bring-tree-cotree">tree and cotree</a>) and the log-determinant of the colour ladder (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-ladder-log-det">ladder log-determinant</a>).</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:classical-results-background</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Background theorems cited, not restated</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>classical</li><li>references</li><li>background</li></ul></dd>
+<dt>text</dt><dd>classical-results-background.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

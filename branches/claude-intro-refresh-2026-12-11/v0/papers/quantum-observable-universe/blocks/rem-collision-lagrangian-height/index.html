@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:collision-lagrangian-height</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-collision-lagrangian-height",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:collision-lagrangian-height",
+  "kind": "remark",
+  "title": "The LP dual of reading 3 as a collision height",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-collision-transition",
+    "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold",
+    "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
+    "papers/quantum-observable-universe/blocks/def-confined-particle",
+    "papers/quantum-observable-universe/blocks/alg-collision-height-sdp-certificate"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
+  "tags": [
+    "confinement",
+    "collision",
+    "lp-dual",
+    "shadow-price",
+    "legendre-transform",
+    "negative-result"
+  ],
+  "text": "collision-lagrangian-height.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-collision-lagrangian-height/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:collision-lagrangian-height</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-collision-lagrangian-height</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:collision-lagrangian-height">en/quantum-observable-universe/#rem:collision-lagrangian-height</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The LP dual of reading 3 as a collision height.</strong> <a href="../../../../../en/quantum-observable-universe/#prop:collision-no-metastability">No metastability under free tunnelling</a> says that a <a href="../../../../../en/quantum-observable-universe/#def:collision-transition">collision gap</a> between <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confined particles</a> needs unconfined states to cost height. The reading-3 selection supplies a candidate without a choice. It is the integer program "least crossings subject to <code class="language-math math-inline">\chi_\lambda \ge 0</code> on every live block". Its linear relaxation over mixtures of words has a dual,</p>
+<pre><code class="language-math math-display">g(\mu) \;=\; \min_{s}\Bigl(c(s) - \textstyle\sum_\lambda \mu_\lambda\,\chi_\lambda(s)\Bigr), \qquad \mu \ge 0,</code></pre>
+<p>which is the negative Legendre–Fenchel transform of the crossing cost <code class="language-math math-inline">c</code> as a function on character space. The maximiser <code class="language-math math-inline">\mu^\ast</code> is the shadow price of confinement. The value <code class="language-math math-inline">g(\mu^\ast)</code> is the convex-hull value, and the difference from the integer optimum is the energy that the convex (Legendre) picture cannot see. Two heights follow: the penalty <code class="language-math math-inline">c + \mu^\ast \sum_\lambda \max(0, -\chi_\lambda)</code>, and the Lagrangian <code class="language-math math-inline">L = c - \mu^\ast \cdot \chi</code>, which rewards positive characters as well as penalising negative ones.</p>
+<p><strong>One particle.</strong> For the powers <code class="language-math math-inline">V^k</code> of the pair-production vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> in <code class="language-math math-inline">H_3(q)</code>, the dual has a single active multiplier <code class="language-math math-inline">\mu^\ast_{(2,1)} \approx 1.3167</code>. The relaxation mixes <code class="language-math math-inline">V</code> and <code class="language-math math-inline">V^3</code> with value <code class="language-math math-inline">\approx 3.374</code>, against the integer value <code class="language-math math-inline">6</code>. The penalty height at <code class="language-math math-inline">\mu^\ast</code> is too weak: <code class="language-math math-inline">V^3</code> is metastable under it only for weights above <code class="language-math math-inline">\approx 2.196</code>. The Lagrangian height works exactly. For <code class="language-math math-inline">k \le 12</code> its local minima are the confined powers <code class="language-math math-inline">k = 0, 3, 6, 9, 12</code> and no others. The gaps rise by <code class="language-math math-inline">\approx 7.2</code>–<code class="language-math math-inline">7.8</code> per added <code class="language-math math-inline">V^3</code> and fall by <code class="language-math math-inline">\approx 1.4</code>–<code class="language-math math-inline">1.8</code>, as the <a href="../../../../../en/quantum-observable-universe/#prop:collision-gap-threshold">gap threshold</a> requires.</p>
+<p><strong>Two bonded particles.</strong> For two particles <code class="language-math math-inline">V^{k_0}, V^{k_1}</code> on adjacent windows of <code class="language-math math-inline">H_6(q)</code> with one bond of power <code class="language-math math-inline">m</code> (<code class="language-math math-inline">k_i \le 6</code>, <code class="language-math math-inline">m \le 3</code>), the dual is not degenerate. Its three active multipliers are unique on the optimal face: <code class="language-math math-inline">\mu^\ast_{(5,1)} \approx 0.9523</code> on the bonded group and <code class="language-math math-inline">\mu^\ast_{(2,1)} \approx 1.0032</code> on each particle alone. The relaxation has value <code class="language-math math-inline">\approx 11.088</code> against the integer value <code class="language-math math-inline">16</code>, attained only at <code class="language-math math-inline">(3,3;1)</code>. The confined states of the Lagrangian height that are metastable are <code class="language-math math-inline">(3,3;1)</code>, <code class="language-math math-inline">(3,6;1)</code>, <code class="language-math math-inline">(6,3;1)</code> and <code class="language-math math-inline">(6,6;1)</code>: each adds <code class="language-math math-inline">V^3</code> to a particle, with gaps up <code class="language-math math-inline">\approx 7.68</code> and down <code class="language-math math-inline">\approx 1.66</code>. The bond powers <code class="language-math math-inline">m = 2, 3</code> fall to <code class="language-math math-inline">m = 1</code> at zero energy. Five unconfined states are also local minima. Three of them, <code class="language-math math-inline">(1,1;1)</code>, <code class="language-math math-inline">(1,3;1)</code> and <code class="language-math math-inline">(3,1;1)</code>, sit at the dual value <code class="language-math math-inline">g(\mu^\ast)</code> together with the confined <code class="language-math math-inline">(3,3;1)</code>, because by complementary slackness every state that carries weight in the optimal mixture minimises <code class="language-math math-inline">L</code>. So in the two-particle case the dual height ties the integer optimum with the unconfined support of the relaxation. It does not separate them.</p>
+<p><strong>Two bonded particles, matrix test.</strong> If confinement is read as positivity of the symmetric part of <code class="language-math math-inline">\rho_\lambda(w)</code> on each live block, rather than of the character alone, the dual becomes a semidefinite program with matrix multipliers <code class="language-math math-inline">Y_\lambda \succeq 0</code> and height <code class="language-math math-inline">H = c - \sum_\lambda \langle Y_\lambda, S_\lambda\rangle - \mu\cdot\chi</code>. On the same system with <code class="language-math math-inline">k_i \le 6</code> the matrix test rejects the bond powers <code class="language-math math-inline">m = 1, 3</code> and keeps <code class="language-math math-inline">m = 2</code>. Solved in multiple precision, the dual value is <code class="language-math math-inline">g^\ast \approx 13.09599202959685760180</code>, and the integer optimum with both particles present, <code class="language-math math-inline">(3,3;2)</code> at cost <code class="language-math math-inline">20</code>, attains it. All nine confined states <code class="language-math math-inline">(k_0, k_1; 2)</code> with <code class="language-math math-inline">k_i \in \{0, 3, 6\}</code> are metastable, each added <code class="language-math math-inline">V^3</code> raising the height by <code class="language-math math-inline">\approx 6.0</code>. Only two unconfined states, <code class="language-math math-inline">(5,0;1)</code> and <code class="language-math math-inline">(5,3;1)</code>, are local minima. The tie between the integer optimum and unconfined states in the optimal mixture remains, for the same complementary-slackness reason.</p>
+<p><strong>Three bonded particles.</strong> For the open chain of three particles with two bonds, the relaxation is degenerate: value <code class="language-math math-inline">\approx 18.52</code> against the integer value <code class="language-math math-inline">30</code>, supported on unconfined mixtures. The Lagrangian height is flat across many states: 27 of its 35 local minima are unconfined, and the cost-30 integer optimum is not metastable. So the dual fixes the height of a single particle. For bound systems it fixes the multipliers at two particles, but its minima include the unconfined support of the relaxation, and at three particles it fixes neither. The many-body height is open.</p>
+<p><strong>Three bonded particles, matrix test.</strong> On the same open chain with the matrix test on the live blocks <code class="language-math math-inline">(9), (8,1), (7,2), (6,3), (5,4)</code> of <code class="language-math math-inline">H_9(q)</code>, <code class="language-math math-inline">27</code> states pass, every one with <code class="language-math math-inline">k_i \in \{0, 3, 6\}</code> and both bond powers <code class="language-math math-inline">m = 2</code>. Of those with all three particles present, the cheapest is <code class="language-math math-inline">(3,3,3;2,2)</code> at cost <code class="language-math math-inline">34</code>. The semidefinite dual is certified exactly at the rational <code class="language-math math-inline">\hat q</code> given by the 50-digit pin: rational <code class="language-math math-inline">g_L \le g^\ast \le g_R</code> with</p>
+<pre><code class="language-math math-display">g^\ast \approx 23.40209222910499018502094308263782228667216, \qquad g_R - g_L \approx 1.06\times 10^{-44}.</code></pre>
+<p>Imposing the two-particle matrix test on each adjacent pair through the Markov conditional expectation <code class="language-math math-inline">H_9 \to H_6</code> is an outer relaxation, with interval-certified value <code class="language-math math-inline">\approx 18.91905914581072885</code>. The difference <code class="language-math math-inline">\approx 4.483</code> is the part of the height that no pairwise positivity condition sees, which is the three-body term. The two-particle data alone cannot fix it.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:collision-lagrangian-height</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The LP dual of reading 3 as a collision height</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-collision-transition</li><li>papers/quantum-observable-universe/blocks/prop-collision-gap-threshold</li><li>papers/quantum-observable-universe/blocks/prop-collision-no-metastability</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li><li>papers/quantum-observable-universe/blocks/alg-collision-height-sdp-certificate</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-collision-no-metastability</dd>
+<dt>tags</dt><dd><ul><li>confinement</li><li>collision</li><li>lp-dual</li><li>shadow-price</li><li>legendre-transform</li><li>negative-result</li></ul></dd>
+<dt>text</dt><dd>collision-lagrangian-height.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

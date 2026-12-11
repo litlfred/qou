@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dvfy",
+  "dcterms:title": "Lit-formalise: discrete Kelvin circulation (total + harmonic) as content block",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T16:27:37Z",
+  "dcterms:modified": "2026-11-25T16:27:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-i6e2/",
+    "dcterms:identifier": "qou-i6e2",
+    "dcterms:title": "Session: formalise fluid/holography literature in the QOU q-NS setup (qou-0nqs)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dvfy--lit-formalise-discrete-kelvin-circulation-total-ha.md"
+  },
+  "dcterms:description": "Owner (2026-11-25): 'bean up to lean formalize and add'; desired = author request (case a). Process per owner: (1) Lean the paper statement faithfully, proof as template; (2) round-trip verdict on statement+result; (3) general QOU q-NS statement as separate declaration, general→paper where possible; (4) staged conjectures with attempt log; (5) provenance in narrative and formally. Done when: sorry-free Lean or honest conjecture carrier + validated content block. Base: QOU/FluidDynamics/DECNavierStokes.lean (PR #9434), audit docs/audits/2026-11-25-qns-literature-formalisation.md.\n\nRESUME STATE 2026-11-25T16:30Z: generic Lean already proved in QOU/FluidDynamics/DECNavierStokes.lean (PR #9434, branch claude/qns-literature-formalization-2026-11-25, lean-direct exit 0). NEXT: paper-faithful statement + round-trip verdict + content block (.ts/.md, uses def:q-navier-stokes). BLOCKERS: none. ROUTE: restore oleans per AGENTS.md Step 0, lean -DautoImplicit=false -s 65536."
+}

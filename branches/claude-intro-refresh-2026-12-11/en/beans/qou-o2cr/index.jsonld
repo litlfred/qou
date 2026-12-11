@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o2cr",
+  "dcterms:title": "Observation-closure reading (remark beside def:observation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T19:33:05Z",
+  "dcterms:modified": "2026-12-10T19:33:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o2cr--observation-closure-reading.md"
+  },
+  "dcterms:description": "Tracking bean for rem:observation-closure-reading. Owner card 2026-12-10: \"Observation-closure reading as remark\". Interpretation only: an observation's readout is a closed diagram, blind to the probe's conjugation (trace cyclicity, thm:categorical-trace-properties) and transcription-independent (prop:closed-diagram-observer-independence). Close when the PR merges."
+}

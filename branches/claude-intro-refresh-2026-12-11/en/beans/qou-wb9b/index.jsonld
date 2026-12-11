@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wb9b",
+  "dcterms:title": "Slice B of qou-wb99: clear the finrank uses that sit only inside proofs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T19:40:00Z",
+  "dcterms:modified": "2026-11-29T19:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wb99/",
+    "dcterms:identifier": "qou-wb99",
+    "dcterms:title": "Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wb9b--finrank-proof-only-zorn-users.md"
+  },
+  "dcterms:description": "The owner chose option A on 2026-11-29 (\"A... but keep going on analysis and derivation\").\n\nMathlib defines `Module.finrank` through `Cardinal`, so any declaration whose statement names `finrank` reaches Zorn whatever its proof does. Of the 184 algebraic Zorn roots through `Module.finrank`, 134 name it in the statement. Leave those as they are: restating them with basis counts is option B and needs the owner.\n\nAbout 10 roots use `finrank` only inside the proof. Replace it there with `Fintype.card` of an explicit basis, following slices 1 and A (#10413, #10417):\n\n- QOU/MassTheory/brings_euler_characteristic.lean: hochschildEulerChar, hochschild_euler_eq_two_sub_two_genus\n- BraidKnotOctonion/OVTopAssembly.lean: snSpectralData\n- BraidKnotOctonion/PieceASpechtCharacter.lean: trace_centralC2_regular_rep\n- MathlibExt/MajStandardization.lean: SnWedderburnSpectralData.rank\n- BraidKnotOctonion/SnIsotypicSpechtSplitInstance.lean: instSnIsotypicSpechtSplit, matrixSplit_centralC2, matrixSplit_centralC2_sub_eq_zero\n- BraidKnotOctonion/OctonionicSu3RankObstruction.lean: no_faithful_generator_identification\n- MathlibExt/EulerCharacteristic.lean: imRank\n\nThen record `finrank` as the Zorn boundary in the strata report. The root list is /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json. The build-and-measure tooling is in scripts/lean/axiom-strata/, and an import-cone driver is described in #10417.\n\n## Done when\nThe proof-only roots above are S2 in an AxiomStrata scan, all affected cone modules build, and the PR is merged.\n\n## 2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)\nPR #10945, issue #10941, branch claude/project-thread-k2pl0g. Moved from S3 to S2 (AxiomStrata, axioms [propext, Classical.choice, Quot.sound], no sorryAx): `hochschildEulerChar` (Fintype.card of the `curveHochschildBasis` index type, bridge `finrank_curveHochschildSpace_eq_card`), `hochschild_euler_eq_two_sub_two_genus`, and `no_faithful_generator_identification` (`le_of_fin_injective`). The whole import cone of the only importer rebuilds in an overlay (24 modules).\nLeft alone because finrank reaches them through the STATEMENT: `snSpectralData` and `SnWedderburnSpectralData.rank` (the structure field `rank` names finrank; it lives in RegularRepBlockTrace.lean, not MajStandardization.lean), `trace_centralC2_regular_rep`, `matrixSplit_centralC2`, `matrixSplit_centralC2_sub_eq_zero`, and `instSnIsotypicSpechtSplit` (whose class field has type `Matrix (Fin (finrank …))`). `imRank` is defined as the finrank of a range, which has no explicit basis. These all need option B. I recorded the Zorn boundary in scripts/lean/axiom-strata/README.md, because the /mnt strata report is not reachable here. Still open: the merge."
+}

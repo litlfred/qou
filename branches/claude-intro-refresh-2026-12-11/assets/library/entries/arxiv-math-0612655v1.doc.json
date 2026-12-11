@@ -1,0 +1,566 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-0612655v1",
+  "title": "arxiv-math-0612655v1",
+  "variant": "pdf",
+  "pages": 25,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Preliminaries",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-preliminaries"
+    },
+    {
+      "level": 1,
+      "title": "S3 S3",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Twistors spaces",
+      "number": null,
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-twistors-spaces"
+    },
+    {
+      "level": 1,
+      "title": "The 6-sphere",
+      "number": null,
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-the-6-sphere"
+    },
+    {
+      "level": 1,
+      "title": "Classification",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-classification"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 4,
+      "labelStart": "1",
+      "labelEnd": "4",
+      "words": 1338,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kahler homogeneous",
+          "heading": false
+        },
+        {
+          "term": "kahler manifolds",
+          "heading": false
+        },
+        {
+          "term": "kahler structure",
+          "heading": false
+        },
+        {
+          "term": "kahler geometry",
+          "heading": false
+        },
+        {
+          "term": "twistor spaces",
+          "heading": false
+        },
+        {
+          "term": "wolf conjecture",
+          "heading": false
+        },
+        {
+          "term": "quaternion-kahler manifolds",
+          "heading": false
+        },
+        {
+          "term": "twistor theory",
+          "heading": false
+        }
+      ],
+      "extract": "‘arXiv:math/0612655v1 [math.DG] 21 Dec 2006: Homogeneous nearly Kahler manifolds Jean-Baptiste Butruille Abstract We classify six-dimensional homogeneous nearly Kahler manifolds and give a positive answer to Gray and Wolf’s conjecture: every homogeneous nearly Kahler manifold is a Riemannian 3-symmetric space equipped with its canonical almost Hermitian structure. The only four examples in di- mension 6 are S* x $®,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-preliminaries",
+      "number": null,
+      "title": "Preliminaries",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 13,
+      "labelStart": "4",
+      "labelEnd": "13",
+      "words": 3706,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kahler manifolds",
+          "heading": false
+        },
+        {
+          "term": "kahler structure",
+          "heading": false
+        },
+        {
+          "term": "cyclic co-frame",
+          "heading": false
+        },
+        {
+          "term": "kahler form",
+          "heading": false
+        },
+        {
+          "term": "almost hermitian",
+          "heading": false
+        },
+        {
+          "term": "reductive metric",
+          "heading": false
+        },
+        {
+          "term": "hermitian connection",
+          "heading": false
+        },
+        {
+          "term": "biinvariant metric",
+          "heading": false
+        }
+      ],
+      "extract": "symmetric spaces Nearly Kahler manifolds are a type of almost Hermitian manifolds i.e. 2n- dimensional real manifolds with a U(n)-structure (a U(n)-reduction of the frame bundle) or equivalently, with a pair of tensors (g,J) or (g,w), where g is a Riemannian metric, J an almost complex structure compatible with g in the sense that VX,Y ETM, g(JX, JY) =9(X,Y) (J is orthogonal with respect to g pointwise) and w is a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-twistors-spaces",
+      "number": null,
+      "title": "Twistors spaces",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 17,
+      "labelStart": "13",
+      "labelEnd": "17",
+      "words": 1980,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kahler structures",
+          "heading": false
+        },
+        {
+          "term": "twistor fibrations",
+          "heading": false
+        },
+        {
+          "term": "twistor space",
+          "heading": false
+        },
+        {
+          "term": "isotropy representation",
+          "heading": false
+        },
+        {
+          "term": "almost complex",
+          "heading": false
+        },
+        {
+          "term": "riemannian manifold",
+          "heading": false
+        },
+        {
+          "term": "invariant almost",
+          "heading": false
+        },
+        {
+          "term": "orthonormal co-frame",
+          "heading": false
+        }
+      ],
+      "extract": "CP? and the flag manifold F? The twistor space Z of a 4-dimensional, Riemannian, oriented manifold (N, h) is equipped with two natural almost complex structures. The first, J, studied by Atiyah, Hitchin and Singer [2], is integrable as soon as N is self-dual, i.e one half of the Wey] tensor of h vanishes, while the second J_, which was first considered by Salamon and Eels in [16], is never integrable. Now, on Z,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-the-6-sphere",
+      "number": null,
+      "title": "The 6-sphere",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 19,
+      "labelStart": "17",
+      "labelEnd": "19",
+      "words": 541,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kahler structure",
+          "heading": false
+        },
+        {
+          "term": "tangent space",
+          "heading": false
+        },
+        {
+          "term": "sphere",
+          "heading": true
+        },
+        {
+          "term": "metric",
+          "heading": false
+        },
+        {
+          "term": "vector space",
+          "heading": false
+        },
+        {
+          "term": "round",
+          "heading": false
+        },
+        {
+          "term": "orthogonal",
+          "heading": false
+        },
+        {
+          "term": "embeddings",
+          "heading": false
+        }
+      ],
+      "extract": "cording to what precedes, nearly Kahler structure on S°, compatible with go, 17 define a parallel or equivalently, a constant 3-form on R’. This form must have the appropriate algebraic type, ie. be an element of the open orbit O ~ GL(7,R)/G2 Cc A®R’. But it must also induce the good metric (the cone metric) on R’. Finally the 3-forms that parametrize 7 belong to a subset of O, isomorphic to SO(7)/G2. Oo The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-classification",
+      "number": null,
+      "title": "Classification",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 25,
+      "labelStart": "19",
+      "labelEnd": "25",
+      "words": 2778,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kahler manifolds",
+          "heading": false
+        },
+        {
+          "term": "kahler geometry",
+          "heading": false
+        },
+        {
+          "term": "quaternionic kahler",
+          "heading": false
+        },
+        {
+          "term": "stru tures",
+          "heading": false
+        },
+        {
+          "term": "kahler structure",
+          "heading": false
+        },
+        {
+          "term": "quaternion-kahler manifolds",
+          "heading": false
+        },
+        {
+          "term": "twistor spaces",
+          "heading": false
+        },
+        {
+          "term": "kähler manifolds",
+          "heading": false
+        }
+      ],
+      "extract": "of the theorems In this section, we draw all the useful conclusions of the facts gathered in the previous sections about nearly Kahler manifolds and synthesize all the results to achieve the proof of theorems [I] and 2] As such, the conjecture of Gray and Wolf is not easy to settle because the notion of a nearly Kahler manifold, or even of a 3-symmetric space, are too rich. Indeed, the classification of 3-symmetric",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "kahler homogeneous",
+      "heading": false
+    },
+    {
+      "term": "kahler manifold",
+      "heading": false
+    },
+    {
+      "term": "kahler structure",
+      "heading": false
+    },
+    {
+      "term": "kahler geometry",
+      "heading": false
+    },
+    {
+      "term": "kahler form",
+      "heading": false
+    },
+    {
+      "term": "quaternionic kahler",
+      "heading": false
+    },
+    {
+      "term": "riemannian homogeneous",
+      "heading": false
+    },
+    {
+      "term": "twistor spaces",
+      "heading": false
+    },
+    {
+      "term": "almost hermitian",
+      "heading": false
+    },
+    {
+      "term": "riemannian symmetric",
+      "heading": false
+    },
+    {
+      "term": "almost complex",
+      "heading": false
+    },
+    {
+      "term": "invariant almost",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 5,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 5,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 5 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-0612655v1"
+  }
+}

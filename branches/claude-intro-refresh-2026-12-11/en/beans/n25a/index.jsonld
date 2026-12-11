@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "n25a",
+  "dcterms:title": "folio: detectRegimes \\bq\\b na-guard false-positives on uses[] labels containing 'q' (e.g. rem:toffoli-q-and) — strip uses[]/label refs before regime detection",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T11:16:52Z",
+  "dcterms:modified": "2026-07-11T11:37:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/n25a--folio-detectregimes-bqb-na-guard-false-positives-o.md"
+  },
+  "dcterms:description": ""
+}

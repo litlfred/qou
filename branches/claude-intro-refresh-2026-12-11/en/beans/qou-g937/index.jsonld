@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g937",
+  "dcterms:title": "Computations: rename 'intrinsic mass-in-u' column header in m_sym_error_budget.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T19:09:27Z",
+  "dcterms:modified": "2026-11-29T10:23:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g937--computations-rename-intrinsic-mass-in-u-column-hea.md"
+  },
+  "dcterms:description": "## Round 47 Implementation (PR #8153, `status: in-progress`)\n\n- **Computations fix (`computations/m_sym_error_budget.py`)**:\n  - Renamed the Table 3 column header from `intrinsic mass-in-u (ppQ)` to `σ mass-in-u (ppQ)`.\n- **PR**: https://github.com/litlfred/qou/pull/8153 (`95e28f261d9c08b118bd02c63a82c44dafe6174c`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:schur-weyl-mass-decomposition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:schur-weyl-mass-decomposition",
+  "kind": "proof",
+  "title": "Proof of the Schur–Weyl decomposition of the atomic mass trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/macdonald1995",
+    "references/jones1987"
+  ],
+  "text": "schur-weyl-mass-decomposition-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:schur-weyl-mass-decomposition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:schur-weyl-mass-decomposition">en/quantum-observable-universe/#prf:schur-weyl-mass-decomposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Schur–Weyl decomposition of the atomic mass trace.</strong> The idea is to realise the Markov trace as a normalised quantum trace on <code class="language-math math-inline">V^{\otimes n}</code>, with <code class="language-math math-inline">V</code> two-dimensional. Quantum Schur–Weyl duality then splits <code class="language-math math-inline">V^{\otimes n}</code> into pieces <code class="language-math math-inline">V(\lambda) \otimes S^\lambda</code>. On each piece the quantum trace factors as the <code class="language-math math-inline">q</code>-dimension of <code class="language-math math-inline">V(\lambda)</code> times the Specht character, and the <code class="language-math math-inline">q</code>-dimension is a Schur polynomial.</p>
+<p><strong>Step 1: a quantum-trace model of <code class="language-math math-inline">\mathrm{tr}_M</code>.</strong> Let <code class="language-math math-inline">V = K e_1 \oplus K e_2</code> with <code class="language-math math-inline">K = \mathbb{Q}(q)</code>, and let <code class="language-math math-inline">\check R</code> act on <code class="language-math math-inline">V \otimes V</code> by</p>
+<pre><code class="language-math math-display">\check R(e_a \otimes e_a) = q\, e_a \otimes e_a,\qquad
+\check R(e_1 \otimes e_2) = e_2 \otimes e_1,\qquad
+\check R(e_2 \otimes e_1) = e_1 \otimes e_2 + h\, e_2 \otimes e_1,</code></pre>
+<p>with <code class="language-math math-inline">h = q - q^{-1}</code>. On the block spanned by <code class="language-math math-inline">e_1 \otimes e_2</code> and <code class="language-math math-inline">e_2 \otimes e_1</code>, <code class="language-math math-inline">\check R</code> has trace <code class="language-math math-inline">h</code> and determinant <code class="language-math math-inline">-1</code>. So <code class="language-math math-inline">\check R</code> has eigenvalue <code class="language-math math-inline">q</code> on a three-dimensional space and <code class="language-math math-inline">-q^{-1}</code> on a line, and it satisfies <code class="language-math math-inline">\check R^2 = h\check R + 1</code>. It also satisfies the braid relation <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>. Letting <code class="language-math math-inline">\sigma_i</code> act as <code class="language-math math-inline">\check R</code> on factors <code class="language-math math-inline">i, i+1</code> therefore gives a representation <code class="language-math math-inline">\rho_n</code> of <code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes n}</code>. Put <code class="language-math math-inline">D = \mathrm{diag}(q, q^{-1})</code>, so that <code class="language-math math-inline">\mathrm{Tr}\,D = [2]_q</code>, and define</p>
+<pre><code class="language-math math-display">\tau_n(x) = [2]_q^{-n}\,\mathrm{Tr}\bigl(D^{\otimes n}\rho_n(x)\bigr).</code></pre>
+<p>This functional has the three properties that define the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>:</p>
+<ul>
+<li><em>Normalisation.</em> <code class="language-math math-inline">\tau_n(1) = (\mathrm{Tr}\,D)^n/[2]_q^n = 1</code>. Also <code class="language-math math-inline">\tau_{n+1}(x) = \tau_n(x)</code> for <code class="language-math math-inline">x \in H_n</code>, because the last factor contributes <code class="language-math math-inline">\mathrm{Tr}\,D/[2]_q = 1</code>.</li>
+<li><em>Trace property.</em> <code class="language-math math-inline">\check R</code> preserves the weight spaces <code class="language-math math-inline">K e_1\otimes e_1</code>, <code class="language-math math-inline">K e_2 \otimes e_2</code> and <code class="language-math math-inline">\mathrm{span}\{e_1\otimes e_2, e_2\otimes e_1\}</code>, and <code class="language-math math-inline">D \otimes D</code> is scalar on each of them. So <code class="language-math math-inline">D^{\otimes n}</code> commutes with <code class="language-math math-inline">\rho_n(H_n)</code>, and cyclicity of <code class="language-math math-inline">\mathrm{Tr}</code> gives <code class="language-math math-inline">\tau_n(xy) = \tau_n(yx)</code>.</li>
+<li><em>Markov property.</em> The partial trace <code class="language-math math-inline">P = (\mathrm{id} \otimes \mathrm{Tr}\,D\,\cdot)(\check R)</code> is computed directly from the formulas above: <code class="language-math math-inline">P e_1 = q \cdot q\, e_1</code> and <code class="language-math math-inline">P e_2 = (q h + q^{-1} q)\, e_2 = q^2 e_2</code>. So <code class="language-math math-inline">P = q^2\,\mathrm{id}</code>, and</li>
+</ul>
+<pre><code class="language-math math-display">\tau_{n+1}(x\sigma_n) = [2]_q^{-(n+1)}\,\mathrm{Tr}\bigl(D^{\otimes n}\rho_n(x)\, q^2\bigr) = \frac{q^2}{[2]_q}\,\tau_n(x) = \frac{q^3}{q^2+1}\,\tau_n(x) = z\,\tau_n(x).</code></pre>
+<p>By the uniqueness part of that theorem, <code class="language-math math-inline">\tau_n = \mathrm{tr}_M</code>. As a check, the model reproduces <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code> of <a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">the Markov pair identity</a>.</p>
+<p><strong>Step 2: Schur–Weyl splitting.</strong> By quantum Schur–Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, as a <code class="language-math math-inline">U_q(\mathfrak{gl}_2) \otimes H_n(q)</code>-module,</p>
+<pre><code class="language-math math-display">V^{\otimes n} \;\cong\; \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le 2} V(\lambda) \otimes S^\lambda .</code></pre>
+<p>Here <code class="language-math math-inline">D^{\otimes n}</code> is the action of a group-like element of <code class="language-math math-inline">U_q(\mathfrak{gl}_2)</code>, which acts on a vector of weight <code class="language-math math-inline">(a, b)</code> by <code class="language-math math-inline">q^{a-b}</code>. Taking the trace of <code class="language-math math-inline">D^{\otimes n}\rho_n(x)</code> summand by summand gives <code class="language-math math-inline">\mathrm{Tr}_{V(\lambda)}(D)\cdot\chi^\lambda(x)</code>, and <code class="language-math math-inline">\mathrm{Tr}_{V(\lambda)}(D)</code> is the character of <code class="language-math math-inline">V(\lambda)</code> at <code class="language-math math-inline">\mathrm{diag}(q, q^{-1})</code>, which is <code class="language-math math-inline">s_\lambda(q, q^{-1})</code>. The labels match the chapter: <code class="language-math math-inline">\sigma_i</code> acts by <code class="language-math math-inline">q</code> on <code class="language-math math-inline">V(2) = \mathrm{Sym}^2_q V</code>, so <code class="language-math math-inline">S^{(n)}</code> is the symmetric block on which <code class="language-math math-inline">\sigma_i \mapsto q</code>. Hence, for every <code class="language-math math-inline">x \in H_n(q)</code>,</p>
+<pre><code class="language-math math-display">\mathrm{tr}_M(x) = \sum_{\lambda \vdash n} \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,n}}\,\chi^\lambda(x),</code></pre>
+<p>where partitions with three or more rows contribute nothing, because a Schur polynomial in two variables vanishes on them.</p>
+<p><strong>Step 3: the hook form.</strong> The hook-content formula <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>]</span>, written with balanced <code class="language-math math-inline">q</code>-integers, gives <code class="language-math math-inline">s_\lambda(q, q^{-1}) = \prod_{x\in\lambda}[2 + c(x)]_q / [h(x)]_q</code>. This produces the <code class="language-math math-inline">q</code>-hook product <code class="language-math math-inline">H_q(\lambda)</code> in the denominator. Setting <code class="language-math math-inline">n = 3A</code> and <code class="language-math math-inline">x = \mathcal{A}</code>, the <a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a>, gives the decomposition of the statement, with both forms of the weight <code class="language-math math-inline">w_\lambda</code>. The <code class="language-math math-inline">q</code>-hook product enters the denominator only through this formula, together with the content product and the normalisation <code class="language-math math-inline">[2]_q^{-3A}</code>.</p>
+<p><strong>Check at <code class="language-math math-inline">A = 1</code>.</strong> The weights are <code class="language-math math-inline">w_{(3)} = [4]_q/[2]_q^3</code>, <code class="language-math math-inline">w_{(2,1)} = [2]_q/[2]_q^3</code> and <code class="language-math math-inline">w_{(1,1,1)} = 0</code>. From <code class="language-math math-inline">[2]_q^3 = [4]_q + 2[2]_q</code> it follows that <code class="language-math math-inline">\mathrm{tr}_M(1) = ([4]_q + 2[2]_q)/[2]_q^3 = 1</code>. Also <code class="language-math math-inline">\mathrm{tr}_M(\sigma_1) = (q[4]_q + [2]_q(q - q^{-1}))/[2]_q^3 = (q^2+1)^2/[2]_q^3 = z</code>. So all three Wedderburn blocks of <code class="language-math math-inline">H_3(q)</code> are present, but the alternating block <code class="language-math math-inline">(1,1,1)</code> carries zero weight in <code class="language-math math-inline">\mathrm{tr}_M</code>. ∎</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:schur-weyl-mass-decomposition</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Schur–Weyl decomposition of the atomic mass trace</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-markov-pair-z2</li><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/macdonald1995</li><li>references/jones1987</li></ul></dd>
+<dt>text</dt><dd>schur-weyl-mass-decomposition-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

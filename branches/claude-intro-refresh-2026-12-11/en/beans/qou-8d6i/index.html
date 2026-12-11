@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: missing isospin symmetry term in binding, full status, tests and leads (qou-8d6i)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8d6i",
+  "dcterms:title": "GAP: missing isospin symmetry term in binding, full status, tests and leads",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-06T19:24:56Z",
+  "dcterms:modified": "2026-12-10T19:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2tzh/",
+    "dcterms:identifier": "qou-2tzh",
+    "dcterms:title": "Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md"
+  },
+  "dcterms:description": "Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread \"Trace origin of each binding term\". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half), qou-jn4w (shell), qou-brng (saturated fraction), qou-cohd (swarm handoff). Issue litlfred/qou#12566, PR #12567. Full log: handoff/section-binding-term-origins.md (project files); this bean is its durable summary.\n\n## 1. Where the error sits (PR 12563, issue 12562)\nBeta Q is a parent-daughter binding difference; the 0.56 % binding error is amplified about 221x. Model error is the differential part (e_p - e_d median 0.56 % x B_d/Q 221); the common part is 5e-5 of squared error; corr(e_p,e_d) = 0.73; ln(B_d/B_p) needed to 0.0045 % for 1 % Q. About 75-77 % of variance is asymmetry shape, pairing and Coulomb about 6 points, 18 % per-nuclide scatter. Missing asymmetry coefficient about 14 MeV, pairing about -9.2/sqrt(A), constant about +3 MeV. Coordinate change (rho, ln rho, o) does not help (dQ/drho invariant to 7e-37).\n\n## 2. Provenance of the symmetry term (answer to \"where does it come from\")\nNo braid relation produces (N-Z)^2/A. Four pieces carry isospin:\n1. Production strong part (cells face/tet/hinge + edges): isospin only through which strands are p or n, giving cell-type weights. Model T_z^2 coefficient -0.13 vs AME -1.52; |T_z| cusp about 6x AME. Not a Casimir.\n2. Flavour K = q^H is grouplike, rank 1: M_flav = M0 - Z delta, delta = 2 E0 ln q; exact zero second difference along an isobar (NucleusFlavourTerm.lean flavourMass_second_difference). Gives the beta step, never a parabola. Checked at higher weights: ln K linear in T_z exactly (d2 = 0).\n3. Ledger gaps: G2 (block-dependent braid coefficient T(T+1) at level 3A, \"evaluate the convention-D trace block by block\", NOT DONE) and G3 (em rank 0-2, Coulomb Z(Z-1)/2). G2 is the candidate home of the term.\n4. Conditional, not in production: Pauli ladder (PR 11262/12127; PauliLadderSymmetry.lean sorry-free), a_kin = eps_F/3 = 11.673 MeV on 4T^2/A. Level filling is derived; spacing at corpus density is a Reading. Discrepancy: 8.025 (PR 11877 text) vs 11.673 (committed witness): RESOLVED 2026-12-10 as a radius convention (see 3o). DOS mass factor 4.79/11.67 explains why the cochain Laplacian gives only part (PR 12379 volume-deficit audit).\nVertex/operator tables (VOA dictionary, six-operators, knot-operator basis, nuclear operator dictionary C1-C7): no symmetry-energy, isospin Casimir or T(T+1) row. Isospin is Tower-invisible (Schur-Weyl): it enters only through the block label lambda = (m,k), T = (m-k)/2, so the missing row is a G2 block-label weight.\nWeights: ladder weight = single-particle spacing d, cost d(N-Z)^2/8. Two-coupling SU(4): V = w10 P(S=1,T=0) + w01 P(S=0,T=1); kappa = gW/32, mu = -gD/16, mu/kappa = -0.786, w10/w01 = 2.30 fixed by Markov weights; scale g not derived (N-14 gap 122x short). Gibbs weights p+- = q^+-1/[2] = (1+-o)/2, z_D = q p+ give the linear piece only.\n\n## 3. Every test and its verdict (all scope a, float64 sanity probes in handoff/probes/, not witnesses)\n| test | result | verdict |\n|---|---|---|\n| U_q(sl2) coproduct, [E,F] relation, Casimir spectrum n=2..5 | [E,F] error 9e-16; eigenvalues (q^(2T+1)+q^-(2T+1))/(q-1/q)^2, multiplicities, weights correct to 6e-14 | holds |\n| Higher flavour weights (rank above 1) | ln K linear; q-Casimir parabolic only for (2T+1)h below about 1 (T below about 5 at q0), plain exponential, log linear beyond | does not supply a parabola |\n| T^2 (ladder) on 125 AME odd-A chains, 4 bands, target (-25.8,-56.2,-71.2,-69.6) | dist 1.65; decoy 5th pct 1.64, median 3.14; fraction of decoys at least as bad 0.92 | best shape but a free scale does as well |\n| T(T+1) | dist 1.86, 0.74 | marginally worse than T^2 |\n| [T][T+1] real q0 | dist 18.3 (x3 at A57-150, x22 at A151-300), 0.10 | fails: exponential growth |\n| phase-q sin(n theta)/sin(theta) | 3.96, sign flips, 0.33 | fails |\n| saturating T^2/(1+T/Tc) | 3.0, 0.55 | fails (loses the rise) |\n| ln-Casimir | 14.8, 0.14 | fails |\n| Lattice surface fraction on FCC shell ordering | 1-F = 1.30 A^(-1/3) (derived by counting, 1.28-1.36); shape dist 1.17 vs decoy median 1.60; better than 76 % of decoys | right direction and form, not significant, size and light-A steepness not derived; best-fit k at range edge (10) |\n| Associator | Drinfeld associator defect 0, change of associator is gauge conjugation, traces invariant (audit 2026-12-06-associator-defect-accuracy-error-test, not rerun) | not a candidate |\n| Dirac sector (n12 grading, induced characters, l.s) | controls l.s and l^2 (ratio about right, 1.4x strong), no row on T(T+1) | not an isospin parabola |\n| Kostant cubic Dirac, D^2 = Omega_g - Omega_h + const | not tested | untested lead for the quadratic term origin |\n| Electrical-network bound on [T][T+1] growth | network scaling document not located; no bound found | not run |\n| Flavour higher weights | see above | negative |\n| Level/fold growth and spectrum dual (user question 19:03Z) | see section 3a | not significant |\nKey conclusion: the real defect is the A-SHAPE. The target magnitude rises with A (-26 to -70) while every form tried is flat or falls; taming Casimir growth is not what is missing. An A-dependent coefficient is (surface/volume, a_A = a_V/(1+kA^(-1/3)), literature).\n\n## 3a. Level-growth and spectrum-dual test (run 2026-12-06, probe handoff/probes/level_growth_dual_test.py, float64 sanity, not a witness)\nSetup: fold closures 4,16,40,80,140 = 4*C(n+2,3); continuous level L(A) by interpolation; band median A 28/65/120/200 give L = 2.5/3.6/4.7/5.7. Target magnitude of missing curvature c2*A = 25.8/56.2/71.2/69.6 (audit, not recomputed), shape 0.37/0.81/1.02/1.0. Each candidate g(L) gets ONE best-fit scale; distance = sum |pred-target|/target. Decoy null: 2000 power laws L^p, p uniform in [-2,3], same best-scale fit: distance 5th/50th/95th pct 0.59/1.55/3.42, min 0.54.\n| candidate | dist | fraction of decoys at least as bad |\n|---|---|---|\n| L (linear in level, i.e. A^(1/3)) | 0.66 | 0.89 |\n| surface-per-level 1/(1+3/L) | 0.98 | 0.72 |\n| L/(L+2) saturating | 1.10 | 0.67 |\n| L^2 | 1.16 | 0.65 |\n| dual degeneracy A/L^2 | 1.14 | 0.66 |\n| L^3 (= A) | 1.90 | 0.35 |\n| 1/L (dual size) | 2.86 | 0.19 |\nReading (scope a, Conditional comparison only): the best polynomial is linear in the level count, c2*A ~ 13.5 L, which is the right direction (rises, flattens) and matches the rise-with-A that every Casimir form missed (Milestone 5). But it sits at the decoy 5-th percentile only (0.66 vs 0.59 pct 5), p about 0.11, the scale 13.5 MeV is free and not derived, and four band medians cannot separate it from L^p decoys, so it is NOT evidence. The spectrum-dual readings (1/L, A/L^2, degeneracy dual) do no better than their non-dual partners, and the decreasing dual 1/L is worst. No dual-spectrum contribution is seen. Not done: per-chain fit (needs per-chain binding residuals, which this probe does not read), q-dimension (q-tetrahedral) version of level degeneracy, Hilbert-series dual with the bar involution on the real fold spectrum, and the compact fill F1 variant. Nothing wired.\n\n## 4. q-dependence and special values\nC(T) = 1/(2h^2) + T(T+1) + 1/4 + O((2T+1)^2 h^2/12), h = ln q. Weights, Casimir, [2T+1]_q, Gibbs p+-, z_D all explicit in q. Special q: q = 1 (pole 1/(2h^2), weights collapse, C[S_n]); q^2 = -1 ([2] = 0, Gibbs trace zero, non-semisimple, TL delta 0); q = e^(i pi/l) (truncation T below (l-2)/2, linkage 2T+1 with 2l-(2T+1) share a Casimir, blocks T and l-1-T pair up); real q > 1 semisimple, no collapse. Corpus points q0 = 1.1099785827513808, q* about 1.371, q = 1+sqrt2 (zero of Q_beta base) are all real > 1; nearest special point q = 1 at h = 0.104. Strand count: block lambda = (n-k,k), T = (n-2k)/2, multiplicity C(n,k) - C(n,k-1); heavy nuclei need T up to about 25, i.e. n at least 50 (A-doublet reading) or 150 (3A reading); which n governs is the G2 question. Collapse fixes the weight T_z, not T (G5 isospin-state).\n\n## 5. Anomaly table (captured by model?)\nCoulomb PARTLY (22-24 % short A>=17, qou-usft radius law); d-u / EM splitting PARTLY (linear only); CSB/CIB NN forces NOT captured (mixed-edge relabel C2 model b unscored, owner a vs b); rho-omega mixing NOT; Nolen-Schiffer PARTLY (Coulomb term, same-sign shortfall 0.76-0.78); bulk symmetry energy PARTLY (ladder Conditional); surface symmetry PARTLY (lattice 1.3 A^-1/3); Wigner/SU(4) PARTLY (class compiled, no instance); isospin 3-body NOT; np vs nn/pp pairing PARTLY (t1-interface-pairing Conditional, PR 11746).\n\n## 6. Earlier findings from other threads (not redone here)\nAsymmetry shortfall audit 2026-12-05 (c2*A residual +6 at A16-40 to -24..-39 at A>=41; tetrahedra carry about half of the A-shape loss); contact-budget base audit; Pauli ladder PR 11262 (curvature 8.30 of 19.26 missing; a_kin route leaves 0.28); PR 12127; PR 12379 (lattice DOS mass); heavy-asymmetry A-shape and volume-deficit audits 2026-12-06; PR 12144/12147/12046 as cited by the coordinator (not re-read in this thread, verify before use); q-deformation audit (q-numbers are rep dimensions); bar-symmetry screening rule PR 12417 (swaps move 0.5-3 %, above 10 % are bar-asymmetric framing factors, e.g. edge share +22.5 % = q^2 in z_D = q^2/[2]).\n\n## 7. Literature\nHeld (PR 12541 light ingest): Lattimer-Prakash 2000 (astro-ph/0002232), Danielewicz-Lee 2009 (0807.3743), Bulgac-Shaginyan 1999 (nucl-th/9901100), Myers-Swiatecki 1967 (UCRL-17724) and 1979 neutron skin (LBL-9306), Weizsacker 1935, Drinfeld 1990 and 1991, Meinrenken cubic Dirac (infinite-dimensional), Shi 2023 notes (not Fetter-Walecka). Also held: CD-Bonn nucl-th/0006014, AV18 nucl-th/0103005, chiral EFT 0811.1338, 1105.2919, 1906.12122, 2007.15570, nucl-th/0507033. STILL MISSING: Bethe-Bacher 1936 Rev Mod Phys 8 82; Wigner 1937 Phys Rev 51 106; Nolen-Schiffer 1969 Ann Rev Nucl Sci 19 471; Kostant 1999 Duke Math J 100 447 (original cubic Dirac); Lusztig 1989 Contemp Math 82 59; Andersen-Polo-Wen 1991 Invent Math 104 1; Jimbo 1986 Lett Math Phys 11 247; Kassel GTM 155; Ring-Schuck or Fetter-Walecka. Journal fields from memory marked verify in the thread post.\n\n## 8. Ranked leads and next steps (owner = this thread unless noted)\n1. G2 block-by-block evaluation: convention-D Markov trace at level 3A, T(T+1) coefficient per Wedderburn block (derives the quadratic term; needs Lean character check of QOU/Nuclear/* vs tables). Owner: this thread plus Lean sibling.\n2. A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; the a_kin 8.025 vs 11.673 discrepancy is resolved (3o, radius convention). Owner: this thread, check with the asymmetry-A-shape thread.\n3. Level and fold growth: run (section 3a), linear-in-level best but not significant; remaining: per-chain fit, q-dimension version, F1 variant.\n4. Kostant cubic Dirac as origin of T(T+1) via SU(4) over SU(2)_I x SU(2)_S Casimir difference; needs Kostant 1999.\n5. Two-coupling SU(4) scale g (122x short at N-14): underived, owner call on instance.\n6. Electrical-network ceiling: locate scaling document, test bound; low priority.\n7. Owner decisions: CSB model (a) vs (b); lumped vs separate bookkeeping; wiring of R1 T(T+1) / R2 q-Casimir columns needs a compiled Lean class first (R3 G2 and R4 SU(4) not wireable: no number).\nNot leads (negative, scope a): taming q-Casimir growth, phase-q, saturating forms, associator, flavour higher weights.\n\nRules in force: Conditional never Derived, no empirical inputs in formal proofs, never rebaseline, preregistration at computations/probes/symmetry_readings_conditional/PREREGISTRATION.md.\n\n## 3b. What a \"fold level\" is in the code, and the level recursion test (2026-12-06, 19:35Z)\n**Definition.** In computations/tetrahedral_3d_simplicial_binding.py, build_fcc_shell_ordering(max_a, layers) places FCC sites {x+y+z even} around the tetrahedral hole (1/2,1/2,1/2). With layers=True the grouping key is the taxicab layer d = |2x-1|+|2y-1|+|2z-1| = 3,5,7,... Layer n holds 2n(n+1) sites (4, 12, 24, 40, 60, 84), cumulative 4, 16, 40, 80, 140, 224 = 4*C(n+2,3). A \"full level\" is a completed taxicab layer. Within a partial layer, F1 fills nearest the hole first, then most contacts.\n**Is it tracked now? No.** Production uses layers=False: radial (Euclidean) shells, closures 4, 16, 28, 44, 68, 80 (owner card 2026-12-04, because the shell term nuclear_shell_term.py already supplies shell structure and the layer fold double counted it). In both modes the layer key d2_4 is a local variable inside build_fcc_shell_ordering and is discarded; the function returns only an ordered list of (x,y,z). precompute_complex_for_a / strong_contact_budget_mev / evaluate see contacts and cells, never a level index. The belt/magic code (belt_magic_closure, belt_major_shell_cap) tracks the oscillator magic numbers 2,8,20,28,50,... separately and is a different counter.\n**To track it:** return (point, layer, rank-within-layer) from build_fcc_shell_ordering (or a parallel list), and expose L(A) = n + (A - cum(n))/size(n+1) on the complex dict that complex_for_a returns. Cheap, no number changes.\n\n## 3c. Level recursion: can the symmetry term accrue per level during folding?\nRecursion (smoothed Pauli ladder over fold layers): fill protons and neutrons separately; layer n takes n(n+1) per species (half of 2n(n+1) sites); single-particle level energy eps(L) rises continuously through the layer (layer centre eps_n); E_species(k) = integral of eps over filled count; E_asym(A,T) = E(A/2+T)+E(A/2-T)-2E(A/2); c2*A = A*E_asym/T^2 (T = 1,2 mean). Probe: handoff/probes/level_recursion_test.py (float64 sanity, not a witness).\nDERIVES (given the layers): the shape. With eps_n = hbar-omega * n and hbar-omega independent of A, c2*A rises as about L (A^(1/3)) with no exponent chosen; total layer capacities 2n(n+1) are the Lean-checkable fold counts. ASSUMES: (i) one nucleon per site, species split half and half (spin-paired); (ii) eps_n = n, i.e. the oscillator ladder (Reading, as in the corpus oscillator shell route PR 11277); (iii) hbar-omega is A-independent per layer; (iv) the scale.\nResults (shape vs missing curvature 25.8/56.2/71.2/69.6, one free scale each, 2000-decoy power-law-in-L null: dist pct 5/50/95 = 0.61/1.36/3.16):\n| variant | dist | fraction of decoys at least as bad | fitted scale |\n|---|---|---|---|\n| eps=n, hbar-omega fixed | 0.70 | 0.86 | 15.7 (needed hbar-omega per band 11.1/17.3/17.8/14.6 MeV) |\n| eps=n^2 | 0.91 | 0.72 | 1.46 |\n| eps=n, hbar-omega ~ A^(-1/6) | 0.97 | 0.69 | 33.9 |\n| eps=sqrt(n) | 1.02 | 0.66 | 68.9 |\n| eps=n, radius law hbar-omega ~ A^(-1/3) | 1.48 | 0.44 | 70.1 (shape flat) |\nReading (scope a, Conditional comparison only): the recursion reproduces the A^(1/3) rise from the construction; this is the same shape as the earlier linear-in-L fit, now with a mechanism. It is NOT significant (best 0.70 vs 5th pct 0.61; p about 0.14). Two things stand out: (1) the growth exists only if hbar-omega per layer is A-independent; the corpus radius law (hbar-omega ~ A^(-1/3), the Reading used for the ladder spacing) removes it and gives a flat shape, so the growth and the radius-law spacing are mutually exclusive; (2) the scale needed is an oscillator spacing of 11-18 MeV, fixed for all A, against the radius-law 41 A^(-1/3) = 13 (A=28) to 7 (A=200) MeV, i.e. right size only at the light end. Whether the layer ladder spacing is A-independent is the open Reading; the literature (held: Shi 2023 notes; Ring-Schuck missing) uses A^(-1/3). Not run: q-dimension weights on layers, the F1 partial-layer ordering inside the recursion, the production radial ordering (no layers), per-chain fit.\n**Lean class outline (not compiled, nothing wired):** class FoldLevelPauliLadder (cap : N -> N) (eps : N -> R) : Prop with fields cap n = n(n+1) per species (derivable from the layer count 2n(n+1) by a tetrahedral-number lemma), eps strictly increasing, and hbar-omega layer-independent; theorem: asymmetry energy second difference = eps'(L) when counts lie inside layers (sorry-free finite sum). Conditional column hangs on instance eps_n = n; this is not wireable until the spacing Reading is settled (owner call).\n**Production hook:** return layer index from build_fcc_shell_ordering; add level_for_a to complex_for_a; new Conditional column symmetry_level_recursion next to binding_pauli_ladder in computations/pauli_ladder_conditional.py, scored on the composite beta- Q set with the decoy null; ACCURACY.md row only after the Lean class compiles.\n\n## 3d. What could supply the 11-18 MeV layer spacing? (2026-12-06, probe handoff/probes/spacing_candidates_test.py, float64 sanity, not a witness)\nQuestion: the level recursion (3c) needs an A-independent per-layer spacing hbar-omega of 11-18 MeV (fitted band values 11.1/17.3/17.8/14.6, single-scale fit 15.7). Here every candidate is fed in as a FIXED spacing with NO free scale (prediction = hw * g(A), g = 2.33/3.25/4.00/4.76 per unit hw). Target 25.8/56.2/71.2/69.6. Decoy null: 4000 fixed hw log-uniform 0.1-100 MeV, distance pct 5/50/95 = 0.87/3.76/14.58, min 0.66. LOOK-ELSEWHERE WARNING: 16 candidates were tried, so the best of 16 beats the 95th percentile of a decoy about half the time; and the multiples (3 E0, 4 E0, m_pi/10, Delta-N/20) are post-hoc picks chosen near the answer, shown only as a selection-hazard control.\n| candidate | value (MeV) | status | A-independent? | dist | frac decoys at least as bad |\n|---|---|---|---|---|---|\n| a_kin = eps_F/3, FCC Fermi gas (ladder witness; 8.025 in PR 11877 text) | 11.673 | Reading (Fermi gas at corpus density) | yes at fixed density | 0.93 | 0.94 |\n| lattice DOS-mass band (PR 12379, audit asymmetry-volume-deficit) | 4.79 | derived count of the nearest-neighbour cochain Laplacian | yes | 2.69 | 0.76 |\n| E0, order-zero scaled (qbeta_e0.order_zero_scaled, q0 proton pin) | 4.186 | corpus unit, Reading (U-1) | yes | 2.86 | 0.74 |\n| E0 [3]_q, [3]_q = q^2+1+q^-2 | 12.74 | natural q-dimension multiple, no fit, but untested by the audits | yes | 0.83 | 0.96 |\n| E0 [2]_q | 8.42 | same | yes | 1.70 | 0.87 |\n| E0/(2h), h = q - 1/q (Casimir-type) | 10.01 | q-ring | yes | 1.27 | 0.91 |\n| E0/h | 20.02 | q-ring | yes | 1.46 | 0.89 |\n| E0/ln q; E0/(2h^2) (Casimir double-pole constant) | 40.1; 47.9 | q-ring | yes | 6.95; 9.07 | 0.13; 0.10 (too big) |\n| 2 E0 ln q (flavour step delta) | 0.874 | derived in NucleusFlavourTerm | yes | 3.76 | 0.50 (too small by 10x+) |\n| corpus radius-law hbar-omega at A = 40 (12.26 at A=16 to 5.08 at A=208) | 8.87 | Reading (radius law, qou-usft) | NO, falls as A^(-1/3) | 1.58 | 0.88 |\n| textbook 41 A^(-1/3) at A = 65 | 10.2 | comparison only (empirical) | NO | 1.22 | 0.92 |\n| Wigner SU(4) pair-scale splitting g(w10-w01) (N-14 gap) | 0.019 | derived shape, scale g underived (122x short) | yes | 3.99 | 0.18 |\n| m_pi/10; Delta-N 293/20 | 13.96; 14.65 | post-hoc / empirical comparison only | yes | 0.72; 0.66 | 0.98; 1.00 |\nReading (scope a, Conditional comparison only, nothing wired): (1) No candidate that is both natural and derived reaches the decoy 5th percentile. The Fermi-gas a_kin = 11.67 sits in the right range (0.93, better than 94 % of decoys), but it is a Reading and is not the same object as a layer spacing: in the Fermi-gas picture A*d is constant (about 64 MeV), whereas the recursion needs a fixed per-layer spacing, i.e. A*d rising as A^(1/3). So a_kin falls in range by coincidence of units, not by identity. (2) The lattice DOS band 4.79 and the unit E0 = 4.19 are 2.5-3x too small; the flavour step 0.87 and the Wigner scale 0.019 are 13x and 600x too small. (3) The q-ring multiples E0 [3]_q = 12.74 and E0 [2]_q, E0/(2h) land in or near the window; E0 [3]_q is the closest natural one (0.83, p about 0.04 before the look-elsewhere correction, about 0.5 after). It is a Reading with no derivation of why the layer spacing is E0 times a q-dimension; it needs a row in the operator dictionary. (4) The corpus radius law does not provide an A-independent spacing (it falls as A^(-1/3)), and its value (12.3 to 5.1) is below the needed band except at the lightest end. (5) Danielewicz-Lee 2009 and Lattimer-Prakash 2000 (held in PR 12541, not re-read here): symmetry energy S_v about 30 MeV and slope L about 50-100 are empirical comparison numbers; they cannot enter a derivation, and they do not give a layer spacing. What would settle the question: a derivation of the per-layer spacing from the cochain Laplacian with the next-neighbour hopping that the DOS audit says is missing; until then every value in 11-18 MeV is either a Reading or a selection.\n\n## 3e. Quantum-pressure route: does the Fermi gas fix the spacing conflict? (2026-12-06, probe handoff/probes/quantum_pressure_surface_test.py, float64 sanity, not a witness)\nRead first: docs/audits/2026-12-04-quantum-pressure-stability.md (PR 11303), 2026-12-03-quantum-pressure-network-and-nuclear-beta.md, 2026-12-06-asymmetry-volume-deficit-is-dos-mass.md; literature held: Dalfovo et al RMP 71 (1999) via the audit, Danielewicz-Lee 2009 and Lattimer-Prakash 2000 (PR 12541, not re-read; their S_s/S_v about 2-2.5 is comparison only).\nTwo different things are called quantum pressure; keep them apart (PR 11303 does): (1) Fermi DEGENERACY pressure, bulk, a_kin = eps_F/3 = hbar^2 k_F^2/(6 m*), moves results (S5, the only unstable piece); (2) Bohm/Madelung GRADIENT pressure, a Weizsaecker surface term, which in the bulk drops out (Thomas-Fermi) and whose only q-dependent part is a uniform shift -q*hbar_q^2 = -0.0109 at q0 that cancels in differences, so q-deformation of the gradient term cannot supply any isospin scale (checked here, 1 % of hbar^2/2m units).\n**Resolution of the \"fixed spacing vs falls with A\" conflict (algebra, no data).** Level spacing at the Fermi surface d = hbar*omega / (layer degeneracy n(n+1) per species), A ~ (2/3) n^3 per layer-closing, so A*d ~ hbar*omega * A^(1/3) at fixed hbar*omega. A saturating Fermi gas has A*d = const (a_kin independent of A), which is the same recursion with hbar*omega ~ A^(-1/3) (the corpus radius law). So the two pictures are the SAME ladder with different hbar*omega(A): Fermi gas = radius law = flat c2*A (recursion with radius law: shape flat, scale 70, i.e. a_kin = 17.5, not 11.67, dist 1.48); the A^(1/3) rise needs hbar*omega fixed, i.e. a density that grows with A (no saturation), which the corpus radius law and the gas itself exclude. So the Fermi gas does NOT supply a rising coefficient; it supplies the flat bulk a_kin.\n**Surface (gradient) part, no free scale** (a_A = a_V/(1+k A^(-1/3)), c2*A = -4 a_A; target 25.8/56.2/71.2/69.6 at A = 28/65/120/200). Decoy null: k log-uniform 0.1-10 at a_V = 11.673: pct 5/50/95 = 1.57/1.62/2.69; a_V and k both random: 1.37/2.86/3.82.\n| reading | pred | dist | frac decoys at least as bad (k only / a_V,k) |\n|---|---|---|---|\n| a_kin 11.673, no surface | 46.7 flat | 1.65 | 0.28 / 0.82 |\n| a_kin 11.673, lattice k = 1.30 (derived count) | 32.7-38.2 | 1.57 | 0.88 / 0.87 |\n| a_kin 11.673, k = 2.0 (literature size, comparison) | 28.2-34.8 | 1.57 | 0.92 / 0.87 |\n| a_kin 11.673, k = 2.5 | 25.6-32.7 | 1.59 | 0.71 / 0.85 |\n| DOS band 4.79, k = 1.30 | 13-16 | 2.78 | 0.03 / 0.52 |\n| a_kin 8.025 (PR 11877 text), k = 1.30 | 22.5-26.3 | 1.96 | 0.21 / 0.70 |\n| a_V 17.5, k = 1.30 (heavy end needs 17.5) | 49-57 | 1.36 | 1.00 / 0.95 |\n| best two-parameter fit (diagnostic only) | | 0.90 | a_V 40, k 7.6 (not physical, not a candidate) |\nReading (scope a, Conditional comparison only, nothing wired): the quantum-pressure route gives the right two ingredients, a bulk Fermi coefficient and a surface correction of the right form, but with natural values it reaches only the decoy median: the surface form rises too slowly (about 1.2x from A = 28 to 200) against the target's 2.7x, and the heavy end needs a_V about 17.5 against 11.67 (the Fermi value carries the effective-mass factor m/m*: 11.67 corresponds to m* = m, the lattice has m*_DOS 2.4 m). The light-A steepness (25.8 at A=28) is not produced by any smooth bulk+surface form; it is the light-band distortion already flagged (the base over-captures there and the shell term is excluded). q-deformation adds nothing (gradient term shift 1 %). What is new: the Fermi gas and the fold-level recursion are one ladder (hbar*omega ~ A^(-1/3)), which closes the question of why they looked different; the A^(1/3) growth is the non-saturating limit and should not be wired.\nLean: nothing real-valued is needed for the identity A*d = hbar*omega*(A/(n(n+1))) over naturals (layer counts, tetrahedral numbers); the spacing and a_kin stay Readings. No class compiled; nothing wired.\n\n## 3f. Quantum pressure as a per-fold discrete step (user 19:37Z; probe handoff/probes/fold_quantum_pressure_test.py, float64 sanity, not a witness)\nDefinition used: on the contact graph of the folded sites with amplitude a = sqrt(density) = 1 on occupied sites and 0 off them, the discrete quantum pressure is Q_i = -(Delta a)_i / a_i, and the Fisher / Tellegen identity (docs/audits/2026-12-03-quantum-pressure-network-and-nuclear-beta.md) gives sum_i a_i^2 Q_i = sum over edges kappa (a_i - a_j)^2 = the CUT (occupied-to-vacant FCC contacts). Per fold step: placing site k with n_k contacts to earlier sites changes the cut by 12 - 2 n_k (production radial ordering: 12, 10, 8, 6, 8, 6, 6, 4, 6, 4, 6, 4 for folds 1-12). Checked: summed over folds the cut equals 12A - 2*E_contacts exactly (144, 248, 376, 558 at A = 28, 65, 120, 200). So the per-fold quantum pressure, summed, IS the contact budget the production strong part already counts (a bond energy per contact times E_contacts); it supplies no new term. Mean contacts per site c(A) = 6.86, 8.18, 8.87, 9.21.\nSpecies-resolved (protons and neutrons as separate amplitudes): the cut summed over species has expected T^2 coefficient -2 c(A)/A * T^2 per unit weight, NEGATIVE: asymmetry reduces the unlike-neighbour cut in a well-mixed fold, so a gradient (Bohm) kinetic term of this form would have the wrong sign for a symmetry cost. (My 30-sample Monte Carlo of the coefficient was too noisy at A >= 64 to confirm the formula; only the sign at A = 28 and the exact identity above were checked.) The effective rise of c(A) is 1.34x from A = 28 to 200 against the target's 2.7x.\nq-ILP moderation: the ILP weight q^-2 = p-/p+ = 0.8117 used as the like-edge to unlike-edge weight ratio (the corpus already carries like/pn = 0.788, 3 % from q^-2, inside the bar-symmetric screening band of PR 12417) gives c2*A = b (1 - r) c = 3.0, 3.2, 3.1, 3.0 MeV at A = 28, 65, 120, 200 (b = 2.3, 2.1, 1.9, 1.7 MeV per contact from AME binding per contact, comparison only) against 25.8, 56.2, 71.2, 69.6 needed: 9x short at A = 28 and 23x short at heavy A. The uniform q shift -q*hbar_q^2 cancels in differences (PR 11303), so q-deformation of the quantum pressure adds no isospin term.\nVerdict (scope a): the quantum pressure on each fold is real but it is the contact count, already in production; its species-resolved piece has the wrong sign and a q^-2 edge ratio gives only 3 MeV of the 55-70 MeV missing. It is NOT the missing piece; it does moderate the ILP only through the like/unlike ratio, which is already 0.788.\n\n## 3g. Lean and exposition (PR 12567, f08d16d42)\nFoldLevelLadder.lean proves the structural pieces sorry-free over generic rings: closure counts, second-difference identities, flavour log-linearity, q-Casimir bar/linkage, closure*spacing law. Fermi-gas / uniform-spacing readings are named classes without instance. Exposition: prop:fold-level-ladder-scaling, rem:fold-level-ladder-how-it-fits. Nothing here closes the missing symmetry term; it pins down what is proved vs assumed.\n\n## 3h. Spacing vs radius law (handed to the sibling thread)\nSee section file Milestone 15 and computations/probes/spacing_vs_radius_law/. Radius row sits mid-null; fixed omega at matched scale is worse; freeing the scale makes shape irrelevant (47.5 vs 48.0 % median Q) and the 0.5-0.7x scale carries the gain. omega=E0[3]_q is better (53 %) but a selection hazard. Nothing wired.\n\n## 3i. Strategy file Steps 1-3, term table, Lean identities\nSee section file Milestone 16 and docs/audits/2026-12-06-binding-term-origins.md. D0: one-sided missing c2A 56.6/63.7/70.6/69.6 (vs 25.8/56.2/71.2/69.6): cusp leakage explains the low light bands. Coordination ladder column Conditional, decoy-matched, not evidence for the reading. Lean: SymmetryContentIdentities.lean.\n\n### 3j. Round 4 strategy execution (2026-12-06, Conditional)\na_kin 8.0224 (sphere r0 = lambda_pi) vs 11.6732 (FCC r0 = 0.829 lambda_pi), exact ratio c^2 = 0.68725 (not 11/16): density choice; Coulomb uses the sphere radius, ladder the FCC one (flag). P1 L_rob: no candidate passes the gate on 120 one-sided chains; Y1 has 17 negative chains. Single factor per term: tet f=1.375 and Coulomb f=0.85 only ones beating within-A shuffled decoy; dB median still 3.8-4.0 MeV. D0-b b0 slope vs A +0.43; D0-c ee/oo means within ~10 % of odd-A profile. Lean ExtensivePairWeight added. See docs/audits/2026-12-06-binding-term-origins.md Round 4.\n\n### 3k (2026-12-06 late): merge blockers for PR 12567\nLean files restated division-free (strangler clean, no rebaseline); probes fixed for nonexact-compute and mpf json. Remaining precision-gate reds belong to other threads' probes. U(1) thread told no binding row carries a one-sided (1+o)^-2.\n\n### 3l (2026-12-07): G2 status correction and the sector-share test (owner card \"A: test sector-share term\")\nG2 is NOT open as stated in §2 item 3 and §8 lead 1: it was executed 2026-11-27/12-05 (IsospinCasimirTwist.lean, coefficient 2; IsospinTwistWrithe.lean, coefficient = writhe/N(N-1), zero on gamma-gamma words, chain ~1000x short; block multiplicity -2T^2/N; chirality follow-up §2, no slope left after the Pauli ladder). What stays open is G5 (nucleus word contains the twist?) and the trace-to-energy scale.\nSector-share test (preregistered 989329518; docs/audits/2026-12-07-sector-share-symmetry-term.md; probe computations/probes/sector_share_symmetry/): Markov-share normalisation of the K-weighted sector trace keeps ln C(n,k), which is exactly the classical (N-Z)^2/A step with a_eff = alpha/2 = 1.872 MeV (nucleon labels) or alpha/6 (quark strands). Per-state normalisation (ruling 2026-12-05) removes it. At fixed alpha it removes 32 % of r0 SSE and beats all within-A shuffles, but is 0.954-correlated with the Pauli ladder (which alone removes 64 %) and worsens r1: same counting, double count. No change to the per-state ruling proposed. Open quantity remains one scale: ladder spacing / density (8.02 sphere vs 11.67 FCC, §3j). Branch claude/sector-share-symmetry-2026-12-07 (no PR yet; owner asked first).\n\n### 3m (2026-12-07): ladder scale by corpus density (preregistered 548e9e635; audit 2026-12-07-sector-share-symmetry-term.md §7; PR 12599)\nFixed-density ladder on r0 (1009 beta- rows, 2000 log-uniform decoys): K2 sphere r0 = lambda_pi (8.0224) SSE 11633, 99.75 % decoys worse; K3 Coulomb cell q0^2 lambda_pi (5.285) 77.9 %; K4 FCC band (4.791) 74.1 %; K1 FCC continuum ruled (11.673) 71.6 %, worst. Diagnostic optimum 8.078 (odd A 7.844). NOT blind (post-hoc 8.025 seen first). Three densities in use (Coulomb q0^2 lambda_pi, ladder FCC, data lambda_pi): one shared derived density is the open step. Owner card pending on the ruled density.\n\n### 3n (2026-12-07): density reconciliation, Law H local density (owner card 00:50Z \"A: record + derive shared density\"; owner 01:04Z \"Work fcc\" / \"With both. Reconciliation\")\nPreregistered 039717745; audit 2026-12-07-sector-share-symmetry-term.md §8; PR 12599 head 1041e64cf7eb. One FCC core density (c_fcc lambda_pi A^(1/3)) folded with the Law H Gaussian sigma = 0.58787 lambda_pi (from c_eq(3) = q0^2). Coulomb sees point charges on FCC sites (PR 12624: 36 mirror pairs, 1.8 % median); the ladder's kinetic term in local density gets g(A) = 0.70 (A=28) to 0.84 (A=200), mean a_eff 9.27 MeV, SSE 13880 vs ruled FCC 20537 vs lambda_pi optimum 11633: 75 % of the gap, no parameter. Remainder: g rises with A, data want flat 8.0. Band mass (x 1/2.4366) would undershoot (mean ~3.8 MeV, analytic, not run). Scope split agreed: Coulomb thread owns Coulomb; \"Resolve the three-radii units issue\" owns the shared convention object and all-rows scorecard; this bean owns the ladder scale.\n\n### 3o (2026-12-10): a_kin 8.025 vs 11.673 RESOLVED, radius convention (owner card \"Yes, mark resolved (Recommended)\"; PR 13387; audit docs/audits/2026-12-10-second-cumulant-double-row.md §3)\nBoth are a_kin = eps_F/3 with eps_F = (9 pi/8)^(2/3) (hbar c)^2/(2 m_N r0^2) (computations/pauli_ladder_conditional.py). 11.6732 MeV at r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04, committed witness); 8.0224 MeV at r0 = lambda_pi (K2 sphere, qou-10v9; PR 11877 text says 8.025). Exact ratio (lambda_pi/r0_FCC)^2 = (32 sqrt2 pi/81)^(2/3) = 1.45508, q-independent, no (ln q0)^2 content. Not a missing term; the corpus value is 11.673 at the FCC network density. The Sklyanin double-row second-cumulant route was checked and dropped (no t(z), no fixed K, no z-q link in the corpus)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8d6i/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2tzh/">Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns</a> <a href="../qou-2tzh/"><code>qou-2tzh</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-8d6i</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>GAP: missing isospin symmetry term in binding, full status, tests and leads</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-12-06T19:24:56Z">2026-12-06 19:24 UTC</time></span>
+      <span>Updated <time datetime="2026-12-10T19:30:00Z">2026-12-10 19:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-8d6i</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2tzh/">Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns</a> <a href="../qou-2tzh/"><code>qou-2tzh</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-12-06T19:24:56Z">2026-12-06 19:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-10T19:30:00Z">2026-12-10 19:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 1 closed · 0 in progress · 1 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-w1dk/">Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))</a> <a href="../qou-w1dk/"><code>qou-w1dk</code></a></li></ul>
+</section>
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread "Trace origin of each binding term". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: <a href="../qou-r6r0/">qou-r6r0</a> (pairing), <a href="../qou-h1e0/">qou-h1e0</a> (strong part short), <a href="../qou-o16c/">qou-o16c</a> (asymmetry about half), <a href="../qou-jn4w/">qou-jn4w</a> (shell), <a href="../qou-brng/">qou-brng</a> (saturated fraction), <a href="../qou-cohd/">qou-cohd</a> (swarm handoff). Issue <a href="https://github.com/litlfred/qou/issues/12566">litlfred/qou#12566</a>, <a href="https://github.com/litlfred/qou/pull/12567">PR #12567</a>. Full log: handoff/section-binding-term-origins.md (project files); this bean is its durable summary.</p>
+<h2>1. Where the error sits (<a href="https://github.com/litlfred/qou/pull/12563">PR 12563</a>, <a href="https://github.com/litlfred/qou/issues/12562">issue 12562</a>)</h2>
+<p>Beta Q is a parent-daughter binding difference; the 0.56 % binding error is amplified about 221x. Model error is the differential part (e_p - e_d median 0.56 % x B_d/Q 221); the common part is 5e-5 of squared error; corr(e_p,e_d) = 0.73; ln(B_d/B_p) needed to 0.0045 % for 1 % Q. About 75-77 % of variance is asymmetry shape, pairing and Coulomb about 6 points, 18 % per-nuclide scatter. Missing asymmetry coefficient about 14 MeV, pairing about -9.2/sqrt(A), constant about +3 MeV. Coordinate change (rho, ln rho, o) does not help (dQ/drho invariant to 7e-37).</p>
+<h2>2. Provenance of the symmetry term (answer to "where does it come from")</h2>
+<p>No braid relation produces (N-Z)^2/A. Four pieces carry isospin:</p>
+<ol>
+<li>Production strong part (cells face/tet/hinge + edges): isospin only through which strands are p or n, giving cell-type weights. Model T_z^2 coefficient -0.13 vs AME -1.52; |T_z| cusp about 6x AME. Not a Casimir.</li>
+<li>Flavour K = q^H is grouplike, rank 1: M_flav = M0 - Z delta, delta = 2 E0 ln q; exact zero second difference along an isobar (NucleusFlavourTerm.lean flavourMass_second_difference). Gives the beta step, never a parabola. Checked at higher weights: ln K linear in T_z exactly (d2 = 0).</li>
+<li>Ledger gaps: G2 (block-dependent braid coefficient T(T+1) at level 3A, "evaluate the convention-D trace block by block", NOT DONE) and G3 (em rank 0-2, Coulomb Z(Z-1)/2). G2 is the candidate home of the term.</li>
+<li>Conditional, not in production: Pauli ladder (<a href="https://github.com/litlfred/qou/pull/11262">PR 11262</a>/12127; PauliLadderSymmetry.lean sorry-free), a_kin = eps_F/3 = 11.673 MeV on 4T^2/A. Level filling is derived; spacing at corpus density is a Reading. Discrepancy: 8.025 (<a href="https://github.com/litlfred/qou/pull/11877">PR 11877</a> text) vs 11.673 (committed witness): RESOLVED 2026-12-10 as a radius convention (see 3o). DOS mass factor 4.79/11.67 explains why the cochain Laplacian gives only part (<a href="https://github.com/litlfred/qou/pull/12379">PR 12379</a> volume-deficit audit).
+Vertex/operator tables (VOA dictionary, six-operators, knot-operator basis, nuclear operator dictionary C1-C7): no symmetry-energy, isospin Casimir or T(T+1) row. Isospin is Tower-invisible (Schur-Weyl): it enters only through the block label lambda = (m,k), T = (m-k)/2, so the missing row is a G2 block-label weight.
+Weights: ladder weight = single-particle spacing d, cost d(N-Z)^2/8. Two-coupling SU(4): V = w10 P(S=1,T=0) + w01 P(S=0,T=1); kappa = gW/32, mu = -gD/16, mu/kappa = -0.786, w10/w01 = 2.30 fixed by Markov weights; scale g not derived (N-14 gap 122x short). Gibbs weights p+- = q^+-1/[2] = (1+-o)/2, z_D = q p+ give the linear piece only.</li>
+</ol>
+<h2>3. Every test and its verdict (all scope a, float64 sanity probes in handoff/probes/, not witnesses)</h2>
+<table>
+<thead>
+<tr>
+<th>test</th>
+<th>result</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U_q(sl2) coproduct, [E,F] relation, Casimir spectrum n=2..5</td>
+<td>[E,F] error 9e-16; eigenvalues (q^(2T+1)+q^-(2T+1))/(q-1/q)^2, multiplicities, weights correct to 6e-14</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>Higher flavour weights (rank above 1)</td>
+<td>ln K linear; q-Casimir parabolic only for (2T+1)h below about 1 (T below about 5 at q0), plain exponential, log linear beyond</td>
+<td>does not supply a parabola</td>
+</tr>
+<tr>
+<td>T^2 (ladder) on 125 AME odd-A chains, 4 bands, target (-25.8,-56.2,-71.2,-69.6)</td>
+<td>dist 1.65; decoy 5th pct 1.64, median 3.14; fraction of decoys at least as bad 0.92</td>
+<td>best shape but a free scale does as well</td>
+</tr>
+<tr>
+<td>T(T+1)</td>
+<td>dist 1.86, 0.74</td>
+<td>marginally worse than T^2</td>
+</tr>
+<tr>
+<td>[T][T+1] real q0</td>
+<td>dist 18.3 (x3 at A57-150, x22 at A151-300), 0.10</td>
+<td>fails: exponential growth</td>
+</tr>
+<tr>
+<td>phase-q sin(n theta)/sin(theta)</td>
+<td>3.96, sign flips, 0.33</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>saturating T^2/(1+T/Tc)</td>
+<td>3.0, 0.55</td>
+<td>fails (loses the rise)</td>
+</tr>
+<tr>
+<td>ln-Casimir</td>
+<td>14.8, 0.14</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>Lattice surface fraction on FCC shell ordering</td>
+<td>1-F = 1.30 A^(-1/3) (derived by counting, 1.28-1.36); shape dist 1.17 vs decoy median 1.60; better than 76 % of decoys</td>
+<td>right direction and form, not significant, size and light-A steepness not derived; best-fit k at range edge (10)</td>
+</tr>
+<tr>
+<td>Associator</td>
+<td>Drinfeld associator defect 0, change of associator is gauge conjugation, traces invariant (audit 2026-12-06-associator-defect-accuracy-error-test, not rerun)</td>
+<td>not a candidate</td>
+</tr>
+<tr>
+<td>Dirac sector (n12 grading, induced characters, l.s)</td>
+<td>controls l.s and l^2 (ratio about right, 1.4x strong), no row on T(T+1)</td>
+<td>not an isospin parabola</td>
+</tr>
+<tr>
+<td>Kostant cubic Dirac, D^2 = Omega_g - Omega_h + const</td>
+<td>not tested</td>
+<td>untested lead for the quadratic term origin</td>
+</tr>
+<tr>
+<td>Electrical-network bound on [T][T+1] growth</td>
+<td>network scaling document not located; no bound found</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Flavour higher weights</td>
+<td>see above</td>
+<td>negative</td>
+</tr>
+<tr>
+<td>Level/fold growth and spectrum dual (user question 19:03Z)</td>
+<td>see section 3a</td>
+<td>not significant</td>
+</tr>
+<tr>
+<td>Key conclusion: the real defect is the A-SHAPE. The target magnitude rises with A (-26 to -70) while every form tried is flat or falls; taming Casimir growth is not what is missing. An A-dependent coefficient is (surface/volume, a_A = a_V/(1+kA^(-1/3)), literature).</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3a. Level-growth and spectrum-dual test (run 2026-12-06, probe handoff/probes/level_growth_dual_test.py, float64 sanity, not a witness)</h2>
+<p>Setup: fold closures 4,16,40,80,140 = 4<em>C(n+2,3); continuous level L(A) by interpolation; band median A 28/65/120/200 give L = 2.5/3.6/4.7/5.7. Target magnitude of missing curvature c2</em>A = 25.8/56.2/71.2/69.6 (audit, not recomputed), shape 0.37/0.81/1.02/1.0. Each candidate g(L) gets ONE best-fit scale; distance = sum |pred-target|/target. Decoy null: 2000 power laws L^p, p uniform in [-2,3], same best-scale fit: distance 5th/50th/95th pct 0.59/1.55/3.42, min 0.54.</p>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>dist</th>
+<th>fraction of decoys at least as bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L (linear in level, i.e. A^(1/3))</td>
+<td>0.66</td>
+<td>0.89</td>
+</tr>
+<tr>
+<td>surface-per-level 1/(1+3/L)</td>
+<td>0.98</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>L/(L+2) saturating</td>
+<td>1.10</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>L^2</td>
+<td>1.16</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>dual degeneracy A/L^2</td>
+<td>1.14</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>L^3 (= A)</td>
+<td>1.90</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>1/L (dual size)</td>
+<td>2.86</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>Reading (scope a, Conditional comparison only): the best polynomial is linear in the level count, c2*A ~ 13.5 L, which is the right direction (rises, flattens) and matches the rise-with-A that every Casimir form missed (Milestone 5). But it sits at the decoy 5-th percentile only (0.66 vs 0.59 pct 5), p about 0.11, the scale 13.5 MeV is free and not derived, and four band medians cannot separate it from L^p decoys, so it is NOT evidence. The spectrum-dual readings (1/L, A/L^2, degeneracy dual) do no better than their non-dual partners, and the decreasing dual 1/L is worst. No dual-spectrum contribution is seen. Not done: per-chain fit (needs per-chain binding residuals, which this probe does not read), q-dimension (q-tetrahedral) version of level degeneracy, Hilbert-series dual with the bar involution on the real fold spectrum, and the compact fill F1 variant. Nothing wired.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>4. q-dependence and special values</h2>
+<p>C(T) = 1/(2h^2) + T(T+1) + 1/4 + O((2T+1)^2 h^2/12), h = ln q. Weights, Casimir, [2T+1]_q, Gibbs p+-, z_D all explicit in q. Special q: q = 1 (pole 1/(2h^2), weights collapse, C[S_n]); q^2 = -1 ([2] = 0, Gibbs trace zero, non-semisimple, TL delta 0); q = e^(i pi/l) (truncation T below (l-2)/2, linkage 2T+1 with 2l-(2T+1) share a Casimir, blocks T and l-1-T pair up); real q > 1 semisimple, no collapse. Corpus points q0 = 1.1099785827513808, q* about 1.371, q = 1+sqrt2 (zero of Q_beta base) are all real > 1; nearest special point q = 1 at h = 0.104. Strand count: block lambda = (n-k,k), T = (n-2k)/2, multiplicity C(n,k) - C(n,k-1); heavy nuclei need T up to about 25, i.e. n at least 50 (A-doublet reading) or 150 (3A reading); which n governs is the G2 question. Collapse fixes the weight T_z, not T (G5 isospin-state).</p>
+<h2>5. Anomaly table (captured by model?)</h2>
+<p>Coulomb PARTLY (22-24 % short A>=17, <a href="../qou-usft/">qou-usft</a> radius law); d-u / EM splitting PARTLY (linear only); CSB/CIB NN forces NOT captured (mixed-edge relabel C2 model b unscored, owner a vs b); rho-omega mixing NOT; Nolen-Schiffer PARTLY (Coulomb term, same-sign shortfall 0.76-0.78); bulk symmetry energy PARTLY (ladder Conditional); surface symmetry PARTLY (lattice 1.3 A^-1/3); Wigner/SU(4) PARTLY (class compiled, no instance); isospin 3-body NOT; np vs nn/pp pairing PARTLY (t1-interface-pairing Conditional, <a href="https://github.com/litlfred/qou/pull/11746">PR 11746</a>).</p>
+<h2>6. Earlier findings from other threads (not redone here)</h2>
+<p>Asymmetry shortfall audit 2026-12-05 (c2*A residual +6 at A16-40 to -24..-39 at A>=41; tetrahedra carry about half of the A-shape loss); contact-budget base audit; Pauli ladder <a href="https://github.com/litlfred/qou/pull/11262">PR 11262</a> (curvature 8.30 of 19.26 missing; a_kin route leaves 0.28); <a href="https://github.com/litlfred/qou/pull/12127">PR 12127</a>; <a href="https://github.com/litlfred/qou/pull/12379">PR 12379</a> (lattice DOS mass); heavy-asymmetry A-shape and volume-deficit audits 2026-12-06; <a href="https://github.com/litlfred/qou/pull/12144">PR 12144</a>/12147/12046 as cited by the coordinator (not re-read in this thread, verify before use); q-deformation audit (q-numbers are rep dimensions); bar-symmetry screening rule <a href="https://github.com/litlfred/qou/pull/12417">PR 12417</a> (swaps move 0.5-3 %, above 10 % are bar-asymmetric framing factors, e.g. edge share +22.5 % = q^2 in z_D = q^2/[2]).</p>
+<h2>7. Literature</h2>
+<p>Held (<a href="https://github.com/litlfred/qou/pull/12541">PR 12541</a> light ingest): Lattimer-Prakash 2000 (astro-ph/0002232), Danielewicz-Lee 2009 (0807.3743), Bulgac-Shaginyan 1999 (nucl-th/9901100), Myers-Swiatecki 1967 (UCRL-17724) and 1979 neutron skin (LBL-9306), Weizsacker 1935, Drinfeld 1990 and 1991, Meinrenken cubic Dirac (infinite-dimensional), Shi 2023 notes (not Fetter-Walecka). Also held: CD-Bonn nucl-th/0006014, AV18 nucl-th/0103005, chiral EFT 0811.1338, 1105.2919, 1906.12122, 2007.15570, nucl-th/0507033. STILL MISSING: Bethe-Bacher 1936 Rev Mod Phys 8 82; Wigner 1937 Phys Rev 51 106; Nolen-Schiffer 1969 Ann Rev Nucl Sci 19 471; Kostant 1999 Duke Math J 100 447 (original cubic Dirac); Lusztig 1989 Contemp Math 82 59; Andersen-Polo-Wen 1991 Invent Math 104 1; Jimbo 1986 Lett Math Phys 11 247; Kassel GTM 155; Ring-Schuck or Fetter-Walecka. Journal fields from memory marked verify in the thread post.</p>
+<h2>8. Ranked leads and next steps (owner = this thread unless noted)</h2>
+<ol>
+<li>G2 block-by-block evaluation: convention-D Markov trace at level 3A, T(T+1) coefficient per Wedderburn block (derives the quadratic term; needs Lean character check of QOU/Nuclear/* vs tables). Owner: this thread plus Lean sibling.</li>
+<li>A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; the a_kin 8.025 vs 11.673 discrepancy is resolved (3o, radius convention). Owner: this thread, check with the asymmetry-A-shape thread.</li>
+<li>Level and fold growth: run (section 3a), linear-in-level best but not significant; remaining: per-chain fit, q-dimension version, F1 variant.</li>
+<li>Kostant cubic Dirac as origin of T(T+1) via SU(4) over SU(2)_I x SU(2)_S Casimir difference; needs Kostant 1999.</li>
+<li>Two-coupling SU(4) scale g (122x short at N-14): underived, owner call on instance.</li>
+<li>Electrical-network ceiling: locate scaling document, test bound; low priority.</li>
+<li>Owner decisions: CSB model (a) vs (b); lumped vs separate bookkeeping; wiring of R1 T(T+1) / R2 q-Casimir columns needs a compiled Lean class first (R3 G2 and R4 SU(4) not wireable: no number).
+Not leads (negative, scope a): taming q-Casimir growth, phase-q, saturating forms, associator, flavour higher weights.</li>
+</ol>
+<p>Rules in force: Conditional never Derived, no empirical inputs in formal proofs, never rebaseline, preregistration at computations/probes/symmetry_readings_conditional/PREREGISTRATION.md.</p>
+<h2>3b. What a "fold level" is in the code, and the level recursion test (2026-12-06, 19:35Z)</h2>
+<p><strong>Definition.</strong> In computations/tetrahedral_3d_simplicial_binding.py, build_fcc_shell_ordering(max_a, layers) places FCC sites {x+y+z even} around the tetrahedral hole (1/2,1/2,1/2). With layers=True the grouping key is the taxicab layer d = |2x-1|+|2y-1|+|2z-1| = 3,5,7,... Layer n holds 2n(n+1) sites (4, 12, 24, 40, 60, 84), cumulative 4, 16, 40, 80, 140, 224 = 4*C(n+2,3). A "full level" is a completed taxicab layer. Within a partial layer, F1 fills nearest the hole first, then most contacts.
+<strong>Is it tracked now? No.</strong> Production uses layers=False: radial (Euclidean) shells, closures 4, 16, 28, 44, 68, 80 (owner card 2026-12-04, because the shell term nuclear_shell_term.py already supplies shell structure and the layer fold double counted it). In both modes the layer key d2_4 is a local variable inside build_fcc_shell_ordering and is discarded; the function returns only an ordered list of (x,y,z). precompute_complex_for_a / strong_contact_budget_mev / evaluate see contacts and cells, never a level index. The belt/magic code (belt_magic_closure, belt_major_shell_cap) tracks the oscillator magic numbers 2,8,20,28,50,... separately and is a different counter.
+<strong>To track it:</strong> return (point, layer, rank-within-layer) from build_fcc_shell_ordering (or a parallel list), and expose L(A) = n + (A - cum(n))/size(n+1) on the complex dict that complex_for_a returns. Cheap, no number changes.</p>
+<h2>3c. Level recursion: can the symmetry term accrue per level during folding?</h2>
+<p>Recursion (smoothed Pauli ladder over fold layers): fill protons and neutrons separately; layer n takes n(n+1) per species (half of 2n(n+1) sites); single-particle level energy eps(L) rises continuously through the layer (layer centre eps_n); E_species(k) = integral of eps over filled count; E_asym(A,T) = E(A/2+T)+E(A/2-T)-2E(A/2); c2<em>A = A</em>E_asym/T^2 (T = 1,2 mean). Probe: handoff/probes/level_recursion_test.py (float64 sanity, not a witness).
+DERIVES (given the layers): the shape. With eps_n = hbar-omega * n and hbar-omega independent of A, c2*A rises as about L (A^(1/3)) with no exponent chosen; total layer capacities 2n(n+1) are the Lean-checkable fold counts. ASSUMES: (i) one nucleon per site, species split half and half (spin-paired); (ii) eps_n = n, i.e. the oscillator ladder (Reading, as in the corpus oscillator shell route <a href="https://github.com/litlfred/qou/pull/11277">PR 11277</a>); (iii) hbar-omega is A-independent per layer; (iv) the scale.
+Results (shape vs missing curvature 25.8/56.2/71.2/69.6, one free scale each, 2000-decoy power-law-in-L null: dist pct 5/50/95 = 0.61/1.36/3.16):</p>
+<table>
+<thead>
+<tr>
+<th>variant</th>
+<th>dist</th>
+<th>fraction of decoys at least as bad</th>
+<th>fitted scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eps=n, hbar-omega fixed</td>
+<td>0.70</td>
+<td>0.86</td>
+<td>15.7 (needed hbar-omega per band 11.1/17.3/17.8/14.6 MeV)</td>
+</tr>
+<tr>
+<td>eps=n^2</td>
+<td>0.91</td>
+<td>0.72</td>
+<td>1.46</td>
+</tr>
+<tr>
+<td>eps=n, hbar-omega ~ A^(-1/6)</td>
+<td>0.97</td>
+<td>0.69</td>
+<td>33.9</td>
+</tr>
+<tr>
+<td>eps=sqrt(n)</td>
+<td>1.02</td>
+<td>0.66</td>
+<td>68.9</td>
+</tr>
+<tr>
+<td>eps=n, radius law hbar-omega ~ A^(-1/3)</td>
+<td>1.48</td>
+<td>0.44</td>
+<td>70.1 (shape flat)</td>
+</tr>
+<tr>
+<td>Reading (scope a, Conditional comparison only): the recursion reproduces the A^(1/3) rise from the construction; this is the same shape as the earlier linear-in-L fit, now with a mechanism. It is NOT significant (best 0.70 vs 5th pct 0.61; p about 0.14). Two things stand out: (1) the growth exists only if hbar-omega per layer is A-independent; the corpus radius law (hbar-omega ~ A^(-1/3), the Reading used for the ladder spacing) removes it and gives a flat shape, so the growth and the radius-law spacing are mutually exclusive; (2) the scale needed is an oscillator spacing of 11-18 MeV, fixed for all A, against the radius-law 41 A^(-1/3) = 13 (A=28) to 7 (A=200) MeV, i.e. right size only at the light end. Whether the layer ladder spacing is A-independent is the open Reading; the literature (held: Shi 2023 notes; Ring-Schuck missing) uses A^(-1/3). Not run: q-dimension weights on layers, the F1 partial-layer ordering inside the recursion, the production radial ordering (no layers), per-chain fit.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Lean class outline (not compiled, nothing wired):</strong> class FoldLevelPauliLadder (cap : N -> N) (eps : N -> R) : Prop with fields cap n = n(n+1) per species (derivable from the layer count 2n(n+1) by a tetrahedral-number lemma), eps strictly increasing, and hbar-omega layer-independent; theorem: asymmetry energy second difference = eps'(L) when counts lie inside layers (sorry-free finite sum). Conditional column hangs on instance eps_n = n; this is not wireable until the spacing Reading is settled (owner call).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Production hook:</strong> return layer index from build_fcc_shell_ordering; add level_for_a to complex_for_a; new Conditional column symmetry_level_recursion next to binding_pauli_ladder in computations/pauli_ladder_conditional.py, scored on the composite beta- Q set with the decoy null; ACCURACY.md row only after the Lean class compiles.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3d. What could supply the 11-18 MeV layer spacing? (2026-12-06, probe handoff/probes/spacing_candidates_test.py, float64 sanity, not a witness)</h2>
+<p>Question: the level recursion (3c) needs an A-independent per-layer spacing hbar-omega of 11-18 MeV (fitted band values 11.1/17.3/17.8/14.6, single-scale fit 15.7). Here every candidate is fed in as a FIXED spacing with NO free scale (prediction = hw * g(A), g = 2.33/3.25/4.00/4.76 per unit hw). Target 25.8/56.2/71.2/69.6. Decoy null: 4000 fixed hw log-uniform 0.1-100 MeV, distance pct 5/50/95 = 0.87/3.76/14.58, min 0.66. LOOK-ELSEWHERE WARNING: 16 candidates were tried, so the best of 16 beats the 95th percentile of a decoy about half the time; and the multiples (3 E0, 4 E0, m_pi/10, Delta-N/20) are post-hoc picks chosen near the answer, shown only as a selection-hazard control.</p>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>value (MeV)</th>
+<th>status</th>
+<th>A-independent?</th>
+<th>dist</th>
+<th>frac decoys at least as bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a_kin = eps_F/3, FCC Fermi gas (ladder witness; 8.025 in <a href="https://github.com/litlfred/qou/pull/11877">PR 11877</a> text)</td>
+<td>11.673</td>
+<td>Reading (Fermi gas at corpus density)</td>
+<td>yes at fixed density</td>
+<td>0.93</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>lattice DOS-mass band (<a href="https://github.com/litlfred/qou/pull/12379">PR 12379</a>, audit asymmetry-volume-deficit)</td>
+<td>4.79</td>
+<td>derived count of the nearest-neighbour cochain Laplacian</td>
+<td>yes</td>
+<td>2.69</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>E0, order-zero scaled (qbeta_e0.order_zero_scaled, q0 proton pin)</td>
+<td>4.186</td>
+<td>corpus unit, Reading (U-1)</td>
+<td>yes</td>
+<td>2.86</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>E0 [3]_q, [3]_q = q^2+1+q^-2</td>
+<td>12.74</td>
+<td>natural q-dimension multiple, no fit, but untested by the audits</td>
+<td>yes</td>
+<td>0.83</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>E0 [2]_q</td>
+<td>8.42</td>
+<td>same</td>
+<td>yes</td>
+<td>1.70</td>
+<td>0.87</td>
+</tr>
+<tr>
+<td>E0/(2h), h = q - 1/q (Casimir-type)</td>
+<td>10.01</td>
+<td>q-ring</td>
+<td>yes</td>
+<td>1.27</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>E0/h</td>
+<td>20.02</td>
+<td>q-ring</td>
+<td>yes</td>
+<td>1.46</td>
+<td>0.89</td>
+</tr>
+<tr>
+<td>E0/ln q; E0/(2h^2) (Casimir double-pole constant)</td>
+<td>40.1; 47.9</td>
+<td>q-ring</td>
+<td>yes</td>
+<td>6.95; 9.07</td>
+<td>0.13; 0.10 (too big)</td>
+</tr>
+<tr>
+<td>2 E0 ln q (flavour step delta)</td>
+<td>0.874</td>
+<td>derived in NucleusFlavourTerm</td>
+<td>yes</td>
+<td>3.76</td>
+<td>0.50 (too small by 10x+)</td>
+</tr>
+<tr>
+<td>corpus radius-law hbar-omega at A = 40 (12.26 at A=16 to 5.08 at A=208)</td>
+<td>8.87</td>
+<td>Reading (radius law, <a href="../qou-usft/">qou-usft</a>)</td>
+<td>NO, falls as A^(-1/3)</td>
+<td>1.58</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>textbook 41 A^(-1/3) at A = 65</td>
+<td>10.2</td>
+<td>comparison only (empirical)</td>
+<td>NO</td>
+<td>1.22</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>Wigner SU(4) pair-scale splitting g(w10-w01) (N-14 gap)</td>
+<td>0.019</td>
+<td>derived shape, scale g underived (122x short)</td>
+<td>yes</td>
+<td>3.99</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>m_pi/10; Delta-N 293/20</td>
+<td>13.96; 14.65</td>
+<td>post-hoc / empirical comparison only</td>
+<td>yes</td>
+<td>0.72; 0.66</td>
+<td>0.98; 1.00</td>
+</tr>
+<tr>
+<td>Reading (scope a, Conditional comparison only, nothing wired): (1) No candidate that is both natural and derived reaches the decoy 5th percentile. The Fermi-gas a_kin = 11.67 sits in the right range (0.93, better than 94 % of decoys), but it is a Reading and is not the same object as a layer spacing: in the Fermi-gas picture A<em>d is constant (about 64 MeV), whereas the recursion needs a fixed per-layer spacing, i.e. A</em>d rising as A^(1/3). So a_kin falls in range by coincidence of units, not by identity. (2) The lattice DOS band 4.79 and the unit E0 = 4.19 are 2.5-3x too small; the flavour step 0.87 and the Wigner scale 0.019 are 13x and 600x too small. (3) The q-ring multiples E0 [3]_q = 12.74 and E0 [2]_q, E0/(2h) land in or near the window; E0 [3]_q is the closest natural one (0.83, p about 0.04 before the look-elsewhere correction, about 0.5 after). It is a Reading with no derivation of why the layer spacing is E0 times a q-dimension; it needs a row in the operator dictionary. (4) The corpus radius law does not provide an A-independent spacing (it falls as A^(-1/3)), and its value (12.3 to 5.1) is below the needed band except at the lightest end. (5) Danielewicz-Lee 2009 and Lattimer-Prakash 2000 (held in <a href="https://github.com/litlfred/qou/pull/12541">PR 12541</a>, not re-read here): symmetry energy S_v about 30 MeV and slope L about 50-100 are empirical comparison numbers; they cannot enter a derivation, and they do not give a layer spacing. What would settle the question: a derivation of the per-layer spacing from the cochain Laplacian with the next-neighbour hopping that the DOS audit says is missing; until then every value in 11-18 MeV is either a Reading or a selection.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3e. Quantum-pressure route: does the Fermi gas fix the spacing conflict? (2026-12-06, probe handoff/probes/quantum_pressure_surface_test.py, float64 sanity, not a witness)</h2>
+<p>Read first: docs/audits/2026-12-04-quantum-pressure-stability.md (<a href="https://github.com/litlfred/qou/pull/11303">PR 11303</a>), 2026-12-03-quantum-pressure-network-and-nuclear-beta.md, 2026-12-06-asymmetry-volume-deficit-is-dos-mass.md; literature held: Dalfovo et al RMP 71 (1999) via the audit, Danielewicz-Lee 2009 and Lattimer-Prakash 2000 (<a href="https://github.com/litlfred/qou/pull/12541">PR 12541</a>, not re-read; their S_s/S_v about 2-2.5 is comparison only).
+Two different things are called quantum pressure; keep them apart (<a href="https://github.com/litlfred/qou/pull/11303">PR 11303</a> does): (1) Fermi DEGENERACY pressure, bulk, a_kin = eps_F/3 = hbar^2 k_F^2/(6 m*), moves results (S5, the only unstable piece); (2) Bohm/Madelung GRADIENT pressure, a Weizsaecker surface term, which in the bulk drops out (Thomas-Fermi) and whose only q-dependent part is a uniform shift -q<em>hbar_q^2 = -0.0109 at q0 that cancels in differences, so q-deformation of the gradient term cannot supply any isospin scale (checked here, 1 % of hbar^2/2m units).
+<strong>Resolution of the "fixed spacing vs falls with A" conflict (algebra, no data).</strong> Level spacing at the Fermi surface d = hbar</em>omega / (layer degeneracy n(n+1) per species), A ~ (2/3) n^3 per layer-closing, so A<em>d ~ hbar</em>omega * A^(1/3) at fixed hbar<em>omega. A saturating Fermi gas has A</em>d = const (a_kin independent of A), which is the same recursion with hbar<em>omega ~ A^(-1/3) (the corpus radius law). So the two pictures are the SAME ladder with different hbar</em>omega(A): Fermi gas = radius law = flat c2<em>A (recursion with radius law: shape flat, scale 70, i.e. a_kin = 17.5, not 11.67, dist 1.48); the A^(1/3) rise needs hbar</em>omega fixed, i.e. a density that grows with A (no saturation), which the corpus radius law and the gas itself exclude. So the Fermi gas does NOT supply a rising coefficient; it supplies the flat bulk a_kin.
+<strong>Surface (gradient) part, no free scale</strong> (a_A = a_V/(1+k A^(-1/3)), c2*A = -4 a_A; target 25.8/56.2/71.2/69.6 at A = 28/65/120/200). Decoy null: k log-uniform 0.1-10 at a_V = 11.673: pct 5/50/95 = 1.57/1.62/2.69; a_V and k both random: 1.37/2.86/3.82.</p>
+<table>
+<thead>
+<tr>
+<th>reading</th>
+<th>pred</th>
+<th>dist</th>
+<th>frac decoys at least as bad (k only / a_V,k)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a_kin 11.673, no surface</td>
+<td>46.7 flat</td>
+<td>1.65</td>
+<td>0.28 / 0.82</td>
+</tr>
+<tr>
+<td>a_kin 11.673, lattice k = 1.30 (derived count)</td>
+<td>32.7-38.2</td>
+<td>1.57</td>
+<td>0.88 / 0.87</td>
+</tr>
+<tr>
+<td>a_kin 11.673, k = 2.0 (literature size, comparison)</td>
+<td>28.2-34.8</td>
+<td>1.57</td>
+<td>0.92 / 0.87</td>
+</tr>
+<tr>
+<td>a_kin 11.673, k = 2.5</td>
+<td>25.6-32.7</td>
+<td>1.59</td>
+<td>0.71 / 0.85</td>
+</tr>
+<tr>
+<td>DOS band 4.79, k = 1.30</td>
+<td>13-16</td>
+<td>2.78</td>
+<td>0.03 / 0.52</td>
+</tr>
+<tr>
+<td>a_kin 8.025 (<a href="https://github.com/litlfred/qou/pull/11877">PR 11877</a> text), k = 1.30</td>
+<td>22.5-26.3</td>
+<td>1.96</td>
+<td>0.21 / 0.70</td>
+</tr>
+<tr>
+<td>a_V 17.5, k = 1.30 (heavy end needs 17.5)</td>
+<td>49-57</td>
+<td>1.36</td>
+<td>1.00 / 0.95</td>
+</tr>
+<tr>
+<td>best two-parameter fit (diagnostic only)</td>
+<td></td>
+<td>0.90</td>
+<td>a_V 40, k 7.6 (not physical, not a candidate)</td>
+</tr>
+<tr>
+<td>Reading (scope a, Conditional comparison only, nothing wired): the quantum-pressure route gives the right two ingredients, a bulk Fermi coefficient and a surface correction of the right form, but with natural values it reaches only the decoy median: the surface form rises too slowly (about 1.2x from A = 28 to 200) against the target's 2.7x, and the heavy end needs a_V about 17.5 against 11.67 (the Fermi value carries the effective-mass factor m/m*: 11.67 corresponds to m* = m, the lattice has m*_DOS 2.4 m). The light-A steepness (25.8 at A=28) is not produced by any smooth bulk+surface form; it is the light-band distortion already flagged (the base over-captures there and the shell term is excluded). q-deformation adds nothing (gradient term shift 1 %). What is new: the Fermi gas and the fold-level recursion are one ladder (hbar*omega ~ A^(-1/3)), which closes the question of why they looked different; the A^(1/3) growth is the non-saturating limit and should not be wired.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lean: nothing real-valued is needed for the identity A<em>d = hbar</em>omega*(A/(n(n+1))) over naturals (layer counts, tetrahedral numbers); the spacing and a_kin stay Readings. No class compiled; nothing wired.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3f. Quantum pressure as a per-fold discrete step (user 19:37Z; probe handoff/probes/fold_quantum_pressure_test.py, float64 sanity, not a witness)</h2>
+<p>Definition used: on the contact graph of the folded sites with amplitude a = sqrt(density) = 1 on occupied sites and 0 off them, the discrete quantum pressure is Q_i = -(Delta a)_i / a_i, and the Fisher / Tellegen identity (docs/audits/2026-12-03-quantum-pressure-network-and-nuclear-beta.md) gives sum_i a_i^2 Q_i = sum over edges kappa (a_i - a_j)^2 = the CUT (occupied-to-vacant FCC contacts). Per fold step: placing site k with n_k contacts to earlier sites changes the cut by 12 - 2 n_k (production radial ordering: 12, 10, 8, 6, 8, 6, 6, 4, 6, 4, 6, 4 for folds 1-12). Checked: summed over folds the cut equals 12A - 2<em>E_contacts exactly (144, 248, 376, 558 at A = 28, 65, 120, 200). So the per-fold quantum pressure, summed, IS the contact budget the production strong part already counts (a bond energy per contact times E_contacts); it supplies no new term. Mean contacts per site c(A) = 6.86, 8.18, 8.87, 9.21.
+Species-resolved (protons and neutrons as separate amplitudes): the cut summed over species has expected T^2 coefficient -2 c(A)/A * T^2 per unit weight, NEGATIVE: asymmetry reduces the unlike-neighbour cut in a well-mixed fold, so a gradient (Bohm) kinetic term of this form would have the wrong sign for a symmetry cost. (My 30-sample Monte Carlo of the coefficient was too noisy at A >= 64 to confirm the formula; only the sign at A = 28 and the exact identity above were checked.) The effective rise of c(A) is 1.34x from A = 28 to 200 against the target's 2.7x.
+q-ILP moderation: the ILP weight q^-2 = p-/p+ = 0.8117 used as the like-edge to unlike-edge weight ratio (the corpus already carries like/pn = 0.788, 3 % from q^-2, inside the bar-symmetric screening band of <a href="https://github.com/litlfred/qou/pull/12417">PR 12417</a>) gives c2</em>A = b (1 - r) c = 3.0, 3.2, 3.1, 3.0 MeV at A = 28, 65, 120, 200 (b = 2.3, 2.1, 1.9, 1.7 MeV per contact from AME binding per contact, comparison only) against 25.8, 56.2, 71.2, 69.6 needed: 9x short at A = 28 and 23x short at heavy A. The uniform q shift -q*hbar_q^2 cancels in differences (<a href="https://github.com/litlfred/qou/pull/11303">PR 11303</a>), so q-deformation of the quantum pressure adds no isospin term.
+Verdict (scope a): the quantum pressure on each fold is real but it is the contact count, already in production; its species-resolved piece has the wrong sign and a q^-2 edge ratio gives only 3 MeV of the 55-70 MeV missing. It is NOT the missing piece; it does moderate the ILP only through the like/unlike ratio, which is already 0.788.</p>
+<h2>3g. Lean and exposition (<a href="https://github.com/litlfred/qou/pull/12567">PR 12567</a>, f08d16d42)</h2>
+<p>FoldLevelLadder.lean proves the structural pieces sorry-free over generic rings: closure counts, second-difference identities, flavour log-linearity, q-Casimir bar/linkage, closure*spacing law. Fermi-gas / uniform-spacing readings are named classes without instance. Exposition: prop:fold-level-ladder-scaling, rem:fold-level-ladder-how-it-fits. Nothing here closes the missing symmetry term; it pins down what is proved vs assumed.</p>
+<h2>3h. Spacing vs radius law (handed to the sibling thread)</h2>
+<p>See section file Milestone 15 and computations/probes/spacing_vs_radius_law/. Radius row sits mid-null; fixed omega at matched scale is worse; freeing the scale makes shape irrelevant (47.5 vs 48.0 % median Q) and the 0.5-0.7x scale carries the gain. omega=E0[3]_q is better (53 %) but a selection hazard. Nothing wired.</p>
+<h2>3i. Strategy file Steps 1-3, term table, Lean identities</h2>
+<p>See section file Milestone 16 and docs/audits/2026-12-06-binding-term-origins.md. D0: one-sided missing c2A 56.6/63.7/70.6/69.6 (vs 25.8/56.2/71.2/69.6): cusp leakage explains the low light bands. Coordination ladder column Conditional, decoy-matched, not evidence for the reading. Lean: SymmetryContentIdentities.lean.</p>
+<h3>3j. Round 4 strategy execution (2026-12-06, Conditional)</h3>
+<p>a_kin 8.0224 (sphere r0 = lambda_pi) vs 11.6732 (FCC r0 = 0.829 lambda_pi), exact ratio c^2 = 0.68725 (not 11/16): density choice; Coulomb uses the sphere radius, ladder the FCC one (flag). P1 L_rob: no candidate passes the gate on 120 one-sided chains; Y1 has 17 negative chains. Single factor per term: tet f=1.375 and Coulomb f=0.85 only ones beating within-A shuffled decoy; dB median still 3.8-4.0 MeV. D0-b b0 slope vs A +0.43; D0-c ee/oo means within ~10 % of odd-A profile. Lean ExtensivePairWeight added. See docs/audits/2026-12-06-binding-term-origins.md Round 4.</p>
+<h3>3k (2026-12-06 late): merge blockers for <a href="https://github.com/litlfred/qou/pull/12567">PR 12567</a></h3>
+<p>Lean files restated division-free (strangler clean, no rebaseline); probes fixed for nonexact-compute and mpf json. Remaining precision-gate reds belong to other threads' probes. U(1) thread told no binding row carries a one-sided (1+o)^-2.</p>
+<h3>3l (2026-12-07): G2 status correction and the sector-share test (owner card "A: test sector-share term")</h3>
+<p>G2 is NOT open as stated in §2 item 3 and §8 lead 1: it was executed 2026-11-27/12-05 (IsospinCasimirTwist.lean, coefficient 2; IsospinTwistWrithe.lean, coefficient = writhe/N(N-1), zero on gamma-gamma words, chain ~1000x short; block multiplicity -2T^2/N; chirality follow-up §2, no slope left after the Pauli ladder). What stays open is G5 (nucleus word contains the twist?) and the trace-to-energy scale.
+Sector-share test (preregistered 989329518; docs/audits/2026-12-07-sector-share-symmetry-term.md; probe computations/probes/sector_share_symmetry/): Markov-share normalisation of the K-weighted sector trace keeps ln C(n,k), which is exactly the classical (N-Z)^2/A step with a_eff = alpha/2 = 1.872 MeV (nucleon labels) or alpha/6 (quark strands). Per-state normalisation (ruling 2026-12-05) removes it. At fixed alpha it removes 32 % of r0 SSE and beats all within-A shuffles, but is 0.954-correlated with the Pauli ladder (which alone removes 64 %) and worsens r1: same counting, double count. No change to the per-state ruling proposed. Open quantity remains one scale: ladder spacing / density (8.02 sphere vs 11.67 FCC, §3j). Branch claude/sector-share-symmetry-2026-12-07 (no PR yet; owner asked first).</p>
+<h3>3m (2026-12-07): ladder scale by corpus density (preregistered 548e9e635; audit 2026-12-07-sector-share-symmetry-term.md §7; <a href="https://github.com/litlfred/qou/pull/12599">PR 12599</a>)</h3>
+<p>Fixed-density ladder on r0 (1009 beta- rows, 2000 log-uniform decoys): K2 sphere r0 = lambda_pi (8.0224) SSE 11633, 99.75 % decoys worse; K3 Coulomb cell q0^2 lambda_pi (5.285) 77.9 %; K4 FCC band (4.791) 74.1 %; K1 FCC continuum ruled (11.673) 71.6 %, worst. Diagnostic optimum 8.078 (odd A 7.844). NOT blind (post-hoc 8.025 seen first). Three densities in use (Coulomb q0^2 lambda_pi, ladder FCC, data lambda_pi): one shared derived density is the open step. Owner card pending on the ruled density.</p>
+<h3>3n (2026-12-07): density reconciliation, Law H local density (owner card 00:50Z "A: record + derive shared density"; owner 01:04Z "Work fcc" / "With both. Reconciliation")</h3>
+<p>Preregistered 039717745; audit 2026-12-07-sector-share-symmetry-term.md §8; <a href="https://github.com/litlfred/qou/pull/12599">PR 12599</a> head 1041e64cf7eb. One FCC core density (c_fcc lambda_pi A^(1/3)) folded with the Law H Gaussian sigma = 0.58787 lambda_pi (from c_eq(3) = q0^2). Coulomb sees point charges on FCC sites (<a href="https://github.com/litlfred/qou/pull/12624">PR 12624</a>: 36 mirror pairs, 1.8 % median); the ladder's kinetic term in local density gets g(A) = 0.70 (A=28) to 0.84 (A=200), mean a_eff 9.27 MeV, SSE 13880 vs ruled FCC 20537 vs lambda_pi optimum 11633: 75 % of the gap, no parameter. Remainder: g rises with A, data want flat 8.0. Band mass (x 1/2.4366) would undershoot (mean ~3.8 MeV, analytic, not run). Scope split agreed: Coulomb thread owns Coulomb; "Resolve the three-radii units issue" owns the shared convention object and all-rows scorecard; this bean owns the ladder scale.</p>
+<h3>3o (2026-12-10): a_kin 8.025 vs 11.673 RESOLVED, radius convention (owner card "Yes, mark resolved (Recommended)"; <a href="https://github.com/litlfred/qou/pull/13387">PR 13387</a>; audit docs/audits/2026-12-10-second-cumulant-double-row.md §3)</h3>
+<p>Both are a_kin = eps_F/3 with eps_F = (9 pi/8)^(2/3) (hbar c)^2/(2 m_N r0^2) (computations/pauli_ladder_conditional.py). 11.6732 MeV at r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04, committed witness); 8.0224 MeV at r0 = lambda_pi (K2 sphere, <a href="../qou-10v9/">qou-10v9</a>; <a href="https://github.com/litlfred/qou/pull/11877">PR 11877</a> text says 8.025). Exact ratio (lambda_pi/r0_FCC)^2 = (32 sqrt2 pi/81)^(2/3) = 1.45508, q-independent, no (ln q0)^2 content. Not a missing term; the corpus value is 11.673 at the FCC network density. The Sklyanin double-row second-cumulant route was checked and dropped (no t(z), no fixed K, no z-q link in the corpus).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

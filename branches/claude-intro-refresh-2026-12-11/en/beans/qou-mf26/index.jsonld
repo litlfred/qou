@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mf26",
+  "dcterms:title": "QA-sidecar NEW criterion cite-named-theorem: a named theorem/condition invoked in prose (e.g. 'Gröbner-Shirshov normal-form theorem') must carry a citation — catches missing/mis-attributed refs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:43:46Z",
+  "dcterms:modified": "2026-07-08T02:21:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mf26--qa-sidecar-new-criterion-cite-named-theorem-a-name.md"
+  },
+  "dcterms:description": ""
+}

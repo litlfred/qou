@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-fiber-bundle",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-fiber-bundle",
+  "kind": "remark",
+  "title": "Fiber bundle",
+  "tags": [
+    "glossary",
+    "topology"
+  ],
+  "defines": [
+    "fiber-bundle"
+  ],
+  "text": "glossary-fiber-bundle.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ktrw",
+  "dcterms:title": "Session: QA resolution for recursive-atom-knot-atlas",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-06-28T23:24:08Z",
+  "dcterms:modified": "2026-06-28T23:24:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ktrw--session-qa-resolution-for-recursive-atom-knot-atla.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f13w",
+  "dcterms:title": "Remark interpreting [habiro2004] at prop:full-pole-structure-mass-trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:55Z",
+  "dcterms:modified": "2026-11-24T13:18:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f13w--remark-interpreting-habiro2004-at-propfull-pole-st.md"
+  },
+  "dcterms:description": "Merge habiro2004 into habiro2008 (one work, two ids), reconcile the two site-level DOIs against the registered one, and re-point the Habiro-ring-definition citation at habiro2004cyclotomic where the ring is introduced.\n\nSource: `habiro2004` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nClosed post-merge: landed on origin/main in PR #9337 (d7e1269e1e0)."
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-heat-equation-unique",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:q-heat-equation-unique",
+  "kind": "conjecture",
+  "title": "Existence and uniqueness of solutions of the $q$-heat equation on a direct sum of finite-dimensional spaces",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-q-heat-equation-exists"
+  ],
+  "tags": [
+    "uniqueness",
+    "q-heat-equation"
+  ],
+  "leanRef": "qou:QOU.QHeatEquation.unique_solution",
+  "text": "q-heat-equation-unique.md",
+  "leanSource": "q-heat-equation-unique.lean",
+  "provenance": "authored"
+}

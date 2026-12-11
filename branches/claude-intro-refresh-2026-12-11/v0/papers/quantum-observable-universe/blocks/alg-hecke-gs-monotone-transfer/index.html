@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:hecke-gs-monotone-transfer</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-hecke-gs-monotone-transfer",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:hecke-gs-monotone-transfer",
+  "kind": "algorithm",
+  "title": "Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\\mathcal{L}_0\\text{--}\\mathcal{L}_2$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free"
+  ],
+  "cites": [
+    "references/bokut2001",
+    "references/kangleeleeoh2002",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/ram1991",
+    "references/ram1997",
+    "references/geck-lambropoulou-2004",
+    "references/orellana1998"
+  ],
+  "tags": [
+    "mba",
+    "groebner-shirshov",
+    "markov-trace",
+    "transfer-matrix",
+    "bratteli-diagram"
+  ],
+  "leanRef": "qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general",
+  "text": "hecke-gs-monotone-transfer.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-hecke-gs-monotone-transfer/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:hecke-gs-monotone-transfer</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-hecke-gs-monotone-transfer</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:hecke-gs-monotone-transfer">en/quantum-observable-universe/#alg:hecke-gs-monotone-transfer</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep (<code class="language-math math-inline">\mathcal{L}_0\text{--}\mathcal{L}_2</code>).</strong> <strong>Prior-art reduction.</strong> Confluence of word reduction in the type-<code class="language-math math-inline">A_{n-1}</code> Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> (<code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>, <code class="language-math math-inline">h = q - q^{-1}</code>) follows <strong>Seok-Jin Kang</strong>, <strong>In-Sok Lee</strong>, <strong>Kyu-Hwan Lee</strong>, and <strong>Hyekyung Oh</strong> <span class="cite" data-keys="kangleeleeoh2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kangleeleeoh2002/">Kang et al. 2002</a>, Prop. 4.3]</span>, extending <strong>Leonid A. Bokut</strong> and <strong>L.-S. Shiao</strong> <span class="cite" data-keys="bokut2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bokut2001/">Bokut and Shiao 2001</a>]</span> from <code class="language-math math-inline">q = 1</code> finite Coxeter groups by adjoining the completion family <code class="language-math math-inline">T_{i+1,j} T_{i+1} \to T_i T_{i+1,j}</code> (<code class="language-math math-inline">i \ge j</code>, where <code class="language-math math-inline">T_{a,b} = \sigma_a \sigma_{a-1}\cdots \sigma_b</code>); without that completion family, the three-rule system comprising the quadratic relation, far commutativity, and adjacent braid relation fails confluence at <code class="language-math math-inline">n \ge 4</code>. Irreducible Young--Hoefsmit seminormal matrices and Jones--Markov trace weights <code class="language-math math-inline">y_\lambda(q)</code> under <code class="language-math math-inline">z = q^3/(q^2+1)</code> follow <strong>Peter Norbert Hoefsmit</strong> <span class="cite" data-keys="hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span>, <strong>Vaughan F. R. Jones</strong> <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, <strong>Hans Wenzl</strong> <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, <strong>Arun Ram</strong> <span class="cite" data-keys="ram1991 ram1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram1991/">Ram 1991</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram1997/">Ram 1997</a>]</span>, <strong>Meinolf Geck</strong> and <strong>Sofia Lambropoulou</strong> <span class="cite" data-keys="geck-lambropoulou-2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geck-lambropoulou-2004/">Geck and Lambropoulou 1997</a>]</span>, and <strong>Rosa C. Orellana</strong> <span class="cite" data-keys="orellana1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/orellana1998/">Orellana 1999</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form</a>, <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-axiomatic-closed-form">Axiomatic Markov trace</a>, <a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-trace-identity">Wedderburn trace identity</a>).</p>
+<ul>
+<li><strong>Input:</strong> Multi-nucleon affine Hecke element <code class="language-math math-inline">W = \prod_{k=1}^{|W|} (c_k \sigma_{g_k} + d_k) \in H_{3A}(q)</code>, either in monotone generator order <code class="language-math math-inline">g_1 \le \cdots \le g_{|W|}</code> (single-pass inter-nucleon sweep) or with interleaved intra-nucleon crossings on three-strand windows <code class="language-math math-inline">\{3m, 3m+1\}</code> such as <code class="language-math math-inline">(\sigma_{3m}\sigma_{3m+1}^{-1})^3</code>, together with partitions <code class="language-math math-inline">\lambda \vdash 3A</code>.</li>
+<li><strong>Output:</strong> Exact irreducible characters <code class="language-math math-inline">\chi^\lambda(W)</code> and normalized Markov trace <code class="language-math math-inline">\tau_q(W) = \sum_{\ell(\lambda) \le 2} y_\lambda(q)\,\chi^\lambda(W)</code>, evaluated symbolically over <code class="language-math math-inline">\mathbb{Q}(q)</code> or at <code class="language-math math-inline">\ge 80</code> decimal digits at <code class="language-math math-inline">q = q_0</code>.</li>
+<li><strong>QOU delta (monotone fine-Bratteli <code class="language-math math-inline">2\times 2</code> transfer sweep and non-monotone sparse Hoefsmit block matching):</strong> When the generator sequence is non-decreasing, each factor <code class="language-math math-inline">O_g = c_g \sigma_g + d_g</code> acts on a single step <code class="language-math math-inline">s_g \subset s_{g+1}</code> of the multiplicity-free Gelfand--Tsetlin standard-tableau chain <code class="language-math math-inline">\varnothing \subset s_1 \subset \cdots \subset s_{3A} = \lambda</code>, so trace closure projects <code class="language-math math-inline">O_g</code> onto its <code class="language-math math-inline">1\times 1</code> or <code class="language-math math-inline">2\times 2</code> diagonal edge block along the fine-Bratteli graph without materializing <code class="language-math math-inline">d_\lambda \times d_\lambda</code> matrices. When intra-nucleon letters interleave adjacent generators <code class="language-math math-inline">\sigma_{3m}</code> and <code class="language-math math-inline">\sigma_{3m+1}</code>, re-bucketing letters by generator changes the Markov trace — <code class="language-math math-inline">\mathrm{tr}(\sigma_0\sigma_1\sigma_0\sigma_1) - \mathrm{tr}(\sigma_0^2\sigma_1^2) = z^2 - hz - 1 = -(q^4+q^2+1)/(q^2+1)^2</code> and <code class="language-math math-inline">\mathrm{tr}((\sigma_0\sigma_1^{-1})^3) - \mathrm{tr}(\sigma_0^3\sigma_1^{-3}) = -(2h^2+1)(z^2 - hz - 1)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:block-multiplicativity-v-free">Block-multiplicativity on the disjoint Hecke product</a>) — while the disjoint-block law preserves <code class="language-math math-inline">\tau_q(\mathcal{B}_K^{\mathrm{vac}}) = \tau_q(w_p)^Z \tau_q(w_n)^N</code> on the constituent vacuum. For arbitrary non-monotone words on general partitions <code class="language-math math-inline">\lambda \vdash 3A</code>, each Young--Hoefsmit generator decomposes into disjoint <code class="language-math math-inline">1\times 1</code> singletons and <code class="language-math math-inline">2\times 2</code> axial-distance swap pairs (<code class="language-math math-inline">\le 2</code> nonzeros per column), reducing exact arbitrary-precision ball-arithmetic evaluation from <code class="language-math math-inline">\mathcal{O}(|W|\cdot d_\lambda^3)</code> dense matrix products to an <code class="language-math math-inline">\mathcal{O}(|W|\cdot d_\lambda^2)</code> column-pair sweep with zero binary64 intermediates.</li>
+<li><strong>Complexity and precision:</strong> <code class="language-math math-inline">\mathcal{O}(|E_{\mathrm{Bratteli}}(3A)|)</code> operations on monotone two-row Temperley--Lieb sweeps (<code class="language-math math-inline">\dim TL_{3A}(q) = C_{3A}</code>), and <code class="language-math math-inline">\mathcal{O}(|W|\cdot d_\lambda^2)</code> certified ball-arithmetic operations per general partition <code class="language-math math-inline">\lambda \vdash 3A</code> at <code class="language-math math-inline">\ge 85</code> decimal digits (guard precision <code class="language-math math-inline">\ge 120</code> decimal digits, certified ball radius <code class="language-math math-inline">&#x3C; 10^{-85}</code>).</li>
+</ul>
+</div>
+<div class="fa-block fa-block-algorithm" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:hecke-gs-monotone-transfer</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\mathcal{L}_0\text{--}\mathcal{L}_2$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li><li>papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/bokut2001</li><li>references/kangleeleeoh2002</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/ram1991</li><li>references/ram1997</li><li>references/geck-lambropoulou-2004</li><li>references/orellana1998</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>groebner-shirshov</li><li>markov-trace</li><li>transfer-matrix</li><li>bratteli-diagram</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general</dd>
+<dt>text</dt><dd>hecke-gs-monotone-transfer.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

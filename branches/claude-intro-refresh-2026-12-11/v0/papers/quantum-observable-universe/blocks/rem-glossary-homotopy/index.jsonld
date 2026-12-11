@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-homotopy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-homotopy",
+  "kind": "remark",
+  "title": "Homotopy",
+  "tags": [
+    "glossary",
+    "topology"
+  ],
+  "defines": [
+    "homotopy"
+  ],
+  "text": "glossary-homotopy.md",
+  "provenance": "authored"
+}
