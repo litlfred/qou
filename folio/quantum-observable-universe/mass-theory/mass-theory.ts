@@ -768,6 +768,7 @@ export default chapter({
         "intro-mutant-jones-bloch-group",
         "knot-indexed-convolution-grid",
         "knot-indexed-convolution-grid-proof",
+        "knot-indexed-convolution-grid-hoefsmit",
         "knot-indexed-convolution-grid-context",
         "knot-indexed-convolution-grid-table2-data",
         "categorical-higgs-mechanism",
