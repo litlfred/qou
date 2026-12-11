@@ -60,7 +60,9 @@ theorem padicNorm_voronoi_div_le (hp5 : 5 ≤ p) (e E v m : ℕ) (hE : e + v ≤
   have hid : ((c : ℚ) ^ K - 1) * X p K - (c : ℚ) ^ (K - 1) * (W p E c K : ℚ) =
       (((c : ℚ) ^ K - 1) * ((1 - (p : ℚ) ^ (K - 1)) * bernoulli K) -
         (K : ℚ) * (c : ℚ) ^ (K - 1) * (W p E c K : ℚ)) / K := by
-    unfold X; field_simp
+    unfold X
+    simp only [div_eq_mul_inv]
+    linear_combination ((c : ℚ) ^ (K - 1) * (W p E c K : ℚ)) * mul_inv_cancel₀ hK0
   rw [hid, padicNorm.div, hnK, div_le_iff₀ (pow_pos inv_pos' v), ← pow_add]
   exact h.trans (pow_le_pow_of_le_one inv_nonneg' inv_le_one' hE)
 
