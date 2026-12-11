@@ -99,7 +99,8 @@ theorem heatRate_bar (t : K) (ht : t ≠ 0) (lam : Partition N) :
     heatRate t⁻¹ lam = t ^ 2 * heatRate t lam := by
   unfold heatRate
   rw [inv_pow, cellBracketSqSum_inv, inv_inv]
-  field_simp
+  have e : t * t⁻¹ = 1 := mul_inv_cancel₀ ht
+  linear_combination (-(t * cellBracketSqSum lam (t ^ 2))) * e
 
 end General
 

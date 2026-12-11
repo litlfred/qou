@@ -152,30 +152,6 @@ theorem dineutron_binding_neg {q E : K} {L : K → K}
     rwa [hL1] at h
   exact mul_neg_of_pos_of_neg hE hLneg
 
-/-- Rational enclosure of `chiNn(q)` on the proton-anchored interval
-`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared, §7c):
-`99458 < 10⁵ chiNn(q) < 99459`. -/
-theorem chiNn_proton_bracket {q : K}
-    (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hu : IsUnit q) (hsum : IsUnit (q + inv q)) :
-    (99458 : K) < 100000 * chiNn q ∧ 100000 * chiNn q < 99459 := by
-  have hqpos : 0 < q := by linarith
-  have eq := Ring.mul_inverse_cancel _ hu
-  have hqi := inv_pos_of_unit hqpos hu
-  have hqi_hi : (1109978 : K) * inv q ≤ 1000000 := by
-    nlinarith [mul_le_mul_of_nonneg_right hlo hqi.le]
-  have hqi_lo : (1000000 : K) ≤ 1109979 * inv q := by
-    nlinarith [mul_le_mul_of_nonneg_right hhi hqi.le]
-  have hs_hi : 99458 * (q + inv q) < 200000 := by linarith
-  have hs_lo : 200000 < 99459 * (q + inv q) := by linarith
-  have hspos : 0 < q + inv q := by linarith
-  have his := inv_pos_of_unit hspos hsum
-  have es := Ring.mul_inverse_cancel _ hsum
-  unfold chiNn
-  refine ⟨?_, ?_⟩
-  · nlinarith [mul_lt_mul_of_pos_right hs_hi his]
-  · nlinarith [mul_lt_mul_of_pos_right hs_lo his]
-
 end DineutronReciprocal
 
 /-! ## §2. Deuteron (`A = 2`, `S = 1, T = 0` Tellegen Gyrator Port) -/
@@ -659,37 +635,6 @@ theorem det_closedTriangleK3LaplacianGyratorMat {R : Type*} [CommRing R]
       (1 + 2 * dchiNn + dchiNp) * (1 + 3 * dchiNp) + 3 * gTri ^ 2 := by
   simp [closedTriangleK3LaplacianGyratorMat, Matrix.det_fin_three]
   ring
-
-/-- **Gershgorin Strict Diagonal Dominance for FCC Coordination `deg(v) ≤ 12`
-(`gershgorin_fcc_deg12_pos_def`).**
-Over any strict ordered commutative ring `K`, on the proton-anchored interval
-`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared; `q`, `q + q⁻¹` units, §7c):
-1. `-1 < 24 δχ_{nn}(q)` and `δχ_{nn}(q) < 0` (`|δχ_{nn}(q)| < 1 / 24`), and
-2. For every vertex degree `d ≤ 12` in a 3D close-packed lattice (`deg(v) ≤ 12`), the symmetric
-   Kirchhoff diagonal entry `1 + d · δχ_{nn}(q)` strictly dominates the off-diagonal `ℓ¹` radius
-   `d · (-δχ_{nn}(q))`:
-   `0 < (1 + d · δχ_{nn}(q)) - d · (-δχ_{nn}(q)) = 1 + 2 d · δχ_{nn}(q)`, guaranteeing Gershgorin
-   strict positive-definiteness of the symmetric part `(L + Lᵀ) / 2` (and hence `det L > 0`). -/
-theorem gershgorin_fcc_deg12_pos_def
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hu : IsUnit q) (hsum : IsUnit (q + Ring.inverse q))
-    {d : ℕ} (hd : d ≤ 12) :
-    -1 < 24 * deltaChiNn q ∧
-      deltaChiNn q < 0 ∧
-      0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
-  rcases chiNn_proton_bracket hlo hhi hu hsum with ⟨hchi_lo, hchi_hi⟩
-  unfold deltaChiNn
-  have hneg : chiNn q - 1 < 0 := by linarith
-  have hgt : -1 < 24 * (chiNn q - 1) := by linarith
-  refine ⟨hgt, hneg, ?_⟩
-  have hd_le : (d : K) ≤ 12 := by exact_mod_cast hd
-  have hd_nonneg : (0 : K) ≤ (d : K) := Nat.cast_nonneg d
-  have hprod : 2 * (d : K) * (1 - chiNn q) ≤ 24 * (1 - chiNn q) := by
-    have h1pos : 0 < 1 - chiNn q := by linarith
-    nlinarith
-  have h24 : 24 * (1 - chiNn q) < 1 := by linarith
-  linarith
 
 /-- **Gershgorin Strict Diagonal Dominance for FCC Coordination, symbolic in `q`
 (`gershgorin_fcc_deg12_pos_def_of_twoQ_lt`).**

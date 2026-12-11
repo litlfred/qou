@@ -868,6 +868,7 @@ import QOU.Core.BraidSpectralConjectures
 import QOU.Core.BranchIntegerPinningAlgebra
 import QOU.Core.BraneTowerResolvent
 import QOU.Core.BringCycleCount
+import QOU.Core.BringCycleSumCusps
 import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
 import QOU.Core.BulkShareUnknownMechanism
@@ -1064,6 +1065,7 @@ import QOU.Core.LadderFactorBound
 import QOU.Core.LadderUniformBound
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.LatticeBasisChange
+import QOU.Core.LatticeOrbitalMoment
 import QOU.Core.LaurentBoundedness
 import QOU.Core.LawvereCut
 import QOU.Core.LevelWeightSignAlgebra
@@ -1077,6 +1079,7 @@ import QOU.Core.LogCutAdd
 import QOU.Core.LogCutMulPos
 import QOU.Core.LogCutOrder
 import QOU.Core.LogDetThreeBodySignAlgebra
+import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
@@ -1138,6 +1141,7 @@ import QOU.Core.PhotonDiscussionChecks
 import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.PolylogCoefficientIdentities
 import QOU.Core.PolylogStep
+import QOU.Core.PolylogZetaNeg
 import QOU.Core.PolylogTermAlgebra
 import QOU.Core.PolynomialCut
 import QOU.Core.PressureRadiusGrowth
@@ -1300,6 +1304,14 @@ import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
+import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
+import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
+import QOU.EightfoldWay.StrangeDownRatioAnyWord
+import QOU.EightfoldWay.StrangeDownRatioSumOfWords
+import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
+import QOU.EightfoldWay.KaonChannelRangeFromStrands
+import QOU.EightfoldWay.PionOffsetFusionRules
+import QOU.EightfoldWay.MesonCableAverageReadings
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
@@ -1619,6 +1631,7 @@ import QOU.MassTheory.ConjugationSymmetricDeltaExcluded
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.MassTheory.CoulombFromCrossingCounts
 import QOU.MassTheory.CouplerChartCancellation
+import QOU.MassTheory.ClosingCellCrossingSkein
 import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import QOU.MassTheory.CrossingCountAffine
@@ -2127,6 +2140,7 @@ import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.RadicalPairingIsSignRep
 import QOU.Nuclear.RationalCoeffRecurrence
 import QOU.Nuclear.ReadingThreeCapParity
+import QOU.Nuclear.CupCapCycleTerm
 import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingsExchangeSignNoGo
 import QOU.Nuclear.ReebTensorSpinOrbitReading
@@ -2218,6 +2232,9 @@ import QOU.Nuclear.UndeclaredChoicesD2cu
 import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
+import QOU.Nuclear.SpinIsospinEdgeChannelSplit
+import QOU.Nuclear.WignerCoefficientFromChannelSplit
+import QOU.Nuclear.PauliKineticSymmetryShape
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape

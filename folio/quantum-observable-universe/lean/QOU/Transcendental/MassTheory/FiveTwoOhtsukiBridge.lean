@@ -689,8 +689,9 @@ the inversion is `inv_root_of_ohtsuki_cubic`. -/
 theorem saddle_root_conj_inv {y : ℂ} (hy : y ≠ 0)
     (h : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0) :
     fiveTwoSaddleCubic ((starRingEnd ℂ) (1 / y)) = 0 := by
-  have hinv : (1 / y) ^ 3 - 2 * (1 / y) ^ 2 + 3 * (1 / y) - 1 = 0 :=
-    inv_root_of_ohtsuki_cubic y hy h
+  have hinv : (1 / y) ^ 3 - 2 * (1 / y) ^ 2 + 3 * (1 / y) - 1 = 0 := by
+    simpa only [Ring.inverse_eq_inv', one_div] using
+      inv_root_of_ohtsuki_cubic y (isUnit_iff_ne_zero.2 hy) h
   unfold fiveTwoSaddleCubic
   have hc := congrArg (starRingEnd ℂ) hinv
   simpa [Complex.conj_ofNat] using hc

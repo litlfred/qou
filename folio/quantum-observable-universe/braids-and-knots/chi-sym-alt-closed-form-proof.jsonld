@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chi-sym-alt-closed-form"
   ],
-  "leanRef": "qou:QOU.ChiSymAlt.chiPairProductC_eq",
+  "leanRef": "qou:QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form",
   "text": "chi-sym-alt-closed-form-proof.md",
   "provenance": "authored"
 }
