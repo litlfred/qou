@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tritium-qvalue-symbolic"
+  ],
   "tags": [
     "tritium",
     "q-value",

@@ -1036,6 +1036,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The Lean witness is the identity. There is a type error: tr_M lands in End(𝟙), not Hom(𝟙, A). The proof builds a different map, and monoidality is asserted."
+      },
+      {
+        "field_hash": {
+          "md": "9a771c44a655",
+          "ts": "977d4dcd1b22"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:14.000Z",
+        "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
+        "notes": "Rewritten: tr_M now lands in End(1) (type error fixed); the sketch proves only that the pairing is well-defined and linear, and says plainly that the passage to End(A) and monoidality are not proved (no definition of *_q is fixed). Lean witness described as the identity on a degenerate structure. Statement overclaims: owner item."
+      },
+      {
+        "field_hash": {
+          "md": "fe2ad906241f",
+          "ts": "977d4dcd1b22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement narrowed to what is proved: L[f](s) is a well-defined element of End(1), linear in f. Proof checks each ingredient's source and target; monoidality is now conj:categorical-laplace-monoidal and the proof says so."
       }
     ],
     "da-lean-narrative-divergence": [

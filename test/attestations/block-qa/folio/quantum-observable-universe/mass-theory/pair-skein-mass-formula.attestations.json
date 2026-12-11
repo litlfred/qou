@@ -541,6 +541,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "603cebd75051"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:34.000Z",
+        "reviewed_sha": "d65d4e86c19bce479d5a39ac17fa9aafd644a992",
+        "evidence": "The weights mu_a are declared as free parameters of the lemma and the nucleon sum as a definition; no undeclared input remains."
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "b5718c115cbd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The weights mu_a are declared as free parameters of the lemma and the nucleon sum as a definition; no undeclared input remains."
       }
     ],
     "da-non-sequitur": [

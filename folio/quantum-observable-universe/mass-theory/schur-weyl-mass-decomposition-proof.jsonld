@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:schur-weyl-mass-decomposition",
+  "kind": "proof",
+  "title": "Proof of the Schur–Weyl decomposition of the atomic mass trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/macdonald1995",
+    "references/jones1987"
+  ],
+  "text": "schur-weyl-mass-decomposition-proof.md",
+  "provenance": "authored"
+}

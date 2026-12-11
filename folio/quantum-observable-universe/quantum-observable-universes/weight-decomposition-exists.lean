@@ -3,6 +3,7 @@ import Mathlib.CategoryTheory.Category.Basic
 import Mathlib.CategoryTheory.Preadditive.Basic
 import Mathlib.CategoryTheory.NatTrans
 import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.DirectSum.Module
 
 
 /-!
@@ -112,3 +113,52 @@ noncomputable def WeightDecomposition.ofMaximalTorus
     proj_V_idem := comp_idem_of_sum_id avg_idem }
 
 end QOU
+
+/-!
+# Existence of the weight projectors
+
+Content block `thm:weight-decomposition-exists`. The maximal torus splits
+`Ω^k(A)` into weight spaces, `Ω^k(A) = ⨁_{λ ∈ ℤ} Ω^k(A)_λ`. The projector
+`wt₀` onto weight `0` is the composite of the component at `0` and the
+inclusion, and `wt_{≠0} = id − wt₀`. Both are idempotent, they sum to `id`,
+and they annihilate each other. Over any ring; no averaging integral is
+needed once the grading is given.
+-/
+
+namespace QOU.WeightDecompositionExists
+
+open DirectSum
+
+variable {R : Type*} [Ring R] {M : ℤ → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
+
+/-- The weight-zero projector `wt₀`. -/
+def wt0 : (⨁ i, M i) →ₗ[R] (⨁ i, M i) := (lof R ℤ M 0) ∘ₗ (component R ℤ M 0)
+
+/-- The complementary projector `wt_{≠0} = id − wt₀`. -/
+def wtNe0 : (⨁ i, M i) →ₗ[R] (⨁ i, M i) := LinearMap.id - wt0
+
+theorem wt0_idem : (wt0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wt0 = wt0 := by
+  apply DirectSum.linearMap_ext
+  intro i
+  ext x
+  simp only [wt0, LinearMap.comp_apply, component.lof_self]
+
+theorem wt_sum : (wt0 : (⨁ i, M i) →ₗ[R] _) + wtNe0 = LinearMap.id := by
+  simp [wtNe0]
+
+theorem wtNe0_idem : (wtNe0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wtNe0 = wtNe0 := by
+  simp only [wtNe0, LinearMap.sub_comp, LinearMap.comp_sub, LinearMap.id_comp,
+    LinearMap.comp_id, wt0_idem, sub_self, sub_zero]
+
+theorem wt0_wtNe0 : (wt0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wtNe0 = 0 := by
+  simp only [wtNe0, LinearMap.comp_sub, LinearMap.comp_id, wt0_idem, sub_self]
+
+/-- **Weight decomposition exists.** `wt₀` and `wt_{≠0}` are complementary
+idempotents. -/
+theorem weight_decomposition_exists :
+    (wt0 : (⨁ i, M i) →ₗ[R] _) + (wtNe0 : (⨁ i, M i) →ₗ[R] _) = LinearMap.id ∧ (wt0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wt0 = wt0 ∧
+      (wtNe0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wtNe0 = wtNe0 ∧ (wt0 : (⨁ i, M i) →ₗ[R] _) ∘ₗ wtNe0 = 0 :=
+  ⟨wt_sum, wt0_idem, wtNe0_idem, wt0_wtNe0⟩
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/weight-decomposition-exists.ts
+end QOU.WeightDecompositionExists

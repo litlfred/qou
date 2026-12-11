@@ -11,7 +11,7 @@ export default proposition({
   label: "prop:confinement-categorical",
   title: "Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
   lean: {
-    ref: "qou:QOU.MassTheory.confinement_categorical",
+    ref: "qou:QOU.WedderburnMass.confinement_categorical",
     validation: "not_checked",
   },
   uses: ["prop:spectral-sequence-collapse"],

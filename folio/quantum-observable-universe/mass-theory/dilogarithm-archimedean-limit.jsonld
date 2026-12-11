@@ -15,7 +15,7 @@
   "title": "$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
-    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm",
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
   ],

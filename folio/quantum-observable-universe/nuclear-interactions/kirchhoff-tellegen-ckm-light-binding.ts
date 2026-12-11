@@ -37,6 +37,7 @@ export default proposition({
     "nuclear-binding",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07 (q0 window): item 1's Gershgorin bound is now stated for every q with q + q^{-1} < 48/23 (Lean gershgorin_fcc_deg12_pos_def_of_twoQ_lt, symbolic in q); the chi_nn enclosure on 1109978/10^6 <= q <= 1109979/10^6 is now the paragraph 'Evaluation at the input q_0', with no Lean. chiNn_proton_bracket and gershgorin_fcc_deg12_pos_def are no longer cited by the block and are queued for the Recycle Bin with the other q0-only theorems. The non-vacuity witness ratPortReductionModel now uses q = 11/10 instead of a q0 enclosure value." },
     {
       kind: "status",
       date: "2026-12-02",

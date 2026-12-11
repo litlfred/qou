@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of existence of the Frobenius pairing",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-exists"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-exists",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "text": "frobenius-pairing-exists-proof.md",
   "provenance": "authored"

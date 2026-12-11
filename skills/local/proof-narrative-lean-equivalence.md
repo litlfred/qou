@@ -37,6 +37,53 @@ In practice they drift:
 
 This skill catches each case.
 
+## The narrative proof is the human version of the Lean (owner, 2026-12-07)
+
+Owner, verbatim: *"Make sure the proofs are explanatory. Not just the simple
+statements of facts, but give good explanation as to why these fit together
+and how they relate. Don't need to go into a lot of exposition but it
+shouldn't just be a list that is copied over from lean statements"*; *"The
+goal is to create a human version of the [Lean] statements which needs a bit
+more exposition"*. KG requirement: `req-narrative-proof-exposition`
+(`skills/requirements/narrative-proof-exposition.ts`).
+
+- Open with one short paragraph naming the mechanism: why the result is true,
+  and how the steps connect.
+- Each step says how it follows from the last or what it is for. A Lean name
+  may be cited as the formal check of a step, never in place of the argument.
+- A proof that is a list of Lean facts fails this skill even when every fact
+  is right and aligned.
+- Keep it brief: one idea paragraph and a sentence of connection per step.
+
+### How much to unfold a compact Lean proof (owner, 2026-12-07)
+
+Owner, verbatim: *"if a lean proof is very compact, it may need to be unfolded
+for human consumption ... only using the structure [that] is already there to
+try to figure out what would be the scope needed within the human narrative"*.
+No new tags. Read the scope off what the Lean already contains:
+
+1. **Invoked declarations (the scope).** List the declarations the proof
+   actually uses: the elaborated formal edges (`lean-formal-edges` skill), or
+   by hand the names in `unfold`, `simp only [...]`, `rw [...]`, `exact`,
+   `apply` and term-mode applications. Each QOU-local declaration with its own
+   content block gets a link and one clause; each QOU-local declaration
+   *without* a block gets unfolded into a sentence or two of the narrative;
+   each Mathlib lemma is cited by its standard mathematical name.
+2. **Closers set the register.** `decide` / `fin_cases` / `interval_cases`:
+   say it is a finite check and over what set. `ring` / `field_simp` /
+   `linear_combination`: say which identity and show its key cancellation.
+   `norm_num` / `omega` / `positivity` / `linarith`: one line of the
+   arithmetic or inequality. `rfl` / `Iff.rfl`: say "by definition" and name
+   the definition that makes it so.
+3. **Depth check.** A short proof of a statement that quantifies over a
+   structure (ring, category, module) or names more than one QOU definition is
+   hiding its work in those definitions: unfold the definitions it relies on
+   (item 1), not the tactics.
+
+Hypotheses of the Lean statement that are classes without instances, and any
+`sorry` in the cone, are stated in the narrative as what the proof rests on.
+
+
 ## When to Use This Skill
 
 - Pre-merge review of a PR that touches both `.md` and `.lean`
@@ -224,6 +271,12 @@ Optionally use MCP tools for precision:
 One finding per drifted block. Equivalent pairs produce an implicit
 "OK" line in the summary table.
 
+Record each verdict on the block as criterion `proof-narrative-lean-equiv`
+with `folio/pipeline/qa-agent-entry.ts` (`pass` for equivalent, `fail` with
+evidence for drift). The [`result-completeness`](result-completeness.md)
+ratchet reads that verdict: a result proved here needs a current `pass`, and a
+change to its statement makes the old one stale.
+
 ## Output format
 
 ```
@@ -324,6 +377,8 @@ blocks and extrapolate.
 ## Checklist
 
 - [ ] Dual-sibling blocks enumerated
+- [ ] Result blocks with no Lean sibling are a `conj:` with beans or cite an
+      external paper; otherwise flagged ([`qou-content-architecture`](qou-content-architecture.md) §3)
 - [ ] Class-A stubs identified via bulk grep
 - [ ] Class-B/C/D findings produced with quoted statements
 - [ ] Each finding has verified file paths + line numbers

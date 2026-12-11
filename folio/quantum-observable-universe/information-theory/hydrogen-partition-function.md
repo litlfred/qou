@@ -16,15 +16,15 @@ $$
 $$
 where $z_q^{(\mathrm{vib})} = 1 + O(\hbar_q^2)$. The vanishing writhe suppresses the leading vibrational mode.
 
-**$N$-atom gas.** The quantum ideal gas law governs the macro-state:
+**$N$-atom gas.** For $N$ non-interacting atoms the [quantum ideal gas law](#prop:quantum-ideal-gas-law) gives $P_q V_q = N \hbar_q$, with $T_q = \hbar_q$. The conjectured anomaly-corrected form would read
 $$
-  P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}^{\mathrm{ex}}_q(K_H) \right).
+  P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}^{\mathrm{ex}}_q(K_H) \right),
 $$
-Here $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. The correction term $\hbar_q^2 \, \mathfrak{S}^{\mathrm{ex}}_q(K_H) / [2]_q$ measures the ratio of the $q$-anomaly energy to the fibre volume. For a hypothetical unknot gas, this correction vanishes, reproducing the exact leading-order law $P_q V_q = N \hbar_q$.
+where $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. This form is not derived. The partition function above is volume-independent apart from the site factor $|U|$, so for this gas the correction is zero and $P_q V_q = N \hbar_q$ exactly. The excess action fixes only the zero point of the proposed correction: it vanishes on the vacuum $0_1$, which carries no pressure because it is not counted in $N$.
 
 **Simplicity of hydrogen.** Among all atoms $\mathcal{A}(Z, N)$:
 - Hydrogen possesses the simplest knot: one Borromean link paired with one trefoil, yielding composite crossing number $n_K = 13$.
 - The amphichiral Borromean link ($w = 0$) zeroes the leading-order momentum contribution.
-- The proton mass dominates. The term $\mathrm{Vol}(\mathcal{B}_3) / \hbar_q^2$ accounts for $\sim 99.95\%$ of the atomic mass. The electron trefoil $T_{2,3}$ acts as a torus knot with $\mathrm{Vol}(T_{2,3}) = 0$, contributing zero hyperbolic volume. Its mass arises entirely from vacuum drag.
+- The proton mass dominates. The term $\mathrm{Vol}(\mathcal{B}_3) / \hbar_q^2$ accounts for $\sim 99.95\%$ of the atomic mass. The electron trefoil $T_{2,3}$ is a torus knot, so $\mathrm{Vol}(T_{2,3}) = 0$ and the volume term $\mathrm{Vol}/\hbar_q^2$ assigns it zero mass. Its mass is not produced by the volume term.
 
 **Heat capacity.** The constant-volume heat capacity emerges from $C_V = -\beta_q^2 (\partial^2 \ln Z_q / \partial \beta_q^2)$. At low temperature, only the $j = 0$ rotational mode populates, sending $C_V \to 0$. At high temperature, all rotational modes contribute, driving $C_V \to \frac{3}{2} N \hbar_q$. This recovers the classical equipartition result $C_V = \frac{3}{2} N k_B$ for three rotational degrees of freedom. The crossover occurs at the rotational temperature $T_q^{(\mathrm{rot})} = [1]_q [2]_q \, \hbar_q^2$.

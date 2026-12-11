@@ -1,4 +1,3 @@
-import HeckeTemperleyLieb.Quotient
 import HeckeTemperleyLieb.IwahoriHeckeAlgebra
 import Mathlib.GroupTheory.Coxeter.Matrix
 import Mathlib.Data.Fintype.Basic
@@ -11,7 +10,7 @@ import Mathlib.Tactic.Ring
 **Sprint 3 of the Iwahori-Hecke Mathlib infrastructure plan**
 (see [`docs/workplans/2026-05-30-iwahori-hecke-mathlib-infra-plan.md`](../../../../../../docs/workplans/2026-05-30-iwahori-hecke-mathlib-infra-plan.md)).
 
-Specialises Sprint 2's [`QOU.IwahoriHecke.Quotient`](Quotient.lean)
+Specialises Sprint 2's `QOU.IwahoriHecke.Quotient` (retired to fsh-guts 2026-12-07)
 construction to the Type-A case: $W = S_n$ (symmetric group),
 generators are the adjacent transpositions $s_i = (i, i+1)$.
 
@@ -79,7 +78,7 @@ def strandMatrix : Fin (n - 1) → Fin (n - 1) → ℕ :=
 **Rebuilt 2026-08-30.**  This read
 
 ```
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   Quotient.IwahoriHeckeQuot R q (adjacentTranspositionIndex n)
 ```
 
@@ -91,7 +90,7 @@ which no braid relation held.
 
 Now built on `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra` at the type-A Coxeter matrix, so
 both families hold. -/
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q (strandMatrix n)
 
 noncomputable instance : Ring (IwahoriHeckeOfSn R q n) :=

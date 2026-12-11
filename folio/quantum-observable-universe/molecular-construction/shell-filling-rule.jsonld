@@ -12,7 +12,7 @@
   ],
   "label": "prop:shell-filling-rule",
   "kind": "proposition",
-  "title": "Shell filling minimises $\\Phi_1$ (aufbau from LP dual)",
+  "title": "Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity"
   ],
@@ -22,7 +22,7 @@
     "LP-dual",
     "electron-configuration"
   ],
-  "leanRef": "qou:QOU.Observations.shell_filling_rule",
+  "leanRef": "qou:QOU.Molecular.shell_filling_rule_fill_to_level",
   "text": "shell-filling-rule.md",
   "provenance": "authored"
 }

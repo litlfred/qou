@@ -281,6 +281,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] S↔L: sibling `descent_surjective` is a `def … : Prop` over a caller-supplied map, never asserted (the file says so honestly); `lean.ref` `QOU.DescentLemma` names a namespace, not a declaration; QOU-preservation and G_q-intertwining unencoded. S↔P: Step 1 defines r_n by ε on the first factor of A⊗Ω¹(A), which lands in Ω¹(A), not A; \"unit section η⊗id : Ω¹(A)↪A⊗Ω¹(A)\" embeds Ω¹, not A; Step 3 \"since we recover A\" identifies A_{n-1} with A, conflating levels; the statement is about End_C(A_n)→End_C(A_{n-1}) but the proof proves a map of section algebras Γ(J¹S_n,…)"
+      },
+      {
+        "field_hash": {
+          "md": "df6004db76d5",
+          "ts": "49c058bff37f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:04.000Z",
+        "reviewed_sha": "ba19ed1f0285cb34efd50d49a262a6409135e16f",
+        "notes": "Old objections obsolete: Step 1 now builds l_n, r_n from the tangent algebra at level n (A_{n-1} in place of A) with r_n l_n = id, not from A x Omega1; Step 2 separates A_0 = A from higher levels; lean.ref is now QOU.descentHom_surjective, a proved theorem. Steps 3-4 derive surjectivity, multiplicativity on the commutant of e_n, the M_k -> M_j obstruction and equivariance from r_n l_n = id and the Hopf property, matching the sorry-free Lean; the section-algebra identification is stated as taken from the fibre functor."
       }
     ],
     "da-lean-narrative-divergence": [

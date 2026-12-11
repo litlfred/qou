@@ -9,6 +9,7 @@ for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 import derived_masses as dm
 import qbeta.qbeta_e0 as e0
@@ -63,5 +64,5 @@ cellsEM.sort(key=lambda c: c["dev"])
 out["backup_split_EM"] = {"Delta_EM_MeV": mp.nstr(dEM, 8), "hits_within_1pct": len(hitsEM),
     "null_hits_expected": out["null_hits_expected"],
     "best": [{k: (mp.nstr(v, 8) if isinstance(v, mp.mpf) else v) for k, v in c.items()} for c in cellsEM[:5]]}
-(HERE / "result.json").write_text(json.dumps(out, indent=1))
-print(json.dumps(out, indent=1))
+_awj(HERE / "result.json", out, indent=1)
+print(json.dumps(out, indent=1, default=_mpfj))

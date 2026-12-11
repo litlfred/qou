@@ -61,6 +61,9 @@ for e in json.load(open(os.path.join(COMP, "data", "ame2020.json")), parse_float
 
 # TB: uniform-ball self-energy coefficient for A>16 (production f*Z(Z-1)*aHC/r_rms with f=(3/5)^(3/2), r_rms=sqrt(3/5)R  =>  (3/5) Z(Z-1) aHC / R)
 xs = {"TB0_3/5": mp.mpf(3) / 5, "TB1_[3]/[5]": qn(3) / qn(5), "TB2_Jackson": (1 - p ** 3) / (1 - p ** 5)}
+def _median(xs):  # mpf-preserving median (statistics.median is typed -> float)
+    s = sorted(xs); n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 def EC_ball(Z, A, x):
     if Z < 2: return mp.mpf(0)
     return x * Z * (Z - 1) * alpha_em_hbar_c_mev_fm() / nuclear_radius_fm(A, "q0sq")
@@ -78,7 +81,7 @@ for k, x in xs.items():
     for name, lo, hi in (("A17-40", 17, 40), ("A41-80", 41, 80)):
         sub = [(Z, A, d) for Z, A, d in mir if lo <= A <= hi]
         r = [(EC_ball(Z + 1, A, x) - EC_ball(Z, A, x)) / d for Z, A, d in sub]
-        res[name] = dict(n=len(sub), median_ratio=fmt(mp.mpf(statistics.median([float(v) for v in r])), 5))
+        res[name] = dict(n=len(sub), median_ratio=fmt(_median(r), 5))
     tb[k] = res
 out["TB_ball_self_energy"] = tb
 

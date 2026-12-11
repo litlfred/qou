@@ -13,7 +13,7 @@ Markov trace, normalised by ℏ_q²:
 where Φ_q(N(Z, N)) = Σ log|z · aᵢ + bᵢ| = log Π|V̂ᵢ|
 is the natural q-deformation of the hyperbolic volume.
 
-LaTeX label: `prop:quantum-dilogarithm-volume`
+LaTeX labels: `def:quantum-dilogarithm-volume`, `conj:quantum-dilogarithm-binding-energy`
 
 ## References
 
@@ -91,5 +91,28 @@ theorem beta_decay_qvalue
 theorem classical_limit_no_binding : hbarQ 1 = 0 := by
   unfold hbarQ
   norm_num
+
+/-- Folding `+` from an accumulator adds the accumulator to the sum. -/
+theorem foldl_add_eq (l : List ℝ) (a : ℝ) : l.foldl (· + ·) a = a + l.sum := by
+  induction l generalizing a with
+  | nil => simp
+  | cons x xs ih => simp [List.foldl_cons, ih, add_assoc]
+
+/-- **The volume is the logarithm of the trace product.** When no factor
+    `V̂ᵢ` vanishes, `Φ_q = Σ log|V̂ᵢ| = log |∏ V̂ᵢ|`; with the Markov-trace
+    factorisation `tr_M(𝒩) = ∏ V̂ᵢ` this is `log |tr_M(𝒩)|`. -/
+theorem quantumDilogarithmVolume_eq_log_abs_prod (fs : List ℝ)
+    (h : ∀ v ∈ fs, v ≠ 0) :
+    quantumDilogarithmVolume fs = Real.log |fs.prod| := by
+  unfold quantumDilogarithmVolume
+  rw [foldl_add_eq, zero_add]
+  induction fs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx : x ≠ 0 := h x (by simp)
+    have hxs : ∀ v ∈ xs, v ≠ 0 := fun v hv => h v (by simp [hv])
+    have hp : xs.prod ≠ 0 := List.prod_ne_zero (fun h0 => hxs 0 h0 rfl)
+    rw [List.map_cons, List.sum_cons, ih hxs, List.prod_cons, abs_mul,
+      Real.log_mul (abs_ne_zero.mpr hx) (abs_ne_zero.mpr hp)]
 
 end QOU.Archimedean

@@ -15,7 +15,7 @@
   "title": "Confinement Frobenius reciprocity: bound-state observables as $G^{-1}$-weighted dual pairings",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price"
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price"
   ],
   "cites": [
     "references/yekutieli2015",

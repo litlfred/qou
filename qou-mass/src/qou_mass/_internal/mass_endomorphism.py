@@ -492,13 +492,19 @@ if __name__ == "__main__":
     print(f"  Cross:     {n_cross:.4f}")
     print(f"  Total:     {n_total:.4f}")
     print()
-    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - _NI.M_P_OVER_M_E_CODATA2022)/_NI.M_P_OVER_M_E_CODATA2022*100:.2f}%)")
-    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - _NI.M_N_OVER_M_E_CODATA2022)/_NI.M_N_OVER_M_E_CODATA2022*100:.2f}%)")
+    # CODATA comparison values come from the CODATA-2022 table (qou_substrate.codata),
+    # never typed in (bean qou-sdx6). Display-only: they enter no prediction.
     from qou_substrate.codata import codata as _codata
+    _pe = float(_codata("proton-electron mass ratio").value_str)  # float64-ok: display-only % error in a report line
+    _ne = float(_codata("neutron-electron mass ratio").value_str)  # float64-ok: display-only
     _np = float(_codata("neutron-proton mass ratio").value_str)  # float64-ok: display-only % error in a report line
+    _me = float(_codata("electron mass energy equivalent in MeV").value_str)  # float64-ok: display-only unit
+    _dm = float(_codata("neutron-proton mass difference energy equivalent in MeV").value_str)  # float64-ok: display-only
+    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: {_pe:.3f}, error {abs(p_total/e_total - _pe)/_pe*100:.2f}%)")
+    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: {_ne:.3f}, error {abs(n_total/e_total - _ne)/_ne*100:.2f}%)")
     print(f"m_n/m_p = {n_total / p_total:.6f}  (CODATA: {_np:.6f}, error {abs(n_total/p_total - _np)/_np*100:.4f}%)")
-    print(f"m_n - m_p (units of m_e) = {(n_total - p_total)/e_total:.4f}  (CODATA: 2.531)")
-    print(f"Δm (MeV) = {(n_total - p_total)/e_total * 0.51100:.4f}  (CODATA: 1.293 MeV)")
+    print(f"m_n - m_p (units of m_e) = {(n_total - p_total)/e_total:.4f}  (CODATA: {_dm / _me:.3f})")
+    print(f"Δm (MeV) = {(n_total - p_total)/e_total * _me:.4f}  (CODATA: {_dm:.3f} MeV)")
 
     # === Atomic Markov trace via recursive ascent (#508) ===
     print()
@@ -524,8 +530,8 @@ if __name__ == "__main__":
     w = WitnessBuilder("mass-endomorphism", engine="python")
     w.set_description(
         "Mass endomorphism via Φ_q tower with z²-weighted cross-term. "
-        f"m_p/m_e = {p_total / e_total:.4f} (CODATA: 1836.152, "
-        f"error {abs(p_total / e_total - _NI.M_P_OVER_M_E_CODATA2022) / _NI.M_P_OVER_M_E_CODATA2022 * 100:.2f}%). "
+        f"m_p/m_e = {p_total / e_total:.4f} (CODATA: {_pe:.3f}, "
+        f"error {abs(p_total / e_total - _pe) / _pe * 100:.2f}%). "
         "Cross-term weight z² = tr_M(σ₀σ₁) derived from Hecke algebra."
     )
     w.add_parameter("q0", fmt(q0_mp))

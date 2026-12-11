@@ -1,10 +1,21 @@
-The raw normal form contains up to $A!$ terms. Quotienting by the adjacency and chain-collapse ideals reduces this to exactly $A$ terms—the optimal Gröbner--Shirshov basis—for nuclei in the valley of stability ($N \geq Z - 1$).
+The raw normal form contains up to $A!$ terms. Quotienting by the adjacency and chain-collapse ideals $I_8$ and $I_9$ ([quotient ideals](#def:gs-quotient-ideals-I8-I9)) reduces a support of the right shape to exactly $A$ terms.
 
 **Theorem (Optimal Normal Form).**
-*For any :refterm[nucleus]{#stable-nucleus} $N(Z, N)$ with $N \geq Z - 1$ (valley of stability), the Gröbner--Shirshov normal form after applying quotient ideals I$_{8}$ and I$_{9}$ possesses exactly $A = Z + N$ terms:*
+*Let $A \geq 2$ and let $S$ be a finite set of words in the generators $\sigma_0, \ldots, \sigma_{A-2}$ of $H_A(q)$ such that*
+
+1. *$S$ is prefix-closed: if $w\,\sigma_j \in S$ then $w \in S$;*
+2. *$S$ contains the empty word $\mathbf{1}$ and every generator $\sigma_0, \ldots, \sigma_{A-2}$.*
+
+*Then the words of $S$ that are absorbed by neither $I_8$ nor $I_9$ relative to $S$ are exactly*
 
 $$
-  \mathcal{N}_{\mathrm{opt}}(Z, N)
+  \mathbf{1},\ \sigma_0,\ \sigma_1,\ \ldots,\ \sigma_{A-2},
+$$
+
+*so a normal form supported on $S$ has, after the quotient, exactly $A$ terms:*
+
+$$
+  \mathcal{N}_{\mathrm{opt}}
   = 
   c_0 \cdot \mathbf{1}
   + c_1 \cdot \sigma_0
@@ -13,4 +24,4 @@ $$
   + c_{A-1} \cdot \sigma_{A-2}.
 $$
 
-*Each coefficient $c_i = \hat{V}_i(q)$ is the Markov-traced volume derived from the :refterm[transfer matrix]{#transfer-matrix-operator} chain at generator $\sigma_i$.*
+That the Gröbner--Shirshov normal form of a :refterm[nucleus]{#stable-nucleus} in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as [a conjecture](#conj:optimal-normal-form-valley-coefficients).

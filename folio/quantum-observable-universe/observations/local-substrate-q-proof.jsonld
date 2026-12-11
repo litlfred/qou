@@ -22,6 +22,7 @@
     "references/kashaev1997",
     "references/murakami-murakami2001"
   ],
+  "leanRef": "qou:QOU.Experimental.local_aether_q_unique_root",
   "text": "local-substrate-q-proof.md",
   "provenance": "authored"
 }

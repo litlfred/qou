@@ -7,8 +7,8 @@ export default remark({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): The electron mass is $m_e = 3\\mathfrak{E}_{\\times}(q) \\cdot \\mu_0$ ([building blocks](#rem:building-block-knots))." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This is now derived: $\\mathcal{W}(q) = q^2(q^{12} + q^8 - 1)/(q^2+1)^2$ under the canonical trace, with $\\mathcal{W}(q_0) \\approx 1.1875$ and $\\mathcal{W}(1) = 1/4$ ([verification](#ex:hadron-half-life-verification))." },
   ],
-  interprets: "prop:hadron-half-life",
+  interprets: "def:hadron-half-life",
   label: "rem:hadron-half-life-fermi",
   title: "Fermi-constant relation, $q$-dependence, and parameter count",
-  uses: ["prop:hadron-half-life", "prop:em-coupling-projection"],
+  uses: ["def:hadron-half-life", "prop:em-coupling-projection"],
 });

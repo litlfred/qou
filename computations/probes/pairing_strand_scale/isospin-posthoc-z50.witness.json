@@ -67,5 +67,7 @@
   "P2_I1_abs_fall_lt_10": true,
   "P3_I1_rise_gt_15": true,
   "P4_I2_same_verdict_P1_P2": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational arithmetic on AME2020 binding energies; no q pin is read"
 }

@@ -1,5 +1,9 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
+import Mathlib.RingTheory.Polynomial.Chebyshev
 
 
 /-!
@@ -135,7 +139,7 @@ end QOU.Archimedean
 /-! ## §3b-cond conditional-class hypothesis
 
 The shell-structure proposition is conditional on
-[`conj:borromean-quark`](../observations/borromean-quark.md): the
+[`def:borromean-quark`](../observations/borromean-quark.md): the
 ground-state energy scale `E₀` is supplied by the electron-proton
 crossing energy at the substrate parameter, which is the Borromean-quark
 mass calibration. We axiomatise that single conjectural input as a
@@ -153,7 +157,7 @@ open QOU.Archimedean
     ground-state energy scale `E₀ q` and the shell-energy law
     `Eₙ(q) = E₀(q) · V̂(n, q)` at every `q`, where `V̂` is the
     Markov-traced shell volume `shellVolume`. -/
--- Ref: [leitner2026] Ch. 6 §3, conj:borromean-quark
+-- Ref: [leitner2026] Ch. 6 §3, def:borromean-quark
 class BorromeanQuark where
   /-- The ground-state energy scale, a function of `q`. -/
   E0 : ℝ → ℝ
@@ -171,7 +175,7 @@ class BorromeanQuark where
 
     Derived from `energy_law` (the class field) and the unconditional
     `chebyshev_recurrence` — a real equation, not `True`. -/
--- Ref: [leitner2026] §6/shell-structure-eigenvalues, conj:borromean-quark
+-- Ref: [leitner2026] §6/shell-structure-eigenvalues, def:borromean-quark
 theorem shell_eigenvalues_conditional [inst : BorromeanQuark]
     (q : ℝ) (n : ℕ) :
     inst.shellEnergy q (n + 2) =
@@ -181,3 +185,277 @@ theorem shell_eigenvalues_conditional [inst : BorromeanQuark]
   ring
 
 end QOU.Archimedean.ShellEigenvalues.ConditionalAudit
+
+/-! ## The statement's transfer matrix over a commutative ring
+
+`prop:shell-structure-eigenvalues` with the statement's own data: `T` the
+transfer matrix, `V̂(n) = z·(Tⁿ)₁₁ + (Tⁿ)₂₁` for the Markov parameter `z`
+(`z = q³/(q²+1)` in the canonical convention; nothing below uses its value),
+`V̂(0) = z`, `V̂(1) = z(q − q⁻¹) + 1`. Stated over any commutative ring with
+`q` a unit (§7c). The older `shellVolume` above uses another initial value
+and is not the statement's `V̂`. -/
+
+namespace QOU.Archimedean.ShellEigenvaluesRing
+
+variable {R : Type*} [CommRing R]
+
+/-- The photon–electron transfer matrix `T = [[q − q⁻¹, 1], [1, 0]]` for a unit `q`. -/
+def transfer (q : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
+  !![(q : R) - ((q⁻¹ : Rˣ) : R), 1; 1, 0]
+
+/-- The Markov-traced shell volume `V̂(n) = z·(Tⁿ)₁₁ + (Tⁿ)₂₁`, for any Markov
+    parameter `z`. -/
+def shellVolumeD (z : R) (q : Rˣ) (n : ℕ) : R :=
+  z * (transfer q ^ n) 0 0 + (transfer q ^ n) 1 0
+
+lemma q_mul_qinv (q : Rˣ) : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by simp
+
+/-- **Hecke relation (Cayley–Hamilton).** `T² = (q − q⁻¹)·T + 1`. -/
+theorem transfer_sq (q : Rˣ) :
+    transfer q ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • transfer q + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [transfer, sq, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+/-- **Eigenvectors.** `(q, 1)` has eigenvalue `q` and `(−q⁻¹, 1)` has eigenvalue
+    `−q⁻¹`: the two roots of `λ² − (q − q⁻¹)λ − 1 = (λ − q)(λ + q⁻¹)`. -/
+theorem transfer_eigen (q : Rˣ) :
+    (transfer q).mulVec ![(q : R), 1] = (q : R) • ![(q : R), 1] ∧
+    (transfer q).mulVec ![-((q⁻¹ : Rˣ) : R), 1]
+      = (-((q⁻¹ : Rˣ) : R)) • ![-((q⁻¹ : Rˣ) : R), 1] := by
+  have h := q_mul_qinv q
+  constructor <;> ext i <;> fin_cases i <;>
+    simp [transfer, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
+    first | linear_combination h | linear_combination (-2) * h | linear_combination (-1) * h
+
+theorem shellVolumeD_zero (z : R) (q : Rˣ) : shellVolumeD z q 0 = z := by
+  simp [shellVolumeD]
+
+theorem shellVolumeD_one (z : R) (q : Rˣ) :
+    shellVolumeD z q 1 = z * ((q : R) - ((q⁻¹ : Rˣ) : R)) + 1 := by
+  simp [shellVolumeD, transfer]
+
+/-- **Three-term recurrence.** `V̂(n+2) = (q − q⁻¹)·V̂(n+1) + V̂(n)`. -/
+theorem shellVolumeD_rec (z : R) (q : Rˣ) (n : ℕ) :
+    shellVolumeD z q (n + 2)
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q (n + 1) + shellVolumeD z q n := by
+  have hT : transfer q ^ (n + 2)
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) • transfer q ^ (n + 1) + transfer q ^ n := by
+    rw [pow_add, transfer_sq, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, ← pow_succ]
+  unfold shellVolumeD
+  rw [hT]
+  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  ring
+
+/-- **Closed form.** `(q + q⁻¹)·V̂(n) = (zq + 1)·qⁿ − (z(−q⁻¹) + 1)·(−q⁻¹)ⁿ`;
+    note `q + q⁻¹ = λ₊ − λ₋`. -/
+theorem shellVolumeD_closed (z : R) (q : Rˣ) (n : ℕ) :
+    ((q : R) + ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q n
+      = (z * q + 1) * (q : R) ^ n
+        - (z * (-((q⁻¹ : Rˣ) : R)) + 1) * (-((q⁻¹ : Rˣ) : R)) ^ n := by
+  have h := q_mul_qinv q
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => rw [shellVolumeD_zero]; simp; ring
+    | 1, _ => rw [shellVolumeD_one]; simp; ring
+    | n + 2, ih =>
+      rw [shellVolumeD_rec, mul_add, mul_left_comm, ih (n + 1) (by omega), ih n (by omega)]
+      set a := (q : R); set b := ((q⁻¹ : Rˣ) : R)
+      have ha : a ^ 2 = (a - b) * a + 1 := by linear_combination h
+      have hb : (-b) ^ 2 = (a - b) * (-b) + 1 := by linear_combination h
+      calc (a - b) * ((z * a + 1) * a ^ (n + 1) - (z * -b + 1) * (-b) ^ (n + 1))
+            + ((z * a + 1) * a ^ n - (z * -b + 1) * (-b) ^ n)
+          = (z * a + 1) * a ^ n * ((a - b) * a + 1)
+            - (z * -b + 1) * (-b) ^ n * ((a - b) * (-b) + 1) := by ring
+        _ = (z * a + 1) * a ^ (n + 2) - (z * -b + 1) * (-b) ^ (n + 2) := by
+            rw [← ha, ← hb]; ring
+
+end QOU.Archimedean.ShellEigenvaluesRing
+
+/-! ## The whole statement of `prop:shell-structure-eigenvalues`
+
+Characteristic polynomial and its exact roots `q`, `−q⁻¹` (perfect-square
+discriminant `h² + 4 = [2]_q²`), the Fibonacci/Chebyshev form of `(Tⁿ)₂₁`, the
+traced volume `V̂(n)` with its initial values, closed form and three-term
+recurrence, all over any commutative ring with `q` a unit (§7c), denominators
+multiplied out; and the dominance `|λ₋| < 1 < |λ₊|` for real `q > 1`, the one
+archimedean conjunct. -/
+
+namespace QOU.Archimedean.ShellEigenvaluesRing
+
+variable {R : Type*} [CommRing R]
+
+/-- `T^{n+2} = (q − q⁻¹)·T^{n+1} + Tⁿ`. -/
+theorem transfer_pow_add_two (q : Rˣ) (n : ℕ) :
+    transfer q ^ (n + 2)
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) • transfer q ^ (n + 1) + transfer q ^ n := by
+  rw [pow_add, transfer_sq, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, ← pow_succ]
+
+/-- **Characteristic polynomial.** `det(T − λ·1) = λ² − (q − q⁻¹)λ − 1
+    = (λ − q)(λ + q⁻¹)`. -/
+theorem transfer_charpoly (q : Rˣ) (l : R) :
+    (transfer q - l • (1 : Matrix (Fin 2) (Fin 2) R)).det
+        = l ^ 2 - ((q : R) - ((q⁻¹ : Rˣ) : R)) * l - 1 ∧
+      l ^ 2 - ((q : R) - ((q⁻¹ : Rˣ) : R)) * l - 1
+        = (l - q) * (l + ((q⁻¹ : Rˣ) : R)) := by
+  have h := q_mul_qinv q
+  constructor
+  · rw [Matrix.det_fin_two]
+    simp [transfer]
+    ring
+  · linear_combination h
+
+/-- **Perfect-square discriminant and exact eigenvalues.**
+    `h² + 4 = (q + q⁻¹)²`, `h + [2]_q = 2q`, `h − [2]_q = 2·(−q⁻¹)`
+    (the halved forms `λ± = (h ± [2]_q)/2` multiplied out). -/
+theorem transfer_discriminant (q : Rˣ) :
+    ((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2 + 4 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 ∧
+    ((q : R) - ((q⁻¹ : Rˣ) : R)) + ((q : R) + ((q⁻¹ : Rˣ) : R)) = 2 * (q : R) ∧
+    ((q : R) - ((q⁻¹ : Rˣ) : R)) - ((q : R) + ((q⁻¹ : Rˣ) : R))
+      = 2 * (-((q⁻¹ : Rˣ) : R)) := by
+  have h := q_mul_qinv q
+  refine ⟨by linear_combination (-4 : R) * h, by ring, by ring⟩
+
+/-- `(T^{n+1})₂₁ = (Tⁿ)₁₁`. -/
+theorem transfer_pow_succ_10 (q : Rˣ) (n : ℕ) :
+    (transfer q ^ (n + 1)) 1 0 = (transfer q ^ n) 0 0 := by
+  rw [pow_succ']
+  simp [transfer, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Fibonacci recurrence for `(Tⁿ)₂₁`.** `F₀ = 0`, `F₁ = 1`,
+    `F_{n+2} = h·F_{n+1} + F_n`. -/
+theorem transfer_pow_10 (q : Rˣ) (n : ℕ) :
+    (transfer q ^ 0) 1 0 = 0 ∧ (transfer q ^ 1) 1 0 = 1 ∧
+    (transfer q ^ (n + 2)) 1 0
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) * (transfer q ^ (n + 1)) 1 0
+        + (transfer q ^ n) 1 0 := by
+  refine ⟨by simp, by simp [transfer], ?_⟩
+  rw [transfer_pow_add_two]
+  simp [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+
+/-- **Binet form of the entries.** `(q + q⁻¹)·(Tⁿ)₂₁ = qⁿ − (−q⁻¹)ⁿ` and
+    `(q + q⁻¹)·(Tⁿ)₁₁ = q^{n+1} − (−q⁻¹)^{n+1}` (`λ₊ − λ₋ = q + q⁻¹`). -/
+theorem transfer_pow_binet (q : Rˣ) (n : ℕ) :
+    ((q : R) + ((q⁻¹ : Rˣ) : R)) * (transfer q ^ n) 1 0
+        = (q : R) ^ n - (-((q⁻¹ : Rˣ) : R)) ^ n ∧
+    ((q : R) + ((q⁻¹ : Rˣ) : R)) * (transfer q ^ n) 0 0
+        = (q : R) ^ (n + 1) - (-((q⁻¹ : Rˣ) : R)) ^ (n + 1) := by
+  have h := q_mul_qinv q
+  have key : ∀ m : ℕ, ((q : R) + ((q⁻¹ : Rˣ) : R)) * (transfer q ^ m) 1 0
+      = (q : R) ^ m - (-((q⁻¹ : Rˣ) : R)) ^ m := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | _ m ih =>
+      match m, ih with
+      | 0, _ => simp
+      | 1, _ => simp [transfer]
+      | m + 2, ih =>
+        rw [(transfer_pow_10 q m).2.2, mul_add, mul_left_comm, ih (m + 1) (by omega),
+          ih m (by omega)]
+        set a := (q : R); set b := ((q⁻¹ : Rˣ) : R)
+        have ha : a ^ 2 = (a - b) * a + 1 := by linear_combination h
+        have hb : (-b) ^ 2 = (a - b) * (-b) + 1 := by linear_combination h
+        calc (a - b) * (a ^ (m + 1) - (-b) ^ (m + 1)) + (a ^ m - (-b) ^ m)
+            = a ^ m * ((a - b) * a + 1) - (-b) ^ m * ((a - b) * (-b) + 1) := by ring
+          _ = a ^ (m + 2) - (-b) ^ (m + 2) := by rw [← ha, ← hb]; ring
+  exact ⟨key n, by rw [← transfer_pow_succ_10]; exact key (n + 1)⟩
+
+/-- **Chebyshev form.** In a ring with `i² = −1` and `2x = i·(q − q⁻¹)`,
+    `i^{n}·(T^{n+1})₂₁ = U_n(x)`, i.e. `(T^{n+1})₂₁ = i^{−n} U_n(i(q − q⁻¹)/2)`
+    (the half multiplied out into the hypothesis on `x`). -/
+theorem transfer_pow_chebyshev (q : Rˣ) (i x : R) (hi : i * i = -1)
+    (hx : 2 * x = i * ((q : R) - ((q⁻¹ : Rˣ) : R))) (n : ℕ) :
+    i ^ n * (transfer q ^ (n + 1)) 1 0 = (Polynomial.Chebyshev.U R n).eval x := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => simp [transfer, Polynomial.Chebyshev.U_zero]
+    | 1, _ =>
+      simp only [Nat.cast_one, Polynomial.Chebyshev.U_one, Polynomial.eval_mul,
+        Polynomial.eval_X, Polynomial.eval_ofNat, pow_one]
+      rw [(transfer_pow_10 q 0).2.2]
+      simp [transfer, hx]
+    | n + 2, ih =>
+      have hU := Polynomial.Chebyshev.U_add_two R (n : ℤ)
+      push_cast
+      rw [hU, show n + 2 + 1 = (n + 1) + 2 by ring, (transfer_pow_10 q (n + 1)).2.2]
+      have h1 := ih (n + 1) (by omega)
+      have h0 := ih n (by omega)
+      push_cast at h1 h0
+      simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X,
+        Polynomial.eval_ofNat]
+      rw [← h1, ← h0]
+      linear_combination
+        (-(i ^ (n + 1)) * (transfer q ^ (n + 1 + 1)) 1 0) * hx
+          + (i ^ n * (transfer q ^ (n + 1)) 1 0) * hi
+
+/-- **`prop:shell-structure-eigenvalues`, whole statement.** For a Markov
+    parameter `z` and a unit `q` in any commutative ring, with
+    `h = q − q⁻¹`, `T` the transfer matrix and `V̂(n) = z(Tⁿ)₁₁ + (Tⁿ)₂₁`:
+    the characteristic polynomial is `λ² − hλ − 1 = (λ − q)(λ + q⁻¹)`; the
+    discriminant is `[2]_q²` and the eigenvalues are `q` and `−q⁻¹`, with
+    eigenvectors `(q, 1)`, `(−q⁻¹, 1)`; the entries of `Tⁿ` are the Binet
+    (Fibonacci) quotients, and `(T^{n+1})₂₁ = i^{−n}U_n(ih/2)`; `V̂` has the
+    closed form `(λ₊ − λ₋)V̂(n) = αλ₊ⁿ − βλ₋ⁿ`, `V̂(0) = z`,
+    `V̂(1) = zh + 1` and the recurrence `V̂(n+2) = hV̂(n+1) + V̂(n)`; and for
+    real `q > 1`, `|λ₋| < 1 < |λ₊|`. -/
+theorem shell_structure_eigenvalues_statement (z : R) (q : Rˣ) :
+    (∀ l : R, (transfer q - l • (1 : Matrix (Fin 2) (Fin 2) R)).det
+        = (l - q) * (l + ((q⁻¹ : Rˣ) : R))) ∧
+    (((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2 + 4 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 ∧
+      ((q : R) - ((q⁻¹ : Rˣ) : R)) + ((q : R) + ((q⁻¹ : Rˣ) : R)) = 2 * (q : R) ∧
+      ((q : R) - ((q⁻¹ : Rˣ) : R)) - ((q : R) + ((q⁻¹ : Rˣ) : R))
+        = 2 * (-((q⁻¹ : Rˣ) : R))) ∧
+    ((transfer q).mulVec ![(q : R), 1] = (q : R) • ![(q : R), 1] ∧
+      (transfer q).mulVec ![-((q⁻¹ : Rˣ) : R), 1]
+        = (-((q⁻¹ : Rˣ) : R)) • ![-((q⁻¹ : Rˣ) : R), 1]) ∧
+    (∀ n : ℕ, ((q : R) + ((q⁻¹ : Rˣ) : R)) * (transfer q ^ n) 0 0
+        = (q : R) ^ (n + 1) - (-((q⁻¹ : Rˣ) : R)) ^ (n + 1) ∧
+      ((q : R) + ((q⁻¹ : Rˣ) : R)) * (transfer q ^ n) 1 0
+        = (q : R) ^ n - (-((q⁻¹ : Rˣ) : R)) ^ n) ∧
+    (∀ (i x : R), i * i = -1 → 2 * x = i * ((q : R) - ((q⁻¹ : Rˣ) : R)) →
+      ∀ n : ℕ, i ^ n * (transfer q ^ (n + 1)) 1 0
+        = (Polynomial.Chebyshev.U R n).eval x) ∧
+    (∀ n : ℕ, ((q : R) + ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q n
+        = (z * q + 1) * (q : R) ^ n
+          - (z * (-((q⁻¹ : Rˣ) : R)) + 1) * (-((q⁻¹ : Rˣ) : R)) ^ n) ∧
+    shellVolumeD z q 0 = z ∧
+    shellVolumeD z q 1 = z * ((q : R) - ((q⁻¹ : Rˣ) : R)) + 1 ∧
+    (∀ n : ℕ, shellVolumeD z q (n + 2)
+        = ((q : R) - ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q (n + 1)
+          + shellVolumeD z q n) ∧
+    (∀ r : ℝ, 1 < r → |-(r⁻¹)| < 1 ∧ 1 < |r|) ∧
+    (∀ (r zᵣ : ℝ) (hr : 1 < r),
+      let uᵣ : ℝˣ := Units.mk0 r (by linarith)
+      (∀ n : ℕ,
+        |(r + r⁻¹) * shellVolumeD zᵣ uᵣ n - (zᵣ * r + 1) * r ^ n|
+          = |zᵣ * (-r⁻¹) + 1| * (r⁻¹) ^ n) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (r⁻¹) ^ n < ε)) := by
+  refine ⟨fun l => ?_, transfer_discriminant q, transfer_eigen q,
+    fun n => ⟨(transfer_pow_binet q n).2, (transfer_pow_binet q n).1⟩,
+    fun i x hi hx n => transfer_pow_chebyshev q i x hi hx n,
+    shellVolumeD_closed z q, shellVolumeD_zero z q, shellVolumeD_one z q,
+    shellVolumeD_rec z q, fun r hr => ?_, fun r zᵣ hr => ⟨fun n => ?_, fun ε hε => ?_⟩⟩
+  · rw [(transfer_charpoly q l).1, (transfer_charpoly q l).2]
+  · have hr0 : 0 < r := by linarith
+    rw [abs_neg, abs_of_pos (inv_pos.mpr hr0), abs_of_pos hr0]
+    exact ⟨inv_lt_one_of_one_lt₀ hr, hr⟩
+  · have hr0 : (0 : ℝ) < r := lt_trans zero_lt_one hr
+    set uᵣ : ℝˣ := Units.mk0 r hr0.ne'
+    have hcl := shellVolumeD_closed zᵣ uᵣ n
+    have hval : (uᵣ : ℝ) = r := rfl
+    have hinv : ((uᵣ⁻¹ : ℝˣ) : ℝ) = r⁻¹ := by
+      apply eq_inv_of_mul_eq_one_right
+      exact_mod_cast Units.mul_inv uᵣ
+    rw [hval, hinv] at hcl
+    have herr : (r + r⁻¹) * shellVolumeD zᵣ uᵣ n - (zᵣ * r + 1) * r ^ n
+        = -((zᵣ * (-r⁻¹) + 1) * (-r⁻¹) ^ n) := by linarith
+    rw [herr, abs_neg, abs_mul, abs_pow, abs_neg, abs_of_pos (inv_pos.mpr hr0)]
+  · have hr0 : 0 ≤ r⁻¹ := inv_nonneg.mpr (by linarith)
+    have hr1 : r⁻¹ < 1 := inv_lt_one_of_one_lt₀ hr
+    obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hr1
+    refine ⟨N, fun n hn => ?_⟩
+    exact lt_of_le_of_lt (pow_le_pow_of_le_one hr0 hr1.le hn) hN
+
+end QOU.Archimedean.ShellEigenvaluesRing

@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Parity non-conservation from the Skein relation at $q \\neq 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-parity-violation-skein"
+    "papers/quantum-observable-universe/blocks/prop-parity-violation-skein",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "text": "parity-violation-skein-proof.md",
   "provenance": "authored"

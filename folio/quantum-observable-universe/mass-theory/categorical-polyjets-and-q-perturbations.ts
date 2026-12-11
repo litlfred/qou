@@ -16,7 +16,7 @@ export default theorem({
     "perturbation-theory",
   ],
   lean: {
-    ref: "qou:QOU.Core.QBesselAndQJacobiPerturbationJets.not_isPerturbativelyAlgebraicJet_of_evalEpsZero_transcendental",
+    ref: "qou:QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations.categorical_polyjets_and_q_perturbations",
     validation: "leanok",
   },
   computation: {
@@ -31,6 +31,7 @@ export default theorem({
     "thm:state-integral-residue-holomorphic-blocks",
     "thm:huygens-abel-catalan-period-bridge",
   ],
+  proofs: ["prf:categorical-polyjets-and-q-perturbations"],
   cites: [
     "kontsevich-zagier2001",
     "zagier-dilogarithm",

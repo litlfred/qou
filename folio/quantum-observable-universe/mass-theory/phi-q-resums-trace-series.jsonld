@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "$\\Phi_q$ resums an infinite series of Markov traces",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete",
+    "papers/quantum-observable-universe/blocks/def-six-term-mass-expression",
     "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete",
+  "interprets": "papers/quantum-observable-universe/blocks/def-six-term-mass-expression",
   "tags": [
     "mass-tower",
     "markov-trace",

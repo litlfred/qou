@@ -1234,6 +1234,41 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "q-zero-complex-extension.lean:35 `theorem complex_q_is_unit (q : ℂ) (hq : 1 < ‖q‖) : IsUnit q` only; md:1-7 transfer of the Hecke quadratic / bar involution / Frobenius pairing / tr_M not encoded",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "14b6f6f8315d",
+          "ts": "0be46f1912fb",
+          "lean": "88dfd25d55a7",
+          "lean_statement": "61bac4516e13"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:36.724Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "Lean proves only complex_q_is_unit (1 < |q| -> IsUnit q). The statement claims the Hecke quadratic, bar involution, Frobenius pairing and Markov trace specialise to R = C; the narrative proof's one mathematical step (|q|>1 gives a unit) matches the Lean, but the transfer itself is asserted by citation and is not instantiated in Lean (the .ts caveat of 2026-11-29 says the same). Fix: add Lean that instantiates the repo's polymorphic Hecke algebra, bar involution and Markov trace at R = C with the unit from complex_q_is_unit (a few `example`/`def` lines), and point the narrative at it."
+      },
+      {
+        "field_hash": {
+          "md": "14b6f6f8315d",
+          "ts": "7bcc42419ed7",
+          "lean": "a7c028f7b140",
+          "lean_statement": "55a309f2dec8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p1-proof-narrative-drain-2026-12-09",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:34:47.771Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "1-to-1 match verified: q-zero-complex-extension.lean proves invertibility of q and q^2 + 1 for q in C with 1 < ||q|| and explicitly instantiates the polymorphic CommRing Hecke quadratic, Lusztig bar homomorphism/involution, symmetric Frobenius pairing, and convention-D Markov trace with H_2 -> H_3 tower stabilisation at R = C (q_zero_complex_extension), matching q-zero-complex-extension-proof.md."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2487,6 +2522,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:57:25.430Z",
+  "updated_at": "2026-12-09T23:34:47.771Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -163,7 +163,8 @@ from hecke_characters import (partitions_of, dim_q, qfac,
 from hecke_3a_weights import partitions_of_n
 from mass_at_3A_proper import atom_braid_word_3A, E_0_CALIBRATION_MEV
 from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 
 
 # ── Jucys–Murphy eigenvalue averages ─────────────────────────
@@ -671,10 +672,12 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
 # ── CLI ─────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    # B_AME from the vendored AME2020 table (owner 2026-12-04: single source;
+    # bean qou-sdx6), never typed in. Comparison only.
     ATOMS = [
-        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
-        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
-        ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
+        ("D",    1, 1, AME_B_DEUTERON_MEV_VALIDATION),
+        ("T",    1, 2, AME_B_TRITIUM_MEV_VALIDATION),
+        ("3He",  2, 1, AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
     ]
     print("=" * 100)
@@ -698,13 +701,13 @@ if __name__ == "__main__":
                 A = Z + N
                 try:
                     r = binder_fn(Z, N, pair_mode=pair_mode)
-                    dm = (abs(r["B_MeV"] - B_AME) / (A * float(M_P_MEV)) * 100
+                    dm = (float(abs(r["B_MeV"] - B_AME)) / (A * float(M_P_MEV)) * 100
                            if math.isfinite(r["B_MeV"]) else float("nan"))
-                    print(f"  {name:>6} {A:>3} {B_AME:>8.3f} "
-                          f"{r['B_MeV']:>+10.4f} {dm:>9.4f}%")
+                    print(f"  {name:>6} {A:>3} {float(B_AME):>8.3f} "
+                          f"{float(r['B_MeV']):>+10.4f} {dm:>9.4f}%")
                     results.append({**r, "atom": name,
                                      "binder": binder_name,
-                                     "B_AME_MeV": B_AME,
+                                     "B_AME_MeV": float(B_AME),
                                      "delta_m_over_m_pct": dm})
                 except Exception as e:
                     print(f"  {name:>6} ERR: {type(e).__name__}: "

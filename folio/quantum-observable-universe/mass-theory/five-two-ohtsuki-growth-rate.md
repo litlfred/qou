@@ -36,7 +36,7 @@ $\operatorname{Li}_2(1/(xy))$. Hence $2\pi\operatorname{Re}\zeta = 3D(y)$. The s
 $D(\bar z) = -D(z)$ and $D(1/z) = -D(z)$, and $V = 3D(\bar{y}^{-1})$ by (2). $\square$
 
 Hypothesis (1) is the leading term of Ohtsuki's asymptotic expansion of the Kashaev invariant of
-the knot $5_2$; hypothesis (1) is Ohtsuki's published expansion, cited \cite{ohtsuki2016} and not derived here; hypothesis (2) is the three-tetrahedron triangulation of the $5_2$ complement, of
+the knot $5_2$; hypothesis (1) is Ohtsuki's published expansion, cited \cite{ohtsuki2016} and carried in Lean as the class `OhtsukiAsymptotic`, whose instance is pending; hypothesis (2) is the three-tetrahedron triangulation of the $5_2$ complement, of
 volume $3D$ at the [volume constant](#prop:five-two-volume-constant). Neither is proved in this
 corpus, and the statement does not assert that either holds. In particular the theorem is not a proof of the
 volume conjecture for $5_2$: it shows that, given (1) and (2), the conjectured limit follows with

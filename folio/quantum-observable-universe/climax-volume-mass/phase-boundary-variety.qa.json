@@ -1160,6 +1160,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean: for arbitrary functions y₁ y₂ : R → R, the set {y₁² = y₂²} is the zero set of y₁² − y₂². That is true of any set and carries no polynomiality, no Zariski closure, no codimension, no union over λ, no measure zero. **The measure-zero claim is false** (u_(k) ≡ 0, see above). \"Generically codim ≥ 1\" also needs y_λ₁ ≢ ±y_λ₂, which is unargued."
+      },
+      {
+        "field_hash": {
+          "md": "e7794874e994",
+          "ts": "4d5c9e096bb5",
+          "lean": "9564ac0e9b7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:30:15.000Z",
+        "reviewed_sha": "c98c400a17d1f4e480c305c266a164ff3bfc04dd",
+        "evidence": "phase-boundary-variety.lean: PhaseBoundaryVariety (ι Fintype) (P D : ι → ℝ[X]) (Q) (hD : D l nonzero on Q) : (phaseBoundary P D Q).Finite ∧ volume (phaseBoundary P D Q) = 0; phaseBoundary is the union of {|y_l| = |y_m|, tieDiff ≠ 0} and {u_l = 0, P_l ≠ 0}; proof via Polynomial.finite_setOf_isRoot. Matches the real-realisation statement."
       }
     ],
     "proof-statement-integrity": [

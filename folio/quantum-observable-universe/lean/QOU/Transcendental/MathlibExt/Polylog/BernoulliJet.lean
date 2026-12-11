@@ -2,6 +2,10 @@ import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
+import QOU.Transcendental.MassTheory.BlochDefectExactJet
+import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
@@ -377,7 +381,9 @@ theorem tendsto_polylog_exp_neg {s : ℕ} (hs : 2 ≤ s) :
     rw [Real.norm_eq_abs, abs_div, abs_pow, abs_of_pos (Real.exp_pos _),
       abs_of_pos (by positivity : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) ^ s)]
     exact div_le_div_of_nonneg_right (pow_le_one₀ (Real.exp_pos _).le hy') (by positivity)
-  have h := QOU.Archimedean.BlochDefectCalculus.tendsto_of_continuousOn hc
+  have h : Tendsto (fun y => realPolylog s (Real.exp (-y))) (𝓝[>] 0)
+      (𝓝 (realPolylog s (Real.exp (-0)))) :=
+    ((hc 0 left_mem_Ici).mono Ioi_subset_Ici_self).tendsto
   rwa [neg_zero, Real.exp_zero, realPolylog_one_right_eq_re hs] at h
 
 /-! ## The expansion -/

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-harmonic-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-laplacian-spectral-tower"
+  ],
   "cites": [
     "references/verlinde1988",
     "references/reshetikhin1991",
@@ -32,7 +35,7 @@
     "fibre-level",
     "unifying"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.qIntegerNumerator_vanishes_at_truncRoot",
+  "leanRef": "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement",
   "text": "q-laplacian-spectral-tower.md",
   "leanSource": "q-laplacian-spectral-tower.lean",
   "provenance": "authored"

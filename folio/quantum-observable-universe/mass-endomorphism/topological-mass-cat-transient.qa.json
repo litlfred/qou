@@ -1281,6 +1281,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2081edbb8e1d",
+          "ts": "3be5f27ef85a",
+          "lean": "ae9d1fbf4f12",
+          "lean_statement": "71ff9b094ff8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-endo-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:00:50.267Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref repointed (namespace drift: the decl lives in namespace QOU.TopologicalMass in lean/QOU/MassTheory/cat_transient_localises_blowup.lean) to the new QOU.TopologicalMass.cat_transient_localises_blowup_unique. Hypothesis (K) is carried as its two halves (transient component in the span of the local kernels; kernels independent, iSupIndep); derived: a split into local pieces, the trace identity tr(α − τ̂α) = Σ tr(c_i), and uniqueness of every local contribution. Generic CommRing, sorry-free, axioms propext/Classical.choice/Quot.sound. Lean needs (K) only for the one element α − τ̂α and does not use idempotency of τ̂, so it is slightly more general than the statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2626,6 +2643,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-29T15:52:33.383Z",
+  "updated_at": "2026-12-07T19:00:50.267Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

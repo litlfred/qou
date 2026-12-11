@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import Mathlib.Order.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # QOU.Torsion.weak_equiv_invariance
@@ -48,5 +50,47 @@ brane levels $n$ and $m$ is a zigzag of coface and codegeneracy maps
 theorem weak_equiv_invariance [ctx : WeakEquivInvarianceContext] :
     ∀ n m : ℕ, ctx.weak_equiv n m → ctx.τ_value n = ctx.τ_value m :=
   ctx.impl_weak_equiv_invariance ctx.invariance_active
+
+
+namespace WeakEquiv
+
+variable {K : Type*} {X : ℕ → Type*}
+
+/-- One step: if the level functionals are descent-compatible
+    (`τ⁽ⁿ⁾ ∘ 𝔡ₙ₊₁ = τ⁽ⁿ⁺¹⁾`) and the restrictions of an observable are related by
+    descent (`a|ₙ = 𝔡ₙ₊₁(a|ₙ₊₁)`), the expectation value is the same at `n` and `n + 1`. -/
+-- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md
+theorem vacuum_step (τ : ∀ n, X n → K) (d : ∀ n, X (n + 1) → X n)
+    (hτ : ∀ n x, τ n (d n x) = τ (n + 1) x) (a : ∀ n, X n) (ha : ∀ n, a n = d n (a (n + 1)))
+    (n : ℕ) : τ n (a n) = τ (n + 1) (a (n + 1)) := by
+  rw [ha n, hτ]
+
+/-- Hence the expectation value is the same at every level. -/
+-- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md
+theorem vacuum_level_const (τ : ∀ n, X n → K) (d : ∀ n, X (n + 1) → X n)
+    (hτ : ∀ n x, τ n (d n x) = τ (n + 1) x) (a : ∀ n, X n) (ha : ∀ n, a n = d n (a (n + 1)))
+    (n : ℕ) : τ n (a n) = τ 0 (a 0) := by
+  induction n with
+  | zero => rfl
+  | succ k ih => rw [← vacuum_step τ d hτ a ha k, ih]
+
+/-- The end level of a zigzag of unit steps (`true` = coface up, `false` = codegeneracy down). -/
+-- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md
+def zigzagEnd : ℕ → List Bool → ℕ
+  | n, [] => n
+  | n, true :: s => zigzagEnd (n + 1) s
+  | n, false :: s => zigzagEnd (n - 1) s
+
+/-- **Weak-equivalence invariance** ([`prop:weak-equiv-invariance`]): along
+    any zigzag of cofaces and codegeneracies, `τ(ιₙ(a|ₙ)) = τ(ιₘ(a|ₘ))`, derived
+    from descent compatibility of the vacuum. Replaces `weak_equiv_invariance`,
+    whose conclusion was a context-class field. -/
+-- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md
+theorem weak_equiv_invariance_of_descent (τ : ∀ n, X n → K) (d : ∀ n, X (n + 1) → X n)
+    (hτ : ∀ n x, τ n (d n x) = τ (n + 1) x) (a : ∀ n, X n) (ha : ∀ n, a n = d n (a (n + 1)))
+    (n : ℕ) (s : List Bool) : τ n (a n) = τ (zigzagEnd n s) (a (zigzagEnd n s)) := by
+  exact (vacuum_level_const τ d hτ a ha n).trans (vacuum_level_const τ d hτ a ha _).symm
+
+end WeakEquiv
 
 end QOU.Torsion

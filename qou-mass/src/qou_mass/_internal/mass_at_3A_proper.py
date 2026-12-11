@@ -50,6 +50,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 from codata_constants import (
+    ame_binding_mev,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale,
@@ -1742,16 +1743,21 @@ if __name__ == "__main__":
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
 
+    # B_AME is read from the vendored AME2020 table by (Z, A), never typed in
+    # (owner 2026-12-04: AME2020 single source; bean qou-sdx6). Comparison only.
     ATOMS = [
-        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
-        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
-        ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
-        ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
-        ("6Li",  3, 3, 32.0),
-        ("7Li",  3, 4, _NI.AME2020_B_Li7_MEV),
-        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV),
-        ("10B",  5, 5, _NI.AME2020_B_B10_MEV),
-        ("12C",  6, 6, _NI.AME2020_B_C12_MEV),
+        (name, Z, N, ame_binding_mev(Z, Z + N))
+        for name, Z, N in [
+            ("D",    1, 1),
+            ("T",    1, 2),
+            ("3He",  2, 1),
+            ("4He",  2, 2),
+            ("6Li",  3, 3),
+            ("7Li",  3, 4),
+            ("9Be",  4, 5),
+            ("10B",  5, 5),
+            ("12C",  6, 6),
+        ]
     ]
 
     print("=" * 116)

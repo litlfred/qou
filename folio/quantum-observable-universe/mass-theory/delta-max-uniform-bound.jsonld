@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-delta-max-uniform-bound"
+  ],
   "cites": [
     "references/kassel1995",
     "references/leitner2026"
@@ -30,7 +33,7 @@
     "binding-energy",
     "legacy-phi-q-tower"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.delta_max_uniform_bound",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound.delta_max_uniform_bound",
   "text": "delta-max-uniform-bound.md",
   "provenance": "authored"
 }

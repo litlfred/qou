@@ -13,6 +13,9 @@
   "label": "prop:alpha-em-habiro-bar-involution",
   "kind": "proposition",
   "title": "The $\\alpha_{EM}$ Habiro element $[2]_q(1-h^2\\alpha)$ is a bar-involution fixed point, with $H(1)=2$, $H(-1)=-2$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-alpha-em-habiro-bar-involution"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995"
@@ -26,7 +29,7 @@
     "fibre-level",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.alphaEmHabiro_bar_invariant",
+  "leanRef": "qou:QOU.BraidKnot.alphaEmHabiro_bar_involution",
   "text": "alpha-em-habiro-bar-involution.md",
   "leanSource": "alpha-em-habiro-bar-involution.lean",
   "provenance": "authored"

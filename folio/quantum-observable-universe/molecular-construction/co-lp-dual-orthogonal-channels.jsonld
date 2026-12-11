@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Orthogonal-channel derivation of the $CO$ bond order",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h2-lp-dual-binding"
+    "papers/quantum-observable-universe/blocks/conj-h2-lp-dual-binding"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-co-lp-dual-binding",
   "tags": [

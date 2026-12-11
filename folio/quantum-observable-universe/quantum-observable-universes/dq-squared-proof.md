@@ -1,25 +1,18 @@
-Write $a = q^{-1}$ and $b = 1 - q^{-1}$, so $a + b = 1$. Then
+**Proof.** The deformed differential mixes the full differential with its Reeb (vertical) part. Each of the two pieces squares to zero on its own, so $d_q^2$ can only come from the cross terms, and the cross terms combine, through the Leibniz rule, into a single contribution proportional to the curvature $d\varTheta$ of the contact distribution. The converse then only needs that contribution to be detectable, which is what the injectivity hypothesis says. The computation works for arbitrary scalar coefficients $a, b$ in $d_q = a\,d + b\,eL$, and the archimedean values $a = q^{-1}$, $b = 1 - q^{-1}$ are substituted at the end.
+
+*The square of $d_q$.* Expanding,
 
 ```tex
 \begin{align*}
-  d_q^2\alpha
-  &= d_q\bigl(ad\alpha + b\varTheta \wedge \mathcal{L}_\xi\alpha\bigr) \\
-  &= a^2d^2\alpha
-     + abd(\varTheta \wedge \mathcal{L}_\xi\alpha)
-     + ab\varTheta \wedge \mathcal{L}_{\xi}d\alpha
-     + b^2\varTheta \wedge \mathcal{L}_\xi(\varTheta \wedge \mathcal{L}_\xi\alpha).
+  (a\,d + b\,eL)^2
+  &= a^2 d^2 + ab\,(d\,eL + eL\,d) + b^2\,eL\,eL .
 \end{align*}
 ```
 
-The first term vanishes since $d^2 = 0$. The second expands as
-$abd\varTheta \wedge \mathcal{L}_\xi\alpha - ab\varTheta \wedge d\mathcal{L}_\xi\alpha$.
-The third term cancels the second's negative part because
-$[d, \mathcal{L}_\xi] = 0$ implies
-$\varTheta \wedge \mathcal{L}_{\xi}d\alpha = \varTheta \wedge d\mathcal{L}_\xi\alpha$.
-For the fourth term, the Reeb field satisfies
-$\mathcal{L}_\xi\varTheta = 0$ (since $\iota_\xi d\varTheta = 0$ and $\varTheta(\xi)=1$), so
-$\mathcal{L}_\xi(\varTheta \wedge \mathcal{L}_\xi\alpha) = \varTheta \wedge \mathcal{L}_\xi^2\alpha$;
-the factor $\varTheta \wedge \varTheta = 0$ in $b^2\varTheta \wedge \varTheta \wedge \mathcal{L}_\xi^2\alpha$ kills this term. Hence
-$d_q^2\alpha = abd\varTheta \wedge \mathcal{L}_\xi\alpha$.
+The first term vanishes because $d^2 = 0$. In the last, $L$ commutes past $e$ (this is $\mathcal{L}_\xi\varTheta = 0$ in operator form), so $eL\,eL = e\,e\,L\,L = 0$ because $\varTheta \wedge \varTheta = 0$. In the middle term, $L$ commutes with $d$ (Cartan's formula gives $[d, \mathcal{L}_\xi] = 0$), so $eL\,d = e\,d\,L$, and the bracket becomes $(de + ed)L$. By the Leibniz rule, $de + ed$ is wedging with $d\varTheta$: $d(\varTheta \wedge \beta) + \varTheta \wedge d\beta = d\varTheta \wedge \beta$. So $d_q^2 = ab\; d\varTheta \wedge \mathcal{L}_\xi$. With $a = q^{-1}$ and $b = 1 - q^{-1}$ this is the stated formula: the obstruction to $d_q^2 = 0$ is the non-integrability of the horizontal distribution, measured by $d\varTheta$, acting on the Reeb derivative.
 
-Since $q$ is invertible, $ab = q^{-1}(1 - q^{-1})$ vanishes if and only if $q = 1$. Hence $d_q^2\alpha = 0$ whenever $q = 1$ or $\mathcal{L}_\xi\alpha = 0$. The converse, that $d_q^2\alpha = 0$ with $q \neq 1$ forces $\mathcal{L}_\xi\alpha = 0$, requires $d\varTheta \wedge \mathcal{L}_\xi\alpha = 0 \Rightarrow \mathcal{L}_\xi\alpha = 0$. By the Lefschetz property of the symplectic form $d\varTheta$ on $H$, wedging with $d\varTheta$ is injective on horizontal forms of degree less than half the rank of $H$, so the converse holds, for instance, when $\mathcal{L}_\xi\alpha$ is such a form; in higher degrees wedging with $d\varTheta$ has a kernel, and the converse fails in general. $\square$
+*Vanishing.* At $q = 1$ the coefficient $b = 1 - 1 = 0$, so $d_q^2 = 0$. If $\mathcal{L}_\xi\alpha = 0$, then $d_q^2\alpha = ab\; d\varTheta \wedge \mathcal{L}_\xi\alpha = 0$ for every $q$.
+
+*Converse.* Suppose $q \neq 1$ and $d_q^2\alpha = 0$, so $ab\,(d\varTheta \wedge \mathcal{L}_\xi\alpha) = 0$. The coefficient is nonzero: $a = q^{-1}$ is a unit, and $b = 1 - q^{-1} = 0$ would give $q^{-1} = 1$, hence $q = 1$. In a domain a product of nonzero elements is nonzero, and since the forms have no $R$-torsion, a nonzero scalar can annihilate only the zero form. Therefore $d\varTheta \wedge \mathcal{L}_\xi\alpha = 0$, and the injectivity hypothesis gives $\mathcal{L}_\xi\alpha = 0$.
+
+*When the injectivity holds.* By the Lefschetz property of the symplectic form $d\varTheta$ on the horizontal distribution $H$ \cite{huybrechts2005-complex-geometry}, wedging with $d\varTheta$ is injective on horizontal forms of degree less than $\tfrac12 \operatorname{rank} H$, so the converse applies whenever $\mathcal{L}_\xi\alpha$ is such a form. In higher degrees it can fail: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\alpha = z\,dx$, one has $\mathcal{L}_\xi\alpha = dx \neq 0$ but $d\varTheta \wedge dx = dx \wedge dy \wedge dx = 0$. $\square$

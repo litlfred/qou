@@ -1,34 +1,11 @@
-The proof proceeds in three steps.
+**Proof.** The argument reduces a nonabelian surface integral to an abelian one, and an abelian one to a period. The second reduction is standard; the first is supplied by the abelianisation hypothesis of the statement, which is used in Step 2.
 
-*Step 1: Abelianisation of the connection.*
-By
-([Cartan reduction recovers the SW differential](#lem:mi-sw-abelianisation-cartan)),
-the connection on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$ reduces to its
-Cartan component $A^0 = X\, dz = \lambda_{\mathrm{SW}}$.
+*Step 1: the connection as a $1$-form.* By [Cartan reduction](#lem:mi-sw-abelianisation-cartan), the $\mathrm{SU}(2)$-bundle trivialises over the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c\cong\mathbb{P}^1(\mathbb{C})$, so $\nabla_A$ becomes a single $\mathfrak{su}(2)$-valued $1$-form, and in the complexified frame it splits as $A^0\otimes H+A^+\otimes E_++A^-\otimes E_-$. The identification of the Cartan coefficient $A^0$ with $\lambda_{\mathrm{SW}}=X\,dz$ is item 3 of that lemma, which holds under a relation between $\nabla_A$ and the Higgs field and only in the trivialising gauge; the abelianisation hypothesis of the statement includes exactly this identification.
 
-*Step 2: :refterm[Quantum flatness]{#quantum-flatness} and the $2$-form datum.*
-The :refterm[quantum flatness]{#quantum-flatness} condition $F_A = B$ identifies
-the curvature $2$-form $L \wedge F^+$ on $\mathcal{S}_c$ with the
-$\mathfrak{su}(2)$-valued $2$-form $B|_{\mathcal{S}_c}$.  The simplicity constraint
-forces $B|_{\mathcal{S}_c} = F_A^+|_{\mathcal{S}_c}$, which on the $2$-sphere $\mathcal{S}_c$ is
-proportional to the volume form $\mathrm{vol}_{\mathcal{S}_c}$.  Consequently
-the pair $(\nabla_A q, L \wedge F^+)$ restricted to $\mathcal{S}_c$ is
-*abelian*: both components lie in the Cartan subalgebra after
-projection onto the weight-$0$ sector, and the nonabelian MI integral
-reduces to the ordinary (abelian) multiplicative integral, which equals
-the exponential of the classical contour integral.  Taking the norm
-yields the absolute value of the period.
+*Step 2: abelian data give an ordinary integral.* Suppose the pair $(\nabla_A q, L\wedge F^+)$ restricted to $\mathcal{S}_c$ takes values in the Cartan subalgebra, that is, $A^\pm=0$ and the $2$-form datum is a multiple of $H$. Then all the Lie-algebra values involved commute. The multiplicative integral of \cite{yekutieli2015} is built from path- and surface-ordered products, and when the values commute the ordering is immaterial and the products are exponentials of sums; in the limit, the nonabelian multiplicative integral becomes the exponential of the ordinary integral of the $H$-coefficients, and taking the Killing-form norm returns the absolute value of that ordinary integral. This is the only step at which the abelianisation hypothesis is used. Whether quantum flatness $F_A=B$ together with the simplicity constraint forces $A^\pm=0$ and a Cartan-valued $B$ on $\mathcal{S}_c$ is not decided here, and none of the classical abelianisations cited in the statement (spectral curves, spectral networks, the Magnus expansion) is shown to apply; that is why the statement assumes it.
 
-*Step 3: Jet prolongation and vertical degree.*
-At vertical degree $n = 0$ the Killing-form projection onto $J^0$
-recovers the base differential $\lambda_{\mathrm{SW}}^{(0)} = X\, dz$
-and the :refterm[electron]{#electron-knot} period $a_D^{(e)}$.  At vertical degree $n \geq 1$ the
-([jet prolongation](#prop:jet-prolongation)) lifts the
-connection to $J^n E$, replacing $X\, dz$ with the $n$-th prolonged
-differential $\lambda_{\mathrm{SW}}^{(n)}$: the $1$-jet component is
-$dX$ (the implicit derivative of the :refterm[color tube]{#color-tube-fibers}
-cubic), and higher jets follow by induction.
-The MI integral at jet level $n$ is the abelian integral of
-$\lambda_{\mathrm{SW}}^{(n)}$ over $\mathcal{S}_c$ by the same argument as
-Steps 1--2 applied to the prolonged connection $A'$ on $J^n E$.
-$\square$
+*Step 3: from the ordinary integral to a period.* Under the hypothesis of Step 2, the ordinary integral is that of the Cartan $1$-form $A^0=\lambda_{\mathrm{SW}}$. A $1$-form is integrated over a $1$-cycle, and $\mathcal{S}_c$ is a closed surface with $H_1(\mathcal{S}_c)=0$, so the period is taken, as in the statement, over a cycle $\gamma$ that encloses a chosen set of poles. The residue theorem turns the period into $2\pi i$ times the sum of the residues of $\lambda_{\mathrm{SW}}$ at the enclosed poles, and its value depends on which poles $\gamma$ encloses.
+
+*Step 4: higher jet levels.* At vertical degree $n\ge1$ the [jet prolongation](#prop:jet-prolongation) lifts the connection to $J^nE$ and replaces $X\,dz$ by the prolonged form $\lambda_{\mathrm{SW}}^{(n)}$, whose first-jet component is $dX$, the implicit derivative of the colour cubic. Steps 1 to 3 then apply verbatim to the prolonged connection, under the same hypothesis at level $n$, and give $\lVert\mathrm{MI}\!\int\rVert_{J^n}=\lvert a_D^{(n)}\rvert$. At $n=0$ the projection onto $J^0$ returns the unprolonged differential $X\,dz$.
+
+So, granted that the restricted connection--curvature pair is Cartan-valued at each jet level, the multiplicative integral reduces to the absolute value of a Seiberg--Witten period taken over a cycle enclosing a chosen pole set. $\square$

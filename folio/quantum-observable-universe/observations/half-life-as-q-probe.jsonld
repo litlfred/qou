@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-c-aether-via-levi"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
   "tags": [
     "half-life",
     "substrate-parameter",

@@ -8,7 +8,7 @@ See [Table 1](#tbl:linking-relations-table-table1-data).
 
 ## Table 2: Skein crossing change $K^{\sigma}$
 
-The Skein crossing change reverses one crossing. Applied globally, it acts as the mirror operation, which is time reversal; the [antiparticle](#def:antiparticle) keeps the word and dualises the strand weights. Applied locally at one crossing, it transmutes quark flavour.
+The Skein crossing change reverses one crossing. Applied globally, it acts as the mirror operation, which is parity, the word part of the [antiparticle](#def:antiparticle); the antiparticle also dualises the strand weights. Applied locally at one crossing, it transmutes quark flavour.
 
 See [Table 2](#tbl:linking-relations-table-table2-data).
 

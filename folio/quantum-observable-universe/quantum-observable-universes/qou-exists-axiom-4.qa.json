@@ -1263,6 +1263,100 @@
         "severity": "major",
         "evidence": "Lean projects `Q.volumeIso`, which is self-assuming and says nothing about det on ℂ². The proof's invariance argument is fine.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "7bf6c6a5e0ea",
+          "ts": "1f804a8dc601",
+          "lean": "3f98d574d30a",
+          "lean_statement": "dd70195e5ed5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:15:29.474Z",
+        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
+        "severity": "major",
+        "evidence": "lean/QOU/Core/exists_axiom_4_volume.lean:46 'theorem exists_axiom_4_volume {R : Type*} [ctx : ExistsAxiom4VolumeContext R] : forall g h : ctx.G, ctx.eps g = ctx.eps h' (discharged from class field det_eq_const)",
+        "notes": "The .md, proof and chapter sibling qou-exists-axiom-4.lean agree exactly (determinant form alternating, normalised, SL2(R)-invariant; correct, sorry-free). But the name QOU.QuantumObservableUniverse.exists_axiom_4_volume is declared twice: the sibling (what the ratchet resolves, via the sibling file) and a vacuous context-class stub in lean/QOU/Core/exists_axiom_4_volume.lean, which is the only one compiled into the qou Lake package (QOU lib glob), so the qou: ref resolves there in doc-gen and formal-edges. Fix: delete the stub module (or replace its body with the sibling's theorem) so the name is unique and non-vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "7bf6c6a5e0ea",
+          "ts": "1f804a8dc601",
+          "lean": "3f98d574d30a",
+          "lean_statement": "dd70195e5ed5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:14.583Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "minor",
+        "evidence": "lean/QOU/Core/exists_axiom_4_volume.lean:46 'theorem exists_axiom_4_volume {R : Type*} [ctx : ExistsAxiom4VolumeContext R] : forall g h : ctx.G, ctx.eps g = ctx.eps h' (docstring: 'Canonical declaration for content block lem:qou-exists-axiom-4')",
+        "notes": "The chapter sibling exists_axiom_4_volume matches the invariance claim and the proof explains it well, but (a) the full name QOU.QuantumObservableUniverse.exists_axiom_4_volume is also declared by a self-assuming context-class stub in lean/QOU/Core/exists_axiom_4_volume.lean, which is compiled into the QOU lib and calls itself the canonical declaration for this block, so a reader following the qou: ref in the Lean docs lands on the stub; (b) the referenced theorem proves only invariance, while alternating and normalised are separate lemmas. Fix: delete or rename the stub module, and bundle volumeForm_self, volumeForm_basis and invariance into the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "7bf6c6a5e0ea",
+          "ts": "912001a60c55",
+          "lean": "2ef7d1fbf28c",
+          "lean_statement": "82047659b2dc"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:57.460Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "minor",
+        "evidence": "lean/QOU/Core/exists_axiom_4_volume.lean:6 '**Canonical declaration** for content block lem:qou-exists-axiom-4'; :46 'theorem exists_axiom_4_volume ... [ctx : ExistsAxiom4VolumeContext R]'; qou-exists-axiom-4.ts title 'Axiom 4 — ...' vs qou-exists-axiom-4.md:5 'condition (5)'",
+        "notes": "exists_axiom_4_volume_statement matches the statement exactly (eps alternating, eps(e0,e1)=1, SL2(R)-invariant over any comm ring) and the proof explains the det-scaling identity. But the vacuous context-class stub lean/QOU/Core/exists_axiom_4_volume.lean still declares the same full name, calls itself the 'Canonical declaration' for this block and carries a -- Ref to its .ts, while the proof cites that bare name; and the title says 'Axiom 4' while the statement (correctly) says condition (5). Fix: delete or rename the Core stub and drop its canonical claim/Ref line, cite exists_axiom_4_volume_statement in the proof, and retitle to 'Condition (5) - ...' or drop the number."
+      },
+      {
+        "field_hash": {
+          "md": "7bf6c6a5e0ea",
+          "ts": "7e83dfe43040",
+          "lean": "2ef7d1fbf28c",
+          "lean_statement": "82047659b2dc"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review5-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:15.039Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "severity": "minor",
+        "evidence": "qou-exists-axiom-4-proof.ts:5 'Proof of axiom 4 (volume constraint) for QOU existence'; qou-exists-axiom-4.lean:5 '# Axiom 4 of a quantum observable universe', :11 'of axiom 4', :39 '**Axiom 4 for the standard representation.**'",
+        "notes": "exists_axiom_4_volume_statement matches the statement exactly and is non-vacuous, the proof explains the det-scaling identity and now cites the bundled ref, and the block title says condition (5), matching def:quantum-observable-universe. Residual numbering drift: the proof block title and the Lean module/theorem docstrings still say 'axiom 4'. Note: the context-class placeholder of the same short name in lean/QOU/Core/exists_axiom_4_volume.lean still calls itself the canonical declaration for this block; the block does not use it."
+      },
+      {
+        "field_hash": {
+          "md": "7bf6c6a5e0ea",
+          "ts": "7e83dfe43040",
+          "lean": "a2de57d15227",
+          "lean_statement": "82047659b2dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review6-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:54.371Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "evidence": "qou-exists-axiom-4.lean L1-60; qou-exists-axiom-4-proof.ts title; quantum-observable-universe.md item 5",
+        "notes": "Prior warn resolved: proof title, Lean module docstring and theorem docstrings now say 'condition (5)', matching item 5 of def:quantum-observable-universe; no remaining 'axiom 4' wording outside identifiers. Statement matches exists_axiom_4_volume_statement exactly (alternating, eps(e0,e1)=1, SL2(R)-invariance over any CommRing). Lean non-vacuous: concrete def, no sorry/axiom/True, no self-assuming hypotheses. Proof opens with the mechanism (determinant multiplicativity), shows the cross-term cancellation, links each step; Lean names cited only as formal checks. No history wording; math correct. q-case is a labelled remark, cited not proved. Note: lean/QOU/Core/exists_axiom_4_volume.lean placeholder is unrelated to this block's lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2504,6 +2598,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:14.398Z",
+  "updated_at": "2026-12-08T01:07:54.371Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

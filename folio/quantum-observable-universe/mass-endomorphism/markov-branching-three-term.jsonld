@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-branching-three-term",
+  "kind": "proposition",
+  "title": "Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\\,[m+1]_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-branching-three-term"
+  ],
+  "tags": [
+    "branching",
+    "q-integer",
+    "bratteli",
+    "temperley-lieb",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term",
+  "text": "markov-branching-three-term.md",
+  "provenance": "authored"
+}

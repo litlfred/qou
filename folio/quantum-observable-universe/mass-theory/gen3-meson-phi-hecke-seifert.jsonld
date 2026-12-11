@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude",
     "papers/quantum-observable-universe/blocks/prop-meson-kaon-pion-hecke-seifert"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gen3-meson-phi-hecke-seifert"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995"
@@ -32,7 +35,7 @@
     "mass-ratio",
     "third-generation"
   ],
-  "leanRef": "qou:QOU.Mass.Gen3.phiMassRatio",
+  "leanRef": "qou:QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert.gen3_meson_phi_hecke_seifert",
   "text": "gen3-meson-phi-hecke-seifert.md",
   "leanSource": "gen3-meson-phi-hecke-seifert.lean",
   "provenance": "authored"

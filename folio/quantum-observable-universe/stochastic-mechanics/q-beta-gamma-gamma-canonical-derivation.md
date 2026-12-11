@@ -38,7 +38,7 @@ At $q_0$, $\Delta\mathrm{tr}_M(n{-}p) = +0.0445860283$.
 
 ### Step 7-9 — Precision-ladder identifications
 
-Categorical-chain reading of the $c_k$ coefficients from [$\mathfrak{Q}_\beta$ categorical-derivation precision ladder](#prop:q-beta-categorical-precision-ladder):
+Categorical-chain reading of the $c_k$ coefficients from [$\mathfrak{Q}_\beta$ categorical-derivation precision ladder](#rem:q-beta-categorical-precision-ladder):
 
 | $k$ | $c_k$ | categorical source |
 |:---:|:---|:---|

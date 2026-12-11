@@ -15,7 +15,9 @@
   "title": "Proof of Existence and Uniqueness of the Vacuum State",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vacuum-state",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/lem-descent",
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra",
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
   ],
   "text": "vacuum-state-proof.md",
   "provenance": "authored"

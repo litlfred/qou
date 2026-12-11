@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Molecular phase transitions: the hydrogen-bond network as the boundary action",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-phase-transition-boundary",
+    "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
     "papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law",
     "papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight",
     "papers/quantum-observable-universe/blocks/def-covalent-bond-shared-trefoil",
@@ -23,7 +23,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-temperature",
     "papers/quantum-observable-universe/blocks/def-van-der-waals-hopf-channel"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-phase-transition-boundary",
+  "interprets": "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
   "tags": [
     "phase-transition",
     "hydrogen-bond",

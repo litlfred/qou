@@ -49,7 +49,7 @@ noncomputable def archimedeanMass (q : ℝ) (vol : ℝ) : ℝ :=
 /-- **Archimedean Mass Formula, Step 3** (for `conj:topological-mass-formula`):
 
     Let (C, A, τ) be the C-quantum observable universe and let K be a
-    hyperbolic knot. The descent involution induces the idempotent
+    hyperbolic knot. The descent projection induces the idempotent
     splitting End_C(A_{n+1}) = A^desc ⊕ A^trans. Under the archimedean
     fibre functor:
     - The descended trace evaluates to Hol_{∇_A} (the holonomy)

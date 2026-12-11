@@ -46,7 +46,8 @@ theorem pow_gt_inv_pow (q : ℝ) (k : ℕ) (hq : q > 1) (hk : k ≥ 1) :
 /-- [k]_q > 0 for k ≥ 1 and q > 1. -/
 theorem qInteger_pos (q : ℝ) (k : ℕ) (hq : q > 1) (hk : k ≥ 1) :
     qInteger q k > 0 := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal, Ring.inverse_eq_inv',
+    ← div_eq_mul_inv]
   apply div_pos
   · linarith [pow_gt_inv_pow q k hq hk]
   · have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq

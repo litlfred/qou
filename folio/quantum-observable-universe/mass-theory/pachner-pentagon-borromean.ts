@@ -25,6 +25,7 @@ export default conjecture({
     "turaev-viro1992",
     "neumann-zagier1985",
   ],
+  tracking: ["qou-16nc", "qou-l71h", "qou-g5ue"],
   authorNotes: [
     {
       kind: "deprecated",

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion"
+  ],
   "tags": [
     "wedderburn",
     "bratteli",
@@ -26,7 +29,7 @@
     "hoefsmit",
     "structural-derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.wedderburn_bratteli_recursion",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full",
   "text": "wedderburn-bratteli-recursion.md",
   "leanSource": "wedderburn-bratteli-recursion.lean",
   "provenance": "authored"

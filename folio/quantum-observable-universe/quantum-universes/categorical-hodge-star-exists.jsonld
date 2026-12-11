@@ -15,7 +15,8 @@
   "title": "Existence of the categorical Hodge star",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-hodge-star",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-hodge-star-exists"
@@ -24,7 +25,7 @@
     "existence",
     "hodge-star"
   ],
-  "leanRef": "qou:QOU.CategoricalHodgeStar.exists",
+  "leanRef": "qou:QOU.CategoricalHodgeStar.exists_of_duality",
   "text": "categorical-hodge-star-exists.md",
   "leanSource": "categorical-hodge-star-exists.lean",
   "provenance": "authored"

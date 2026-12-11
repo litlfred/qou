@@ -2,7 +2,11 @@ import Mathlib.Tactic
 import QOU.Core.IntegerStabilityAlgebra
 
 /-!
-# QOU.Archimedean.integer_stability — convex-quadratic binding `E(p, A)`
+# QOU.Archimedean.integer_stability_alpha_pos — convex-quadratic binding `E(p, A)`
+
+The statement's own declaration is the chapter sibling
+`QOU.Archimedean.integer_stability` (vertex inequality); this module keeps the
+leading-coefficient positivity under its own name.
 
 **Proposition** ([`prop:integer-stability`](../../../quantum-observable-universe/archimedean-universe/integer-stability.md)).
 
@@ -43,7 +47,7 @@ noncomputable def bindingEnergy (ctx : IntegerStabilityContext) (p : ℝ) : ℝ 
     The binding-energy function `E(p, A)` is a convex quadratic in
     `p`: its leading coefficient `α(A)` is strictly positive. -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/integer-stability.md
-theorem integer_stability (ctx : IntegerStabilityContext) :
+theorem integer_stability_alpha_pos (ctx : IntegerStabilityContext) :
     0 < alphaCoeff ctx := by
   have h_A_pos : (0 : ℝ) < ctx.A := by exact_mod_cast ctx.A_pos
   exact alphaCoeffOf_pos ctx (Real.rpow_pos_of_pos h_A_pos _)

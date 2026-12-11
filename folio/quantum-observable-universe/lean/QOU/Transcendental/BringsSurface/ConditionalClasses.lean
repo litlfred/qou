@@ -58,7 +58,7 @@
     - conj:q-aubin-lions
     - conj:ns-counterexample
     - conj:critical-exponent
-    - prop:blowup-yekutieli   (NOT `conj:` — no such label is declared by any
+    - def:blowup-yekutieli   (NOT `conj:` — no such label is declared by any
                                content block; the live one is a proposition in
                                `lifting-and-descent/`. Bean `qou-88nf`.)
     - conj:regularity-breakdown
@@ -213,7 +213,7 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
     ∀ M : ℝ, ∀ ε : ℝ, 0 < ε →
       ∃ q : ℝ, 1 < q ∧ q - 1 < ε ∧ M < enstrophy q
 
-/-- **§3b-cond hypothesis class** for [`prop:blowup-yekutieli`].
+/-- **§3b-cond hypothesis class** for [`def:blowup-yekutieli`].
 
     Smoothness as lifting through the brane tower: `v` is smooth exactly when
     every obstruction class `κ_n(v)` vanishes. `obstruction n` is `κ_n(v)` at
@@ -256,7 +256,7 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
     a genuine blow-up by an `obstruction` that is nonzero somewhere against
     `smooth = False`. Witnesses in
     `docs/audits/2026-08-30-qns-carriers-are-refutable.lean`. -/
--- Ref: [leitner2026] prop:blowup-yekutieli
+-- Ref: [leitner2026] def:blowup-yekutieli
 -- Ref: [yekutieli2010] https://doi.org/10.1007/s00029-010-0029-8
 class BlowupYekutieli (obstruction : ℕ → ℕ) (smooth : Prop) : Prop where
   /-- **Smoothness-as-lifting.** `v` is smooth iff every brane-tower

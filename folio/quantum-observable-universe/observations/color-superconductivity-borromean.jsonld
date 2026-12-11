@@ -14,9 +14,9 @@
   "kind": "conjecture",
   "title": "Color superconductivity as Borromean-to-Hopf topological reconfiguration",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover",
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover",
     "papers/quantum-observable-universe/blocks/rem-deconfinement-golden-threshold",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark"
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "cites": [
     "references/alford1999"

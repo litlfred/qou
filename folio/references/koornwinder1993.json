@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koornwinder1993",
+  "type": "article-journal",
+  "title": "Askey-Wilson polynomials as zonal spherical functions on the SU(2) quantum group",
+  "author": [
+    {
+      "family": "Koornwinder",
+      "given": "Tom H."
+    }
+  ],
+  "container-title": "SIAM Journal on Mathematical Analysis",
+  "volume": "24",
+  "issue": "3",
+  "page": "795-813",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1137/0524049",
+  "note": "(sigma, tau)-spherical elements of A_q(SU(2)) via twisted primitive elements X_sigma; Askey-Wilson parameters of the spherical functions (as surveyed in Koelink, arXiv:math/9407214, Thm 5.1)."
+}
