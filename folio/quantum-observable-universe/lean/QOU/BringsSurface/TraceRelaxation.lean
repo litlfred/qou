@@ -41,7 +41,7 @@ theorem twisted_pair_nonneg (g θ : n → ℝ) (hg : ∀ i, 0 < g i) (hθ : ∀ 
     simp only [trace, diag, mul_apply, hM, diagonal_apply, mul_ite, mul_zero,
       Finset.sum_ite_eq', Finset.mem_univ, if_true]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    field_simp [(hg i).ne', (hg j).ne']
+    ring
   rw [this]
   exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
     div_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (hθ j).le) (hg i).le) (hg j).le

@@ -558,7 +558,7 @@ def hoefsmitM2 {F : Type*} [Field F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
 def hoefsmitT2 {F : Type*} [Field F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
   (qTwoSym q)⁻¹ • hoefsmitM2 q s3q
 
-def hoefsmitRotCore {F : Type*} [Field F] (s3q : F) : Matrix (Fin 2) (Fin 2) F :=
+def hoefsmitRotCore {F : Type*} [CommRing F] (s3q : F) : Matrix (Fin 2) (Fin 2) F :=
   Matrix.of fun i j =>
     match i.val, j.val with
     | 0, 0 => 1
