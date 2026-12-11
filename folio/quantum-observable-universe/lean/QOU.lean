@@ -868,6 +868,7 @@ import QOU.Core.BraidSpectralConjectures
 import QOU.Core.BranchIntegerPinningAlgebra
 import QOU.Core.BraneTowerResolvent
 import QOU.Core.BringCycleCount
+import QOU.Core.BringCycleSumCusps
 import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
 import QOU.Core.BulkShareUnknownMechanism
@@ -1138,6 +1139,7 @@ import QOU.Core.PhotonDiscussionChecks
 import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.PolylogCoefficientIdentities
 import QOU.Core.PolylogStep
+import QOU.Core.PolylogZetaNeg
 import QOU.Core.PolylogTermAlgebra
 import QOU.Core.PolynomialCut
 import QOU.Core.PressureRadiusGrowth

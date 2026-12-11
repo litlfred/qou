@@ -173,4 +173,20 @@ theorem exists_ofBox_of_solution {m : ℕ} (r : Fin m → ℕ)
   · intro n
     rw [coeff_ofBox]
 
+/-- `map` commutes with `ofBox`: applying a ring hom to the coefficient vector is applying it to
+the polynomial. (Moved from `QOU.Transcendental.MathlibExt.RothAuxiliaryInt`, per-theorem
+strangler `qou-tnz0`; name and statement unchanged.) -/
+theorem map_ofBox {m : ℕ} (f : R →+* S) (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) :
+    map f (ofBox r c) = ofBox r (fun n => f (c n)) := by
+  classical
+  rw [ofBox, ofBox, map_sum]
+  exact Finset.sum_congr rfl (fun n _ => map_monomial f n (c n))
+
+/-- The `(0, 0)` entry of the translation matrix is `1`. (Moved from
+`QOU.Transcendental.MathlibExt.RothAuxiliary`, per-theorem strangler `qou-tnz0`; name and
+statement unchanged.) -/
+theorem translateMatrix_zero_zero [DecidableEq σ] (α : σ → R) :
+    translateMatrix α 0 0 = 1 := by
+  rw [translateMatrix, monomial_zero', map_one, translate, map_one, coeff_one, if_pos rfl]
+
 end MvPolynomial
