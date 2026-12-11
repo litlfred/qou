@@ -1,0 +1,2 @@
+R12a HL: r_e/a0 1.6425 (obs 1.401, miss -14.7 %); D_e/Eh 0.1160 (obs 0.1745, miss +50.5 %); omega_e cm-1 3805.0130 (obs 4401.2, miss +15.7 %); omega_e x_e/B_e 2.6087 (obs 1.994, miss -23.6 %)
+R12b Wang: r_e/a0 1.4140 (obs 1.401, miss -0.9 %); D_e/Eh 0.1391 (obs 0.1745, miss +25.5 %); omega_e cm-1 4205.8596 (obs 4401.2, miss +4.6 %); omega_e x_e/B_e 2.3569 (obs 1.994, miss -15.4 %)

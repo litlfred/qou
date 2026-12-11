@@ -1,0 +1,23 @@
+B branch R=1.1 rho=0.952953 z=4.0311e-61 E=-1.100480718
+B branch R=1.1 rho=0.952953 z=7.96651e-57 E=-1.100480718
+B branch R=2.0 rho=1.31626 z=-1.58941e-54 E=-0.9627332508
+B branch R=2.0 rho=1.017 z=0.892177 E=-1.05020309
+B branch R=4.0 rho=2.05572 z=-2.93641e-66 E=-0.6647975799
+B branch R=4.0 rho=1.00875 z=1.98724 E=-1.011690016
+C branch E(R=40)= -0.999984382564
+E(r_e) = -1.100480947  k = 0.87473319  E3 = -3.5854648  E4 = 15.152349
+-- PRIMARY (curve D_e)
+(i) r_e/a0: pred 1.10072 obs 1.4011 miss -21.4 % FAIL
+(ii) D_e/E_h: pred 0.100481 obs 0.1745 miss -42.4 % FAIL
+(iii) omega_e x_e/B_e (Morse = Delta): pred 5.27373 obs 1.994 miss +164.5 % FAIL
+(iv) x H2: pred 0.0767988 obs 0.02757 miss +178.6 % FAIL
+   info: omega_e H2 = 6774.59 cm^-1 (obs 4401); depth n = 11.02
+(v) x D2: pred 0.0543111 obs 0.01984 miss +173.7 % FAIL
+   info: Dunham read-off (15c3^2/2-3c4)(r_e/l)^2 = 1.61743 (c3=-0.23154 c4=0.082909; Morse c3=-0.3536 c4=0.1458)
+-- SECONDARY (QOU depth 4.50243 eV)
+(iii) omega_e x_e/B_e (Morse = Delta): pred 3.20262 obs 1.994 miss +60.6 % FAIL
+(iv) x H2: pred 0.0466382 obs 0.02757 miss +69.2 % FAIL
+   info: omega_e H2 = 6774.59 cm^-1 (obs 4401); depth n = 19.44
+(v) x D2: pred 0.0329819 obs 0.01984 miss +66.2 % FAIL
+   info: Dunham read-off (15c3^2/2-3c4)(r_e/l)^2 = 1.61743 (c3=-0.29712 c4=0.13653; Morse c3=-0.3536 c4=0.1458)
+info: off-plane B branch (z != 0) bifurcates from the planar A branch between R = 1.1 and 1.3 a0 and is the ground state beyond (R=1.3: -1.08959, R=1.7: -1.06452); r_e = 1.1007 lies on the planar branch, so the local read-off above stands.
