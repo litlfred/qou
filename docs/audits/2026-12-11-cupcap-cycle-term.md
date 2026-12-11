@@ -53,3 +53,19 @@ Owner, 2026-12-11 10:12 ET: "see corpus on braid averaging techniques". The corp
 | P3 ³H within 10 % (primary, either transport) | **fails** (12.0 % at best) |
 
 Reading: the triangle already overshoots ³H with bare cells (8.86 MeV against 8.48), and the cell term adds about 0.6–1.3 MeV more. So the K3 route with three full cup–cap bonds over-binds the A = 3 nuclei. That is evidence against reading every nucleon pair of a triangle as a full bond. It does not count against the exact cycle term itself. Nothing is wired.
+
+## Addendum 2: the triangle under port rule P1 (owner card "Use the port rule"), preregistered
+Rule P1 of the derived port placement (one strand pair per bond, `ThreeStrandPortCapDerivation.lean`): every quark strand carries at most one bond. Bonds (0,1) on strands 2–3, (1,2) on 5–6, and (0,2) from a free strand a ∈ {0,1} to b ∈ {7,8}. The four strand choices are averaged uniformly (Haar, `S3HaarUniformThreePortPlacement.lean`), then the relabelling average is taken as before. Preregistration: Amendment 1 (commit 4e7457db7e, before any number). Probe: `k3_port_rule.py` (arb, 200 bits).
+
+| nuclide | over, primary | under, primary | AME |
+|---|---|---|---|
+| ³H | 8.891 MeV (+4.8 %) | 8.940 MeV (+5.4 %) | 8.482 |
+| ³He | 8.915 MeV (+15.5 %) | 8.955 MeV (+16.0 %) | 7.718 (strong part only in the model; no Coulomb) |
+
+| prediction | outcome |
+|---|---|
+| Q1 bare cells read exactly 3 ln[2]_q for every strand choice and transport | holds (all eight). The strand graph is a matching, so result 1 applies |
+| Q2 ³H within 10 % | **holds** (4.8 % / 5.4 %) |
+| Q3 \|B(³He) − B(³H)\| < 0.3 MeV | **holds** (0.025 / 0.015 MeV): the strong part is charge symmetric |
+
+Reading: once the port rule is respected, the cycle term almost vanishes. The cell term is 0.004–0.031 `ln[2]_q` (at most 0.09 MeV), and A = 3 binding is essentially three bonds at `E0 ln[2]_q` = 2.953 MeV each. The positive many-body term of the corpus K3 route came from breaking P1, not from the triangle itself. The remaining ³H excess (+0.41 MeV) is the per-bond scale: the same bond gives 2.953 MeV for the deuteron against AME 2.225. That is a pair question, not a many-body one. Nothing is wired.
