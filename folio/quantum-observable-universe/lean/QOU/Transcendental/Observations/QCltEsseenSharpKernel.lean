@@ -79,6 +79,7 @@ theorem integral_half (hT : 0 < T) {y : ℝ} (hy : y ≠ 0) :
         ((y : ℂ) * I)
       simpa using this.sub_const (1 / ((T : ℂ) * y ^ 2))
     convert h1.cexp.mul h2 using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     push_cast
     field_simp
     ring_nf
@@ -96,6 +97,7 @@ theorem integral_half_zero (hT : 0 < T) :
   have h : ∀ t ∈ uIcc 0 T, HasDerivAt (fun s : ℝ => s - s ^ 2 / (2 * T)) (1 - t / T) t := by
     intro t _
     convert ((hasDerivAt_id t).sub ((hasDerivAt_pow 2 t).div_const (2 * T))) using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     field_simp; ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h
     (by apply Continuous.intervalIntegrable; fun_prop)]
@@ -207,10 +209,10 @@ theorem integral_kern (hT : 0 < T) : ∫ y, kern T y = 1 := by
     rw [show 𝓕 f = fun w => ((2 * π * kern T (-2 * π * w) : ℝ) : ℂ) from funext hF]
     exact (((integrable_kern hT).comp_mul_left' hc).const_mul _).ofReal
   have hfi : Integrable f := (integrable_tri hT).ofReal
-  have hinv := hfi.fourier_inversion hFi
+  have hinv := hfi.fourierInv_fourier_eq hFi
     (Complex.continuous_ofReal.comp (continuous_tri (T := T))).continuousAt
     (v := 0)
-  rw [fourierIntegralInv_eq'] at hinv
+  rw [fourierInv_eq'] at hinv
   simp only [inner_zero_right, mul_zero, ofReal_zero, zero_mul, Complex.exp_zero, one_smul,
     hF, f, tri_zero, ofReal_one] at hinv
   have e : ∫ v : ℝ, ((2 * π * kern T (-2 * π * v) : ℝ) : ℂ)

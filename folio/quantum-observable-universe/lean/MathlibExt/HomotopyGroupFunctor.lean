@@ -178,8 +178,11 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
 theorem homotopyGroupHom_const :
     homotopyGroupHom (N := N) (x := x) (ContinuousMap.const X y) rfl = 1 := by
   ext q
-  rw [homotopyGroupHom_apply, homotopyGroupMap_const, MonoidHom.one_apply,
-    one_eq_const_mk (N := N) (x := y)]
+  rw [homotopyGroupHom_apply, homotopyGroupMap_const, MonoidHom.one_apply]
+  first
+    | exact (one_eq_const_mk (N := N) (x := y)).symm
+    | rfl
+    | exact HomotopyGroup.one_def.symm
 
 end Group
 

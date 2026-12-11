@@ -661,6 +661,7 @@ noncomputable def rawAdd (p q : CechH2ColimRaw X A) : CechH2ColimRaw X A :=
     cechH2Transition (OpenCoverPreorder.le_inter_left p.1 q.1) p.2 +
       cechH2Transition (OpenCoverPreorder.le_inter_right p.1 q.1) q.2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem rawAdd_rel {p p' q q' : CechH2ColimRaw X A}
     (hp : CechH2ColimRel p p') (hq : CechH2ColimRel q q') :
     CechH2ColimRel (rawAdd p q) (rawAdd p' q') := by
@@ -725,6 +726,7 @@ instance instNeg : Neg (CechH2Colim X A) where
 noncomputable instance instSub : Sub (CechH2Colim X A) where
   sub x y := x + -y
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Abelian group structure on the cover-refinement colimit `CechH2Colim X A`.** -/
 noncomputable instance instAddCommGroup : AddCommGroup (CechH2Colim X A) where
   add_assoc a b c := by
@@ -769,6 +771,7 @@ noncomputable instance instAddCommGroup : AddCommGroup (CechH2Colim X A) where
   nsmul := nsmulRec
   zsmul := zsmulRec
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Canonical cocone homomorphism `Ȟ²(𝒰; A) →+ CechH2Colim X A` for `𝒰 : OpenCoverPreorder X`. -/
 def ofCover (𝒰 : OpenCoverPreorder X) : CechH2 𝒰.idxFn A →+ CechH2Colim X A where
   toFun x := Quotient.mk (cechH2ColimSetoid X A) ⟨𝒰, x⟩
@@ -786,6 +789,7 @@ theorem ofCover_transition {𝒰 𝒱 : OpenCoverPreorder X} (h : 𝒰 ≤ 𝒱)
   intro x
   exact Quotient.sound ⟨𝒱, le_rfl, h, by rw [cechH2Transition_refl, AddMonoidHom.id_apply]⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Universal property of `CechH2Colim X A`: a compatible family of `AddMonoidHom`s out of
 `Ȟ²(𝒰; A)` descends to a single `AddMonoidHom` on `CechH2Colim X A`. -/
 def desc {M : Type*} [AddCommGroup M]
@@ -794,7 +798,7 @@ def desc {M : Type*} [AddCommGroup M]
     CechH2Colim X A →+ M where
   toFun := Quotient.lift (fun p => φ p.1 p.2) (by
     rintro p q ⟨𝒲, hp, hq, heq⟩
-    dsimp only
+    (try dsimp only)
     rw [← hφ hp, ← hφ hq, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, heq])
   map_zero' := map_zero (φ (OpenCoverPreorder.topCover X))
   map_add' a b := by
@@ -1419,7 +1423,7 @@ noncomputable def TransitionCocycle.toFiberBundleCore [IsTopologicalGroup G]
           (s := ((U i : Set X) ∩ (U j : Set X)) ×ˢ (Set.univ : Set G))
           (t := (U i : Set X) ∩ (U j : Set X)) ?_ continuousOn_fst (fun _ hp => hp.1)
         rw [continuousOn_iff_continuous_restrict]
-        have hfun : Set.restrict ((U i : Set X) ∩ (U j : Set X))
+        have hfun : Set.domRestrict ((U i : Set X) ∩ (U j : Set X))
             (fun x : X =>
               if hx : x ∈ (U i ⊓ U j : Opens X) then c.g j i ⟨x, hx.2, hx.1⟩ else 1) =
             fun x : ↑((U i : Set X) ∩ (U j : Set X)) => c.g j i ⟨x.1, x.2.2, x.2.1⟩ := by

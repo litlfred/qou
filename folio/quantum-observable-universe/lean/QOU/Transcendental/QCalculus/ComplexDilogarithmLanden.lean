@@ -107,10 +107,10 @@ theorem hasDerivAt_landenCombo {z : ℂ} (hz : z ∈ notCut) (hz0 : z ≠ 0)
   have d1 : HasDerivAt cLiTwoExt (-(Complex.log (1 - z) / z)) z :=
     hasDerivAt_cLiTwoExt' hz hz0
   have dsub : HasDerivAt (fun w : ℂ => 1 - w) (-1) z := by
-    simpa using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
+    exact ((hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)).congr_deriv (by ring)
   have dlog : HasDerivAt (fun w : ℂ => Complex.log (1 - w)) (-(1 - z)⁻¹) z := by
     have h := (Complex.hasDerivAt_log hslit).comp z dsub
-    simpa using h
+    exact h.congr_deriv (by ring)
   have d3 : HasDerivAt (fun w : ℂ => Complex.log (1 - w) ^ 2 / 2)
       (-(Complex.log (1 - z) * (1 - z)⁻¹)) z := by
     have h := (dlog.pow 2).div_const 2
