@@ -118,22 +118,23 @@ theorem ocneanuWeight_row (q z : K) (k : ℕ) (hden : ∀ h < k, IsUnit ((q ^ 2)
   simp only [card_range] at e ⊢
   linear_combination (∏ j ∈ range k, (1 + z * q * levelBracket j (q ^ 2))) * e
 
+/-- **T2. The one-column weight.** `[k]! · w_{(1^k)}(q, z) = Π_{j<k} (1 + (h − z) q [j]_{q²})`,
+`h = q − qi` with `q · qi = 1`, every `z`.  Over a field this is the statement at `qi = q⁻¹`. -/
+theorem ocneanuWeight_col (q qi z : K) (hqi : q * qi = 1) (k : ℕ)
+    (hden : ∀ h < k, IsUnit ((q ^ 2) ^ (h + 1) - 1)) :
+    qfact q k * ocneanuWeight q z (rowYD k).transpose
+      = ∏ j ∈ range k, (1 + (q - qi - z) * q * levelBracket j (q ^ 2)) := by
+  have e := WindowInvolution.ocneanuWeight_transpose_reflect_of_mul_eq_one q qi (q - qi - z) hqi
+    (rowYD k)
+  rw [sub_sub_cancel] at e
+  rw [e]
+  exact ocneanuWeight_row q (q - qi - z) k hden
+
 end Ring
 
 section Field
 
 variable {K : Type*} [Field K]
-
-/-- **T2. The one-column weight.** `[k]! · w_{(1^k)}(q, z) = Π_{j<k} (1 + (h − z) q [j]_{q²})`,
-`h = q − q⁻¹`, every `z`. -/
-theorem ocneanuWeight_col (q z : K) (hq : q ≠ 0) (k : ℕ)
-    (hden : ∀ h < k, (q ^ 2) ^ (h + 1) ≠ 1) :
-    qfact q k * ocneanuWeight q z (rowYD k).transpose
-      = ∏ j ∈ range k, (1 + (q - q⁻¹ - z) * q * levelBracket j (q ^ 2)) := by
-  have e := WindowInvolution.ocneanuWeight_transpose_reflect q (q - q⁻¹ - z) hq (rowYD k)
-  rw [sub_sub_cancel] at e
-  rw [e]
-  exact ocneanuWeight_row q (q - q⁻¹ - z) k fun h hh => (sub_ne_zero.2 (hden h hh)).isUnit
 
 /-- **T4. The level-`r` Wenzl weight of `(k)`.** At `z_r = Q^r/(q [r]_Q)`, `Q = q²`:
 `[k]! · wenzlWeight r (q²) (k) = Π_{j<k} (1 + z_r q [j]_{q²})`. -/
