@@ -1048,7 +1048,7 @@
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
-| [cor:jet-prolongation-C](#cor:jet-prolongation-C) | Archimedean realisation of jet prolongation | Ch 5 | [`QOU.Torsion.jet_prolongation_C`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.Torsion.JetProlongation/QOU.Torsion.jet_prolongation_C) |
+| [cor:jet-prolongation-C](#cor:jet-prolongation-C) | Archimedean realisation of jet prolongation | Ch 5 | [`MathlibExt.DerivationConnection.jet_prolongation_metric`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.DerivationConnection/MathlibExt.DerivationConnection.jet_prolongation_metric) |
 | [def:mass-identity-C](#def:mass-identity-C) | Archimedean realisation: nonabelian multiplicative integration | Ch 10 | [`QOU.Torsion.MassIdentityC`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ArchimedeanMassIdentity/QOU.Torsion.MassIdentityC) |
 | [cor:habiro-expansion-atomic](#cor:habiro-expansion-atomic) | Atomic-braid Habiro expansion: integrality and termination | Ch 12 | [`QOU.BraidKnot.habiro_expansion_atomic`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.HabiroExpansionAtomic/QOU.BraidKnot.habiro_expansion_atomic) |
 | [cor:knot-factor-borromean-composite](#cor:knot-factor-borromean-composite) | Borromean-$k$ composite knot factor is $a = (1 - h^2)^k$ | Ch 12 | [`QOU.BraidKnot.knot_factor_borromean`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.KnotFactorBorromeanComposite/QOU.BraidKnot.knot_factor_borromean) |
