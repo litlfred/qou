@@ -174,3 +174,11 @@ Preregistered 039717745; audit 2026-12-07-sector-share-symmetry-term.md §8; PR 
 
 ### 3o (2026-12-10): a_kin 8.025 vs 11.673 RESOLVED, radius convention (owner card "Yes, mark resolved (Recommended)"; PR 13387; audit docs/audits/2026-12-10-second-cumulant-double-row.md §3)
 Both are a_kin = eps_F/3 with eps_F = (9 pi/8)^(2/3) (hbar c)^2/(2 m_N r0^2) (computations/pauli_ladder_conditional.py). 11.6732 MeV at r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04, committed witness); 8.0224 MeV at r0 = lambda_pi (K2 sphere, qou-10v9; PR 11877 text says 8.025). Exact ratio (lambda_pi/r0_FCC)^2 = (32 sqrt2 pi/81)^(2/3) = 1.45508, q-independent, no (ln q0)^2 content. Not a missing term; the corpus value is 11.673 at the FCC network density. The Sklyanin double-row second-cumulant route was checked and dropped (no t(z), no fixed K, no z-q link in the corpus).
+
+### 3x (2026-12-11 20:06Z): light-branch kinetic term folded into this ruling (owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmaxRZnZ61JE1cfXjvzGqf, "Fold into the density ruling")
+Light (ikedaAlphaPolyhedra) branch of the production binding arm adds −a_kin_k2(N−Z)²/A with a_kin_k2 = ε_F/3 at sphere
+density (8.02 MeV), no surface factor, on top of a bond polynomial that already weights like bonds at w_like/pn = 0.788.
+Isospin curvature: A=10 11.09 (bond) + 8.02 = 19.11; A=14 16.50 + 8.02 = 24.52 MeV vs Danielewicz–Lee 2014 a_a ≈ 10 MeV
+near A ≈ 10. Drives the ¹⁴C Q_β miss (+1503%; ΔB +1.725 vs −0.626 MeV). Bulk branch uses 2a_kin_fcc/(1+κ_ss A^(−1/3)).
+The density/kinetic-scale ruling here must also say: surface factor in the light branch, or no explicit kinetic term where
+the bond polynomial splits pn/like, or keep. Details: qou-sq2r; branch claude/qbeta-six-benchmarks-production-2026-12-11.
