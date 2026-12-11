@@ -320,7 +320,7 @@ theorem hadronLine_jet_bounds (α : ℝ) (hα : 0 ≤ α) :
       have := Real.add_one_le_exp (-x)
       linarith
   have hg2_nonneg : 0 ≤ 1 - α + α ^ 2 / 2 - Real.exp (-α) := by
-    have h0 := hg2_mono (Set.left_mem_Ici) hα hα
+    have h0 := hg2_mono (Set.self_mem_Ici) hα hα
     simp at h0
     linarith
   have hg3_mono : MonotoneOn (fun x : ℝ => x - x ^ 2 / 2 + x ^ 3 / 6 - (1 - Real.exp (-x)))
@@ -344,11 +344,11 @@ theorem hadronLine_jet_bounds (α : ℝ) (hα : 0 ≤ α) :
           ring
         exact hd1.sub hd2
       rw [hderiv.deriv]
-      have h0 := hg2_mono (Set.left_mem_Ici) hx0 hx0
+      have h0 := hg2_mono (Set.self_mem_Ici) hx0 hx0
       simp at h0
       linarith
   have hg3_nonneg : 0 ≤ α - α ^ 2 / 2 + α ^ 3 / 6 - (1 - Real.exp (-α)) := by
-    have h0 := hg3_mono (Set.left_mem_Ici) hα hα
+    have h0 := hg3_mono (Set.self_mem_Ici) hα hα
     simp at h0
     linarith
   exact ⟨hub1, by linarith, by linarith⟩

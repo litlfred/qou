@@ -23,7 +23,7 @@ noncomputable def pullPot (A : E3 → E3) : E3 → E3 := pullCov φ.invFun A
 
 theorem jac_mul_jac (y : E3) : jac φ.toFun (φ.invFun y) * jac φ.invFun y = 1 := by
   unfold jac
-  rw [← LinearMap.toMatrix'_comp, ← ContinuousLinearMap.coe_comp, φ.comp_inv y,
+  rw [← LinearMap.toMatrix'_comp, ← ContinuousLinearMap.toLinearMap_comp, φ.comp_inv y,
     ContinuousLinearMap.coe_id, LinearMap.toMatrix'_id]
 
 end VolDiffeo

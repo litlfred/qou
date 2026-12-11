@@ -16,7 +16,8 @@ open QOU.Observations.RingMassLinkingThreeStrand QOU.QBeta.WeightSpaceMarkov
 theorem hasDerivAt_massR (w : List Letter) : HasDerivAt (massR w) (m1 w) 1 := by
   have hb : HasDerivAt (fun q : ℝ => q + q⁻¹) 0 1 := by
     have := (hasDerivAt_id (1 : ℝ)).add (hasDerivAt_inv (one_ne_zero : (1 : ℝ) ≠ 0))
-    simpa using this
+    have h2 : HasDerivAt (id + fun y : ℝ => y⁻¹) 0 1 := by simpa using this
+    exact h2
   have hb3 := hb.pow 3
   have hb2 := hb.pow 2
   have hb2ne : ((1 : ℝ) + 1⁻¹) ^ 2 ≠ 0 := by norm_num

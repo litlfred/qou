@@ -127,6 +127,7 @@ lemma hasDerivAt_cexp_mul (a : ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ => Complex.exp (s * a)) (a * Complex.exp (t * a)) t := by
   have h := ((hasDerivAt_id' t).ofReal_comp.mul_const a).cexp
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   simp only [ofReal_one, one_mul]
   ring
 
@@ -141,6 +142,7 @@ theorem usol_isFundSol (hP : P * P = 1) :
     have h := ((hasDerivAt_cexp_mul (θ * (1 - c)) t).smul_const (eP P)).add
       ((hasDerivAt_cexp_mul (-(θ * (1 + c))) t).smul_const (eM P))
     convert h using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     simp only [Usol, mul_add, mul_smul_comm, resid_mul_eP hP, resid_mul_eM hP, smul_smul]
     congr 1 <;> rw [mul_comm]
 

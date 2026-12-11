@@ -129,10 +129,10 @@ theorem contDiffAt_Ωy {p : ℝ × ℝ} (hp : p ∈ Δ) : ContDiffAt ℝ 1 t.Ωy
     (((contDiffAt_snd.sub contDiffAt_const).inv (sub_neg.mpr h1).ne).smul contDiffAt_const))
 
 theorem hasFDerivAt_Ωx {p : ℝ × ℝ} (hp : p ∈ Δ) : HasFDerivAt t.Ωx (fderiv ℝ t.Ωx p) p :=
-  ((contDiffAt_Ωx t hp).differentiableAt le_rfl).hasFDerivAt
+  ((contDiffAt_Ωx t hp).differentiableAt one_ne_zero).hasFDerivAt
 
 theorem hasFDerivAt_Ωy {p : ℝ × ℝ} (hp : p ∈ Δ) : HasFDerivAt t.Ωy (fderiv ℝ t.Ωy p) p :=
-  ((contDiffAt_Ωy t hp).differentiableAt le_rfl).hasFDerivAt
+  ((contDiffAt_Ωy t hp).differentiableAt one_ne_zero).hasFDerivAt
 
 theorem continuousOn_fderiv_Ωx : ContinuousOn (fderiv ℝ t.Ωx) Δ :=
   (ContDiffOn.continuousOn_fderiv_of_isOpen (fun _ hp => (contDiffAt_Ωx t hp).contDiffWithinAt)
@@ -155,6 +155,7 @@ theorem fderiv_Ωx_snd {p : ℝ × ℝ} (hp : p ∈ Δ) :
     have := ((hasDerivAt_const p.2 ((p.1)⁻¹ • t.t12)).add this).add
       (hasDerivAt_const p.2 ((p.1 - 1)⁻¹ • t.t24))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     simp [div_eq_mul_inv]
   exact h1'.unique h2
 
@@ -171,6 +172,7 @@ theorem fderiv_Ωy_fst {p : ℝ × ℝ} (hp : p ∈ Δ) :
     have := ((hasDerivAt_const p.1 ((p.2)⁻¹ • t.t13)).add this).add
       (hasDerivAt_const p.1 ((p.2 - 1)⁻¹ • t.t34))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     simp [div_eq_mul_inv]
   exact h1'.unique h2
 
@@ -311,6 +313,7 @@ noncomputable def chart1 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := (((hasDerivAt_id' q.1).const_sub 1).const_mul q.2).prodMk ((hasDerivAt_id' q.1).const_sub 1)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -324,6 +327,7 @@ noncomputable def chart1 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := ((hasDerivAt_id' q.2).mul_const (1 - q.1)).prodMk (hasDerivAt_const q.2 (1 - q.1))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -389,6 +393,7 @@ noncomputable def chart2 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := (((hasDerivAt_id' q.1).mul_const q.2).div (hasDerivAt_w_s q.2 q.1) hw).prodMk (hasDerivAt_const q.1 q.2)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -402,6 +407,7 @@ noncomputable def chart2 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := (((hasDerivAt_id' q.2).const_mul q.1).div (hasDerivAt_w_e q.1 q.2) hw).prodMk ((hasDerivAt_id' q.2))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -467,6 +473,7 @@ noncomputable def chart3 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := ((hasDerivAt_id' q.1)).prodMk ((hasDerivAt_id' q.1).div (hasDerivAt_w_s q.2 q.1) hw)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -480,6 +487,7 @@ noncomputable def chart3 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := (hasDerivAt_const q.2 q.1).prodMk ((hasDerivAt_const q.2 q.1).div (hasDerivAt_w_e q.1 q.2) hw)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -545,6 +553,7 @@ noncomputable def chart4 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := (hasDerivAt_const q.1 (1 - q.2)).prodMk ((hasDerivAt_w_s q.2 q.1))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   db q hq := by
     obtain ⟨⟨hs0, hs1⟩, he0, he1⟩ := hq
     have hW : 0 < 1 - q.2 * (1 - q.1) := w_pos ⟨hs0, hs1⟩ ⟨he0, he1⟩
@@ -555,6 +564,7 @@ noncomputable def chart4 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := ((hasDerivAt_id' q.2).const_sub 1).prodMk ((hasDerivAt_w_e q.1 q.2))
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   pa q hq := by
     obtain ⟨⟨hs0, hs1⟩, he0, he1⟩ := hq
     have hW : 0 < 1 - q.2 * (1 - q.1) := w_pos ⟨hs0, hs1⟩ ⟨he0, he1⟩
@@ -617,6 +627,7 @@ noncomputable def chart5 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := ((((hasDerivAt_id' q.1).const_sub 1).mul_const (1 - q.2)).div (hasDerivAt_w_s q.2 q.1) hw).prodMk ((hasDerivAt_const q.1 (1 - q.2)).div (hasDerivAt_w_s q.2 q.1) hw)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars
@@ -630,6 +641,7 @@ noncomputable def chart5 : Chart t where
     have hw : 1 - q.2 * (1 - q.1) ≠ 0 := hW.ne'
     have := ((((hasDerivAt_id' q.2).const_sub 1).const_mul (1 - q.1)).div (hasDerivAt_w_e q.1 q.2) hw).prodMk (((hasDerivAt_id' q.2).const_sub 1).div (hasDerivAt_w_e q.1 q.2) hw)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     all_goals (try ext)
     all_goals (try dsimp only)
     all_goals chart_scalars

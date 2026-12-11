@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel.AnalyticAtDivConst
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # `AndersenMistegardBorel`, step 4 of 17: `analyticAt_sinh_div`

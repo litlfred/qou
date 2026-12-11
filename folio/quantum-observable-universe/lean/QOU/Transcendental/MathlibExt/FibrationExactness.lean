@@ -141,7 +141,7 @@ theorem exists_preimage_of_map_eq_const (he : p e = b)
   have hcont : Continuous fun t : N → I => H' (1, t) := by fun_prop
   let gF : C(N → I, Fibre p b) := ⟨fun t => ⟨H' (1, t), hone t⟩, hcont.subtype_mk _⟩
   have hmem : gF ∈ GenLoop N (Fibre p b) (⟨e, he⟩ : Fibre p b) := fun t ht =>
-    Subtype.ext (by simpa using (hH'A 1 t ht).trans (g.2 t ht))
+    Subtype.ext (by first | exact (hH'A 1 t ht).trans (g.2 t ht) | simpa using (hH'A 1 t ht).trans (g.2 t ht))
   refine ⟨⟦⟨gF, hmem⟩⟧, Quotient.sound ⟨?_⟩⟩
   -- `H'` itself is the homotopy rel `∂Iᴺ` from `g` to the new cube.
   exact ContinuousMap.HomotopyRel.symm

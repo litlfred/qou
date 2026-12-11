@@ -117,7 +117,7 @@ theorem abs_bernoulli_div_factorial_le (n : ℕ) (hn : 1 ≤ n) :
       rw [mul_one_div, le_div_iff₀ (by positivity)]
       nlinarith
     · rw [bernoulli_eq_bernoulli'_of_ne_one (by omega),
-        bernoulli'_odd_eq_zero ⟨k, rfl⟩ (by omega)]
+        bernoulli'_eq_zero_of_odd ⟨k, rfl⟩ (by omega)]
       simp only [Rat.cast_zero, abs_zero, zero_div]
       positivity
 
@@ -175,6 +175,7 @@ theorem hasDerivAt_negPow (c : ℝ) (k : ℕ) (y : ℝ) :
       (-(c * (-y) ^ k / (k.factorial : ℝ))) y := by
   have h := (((hasDerivAt_neg' y).pow (k + 1)).const_mul c).div_const ((k + 1).factorial : ℝ)
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [Nat.factorial_succ, Nat.add_sub_cancel]
   have : (k.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
   push_cast
@@ -230,15 +231,17 @@ theorem hasSum_tailTerm_zero (x : ℝ) (hx : 0 < x) (hx2 : x < 2 * π) :
       · exact h
     unfold tailTerm zetaNeg
     rw [bernoulli_eq_bernoulli'_of_ne_one (by omega),
-      bernoulli'_odd_eq_zero ⟨j + 1, by ring⟩ (by omega)]
+      bernoulli'_eq_zero_of_odd ⟨j + 1, by ring⟩ (by omega)]
     simp
   have h1 : HasSum (fun n => tailTerm 0 x (n + 1)) (1 / (Real.exp x - 1) - 1 / x + 1 / 2) := by
     refine (hinj.hasSum_iff hzero).mp ?_
     convert hB using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     funext i
     exact tailTerm_zero_odd x i
   refine (hasSum_nat_add_iff' 1).mp ?_
   convert h1 using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   simp [tailTerm, zetaNeg, bernoulli_one]
   ring
 
@@ -266,6 +269,7 @@ theorem hasDerivAt_logPart (n : ℕ) {y : ℝ} (hy : 0 < y) :
     ((hasDerivAt_const y (harmonic (n + 1) : ℝ)).sub (hasDerivAt_log hy.ne'))
   rw [e1]
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [logPart, show n + 1 - 1 = n by omega, harmonic_succ, Nat.factorial_succ]
   simp only [Pi.sub_apply, Pi.pow_apply]
   have : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
@@ -290,6 +294,7 @@ theorem hasDerivAt_zetaPart (n : ℕ) (y : ℝ) :
     (fun k _ => hasDerivAt_negPow (zetaR (n + 1 - k)) k y)).add_const (zetaR (n + 2))
   rw [e]
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [zetaPart, show n + 1 - 1 = n by omega, ← Finset.sum_neg_distrib]
 
 /-- **The jet recursion.** For `s = n + 2 ≥ 2` and `0 < y < 2π`, `J_{n+2}' = −J_{n+1}`. -/
@@ -298,6 +303,7 @@ theorem hasDerivAt_jet_succ_succ (n : ℕ) {y : ℝ} (hy : 0 < y) (hy2 : y < 2 *
   have ht := hasDerivAt_tail (n + 1) y (by rw [abs_of_pos hy]; exact hy2)
   have h := ((hasDerivAt_logPart n hy).add (hasDerivAt_zetaPart n y)).add ht
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [jet]; ring
 
 /-- `J_1(y) = −log y + T_1(y)`. -/
@@ -311,6 +317,7 @@ theorem hasDerivAt_jet_one {y : ℝ} (hy : 0 < y) (hy2 : y < 2 * π) :
   have h := (hasDerivAt_log hy.ne').neg.add ht
   rw [jet_one_eq]
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   rw [tail_zero_eq y hy hy2]; ring
 
 /-- `J_{n+2}` is continuous at `0` with value `ζ(n+2)`, hence tends to it from the right. -/
@@ -367,6 +374,7 @@ theorem hasDerivAt_polylog_exp_neg (n : ℕ) {x : ℝ} (hx : 0 < x) :
     (by rw [abs_of_pos hr0]; exact hr1) hr0.ne').comp x ((hasDerivAt_neg' x).exp)
   rw [Nat.add_sub_cancel] at h
   convert h using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   field_simp
 
 /-- **Abel limit of `Li_s` at `1` along `e^{−x}`.** For `s ≥ 2`, `Li_s(e^{−x}) → ζ(s)` as
@@ -383,7 +391,7 @@ theorem tendsto_polylog_exp_neg {s : ℕ} (hs : 2 ≤ s) :
     exact div_le_div_of_nonneg_right (pow_le_one₀ (Real.exp_pos _).le hy') (by positivity)
   have h : Tendsto (fun y => realPolylog s (Real.exp (-y))) (𝓝[>] 0)
       (𝓝 (realPolylog s (Real.exp (-0)))) :=
-    ((hc 0 left_mem_Ici).mono Ioi_subset_Ici_self).tendsto
+    ((hc 0 self_mem_Ici).mono Ioi_subset_Ici_self).tendsto
   rwa [neg_zero, Real.exp_zero, realPolylog_one_right_eq_re hs] at h
 
 /-! ## The expansion -/
@@ -415,7 +423,7 @@ theorem realPolylog_exp_neg_eq_jet (n : ℕ) :
         ring)
     intro x hx
     have := e x hx
-    simp only at this
+    (try simp only at this)
     linarith
   | succ n ih =>
     have e := QOU.Archimedean.BlochDefectJetAssembly.eq_zero_of_deriv_zero
@@ -431,7 +439,7 @@ theorem realPolylog_exp_neg_eq_jet (n : ℕ) :
         rwa [sub_self] at h)
     intro x hx
     have := e x hx
-    simp only at this
+    (try simp only at this)
     linarith
 
 /-- **Exact expansion of `Li_s(e^{−x})` near `x = 0` (Wood (9.3)).** For every integer `s ≥ 1`
@@ -476,6 +484,7 @@ theorem hasSum_realPolylog_exp_neg_bernoulli {s : ℕ} (hs : 1 ≤ s) {x : ℝ} 
         - (-x) ^ (s - 1) / ((s - 1).factorial : ℝ) * ((harmonic (s - 1) : ℝ) - Real.log x)
         - ∑ k ∈ Finset.range (s - 1), zetaR (s - k) * (-x) ^ k / (k.factorial : ℝ)) := by
   convert hasSum_realPolylog_exp_neg hs hx hx2 using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   funext m
   have hm : (-1 : ℝ) ^ (m * 2) = 1 := Even.neg_one_pow ⟨m, by ring⟩
   have hF : ((m + s).factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _

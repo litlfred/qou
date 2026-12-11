@@ -26,6 +26,11 @@ namespace QOU.KZ.KZHalfMonodromy
 open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic QOU.KZ.KZComplex
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- Mathlib's `NormedSpace.exp` API now takes a `ℚ`-normed-algebra structure; it is the
+restriction of scalars from `ℂ`. -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC1 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 theorem eventuallyEq_of_gauge {A : R}
     (hinj : ∀ k : ℕ, 0 < k → Function.Injective (indicial A k))
     {M K H : ℂ → R} (hK : AnalyticAt ℂ K 0) (hH : AnalyticAt ℂ H 0)
@@ -64,6 +69,8 @@ theorem eventuallyEq_of_gauge {A : R}
     have := ((hasDerivAt_pow (m + 1) z).smul hgz.differentiableAt.hasDerivAt)
     simp only [sub_zero]
     convert this.deriv using 2
+    all_goals (try (funext _; simp only [sub_zero]))
+    all_goals (try simp only [Nat.add_sub_cancel])
   -- the reduced equation, off 0
   set E : ℂ → R := fun z =>
     ((m + 1 : ℕ) : ℂ) • g z + z • deriv g z + g z * A - M z * g z with hEdef
@@ -104,7 +111,8 @@ noncomputable def rho (v : ℂ) : ℂ := 1 - v⁻¹
 
 theorem hasDerivAt_rho {v : ℂ} (hv : v ≠ 0) : HasDerivAt rho ((v ^ 2)⁻¹) v := by
   have := (hasDerivAt_inv hv).const_sub 1
-  simpa [rho] using this
+  have h2 : HasDerivAt (fun x : ℂ => 1 - x⁻¹) ((v ^ 2)⁻¹) v := by simpa using this
+  exact h2
 
 omit [CompleteSpace R] in
 theorem kzΩ_rho (X Y : R) {v : ℂ} (hv0 : v ≠ 0) (hv1 : v ≠ 1) :
@@ -366,10 +374,10 @@ theorem half_monodromy (A B : R)
   have hcim : 0 < c.im := by simp [hc, hδ]
   have hcT : c ∈ T := by
     refine ⟨⟨hcim, ?_⟩, ?_⟩
-    · show ‖c - 0‖ < 1; rw [sub_zero, hcn]; linarith
+    · rw [Metric.mem_ball, dist_zero_right, hcn]; linarith
     · show c.re < 1 / 2; simp [hc]
   have hKc : K c = cseries H₀ c := hεb (by
-    show ‖c - 0‖ < ε; rw [sub_zero, hcn]; exact hδε)
+    rw [Metric.mem_ball, dist_zero_right, hcn]; exact hδε)
   refine eqOn_of_convex convex_T ?_ (isKZSolOn_pullback A B H h0 hH) ?_ hcT ?_
   · intro z hz
     have hz0 := ne_zero_of_im_pos hz.1.1

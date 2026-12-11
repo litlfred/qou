@@ -203,7 +203,7 @@ theorem archimedeanLimit_neg_Ioo {y : ℝ} (hy0 : y < 0) (hy1 : -1 < y) :
       ≤ |(A2 - LiTwo (x ^ 2)) / (1 + q)| + |(1 - q) / (2 * (1 + q)) * LiTwo (x ^ 2)|
         + |A1 - LiTwo x| := by
         refine le_trans (abs_sub _ _) ?_
-        exact add_le_add_right (abs_add_le _ _) _
+        exact add_le_add (abs_add_le _ _) le_rfl
     _ < ε / 3 + ε / 3 + ε / 3 := by linarith
     _ = ε := by ring
 

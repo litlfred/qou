@@ -55,8 +55,8 @@ theorem whiteheadDen_sq (M : ℕ) :
     refine Finset.prod_nbij' (fun j => N - j) (fun j => N - j) ?_ ?_ ?_ ?_ ?_
     · intro j hj; simp only [Finset.mem_Ico] at hj ⊢; omega
     · intro j hj; simp only [Finset.mem_Ico] at hj ⊢; omega
-    · intro j hj; simp only [Finset.mem_Ico] at hj; dsimp only; omega
-    · intro j hj; simp only [Finset.mem_Ico] at hj; dsimp only; omega
+    · intro j hj; simp only [Finset.mem_Ico] at hj; (try dsimp only); omega
+    · intro j hj; simp only [Finset.mem_Ico] at hj; (try dsimp only); omega
     · intro j hj
       simp only [Finset.mem_Ico] at hj
       have hcast : ((N - j : ℕ) : ℝ) = (N : ℝ) - j := by

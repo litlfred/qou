@@ -41,8 +41,8 @@ theorem continuous_kzBraidRep (b : BraidGroup m) :
         intro a b ha hb
         simp only [Set.mem_setOf_eq] at ha hb ⊢
         refine ⟨?_, ?_⟩
-        · simpa only [map_mul, Units.val_mul] using ha.1.mul hb.1
-        · simpa only [map_mul, mul_inv_rev, Units.val_mul] using hb.2.mul ha.2
+        · simp only [map_mul, Units.val_mul]; exact ha.1.mul hb.1
+        · simp only [map_mul, mul_inv_rev, Units.val_mul]; exact hb.2.mul ha.2
       one_mem' := by
         simp only [Set.mem_setOf_eq, map_one, inv_one, Units.val_one]
         exact ⟨continuous_const, continuous_const⟩

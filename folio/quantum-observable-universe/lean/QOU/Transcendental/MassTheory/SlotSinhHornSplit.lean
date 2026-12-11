@@ -51,7 +51,7 @@ theorem area_le_qPochSelf_exp {s : ℝ} (hs : 0 < s) (n : ℕ) :
   have hB : 1 ≤ ∏ i ∈ range n, sinhc (s * (i + 1 : ℕ)) := by
     calc (1 : ℝ) = ∏ _i ∈ range n, (1 : ℝ) := by simp
       _ ≤ ∏ i ∈ range n, sinhc (s * (i + 1 : ℕ)) :=
-          prod_le_prod (fun _ _ => zero_le_one)
+          Finset.prod_le_prod₀ (fun _ _ => zero_le_one)
             (fun i _ => one_le_sinhc (mul_pos hs (by positivity)))
   nlinarith [mul_le_mul_of_nonneg_left hB hA]
 

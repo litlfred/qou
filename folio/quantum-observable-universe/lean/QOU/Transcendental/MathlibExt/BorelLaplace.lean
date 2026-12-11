@@ -108,7 +108,7 @@ theorem integrableOn_borelIntegrand (a : ℕ → ℝ) (z : ℝ) (n : ℕ) :
   have hg : IntegrableOn (fun t => Real.exp (-t) * t ^ n) (Ioi 0) := by
     have h := Real.GammaIntegral_convergent (s := (n : ℝ) + 1) (by positivity)
     refine h.congr_fun (fun x _ => ?_) measurableSet_Ioi
-    rw [add_sub_cancel_right, Real.rpow_natCast]
+    simp only [add_sub_cancel_right, Real.rpow_natCast]
   refine IntegrableOn.congr_fun (hg.const_mul (borelCoeff a n * z ^ n))
     (fun t _ => ?_) measurableSet_Ioi
   rw [mul_pow]; ring

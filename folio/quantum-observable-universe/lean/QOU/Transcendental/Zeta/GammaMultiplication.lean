@@ -139,7 +139,7 @@ theorem G_eq_Gamma (n : ℕ) (hn : 0 < n) {x : ℝ} (hx : 0 < x) : G n x = Real.
       (Gamma_pos_of_pos (by positivity)).ne'
     simp only [Function.comp_apply, G, Pi.add_apply, smul_eq_mul, id]
     rw [Real.log_div (mul_pos (by positivity) (P_pos n hy)).ne' hP1.ne',
-      Real.log_mul (by positivity) (P_pos n hy).ne', Real.log_rpow hnR, show P n y = ∏ k ∈ range n, Real.Gamma ((y + k) / n) from rfl, Real.log_prod _ _ hGk]
+      Real.log_mul (by positivity) (P_pos n hy).ne', Real.log_rpow hnR, show P n y = ∏ k ∈ range n, Real.Gamma ((y + k) / n) from rfl, Real.log_prod hGk]
     ring
   · rw [G, G, P_add_one n hn hy, add_sub_cancel_right, Real.rpow_sub hnR, Real.rpow_one]
     field_simp

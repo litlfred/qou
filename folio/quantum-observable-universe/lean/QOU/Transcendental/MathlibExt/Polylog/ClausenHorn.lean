@@ -182,7 +182,7 @@ private lemma hasSum_neg_log_sinc_core {u : ℝ} (hu : |u| < 1) (hu0 : u ≠ 0) 
   have hlog : Tendsto (fun n => ∑ j ∈ Finset.range n, -Real.log (1 - a j)) atTop
       (𝓝 (-Real.log (Real.sin (π * u) / (π * u)))) := by
     refine (hP.log (div_ne_zero hsin hπu)).neg.congr (fun n => ?_)
-    rw [Real.log_prod _ _ (fun j _ => (sub_pos.2 (ha1 j)).ne'), Finset.sum_neg_distrib]
+    rw [Real.log_prod (fun j _ => (sub_pos.2 (ha1 j)).ne'), Finset.sum_neg_distrib]
   have huniq := tendsto_nhds_unique h2.tendsto_sum_nat hlog
   rwa [huniq] at h1
 

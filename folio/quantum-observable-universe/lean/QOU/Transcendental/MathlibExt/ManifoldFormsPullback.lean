@@ -72,6 +72,7 @@ variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The exterior (wedge) product `a ∧ b` of a scalar-valued continuous alternating `m`-map and
 an `F`-valued continuous alternating `n`-map: the algebraic `QOU.Core.AlternatingFormPullback.wedge`
 (Mathlib's shuffle sum `AlternatingMap.domCoprod`, `𝕜 ⊗ F ≃ F`, `Fin m ⊕ Fin n ≃ Fin (m + n)`),
@@ -100,7 +101,8 @@ noncomputable def wedge {m n : ℕ} (a : E [⋀^Fin m]→L[𝕜] 𝕜) (b : E [�
           have hab := (a.cont.comp (hc _ Sum.inl)).smul (b.cont.comp (hc _ Sum.inr))
           refine (hab.const_smul ((Equiv.Perm.sign σ : ℤ))).congr fun v ↦ ?_
           simp [AlternatingMap.domCoprod.summand_mk'', MultilinearMap.domDomCongr_apply,
-            MultilinearMap.domCoprod_apply, Units.smul_def]
+            MultilinearMap.domCoprod_apply, Units.smul_def, MultilinearMap.smul_apply,
+            TensorProduct.lid_tmul, map_zsmul]
       exact hc.comp (continuous_pi fun _ ↦ continuous_apply _) }
 
 namespace ManifoldForm
@@ -124,6 +126,7 @@ noncomputable def wedge {m n : ℕ} (ω : ManifoldForm I M 𝕜 m) (η : Manifol
 
 variable [I.Boundaryless] [J.Boundaryless]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Naturality of `d` on manifolds.** For `f : M → N` of class `C^r` (`minSmoothness 𝕜 2 ≤ r`)
 at every point of `S`, between boundaryless `C^r` manifolds, and a form `ω` on `N` whose chart
 representation at `f x` is differentiable at `f x` for every `x ∈ S`,
@@ -155,12 +158,15 @@ theorem extDeriv_pullback_eqOn {r : WithTop ℕ∞} [IsManifold I r M] [IsManifo
       rwa [ModelWithCorners.Boundaryless.range_eq_univ, mdifferentiableWithinAt_univ] at h
     have hψd : MDifferentiableAt J 𝓘(𝕜, E') ψ (f (φ.symm y)) :=
       mdifferentiableAt_extChartAt (by rwa [← extChartAt_source (I := J)])
-    rw [← mfderiv_eq_fderiv, mfderiv_comp y hψd (hfy.comp y hsymm), mfderiv_comp y hfy hsymm]
+    have e := mfderiv_comp y hψd (hfy.comp y hsymm)
+    rw [mfderiv_comp y hfy hsymm] at e
+    simp only [Function.comp_apply] at e
+    rw [← e, mfderiv_eq_fderiv]
     rfl
   -- `f` is differentiable near `x` and maps a neighbourhood of `x` into the chart at `f x`
   have hfd : ∀ᶠ x' in 𝓝 x, MDifferentiableAt I J f x' :=
     ((contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by decide)).1 (hf.of_le h1r)).mono
-      fun _ h ↦ h.mdifferentiableAt le_rfl
+      fun _ h ↦ h.mdifferentiableAt one_ne_zero
   have hfs : ∀ᶠ x' in 𝓝 x, f x' ∈ ψ.source :=
     hf.continuousAt.preimage_mem_nhds
       ((isOpen_extChartAt_source (f x)).mem_nhds (mem_extChartAt_source (f x)))

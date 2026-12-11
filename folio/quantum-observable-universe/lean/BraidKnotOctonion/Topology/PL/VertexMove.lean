@@ -65,7 +65,7 @@ lemma edgeSum_setV (P : Polygon ℝ E3) (i : Fin (P.n + 1)) (z : E3) (F : E3 →
   rw [Fintype.sum_eq_add (P.prev i) i hpi] at hd
   · simp only [Function.update_of_ne hpi, P.next_prev, Function.update_self,
       Function.update_of_ne hni] at hd
-    rw [P.next_prev, Function.update_self] at hd
+    (try rw [P.next_prev, Function.update_self] at hd)
     linarith
   · rintro k ⟨hk1, hk2⟩
     have : P.next k ≠ i := fun h => hk1 ((P.next_eq_iff).1 h)

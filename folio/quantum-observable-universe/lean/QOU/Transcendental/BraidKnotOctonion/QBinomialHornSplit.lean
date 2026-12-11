@@ -66,7 +66,7 @@ theorem log_qBinomSin_horn {N n k : ℕ} (hkn : k ≤ n) (hnN : n < N) :
     obtain ⟨b1, b2⟩ := hang _ (hden j hj).1 (hden j hj).2
     exact div_pos (Real.sin_pos_of_pos_of_lt_pi a1 a2) (Real.sin_pos_of_pos_of_lt_pi b1 b2)
   unfold qBinomSin
-  rw [Real.log_prod _ _ (fun j hj => (hpos j hj).ne')]
+  rw [Real.log_prod (fun j hj => (hpos j hj).ne')]
   have hterm : ∀ j ∈ range k,
       Real.log (Real.sin (((n - j : ℕ) : ℝ) * π / N) / Real.sin (((j + 1 : ℕ) : ℝ) * π / N))
         = Real.log (((n - j : ℕ) : ℝ) / ((j + 1 : ℕ) : ℝ))
@@ -88,7 +88,7 @@ theorem log_qBinomSin_horn {N n k : ℕ} (hkn : k ≤ n) (hnN : n < N) :
     have ha : (0 : ℝ) < ((n - j : ℕ) : ℝ) := by exact_mod_cast (hnum j hj).1
     have hb : (0 : ℝ) < ((j + 1 : ℕ) : ℝ) := by exact_mod_cast (hden j hj).1
     exact (div_pos ha hb).ne'
-  rw [sum_congr rfl hterm, sum_add_distrib, ← Real.log_prod _ _ hne,
+  rw [sum_congr rfl hterm, sum_add_distrib, ← Real.log_prod hne,
     prod_range_div_eq_choose n k hkn]
 
 end QOU.Knot.FigureEightVolume

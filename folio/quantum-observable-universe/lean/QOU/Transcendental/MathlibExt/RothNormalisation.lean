@@ -82,7 +82,7 @@ theorem log_taylorConst_le (r qd : Fin m → ℕ) {H B θ cH : ℝ}
     Real.log (taylorConst r H B) ≤ θ * ∑ h, (r h : ℝ) * Real.log (qd h) := by
   have hboxcast : (((∏ h, (r h + 1) : ℕ)) : ℝ) = ∏ h, ((r h : ℝ) + 1) := by push_cast; ring
   have hbox : Real.log (((∏ h, (r h + 1) : ℕ)) : ℝ) ≤ ∑ h, (r h : ℝ) := by
-    rw [hboxcast, Real.log_prod _ _ (fun h _ => by positivity)]
+    rw [hboxcast, Real.log_prod (fun h _ => by positivity)]
     refine Finset.sum_le_sum (fun h _ => ?_)
     have := Real.log_le_sub_one_of_pos (x := ((r h : ℝ) + 1)) (by positivity)
     linarith

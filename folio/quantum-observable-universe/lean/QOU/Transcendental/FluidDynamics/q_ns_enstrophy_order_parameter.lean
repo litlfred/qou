@@ -302,7 +302,7 @@ theorem q_ns_enstrophy_isGreatest [ctx : QNsWellposednessContext]
     (hnn : ∀ k t, 0 ≤ t → 0 ≤ ctx.v_hat k (sol t).1)
     (hsum : Summable fun k => ctx.q_int k ^ 2 * ctx.v_hat k ctx.v₀ ^ 2) :
     IsGreatest ((fun t => qnsEnstrophy (sol t).1) '' Ici 0) (qnsEnstrophy ctx.v₀) := by
-  refine ⟨⟨0, left_mem_Ici, ?_⟩, ?_⟩
+  refine ⟨⟨0, self_mem_Ici, ?_⟩, ?_⟩
   · simp [ctx.initial_datum sol hsol]
   · rintro _ ⟨t, ht, rfl⟩
     exact (q_ns_enstrophy_le_initial sol hsol hnt hnn hsum t ht).2

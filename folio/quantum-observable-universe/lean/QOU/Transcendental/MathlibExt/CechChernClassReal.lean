@@ -20,7 +20,7 @@ namespace Cech
 variable (n : ℕ)
 
 /-- The `n`-th roots of unity in `U(1)`, as the kernel of `z ↦ zⁿ`. -/
-abbrev rootsOfUnityCircle : Subgroup Circle := (powMonoidHom n : Circle →* Circle).ker
+noncomputable abbrev rootsOfUnityCircle : Subgroup Circle := (powMonoidHom n : Circle →* Circle).ker
 
 theorem mem_rootsOfUnityCircle (z : Circle) : z ∈ rootsOfUnityCircle n ↔ z ^ n = 1 :=
   MonoidHom.mem_ker

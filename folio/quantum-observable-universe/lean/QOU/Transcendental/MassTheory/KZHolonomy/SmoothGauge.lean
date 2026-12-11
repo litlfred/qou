@@ -46,7 +46,7 @@ theorem flat_gauge_of_generators (hD : IsOpen D) (h₁ : IsFlatOn ω₁ ω₁' D
     (γ γ' : J → ℝ → E) (hγd : ∀ j, ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt (γ j) (γ' j t) (Icc 0 1) t)
     (hγ'c : ∀ j, ContinuousOn (γ' j) (Icc 0 1)) (hγD : ∀ j, ∀ t ∈ Icc (0:ℝ) 1, γ j t ∈ D)
     (hγ0 : ∀ j, γ j 0 = x₀) (hγ1 : ∀ j, γ j 1 = x₀)
-    (hgen : Subgroup.closure (range fun j => (CategoryTheory.Groupoid.isoEquivHom _ _).symm
+    (hgen : Subgroup.closure (range fun j => FundamentalGroup.fromPath
       (Quotient.mk _ (pathOfMap (γ j) (fun t ht => (hγd j t ht).continuousWithinAt) (hγD j)
         (hγ0 j) (hγ1 j))) : Set (FundamentalGroup D x₀)) = ⊤)
     (U₁ U₂ : J → ℝ → A) (hU₁ : ∀ j, IsTransport ω₁ (γ j) (γ' j) (U₁ j))
@@ -59,7 +59,7 @@ theorem flat_gauge_of_generators (hD : IsOpen D) (h₁ : IsFlatOn ω₁ ω₁' D
   have hconj : LocalCocycle.ConjMonodromy (flatCocycle hD h₁) (flatCocycle hD h₂) x₀ c' := by
     refine LocalCocycle.conjMonodromy_of_closure _ ?_ hgen
     rintro _ ⟨j, rfl⟩
-    simp only [CategoryTheory.Groupoid.isoEquivHom_symm_apply_hom, LocalCocycle.transportQ_mk]
+    simp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow, LocalCocycle.transportQ_mk]
     set p := pathOfMap (γ j) (fun t ht => (hγd j t ht).continuousWithinAt) (hγD j) (hγ0 j)
       (hγ1 j)
     have e₁ := transport_flatCocycle_eq hD h₁ (hγd j) (hγ'c j) (hU₁ j) p fun _ => rfl
