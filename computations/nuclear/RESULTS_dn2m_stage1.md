@@ -275,3 +275,14 @@ Each line gives D_F, then the top level of the Fermi shell in MeV, with stage 6'
 ## Stage 6″ (superseded): barrier + box-stability test
 
 The run is recorded in `dn2m-stage6second-quasibound.result.json`. Carl, 20:47Z: "need to derive, not adhoc rules". The test's 0.05 MeV box-stability threshold, and the bound test itself, are ad hoc. The run is kept as a record only; no conclusion is drawn from it. For reference, W1″ failed for ⁴⁸Ca N, ¹²⁰Sn Z, ²⁰⁸Pb N and ²³⁸U N. In ²⁰⁸Pb, the neutron 3s and 2d levels shift by 0.5 MeV with the box, so they are continuum states in this well. Replaced by stage 6‴: resonance energies from the phase shift (Beth–Uhlenbeck), with no threshold.
+
+## Lean: Beth–Uhlenbeck from box counting
+
+The Lean is `folio/quantum-observable-universe/lean/QOU/Nuclear/BethUhlenbeckBoxCount.lean`. It compiles with no `sorry`, and its axioms are only Lean's standard three. Carl's taps: "Yes, Lean lemma on PR 13543" and "can we do over Comm Ring R?".
+
+**Narrative proof.** Enclose the well in a sphere of radius L with u(L) = 0. Outside the well the radial wave is sin(kL − lπ/2 + δ_l), so the allowed momenta satisfy kL − lπ/2 + δ_l(k) = nπ. Measure every phase in units of π. The level index is then θ(k) = kL + d(k) − l/2 with d = δ/π, and the free problem has the same form with d = 0.
+- **The box drops out.** Subtracting the free index from the interacting one, the box term kL cancels, leaving d exactly (`phase_sub_free`). This uses only ring axioms, so it holds over any commutative ring R; the half l/2 is just a given element.
+- **Beth–Uhlenbeck.** The density of states is the energy derivative of the index, and the m-degeneracy weights each l by 2l+1. So for any derivation D standing for d/dE, the weighted sum of D(θ_l − θ_l^free) equals Σ(2l+1)·D(d_l) (`beth_uhlenbeck_ring`). That is g − g_free = (1/π)Σ(2l+1) dδ_l/dE.
+- **The one ordered step.** Turning an index into a count of states needs order. The states with index at most θ are n = 1, …, ⌊θ⌋₊ (`mem_states_iff`, `card_states`). Two counts whose phases differ by d differ by d up to an error of less than one (`count_shift_close`). This holds in any linearly ordered commutative ring with floor, such as ℤ or ℚ.
+
+Levinson's theorem (the E = 0 count) and the Birman–Krein continuum form are cited, not formalised: Beth & Uhlenbeck, Physica 4 (1937) 915; Birman & Krein, Sov. Math. Dokl. 3 (1962) 740.
