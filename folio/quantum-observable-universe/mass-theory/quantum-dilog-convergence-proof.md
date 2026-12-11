@@ -10,7 +10,16 @@ $g_k = (1 - a_k)^{-1} - 1 = a_k/(1 - a_k)$ satisfy
 $\lvert g_k\rvert \leq \lvert a_k\rvert /(1 - \lvert z\rvert/q)$ and are
 summable by comparison. Multipliability of $\prod_k (1 + g_k) =
 \prod_k (1 - a_k)^{-1}$ then follows from the one-plus-summable
-criterion for infinite products. $\square$
+criterion for infinite products.
+
+Convergence alone does not exclude the value $0$: a convergent product
+such as $\prod_k \tfrac12$ has value $0$. Here the value is non-zero
+because the deviations are absolutely summable and no factor vanishes.
+Each factor $1 + g_k = (1 - a_k)^{-1}$ is positive, and
+$\log(1 + g_k)$ is bounded in size by a constant multiple of
+$\lvert g_k\rvert$ once $\lvert g_k\rvert$ is small, so the series
+$\sum_k \log(1 + g_k)$ converges. The product is the exponential of its
+sum, and an exponential is never $0$. $\square$
 
 *This is the **convergence half** of the brane-tower programme — the
 claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that
