@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bardeen-cooper-schrieffer1957",
+  "type": "article-journal",
+  "title": "Theory of Superconductivity",
+  "author": [
+    {
+      "family": "Bardeen",
+      "given": "J."
+    },
+    {
+      "family": "Cooper",
+      "given": "L. N."
+    },
+    {
+      "family": "Schrieffer",
+      "given": "J. R."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "108",
+  "issue": "5",
+  "page": "1175-1204",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.108.1175"
+}

@@ -15,7 +15,7 @@
   "title": "Kelvin wave dispersion from the $q$-Laplacian eigenvalue problem",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
-    "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum"
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum"
   ],
   "tags": [
     "kelvin-wave",

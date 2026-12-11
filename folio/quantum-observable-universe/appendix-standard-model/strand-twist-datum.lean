@@ -72,7 +72,6 @@ def bar {n : ℕ} (t : TwistDatum n) : TwistDatum n := fun i => -(t i)
 the multiset of twists. -/
 theorem twistMultiset_perm {n : ℕ} (σ : Equiv.Perm (Fin n))
     (t : TwistDatum n) : twistMultiset (perm σ t) = twistMultiset t := by
-  classical
   unfold twistMultiset perm
   rw [show ((univ : Finset (Fin n)).val.map (t ∘ ⇑σ))
         = ((univ : Finset (Fin n)).val.map ⇑σ).map t from

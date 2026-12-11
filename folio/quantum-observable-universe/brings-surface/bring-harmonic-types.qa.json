@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4c82aa425033",
+          "ts": "72199e36ccde",
+          "lean": "ff8cde67416e",
+          "lean_statement": "dc9c205b28e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:13.082Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.Brings.HarmonicTypes.class_function_expansion (BringHarmonicTypes.lean:143) proves exhaustiveness (item 1); items 2-5 sorry-free in same module; Maschke/integrality cited.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:13.082Z"
+}

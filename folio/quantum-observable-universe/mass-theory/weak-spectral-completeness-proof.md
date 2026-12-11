@@ -4,8 +4,8 @@ generator into two complementary idempotents. It makes every power of a generato
 linear expression in the generator, so a high enough power can be inverted to recover
 the generator. And it fixes the eigenvalue of $\sigma_i^{2k}$ on each block. Items 1–3
 use only this and the fact that $\sigma_1, \sigma_3, \sigma_5$ act on disjoint strand
-pairs. Item 4 and the pure trace are finite counts in Young's seminormal basis, which we
-reduce to the symmetric group $S_6$ at $q = 1$.
+pairs. Item 4 and the pure trace are finite counts in Young's seminormal basis, reducing
+directly to the symmetric group $S_6$ at $q = 1$.
 
 **Item 1 (exhaustion).** Each carrier $\sigma_1^4, \sigma_3^6, \sigma_5^8$ is a power
 of one of the generators, so it lies in $R\langle\sigma_1, \sigma_3, \sigma_5\rangle$.

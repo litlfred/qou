@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:lipkin-nogami-shared-core-qbeta-qalpha",
+  "kind": "conjecture",
+  "title": "Conditional scale realization of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \\tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "cites": [
+    "references/bardeen-cooper-schrieffer1957",
+    "references/bohr-mottelson-pines1958",
+    "references/nilsson1955",
+    "references/strutinsky1967",
+    "references/thomas1927",
+    "references/mayer1955"
+  ],
+  "tags": [
+    "lipkin-nogami",
+    "pairing",
+    "pauli-blocking",
+    "hartree-tfsd",
+    "beta-decay",
+    "alpha-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.LipkinNogamiIsobaricAndAlphaClass",
+  "text": "lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md",
+  "provenance": "authored"
+}

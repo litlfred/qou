@@ -5,16 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-q-heat-equation-unique",
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-heat-equation-unique-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:q-heat-equation-unique",
-  "kind": "proof",
-  "title": "Proof of uniqueness of $q$-heat equation solutions",
+  "label": "rem:q-heat-equation-unique-argument",
+  "kind": "remark",
+  "title": "Argument for well-posedness of the $q$-heat equation on each $V_j$ (not yet formalised)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-heat-equation-unique"
+    "papers/quantum-observable-universe/blocks/conj-q-heat-equation-unique"
+  ],
+  "tags": [
+    "partial-results",
+    "conjecture-support"
   ],
   "text": "q-heat-equation-unique-proof.md",
   "provenance": "authored"

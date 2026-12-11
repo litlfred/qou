@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4c7113e855c2",
+          "ts": "1f2c39e1ddac",
+          "lean": "2c9bd57519c1",
+          "lean_statement": "f8b9e19235d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:58.902Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. HyperchargeWittOrientation.lean:74-75 `Isotropic (qor e₃ e₂ eY) (diagFamily n) ↔ (e₃ = e₂ ∧ e₂ = eY) ∧ (n = 5 ∨ n = -5)` matches md:1 isotropy iff aligned and n=±5; qor (l.62-65) is exactly ε₃20a²+ε₂15b²+ε_Y n² over 60. Order>2 claim: su3_order_gt_two (l.49) / su2_order_gt_two (l.55) prove no nonzero isotropic element of the doubled forms; 'no Lagrangian ⇒ class ≠ 0' is the cited DMNO criterion, stated in the narrative. No sorry/axiom; decide +kernel over finite ZMod data, not baked in. Minor: narrative checks only q(1,1,n)=0 while Lean checks all six multiples; the step q(jx)=j²q(x) is unstat"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:58.902Z"
+}

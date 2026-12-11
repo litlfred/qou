@@ -198,6 +198,26 @@ theorem nsi_q_deformed_kernel_of_context
   nsi_q_deformed_kernel ctx.ϱ ctx.chordSep ctx.K_cat hq0 hq1
     (fun s t => nsi_q_kernel_identification s t hq1)
 
+/-- **Non-self-intersection from a divergent lower bound** (`cor:non-self-intersection`).
+    The proof of the corollary shows that, near the closest pair of two
+    non-adjacent arcs, the kernel `[2]_q/(r² − ħ_q²)` contributes a quantity
+    `g d` that exceeds every bound as the closest separation `d` decreases to
+    `h = |ħ_q|` (it grows like `log (1/(d − h))`), and (B) bounds the rest of
+    the two-point integral below by `B₀`. Given `g d + B₀ ≤ m d` for every
+    `d > h`, the categorical mass `m` exceeds every bound as `d ↓ h`. Stated
+    with bounds rather than limits, over an ordered field. -/
+-- Ref: [leitner2026] climax-volume-mass/non-self-intersection-proof.md
+theorem non_self_intersection_of_divergent_bound (h B₀ : K) (m g : K → K)
+    (hg : ∀ M : K, ∃ δ : K, 0 < δ ∧ ∀ d, h < d → d < h + δ → M ≤ g d)
+    (hm : ∀ d, h < d → g d + B₀ ≤ m d) :
+    ∀ M : K, ∃ δ : K, 0 < δ ∧ ∀ d, h < d → d < h + δ → M ≤ m d := by
+  intro M
+  obtain ⟨δ, hδ, hb⟩ := hg (M - B₀)
+  refine ⟨δ, hδ, fun d h1 h2 => ?_⟩
+  have := hb d h1 h2
+  have := hm d h1
+  linarith
+
 end OrderedField
 
 /-- At `q = 1`, `ℏ_1 = 0`. -/
