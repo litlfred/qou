@@ -17,5 +17,10 @@ export default proposition({
   },
   uses: [
     "prop:branching-qvalue-factorization",
+    "def:spectator-normalization",
+    "rem:positron-correction",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Standing rule 2: the identification Q = a b (a - b) m_e (Lean class field qvalue_branching of TritiumQvalueContext), q > 1 and the channel sums a, b are stated as hypotheses. The q0 evaluation and comparison with experiment move to rem:tritium-qvalue-evaluation (rule 3). Lean unchanged." },
   ],
 });

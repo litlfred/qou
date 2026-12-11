@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:qbeta-counit-closed-form",
   proofs: ["prf:qbeta-counit-closed-form"],
   lean: {
-    ref: "qou:QOU.Interactions.QBetaEnergyScale.Qbeta_closed",
+    ref: "qou:QOU.Interactions.QBetaEnergyScale.qbeta_counit_closed_form_statement",
     validation: "not_checked",
   },
   title:
@@ -22,6 +22,7 @@ export default proposition({
     "lean-verified",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref now points to qbeta_counit_closed_form_statement, which computes the coordinates of Delta from the typed-crossing products, its coordinate sum h^2/2 - h, the closed form, and tr_M(Delta) = h^2/2 - h z (the old ref took epsilon(Delta) as a definition). Invertibility of 2, q and q - 1 is stated (rule 2). The measured-Q-value percentages move to rem:qbeta-counit-descending-comparison (rule 3); the Lean docstring no longer calls epsilon a counit." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Formalized as `QOU.QBeta.CounitSigmaOne.h_eq_zero_of_image_one`." },
     {
       kind: "note",

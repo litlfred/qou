@@ -1,6 +1,10 @@
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.Group.Invertible.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Q_β energy scale: per-Hecke-step energy and the counit closed form
@@ -76,7 +80,8 @@ theorem E0_eq (me : R) (q d : Rˣ) :
 
 variable [Invertible (2 : R)]
 
-/-- Frobenius counit of the `N=0` neutron−proton NF difference, in `q`
+/-- Coordinate sum (the functional `σ ↦ 1`, which is not a counit) of the `N=0`
+    neutron−proton NF difference, in `q`
     (via `h = q − q⁻¹`): `ε(Δ) = (q²−1)(q²−2q−1) / (2q²)`. Matches
     `QBetaCounitTrace.epsNP_q`. -/
 def epsNPq (q : Rˣ) : R :=
@@ -103,5 +108,64 @@ theorem Qbeta_closed (me : R) (q d : Rˣ) (hd : (d : R) = (q : R) - 1) :
           * (((↑d⁻¹ : R) * (d : R)) * ((↑d⁻¹ : R) * (d : R))) := by ring
     _ = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R)
             * (↑q⁻¹ : R) ^ 3 := by rw [hdi, mul_one, mul_one]
+
+/-! ## The difference element and its coordinate sum
+
+Coordinates in the normal-form basis `(1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀)` of `H₃(q)`. The two
+nucleon elements are the typed-crossing products `σ₀(σ₁ − h/2)` and `(σ₀ − h/2)(σ₁ − h)`;
+expanding them uses only distributivity (every word that appears, `1, σ₀, σ₁, σ₀σ₁`, is already a
+basis word), so their coordinates are read off directly. -/
+
+/-- Coordinates of `NF(p) = σ₀σ₁ − (h/2)σ₀`. -/
+def nfProton (h : R) : Fin 6 → R := ![0, -(h * ⅟(2 : R)), 0, 1, 0, 0]
+
+/-- Coordinates of `NF(n) = σ₀σ₁ − hσ₀ − (h/2)σ₁ + (h²/2)·1`. -/
+def nfNeutron (h : R) : Fin 6 → R := ![h ^ 2 * ⅟(2 : R), -h, -(h * ⅟(2 : R)), 1, 0, 0]
+
+/-- The difference `Δ = NF(n) − NF(p)`. -/
+def deltaNP (h : R) : Fin 6 → R := nfNeutron h - nfProton h
+
+/-- The coordinate-sum functional `ε : σ ↦ 1` (not a counit). -/
+def coordSum (v : Fin 6 → R) : R := ∑ i, v i
+
+/-- Markov-trace weights on the basis: `(1, z, z, z², z², h z² + z)`. -/
+def trMWeights (z h : R) : Fin 6 → R := ![1, z, z, z ^ 2, z ^ 2, h * z ^ 2 + z]
+
+/-- The Markov trace of a coordinate vector. -/
+def trMOf (z h : R) (v : Fin 6 → R) : R := ∑ i, trMWeights z h i * v i
+
+/-- **Proposition `prop:qbeta-counit-closed-form`** (resolving declaration). With
+`h = q − q⁻¹`, `d = q − 1` a unit and `2` invertible:
+1. `Δ = (h²/2)·1 − (h/2)σ₀ − (h/2)σ₁` (coordinates), with zero `σ₀σ₁σ₀` coordinate;
+2. `ε(Δ) = h²/2 − h`, which equals `(q²−1)(q²−2q−1)/(2q²)`;
+3. `ε(Δ) · 𝔈₀ = m_e (q+1)(q²−2q−1) / (2q³)`;
+4. `tr_M(Δ) = h²/2 − h z`, so at `z = 1` it equals `ε(Δ)`. -/
+theorem qbeta_counit_closed_form_statement (me z h : R) (q d : Rˣ)
+    (hh : h = (q : R) - (↑q⁻¹ : R)) (hd : (d : R) = (q : R) - 1) :
+    deltaNP h = ![h ^ 2 * ⅟(2 : R), -(h * ⅟(2 : R)), -(h * ⅟(2 : R)), 0, 0, 0] ∧
+    deltaNP h 5 = 0 ∧
+    coordSum (deltaNP h) = h ^ 2 * ⅟(2 : R) - h ∧
+    coordSum (deltaNP h) = epsNPq q ∧
+    coordSum (deltaNP h) * E0 me q d
+      = me * ((q : R) + 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 3 ∧
+    trMOf z h (deltaNP h) = h ^ 2 * ⅟(2 : R) - h * z ∧
+    trMOf 1 h (deltaNP h) = coordSum (deltaNP h) := by
+  have h2 : (2 : R) * ⅟(2 : R) = 1 := mul_invOf_self 2
+  have hqi : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have hdelta : deltaNP h = ![h ^ 2 * ⅟(2 : R), -(h * ⅟(2 : R)), -(h * ⅟(2 : R)), 0, 0, 0] := by
+    funext i; fin_cases i <;> simp [deltaNP, nfNeutron, nfProton]
+    linear_combination h * h2
+  have hsum : coordSum (deltaNP h) = h ^ 2 * ⅟(2 : R) - h := by
+    rw [hdelta]; simp only [coordSum, Fin.sum_univ_six]; simp
+    linear_combination (-h) * h2
+  have heps : coordSum (deltaNP h) = epsNPq q := by
+    rw [hsum, hh]; simp only [epsNPq]
+    linear_combination (⅟(2 : R) * (-((q : R) ^ 2) * (1 + (q : R) * (↑q⁻¹ : R))
+      + 2 * (q : R) * (↑q⁻¹ : R) + 2 * (q : R) * (1 + (q : R) * (↑q⁻¹ : R))
+      - 2 * (↑q⁻¹ : R))) * hqi + ((q : R) - (↑q⁻¹ : R)) * h2
+  refine ⟨hdelta, by rw [hdelta]; rfl, hsum, heps, by rw [heps]; exact Qbeta_closed me q d hd, ?_, ?_⟩
+  · rw [hdelta]; simp only [trMOf, trMWeights, Fin.sum_univ_six]; simp
+    linear_combination (-(h * z)) * h2
+  · rw [hdelta]; simp only [trMOf, trMWeights, coordSum, Fin.sum_univ_six]; simp
 
 end QOU.Interactions.QBetaEnergyScale

@@ -5,8 +5,8 @@ export default proposition({
   title:
     "Shell closure stability: monotone stability index and tight dual blocks at closures",
   lean: {
-    ref: "qou:QOU.BraidKnot.shell_closure_terminality",
-    validation: "leanok",
+    ref: "qou:QOU.BraidKnot.shell_closure_stability_statement",
+    validation: "not_checked",
   },
   uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp"],
   computation: {
@@ -23,6 +23,7 @@ export default proposition({
     "multi-operator-binding",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref is now shell_closure_stability_statement: the dual-lift argument of claim 1 (dual_lift_le_optimum, block domination as an explicit hypothesis, no class field carrying the conclusion) and the marginal-peak algebra of claim 2. Claim 3 (tight blocks at closures, which restates the multiplicity hypothesis) and the strong-duality primal reading move to rem:shell-closure-tight-blocks (standing rule 3). The 2026-11-29 caveat is superseded." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration shell_closure_terminality proves the stability inequalities from the hypotheses ShellClosureMonotone and NobleGasMultiOperator, which encode them; the monotonicity of the Frobenius stability index along the dressing chain is not formalised." },
     {
       kind: "note",
