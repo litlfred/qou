@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2619ff1d3bb",
+          "ts": "fa4d32605051"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.392Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: the invariant-subspace claim now points to prop:colour-singlet-invariants (JimboGl3Invariants.invariants_eq_line, every unit q); the n>=4 extension stays marked not formalised (bean qou-o6n0)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:58:08.392Z"
+}

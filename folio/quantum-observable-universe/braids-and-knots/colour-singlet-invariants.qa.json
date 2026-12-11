@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1ebdfb9dbaf9",
+          "ts": "4313f1ff00fa",
+          "lean": "e0b6a87aa6e6",
+          "lean_statement": "90b2d2149cb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:53.579Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "lean/BraidKnotOctonion/JimboGl3Invariants.lean:202 invariants_eq_line: CommRing R, q*qi=1, w : T3 R killed by DE3R i and DF3R i (i=0,1) iff w = c*epsR; :78 invariant_unique gives c = w 0 1 2 (= w_123). DE3R/DF3R are the three-fold coproducts E(x)K(x)K+1(x)E(x)K+1(x)1(x)E and F(x)1(x)1+K^-1(x)F(x)1+K^-1(x)K^-1(x)F, identical to JimboGl3Singlet.DE3/DF3 with q^-1 -> qi; epsR = eps. Spot-checked the two coordinate examples in the prf. Compiled; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:53.579Z"
+}

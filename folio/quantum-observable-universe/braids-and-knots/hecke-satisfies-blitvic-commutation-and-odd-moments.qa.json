@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0d50f00ffb7c",
+          "ts": "a5788d59fee9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.263Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: non-commutation now cites prop:hecke-no-scalar-commutation (no_scalar_commutation, far_commute); the mu=1 => q_B t^-1 = 1 step and odd-moment paragraph are marked argued, not formalised. Consistent with the Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:58:08.263Z"
+}

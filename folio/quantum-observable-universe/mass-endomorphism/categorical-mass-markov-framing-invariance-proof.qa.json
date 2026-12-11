@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f2ca1d74e875",
+          "ts": "0e16d7ddb8e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:48.280Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Proof block of prop:categorical-mass-markov-framing-invariance; steps (braid rep into units, tower square, conj by cyclicity, peel +/- with z and z_- = q^-1(1+q^2)^-1, uniqueness via markovTrace_unique) match HeckeCarrierMarkovInvariance.lean:131-224; arithmetic checked by hand."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:48.280Z"
+}

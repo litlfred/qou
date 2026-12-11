@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "28aaa14b280d",
+          "ts": "165db599b9f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:49.287Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Proof explains trace-as-witness: mu=1 from tr(s1s2)=tr(s2s1)=z^2 with z a unit, then braid relation + invertibility gives s1=s2, then tr(s1^2) != tr(s1s2); matches HeckeNoScalarCommutation.lean:42-104 step by step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:49.287Z"
+}

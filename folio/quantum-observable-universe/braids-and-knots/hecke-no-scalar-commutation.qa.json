@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0218be6e9cdf",
+          "ts": "c235e2b35f9c",
+          "lean": "3fea443c5e60",
+          "lean_statement": "9db8082d5df6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:57:49.201Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "lean/HeckeTemperleyLieb/HeckeNoScalarCommutation.lean:69 no_scalar_commutation: CommRing R, q*qi=1, (1+q^2)*wi=1, q^4+q^2+1 != 0, no mu with s0 s1 = mu s1 s0 in Hecke R q qi 2 (= H_3; Lean 0-based s0,s1 = paper s1,s2); :107 far_commute (mu=1 for |i-j|>=2). Hypotheses all stated in .md. Witness trace normalizedOcneanuTrace = thm:markov-trace-ring-level. Checked z^2-(q-q^-1)z-1 = -(q^4+q^2+1)/(1+q^2)^2 by hand. Compiled; axioms propext, Classical.choice, Quot.sound. Not vacuous."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:57:49.201Z"
+}

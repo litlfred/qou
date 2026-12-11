@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7c684bec03fd",
+          "ts": "d4e08f165498"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.238Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: the invariance claim now points to prop:categorical-mass-markov-framing-invariance (HeckeCarrierMarkovInvariance.heckeJones_markov_invariant); displayed (1+q^2)^n q^(-n-2w) = ((1+q^2)q^-1)^n q^-2w matches heckeJones. Modulus / bar-parity and Jimbo aside are commentary, labelled as not the Lean route."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:58:08.238Z"
+}

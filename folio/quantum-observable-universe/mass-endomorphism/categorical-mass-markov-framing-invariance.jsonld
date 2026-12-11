@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov-framing-invariance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-mass-markov-framing-invariance",
+  "kind": "proposition",
+  "title": "The framing-corrected Markov trace on the Hecke carrier is invariant under the Markov moves",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-mass-markov-framing-invariance"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/markov1936"
+  ],
+  "tags": [
+    "mass",
+    "markov-trace",
+    "framing",
+    "writhe",
+    "markov-moves",
+    "hecke-algebra",
+    "convention-d"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeCarrierMarkovInvariance.heckeJones_markov_invariant",
+  "text": "categorical-mass-markov-framing-invariance.md",
+  "provenance": "authored"
+}

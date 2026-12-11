@@ -16,6 +16,7 @@ export default remark({
       date: "2026-12-11",
       body: "Moved from the statement of prop:t-beta-markov-frobenius-collapse (owner standing rule 2026-12-11, rules 2–4): the source of hypotheses (I) and (P), the null cone at z = q³/(q²+1) as the blocks with three or more rows (general n not formalised, bean qou-ifuw), the untwisted counterexample, the c_k invariance and the categorical reading. The untwisted value is Lean-proved as QOU.MassTheory.Backing.FrobeniusGramMatrix.untwisted_neg (tr_M((L₊ − L₋)²) = −2(q⁴+q²+1)u² with (q²+1)u = 1); the n = 3 case of (P) and its null cone is prop:markov-gram-star-positive.",
     },
+    { kind: "note", date: "2026-12-11", body: "Bean qou-ifuw: (I) and (P) for general n are on main as wtrace_dag and wtrace_mul_dag_nonneg (BraidKnotOctonion/WtraceTwistedPositivity.lean, ordered field, q > 1); the first section now cites them. The null-cone identification is proved in a held file (needs a base-ring exception: it is about seminormalRep, defined over a field), not yet on the branch." },
   ],
   tags: ["markov-trace", "frobenius", "q-beta", "min-norm"],
 });
