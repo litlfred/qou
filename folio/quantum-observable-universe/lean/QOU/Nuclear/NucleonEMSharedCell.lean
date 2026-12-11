@@ -20,6 +20,11 @@ convention), `k = α ħ c` and `r` is the rms radius. For n − p, `S = −2/3`.
 not depend on `f`, `k` or the cell radius. In particular it does not depend on the open cell
 radius `c` (owner ruling 2026-11-28). Generic field of characteristic zero; no numerals from
 measurement.
+**Label (owner, 2026-12-11).** `emNP` is a scheme-dependent split of `m_n − m_p`, not a term
+to add to the scored R2 cell. Under R2 that cell is the whole difference. Charge sums of a nucleon
+depend only on its sector (`QOU.Nuclear.NucleonChargeSumsSectorOnly`), and `α` is a function of
+`q`, so the strong/EM split needs a scheme. Audit
+`docs/audits/2026-12-11-np-em-accounting-sector-only.md`.
 -/
 
 namespace QOU.Nuclear.NucleonEMSharedCell
