@@ -1,0 +1,80 @@
+---
+# qou-pcit
+$schema: bean/1.0.0
+title: 'EPIC: formalise in Lean every result proved by citation (provedIn)'
+status: todo
+type: epic
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+    - provedin-citation
+created_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-11T14:40:00Z
+related: [qou-h0v1, qou-rbib]
+---
+
+Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
+
+Scan of main at 08df7223 (2026-12-11): 53 blocks carry `provedIn`. Each one gets a child bean here, except `prop:confinement-sdp`, which bean qou-yc05 (PSD cone strong duality under Slater) already covers. Blocks whose provedIn lands later (the #13419 drain stack: qou-vaxh, qou-n7c8) have their own beans.
+
+Ten blocks' caveats said "Tracked in bean XXXX" for beans that were never filed (7vxl, 37dd, 1js9, yhwl, xa8x, ry2a, 07pq, 2820, x4wf, rzug). Their child beans take those ids.
+
+## Children
+
+- qou-u96i: `prop:cartier-duality` (dieudonne1973)
+- qou-ipq8: `thm:buchberger-criterion` (leitnerpawloski2004)
+- qou-drdu: `thm:division` (leitnerpawloski2004)
+- qou-dl9v: `prop:field-gs-criterion` (li2002)
+- qou-m94j: `prop:field-normal-forms` (li2002)
+- qou-1js9: `prop:alexander-theorem` (alexander1923)
+- qou-yhwl: `prop:closed-braid-connected-sum` (birman1974)
+- qou-7vxl: `prop:connected-sum-multiplicativity` (lickorish1997)
+- qou-gmi3: `lem:feynman-eigenbasis-decomposition` (jimbo1986)
+- qou-mgib: `prop:hoefsmit-seminormal-form` (hoefsmit1974)
+- qou-37dd: `prop:markov-theorem` (birman1974)
+- qou-9dai: `thm:hyperelliptic-z5-classification` (bolza1887)
+- qou-07pq: `prop:quantum-weight-multiplicities` (chari1994guide)
+- qou-vunr: `prop:bn-mtc-action` (kassel1995)
+- qou-oudp: `prop:reeb-turing-completeness-classical` (cardona2021)
+- qou-xa8x: `prop:toffoli-hadamard-universality` (shi2002)
+- qou-l4xj: `prop:borromean-markov-trace-closed-form` (murasugi1996)
+- qou-uffu: `prop:chirality-writhe-ribbon-derivation` (mathas1999)
+- qou-lh5i: `prop:content-genfun-palindromic` (stanley1999)
+- qou-rzug: `prop:drinfeld-kohno-theorem` (kassel1995)
+- qou-md0e: `cor:hecke-length-limit-page-vanishing` (weibel1994)
+- qou-tjpl: `prop:spectral-sequence-collapse` (weibel1994)
+- qou-qcs9: `prop:universal-braid-branching` (wenzl1988)
+- qou-2820: `prop:coloured-jones-q-holonomic` (garoufalidis-le-2005)
+- qou-r4a5: `prop:confinement-nf-partial-proof` (schrijver1986theory)
+- qou-hjht: `prop:exterior-square-borromean` (fulton-harris1991)
+- qou-egf3: `prop:jonquiere-cyclotomic-tate-rationality` (lewin1981)
+- qou-x1ex: `prop:jucys-murphy-central-elements-qou` (mathas1999)
+- qou-qpzc: `prop:lr-coefficient-hecke` (macdonald1995)
+- qou-dk0e: `cor:lr-tensor-character-bridge` (geckpfeiffer2000)
+- qou-xhe4: `prop:macdonald-hook-telescope` (wenzl1988)
+- qou-x4wf: `prop:milnor-total-curvature-bridge` (milnor1950)
+- qou-nsgm: `lem:nucleon-borromean-topology` (thurston1978)
+- qou-qmji: `lem:piece-a-specht-character-trace` (jucys1974)
+- qou-52pj: `prop:plancherel-weight-boundedness` (geckpfeiffer2000)
+- qou-p48p: `prop:schur-weyl-mass-decomposition` (wenzl1988)
+- qou-ynv6: `prop:skein-generation` (lickorish1997)
+- qou-de2c: `prop:three-parameters-wedderburn` (geckpfeiffer2000)
+- qou-730x: `prop:thurston-volume-additivity` (thurston1978)
+- qou-kg13: `prop:wedderburn-trace-identity` (wenzl1988)
+- qou-bfut: `prop:y-lambda-recipe-from-partition` (wenzl1988)
+- qou-ff0m: `prop:box-braid-irreducibility` (murasugi1996)
+- qou-8l68: `prop:rj-canonical-inner-product` (rosso-jones1993)
+- qou-rvi0: `thm:jones-markov-trace` (jones1987)
+- qou-1eiy: `prop:q-gaussian-obstruction-at-q0` (bozejko-speicher1991)
+- qou-vfgm: `prop:quantum-schur-weyl-duality` (jimbo1986)
+- qou-ai99: `prop:r-matrix-braiding-structure` (kassel1995)
+- qou-wqvu: `prop:spin-labels` (kassel1995)
+- qou-ry2a: `prop:su2-clebsch-gordan` (fulton-harris1991)
+- qou-6k88: `prop:sym2-adjoint-traceless-spin-two` (fulton-harris1991)
+- qou-6jw4: `prop:coend-ribbon-functional` (majid1995)
+- qou-93to: `lem:generator-choice` (madlenerreinert1993)
+
+## Done when
+
+Every child is completed, and a re-scan of main finds no provedIn block without a Lean-formalisation bean.

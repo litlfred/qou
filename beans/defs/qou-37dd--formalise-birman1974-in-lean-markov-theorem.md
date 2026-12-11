@@ -1,0 +1,30 @@
+---
+# qou-37dd
+$schema: bean/1.0.0
+title: 'Formalise birman1974 in Lean (prop:markov-theorem, provedIn)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+    - provedin-citation
+created_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-11T14:40:00Z
+parent: qou-pcit
+---
+
+`prop:markov-theorem` (`folio/quantum-observable-universe/braids-and-knots/markov-theorem.ts`) is provedIn **birman1974**: Ch. 2 (Markov's theorem, first complete proof).
+
+Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
+
+## Lean today
+
+- lean.ref: `qou:QOU.LinkCarrier.MarkovTheorem`
+- Block caveat: Lean pending: the statement is formalised (easy direction proved); the hard direction needs a geometric link carrier (PL links up to isotopy) with a closure map from braids, beyond the braid-closure and Markov-move types (F14). Tracked in bean 37dd.
+
+The block's caveat already says "Tracked in bean 37dd", but no such bean existed. This bean takes that id so the reference resolves.
+
+## Done when
+
+Lean proves the statement birman1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.

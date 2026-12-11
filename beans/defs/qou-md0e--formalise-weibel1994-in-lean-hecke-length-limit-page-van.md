@@ -1,0 +1,29 @@
+---
+# qou-md0e
+$schema: bean/1.0.0
+title: 'Formalise weibel1994 in Lean (cor:hecke-length-limit-page-vanishing, provedIn)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+    - provedin-citation
+created_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-11T14:40:00Z
+parent: qou-pcit
+---
+
+`cor:hecke-length-limit-page-vanishing` (`folio/quantum-observable-universe/mass-endomorphism/hecke-length-limit-page-vanishing.ts`) is provedIn **weibel1994**: §9.2 (separable algebras have HH^k = 0 for k >= 1) and §5.5 (bounded-filtration spectral-sequence convergence), with semisimplicity of H_n(R, q) from dipper-james1986, Thm. 4.3.
+
+Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
+
+## Lean today
+
+- No lean.ref.
+
+Beans the block already names: qou-6qbv (completed); none of them is an open bean for this formalisation.
+
+## Done when
+
+Lean proves the statement weibel1994 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
