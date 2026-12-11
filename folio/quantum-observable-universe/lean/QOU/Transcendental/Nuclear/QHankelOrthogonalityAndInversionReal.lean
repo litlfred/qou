@@ -210,37 +210,11 @@ theorem hahnExtonSeries_qdifference {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   rw [h0_eq, h1_eq, h2_eq]
   linear_combination hsum_zero
 
-/-- **Analytic discharge of the lattice hypothesis of `QOU.Nuclear.QHankel.jacobi_form`.** -/
-theorem hahnExtonSeries_satisfies_jacobi_form {Q t : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
-    (ht0 : 0 < t) (hat : Q * t ^ 2 < 1) :
-    let s : ℤ → ℝ := fun k => hahnExtonSeries Q (Q * t ^ 2) (Q ^ k)
-    ∀ k : ℤ,
-      t * (t ^ (k + 1) * s (k + 1) + t ^ (k - 1) * s (k - 1)) -
-        (1 + t ^ 2) * (t ^ k * s k) = -(Q ^ k * (t ^ k * s k)) := by
-  dsimp only
-  set Qu : ℝˣ := Units.mk0 Q (ne_of_gt hQ0)
-  set tu : ℝˣ := Units.mk0 t (ne_of_gt ht0)
-  have hs : ∀ k : ℤ,
-      (tu : ℝ) ^ 2 * hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 2)) -
-        (1 + (tu : ℝ) ^ 2 - ((Qu ^ (k + 1) : ℝˣ) : ℝ)) *
-          hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 1)) +
-        hahnExtonSeries Q (Q * t ^ 2) (Q ^ k) = 0 := by
-    intro k
-    have hqd := hahnExtonSeries_qdifference hQ0 hQ1 (by positivity) hat (Q ^ k)
-    have hpow1 : Q * Q ^ k = Q ^ (k + 1) := by
-      rw [zpow_add_one₀ (ne_of_gt hQ0), mul_comm]
-    have hpow12 : Q * Q ^ (k + 1) = Q ^ (k + 2) := by
-      conv_rhs => rw [show k + 2 = (k + 1) + 1 by ring, zpow_add_one₀ (ne_of_gt hQ0), mul_comm]
-    have hpow2 : Q ^ 2 * Q ^ k = Q ^ (k + 2) := by
-      rw [← hpow12, ← hpow1]; ring
-    rw [hpow1, hpow2] at hqd
-    simp only [Qu, tu, Units.val_zpow_eq_zpow_val, Units.val_mk0]
-    have hQne : Q ≠ 0 := ne_of_gt hQ0
-    apply mul_left_cancel₀ hQne
-    linear_combination hqd + hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 1)) * hpow12
-  intro k
-  simpa only [Qu, tu, Units.val_zpow_eq_zpow_val, Units.val_mk0] using
-    QOU.Nuclear.QHankel.jacobi_form Qu tu (fun m => hahnExtonSeries Q (Q * t ^ 2) (Q ^ m)) hs k
+/-! The lattice hypothesis of `QOU.Nuclear.QHankel.jacobi_form` for the Hahn–Exton series is the
+Core lemma `hahnExtonSeries_jacobi_form` (`QOU.Core.QHankelPochhammer`) applied to
+`hahnExtonSeries_qdifference` above, at the units `Q`, `t`; the former real-number copy
+`hahnExtonSeries_satisfies_jacobi_form` had no consumer and is in the fsh-guts Recycle Bin
+(`retired-lean/transcendental-per-theorem`). -/
 
 /-! ## §3. Euler `q`-Exponential `qExpEuler`, Symmetric `hahnExtonPhi`, & Darboux Identities -/
 
@@ -281,7 +255,7 @@ noncomputable def qExpEuler (Q w : ℝ) : ℝ :=
 @[simp] theorem qExpEuler_zero (Q : ℝ) : qExpEuler Q 0 = 1 := by
   unfold qExpEuler
   rw [tsum_eq_single 0]
-  · simp [Ring.inverse_eq_inv', qExpEulerTerm]
+  · simp [qExpEulerTerm]
   · intro i hi
     simp [Ring.inverse_eq_inv', qExpEulerTerm, zero_pow hi]
 
