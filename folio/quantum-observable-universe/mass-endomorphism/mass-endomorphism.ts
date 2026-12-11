@@ -100,6 +100,8 @@ export default chapter({
         "topological-mass-cat-transient-proof",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
+        "pentagon-pachner-moebius",
+        "tetrahedral-net-symmetry",
         "categorical-mass-markov",
         "kz-connection-sl2",
         "categorical-mass-markov-proof",
