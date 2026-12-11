@@ -81,3 +81,66 @@ for π. The mass functional is the convention-D Markov (Jones) trace
 Verdict: scope-(a). On the clasp words, neither the canonical trace nor its energy
 gives `[3][4]`, so the row stays Selected. A different K/π word, or a mass
 functional that is not a trace, is not excluded.
+
+## 4. K and π on the γγ word (standing pick, card `cmsg_01CLiYvjTLE97k3bqmy2GDQMArdSHz4rEK1GSTqLQr6kRr`)
+
+`QOU.EightfoldWay.MesonGammaGammaRatioEquivalence`, sorry-free (lean-verify exit 0).
+
+The γγ-selected meson is the Hopf word `σ₀^{±2}`, and K and π are the **same word**
+(`Composites.kaon_pion_same_word`). Any functional of the word alone therefore gives
+the ratio 1, so the ratio has to come from the strand weights.
+
+Using the convention-D pair mass, `S_{us} = r·S_{ud}` holds iff
+`μ_s = r·μ_d + (r−1)·μ_u·z_D/(z_D − h)` (`pair_ratio_iff`). At q = 1 this becomes
+`μ_s = r·μ_d + (r−1)·μ_u`. In the isospin limit it becomes `μ_s/μ_d = 2r − 1`,
+which is the same shape as the GMOR equivalence.
+
+Verdict: on the γγ word the strands route collapses into the quark-scale route.
+`[3][4]` follows only from an independent `μ_s`, and the quark scales are open
+inputs. This is scope (a), so the row stays Selected.
+
+## 5. The corpus generation-word reading of μ_s/μ_d (2026-12-11)
+
+Section 4 reduced every γγ and GMOR route to the single condition μ_s/μ_d = 2[3][4] − 1. The corpus reading of a quark (`QuarkWordMassDeterminant.lean`) splits the quark mass into a word part m_k, inherited from the lepton link T(2,2k), and a weight part on the Cartan line K = q^{2T₃}. Since s and d sit on the same weight line, the reading gives μ_s/μ_d = m_2/m_1, up to a jet weight ℏ_q^j with ℏ_q = (q − 1)/q.
+
+`StrangeDownRatioFromGenerationWords.lean` closes this reading. The two-strand ring mass of σ₁ⁿ is [3]q⁻ⁿ + (−1)ⁿq^{−3n}, which at q = 1 equals 3 + (−1)ⁿ, that is 2 or 4. Any ratio of two such masses is therefore 1/2, 1 or 2 at q = 1, whereas 2[3][4] − 1 is 23 there. Clearing denominators, `no_ring_ratio_eq_target` shows that no ratio of ring masses times a power of q equals the target, and `no_ring_ratio_jet_up` and `no_ring_ratio_jet_down` show that a net jet weight (q − 1)^{j+1} on either side cannot repair it, since it vanishes at q = 1 while both sides of the comparison do not. The proofs evaluate at q = 1 only; no measured value enters.
+
+Scope (a): within the corpus quark reading, the strange-to-down ratio that would derive m_K²/m_π² = [3][4] is not produced. The row stays **Selected**. What remains open is a quark word part that does not descend from T(2,2k), or a mass functional other than the trace (a change to def:mass-identity, which needs the owner's own decision).
+
+## 6. Any single braid word (2026-12-11)
+
+Carl chose to look for a quark word part that does not descend from T(2,2k). `StrangeDownRatioAnyWord.lean` settles the single-word case for every word at once. By `CategoricalMassAtOne.mass_at_one`, the trace mass of `def:mass-identity` evaluates at q = 1 to 2^c, where c counts the closure components, whatever the word and the number of strands. Two word masses therefore stand in ratio 2^(c − c′) at q = 1, and the target 2[3][4] − 1 is 23 there. Since 23 is prime and divides no 2^a·3^b, the conclusion survives a colour factor 3 per component as well (`colour_counts_ne_target`). Weights q^k equal 1 at q = 1 and jet weights (q − 1)^(j+1) vanish, so neither changes this (`jet_up_ne_target`, `jet_down_ne_target`).
+
+Scope (a): no single word under the trace mass gives μ_s/μ_d = 2[3][4] − 1, so m_K²/m_π² = [3][4] is not derived on this route and the row stays **Selected**. Two openings remain. A quark may be a linear combination of words, as the photon 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ is; integer combinations of 2^c values can reach 23 at q = 1, so this route is not closed by the argument above. The other is a mass functional other than the trace, which changes `def:mass-identity` and needs the owner's decision.
+
+## 7. Quark as a sum of words (2026-12-11)
+
+Carl chose the sum-of-words route. To keep it from becoming a fit, the rule was preregistered and pushed before evaluation (`computations/eightfold_way/PREREGISTRATION_strange_down_sum_of_words.md`, commit b9ec27fe5a9). Rule R1 assigns a word g₁⋯g_L the subword sum ∏(1 + gᵢ) with unit coefficients, which is the photon's pattern with every field set to 1. The mass is the trace mass extended linearly, and the words are the corpus generation words σ₁² for d and σ₁⁴ for s.
+
+`StrangeDownRatioSumOfWords.lean` evaluates this at q = 1. Even powers of σ₁ have mass 4 there and odd powers have mass 2. Multiplying by 1 + σ₁ mixes the even and odd parts evenly, so (1 + σ₁)^L has mass 3·2^L for L ≥ 1 (`subwordMassAtOne_eq`). That gives m_d = 12 and m_s = 48, a ratio of 4 against the target 23 (`strange_down_subword_ratio`). More generally the prime 23 divides no 3·2^L and does not divide 4, so no two such sums stand in ratio 23 (`subwordMass_ratio_ne_target`).
+
+Scope (a): the preregistered rule does not derive μ_s/μ_d = 2[3][4] − 1, and the row stays **Selected**. A sum with free coefficients can reach any value, so it would be a fit and is excluded. A sum over other words would need its own structural reason, fixed in advance.
+
+## 8. The sl₃ channel reading on main, tested against quark–antiquark content (2026-12-11)
+
+Main now carries `QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel`. Among the isotypes V_n ⊗ W_(a,b) of U_q(sl₂) × U_q(sl₃) with 2 ≤ n and 2 ≤ a + b, its theorem `minimal_nonsinglet_rankTwo_splitBundle_channel_unique` finds a unique one of least weighted degree, V₂ ⊗ W_(0,2), whose quantum dimension is [3]_q[4]_q. The premise class `StrangePseudoscalarFusionChannelClass`, which has no instance, then identifies m_K²/m_π² with that dimension. Main also has `StrangeFusionPairSelectionAndDashenShift`, which characterizes (3,4) as the only sl₂ pair whose Clebsch–Gordan range runs from [2] to [6]. Both results are characterizations under named premises, so neither is a derivation.
+
+`MesonQQbarChannelNotThreeFour.lean` tests the sl₃ reading against the content of a meson. W_(0,2) = Sym²_q W₃* is a channel of two antiquarks. A quark–antiquark state lies in W₃ ⊗ W₃* = W_(1,1) ⊕ W_(0,0), whose quantum dimensions are [2]_q[4]_q and 1. No spin factor fixes this. The identity [n]_q = [3]_q[4]_q fails for every n: at q = 1 it forces n = 12, and at t = 3 it then reads 46368 = 168. The identity [n]_q[2]_q[4]_q = [3]_q[4]_q fails because at q = 1 it reads 8n = 12. So the [3][4] channel is not a quark–antiquark channel. The sl₃ route needs either content that a meson does not carry or a further premise.
+
+## 9. Status recorded as a formal selection (owner tap 2026-12-11 14:37Z)
+
+m_K²/m_π² = [3]_q[4]_q is a **selection**. Sections 1–8 show that every route available without changing a core definition reduces to an independent input or fails. Those routes are fusion, Jones trace, the γγ word, GMOR, the generation words, any single word, the preregistered subword sum and the sl₃ channel reading. All of them reduce to μ_s/μ_d = 2[3][4] − 1, which is 23 at q = 1. The one route not yet tried, a mass functional other than the trace, would change `def:mass-identity`. Bean qou-mk34 stays open.
+
+## 10. The [2] to [6] range, derived from the strand words (2026-12-11)
+
+Carl chose to derive the range. `StrangeFusionPairSelectionAndDashenShift` on main rests (3,4) on three named premises. S1 says the bottom Clebsch–Gordan channel is the fundamental [2]. S2 says the top channel is the pion crossing count [6]. S3 says the pair is the half-sums of the clasp words π = (3,3) and K = (3,5).
+
+`KaonChannelRangeFromStrands.lean` proves that S1 and S2 are a single condition. Take clasp words with a common first exponent n₁ and half-sums h_π ≤ h_K. Then the following are equivalent (`range_conditions_equiv`):
+
+- the bottom channel is [2];
+- the top channel is the pion's crossing count n₁ + n_π;
+- n_K = n_π + 2.
+
+The corpus words satisfy this, so S3 implies S1 and S2. The range [2] to [6] is therefore derived from the strand definitions (`kaon_pion_range`).
+
+The step from fusion to mass is not derived. Read m_X²/m_π² as the fused dimension [h_π][h_X]. Applied to the pion itself, this gives [3]² rather than 1, which is 9 at q = 1. The predecessor reading has the same defect and gives [2][3], which is 6 at q = 1. Normalising the first reading by its pion value gives [4]/[3], and that is not [3][4]: cleared at q = 1 it reads 4 = 36. So the value [3][4] needs a fusion-to-mass rule that is not normalised at the pion, and that rule is now the whole of the selection. The row stays **Selected**.
