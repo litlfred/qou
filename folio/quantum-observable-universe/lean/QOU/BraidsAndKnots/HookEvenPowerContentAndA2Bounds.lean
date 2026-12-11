@@ -210,7 +210,7 @@ private lemma cells_filter_col_eq_map (ν : YoungDiagram) (c : ℕ) :
     exact ⟨hi, rfl⟩
 
 private lemma ico_eq_map_add (a b : ℕ) :
-    Finset.Ico a b = (Finset.range (b - a)).map ⟨fun t => a + t, fun x y h => by dsimp at h; omega⟩ := by
+    Finset.Ico a b = (Finset.range (b - a)).map ⟨fun t => a + t, add_right_injective a⟩ := by
   ext x
   simp only [Finset.mem_Ico, Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk]
   constructor
@@ -497,7 +497,6 @@ theorem two_mul_sum_hookEvenPow_eq_content_kernel {m : ℕ} (hm : 1 ≤ m) (ν :
       (∑ x ∈ (addCell μ s hs).cells, (cellContent x) ^ (2 * m)) =
         (cellContent s) ^ (2 * m) + ∑ x ∈ μ.cells, (cellContent x) ^ (2 * m) := by
     rw [hcells, Finset.sum_insert hs_not]
-  dsimp only at ih ⊢
   rw [hstep_hook, hdbl, hcsum, evenPowSecondDiff_zero hm]
   linarith
 

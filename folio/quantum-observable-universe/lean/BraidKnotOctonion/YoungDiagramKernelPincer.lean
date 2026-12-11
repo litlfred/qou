@@ -689,7 +689,7 @@ theorem sorted_hookShape (a c : ℕ) (ha : 1 ≤ a) :
   rw [List.pairwise_cons]
   refine ⟨fun b hb => le_trans (le_of_eq (List.eq_of_mem_replicate hb)) ha, ?_⟩
   induction c with
-  | zero => exact List.pairwise_nil
+  | zero => exact List.Pairwise.nil
   | succ c ih =>
       rw [List.replicate_succ, List.pairwise_cons]
       exact ⟨fun b hb => le_of_eq (List.eq_of_mem_replicate hb), ih⟩

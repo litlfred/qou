@@ -43,7 +43,7 @@ def coprod3 (a : A) : T3 k A :=
 
 /-- `(id ⊗ Δ) Δ (a)`, re-associated to the left. -/
 def coprod3' (a : A) : T3 k A :=
-  (Algebra.TensorProduct.assoc k k A A A).symm (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.Δ a))
+  (Algebra.TensorProduct.assoc k k k A A A).symm (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.Δ a))
 
 end CasimirData
 

@@ -174,7 +174,7 @@ def counit : Uq q c →ₐ[R] R :=
 @[simp] theorem counit_Kinv : counit q c (Kinv q c) = 1 := by simp [counit]
 
 theorem comul_coassoc :
-    (Algebra.TensorProduct.assoc R R (Uq q c) (Uq q c) (Uq q c)).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R (Uq q c) (Uq q c) (Uq q c)).toAlgHom.comp
       ((Algebra.TensorProduct.map (comul q c) (.id R _)).comp (comul q c))
       = (Algebra.TensorProduct.map (.id R _) (comul q c)).comp (comul q c) := by
   apply hom_ext <;>

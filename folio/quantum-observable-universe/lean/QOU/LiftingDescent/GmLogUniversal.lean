@@ -68,7 +68,7 @@ theorem deltaOne_conv_delta (a : ℕ) :
   rw [mul_comm, mul_add, mul_one, map_add, PowerSeries.coeff_derivative]
   rcases a with _ | m
   · simp
-  · rw [mul_comm (PowerSeries.derivative R f) PowerSeries.X, PowerSeries.coeff_succ_X_mul,
+  · rw [mul_comm (PowerSeries.derivative f) PowerSeries.X, PowerSeries.coeff_succ_X_mul,
       PowerSeries.coeff_derivative]
     push_cast; ring
 

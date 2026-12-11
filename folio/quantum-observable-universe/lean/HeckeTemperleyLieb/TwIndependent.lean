@@ -122,15 +122,15 @@ theorem orbitMap_TwOf (ω : List (Fin n)) (h : (permCoxeterSystem n).IsReduced �
 /-- A choice of reduced word for each permutation.  Which one is chosen does not
     matter below — that is the point. -/
 noncomputable def reducedWord (w : Equiv.Perm (Fin (n + 1))) : List (Fin n) :=
-  ((permCoxeterSystem n).exists_reduced_word' w).choose
+  ((permCoxeterSystem n).exists_isReduced w).choose
 
 theorem reducedWord_isReduced (w : Equiv.Perm (Fin (n + 1))) :
     (permCoxeterSystem n).IsReduced (reducedWord n w) :=
-  ((permCoxeterSystem n).exists_reduced_word' w).choose_spec.1
+  ((permCoxeterSystem n).exists_isReduced w).choose_spec.1
 
 theorem wordProd_reducedWord (w : Equiv.Perm (Fin (n + 1))) :
     (permCoxeterSystem n).wordProd (reducedWord n w) = w :=
-  (((permCoxeterSystem n).exists_reduced_word' w).choose_spec.2).symm
+  (((permCoxeterSystem n).exists_isReduced w).choose_spec.2).symm
 
 /-- `T_w ∈ H_n(q)`, built from the chosen reduced word. -/
 noncomputable def Tw (w : Equiv.Perm (Fin (n + 1))) : QOU.Hecke.IwahoriHecke K q n :=

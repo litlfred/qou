@@ -111,7 +111,7 @@ theorem hasDerivAt_clausen {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
   have hmeas : StronglyMeasurableAtFilter
       (fun t => -Real.log (2 * Real.sin (t / 2))) (𝓝 θ) volume :=
     (ContinuousAt.stronglyMeasurableAtFilter (μ := volume) isOpen_Ioo hcontOn) θ ⟨h0, h2⟩
-  simpa only [clausen] using integral_hasDerivAt_right hint hmeas hg
+  exact integral_hasDerivAt_right hint hmeas hg
 
 /-- **`Cl_2` is continuous (Route-B support brick, sorry-free).** Weierstrass
     M-test: each term `θ ↦ sin((k+1)θ)/(k+1)²` is continuous and bounded by the
@@ -129,7 +129,7 @@ theorem continuous_Cl_2 : Continuous ClausenFunctionMathlibFiller.Cl_2 := by
       rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
       gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩)
-  simpa only [ClausenFunctionMathlibFiller.Cl_2] using hcont
+  exact hcont
 
 /-- **Abel-regularisation of `Cl_2` (assembly brick, sorry-free).** As `x → 1⁻`,
     `∑ₙ (sin(nθ)/n²) xⁿ → Cl_2 θ` — Abel's limit theorem
@@ -149,7 +149,7 @@ theorem tendsto_Cl_2_reg (θ : ℝ) :
     · gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩
   have hCl : ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2 = ClausenFunctionMathlibFiller.Cl_2 θ := by
-    rw [tsum_eq_zero_add hsum, ClausenFunctionMathlibFiller.Cl_2]
+    rw [hsum.tsum_eq_zero_add, ClausenFunctionMathlibFiller.Cl_2]
     simp
   rw [← hCl]
   exact Real.tendsto_tsum_powerSeries_nhdsWithin_lt hsum.hasSum.tendsto_sum_nat
@@ -1288,7 +1288,7 @@ theorem abs_deviation_le {N k : ℕ} (hN : 4 ≤ N) (hk : 1 ≤ k) (hkN : k ≤ 
     have hstep := abs_deviation_succ (N := N) (k := m₀)
       (by omega : 1 ≤ m₀) (by omega : m₀ + 1 ≤ N - 1) hdev_m₀
     linarith [hstep]
-  rcases le_or_lt (k + 1) m₀ with hA | hA
+  rcases le_or_gt (k + 1) m₀ with hA | hA
   · -- rising range: E5c-1 directly
     have hhalf : ((k : ℝ) + 1) * (π / N) ≤ π / 2 := by
       have h := hhalf_of (k + 1) (by omega)

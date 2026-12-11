@@ -64,7 +64,7 @@ theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Pairwise (�
 /-- The single-column partition `List.replicate n 1` is weakly decreasing. -/
 theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Pairwise (· ≥ ·) := by
   cases n with
-  | zero => exact List.pairwise_nil
+  | zero => exact List.Pairwise.nil
   | succ m => exact sorted_hookShape 1 m (Nat.le_refl 1)
 
 /-- A two-corner partition `a :: 2 :: List.replicate c 1` with `2 ≤ a` is weakly decreasing. -/

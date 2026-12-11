@@ -42,7 +42,7 @@ local notation "q3" => Algebra.TensorProduct.map q (Algebra.TensorProduct.map q 
 
 include hΔ in
 theorem transfer_assoc_aux (y : B ⊗[R] B) :
-    Algebra.TensorProduct.assoc R R U U U
+    Algebra.TensorProduct.assoc R R R U U U
         (Algebra.TensorProduct.map Δ (AlgHom.id R U) (q2 y)) =
       q3 (TensorProduct.assoc R B B B (LinearMap.rTensor B Coalgebra.comul y)) := by
   induction y using TensorProduct.induction_on with
@@ -67,7 +67,7 @@ theorem transfer_lassoc_aux (y : B ⊗[R] B) :
 
 include hΔ in
 theorem transfer_coassoc (b : B) :
-    Algebra.TensorProduct.assoc R R U U U
+    Algebra.TensorProduct.assoc R R R U U U
         (Algebra.TensorProduct.map Δ (AlgHom.id R U) (Δ (q b))) =
       Algebra.TensorProduct.map (AlgHom.id R U) Δ (Δ (q b)) := by
   rw [hΔ, transfer_assoc_aux q Δ hΔ, transfer_lassoc_aux q Δ hΔ, Coalgebra.coassoc_apply]
@@ -142,7 +142,7 @@ theorem splay_algHom_ext {B : Type*} [Semiring B] [Algebra R B]
   rw [hf, hg]
 
 theorem splay_coassoc :
-    (Algebra.TensorProduct.assoc R R _ _ _).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R _ _ _).toAlgHom.comp
         ((Algebra.TensorProduct.map (splayComul R A) (.id R _)).comp (splayComul R A)) =
       (Algebra.TensorProduct.map (.id R _) (splayComul R A)).comp (splayComul R A) := by
   refine splay_algHom_ext R A fun i a => ?_

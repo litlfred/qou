@@ -248,7 +248,7 @@ section DividedPowerHeatKernel
 series `hI.exp α = Σ_{m ≥ 0} γ_m(α) X^m` (replacing `c_m = α^m / m!`) solves `F' = α · F`. -/
 theorem dp_heatKernel_exp_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {α : A} (hα : α ∈ I) :
-    PowerSeries.derivative A (hI.exp α) = PowerSeries.C α * hI.exp α :=
+    PowerSeries.derivative (hI.exp α) = PowerSeries.C α * hI.exp α :=
   DividedPowers.derivative_exp hI hα
 
 /-- **`2`-Cleared `[CommRing A]` Quadratic Habiro Jet Remainder (`dp_heatKernel_quadratic_jet_remainder`):**

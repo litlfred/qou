@@ -80,7 +80,7 @@ theorem action4_face2 (y : T3 k A) :
     | zero => simp
     | tmul a b =>
       change TensorProduct.map (TensorProduct.assoc k W.V X.V Y.V).toLinearMap LinearMap.id ∘ₗ
-          TensorProduct.map (action3 W X Y ((Algebra.TensorProduct.assoc k k A A A).symm
+          TensorProduct.map (action3 W X Y ((Algebra.TensorProduct.assoc k k k A A A).symm
             (a ⊗ₜ[k] D.Δ b))) (Z.ρ c) =
         TensorProduct.map (action3' W X Y (a ⊗ₜ[k] D.Δ b)) (Z.ρ c) ∘ₗ
           TensorProduct.map (TensorProduct.assoc k W.V X.V Y.V).toLinearMap LinearMap.id
@@ -94,7 +94,7 @@ theorem action4_face2 (y : T3 k A) :
 
 theorem assoc_action4 (x : T4 k A) :
     (TensorProduct.assoc k (W.V ⊗[k] X.V) Y.V Z.V).toLinearMap ∘ₗ action4 W X Y Z x =
-      action22 W X Y Z (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A x) ∘ₗ
+      action22 W X Y Z (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A x) ∘ₗ
         (TensorProduct.assoc k (W.V ⊗[k] X.V) Y.V Z.V).toLinearMap := by
   induction x using TensorProduct.induction_on with
   | zero => simp
@@ -124,8 +124,8 @@ theorem action4_face3 (y : T3 k A) :
       action3 W X (tensorObj Y Z) y ∘ₗ
         (TensorProduct.assoc k (W.V ⊗[k] X.V) Y.V Z.V).toLinearMap := by
   rw [assoc_action4, action3_tensor_right]
-  change action22 W X Y Z (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A
-    ((Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm _)) ∘ₗ _ = _
+  change action22 W X Y Z (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A
+    ((Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm _)) ∘ₗ _ = _
   rw [AlgEquiv.apply_symm_apply]
   rfl
 

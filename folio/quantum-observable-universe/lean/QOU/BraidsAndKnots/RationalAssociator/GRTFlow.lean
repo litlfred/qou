@@ -214,9 +214,9 @@ def evq (x : ℚ) : R[X] →+* R :=
 theorem mul_algebraMap_eq_smul (r : ℚ) (a : R) : a * algebraMap ℚ R r = r • a := by
   rw [Algebra.smul_def, Algebra.commutes]
 
-@[simp] theorem evq_C (x : ℚ) (a : R) : evq x (C a) = a := by simp [evq]
+@[simp] theorem evq_C (x : ℚ) (a : R) : evq x (C a) = a := eval₂_C _ _
 
-@[simp] theorem evq_X (x : ℚ) : evq x (X : R[X]) = algebraMap ℚ R x := by simp [evq]
+@[simp] theorem evq_X (x : ℚ) : evq x (X : R[X]) = algebraMap ℚ R x := eval₂_X _ _
 
 theorem evq_eq_sum (x : ℚ) (p : R[X]) :
     evq x p = ∑ j ∈ Finset.range (p.natDegree + 1), x ^ j • p.coeff j := by

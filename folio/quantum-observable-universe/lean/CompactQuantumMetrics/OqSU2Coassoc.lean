@@ -37,7 +37,7 @@ local notation "A" => OqSU2 R q
 
 /-- **Coassociativity** of the matrix coproduct, as algebra maps `A → A ⊗ (A ⊗ A)`. -/
 theorem coprod_coassoc :
-    (Algebra.TensorProduct.assoc R R A A A).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R A A A).toAlgHom.comp
         ((Algebra.TensorProduct.map (coprod q) (AlgHom.id R A)).comp (coprod q)) =
       (Algebra.TensorProduct.map (AlgHom.id R A) (coprod q)).comp (coprod q) := by
   refine algHom_ext (B := A ⊗[R] (A ⊗[R] A)) (q := q) ?_ ?_ ?_ ?_ <;>
@@ -52,7 +52,7 @@ theorem coprod_coassoc_apply (x : A) :
       (coprod q).toLinearMap.lTensor A (coprod q x) := by
   have h := AlgHom.congr_fun (coprod_coassoc q) x
   simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
-  have e1 : ∀ t : A ⊗[R] A, (Algebra.TensorProduct.assoc R R A A A)
+  have e1 : ∀ t : A ⊗[R] A, (Algebra.TensorProduct.assoc R R R A A A)
       (Algebra.TensorProduct.map (coprod q) (AlgHom.id R A) t) =
       TensorProduct.assoc R A A A ((coprod q).toLinearMap.rTensor A t) := by
     intro t

@@ -1215,8 +1215,8 @@ Over **every** `[CommRing A]` with `hI : DividedPowers I` and `t ∈ I`:
    with **zero factorial denominators** (`1/6 .. 1/40320` absorbed into `γ_K(t)`). -/
 theorem zGPMT_dpSeries_ode_and_screened_through_eight {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {t : A} (ht : t ∈ I) (μ : ℕ → A) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t) =
-        PowerSeries.derivative A (DividedPowers.dpSeries hI (mGPMTScreenedSeq μ) t) *
+    PowerSeries.derivative (DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t) =
+        PowerSeries.derivative (DividedPowers.dpSeries hI (mGPMTScreenedSeq μ) t) *
           DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t ∧
       zGPMTScreenedSeq μ 0 = 1 ∧
       zGPMTScreenedSeq μ 1 = 0 ∧

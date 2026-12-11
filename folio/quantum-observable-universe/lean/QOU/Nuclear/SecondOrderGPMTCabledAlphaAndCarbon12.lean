@@ -593,8 +593,8 @@ the Mayer–Ursell cluster series `F_Z = dpSeries hI (ursellClusterSeq μ) a` an
 to arbitrary `[CommRing A]` with zero factorial division. -/
 theorem ursellClusterSeq_moment_cumulant_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {a : A} (ha : a ∈ I) (μ : ℕ → A) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
-      PowerSeries.derivative A (DividedPowers.dpSeries hI μ a) *
+    PowerSeries.derivative (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
+      PowerSeries.derivative (DividedPowers.dpSeries hI μ a) *
         DividedPowers.dpSeries hI (ursellClusterSeq μ) a :=
   DividedPowers.moment_cumulant_ode hI ha (ursellClusterSeq μ) μ (ursellClusterSeq_eq_binConv μ)
 

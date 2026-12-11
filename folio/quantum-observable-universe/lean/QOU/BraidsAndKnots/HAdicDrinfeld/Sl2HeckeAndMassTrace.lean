@@ -625,7 +625,7 @@ noncomputable def sl2CounitData (k : Type*) [CommRing k] [Algebra ℚ k] :
     dsimp only [sl2CasimirData]
     simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] using
       usl2_algHom_ext_apply
-        ((Algebra.TensorProduct.assoc k k (Usl2 k) (Usl2 k) (Usl2 k)).symm.toAlgHom.comp
+        ((Algebra.TensorProduct.assoc k k k (Usl2 k) (Usl2 k) (Usl2 k)).symm.toAlgHom.comp
           ((Algebra.TensorProduct.map (AlgHom.id k (Usl2 k)) (sl2Comul k)).comp (sl2Comul k)))
         ((Algebra.TensorProduct.map (sl2Comul k) (AlgHom.id k (Usl2 k))).comp (sl2Comul k))
         (by simp [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, sl2Comul_E,

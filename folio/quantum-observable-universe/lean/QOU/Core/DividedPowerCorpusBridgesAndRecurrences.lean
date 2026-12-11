@@ -52,16 +52,16 @@ theorem divided_power_corpus_bridges_and_recurrences {A : Type*} [CommRing A] {I
         L5num (1 : A) = 0) ∧
       (qGaussianClassicalDPExponent hI a =
           PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 ∧
-        PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) =
+        PowerSeries.derivative (qGaussianClassicalDPExponent hI a) =
           PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X ∧
         PowerSeries.derivative A
             (DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a) =
-          PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) *
+          PowerSeries.derivative (qGaussianClassicalDPExponent hI a) *
             DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a)) ∧
     -- Item 2: Mayer–Ursell cluster cumulants
     (∀ μ : ℕ → A,
-      PowerSeries.derivative A (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
-          PowerSeries.derivative A (DividedPowers.dpSeries hI μ a) *
+      PowerSeries.derivative (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
+          PowerSeries.derivative (DividedPowers.dpSeries hI μ a) *
             DividedPowers.dpSeries hI (ursellClusterSeq μ) a ∧
         (μ 1 = 0 → μ 2 = 0 →
           ursellClusterSeq μ 1 = 0 ∧ ursellClusterSeq μ 2 = 0 ∧
@@ -72,8 +72,8 @@ theorem divided_power_corpus_bridges_and_recurrences {A : Type*} [CommRing A] {I
             ursellClusterSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2)) ∧
     -- Item 3: torsion-unit saddle cumulants and localisation
     ((∀ κ : ℕ → A,
-        PowerSeries.derivative A (DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) a) =
-          PowerSeries.derivative A (DividedPowers.dpSeries hI κ a) *
+        PowerSeries.derivative (DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) a) =
+          PowerSeries.derivative (DividedPowers.dpSeries hI κ a) *
             DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) a) ∧
       (∀ n : ℕ,
         garoufalidisMomentSeq
@@ -83,7 +83,7 @@ theorem divided_power_corpus_bridges_and_recurrences {A : Type*} [CommRing A] {I
         (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), (garoufalidisExpCoeff n).den ∣ 1925) ∧
         Nat.Coprime 1925 6)) ∧
     -- Item 4: cleared Habiro heat-kernel jets
-    (PowerSeries.derivative A (hI.exp a) = PowerSeries.C a * hI.exp a ∧
+    (PowerSeries.derivative (hI.exp a) = PowerSeries.C a * hI.exp a ∧
       (∀ q α : A,
         (2 * qPoch q 0 + 2 * α * qPoch q 1 + hI.dpow 2 α * qPoch q 2) -
             2 * (1 + α * (1 - q) + hI.dpow 2 α * (1 - q) ^ 2) =

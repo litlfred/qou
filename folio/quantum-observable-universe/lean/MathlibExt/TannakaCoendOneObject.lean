@@ -250,7 +250,7 @@ def coendCounit : Coend D →ₐ[R] R :=
   simp [coendCounit]
 
 theorem coendComul_coassoc :
-    (Algebra.TensorProduct.assoc R R (Coend D) (Coend D) (Coend D)).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R (Coend D) (Coend D) (Coend D)).toAlgHom.comp
       ((Algebra.TensorProduct.map (coendComul D) (.id R _)).comp (coendComul D))
       = (Algebra.TensorProduct.map (.id R _) (coendComul D)).comp (coendComul D) := by
   apply point_ext

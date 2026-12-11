@@ -55,11 +55,11 @@ theorem realizeRev_t (N : ℕ) (c : k) (hc : c ^ N = 0) (i : Fin 6) :
   exact (Algebra.smul_def (A := T3 k A) c (D.t3rev i)).symm
 
 theorem mapRight_eval (E : FreeAlgebra ℚ (Fin 2)) (x : A ⊗[k] A) :
-    (Algebra.TensorProduct.assoc k k A A A).symm
+    (Algebra.TensorProduct.assoc k k k A A A).symm
         (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (eval x 0 E)) =
-      eval ((Algebra.TensorProduct.assoc k k A A A).symm
+      eval ((Algebra.TensorProduct.assoc k k k A A A).symm
         (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ x)) 0 E := by
-  simpa using map_eval (((Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+  simpa using map_eval (((Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
     (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ)).restrictScalars ℚ) x 0 E
 
 variable {N : ℕ} (E : FreeAlgebra ℚ (Fin 2)) (c : k)
@@ -71,7 +71,7 @@ exponential `E`, then
 theorem hexagon2 (hc : c ^ N = 0) {Φ : FreeAlgebra ℚ (Fin 2)}
     (hhex : Hexagon Φ E (RationalAssociator.t N 0) (RationalAssociator.t N 1)
       (RationalAssociator.t N 3)) :
-    (Algebra.TensorProduct.assoc k k A A A).symm
+    (Algebra.TensorProduct.assoc k k k A A A).symm
         (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.rMatrix E c)) =
       eval (c • leg13 D.t) (c • leg23 D.t) Φ * leg13 (D.rMatrix E c) *
         eval (c • leg12 D.t) (c • leg13 D.t) Φ * leg12 (D.rMatrix E c) *

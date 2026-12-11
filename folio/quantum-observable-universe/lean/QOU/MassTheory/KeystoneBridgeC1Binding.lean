@@ -209,8 +209,8 @@ theorem keystone_bridge_involution_ode {A : Type*} [CommRing A] {I : Ideal A}
     rw [involution_eq_involutionNumber]
   rw [hseq]
   set F := DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a
-  have hcmul : PowerSeries.derivative A (PowerSeries.C me * F) =
-      PowerSeries.C me * PowerSeries.derivative A F := by
+  have hcmul : PowerSeries.derivative (PowerSeries.C me * F) =
+      PowerSeries.C me * PowerSeries.derivative F := by
     ext k
     simp [PowerSeries.coeff_derivative, PowerSeries.coeff_C_mul]
   rw [hcmul, DividedPowers.involution_ode hI ha]

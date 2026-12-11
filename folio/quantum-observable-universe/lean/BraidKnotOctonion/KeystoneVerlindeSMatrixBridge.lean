@@ -210,7 +210,7 @@ zero `Real.sqrt`). -/
 noncomputable example : BWVacuumRowIsHecke (3 / 2) {[]} where
   hq := by norm_num
   hsorted := fun l hl => by
-    rw [Finset.mem_singleton] at hl; subst hl; exact List.pairwise_nil
+    rw [Finset.mem_singleton] at hl; subst hl; exact List.Pairwise.nil
   hconj := fun l hl => by
     rw [Finset.mem_singleton] at hl; subst hl
     change [] ∈ ({[]} : Finset (List ℕ))

@@ -135,7 +135,7 @@ theorem theta_single_row_sq (q : R) (n : ℕ) :
 root's full twist.  Uses the transpose law `c(λ') = −c(λ)`. -/
 theorem theta_single_col_sq (q : R) (n : ℕ) :
     (theta q (conj [n])) ^ 2 = (q ^ fullTwistLength n)⁻¹ := by
-  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := List.pairwise_singleton _
+  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := List.pairwise_singleton _ _
   have hcs : contentSum (conj [n]) = - contentSum [n] := contentSum_conj [n] hs
   unfold theta
   rw [hcs, ← zpow_natCast (q ^ (-contentSum [n])) 2, ← zpow_mul, neg_mul,

@@ -122,7 +122,7 @@ theorem getD_addCell_ne (l : List ℕ) {i j : ℕ} (hj : j ≤ l.length) (hij : 
 `addCell` case analysis produces, so this is the bridge back to `List.Pairwise`. -/
 theorem sorted_of_getD_step : ∀ (l : List ℕ), (∀ m, l.getD (m + 1) 0 ≤ l.getD m 0) →
     l.Pairwise (· ≥ ·)
-  | [], _ => List.pairwise_nil
+  | [], _ => List.Pairwise.nil
   | a :: t, h => by
       have ht : t.Pairwise (· ≥ ·) :=
         sorted_of_getD_step t (fun m => by have := h (m + 1); simpa using this)
@@ -254,7 +254,7 @@ theorem shapeCornersAlong_of_addable {l : List ℕ} {is : List ℕ}
   (shapeCornersAlong_addCellSteps is l hy haa).1
 
 /-- **The empty shape is a Young shape** — the starting point for a whole run. -/
-@[simp] theorem youngShape_nil : YoungShape [] := ⟨List.pairwise_nil, by simp⟩
+@[simp] theorem youngShape_nil : YoungShape [] := ⟨List.Pairwise.nil, by simp⟩
 
 /-- **Both of brick 18's hypotheses, from an addable sequence out of the empty shape.** This is the
 form the recording tableau will supply: a standard `Q` is an addable sequence, and the shape it
@@ -319,7 +319,7 @@ theorem isAddable_newRowIndex {T : List (List ℕ)} (hc : ColStrict T) (x : ℕ)
   · refine Or.inr ?_
     -- the inserted tableau is column-strict, so its shape is weakly decreasing
     have hsorted : (tableauShape (insert T x)).Pairwise (· ≥ ·) :=
-      tableauShape_sorted (insert_colStrict hc x)
+      (tableauShape_sorted (insert_colStrict hc x)).pairwise
     rw [tableauShape_insert] at hsorted
     have hstep := getD_succ_le_of_sorted _ hsorted (newRowIndex T x - 1)
     have hidx : newRowIndex T x - 1 + 1 = newRowIndex T x := by omega

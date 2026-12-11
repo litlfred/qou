@@ -46,7 +46,7 @@ namespace CasimirData
 /-- The cyclic leg permutation `(a ⊗ b) ⊗ c ↦ (b ⊗ c) ⊗ a`. -/
 def cycl : T3 k A →ₐ[k] T3 k A :=
   (Algebra.TensorProduct.comm k A (A ⊗[k] A)).toAlgHom.comp
-    (Algebra.TensorProduct.assoc k k A A A).toAlgHom
+    (Algebra.TensorProduct.assoc k k k A A A).toAlgHom
 
 theorem cycl_tmul (a b c : A) : cycl ((a ⊗ₜ[k] b) ⊗ₜ[k] c) = (b ⊗ₜ[k] c) ⊗ₜ[k] a := by
   simp [cycl]
@@ -95,7 +95,7 @@ theorem map_eval_k (f : T3 k A →ₐ[k] T3 k A) (a b : T3 k A) (Φ : FreeAlgebr
 theorem hexagon_forward_alg {Φ : FreeAlgebra ℚ (Fin 2)} (hΦ : Inv512 (Fil N 1) Φ)
     (hhex : Hexagon Φ E (RationalAssociator.t N 0) (RationalAssociator.t N 1)
       (RationalAssociator.t N 3)) :
-    D.assoc3 c hc Φ * cycl ((Algebra.TensorProduct.assoc k k A A A).symm
+    D.assoc3 c hc Φ * cycl ((Algebra.TensorProduct.assoc k k k A A A).symm
         (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.rMatrix E c)) * D.assoc3 c hc Φ) =
       cycl (tau12 (leg23 (D.rMatrix E c) * D.assoc3 c hc Φ * leg12 (D.rMatrix E c))) := by
   have hi := D.inv_mul_assoc3 c hc hΦ
@@ -129,9 +129,9 @@ theorem tau12_tau12 (x : T3 k A) : tau12 (tau12 x) = x := by
 
 /-- The swap of the last two legs, `(a ⊗ b) ⊗ c ↦ (a ⊗ c) ⊗ b`. -/
 def tau23 : T3 k A →ₐ[k] T3 k A :=
-  (Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+  (Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
     ((Algebra.TensorProduct.map (AlgHom.id k A) (Algebra.TensorProduct.comm k A A).toAlgHom).comp
-      (Algebra.TensorProduct.assoc k k A A A).toAlgHom)
+      (Algebra.TensorProduct.assoc k k k A A A).toAlgHom)
 
 theorem tau23_tmul (a b c : A) : tau23 ((a ⊗ₜ[k] b) ⊗ₜ[k] c) = (a ⊗ₜ[k] c) ⊗ₜ[k] b := by
   simp [tau23]
@@ -381,7 +381,7 @@ theorem hexagon_forward (hΦ : Inv512 (Fil N 1) Φ)
   have h1 : ∀ u : (X.V ⊗[k] Y.V) ⊗[k] Z.V,
       pairAction X (tensorObj Y Z) (D.rMatrix E c) (TensorProduct.assoc k X.V Y.V Z.V u) =
         TensorProduct.assoc k X.V Y.V Z.V (action3 X Y Z
-          ((Algebra.TensorProduct.assoc k k A A A).symm
+          ((Algebra.TensorProduct.assoc k k k A A A).symm
             (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.rMatrix E c))) u) := by
     intro u
     rw [pairAction_tensor_right, hA, AlgEquiv.apply_symm_apply]; rfl

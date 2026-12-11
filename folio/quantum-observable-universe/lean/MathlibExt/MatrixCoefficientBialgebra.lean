@@ -77,7 +77,7 @@ omit [Fintype n] in
 
 omit [DecidableEq n] in
 theorem matComul_coassoc :
-    (Algebra.TensorProduct.assoc R R (MatCoeff R n) (MatCoeff R n) (MatCoeff R n)).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R (MatCoeff R n) (MatCoeff R n) (MatCoeff R n)).toAlgHom.comp
       ((Algebra.TensorProduct.map (matComul R n) (.id R _)).comp (matComul R n))
       = (Algebra.TensorProduct.map (.id R _) (matComul R n)).comp (matComul R n) := by
   apply FreeAlgebra.hom_ext

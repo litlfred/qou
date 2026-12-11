@@ -282,7 +282,7 @@ theorem dp_period_carrier_strip {A : Type*} [CommRing A] {I : Ideal A}
 the divided-power involution series `Σ I(n) γ_n(a) Xⁿ` satisfies `F' = (a + a² X) F` over `[CommRing A]`. -/
 theorem dp_involution_series_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {a : A} (ha : a ∈ I) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a) =
+    PowerSeries.derivative (DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a) =
       (PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X) *
         DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a :=
   DividedPowers.involution_ode hI ha

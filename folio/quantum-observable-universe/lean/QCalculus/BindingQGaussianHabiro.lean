@@ -141,11 +141,11 @@ theorem qGaussian_classical_dp_exponent_and_involution_ode {A : Type*} [CommRing
     {I : Ideal A} (hI : DividedPowers I) {a : A} (ha : a ∈ I) :
     qGaussianClassicalDPExponent hI a =
         PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 ∧
-      PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) =
+      PowerSeries.derivative (qGaussianClassicalDPExponent hI a) =
         PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X ∧
       PowerSeries.derivative A
           (DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a) =
-        PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) *
+        PowerSeries.derivative (qGaussianClassicalDPExponent hI a) *
           DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a := by
   have hexp : qGaussianClassicalDPExponent hI a =
       PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 := by
@@ -154,7 +154,7 @@ theorem qGaussian_classical_dp_exponent_and_involution_ode {A : Type*} [CommRing
     simp
   have h2dp : (2 : A) * hI.dpow 2 a = a ^ 2 := by
     simpa [Nat.factorial] using hI.factorial_mul_dpow_eq_pow (n := 2) ha
-  have hderiv : PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) =
+  have hderiv : PowerSeries.derivative (qGaussianClassicalDPExponent hI a) =
       PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X := by
     rw [hexp]
     ext n
