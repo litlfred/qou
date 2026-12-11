@@ -65,6 +65,8 @@ PRODUCERS = {
     "trace_single_bond_labels.py": ["trace_single_bond_labels.out.md", "trace_single_bond_labels.out.json"],
     "literal_cells_a4.py": ["literal_cells_a4.out.md", "literal_cells_a4.out.json"],
     "trace_bond_spin_channels.py": ["trace_bond_spin_channels.out.md", "trace_bond_spin_channels.out.json"],
+    "trace_bond_spin_channels_unitary.py": ["trace_bond_spin_channels_unitary.out.md",
+                                            "trace_bond_spin_channels_unitary.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
@@ -209,6 +211,9 @@ def check_invariants(rep, D=None):
     sc = json.loads((D / "trace_bond_spin_channels.out.json").read_text())
     rep.check("invariants", "spin-1/2 sector: one bond reads exactly 1 for every order",
               all(abs(v["total_bonds"] - 1) < 1e-12 for v in sc.values()))
+    su = json.loads((D / "trace_bond_spin_channels_unitary.out.json").read_text())
+    rep.check("invariants", "unitary shadow: spin-1/2 sector still exactly 1 bond in modulus",
+              all(abs(su[o]["total_bonds_abs"] - 1) < 1e-12 for o in ("11", "pn", "np", "pp", "nn")))
     lc = json.loads((D / "literal_cells_a4.out.json").read_text())
     ok = True
     for var in ("over", "under"):

@@ -156,6 +156,16 @@ Inside ⁴He (4 pn, 1 pp, 1 nn, 2+2 triangles, 1 tetrahedron) the missing 11.0 M
 
 What remains open is a positive state on the nucleon sector. The M1 thread's unitary route needs |q| = 1, a master-parameter question that is Carl's to decide. Nothing is chosen or wired.
 
+### 8.4 Spin channels at the unitary shadow (card cmsg_01CLiYvjTLE97k3bqmy2GDQMWABz8KPqEFMYBEWpsQ28Bp, standing pick: probe only, q₀ unchanged)
+
+`trace_bond_spin_channels_unitary.py` repeats §8.3 in complex ball arithmetic at q_u = exp(i log q₀) = 0.99456 + 0.10415 i, where the two-row representation is unitary.
+
+- Bare, the split survives and is positive: j = 1 reads 1.169 bonds, j = 0 reads 0.592.
+- The spin-½ sector still reads exactly one bond in total (|ratio| = 1/[2]) for every label pair.
+- With the nucleon words the physical-sector traces are **negative** (shares ≈ −2e-3 to −1e-2) and the channel ratios have the wrong signs (j = 1 ≈ −1.7 to −3.5, j = 0 ≈ +7 to +12), as at the real pin.
+
+So the failure of positivity comes from the nucleon words, not from q being real. The letters `I` = σ − h and `A` = σ − h/2 make x a non-positive element even in a unitary representation. A unitary pin would not give a spin-resolved bond either, and the spin route to unbinding pp and nn is closed inside the present nucleon words. Nothing was adopted.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
