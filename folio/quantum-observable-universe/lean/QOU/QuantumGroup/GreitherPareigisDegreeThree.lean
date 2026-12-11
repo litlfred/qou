@@ -118,6 +118,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 noncomputable def sqrtFiveGrading (s : A) (g : ZMod 2) : Submodule R A :=
   if g = 0 then Submodule.span R {1} else Submodule.span R {s}
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `R ⊕ R√5` is strongly `ℤ/2`-graded when `5` is a unit: Hopf–Galois for `R[ℤ/2]` (Ulbrich). -/
 theorem sqrt_five_strongly_graded (s : A) (hs : s * s = algebraMap R A 5) (h5 : IsUnit (5 : R))
     (g h : ZMod 2) : sqrtFiveGrading (R := R) s g * sqrtFiveGrading s h =
@@ -129,8 +130,8 @@ theorem sqrt_five_strongly_graded (s : A) (hs : s * s = algebraMap R A 5) (h5 : 
   · intro g h
     fin_cases g <;> fin_cases h <;>
       simp only [sqrtFiveGrading, Fin.zero_eta, Fin.mk_one, zero_add, add_zero, h11, h1,
-        if_true, if_false, Submodule.span_mul_span, Set.singleton_mul_singleton, mul_one,
-        one_mul, le_refl]
+        if_true, if_false, ↓reduceIte, Submodule.span_mul_span, Set.singleton_mul_singleton,
+        mul_one, one_mul, le_refl]
     rw [Submodule.span_le, Set.singleton_subset_iff, hs, Algebra.algebraMap_eq_smul_one]
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
   · intro g

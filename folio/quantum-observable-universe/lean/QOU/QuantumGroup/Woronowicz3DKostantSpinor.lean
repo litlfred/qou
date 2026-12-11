@@ -1191,9 +1191,9 @@ theorem superconnectionAq_sq_isGammaEven {R E : Type*} [CommRing R] [Ring E] [Al
   rw [quillen_bismut_superconnection_sq_odd qinv hbar m D Γ Fcurv hΓ hD hF]
   unfold IsGammaEven anticomm
   have hD2 : Γ * (D ^ 2) = (D ^ 2) * Γ := by
-    simpa only [pow_two] using isGammaEven_mul_of_odd hD hD
+    simpa only [pow_two, IsGammaEven] using isGammaEven_mul_of_odd hD hD
   have hF2 : Γ * (Fcurv ^ 2) = (Fcurv ^ 2) * Γ := by
-    simpa only [pow_two] using isGammaEven_mul_of_odd hF hF
+    simpa only [pow_two, IsGammaEven] using isGammaEven_mul_of_odd hF hF
   have hDF : Γ * (D * Fcurv) = (D * Fcurv) * Γ := isGammaEven_mul_of_odd hD hF
   have hFD : Γ * (Fcurv * D) = (Fcurv * D) * Γ := isGammaEven_mul_of_odd hF hD
   simp only [mul_add, add_mul, Algebra.mul_smul_comm, Algebra.smul_mul_assoc,
