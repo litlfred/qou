@@ -2,14 +2,14 @@
 # qou-uiln
 $schema: bean/1.0.0
 title: 'Lean viewer: every block shows its Lean status, human statement and source link in one glance'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - site
     - lean
 created_at: 2026-12-11T14:45:00Z
-updated_at: 2026-12-11T14:45:00Z
+updated_at: 2026-12-11T14:56:00Z
 parent: qou-ufju
 ---
 
@@ -35,3 +35,4 @@ Platform files: cat-harness-tools `lean-kg-pages.ts`, `lean-kg-ingest.ts`; viewe
 
 ## Progress
 - 2026-12-11: items 1 and 2 (status chip; block title beside the Lean) in folio-assistant-sci PR #295. They reach qou after it merges, qou re-pins folio-assistant-sci and the Lean render is rebuilt. Next: item 3 (archimedean flag), item 4 (pending-only filter).
+- 2026-12-11 14:55Z: all four items landed. folio-assistant-sci #295 (3471ecf); qou #13457 re-pin (bfad1b5f21), #13448 site-step --boundary-modules QOU.Transcendental (f6ee582509). Live from the next hourly site publish.
