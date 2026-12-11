@@ -22,6 +22,8 @@ export default chapter({
         "quantum-networks-intro",
         "electrical-networks-kron-intro",
         "electrical-network",
+        "cellular-dirac-bridge",
+        "cellular-dirac-bridge-proof",
         "kron-reduction",
         "kron-reduction-proof",
         "kennelly-stellar-exact",

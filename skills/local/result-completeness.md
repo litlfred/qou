@@ -31,6 +31,12 @@ with a bean ([`corpus-grep-checklist`](corpus-grep-checklist.md),
 sci `claim-status-discipline`). A `cites[]` entry alone does not make case (c): a
 result of this paper cites papers too. Name the proving source in `provedIn`.
 
+**A citation counts as a proof and carries a Lean bean** (owner, 2026-12-11,
+verbatim: *"external citation counts as a proof.... but then needs bean to
+formalize in lean"*). Every case (c) block names a bean that formalises the
+cited result in Lean, in `tracking: [...]` or in its status author note. Whoever
+adds a `provedIn` creates that bean in the same change.
+
 **Agreement** (case (a) only) is read from the per-block QA report, all three
 stores (`<block>.qa.json`, `test/results/block-qa/`, `test/attestations/block-qa/`):
 
@@ -73,7 +79,7 @@ the usual designed admit.
 | `no-statement` | write the statement in the block's `.md` |
 | `no-narrative-proof` | add `prf:<stem>` with an explanatory `.md` (owner 2026-12-07: the human version of the Lean, not a copy) and list it in `proofs[]` |
 | `no-lean` / `lean-unresolved` | formalise ([`formalizer`](formalizer.md)) and point `lean.ref` at the declaration; if no proof exists, restate as a conjecture with a bean |
-| `cites-but-no-provedIn` | if a cited paper proves it, add `provedIn`; otherwise as above |
+| `cites-but-no-provedIn` | if a cited paper proves it, add `provedIn` and a bean to formalise it in Lean; otherwise as above |
 | `conjecture-untracked` | add `tracking: ["<bean id>"]` (create the bean) or cite the paper that poses it |
 | `agreement:unreviewed` / `stale` | run the agreement review and record the verdict |
 | `agreement:disagree` | narrow the statement or fix the Lean until they say the same thing (owner card 2026-12-07 on statement fixes); never weaken the Lean to pass |
