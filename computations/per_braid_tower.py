@@ -74,8 +74,8 @@ from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 
 
 def _consts(dps: int = 50):
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
+    # Called inside `deuteron_tower`'s scoped working precision; it used to raise the
+    # caller's global mp precision as a side effect (bean qou-sdx10).
     q = mp.mpf(str(Q0))
     me = mp.mpf(str(M_E))
     qi = mp.mpf(1) / q
@@ -130,6 +130,11 @@ def deuteron_tower(dps: int = 50) -> dict:
     n=0 pair-augmented B_tower under both documented Li_2^q sign conventions
     (the `_li_2_q_util` docstring carries both: outer-minus/negative-arg vs
     bare-positive)."""
+    with mp.workdps(max(mp.mp.dps, dps)):
+        return _deuteron_tower_mpf(dps)
+
+
+def _deuteron_tower_mpf(dps: int) -> dict:
     q, qi, me, E0, z = _consts(dps)
     z2 = z * z
     ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=dps)
@@ -164,8 +169,29 @@ def deuteron_tower(dps: int = 50) -> dict:
     return out
 
 
+def _main_display() -> dict:
+    """The printout's float64 display copies, each the rounding of a certified ball
+    (`deuteron_tower_ball`); no mpmath working precision is set (bean qou-sdx10)."""
+    import certified_cut
+    from flint import ctx
+    with ctx.workprec(400):
+        b = deuteron_tower_ball(400)["_ball"]
+        from q_parameter import Q_50_DIGIT_STR
+        from fractions import Fraction
+        from flint import arb, fmpq
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+
+        def fl(x):
+            return float(certified_cut.to_mpf(x, 30))  # float64-ok: display copy of a certified ball
+
+        r = {k: fl(v) for k, v in b.items()}
+        r["hbar_q_sq_tail"] = fl((1 - 1 / q) ** 2)
+    return r
+
+
 if __name__ == "__main__":
-    r = deuteron_tower()
+    r = _main_display()
     B_AME = _NI.AME2020_B_H2_MEV
     print(f"Deuteron per-braid brane tower  (E₀={r['E0_MeV']:.4f} MeV, "
           f"z²={r['z2']:.5f}, ℏ_q² tail={r['hbar_q_sq_tail']:.5f}/level)")
@@ -178,4 +204,4 @@ if __name__ == "__main__":
         print(f"  B_tower [{name}] = B_can⁰ + {r[f'pair_corr_MeV_{name}']:+.4f} "
               f"= {bt:.4f} MeV   err={B_AME / bt:.3f}  ({(bt / B_AME - 1) * 100:+.1f}%)")
     print(f"  B_AME = {B_AME} MeV   → the n=0 pair term ADDS binding under "
-          f"both conventions (deuteron is already over-bound at level 0).")
+          f"both conventions (the deuteron stays under-bound: level 0 is {(r['B_can0_MeV'] / B_AME - 1) * 100:+.1f}% vs AME).")

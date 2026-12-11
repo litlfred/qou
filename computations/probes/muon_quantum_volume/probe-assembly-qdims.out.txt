@@ -1,0 +1,4 @@
+d=2      e=6       q=1.10997858275138  muon residual 2.1120586e-7  fail
+d=2      e=[3]_q!  q=1.10997164118702  muon residual 0.00011394892  fail
+d=[2]_q  e=6       q=1.11026762464521  muon residual -0.0047173241  fail
+d=[2]_q  e=[3]_q!  q=1.11026055700033  muon residual -0.0046023987  fail
