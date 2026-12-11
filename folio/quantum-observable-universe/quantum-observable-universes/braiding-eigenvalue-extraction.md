@@ -1,7 +1,11 @@
-Let $R$ be a field and let $A = \mathrm{End}(V \otimes V)$, for the :refterm[fundamental object]{#fundamental-object} $V$, be two-dimensional over $R$, as it is when $V \otimes V = S^2 V \oplus \Lambda^2 V$ with two non-isomorphic simple summands. Let the braiding $\beta = c_{V,V} \in A$ be non-symmetric, that is, not a scalar. Then $\beta$ satisfies a quadratic relation $\beta^2 = a\beta + b$ with $a, b \in R$, and these coefficients are unique; assume the Hecke normalisation $b = 1$. Let $q$ be an eigenvalue of $\beta$, a point of its spectrum, and call it the :refterm[aether parameter]{#aether-parameter}. Then:
+Let $R$ be a commutative ring, $\mathbf{C}$ an $R$-linear braided category, $X$ an object of $\mathbf{C}$, and $\beta = c_{X,X}$ the braiding in the $R$-algebra $E = \mathrm{End}(X \otimes X)$. Suppose $\beta$ satisfies a quadratic relation in the Hecke normalisation, $\beta^2 = a\beta + 1$ with $a \in R$, and let $q \in R$ be a root of the scalar polynomial, $q^2 = aq + 1$. Call $q$ the :refterm[aether parameter]{#aether-parameter}. Then:
 
 1. $q$ is a unit, with inverse $q^{-1} = q - a$, so the relation reads $\beta^2 = (q - q^{-1})\beta + 1$.
-2. The spectrum of $\beta$ is exactly $\{q, -q^{-1}\}$: these are the two eigenvalues of the braiding.
-3. The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $A$.
+2. The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $E$.
+3. For every $\lambda \in R$, $(\lambda - \beta)(\beta + \lambda - a) = \lambda^2 - a\lambda - 1$, and the two factors commute. So $\beta - \lambda$ is invertible whenever $\lambda^2 - a\lambda - 1$ is a unit of $R$.
+4. $\beta - q$ is not invertible unless $\beta = -q^{-1}$, and $\beta + q^{-1}$ is not invertible unless $\beta = q$.
+5. If $R$ is a domain, the roots of $X^2 - aX - 1$ are exactly $q$ and $-q^{-1}$.
 
-Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. That the qou braiding meets the hypotheses, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture).
+In particular, if $R$ is a field, $E$ is two-dimensional and $\beta$ is not a scalar, then $\beta$ satisfies a unique relation $\beta^2 = a\beta + b$; in the Hecke normalisation $b = 1$ its spectrum is exactly $\{q, -q^{-1}\}$, the two eigenvalues of the braiding.
+
+Nothing here uses a fibre functor, a basis or a representation: $q$ is read off the braiding inside the braided category. The instance for observables is the :refterm[fundamental object]{#fundamental-object} $X = V$, with $V \otimes V = S^2 V \oplus \Lambda^2 V$; that the qou braiding meets the hypotheses there, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture).

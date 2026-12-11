@@ -12,4 +12,4 @@ $$
 $$
 So the whole effect of the deformation is the factor $q^{-1}$ on the horizontal part; every step uses only composition, the $R$-module structure and addition in $\mathrm{Hom}(X, Y)$, which the $R$-linear preadditive structure provides.
 
-*The de Rham instance.* With $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$, $d$ the differential of the non-commutative de Rham complex and $\pi_V = \varTheta_A \wedge \iota_\xi$ the contact projection of the [categorical Reeb derivation](#def:categorical-reeb), assumed idempotent, the two computations apply verbatim for each $k$. $\square$
+*The de Rham instance.* With $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$, $d$ the differential of the non-commutative de Rham complex and $\pi_V$ a vertical projection, the two computations apply verbatim for each $k$. $\square$

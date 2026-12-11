@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.CategoricalQLieBracket",
     validation: "not_checked",
   },
-  uses: ["def:aether-parameter", "def:categorical-reeb"],
+  uses: ["def:aether-parameter"],
 });

@@ -13,10 +13,6 @@
   "label": "def:contact-affine-chart",
   "kind": "definition",
   "title": "Contact affine chart on $\\mathbb{P}(V)$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/def-projective-line-object",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
-  ],
   "tags": [
     "projective",
     "affine-chart",

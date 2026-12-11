@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The square of $d_q$ and its vanishing cases",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-dq-squared"

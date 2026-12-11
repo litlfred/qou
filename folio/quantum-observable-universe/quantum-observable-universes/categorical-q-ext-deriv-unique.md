@@ -9,4 +9,4 @@ is the unique morphism $D \colon X \to Y$ satisfying:
 1. $\pi_H \circ D = q^{-1}\, \pi_H \circ d$: the horizontal part of the output is the horizontal part of $d$, rescaled by $q^{-1}$;
 2. $\pi_V \circ D = \pi_V \circ d$: the vertical part of the output is the vertical part of $d$.
 
-In particular, when the :refterm[contact projection]{#contact-projection} $\pi_V = \varTheta_A \wedge \iota_\xi$ of the [categorical Reeb derivation](#def:categorical-reeb) is idempotent on $\Omega^{k+1}(A)$, the [categorical $q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ is the unique morphism with (1) and (2).
+In particular, for any vertical projection $\pi_V$ on $\Omega^{k+1}(A)$, the [categorical $q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ is the unique morphism with (1) and (2).

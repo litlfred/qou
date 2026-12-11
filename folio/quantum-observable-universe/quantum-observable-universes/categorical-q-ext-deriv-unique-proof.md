@@ -15,8 +15,4 @@ $$
   \pi_H \circ d_q = q^{-1}\,\pi_H d + (1 - q^{-1})\,\pi_H\pi_V d = q^{-1}\,\pi_H d .
 $$
 
-These are (2) and (1). Together with uniqueness, $d_q$ is the one morphism with both properties; for the de Rham instance take $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$ and $\pi_V$ the contact projection. $\square$
-
-The contact projection is idempotent in the classical contact model, where $\iota_\xi$ is a graded derivation with $\iota_\xi^2 = 0$ and $\varTheta_A(\xi) = 1$: then $\iota_\xi(\varTheta_A \wedge \iota_\xi\alpha) = \iota_\xi\alpha$, so $\pi_V^2 = \pi_V$. Expanding $T_q \circ d$ for $T_q = q^{-1}\pi_H + \pi_V$ gives $q^{-1}d + (1 - q^{-1})\,\pi_V \circ d$, so $d_q = T_q \circ d$: the operator $T_q$ leaves the vertical part of a form alone and multiplies the horizontal part by $q^{-1}$.
-
-The conditions constrain the output of $d_q$, not its restriction to horizontal or vertical inputs. A description by inputs, that $d_q$ acts as $q^{-1}d$ on horizontal forms, would need $d$ to carry horizontal forms to horizontal forms, and the contact projection does not allow that: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\xi = \partial_z$, the function $z$ is horizontal, yet $dz$ has vertical part $\varTheta \wedge \iota_\xi dz = \varTheta$, so $d_q z = q^{-1}dz + (1 - q^{-1})\varTheta \neq q^{-1}dz$ for $q \neq 1$.
+These are (2) and (1). Together with uniqueness, $d_q$ is the one morphism with both properties; for the de Rham instance take $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$ and $\pi_V$ a vertical projection. $\square$
