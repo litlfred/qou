@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "chen-zhu-twist-knots-ii-2023",
   "type": "article",
-  "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2 pi i/(N+1/M)} and e^{2 pi i/N}",
+  "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity $e^{2\\pi i/(N+1/M)}$ and $e^{2\\pi i/N}$",
   "author": [
     {
       "family": "Chen",

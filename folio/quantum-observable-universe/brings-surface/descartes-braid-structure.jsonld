@@ -18,7 +18,6 @@
     "papers/quantum-observable-universe/blocks/def-color-sector-coords",
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
     "papers/quantum-observable-universe/blocks/ex-trefoil-operator-algebra",
-    "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/ex-p-adic-realisation"
   ],
   "proofs": [
@@ -29,7 +28,7 @@
     "braid-group",
     "dic3"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure_faithful",
+  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure_statement",
   "text": "descartes-braid-structure.md",
   "leanSource": "descartes-braid-structure.lean",
   "provenance": "authored"

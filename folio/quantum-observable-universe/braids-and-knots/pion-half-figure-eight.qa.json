@@ -133,6 +133,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.BraidsAndKnots.pion_half_figure_eight_traces (braids-and-knots/pion-half-figure-eight.lean:47), sorry-free: on explicit 2x2 seminormal matrices pionS1/pionS2 it proves the braid relation, s2*s2inv = 1, and that (s1 s2)^2 s2 s1 and s1 s2inv both have trace -(h^2+1) and det 1 — so equal characteristic polynomials and the first displayed claim (equal eigenvalue phases). The narrative's second claim, 'The figure-eight knot operator (σ_1σ_2^{-1})^2 is exactly the square of the rotation ρ(β_6)', is not proved: equal char polys do not give equal squares, and the matrix equality ρ(β_6) = ρ(σ_1σ_2^{-1}) (proof Step 2, via ρ(Δ^2) = I) is absent. The decl named for it is vacuous: 'theorem figure_eight_is_square_of_half : (1 : R) ^ 2 = 1 := by ring' (line 99), likewise pion_det_one '(-1 : ℤ) ^ 6 = 1'. Lean proves less than the statement.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "c4bca8ec9e70",
+          "ts": "0fdefa7c9630",
+          "lean": "a7c51cc6a1d0",
+          "lean_statement": "d04778bc1d6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:09:47.842Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref QOU.BraidsAndKnots.pion_half_figure_eight (pion-half-figure-eight.lean:109-166), CommRing R with q*qi=1, (q^2+1)*t=1 matches 'any commutative ring with q, q^2+1 invertible'. Conjuncts: braid relation, s2*s2inv=1, (s1 s2)^3=1, (s1s2)^2 s2 s1 = s1*s2inv (the matrix equality), equality of squares, trace -(h^2+1), det 1; char poly lambda^2+(h^2+1)lambda+1 follows from tr/det for 2x2 as the proof (Step 3) says. Matrices in the proof match pionS1R/pionS2R/pionS2invR (lines 89-101). Non-vacuous: explicit matrices, each entry by linear_combination. Independently re-verified in sympy (/tmp/revB): braid rel, inverse, full twist = I, beta6 = s1 s2^-1, trace, det=1, det s2=-1. Narrative Steps 1-3 (Schur/content sum 0, B3 word identity beta6 = Delta^2 s1 s2^-1, tr/det) explain the Lean entrywise checks; group-theoretic derivation is marked as the reason, the formal check is the matrix identity."
       }
     ],
     "proof-statement-integrity": [
@@ -2166,6 +2183,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:53:19.117Z",
+  "updated_at": "2026-12-11T15:09:47.842Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

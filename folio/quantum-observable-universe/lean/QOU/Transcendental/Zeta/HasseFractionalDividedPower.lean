@@ -37,7 +37,9 @@ Sorry-free, no new axioms.
 The earlier steps of this file are a chain of modules under `HasseFractionalDividedPower/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T3 ramanujan_hasse
+Archimedean step: T3 neg_log_one_sub_sub (the marker formerly named `ramanujan_hasse`, now in the chain)
+
+The other archimedean statements of this file are one per module in the `HasseFractionalDividedPower/` chain; import `QOU.Transcendental.Zeta.HasseFractionalDividedPower.RamanujanHasse` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.HasseFractionalDividedPower
@@ -51,29 +53,6 @@ theorem injOn_sub : InjOn sub (Ioi 0) := by
 
 theorem neg_log_one_sub_sub (t : ℝ) : -Real.log (1 - sub t) = t := by
   simp [sub]
-
-/-- **`Γ(s) Δ_n(s) = ∫₀¹ u^n ℓ(u)^{s−1} du`**, by `u = 1 − e^{−t}` in `mellin_kernel`. -/
-theorem gamma_mul_delta_eq_integral (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
-    Gamma s * delta n s =
-      ∫ u in Ioo (0 : ℝ) 1, (u : ℂ) ^ n * ((-Real.log (1 - u) : ℝ) : ℂ) ^ (s - 1) := by
-  rw [← mellin_kernel n hs, ← image_sub,
-    integral_image_eq_integral_abs_deriv_smul measurableSet_Ioi
-      (fun t _ => (hasDerivAt_sub t).hasDerivWithinAt) injOn_sub, mellin]
-  refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
-  rw [neg_log_one_sub_sub, abs_of_pos (Real.exp_pos _), kernel]
-  simp only [sub, smul_eq_mul, Complex.real_smul]
-  push_cast
-  ring
-
-/-- **The Hasse term is the `n`-th moment of a divided power**:
-`Δ_n(s) = ∫₀¹ u^n γ_{s−1}(ℓ(u)) du` for `Re s > 0`. -/
-theorem delta_eq_integral_dividedPower (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
-    delta n s = ∫ u in Ioo (0 : ℝ) 1, (u : ℂ) ^ n * dividedPower (s - 1) (-Real.log (1 - u)) := by
-  have hg : Gamma s ≠ 0 := Gamma_ne_zero_of_re_pos hs
-  have h := gamma_mul_delta_eq_integral n hs
-  simp only [dividedPower, sub_add_cancel, ← mul_div_assoc]
-  rw [integral_div, ← h]
-  field_simp
 
 /-! ## The coefficient side and Ramanujan's master theorem -/
 
@@ -97,22 +76,6 @@ to `ℂ`. -/
 noncomputable def phiExt (n : ℕ) (z : ℂ) : ℂ :=
   ∑ k ∈ Finset.range (n + 1), (-1 : ℂ) ^ k * (n.choose k : ℂ) * ((k : ℂ) + 1) ^ z
 
-theorem phiExt_natCast (n m : ℕ) : phiExt n m = (HasseNewton.d n m : ℂ) := by
-  rw [← neg_neg (m : ℂ), phiExt]
-  exact (delta_neg_nat n m).1
-
-/-- **Ramanujan's master theorem, Hasse instance.** `F_n(t) = e^{−t}(1 − e^{−t})^n` has Taylor
-coefficients `φ_n(N)(−1)^N/N!` (formal side, `MathlibExt.HasseDividedPower.factorial_mul_coeff_F`), and its
-Mellin transform is `Γ(s) φ̃_n(−s)` for `Re s > 0`. Proved directly: `F_n` is a finite sum of
-exponentials (`newtonKernel_expand`) and `∫ t^{s−1} e^{−(k+1)t} dt = Γ(s)(k+1)^{−s}`. -/
-theorem ramanujan_hasse (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
-    mellin (fun t => (kernel n t : ℂ)) s = Gamma s * phiExt n (-s) ∧
-      ∀ N : ℕ, (N.factorial : ℚ) * PowerSeries.coeff N (HasseDividedPower.F n) =
-        HasseNewton.d n N * (-1 : ℚ) ^ N ∧
-        phiExt n N = (HasseNewton.d n N : ℂ) :=
-  ⟨by rw [mellin_kernel n hs]; rfl,
-    fun N => ⟨HasseDividedPower.factorial_mul_coeff_F n N, phiExt_natCast n N⟩⟩
-
 /-- **Ramanujan's master theorem** (Hardy, *Ramanujan*, Cambridge 1940, ch. XI), as a named
 statement. If `φ` is holomorphic on `Re z > −δ` with Hardy's growth bound
 `‖φ(z)‖ ≤ C e^{P Re z + A |Im z|}`, `A < π`, and `F(x) = Σ_k φ(k)(−x)^k/k!` for every `x > 0`,
@@ -125,12 +88,6 @@ def RamanujanMasterTheorem : Prop :=
     (∀ z : ℂ, -δ < z.re → ‖φ z‖ ≤ C * Real.exp (P * z.re + A * |z.im|)) →
     (∀ x : ℝ, 0 < x → HasSum (fun k : ℕ => φ k * (-(x : ℂ)) ^ k / (k.factorial : ℂ)) (F x)) →
     ∀ s : ℂ, 0 < s.re → s.re < δ → mellin F s = Gamma s * φ (-s)
-
-end QOU.Transcendental.Zeta.HasseFractionalDividedPower
-
-namespace QOU.Transcendental.Zeta.HasseFractionalDividedPower
-open Set MeasureTheory Complex
-open QOU.Transcendental.Zeta.HasseConvergence
 
 /-- At `s = 1`: `Δ_n(1) = ∫₀¹ u^n du = 1/(n+1)`. -/
 theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by

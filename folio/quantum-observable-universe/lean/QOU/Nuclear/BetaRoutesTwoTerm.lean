@@ -130,115 +130,205 @@ theorem pairSum_union {ι R : Type*} [DecidableEq ι] [CommRing R] (s s' : Finse
 
 /-! ## 4. One quark strand and one lepton strand -/
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem inv_of_mul_eq_one {a b : R} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
 /-- The Jimbo crossing on `span(ud, du)` (columns are images: `ud ↦ du`, `du ↦ ud + h·du`). -/
-def crossing (q : R) : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, q - q⁻¹]
+noncomputable def crossing (q : R) : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, q - ri q]
 
 /-- `Q_pair` on `(ud, du)` for strand 1 quark, strand 2 lepton: `(2/3)(−1)` and `(−1/3)·0`. -/
-def Qql : Matrix (Fin 2) (Fin 2) R := !![-2 / 3, 0; 0, 0]
+noncomputable def Qql : Matrix (Fin 2) (Fin 2) R := !![-2 * ri 3, 0; 0, 0]
 
 /-- `Q_pair` on `(ud, du)` for two quark strands: `(2/3)(−1/3)` on both. -/
-def Qqq : Matrix (Fin 2) (Fin 2) R := !![-2 / 9, 0; 0, -2 / 9]
+noncomputable def Qqq : Matrix (Fin 2) (Fin 2) R := !![-2 * ri 9, 0; 0, -2 * ri 9]
 
 /-- Symmetric (`q`-eigenspace) and antisymmetric (`−q⁻¹`) idempotents of the crossing:
 `P_s = (Ř + q⁻¹)/(q + q⁻¹)`, `P_a = (q − Ř)/(q + q⁻¹)`, written out. -/
-def Ps (q : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![q⁻¹ / (q + q⁻¹), 1 / (q + q⁻¹); 1 / (q + q⁻¹), q / (q + q⁻¹)]
-def Pa (q : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![q / (q + q⁻¹), -1 / (q + q⁻¹); -1 / (q + q⁻¹), q⁻¹ / (q + q⁻¹)]
+noncomputable def Ps (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![ri q * ri (q + ri q), 1 * ri (q + ri q); 1 * ri (q + ri q), q * ri (q + ri q)]
+noncomputable def Pa (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![q * ri (q + ri q), -1 * ri (q + ri q); -1 * ri (q + ri q), ri q * ri (q + ri q)]
 
-theorem two_qd_ne (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  rw [this]; exact div_ne_zero hq2 hq
+/-- `[2]⁻¹ = q/(q² + 1)`; in particular `q + q⁻¹` is a unit. -/
+theorem two_qd_inv (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    ri (q + ri q) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  apply inv_of_mul_eq_one
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
-theorem Ps_def (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    Ps q = (q + q⁻¹)⁻¹ • (crossing q + q⁻¹ • (1 : Matrix (Fin 2) (Fin 2) R)) := by
-  have h := two_qd_ne q hq hq2
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Ps, crossing] <;> field_simp <;> ring_nf
+theorem two_qd_isUnit (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (q + ri q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  refine isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1)) ?_
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
-theorem Pa_def (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    Pa q = (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 2) (Fin 2) R) - crossing q) := by
-  have h := two_qd_ne q hq hq2
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Pa, crossing] <;> field_simp <;> ring_nf
+theorem Ps_def (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Ps q = ri (q + ri q) • (crossing q + ri q • (1 : Matrix (Fin 2) (Fin 2) R)) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Ps, crossing] <;> ring
 
-theorem Ps_add_Pa (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : Ps q + Pa q = 1 := by
-  have h := two_qd_ne q hq hq2
-  rw [Ps, Pa, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring_nf
+theorem Pa_def (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Pa q = ri (q + ri q) • (q • (1 : Matrix (Fin 2) (Fin 2) R) - crossing q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Pa, crossing, hD]
+  · ring
+  · ring
 
-theorem Ps_idem (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : Ps q * Ps q = Ps q := by
-  have h := two_qd_ne q hq hq2
-  rw [Ps, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring_nf
+theorem Ps_add_Pa (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : Ps q + Pa q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Ps, Pa, Matrix.one_fin_two, hD]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
-theorem crossing_Ps (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem Ps_idem (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : Ps q * Ps q = Ps q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Ps, Matrix.mul_fin_two, hD]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q*(ri (q ^ 2 + 1)) + (ri (q ^ 2 + 1)) - 1)) * e
+      + ((ri (q ^ 2 + 1))) * e2
+  · linear_combination (q*(ri (q ^ 2 + 1))^2) * e + (q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (q*(ri (q ^ 2 + 1))^2) * e + (q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (q^2*(ri (q ^ 2 + 1))) * e2
+
+theorem crossing_Ps (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     crossing q * Ps q = q • Ps q := by
-  have h := two_qd_ne q hq hq2
-  rw [Ps, crossing, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring_nf
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Ps, crossing, Matrix.mul_fin_two, hD]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  · linear_combination (-q*(ri (q ^ 2 + 1))) * e
+  · ring
+  · linear_combination (-q*(ri (q ^ 2 + 1))) * e
 
-theorem crossing_Pa (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    crossing q * Pa q = (-q⁻¹) • Pa q := by
-  have h := two_qd_ne q hq hq2
-  rw [Pa, crossing, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring_nf
+theorem crossing_Pa (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    crossing q * Pa q = (-ri q) • Pa q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Pa, crossing, Matrix.mul_fin_two, hD]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  · linear_combination (-q*(ri (q ^ 2 + 1))) * e
+  · ring
+  · linear_combination (q*(ri (q ^ 2 + 1))) * e
 
-theorem trace_Ps (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : trace (Ps q) = 1 := by
-  have h := two_qd_ne q hq hq2
-  rw [Ps, Matrix.trace_fin_two]; simp; field_simp; ring
+theorem trace_Ps (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : trace (Ps q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Ps, Matrix.trace_fin_two, hD]; simp
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
-theorem trace_Pa (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : trace (Pa q) = 1 := by
-  have h := two_qd_ne q hq hq2
-  rw [Pa, Matrix.trace_fin_two]; simp; field_simp
+theorem trace_Pa (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : trace (Pa q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Pa, Matrix.trace_fin_two, hD]; simp
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
 /-- The covariant (commutant) coefficient of the quark–lepton insertion on the symmetric block,
-minus the weight-space mean `tr Q / 2 = −1/3` (needs `2 ≠ 0`). -/
-theorem covariant_coeff_s (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0)
-    (h3 : (3 : R) ≠ 0) :
-    trace (Qql * Ps q) / trace (Ps q) - trace (Qql : Matrix (Fin 2) (Fin 2) R) / 2 =
-      (q ^ 2 - 1) / (3 * (q ^ 2 + 1)) := by
-  have h := two_qd_ne q hq hq2
-  rw [trace_Ps q hq hq2, Qql, Ps, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp; field_simp; ring
+minus the weight-space mean `tr Q / 2 = −1/3` (needs `2`, `3` units). -/
+theorem covariant_coeff_s (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R))
+    (h3 : IsUnit (3 : R)) :
+    trace (Qql * Ps q) * ri (trace (Ps q)) - trace (Qql : Matrix (Fin 2) (Fin 2) R) * ri 2 =
+      (q ^ 2 - 1) * ri (3 * (q ^ 2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e2' := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  rw [trace_Ps q hq hq2, Ring.inverse_one, Qql, Ps, Matrix.mul_fin_two, Matrix.trace_fin_two,
+    Matrix.trace_fin_two, hD, Ring.mul_inverse_rev]
+  simp
+  · linear_combination (-2*(ri (q ^ 2 + 1))*(ri 3)) * e + (-(ri 3)) * e2 + ((ri 3)) * e2'
 
-theorem covariant_coeff_a (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0)
-    (h3 : (3 : R) ≠ 0) :
-    trace (Qql * Pa q) / trace (Pa q) - trace (Qql : Matrix (Fin 2) (Fin 2) R) / 2 =
-      -((q ^ 2 - 1) / (3 * (q ^ 2 + 1))) := by
-  have h := two_qd_ne q hq hq2
-  rw [trace_Pa q hq hq2, Qql, Pa, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp; field_simp; ring
+theorem covariant_coeff_a (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R))
+    (h3 : IsUnit (3 : R)) :
+    trace (Qql * Pa q) * ri (trace (Pa q)) - trace (Qql : Matrix (Fin 2) (Fin 2) R) * ri 2 =
+      -((q ^ 2 - 1) * ri (3 * (q ^ 2 + 1))) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hD := two_qd_inv q hq hq2
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e2' := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  rw [trace_Pa q hq hq2, Ring.inverse_one, Qql, Pa, Matrix.mul_fin_two, Matrix.trace_fin_two,
+    Matrix.trace_fin_two, hD, Ring.mul_inverse_rev]
+  simp
+  · linear_combination (-(ri 3)) * e2 + ((ri 3)) * e2'
 
 /-- The connected covariant insertion `κ·(P_s − P_a)`, `κ = (q²−1)/(3(q²+1))`. -/
-def connQL (q : R) : Matrix (Fin 2) (Fin 2) R :=
-  ((q ^ 2 - 1) / (3 * (q ^ 2 + 1))) • (Ps q - Pa q)
+noncomputable def connQL (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  ((q ^ 2 - 1) * ri (3 * (q ^ 2 + 1))) • (Ps q - Pa q)
 
 /-- Against the identity the connected insertion is traceless (it is a connected part). -/
-theorem trace_conn_one (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem trace_conn_one (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     trace (connQL q) = 0 := by
   rw [connQL, trace_smul, trace_sub, trace_Ps q hq hq2, trace_Pa q hq hq2]; simp
 
+private theorem trace_Ps_mul (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (M : Matrix (Fin 2) (Fin 2) R) (c : R) (hM : M * Ps q = c • Ps q) :
+    trace (Ps q * M) = c := by
+  rw [Matrix.trace_mul_comm, hM, trace_smul, trace_Ps q hq hq2, smul_eq_mul, mul_one]
+
+private theorem trace_Pa_mul (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (M : Matrix (Fin 2) (Fin 2) R) (c : R) (hM : M * Pa q = c • Pa q) :
+    trace (Pa q * M) = c := by
+  rw [Matrix.trace_mul_comm, hM, trace_smul, trace_Pa q hq hq2, smul_eq_mul, mul_one]
+
 /-- **One quark–lepton crossing: the covariant connected term is `h/3`, not `0`.** -/
-theorem trace_conn_crossing (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace (connQL q * crossing q) = (q - q⁻¹) / 3 := by
-  have h := two_qd_ne q hq hq2
-  rw [connQL, Ps, Pa, crossing, Matrix.smul_mul, trace_smul, Matrix.sub_mul, trace_sub,
-    Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp; field_simp; ring
+theorem trace_conn_crossing (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (3 : R)) :
+    trace (connQL q * crossing q) = (q - ri q) * ri 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  rw [connQL, Matrix.smul_mul, trace_smul, Matrix.sub_mul, trace_sub,
+    trace_Ps_mul q hq hq2 _ q (crossing_Ps q hq hq2),
+    trace_Pa_mul q hq hq2 _ (-ri q) (crossing_Pa q hq hq2), Ring.mul_inverse_rev, smul_eq_mul]
+  have k1 : (q ^ 2 - 1) * ri (q ^ 2 + 1) * (q + ri q) = q - ri q := by
+    linear_combination (q - ri q) * e2 + ri (q ^ 2 + 1) * 2 * q * e
+  linear_combination ri 3 * k1
 
 /-- **The lepton strand wrapping the quark strand once (the pure braid `σ²`): `h²/3`.** -/
-theorem trace_conn_crossing_sq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace (connQL q * (crossing q * crossing q)) = (q - q⁻¹) ^ 2 / 3 := by
-  have h := two_qd_ne q hq hq2
-  rw [connQL, Ps, Pa, crossing, Matrix.mul_fin_two, Matrix.smul_mul, trace_smul, Matrix.sub_mul,
-    trace_sub, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp; field_simp; ring
+theorem trace_conn_crossing_sq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (3 : R)) :
+    trace (connQL q * (crossing q * crossing q)) = (q - ri q) ^ 2 * ri 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have hs : crossing q * crossing q * Ps q = (q ^ 2) • Ps q := by
+    rw [Matrix.mul_assoc, crossing_Ps q hq hq2, Matrix.mul_smul, crossing_Ps q hq hq2, smul_smul,
+      sq]
+  have ha : crossing q * crossing q * Pa q = (ri q ^ 2) • Pa q := by
+    rw [Matrix.mul_assoc, crossing_Pa q hq hq2, Matrix.mul_smul, crossing_Pa q hq hq2, smul_smul]
+    congr 1; ring
+  rw [connQL, Matrix.smul_mul, trace_smul, Matrix.sub_mul, trace_sub,
+    trace_Ps_mul q hq hq2 _ _ hs, trace_Pa_mul q hq hq2 _ _ ha, Ring.mul_inverse_rev, smul_eq_mul]
+  have k1 : (q ^ 2 - 1) * ri (q ^ 2 + 1) * (q + ri q) = q - ri q := by
+    linear_combination (q - ri q) * e2 + ri (q ^ 2 + 1) * 2 * q * e
+  linear_combination (q - ri q) * ri 3 * k1
 
 /-- **Two quark strands: the same projection is a scalar, so the connected part is `0`.** -/
-theorem quarkquark_scalar (h2 : (2 : R) ≠ 0) :
-    (Qqq : Matrix (Fin 2) (Fin 2) R) - (trace (Qqq : Matrix (Fin 2) (Fin 2) R) / 2) • 1 = 0 := by
+theorem quarkquark_scalar (h2 : IsUnit (2 : R)) :
+    (Qqq : Matrix (Fin 2) (Fin 2) R) - (trace (Qqq : Matrix (Fin 2) (Fin 2) R) * ri 2) • 1 = 0 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
   rw [Qqq, Matrix.trace_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  · linear_combination (2*(ri 9)) * e2
+  · linear_combination (2*(ri 9)) * e2
 
 end QOU.QBeta.BetaRoutesTwoTerm

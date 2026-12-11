@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2172388fc079",
+          "ts": "8950a2456c58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:02:24.281Z",
+        "reviewed_sha": "a1d151509226b3fcc7b4c19523186a72597b047b",
+        "evidence": "Mirror law chi(w̄)(q) = (−1)^|w| chi(w)(−q^{-1}) for words in the four letters = chi_mirror (via gen_neg, conjugation by diag(1,−1), letter by letter, as the narrative proof says). The five character values are chi_e and q^5·chi = ±numerator (chi_mu, chi_muBar, chi_tau, chi_tauBar), the narrative's fractions with q^5 cleared (q a unit). Signs for q > 1 = confinement_chirality, using the same factorisations (numMu_pos, numTau_pos). Agree.",
+        "notes": "Narrative–Lean review for PR #10137 (2026-12-11)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:02:24.281Z"
+}
