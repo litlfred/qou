@@ -59,7 +59,7 @@ variable {M : Matrix (Fin 2) (Fin 2) ℝ}
 
 /-- The diagonal entries of a real PSD matrix are non-negative. -/
 theorem diag_nonneg (h : M.PosSemidef) (i : Fin 2) : 0 ≤ M i i := by
-  simpa using h.2 (Pi.single i 1)
+  exact h.diag_nonneg
 
 /-- A real PSD `2×2` matrix is symmetric in the off-diagonal entries. -/
 theorem offdiag_symm (h : M.PosSemidef) : M 0 1 = M 1 0 := by

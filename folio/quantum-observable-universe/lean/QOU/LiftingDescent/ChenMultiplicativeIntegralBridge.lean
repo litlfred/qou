@@ -573,6 +573,12 @@ end ChenShuffleCoalgebra
 
 section MatrixSubstrate
 
+/- Lean 4.35 port: `FinMatObj` carriers (`(matObj R d).carrier = Fin d × Fin d`, the
+monoidal-structure fields) are no longer unfolded at implicit transparency, which
+breaks `rw`/`simp` against the section's own `stdVec`/`prodVec` lemmas. Mathlib uses
+the same switch where a structure literal's projections must unfold. -/
+set_option backward.isDefEq.respectTransparency false
+
 /-- Objects of `FinMatObj R`: finite index types carrying `Fintype` and `DecidableEq`. -/
 structure FinMatObj (R : Type*) where
   carrier : Type
@@ -945,8 +951,8 @@ lemma prodVec_stdVec (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
           (stdVec (R := R) Z z)) =
       prodVec (X := X) (Y := Y ⊗ Z) (stdVec (R := R) X x)
         (prodVec (X := Y) (Y := Z) (stdVec (R := R) Y y) (stdVec (R := R) Z z)) := by
-  rw [prodVec_stdVec, prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := (X ⊗ Y) ⊗ Z) (Y := X ⊗ (Y ⊗ Z))
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := (X ⊗ Y) ⊗ Z) (Y := X ⊗ (Y ⊗ Z))
     (Equiv.prodAssoc X.carrier Y.carrier Z.carrier) ((x, y), z)
 
 @[simp] lemma act_assoc_inv_std (X Y Z : FinMatObj R)
@@ -957,15 +963,15 @@ lemma prodVec_stdVec (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
       prodVec (X := X ⊗ Y) (Y := Z)
         (prodVec (X := X) (Y := Y) (stdVec (R := R) X x) (stdVec (R := R) Y y))
         (stdVec (R := R) Z z) := by
-  rw [prodVec_stdVec, prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := X ⊗ (Y ⊗ Z)) (Y := (X ⊗ Y) ⊗ Z)
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := X ⊗ (Y ⊗ Z)) (Y := (X ⊗ Y) ⊗ Z)
     (Equiv.prodAssoc X.carrier Y.carrier Z.carrier).symm (x, (y, z))
 
 @[simp] lemma act_braiding_hom_std (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
     act (β_ X Y).hom (prodVec (X := X) (Y := Y) (stdVec (R := R) X x) (stdVec (R := R) Y y)) =
       prodVec (X := Y) (Y := X) (stdVec (R := R) Y y) (stdVec (R := R) X x) := by
-  rw [prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := X ⊗ Y) (Y := Y ⊗ X)
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := X ⊗ Y) (Y := Y ⊗ X)
     (Equiv.prodComm X.carrier Y.carrier) (x, y)
 
 @[simp] lemma act_leftUnitor_hom_std (X : FinMatObj R) (x : X.carrier) :

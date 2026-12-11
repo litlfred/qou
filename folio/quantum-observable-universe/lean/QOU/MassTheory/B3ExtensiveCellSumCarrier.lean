@@ -141,27 +141,27 @@ the pairwise weight `w₁` cancels in `b₃` and the 2-simplex weight enters wit
 `b₃ = -w₂`. -/
 theorem simplexEp_b3_eq_neg_w2 (w1 w2 w3 : R) :
     b3Sym (simplexEpCarrier w1 w2 w3 2) (simplexEpCarrier w1 w2 w3 3) = -w2 := by
-  unfold b3Sym simplexEpCarrier
+  simp only [b3Sym, simplexEpCarrier]
   ring
 
 /-- Under `(-1)^{d-1}` Euler–Poincaré grading, `b₄ = +w₃`. -/
 theorem simplexEp_b4_eq_pos_w3 (w1 w2 w3 : R) :
     b4Sym (simplexEpCarrier w1 w2 w3 2) (simplexEpCarrier w1 w2 w3 3)
       (simplexEpCarrier w1 w2 w3 4) = w3 := by
-  unfold b4Sym simplexEpCarrier
+  simp only [b4Sym, simplexEpCarrier]
   ring
 
 /-- Under the unsigned simplex measure, `b₃ = +w₂`. -/
 theorem simplexUnsigned_b3_eq_pos_w2 (w1 w2 w3 : R) :
     b3Sym (simplexUnsignedCarrier w1 w2 w3 2) (simplexUnsignedCarrier w1 w2 w3 3) = w2 := by
-  unfold b3Sym simplexUnsignedCarrier
+  simp only [b3Sym, simplexUnsignedCarrier]
   ring
 
 /-- Under the unsigned simplex measure, `b₄ = +w₃`. -/
 theorem simplexUnsigned_b4_eq_pos_w3 (w1 w2 w3 : R) :
     b4Sym (simplexUnsignedCarrier w1 w2 w3 2) (simplexUnsignedCarrier w1 w2 w3 3)
       (simplexUnsignedCarrier w1 w2 w3 4) = w3 := by
-  unfold b4Sym simplexUnsignedCarrier
+  simp only [b4Sym, simplexUnsignedCarrier]
   ring
 
 /-- Affine layered-word cell count `C(A) = α A + β`. -/
@@ -470,10 +470,10 @@ theorem qBinom2_cumulants_eq {q : F} (hq : q ≠ 0) :
   have h0 : qBinom2 q 0 = 0 := rfl
   refine ⟨pauliWignerCellSum_deuteron h0, ?_, ?_⟩
   · rw [pauliWigner_b3_eq h0]
-    unfold qBinom2
+    simp only [qBinom2]
     ring
   · rw [pauliWigner_b4_eq h0]
-    unfold qBinom2
+    simp only [qBinom2]
     field_simp [hq]
     ring
 

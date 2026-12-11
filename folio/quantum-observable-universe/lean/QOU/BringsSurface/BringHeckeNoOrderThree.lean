@@ -147,7 +147,7 @@ theorem scalar_of_cube_scalar (M : Matrix (Fin 2) (Fin 2) K) (hdet : M.det = 1)
     rw [h] at e
     rw [add_smul, e]
     abel
-  rw [MulAction.mul_smul, ← key, smul_smul, inv_mul_cancel₀ hne, one_smul]
+  rw [mul_smul, ← key, smul_smul, inv_mul_cancel₀ hne, one_smul]
 
 /-- Determinant of a scalar `2 × 2` matrix. -/
 theorem det_smul_one (μ : K) : (μ • (1 : Matrix (Fin 2) (Fin 2) K)).det = μ ^ 2 := by

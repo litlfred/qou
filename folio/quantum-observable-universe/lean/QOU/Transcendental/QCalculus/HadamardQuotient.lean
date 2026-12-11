@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.NormalForm
 

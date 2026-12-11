@@ -111,7 +111,7 @@ to one in characteristic p. -/
     `Int.castRingHom (ZMod p)` coefficient-wise. -/
 noncomputable def reduceModP (p : ℕ) [Fact p.Prime] :
     LaurentPolynomial ℤ →+* LaurentPolynomial (ZMod p) :=
-  AddMonoidAlgebra.mapRangeRingHom ℤ (Int.castRingHom (ZMod p))
+  AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p))
 
 /-- Reduction mod p preserves zero. -/
 theorem reduceModP_zero (p : ℕ) [Fact p.Prime] :
@@ -125,7 +125,7 @@ theorem reduceModP_one (p : ℕ) [Fact p.Prime] :
 theorem reduceModP_formalQ (p : ℕ) [Fact p.Prime] :
     reduceModP p (formalQ ℤ) = formalQ (ZMod p) := by
   unfold reduceModP formalQ LaurentPolynomial.T
-  rw [AddMonoidAlgebra.mapRangeRingHom_single]
+  rw [AddMonoidAlgebra.mapRingHom_single]
   simp
 
 /-- **Element-wise F_p reduction** of a Hecke formal element

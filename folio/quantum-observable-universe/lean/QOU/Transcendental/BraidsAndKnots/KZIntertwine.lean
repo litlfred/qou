@@ -1,7 +1,7 @@
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # The KZ associator intertwines
