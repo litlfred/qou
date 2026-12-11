@@ -30,7 +30,7 @@ postulate and both cited inputs, so the postulate is consistent and its conseque
 | The normal form `m = cq·Π₊ − cq⁻¹·Π₋` (`Π₊ + Π₋ = 1`, `Π₋Π₊ = 0`) satisfies `(m − cq)(m + cq⁻¹) = 0` | `eigen_quad_of_normalForm` |
 | Under the postulate and the normal form, every half-monodromy `ρ(s_i)` satisfies `(ρ(s_i) − cq)(ρ(s_i) + cq⁻¹) = 0` (pushed through the pair embedding, conjugated by the transport) | `halfMonodromy_eigen_quad` |
 | **Assembly.** Postulate + Artin relations + normal form + a shadow with `ε(q) = 1` ⟹ `HeckeMonodromy T q ε` (quadratic, braid, far commutation, shadow) | `heckeMonodromy_of_factorizable` |
-| The matrix-model pair embedding `X ↦ X ⊗ 1` is a `K`-algebra map | `kronOneAlgHom`, `kronOneAlgHom_apply` |
+| The kernel-model pair embedding `X ↦ X ⊗ 1` is multiplicative, unital, additive and commutes with scalars | `kronOne_mul`, `kronOne_one`, `kronOne_add`, `kronOne_smul` |
 | Non-vacuity: over `ℤ[q, q⁻¹]`, `A = A₂ = ℤ[q,q⁻¹]²`, generator `(q, −q⁻¹)`, trace the first projection, `Γ = ℤ`: an instance of the postulate, the Artin relations, the normal form, the shadow | `TwoEigenModel.factorizable`, `.artin`, `.levelt`, `.shadow_at_one` |
 | The model's assembled Hecke presentation | `TwoEigenModel.heckeMonodromy` |
 | The model's generator is not a scalar | `TwoEigenModel.gen_not_scalar` |
@@ -45,7 +45,7 @@ no fraction. The swap's eigenprojections are written as idempotents, so `1/2` ne
 **The assembly reuses what is already proved.** The quadratic goes through
 `BridgeAHeckeFromLocalResidue.conj_quad` and `hecke_quad_of_eigen`. In the matrix model,
 `BridgeAClusterFactorization.eq_kron_one_of_commute` shows that a residue commuting with every
-spectator operator lies in the image of `kronOneAlgHom`.
+spectator operator lies in the image of `X ↦ kron X kone`.
 
 ## 3. Assumed
 
@@ -251,3 +251,6 @@ named hypotheses of §3.
 * P1 itself is not derived (§4). The postulate is consistent (§2) but has no substrate instance.
 * The new file is not imported by `QOU.lean`, so it is not part of the library build until it is
   wired in.
+
+
+Ring-first form (2026-12-11, pre-transcription strangler): the matrix-model algebra map `kronOneAlgHom` is replaced by the four kernel identities above (operators as kernels, `BridgeAClusterFactorization`). The two-eigenvalue model moved to `BridgeAAssemblyModel.lean`, because the upstream `MarkovTrace` takes an `R`-linear trace.

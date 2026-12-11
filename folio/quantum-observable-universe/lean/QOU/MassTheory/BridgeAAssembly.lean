@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.HeckeMonodromy
 import QOU.MassTheory.BridgeAHeckeFromLocalResidue
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+import QOU.MassTheory.BridgeAClusterFactorization
 
 /-!
 # Bridge A as one postulate: a factorizable action gives the Hecke presentation
@@ -19,7 +19,7 @@ named, cited inputs that are theorems of the literature, not postulates:
     exchanging strands `i` and `i + 1`;
   - (cluster factorization) the local monodromy around the diagonal `z_i = z_{i+1}` is, up to the
     base-point transport `u_i`, the image of **one** two-body half-monodromy `m ∈ A₂` under a
-    pair embedding `ι_i : A₂ →ₐ A` (in the matrix model `X ↦ X ⊗ 1`, `kronOneAlgHom`);
+    pair embedding `ι_i : A₂ →ₐ A` (in the kernel model `X ↦ X ⊗ 1`, `kronOne_mul`);
   - (tower) the masses' generators are the half-monodromies divided by one scalar character
     `c` (the writhe normalisation): `T.g i = c⁻¹ • ρ(s i)`.
 * **Cited input 1** `ArtinBraidRelations s`: the half-twist loops satisfy Artin's relations in
@@ -174,133 +174,41 @@ theorem heckeMonodromy_of_factorizable {T : MarkovTrace K A} {q : Kˣ} {Γ : Typ
 
 end Assembly
 
-/-! ## The pair embedding in the matrix model is `X ↦ X ⊗ 1`
+/-! ## The pair embedding in the kernel model is `X ↦ X ⊗ 1`
 
-On the fibre `K^α ⊗ K^β` (pair ⊗ spectators), `pairEmbed` is the Kronecker map `X ↦ X ⊗ 1`, an
-algebra map. With `BridgeAClusterFactorization.eq_kron_one_of_commute`, a residue that commutes
-with every spectator operator lies in its image. -/
+On the fibre pair ⊗ spectators, with operators written as kernels (`BridgeAClusterFactorization`:
+composition `kmul`, identity `kone`, entrywise tensor `kron`), `pairEmbed` is `X ↦ kron X kone`.
+It is multiplicative, unital, additive and commutes with scalars: the four facts that make it an
+algebra map in the matrix model. With `BridgeAClusterFactorization.eq_kron_one_of_commute`, a
+residue that commutes with every spectator operator lies in its image. -/
 
-section Kronecker
+section KernelEmbedding
 
-open Matrix
-open scoped Kronecker
+open BridgeAClusterFactorization
 
 variable {K : Type*} [CommRing K]
-variable (α β : Type*) [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+variable {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
 
-/-- `X ↦ X ⊗ 1` as a `K`-algebra map `Matrix α α K →ₐ[K] Matrix (α × β) (α × β) K`. -/
-def kronOneAlgHom : Matrix α α K →ₐ[K] Matrix (α × β) (α × β) K where
-  toFun X := X ⊗ₖ (1 : Matrix β β K)
-  map_one' := one_kronecker_one
-  map_mul' X Y := by
-    rw [← mul_kronecker_mul, mul_one]
-  map_zero' := zero_kronecker _
-  map_add' X Y := add_kronecker _ _ _
-  commutes' k := by
-    simp only [Algebra.algebraMap_eq_smul_one]
-    rw [smul_kronecker, one_kronecker_one]
+omit [DecidableEq α] in
+theorem kronOne_mul (X Y : α → α → K) :
+    kmul (kron X (kone : β → β → K)) (kron Y kone) = kron (kmul X Y) (kone : β → β → K) := by
+  rw [kmul_kron, kmul_kone_kone]
 
-theorem kronOneAlgHom_apply (X : Matrix α α K) :
-    kronOneAlgHom α β X = X ⊗ₖ (1 : Matrix β β K) := rfl
+omit [Fintype α] [Fintype β] in
+theorem kronOne_one :
+    kron (kone : α → α → K) (kone : β → β → K) = kone := by
+  simpa using kron_smul_kone (K := K) (α := α) (β := β) 1
 
-end Kronecker
+omit [Fintype α] [Fintype β] [DecidableEq α] in
+theorem kronOne_add (X Y : α → α → K) :
+    kron (X + Y) (kone : β → β → K) = kron X kone + kron Y kone :=
+  kron_add X Y kone
 
-/-! ## Non-vacuity: a two-eigenvalue model over `ℤ[q, q⁻¹]`
+omit [Fintype α] [Fintype β] [DecidableEq α] in
+theorem kronOne_smul (c : K) (X : α → α → K) :
+    kron (c • X) (kone : β → β → K) = c • kron X kone := by
+  funext p q; simp only [kron, Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-`A = A₂ = ℤ[q, q⁻¹] × ℤ[q, q⁻¹]` (the swap's two eigenlines), generator `g = (q, −q⁻¹)`, trace
-the first projection (Markov parameter `q`), `Γ = ℤ` (the abelianised braid group; every `s i`
-is the generator), `ρ(1) = g`, `ι = id`, transport `1`, `c = 1`. Every field of the postulate,
-both cited inputs and hence `HeckeMonodromy` hold; the generator is not scalar. A model of the
-axioms, not the substrate. -/
-
-namespace TwoEigenModel
-
-open LaurentPolynomial
-
-/-- The Laurent ring `ℤ[q, q⁻¹]`. -/
-abbrev R : Type := LaurentPolynomial ℤ
-
-/-- The fibre algebra: the two eigenlines of the swap. -/
-abbrev A : Type := R × R
-
-/-- `q = T 1`, a unit. -/
-noncomputable def qU : Rˣ := ⟨T 1, T (-1), by rw [← T_add]; simp, by rw [← T_add]; simp⟩
-
-/-- The generator `(q, −q⁻¹)`. -/
-noncomputable def gen : A := (T 1, -T (-1))
-
-/-- Its inverse `(q⁻¹, −q)`. -/
-noncomputable def genInv : A := (T (-1), -T 1)
-
-theorem genInv_mul : genInv * gen = 1 := by
-  simp only [genInv, gen, Prod.mk_mul_mk, neg_mul_neg, ← T_add]
-  simp
-
-theorem gen_mul_inv : gen * genInv = 1 := by
-  simp only [genInv, gen, Prod.mk_mul_mk, neg_mul_neg, ← T_add]
-  simp
-
-/-- The generator as a unit. -/
-noncomputable def genU : Aˣ := ⟨gen, genInv, gen_mul_inv, genInv_mul⟩
-
-/-- The tower: every level is the whole algebra, trace the first projection. -/
-noncomputable def tower : MarkovTrace R A where
-  H := fun _ => ⊤
-  H_mono := fun _ _ _ => le_rfl
-  g := fun _ => gen
-  g_mem := fun _ => trivial
-  ginv := fun _ => genInv
-  ginv_mem := fun _ => trivial
-  ginv_mul := fun _ => genInv_mul
-  mul_ginv := fun _ => gen_mul_inv
-  tr := LinearMap.fst R R R
-  tr_mul_comm := fun a b => mul_comm a.1 b.1
-  tr_one := rfl
-  z := T 1
-  zinv := T (-1)
-  markov := fun _ a _ => mul_comm a.1 _
-  markov_inv := fun _ a _ => mul_comm a.1 _
-
-/-- The model of the postulate. -/
-noncomputable def factorizable :
-    BridgeAFactorizableAction tower qU (Multiplicative ℤ) (fun _ => Multiplicative.ofAdd 1) A where
-  monodromy := zpowersHom Aˣ genU
-  pairEmbed := fun _ => AlgHom.id R A
-  twoBody := gen
-  transport := fun _ => 1
-  local_factor := fun _ => by simp [genU]
-  scalar := 1
-  tower_gen := fun _ => by simp [tower, genU]
-
-theorem artin : ArtinBraidRelations (fun _ : ℕ => Multiplicative.ofAdd (1 : ℤ)) :=
-  ⟨fun _ => rfl, fun _ _ _ => rfl⟩
-
-theorem levelt : LeveltDeligneNormalForm (factorizable.twoBody) (factorizable.scalar) qU := by
-  refine ⟨(1, 0), (0, 1), ?_, ?_, ?_⟩
-  · simp
-  · simp
-  · simp [gen, qU, factorizable]
-
-/-- Evaluation at `q = 1` on the first eigenline. -/
-noncomputable def shadow : A →+* ℤ := (eval₂ (RingHom.id ℤ) 1).comp (RingHom.fst R R)
-
-theorem shadow_at_one : shadow (algebraMap R A qU) = 1 := by
-  simp [shadow, qU, eval₂_T]
-
-/-- **The postulate class is consistent with a non-scalar generator**: the model satisfies the
-assembled Hecke presentation. -/
-theorem heckeMonodromy : QOU.Mass.HeckeMonodromy tower qU shadow :=
-  heckeMonodromy_of_factorizable (F := factorizable) artin levelt shadow shadow_at_one
-
-/-- The generator has two distinct eigenvalues: it is not a scalar `k • 1`. -/
-theorem gen_not_scalar : ∀ k : R, gen ≠ algebraMap R A k := by
-  intro k h
-  have h1 := congrArg Prod.fst h
-  have h2 := congrArg Prod.snd h
-  simp only [gen, Prod.algebraMap_apply, Algebra.algebraMap_self_apply] at h1 h2
-  have h3 := congrArg (eval₂ (RingHom.id ℤ) 1) (h1.trans h2.symm)
-  simp [eval₂_T] at h3
-
-end TwoEigenModel
+end KernelEmbedding
 
 end QOU.MassTheory.BridgeAAssembly

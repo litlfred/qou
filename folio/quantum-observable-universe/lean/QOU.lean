@@ -3427,3 +3427,4 @@ import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.MassTheory.BridgeAAssembly
+import QOU.MassTheory.BridgeAAssemblyModel
