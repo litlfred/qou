@@ -173,11 +173,6 @@
    "fMinus1": [
     "limit-existence"
    ]
-  },
-  "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
-   "phi": [
-    "limit-existence"
-   ]
   }
  },
  "schema": "coev-routing/v1"
