@@ -281,7 +281,7 @@ theorem permR_mul {R : Type*} [CommRing R] (σ τ : Dart) :
   ext i j
   simp only [permR, Matrix.mul_apply, Matrix.of_apply, Equiv.Perm.mul_apply]
   rw [Finset.sum_eq_single (τ j)]
-  · simp
+  · simp; congr 1
   · intro b _ hb; simp [Ne.symm hb]
   · simp
 
@@ -400,7 +400,6 @@ theorem pair_face_zero {R : Type*} [CommRing R] {inv30 : R} (h30 : (30 : R) * in
   have h4 := shift_inv hw (fun y => z (y * F * F * F))
   have h0 : ∑ g, w g * faceSum z g = 0 := by simp [hz]
   simp only [faceSum, mul_add, Finset.sum_add_distrib] at h0
-  simp only at h2 h3 h4
   rw [h4, h3, h2, h1, ← pairW_apply] at h0
   linear_combination (6 * inv30) * h0 - pairW z w * h30
 
@@ -426,7 +425,6 @@ theorem pair_cycle_zero {R : Type*} [CommRing R] {inv30 : R} (h30 : (30 : R) * i
   have h0 : ∑ g, f.1 g * (c' g + c' (g * S) + c' (g * S * S) + c' (g * S * S * S)) = 0 := by
     simp only [hc', hc, mul_zero, Finset.sum_const_zero]
   simp only [mul_add, Finset.sum_add_distrib] at h0
-  simp only at e2 e3
   rw [e3, e2, e1, ← hre] at h0
   linear_combination (225 * inv30 ^ 2) * h0 - pairW (d0 f : Dart → R) c * (30 * inv30 + 1) * h30
 

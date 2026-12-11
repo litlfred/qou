@@ -75,7 +75,8 @@ theorem zmod2_two_mul (a : ZMod 2) : 2 * a = 0 := by
   fin_cases a <;> decide
 
 theorem zmod2_zero_or_one (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  fin_cases a <;> simp
+  fin_cases a
+  exacts [Or.inl rfl, Or.inr rfl]
 
 theorem zmod2_eq_of_add_eq_zero {a b : ZMod 2} (h : a + b = 0) : a = b := by
   calc a = a + (b + b) := by rw [zmod2_add_self, add_zero]
@@ -638,7 +639,7 @@ theorem zToB_bToZ (b : Bool) : zToB (bToZ b) = b := by
   cases b <;> decide
 
 theorem bToZ_zToB (a : ZMod 2) : bToZ (zToB a) = a := by
-  fin_cases a <;> decide
+  fin_cases a <;> rfl
 
 theorem bToZ_xor (a b : Bool) : bToZ (xor a b) = bToZ a + bToZ b := by
   cases a <;> cases b <;> decide

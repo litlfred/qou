@@ -97,7 +97,7 @@ def qDeformedMobiusFrobeniusContext : MobiusFrobeniusKernelContext ℚ ℚ where
 theorem qDeformedMobiusFrobeniusContext_q_dependent :
     qDeformedMobiusFrobeniusContext.K_FH 2 0 1 ≠
       qDeformedMobiusFrobeniusContext.K_FH 1 0 1 := by
-  show (2 : ℝ) * (1 / ‖(0 : ℝ) - 1‖ ^ 2) ≠ 1 * (1 / ‖(0 : ℝ) - 1‖ ^ 2)
+  show (2 : ℚ) * (1 / ((0 : ℚ) - 1) ^ 2) ≠ 1 * (1 / ((0 : ℚ) - 1) ^ 2)
   norm_num
 
 /-- `MobiusFrobeniusKernelContext ℚ ℚ` is inhabitable by a `q`-dependent model. -/

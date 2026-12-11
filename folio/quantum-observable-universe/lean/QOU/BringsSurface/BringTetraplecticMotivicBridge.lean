@@ -349,7 +349,7 @@ theorem evalDeltaWord_eq_evalQuatState (D : Delta245 R) (w : List DeltaGen) :
             simp [ho, hyes]
       · refine ⟨?_, ?_⟩
         · rw [evalDeltaWord, heval, wordState, stepGen, evalDeltaGen, evalQuatState_stepRightU]
-        · simp [wordState, stepGen, stepRightU, sCount, hpar]
+        · simp [wordState, stepGen, stepRightU, sCount, hpar]; congr 1
       · refine ⟨?_, ?_⟩
         · rw [evalDeltaWord, heval, wordState, stepGen, evalDeltaGen, mul_sub,
             mul_smul_comm, mul_one, ← evalQuatState_stepRightU]
@@ -362,7 +362,7 @@ theorem evalDeltaWord_eq_evalQuatState (D : Delta245 R) (w : List DeltaGen) :
               ZPhi.eval_mulPhi D.φ_sq] <;>
             ext i j <;>
             simp [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] <;> ring
-        · simp [wordState, stepGen, sCount, hpar]
+        · simp [wordState, stepGen, sCount, hpar]; congr 1
 
 /-- Explicit `ℤ[φ]` trace coefficient extracted from any `GradedQuatState`. -/
 def traceZPhi (st : GradedQuatState) : ZPhi :=
@@ -618,7 +618,7 @@ theorem bring_genus4_extremal_partition_decay {q : ℚ} (hq : 1 < q) (N : ℕ) :
     obtain ⟨heq0, hlt_pos⟩ := hstep_lt hexp
     unfold agsBrTruncatedZ agsBrTerm
     rw [Finset.sum_range_succ' _ (N + 1), Finset.sum_range_succ' _ (N + 1), heq0 0 rfl]
-    refine add_lt_add_right ?_ _
+    refine add_lt_add_left ?_ _
     refine Finset.sum_lt_sum (fun k _ => le_of_lt (hlt_pos (k + 1) (by omega)))
       ⟨0, Finset.mem_range.mpr (by omega), hlt_pos 1 le_rfl⟩
   exact ⟨hsum_lt (by decide), hsum_lt (by decide)⟩
