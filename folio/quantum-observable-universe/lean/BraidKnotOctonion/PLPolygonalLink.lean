@@ -87,6 +87,9 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
+-- Lean 4.35 port (as in #9400): `Fin` literal unfolding needs the pre-4.35 defeq check.
+set_option backward.isDefEq.respectTransparency false
+
 variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
