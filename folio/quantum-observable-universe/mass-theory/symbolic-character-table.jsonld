@@ -26,7 +26,7 @@
     "partition",
     "self-conjugate"
   ],
-  "leanRef": "qou:BraidKnotOctonion.symbolic_character_table",
+  "leanRef": "qou:QOU.BraidKnot.symbolic_character_table",
   "text": "symbolic-character-table.md",
   "provenance": "authored"
 }

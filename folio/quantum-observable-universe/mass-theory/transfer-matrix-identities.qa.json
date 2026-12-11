@@ -1337,6 +1337,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The computations agree: T_pp_mul_T_nn, T_nn_mul_T_pp (the (0,1) entry h - h = 0) and T_pn_sq (diagonal h^2/4 + 1 = [2]_q^2/4) are the narrative's direct multiplications, bundled in transfer_matrix_identities. But the statement places both identities in M_2(Z[q^(+-1)]), while T_pn has entries +-h/2, so (ii) needs 2 invertible and does not live over Z[q^(+-1)]; the Lean states everything over a field K with q != 0 and 2 != 0. Fix (ring-first, no fractions): state (i) over any CommRing with q a unit, and (ii) in cleared form for 2 T_pn = [[h, 2], [2, -h]]: (2 T_pn)^2 = [2]_q^2 I, which holds over Z[q^(+-1)]; correct the statement's ring accordingly."
+      },
+      {
+        "field_hash": {
+          "md": "c5c14ea0f801",
+          "ts": "11394ca8ecbc",
+          "lean": "7fa302badae6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/transfer_matrix_identities.lean"
+        },
+        "result": "warn",
+        "notes": "Lean ref now QOU.Confinement.transfer_matrix_identities_ring over any CommRing with q a unit (ring-first, no division): (i) T_pp T_nn = T_nn T_pp = I; (ii) cleared (2 T_pn)^2 = [2]_q^2 I via h^2 + 4 = [2]_q^2; and 4 T_pn^2 = [2]_q^2 I when 2 has an inverse. The proof narrative now explains exactly this route (integral 2 T_pn, then divide by 4 where 2 is invertible). Remaining warn: the statement places (ii) in M_2(Z[q^±1]) but T_pn has entries ±h/2, so as displayed (ii) lives over Z[1/2][q^±1]; a statement fix needs the owner.",
+        "reviewed_at": "2026-12-11T19:33:13.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Confinement/transfer_matrix_identities.lean:218"
       }
     ],
     "proof-rater-strategy-clarity": [

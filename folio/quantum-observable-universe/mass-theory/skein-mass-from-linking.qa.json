@@ -1334,6 +1334,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The bookkeeping agrees: skein_mass_from_linking_of_resolution takes (T) as hT : H = Q L_Hopf + sum K_i in a real module M, (L) as mass : M ->l[R] R, (V) as hV, and rewrites; skein_mass_torus_constituents is the torus case. Two gaps against the narrative proof: (1) Q is an arbitrary real in Lean, while the statement says Q(q) in Z[q^(+-1)] and the proof's first paragraph is spent proving that (products of +-1 and +-(q - q^-1) along branches); nothing in Lean ties Q to a Laurent polynomial. (2) The proof stresses (L) is linearity only along the terminal resolution, not a global functional; in Lean (L) is a global linear map on M (harmless for an arbitrary M, but if M is the skein module this is the global relation the proof rules out). Fix: take Q = (LaurentPolynomial.eval q) P for P : Z[T;T^-1] (or a hypothesis of that form) and replace mass : M ->l R by additivity/homogeneity on the terms of hT only, or say in the narrative which reading the Lean uses."
+      },
+      {
+        "field_hash": {
+          "md": "6c2660f1191d",
+          "ts": "58727f108415",
+          "lean": "af1770fadfdb",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean"
+        },
+        "result": "pass",
+        "notes": "Lean ref now QOU.BraidsKnots.skein_mass_from_linking_terminal. (T): H = Q L_Hopf + sum K_i with Q the branch sum of products of skein coefficients ±1, ±(q - q^-1); skeinCoeff_mem_range proves Q = P(q) for P in Z[T,T^-1] (the proof's 'coefficient Q(q)' paragraph). (L): one additivity/homogeneity equation on the terminal combination for an arbitrary function mass : M -> R, not a global linear map (the proof's last paragraph). (V): hV. Conclusion: the displayed decomposition. Both gaps of the 2026-12-07 review are closed; the narrative proof already follows this route.",
+        "reviewed_at": "2026-12-11T19:34:07.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean:237"
       }
     ],
     "proof-rater-strategy-clarity": [

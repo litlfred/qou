@@ -28,7 +28,7 @@
     "hecke-algebra",
     "partition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
+  "leanRef": "qou:QOU.BraidsAndKnots.wedderburn_trace_identity_of_wenzl",
   "text": "wedderburn-trace-identity.md",
   "provenance": "authored"
 }

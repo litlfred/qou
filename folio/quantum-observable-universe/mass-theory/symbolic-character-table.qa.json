@@ -1311,6 +1311,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref does not resolve. Partial backing exists (BraidKnotOctonion.ClambdaColumn: #row-class tableaux = 1,3,8,10 for the four self-conjugate shapes), but the seminormal form is not proved to be an H_n representation, chi_lambda(sigma)=c_lambda h for all lambda of n<=7 is not formalised, and the [3,1,1] pair/triple characters (6x6 matrices) are absent."
+      },
+      {
+        "field_hash": {
+          "md": "cedd2291e521",
+          "ts": "4f86ad422067",
+          "lean": "575223ae4e14",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean"
+        },
+        "result": "fail",
+        "notes": "Class D fixed: lean.ref repointed to the existing QOU.BraidKnot.symbolic_character_table, which proves chi_lambda(sigma_1) = c_lambda h for the four self-conjugate shapes ([2,1],[3,1,1],[3,2,1],[4,1,1,1]; c = 1,3,8,10) with chi the diagonal seminormal sigma_1-character. Still fail (Class B, scope): the statement's first sentence (every lambda of n <= 7, c_lambda in Q(q^2)) and the [3,1,1] pair/triple characters are not proved in Lean (the pair/triple values are only definitions), and the seminormal form is not shown to be an H_n representation. These parts are compute-verified (probe). Needs the owner: move the general table and pair characters to a computation-backed remark, or formalise them.",
+        "reviewed_at": "2026-12-11T19:39:12.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/symbolic_character_table.lean:95"
       }
     ],
     "proof-rater-strategy-clarity": [

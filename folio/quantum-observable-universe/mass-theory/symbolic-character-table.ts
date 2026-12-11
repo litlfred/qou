@@ -2,11 +2,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:symbolic-character-table",
   title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
-  lean: { ref: "qou:BraidKnotOctonion.symbolic_character_table", validation: "not_checked" },
+  lean: { ref: "qou:QOU.BraidKnot.symbolic_character_table", validation: "not_checked" },
   uses: ["prop:wedderburn-trace-identity"],
   proofs: ["prf:symbolic-character-table"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-12-11",
+      body: "Lean ref repointed from the unresolvable `BraidKnotOctonion.symbolic_character_table` to the declaration `QOU.BraidKnot.symbolic_character_table` (`lean/BraidKnotOctonion/symbolic_character_table.lean`, sorry-free): $\\chi_\\lambda(\\sigma_1) = c_\\lambda h$ for the four self-conjugate shapes, with $\\chi$ the diagonal seminormal $\\sigma_1$-character. Still not in Lean: that the seminormal form is an $H_n$-representation, the first sentence for every $\\lambda \\vdash n \\le 7$, and the three $[3,1,1]$ pair/triple characters (recorded only as definitions). Those parts are compute-verified by the probe.",
+    },
     {
       kind: "note",
       date: "2026-07-19",

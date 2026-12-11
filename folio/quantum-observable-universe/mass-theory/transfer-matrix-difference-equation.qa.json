@@ -19,6 +19,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The quadratic and the recurrence agree: transfer_sq (expand, substitute sigma^2 = h sigma + 1) and transfer_pow_recurrence (multiply by T^n) over any CommRing, as the proof says. The statement's third sentence (for h = q - q^-1 with q a unit, the characteristic roots are cq + d and d - cq^-1, the two character values) is proved in prose by sum and product but has no Lean; the .ts status (2026-11-28) also says the closed form for c = 1, d = 0 after the statement is only checked symbolically. Fix: add a ring lemma with q : R units: (cq + d) + (d - c q^-1) = c(q - q^-1) + 2d and (cq + d)(d - c q^-1) = d^2 + c d (q - q^-1) - c^2, and either prove or move the sigma^n closed form out of the block."
+      },
+      {
+        "field_hash": {
+          "md": "321a75e7b9b9",
+          "ts": "b46f8756ef51",
+          "lean": "2813beb0211f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean"
+        },
+        "result": "pass",
+        "notes": "Lean ref now QOU.TransferMatrixLie.transfer_matrix_difference_equation over any CommRing: transfer_sq (the quadratic), transfer_pow_recurrence (the recurrence) and, for h = q - q^-1 with q a unit, transfer_char_roots (q and -q^-1 solve s^2 = hs + 1; cq+d and d-cq^-1 have sum ch+2d and product d^2+cdh-c^2). The narrative proof explains the same three steps (expand and substitute; multiply by T^n; characters send T to cs+d, sum and product). The a_n closed form after the proof is heckeCoeff_closed (cleared form) in Core/WeakSpectralCompleteness.lean.",
+        "reviewed_at": "2026-12-11T19:31:13.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean:272"
       }
     ]
   },

@@ -362,6 +362,25 @@ theorem plancherel_via_recipe {R : Type u} [Field R]
   rw [List.map_congr_left hrw, List.sum_map_mul_right, ← partitionFunctionZ_eq_sum,
     mul_inv_cancel₀ hZ]
 
+/-- **`prop:wedderburn-trace-identity` from Wenzl's closed form.** Under `WenzlRecipeSpec`
+    (Wenzl 1988: the Jones–Markov coefficient `y_λ` of a genuine partition equals the recipe
+    value `s_λ / Z_n`), the Markov weights satisfy `Σ_{λ ⊢ n} d_λ · y_λ(q) = 1`, with
+    `d_λ = hookDim λ = f^λ`, wherever `Z_n(q) ≠ 0`.  The proof replaces each `y_λ` by its
+    closed form and applies `plancherel_via_recipe` (`Σ d_λ s_λ / Z_n = Z_n / Z_n`). -/
+-- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
+theorem wedderburn_trace_identity_of_wenzl {R : Type u} [Field R] [WenzlRecipeSpec R]
+    (q : R) (n : ℕ) (hZ : partitionFunctionZ n q ≠ 0) :
+    ((partitionsOf n).map
+      (fun lam => (hookDim lam : R) * JonesMarkovCoefficient q lam)).sum = (1 : R) := by
+  have hrw : ∀ lam ∈ partitionsOf n,
+      (hookDim lam : R) * JonesMarkovCoefficient q lam =
+        (hookDim lam : R) * yLambdaRecipe lam q := by
+    intro lam hlam
+    obtain ⟨hs, hpos, -⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
+    rw [y_lambda_recipe_correct q lam hpos hs]
+  rw [List.map_congr_left hrw]
+  exact plancherel_via_recipe q n hZ
+
 /-- The **cyclotomic denominator** of `y_λ`:
     `D_λ(q) = (1 + q²)^n · ∏_{(i,j) ∈ λ} (1 − q^{2 h(i,j)})`, with `n = |λ|`.
     Every factor is, up to sign, a product of cyclotomic polynomials `Φ_d(q)`:

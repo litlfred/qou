@@ -1232,6 +1232,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "The lean.ref QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe (over R) proves (a) sum_i d_i * (s_i/Z) = 1 for arbitrary data with Z = sum d_j s_j != 0 and (b) some block has d_i y_i != 0, where the identity sum d_i y_i = 1 is the field ctx.normalization; it never mentions H_n, the Markov trace or partitions (the .ts caveat of 2026-11-29 says the same). The narrative proof argues tr_M = sum_lambda y_lambda chi^lambda and evaluates at 1. Closer Lean exists: mass-theory/y-lambda-recipe-from-partition.lean's plancherel_via_recipe (Field R, sum over partitionsOf n of hookDim * yLambdaRecipe = 1); with WenzlRecipeSpec (y_lambda is the Jones-Markov coefficient) it would match. Fix: repoint lean.ref to a capstone combining those two and say in the proof that the identity is the recipe normalisation plus the Wenzl identification."
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "7347469a46b9",
+          "lean": "3fb6996f160c",
+          "lean_path": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean"
+        },
+        "result": "warn",
+        "notes": "Lean ref now QOU.BraidsAndKnots.wedderburn_trace_identity_of_wenzl: Σ over partitionsOf n of hookDim λ * JonesMarkovCoefficient q λ = 1, under [WenzlRecipeSpec R] (Wenzl's closed form y_λ = s_λ/Z_n, a cited hypothesis class with no instance) and Z_n ≠ 0; proved by rewriting each y_λ to its closed form and applying plancherel_via_recipe. The proof narrative now gives the classical route (Wenzl decomposition, evaluate at 1, cited) and explains the closed-form route the Lean checks. Warn, not pass: the Lean rests on the cited Wenzl identification and takes Z_n ≠ 0 in place of the statement's [k]_q ≠ 0; the statement is a citation (provedIn wenzl1988).",
+        "reviewed_at": "2026-12-11T19:35:52.000Z",
+        "reviewed_sha": "0d107ebab9d01f84acb980fcf0380b5e69275989",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean:371"
       }
     ],
     "proof-statement-integrity": [

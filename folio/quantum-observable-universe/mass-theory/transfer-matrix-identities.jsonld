@@ -24,7 +24,7 @@
     "inverse",
     "binding"
   ],
-  "leanRef": "qou:QOU.Confinement.transfer_matrix_identities",
+  "leanRef": "qou:QOU.Confinement.transfer_matrix_identities_ring",
   "text": "transfer-matrix-identities.md",
   "provenance": "authored"
 }
