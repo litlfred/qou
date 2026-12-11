@@ -561,8 +561,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/QRogersPentagonArchimedean.lean": {
-   "field-class": 11,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "field-class": 2
