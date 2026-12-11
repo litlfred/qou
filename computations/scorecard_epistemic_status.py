@@ -636,7 +636,10 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
     "B2": ("Colour k ≥ 2: the k-cabled trace is a braided Markov tower", "same", "Open. Not on a scored row."),
     "B3": ("Hecke relation and Ocneanu expectation wired for every tower instance",
-           "`HeckeTemperleyLieb/OcneanuExpectationLadder.lean`, `OcneanuExpectationHecke.lean`", "Open. Not on a scored row."),
+           "`HeckeTemperleyLieb/OcneanuExpectationHecke.lean`, `QOU/MassTheory/MTower/ColourWeightFromTrace.lean`",
+           "Closed (derived) for the Hecke towers: OcneanuExpectationHecke constructs the Ocneanu expectation on the "
+           "Iwahori–Hecke colimit for any Markov trace family; used by hecke_colour_cable_cut; laurent_colour_cable_cut "
+           "holds with no hypothesis on the built Laurent tower. The k-cabled tower is B2 (open). Not on a scored row."),
     "B4": ("Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
            "`QOU/MassTheory/MTower/ColourWeightFromTrace.lean`, `QOU/MassTheory/MTower/TauJWSl2.lean`; "
            "`docs/audits/2026-12-07-colour-weight-from-trace.md`",
