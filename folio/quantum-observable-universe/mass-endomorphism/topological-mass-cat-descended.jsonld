@@ -12,9 +12,11 @@
   ],
   "label": "lem:topological-mass-cat-descended",
   "kind": "lemma",
-  "title": "Descended term equals the base-level mass",
+  "title": "Trace of the descended term",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-eigenspace"
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-eigenspace",
+    "papers/quantum-observable-universe/blocks/def-descent-involution",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-topological-mass-cat-descended"
@@ -25,7 +27,7 @@
     "ascent-embedding",
     "mass"
   ],
-  "leanRef": "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent",
+  "leanRef": "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq",
   "text": "topological-mass-cat-descended.md",
   "provenance": "authored"
 }

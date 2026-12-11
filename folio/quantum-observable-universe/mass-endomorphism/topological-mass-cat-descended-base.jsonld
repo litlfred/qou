@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-topological-mass-cat-descended-base",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:topological-mass-cat-descended-base",
+  "kind": "conjecture",
+  "title": "The descended mass integrand is the base-level mass integrand",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-descended",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-descent-involution"
+  ],
+  "tags": [
+    "descent",
+    "categorical-trace",
+    "mass"
+  ],
+  "text": "topological-mass-cat-descended-base.md",
+  "provenance": "authored"
+}
