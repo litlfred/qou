@@ -1335,6 +1335,23 @@
         "reviewed_at": "2026-12-11T20:07:15.919Z",
         "reviewed_sha": "e59cb8179b039918fcb362684e2265da39384ab3",
         "evidence": "Item 1 rests on the cleared mass trace, which is now conj:full-pole-structure-mass-trace (demoted in the Vol IV-a drain, bean qou-3dh8); the statement (.md para 2, 'Item 1 rests on the [cleared mass trace](#prop:full-pole-structure-mass-trace)') and .ts uses[] name the non-existent label prop:full-pole-structure-mass-trace, while the proof links conj:. Item 1 is therefore stated unconditionally on a conjecture. Lean (topological-mass-formula-algebraic.lean:85-120): preTau_mem only shows Z[z,h] subset Z[q,q^-1,u^-1] for an arbitrary unit u (no hypothesis u = q^2+1) and never mentions tr_M(beta), so the step 'tr_M(beta) is a polynomial in z over Z[h]' is neither proved nor a hypothesis. Item 2 (unique solution of m*hbar^2 = Phi1) is fine. Fix: state item 1 as conditional on conj:full-pole-structure-mass-trace item 1 (or demote item 1), fix link + uses[] to conj:, add hypothesis u = q^2+1 or note it. Compiles exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "1783c5135907",
+          "ts": "533754514973",
+          "lean": "9c9a20226cb1",
+          "lean_statement": "85db9754f94c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r6-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:18:40.766Z",
+        "reviewed_sha": "5323b3e3b7fe7a235b662541a000c86b47611148",
+        "evidence": "r6 re-review of 5323b3e3b7fe. Fixed: item 1 now conditional, link/uses[] point at conj:full-pole-structure-mass-trace, preTau_mem has hu : u = q^2+1; item 2 fine (algebraicMass_unique). Remaining mismatch: the statement (.md item 1) assumes conj item 1 per basis element (tr_M(T_w) ∈ Z[h][z] for every T_w), but the Lean hypothesis htr (.lean l.124) is trM ∈ adjoin Z {z,h} for the trace of beta itself, i.e. conj item 1 PLUS the unformalised step 'Hecke normal form of beta is a Z[h]-combination of T_w and tr_M is linear' (proof .md step 1). So htr is not item 1 (docstring l.79-81 and l.118 say it is) and the Lean hypothesis is stronger than the statement's. Not the conclusion in disguise: the conclusion is the larger ring preTauRing and the containment adjoin{z,h} ≤ L is proved. Fix: take a finite family, trM = Σ_{w∈s} c w * t w with c w ∈ adjoin Z {h} (Hecke normal form) and t w ∈ adjoin Z {z,h} (conj item 1), and conclude via Subalgebra.sum_mem/mul_mem (tested scratch proof compiles, see review-r2c.md); or state in .md item 1 that the assumption used is tr_M(beta) ∈ Z[h][z] and fix the docstrings. Compiles; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2854,6 +2871,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T20:07:15.919Z",
+  "updated_at": "2026-12-11T20:18:40.766Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
