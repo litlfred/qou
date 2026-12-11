@@ -42,7 +42,7 @@ theorem carrierRule_em_ne :
   carrierRuleP_em_ne Real.pi_ne_zero
 
 theorem surfaceRule_ew_ne : surfaceRuleZeroMode 4 ≠ ewBringZeroMode := by
-  rw [← ewBringZeroModeP_pi]
+  rw [ewBringZeroMode_eq_one_div_pi, ← ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
   exact surfaceRuleP_ew_ne Real.pi_ne_zero
 
 theorem no_single_zero_mode_rule :
@@ -65,7 +65,16 @@ theorem loop_sign_both_imp (T G q c α : ℝ) (hα : α ≠ 0) (hH : habiroNorm 
 theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
     ewFixedPointCubic q α =
       ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) α := by
-  rw [ewFixedPointCubic_eq_P, ewFixedPointConst_eq_P, ewHabiroNorm_eq_P]
+  have hh : ewHabiroNorm q = ewHabiroNormP Real.pi q := by
+    unfold ewHabiroNorm ewHabiroNormP
+    rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+  have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
+    unfold ewFixedPointConst ewFixedPointConstP
+    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+  have hcub : ewFixedPointCubic q α = ewFixedPointCubicP Real.pi q α := by
+    unfold ewFixedPointCubic ewFixedPointCubicP
+    rw [hc, hh]
+  rw [hcub, hc, hh]
   exact ewFixedPointCubicP_eq_shape Real.pi q α
 
 /-- **Existence and uniqueness (IVT on `ℝ`).** Under `T > 0`, `H ≥ 0`, `c ≥ 0`, `4H < T²`, the cubic
@@ -129,10 +138,19 @@ class EwVevHypotheses (q Nv treeTerm zeroMode s c αloop : ℝ) : Prop where
 theorem ewVevHypotheses_imp_class (q Nv treeTerm zeroMode s c αloop : ℝ)
     [hyp : EwVevHypotheses q Nv treeTerm zeroMode s c αloop] :
     ElectroweakVevFixedPointClass q αloop := by
+  have hh : ewHabiroNorm q = ewHabiroNormP Real.pi q := by
+    unfold ewHabiroNorm ewHabiroNormP
+    rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+  have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
+    unfold ewFixedPointConst ewFixedPointConstP
+    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+  have hfp : IsElectroweakVevFixedPoint q αloop ↔ IsElectroweakVevFixedPointP Real.pi q αloop := by
+    unfold IsElectroweakVevFixedPoint IsElectroweakVevFixedPointP
+    rw [hc, hh, one_div, Ring.inverse_eq_inv']
   letI : EwVevHypothesesP Real.pi q Nv treeTerm zeroMode s c αloop :=
-    ⟨hyp.Nv_pos, by rw [← ewHabiroNorm_eq_P]; exact hyp.assembly, hyp.tree, hyp.zero_mode,
+    ⟨hyp.Nv_pos, by rw [← hh]; exact hyp.assembly, hyp.tree, hyp.zero_mode,
       hyp.sign, hyp.c_loop, hyp.self_consistency⟩
   have hP := ewVevHypothesesP_imp_class Real.pi q Nv treeTerm zeroMode s c αloop
-  exact ⟨hP.alpha_v_pos, (isElectroweakVevFixedPoint_iff_P q αloop).mpr hP.fixed_point⟩
+  exact ⟨hP.alpha_v_pos, hfp.mpr hP.fixed_point⟩
 
 end QOU.StandardModel.EwVevDecomposition

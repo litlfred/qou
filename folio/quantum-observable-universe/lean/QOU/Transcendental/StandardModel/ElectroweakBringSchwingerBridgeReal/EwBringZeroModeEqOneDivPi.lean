@@ -23,15 +23,13 @@ open QOU.QInteger (qIntBal)
 noncomputable def ewBringZeroMode : ℝ :=
   (2 * (ewSeifertGenusSum : ℝ)) / gaussBonnetArea 4
 
-/-- The symbolic zero-mode at `p = π` is the archimedean one. -/
-theorem ewBringZeroModeP_pi : ewBringZeroModeP Real.pi = ewBringZeroMode := by
-  unfold ewBringZeroModeP ewBringZeroMode
-  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  rfl
-
 theorem ewBringZeroMode_eq_one_div_pi :
     ewBringZeroMode = 1 / Real.pi := by
-  rw [← ewBringZeroModeP_pi]
+  have e : ewBringZeroModeP Real.pi = ewBringZeroMode := by
+    unfold ewBringZeroModeP ewBringZeroMode
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
+    rfl
+  rw [← e]
   exact ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero
 
 end QOU.StandardModel
