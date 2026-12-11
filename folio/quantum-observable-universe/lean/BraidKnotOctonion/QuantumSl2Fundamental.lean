@@ -421,6 +421,7 @@ theorem isEndo_rCheckAt (m k : ℕ) :
 
 include hq in
 open QOU.IwahoriHecke.RMatrix in
+set_option backward.isDefEq.respectTransparency false in
 /-- Each `Ř_{i,i+1}` on `V^{⊗n}` still satisfies the §7a Hecke quadratic
 `Ř² = (q − q⁻¹)Ř + 1` (from `QOU.IwahoriHecke.RMatrix.rCheck_sq`). -/
 theorem rCheckAt_sq (m k : ℕ) :

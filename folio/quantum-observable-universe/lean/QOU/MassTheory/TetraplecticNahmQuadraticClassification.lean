@@ -103,7 +103,7 @@ theorem clearedNahmForm_isSymm [NoZeroDivisors R] {A B : Matrix ι ι R}
   rw [transpose_smul] at h
   ext i j
   have hij := congrArg (fun M => M i j) h
-  simp only [smul_apply, smul_eq_mul] at hij
+  simp only [Matrix.smul_apply, smul_eq_mul] at hij
   exact mul_left_cancel₀ hd hij
 
 /-- If `A + B * N = 0` over `[CommRing R]`, then `det B • N = clearedNahmForm A B`. -/
@@ -121,7 +121,7 @@ theorem det_dvd_clearedNahmForm_of_rect {A B N : Matrix ι ι R} (hN : A + B * N
     (i j : ι) : B.det ∣ clearedNahmForm A B i j :=
   ⟨N i j, by
     have h := congrArg (fun M => M i j) (det_smul_eq_clearedNahmForm hN)
-    simpa [smul_apply, smul_eq_mul] using h.symm⟩
+    simpa [Matrix.smul_apply, smul_eq_mul] using h.symm⟩
 
 omit [DecidableEq ι] in
 /-- Left row-basis change `(P * A, P * B)` preserves the Neumann–Zagier symplectic
@@ -316,7 +316,7 @@ theorem le_four_of_ra_nahm_integral {a : ℕ} (h3 : 3 ≤ a)
   have hcol : (raB a).mulVec (fun j => N j ia) = -(fun k => raA a k ia) := by
     ext k
     have hk := congrArg (fun M => M k ia) hN
-    simp only [add_apply, mul_apply, zero_apply] at hk
+    simp only [Matrix.add_apply, mul_apply, Matrix.zero_apply] at hk
     simp only [mulVec, dotProduct, Pi.neg_apply]
     linarith
   have hmul : (raB a).mulVec (-(((a : ℤ) - 2) • (fun j => N j ia))) =

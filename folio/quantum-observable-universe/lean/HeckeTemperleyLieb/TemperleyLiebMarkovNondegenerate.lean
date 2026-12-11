@@ -56,6 +56,7 @@ section Generic
 
 variable {R : Type*} [CommRing R] {δ : R} {B : Type*} {Adj : B → B → Prop}
 
+set_option backward.isDefEq.respectTransparency false in
 theorem adjoin_e_eq_top : Algebra.adjoin R (Set.range (e R δ Adj)) = ⊤ := by
   have h := congrArg (Subalgebra.map (RingQuot.mkAlgHom R (Rel R δ Adj)))
     (FreeAlgebra.adjoin_range_ι R B)
