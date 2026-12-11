@@ -3,8 +3,8 @@
   "label": "prop:a2-from-three-strands",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/eightfold-way/a2-from-three-strands.ts",
-    "md": "folio/quantum-observable-universe/eightfold-way/a2-from-three-strands.md",
+    "ts": "folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.ts",
+    "md": "folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Eightfold/WeylInvarianceQDeformation.lean"
   },
   "source_hashes": {
@@ -1739,9 +1739,26 @@
         "reviewed_at": "2026-12-08T00:02:59.779Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. Both earlier findings are fixed in d492e6a3e. (1) .md scope now says 'The Cartan matrix of item 2 enters the Lean as a definition, so its derivation from m_12 = 3 is part of the cosine input', which matches 'def cartan : Matrix (Fin 2) (Fin 2) ℤ := !![2, -1; -1, 2]' (.lean:41) and 'by decide' (.lean:88). (2) The weight paragraph now uses 'the quark-count coordinates (λ1, λ2) = (n_u - n_s, n_d - n_s)'. Checked in exact rationals: u, d, s map to (1/2, 1/3), (-1/2, 1/3), (0, -2/3); the 3⊗3̄ differences are six roots plus 0 three times. The 'What is machine-checked' paragraph matches the Lean. hec"
+      },
+      {
+        "field_hash": {
+          "md": "9186cece60c0",
+          "ts": "e963ed13532f",
+          "lean": "e2fdc78b940d",
+          "lean_statement": "0d5d18738b02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:03:17.824Z",
+        "reviewed_sha": "5accae36f3fbbb57cf4ed8d7277892cf81bb0264",
+        "notes": "Independent re-review after the rewording (reviewer did not author). Lean unchanged (a2-from-three-strands.lean hash e2fdc78b940d, as at the 2026-12-08 independent pass). The md changes are scope wording only ('used throughout this chapter' -> 'of the A_2 weight lattice' / 'what later chapters use'; quark-count coordinates -> counts n_i of the fibre basis vectors e_i). a2_from_three_strands still proves exactly what the 'What is machine-checked' paragraph lists (6x6 model of the Hecke and braid relations with involutions at q = q^-1, Cartan entries, the six roots as the integer vectors of Cartan norm 2, the quantum Killing entries); the cosine reading, root angles and the weight-lattice paragraph are declared standard inputs (humphreys1990). Narrative proof explains the chain m_12 -> Cartan -> roots -> weights. Not compiled (Lean unchanged since the compiled review)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:02:59.779Z",
+  "updated_at": "2026-12-10T19:03:17.824Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

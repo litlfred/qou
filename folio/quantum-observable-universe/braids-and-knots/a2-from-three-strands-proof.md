@@ -39,9 +39,9 @@ $\langle \alpha_i, \alpha_j\rangle_q = [a_{ij}]_q$ is a definition; with
 $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ it gives $[2]_q = q + q^{-1}$ on the
 diagonal and $[-1]_q = -1$ off it, and it returns $a_{ij}$ at $q = 1$.
 
-For the weight coordinates, write a weight of the fundamental in quark-count
-form $(\lambda_1, \lambda_2) = (n_u - n_s,\ n_d - n_s)$. The three basis states
-$u, d, s$ give $(1,0), (0,1), (-1,-1)$, and the formulas
+For the weight coordinates, write a weight of the fundamental in the form
+$(\lambda_1, \lambda_2) = (n_1 - n_3,\ n_2 - n_3)$, with $n_i$ counting the basis vector $e_i$. The three basis vectors
+$e_1, e_2, e_3$ give $(1,0), (0,1), (-1,-1)$, and the formulas
 $I_3 = \tfrac12(\lambda_1 - \lambda_2)$, $Y = \tfrac13(\lambda_1 + \lambda_2)$
 send them to $(\tfrac12, \tfrac13)$, $(-\tfrac12, \tfrac13)$, $(0, -\tfrac23)$,
 the vertices of an equilateral triangle centred at the origin. The weights of

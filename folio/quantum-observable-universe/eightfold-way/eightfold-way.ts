@@ -31,8 +31,6 @@ export default chapter({
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
-        "a2-from-three-strands",
-        "a2-from-three-strands-proof",
       ],
     }),
 
