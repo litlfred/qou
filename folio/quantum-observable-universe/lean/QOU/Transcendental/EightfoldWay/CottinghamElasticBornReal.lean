@@ -18,8 +18,8 @@ certifies over `ℝ` the Euclidean angular reductions `(I₀(τ), I₂(τ))`, th
 Walker-Loud–Carlson–Miller (`f_E^WL`, `f_M^WL`) and Gasser–Leutwyler (`f_E^GL`, `f_M^GL`) elastic
 Born kernels, the static `τ → 0⁺` squeeze `f_E^WL(τ) → 2`, the exact antiderivative of the static
 dipole Coulomb integral `∫₀^∞ (1 + u²)⁻⁴ du = 5π / 32` (`Δm_np^static = -(5/32) α_EM Λ_D`), the
-explicit `O(Q⁻¹¹)` electric and `O(τ⁻⁹/²)` magnetic UV upper bounds for all `Q > 0`, and the
-rational enclosure of `-(5/32) α_EM(q₀) Λ_D^Reeb(q₀)` at the proton pin `q₀`.
+explicit `O(Q⁻¹¹)` electric and `O(τ⁻⁹/²)` magnetic UV upper bounds for all `Q > 0`. The value of
+`-(5/32) α_EM Λ_D^Reeb` at the input `q₀` is a prose evaluation, with no Lean (owner card 2026-12-11).
 
 -- Ref: [cottingham1963] W. N. Cottingham, Ann. Phys. 25 (1963) 424–432.
 -- Ref: [gasser-leutwyler1975] J. Gasser & H. Leutwyler, Nucl. Phys. B 94 (1975) 269–308.
@@ -83,17 +83,12 @@ noncomputable def staticDipoleAntideriv (u : ℝ) : ℝ :=
    `O(Q⁻¹¹)` dipole decay `0 < f_E^WL(Q² / (4 m_N²)) · G_D(Λ_D, Q)² < 6 m_N³ Λ_D⁸ / Q¹¹` for all
    `Q > 0, m_N > 0, Λ_D > 0`;
 4. Exact derivative `d/du staticDipoleAntideriv(u) = (1 + u²)⁻⁴` with `staticDipoleAntideriv 0 = 0`,
-   establishing `(α / π) Λ_D · (5π / 32) = (5 / 32) α Λ_D`, together with certified rational
-   enclosures `-0.9639 < cottinghamStaticDipole α (m_p / q₀) < -0.9638 MeV` (Reeb dipole scale
-   `Λ_D^Reeb = m_p / q₀ = 845.3065 MeV`) and `-0.9614 < cottinghamStaticDipole α 843.09 < -0.9613 MeV`. -/
-theorem cottingham_born_exact_asymptotics_and_bracket
-    {α q₀ m_p : ℝ}
-    (hα_lo : (1 : ℝ) / (137036000 : ℝ) * 1000000 ≤ α)
-    (hα_hi : α ≤ (1 : ℝ) / (137035998 : ℝ) * 1000000)
-    (hq_lo : (110997858 : ℝ) / 100000000 ≤ q₀)
-    (hq_hi : q₀ ≤ (110997859 : ℝ) / 100000000)
-    (hp_lo : (938272088 : ℝ) / 1000000 ≤ m_p)
-    (hp_hi : m_p ≤ (938272091 : ℝ) / 1000000) :
+   establishing `(α / π) Λ_D · (5π / 32) = (5 / 32) α Λ_D`.
+
+The values of `cottinghamStaticDipole` at the input `q₀` and measured `α`, `m_p` are an evaluation in
+the block's prose, with no Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all"; the former
+enclosures are on fsh-guts at `retired-lean/q0-windows-2026-12-11/`). -/
+theorem cottingham_born_exact_asymptotics_and_bracket :
     (∀ τ : ℝ, 0 < τ →
       let r := Real.sqrt τ
       let s := Real.sqrt (1 + τ)
@@ -115,11 +110,7 @@ theorem cottingham_born_exact_asymptotics_and_bracket
       cottinghamFE_WL (Q ^ 2 / (4 * m_N ^ 2)) * (cottinghamDipoleFF ΛD Q) ^ 2 <
         (6 * m_N ^ 3 * ΛD ^ 8) / Q ^ 11) ∧
     (staticDipoleAntideriv 0 = 0 ∧
-      (∀ u : ℝ, HasDerivAt staticDipoleAntideriv ((1 + u ^ 2) ^ 4)⁻¹ u) ∧
-      -(9639 : ℝ) / 10000 < cottinghamStaticDipole α (m_p / q₀) ∧
-      cottinghamStaticDipole α (m_p / q₀) < -(9638 : ℝ) / 10000 ∧
-      -(9614 : ℝ) / 10000 < cottinghamStaticDipole α ((84309 : ℝ) / 100) ∧
-      cottinghamStaticDipole α ((84309 : ℝ) / 100) < -(9613 : ℝ) / 10000) := by
+      (∀ u : ℝ, HasDerivAt staticDipoleAntideriv ((1 + u ^ 2) ^ 4)⁻¹ u)) := by
   have hcore :
       ∀ τ : ℝ, 0 < τ →
         let r := Real.sqrt τ
@@ -359,25 +350,6 @@ theorem cottingham_born_exact_asymptotics_and_bracket
       convert hsum using 1
       field_simp [h1u_ne]
       ring
-    have hq_pos : 0 < q₀ := by linarith
-    have hL_reeb_lo : (84530647 : ℝ) / 100000 < m_p / q₀ := by
-      rw [lt_div_iff₀ hq_pos]
-      nlinarith
-    have hL_reeb_hi : m_p / q₀ < (84530650 : ℝ) / 100000 := by
-      rw [div_lt_iff₀ hq_pos]
-      nlinarith
-    have hstat_reeb_lo : -(9639 : ℝ) / 10000 < cottinghamStaticDipole α (m_p / q₀) := by
-      unfold cottinghamStaticDipole
-      nlinarith
-    have hstat_reeb_hi : cottinghamStaticDipole α (m_p / q₀) < -(9638 : ℝ) / 10000 := by
-      unfold cottinghamStaticDipole
-      nlinarith
-    have hstat_843_lo : -(9614 : ℝ) / 10000 < cottinghamStaticDipole α ((84309 : ℝ) / 100) := by
-      unfold cottinghamStaticDipole
-      linarith
-    have hstat_843_hi : cottinghamStaticDipole α ((84309 : ℝ) / 100) < -(9613 : ℝ) / 10000 := by
-      unfold cottinghamStaticDipole
-      linarith
-    exact ⟨hF0, hFderiv, hstat_reeb_lo, hstat_reeb_hi, hstat_843_lo, hstat_843_hi⟩
+    exact ⟨hF0, hFderiv⟩
 
 end QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
