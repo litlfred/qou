@@ -32,7 +32,7 @@ $$
 **Corollaries.**
 
 1. *Strutinsky's method is forced by the filtered-algebra structure. Any alternative macroscopic-microscopic split implicitly chooses a different filtration on $H_n(q)$. The confinement filtration ([confinement level](#def:confinement-level)) is canonical, rendering the Strutinsky decomposition canonical.*
-2. *The shell correction $\delta E_{\mathrm{shell}}$ is computable without a phenomenological single-particle potential. It is exactly the residue sum ([GB residue spectral sum](#prop:gb-residue-spectral-sum)) applied to the :refterm[atomic braid]{#atomic-braid}. Magic-number enhancements arise algebraically when $\lambda$ is rectangular and $H_q(\lambda)$ factorises ([shell–Schur–Weyl self-duality](#prop:shell-schur-weyl-self-duality)).*
+2. *The shell correction $\delta E_{\mathrm{shell}}$ is computable without a phenomenological single-particle potential. It is exactly the residue sum ([GB residue spectral sum](#conj:gb-residue-spectral-sum)) applied to the :refterm[atomic braid]{#atomic-braid}. Magic-number enhancements arise algebraically when $\lambda$ is rectangular and $H_q(\lambda)$ factorises ([shell–Schur–Weyl self-duality](#prop:shell-schur-weyl-self-duality)).*
 
 **Scope.**
 *This identification frames the algebraic structure but does not replace a quantitative calculation. A direct numerical comparison between Strutinsky $\delta E_{\mathrm{shell}}$ at deformation $\beta_2$ and $\mathrm{Res}_{\mathrm{GB}}$ provides the natural next observational test.*

@@ -112,6 +112,7 @@ export default chapter({
         "mi-sw-abelianisation",
         "mi-sw-abelianisation-cartan",
         "mi-sw-abelianisation-cartan-proof",
+        "rem-mi-sw-cartan-seiberg-witten",
         "mi-sw-abelianisation-proof",
       ],
     }),
@@ -213,6 +214,7 @@ export default chapter({
       blocks: [
         "cohomological-embedding-chebyshev-genus-intro",
         "photon-filtration-depth-bounds",
+        "rem-photon-filtration-depth-upper-bound",
         "photon-stopping-depth",
         "borromean-photon-factorisations",
         "cohomological-embedding",

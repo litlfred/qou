@@ -25,26 +25,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSphereFine.lean": {
-   "Covers": [
-    "classical-choice"
-   ],
-   "Reach": [
-    "classical-choice"
-   ],
-   "coreData": [
-    "classical-choice"
-   ],
-   "fam": [
-    "classical-choice"
-   ],
-   "split0": [
-    "classical-choice"
-   ],
-   "split1": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "realRoot": [
     "classical-choice"
