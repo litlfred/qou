@@ -72,6 +72,23 @@ from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 import qbeta_e0  # noqa: E402
 import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR routine)
 
+
+def _ame2020_qbeta_mev_strs(z: int, a: int) -> tuple[str, str]:
+    """AME2020 atomic beta^- Q-value and its uncertainty in MeV, as exact decimal strings.
+
+    Read by (Z, A) from the vendored AME2020 file (single source); keV -> MeV is a decimal
+    point shift, done on the quoted digits so nothing passes through float arithmetic.
+    """
+    from codata_constants import _ame_entry  # noqa: E402, PLC0415
+
+    e = _ame_entry(z, a)
+    if e.get("beta_decay_type") != "B-" or e.get("beta_decay_energy_estimated"):
+        raise ValueError(f"AME2020 has no measured beta- Q-value for Z={z}, A={a}")
+    with mp.workdps(50):
+        q = mpf(repr(e["beta_decay_energy_keV"])) / 1000
+        u = mpf(repr(e["beta_decay_energy_unc_keV"])) / 1000
+        return mp.nstr(q, 15, strip_zeros=True), mp.nstr(u, 15, strip_zeros=True)
+
 WORK_DPS: int = 95
 SERIALIZE_DPS: int = 80
 ANNEX_A_DIR: Path = (
@@ -585,16 +602,21 @@ def compute_master_atlas() -> dict[str, Any]:
             "MeV",
         )
 
-        # Table A.3: 6 transfer-matrix nuclear beta^- Q-value benchmarks (bare canonical z = q^3/(q^2+1))
+        # Table A.3: 6 transfer-matrix nuclear beta^- Q-value benchmarks (bare canonical z = q^3/(q^2+1)).
+        # Reference: the AME2020 atomic Q-value and its uncertainty, read by (Z, A) from the vendored
+        # AME2020 file (single source, owner 2026-12-04), never typed. The old typed values for 60Co
+        # (0.31817) and 137Cs (0.51400) were the end-point energies of the main branch (to the 2.506 MeV
+        # level of 60Ni and to 137mBa), not Q-values (qou PR "beta Q references", 2026-12-07).
         beta_benchmarks = [
-            ("qbeta_3H_MeV", 1, 2, "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "0.01861", "0.00001"),
-            ("qbeta_14C_MeV", 6, 8, "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "0.15648", "0.00004"),
-            ("qbeta_60Co_MeV", 27, 33, "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "0.31817", "0.00013"),
-            ("qbeta_90Sr_MeV", 38, 52, "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "0.54590", "0.00007"),
-            ("qbeta_137Cs_MeV", 55, 82, "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "0.51400", "0.00021"),
-            ("qbeta_210Bi_MeV", 83, 127, "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "1.16270", "0.00006"),
+            ("qbeta_3H_MeV", 1, 2, "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$"),
+            ("qbeta_14C_MeV", 6, 8, "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$"),
+            ("qbeta_60Co_MeV", 27, 33, "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$"),
+            ("qbeta_90Sr_MeV", 38, 52, "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$"),
+            ("qbeta_137Cs_MeV", 55, 82, "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$"),
+            ("qbeta_210Bi_MeV", 83, 127, "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$"),
         ]
-        for b_key, zp, nn, _lbl, qexp_s, qerr_s in beta_benchmarks:
+        for b_key, zp, nn, _lbl in beta_benchmarks:
+            qexp_s, qerr_s = _ame2020_qbeta_mev_strs(zp, zp + nn)
             obs[b_key] = eval_obs(
                 b_key,
                 (lambda z_val, n_val: lambda me, q, mpi: _tm_qbare_mev_at(z_val, n_val, me, q))(zp, nn),
@@ -1061,14 +1083,20 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             ),
         ]
         tm_specs = [
-            ("qbeta_3H_MeV", "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ ($\\mathcal{L}_2$, $A=3$)", "$B_3$ chain ($Z: 1 \\to 2$, shell $1$)", "$0.01861 \\pm 0.00001\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_14C_MeV", "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ ($\\mathcal{L}_3$, $A=14$)", "$B_{14}$ chain ($Z: 6 \\to 7$, $N=8$ magic)", "$0.15648 \\pm 0.00004\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_60Co_MeV", "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$ ($\\mathcal{L}_3$, $A=60$)", "$B_{60}$ chain ($Z: 27 \\to 28$, shell $5$)", "$0.31817 \\pm 0.00013\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_90Sr_MeV", "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$ ($\\mathcal{L}_3$, $A=90$)", "$B_{90}$ chain ($Z: 38 \\to 39$, shell $6$)", "$0.54590 \\pm 0.00007\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_137Cs_MeV", "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$ ($\\mathcal{L}_3$, $A=137$)", "$B_{137}$ chain ($Z: 55 \\to 56$, $N=82$ magic)", "$0.51400 \\pm 0.00021\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_210Bi_MeV", "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$ ($\\mathcal{L}_3$, $A=210$)", "$B_{210}$ chain ($Z: 83 \\to 84$, $N'=126$ magic)", "$1.16270 \\pm 0.00006\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
+            ("qbeta_3H_MeV", "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ ($\\mathcal{L}_2$, $A=3$)", "$B_3$ chain ($Z: 1 \\to 2$, shell $1$)"),
+            ("qbeta_14C_MeV", "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ ($\\mathcal{L}_3$, $A=14$)", "$B_{14}$ chain ($Z: 6 \\to 7$, $N=8$ magic)"),
+            ("qbeta_60Co_MeV", "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$ ($\\mathcal{L}_3$, $A=60$)", "$B_{60}$ chain ($Z: 27 \\to 28$, shell $5$)"),
+            ("qbeta_90Sr_MeV", "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$ ($\\mathcal{L}_3$, $A=90$)", "$B_{90}$ chain ($Z: 38 \\to 39$, shell $6$)"),
+            ("qbeta_137Cs_MeV", "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$ ($\\mathcal{L}_3$, $A=137$)", "$B_{137}$ chain ($Z: 55 \\to 56$, $N=82$ magic)"),
+            ("qbeta_210Bi_MeV", "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$ ($\\mathcal{L}_3$, $A=210$)", "$B_{210}$ chain ($Z: 83 \\to 84$, $N'=126$ magic)"),
         ]
-        for b_key, sp_lbl, nf_lbl, exp_lbl in tm_specs:
+        _tm_za = {
+            "qbeta_3H_MeV": (1, 3), "qbeta_14C_MeV": (6, 14), "qbeta_60Co_MeV": (27, 60),
+            "qbeta_90Sr_MeV": (38, 90), "qbeta_137Cs_MeV": (55, 137), "qbeta_210Bi_MeV": (83, 210),
+        }
+        for b_key, sp_lbl, nf_lbl in tm_specs:
+            _q_s, _u_s = _ame2020_qbeta_mev_strs(*_tm_za[b_key])
+            exp_lbl = f"${_q_s} \\pm {_sci_unsigned_tex(mpf(_u_s), 2)}\\;\\mathrm{{MeV}}$ ([ame2020](#cite:ame2020))"
             m_b = obs[b_key]["_mpf"]
             pred_str = (
                 f"${mp.nstr(m_b['pred'], 6)} \\pm {_sci_unsigned_tex(m_b['sigma_pred'], 2)}\\;\\mathrm{{MeV}}$ "
