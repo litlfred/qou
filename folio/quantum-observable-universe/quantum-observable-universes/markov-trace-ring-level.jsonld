@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:markov-trace-ring-level",
+  "kind": "theorem",
+  "title": "The Markov trace on the Hecke tower over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-ring-level"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/jimbo1986",
+    "references/turaev1988"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level",
+  "text": "markov-trace-ring-level.md",
+  "provenance": "authored"
+}

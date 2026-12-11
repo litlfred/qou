@@ -20,7 +20,6 @@ export default chapter({
         "mba-intro",
         "hecke-gs-monotone-transfer",
         "hecke-permutahedron-sweep",
-        "twisted-star-gram-radical-quotient",
         "ecat-radical-shadow-price",
         "confinement-tower-chamber-gs",
         "substrate-period-mass-resolvent",

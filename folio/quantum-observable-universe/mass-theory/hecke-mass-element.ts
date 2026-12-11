@@ -19,6 +19,6 @@ export default definition({
     "def:mass-identity",
     "rem:hecke-algebra-from-braiding",
     // Fixes tr_M : H_n(R, q) -> k in the setup sentence.
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
 });
