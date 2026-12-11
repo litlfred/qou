@@ -175,6 +175,8 @@ export default chapter({
         "jucys-murphy-four-row-wigner-cusp",
         "jucys-murphy-four-row-wigner-cusp-proof",
         "jucys-murphy-four-row-wigner-cusp-benchmark",
+        "spin-isospin-edge-channel-split",
+        "spin-isospin-edge-channel-split-proof",
         "otsuka-monopole-tensor-iron-peak",
         "otsuka-monopole-tensor-iron-peak-proof",
         "otsuka-monopole-tensor-iron-peak-comparison",

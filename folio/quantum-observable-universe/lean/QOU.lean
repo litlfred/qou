@@ -2218,6 +2218,7 @@ import QOU.Nuclear.UndeclaredChoicesD2cu
 import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
+import QOU.Nuclear.SpinIsospinEdgeChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.VertexAverageIdentities
