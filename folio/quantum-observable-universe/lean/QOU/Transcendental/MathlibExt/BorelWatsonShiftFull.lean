@@ -28,7 +28,7 @@ import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 import MathlibExt.BorelWatsonBoundary
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Filter Bornology Topology Complex Set Asymptotics
 open scoped Topology
@@ -173,4 +173,4 @@ theorem watson_uniqueness_rhp_open {E : Type*} [NormedAddCommGroup E]
   obtain ⟨C, hfd, hgd, hfexp, hgexp, hfim, hgim, hre⟩ := hshift ε hε
   exact watson_uniqueness_shifted hb hs hfd hgd hfexp hgexp hfim hgim hre
 
-end QOU.Mathlib.Borel
+end Borel

@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "foster1924",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 554,
+      "entry": {
+        "id": "foster1924",
+        "source": {
+          "kind": "upload",
+          "file": "litlfred/qou-private@dc17d28b05a1:library/foster1924/bstj3-2-259.pdf"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-12-01T21:15:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-6"
+        },
+        "note": "Primary PDF verified directly (SHA-256 3b2592155aa6, 9 pp.) and stored in litlfred/qou-private@dc17d28b05a1:library/foster1924/bstj3-2-259.pdf; fair-use cited passage and cropped snapshot saved to folio/bib-qa-images/foster1924.png.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Proves Foster's Reactance Theorem for arbitrary finite lossless LC driving-point impedances: strict reactance monotonicity dX/domega > 0 between interlaced poles and zeros (resonances and antiresonances), providing the lossless reactive network counterpart to resistive Kramers barriers.",
+          "keyResults": [
+            {
+              "locator": "Thm 1 (pp. 259-261)",
+              "statement": "The driving-point impedance of any finite lossless network of inductances and capacitances is purely reactive Z = i X(omega) with rational X(omega) having simple, strictly alternating zeros and poles along omega >= 0 and strict positive slope dX/domega > 0 at every non-singular frequency.",
+              "useForFolio": "Lossless reactive resonance/antiresonance counterpart to dissipative resistive network reductions.",
+              "targets": [
+                "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Lossless reactive resonance/antiresonance counterpart to dissipative resistive network reductions.",
+              "target": "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-6"
+          },
+          "assessed_at": "2026-12-01T21:15:00Z",
+          "source_sha": "3b2592155aa6"
+        }
+      }
+    }
+  ]
+}

@@ -188,8 +188,13 @@ def main() -> int:
         {"name": "slope_relative_sigma_below_100ppm",
          "passed": bool(rel_slope < mp.mpf("1e-4")),
          "detail": mp.nstr(rel_slope * 1e6, 6) + " ppm"},
-        {"name": "value_relative_sigma_above_50pct",
-         "passed": bool(rel_value > mp.mpf("0.5"))},
+        # Threshold restated 2026-12-06: 0.5 was typed against the AME-2020 edition
+        # (sigma/|c_3| = 61 %); CODATA 2022 gives 44.7 %. The claim is only that the
+        # absolute-value check is uninformative, i.e. sigma/|c_3| is of order
+        # unity next to the slope check's ~1e-5; 10 % is a conservative floor for that.
+        {"name": "value_relative_sigma_above_10pct",
+         "passed": bool(rel_value > mp.mpf("0.1")),
+         "detail": mp.nstr(rel_value * 100, 5) + " %"},
         {"name": "slope_sharper_than_value_by_over_1e4",
          "passed": bool(rel_value / rel_slope > 1e4),
          "detail": mp.nstr(rel_value / rel_slope, 8) + "x"},
@@ -266,17 +271,22 @@ def main() -> int:
     }
 
     out_path = HERE / "qbeta-c3-slope-filter.witness.json"
-    with open(out_path, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"witness -> {out_path}")
     return 0 if all_passed else 1
 

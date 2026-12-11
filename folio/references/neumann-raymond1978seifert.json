@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neumann-raymond1978seifert",
+  "type": "chapter",
+  "title": "Seifert manifolds, plumbing, mu-invariant and orientation reversing maps",
+  "author": [
+    {
+      "family": "Neumann",
+      "given": "Walter"
+    },
+    {
+      "family": "Raymond",
+      "given": "Frank"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "container-title": "Algebraic and Geometric Topology (LNM 664), 163-196",
+  "note": "Scan; plumbing/Seifert normal form conventions. Details UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

@@ -1,0 +1,1 @@
+**:defterm[Inner product space]{#inner-product-space}.** An inner product space over $\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$ is a normed vector space with a map $\langle \cdot, \cdot \rangle$ that is conjugate-symmetric and linear in one argument, with $\lVert x \rVert^2 = \mathrm{Re}\langle x, x \rangle$.

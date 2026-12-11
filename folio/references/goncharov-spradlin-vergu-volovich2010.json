@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goncharov-spradlin-vergu-volovich2010",
+  "type": "article-journal",
+  "title": "Classical polylogarithms for amplitudes and Wilson loops",
+  "author": [
+    {
+      "family": "Goncharov",
+      "given": "Alexander B."
+    },
+    {
+      "family": "Spradlin",
+      "given": "Marcus"
+    },
+    {
+      "family": "Vergu",
+      "given": "Cristian"
+    },
+    {
+      "family": "Volovich",
+      "given": "Anastasia"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "105",
+  "issue": "15",
+  "page": "151605",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.105.151605",
+  "URL": "https://arxiv.org/abs/1006.5703",
+  "note": "Journal, volume, issue and DOI checked on the OSTI record 21467010; article number 151605 not shown there. arXiv:1006.5703. §III.2 eqs. (10)-(14): the symbol of a weight-k iterated integral of dlog R_i is R_1 ⊗ … ⊗ R_k; eq. (16): symbol of Li_k(z) is -(1-z) ⊗ z ⊗ … ⊗ z; §III.3 eq. (17): the symmetry condition on the symbol. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

@@ -1,32 +1,7 @@
-The QOU non-degeneracy axiom ensures the Frobenius form
-$\int_A \colon A \to \mathbf{1}$ is non-degenerate, inducing the
-Frobenius self-duality $A \cong A^{\vee}$
-(the fibre-adjoint involution, constructed later in this chapter). Define a dagger on
-morphisms by $f^{\dagger} = \int_A \circ \mu(S(f) \otimes -)$, where
-$S$ is the antipode. Non-degeneracy of $\int_A$ and faithfulness
-of $\tau$ imply $f^{\dagger} \circ f = 0 \Rightarrow f = 0$, so this
-is a positive-definite dagger structure
-([positive definite dagger](#prop:positive-definite-dagger)).
+The lemma turns the geometric condition "$g$ preserves the inner product" into the matrix condition $g^* g = I$ that defines $\mathrm{U}(2)$. The bridge is that an inner product is determined by its values on a basis, so preserving it on all vectors is the same as preserving it on basis vectors, and those values are exactly the entries of $g^* g$.
 
-It remains to show that every tensor automorphism $g \in G$ preserves this
-dagger, forcing unitarity on $\tau(V)$. By naturality, $g$ commutes
-with every morphism in $\mathbf{C}$; in particular with the antipode
-$S$ and the Frobenius form $\int_A$:
+Let $g$ be a $2 \times 2$ complex matrix with $\langle g x, g y \rangle = \langle x, y \rangle$ for all $x, y \in \mathbb{C}^2$, where $\langle x, y \rangle = \bar{x}^{\mathsf T} y$, and write $g^* = \bar{g}^{\mathsf T}$. The left side is $\overline{(gx)}^{\mathsf T}(gy) = \bar{x}^{\mathsf T}(g^* g)\,y$, so the hypothesis says $\bar{x}^{\mathsf T}(g^* g)\,y = \bar{x}^{\mathsf T} y$ for all $x, y$. Taking $x = e_i$ and $y = e_j$ in the standard basis picks out the $(i, j)$ entry on each side, so the $(i, j)$ entry of $g^* g$ is $\delta_{ij}$ and $g^* g = I$.
 
-$$
-  \tau(S) \circ g_A = g_A \circ \tau(S),
-  \qquad
-  \tau({\textstyle\int_A}) \circ g_A = \tau({\textstyle\int_A}).
-$$
+The definition of $\mathrm{U}(2)$ asks for $g g^* = I$ as well. For square matrices one-sided inverses are two-sided: $\det(g^*)\det(g) = 1$ shows $\det g \neq 0$, so $g$ is invertible, and multiplying $g^* g = I$ on the right by $g^{-1}$ gives $g^* = g^{-1}$, hence $g g^* = I$. So $g \in \mathrm{U}(2)$, and applying this to each element of a group $G$ of such matrices gives $G \subseteq \mathrm{U}(2)$.
 
-Applying $\tau$ to the defining formula
-$f^{\dagger} = \int_A \circ \mu(S(f) \otimes -)$ shows that
-conjugation by $g_V$ preserves the induced Hermitian pairing
-$\langle f_1, f_2 \rangle
-   := \tau(\int_A) \circ \tau(\mu)(\tau(S)(f_1) \otimes f_2)$
-on $\mathrm{End}(\tau(V))$. Restricting to $\mathrm{Hom}(\mathbf{1},
-\tau(V)) \cong \tau(V)$, this gives
-$\langle g_V v, g_V w \rangle = \langle v, w \rangle$ for all
-$v, w \in \tau(V)$, which is equivalent to
-$g_V^{\dagger} g_V = \mathrm{id}_{\tau(V)}$, i.e.
-$g_V^{-1} = g_V^{\dagger}$. Hence $G \subseteq \mathrm{U}(2)$. $\square$
+The positive-definiteness of the inner product enters through the hypothesis that the basis is orthonormal for the standard form. For an indefinite Hermitian form the same computation gives $g^* J g = J$ with $J = \mathrm{diag}(1, -1)$, and the conclusion would be $\mathrm{U}(1,1)$ instead. $\square$

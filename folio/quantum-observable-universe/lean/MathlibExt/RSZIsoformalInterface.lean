@@ -48,7 +48,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Ring
 
-namespace QOU.MathlibExt.RSZ
+namespace RSZ
 
 open Finset
 
@@ -199,4 +199,4 @@ theorem rszIsoformalDim_pos_of_classification_two (r μ : Fin 2 → ℤ)
     0 < rszIsoformalDim 2 r μ :=
   rszIsoformalDim_two_pos r μ (hcls.ranks_pos 0) (hcls.ranks_pos 1)
 
-end QOU.MathlibExt.RSZ
+end RSZ

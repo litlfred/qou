@@ -1,18 +1,40 @@
-The :refterm[electron]{#electron-knot} is the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link (the trefoil $3_1$ is kept as the backup reading). Neither closure has a hyperbolic complement, so the hyperbolic volume is $0$ under either reading. The electron sits at the base of the topological tower, providing the unit against which all other masses are measured. The Higgs field is identified with the figure-eight knot $4_1$ ([cohomological embedding](#prop:cohomological-embedding)). Its algebraic quantum volume $\mathrm{Vol}_q(\beta_{4_1})$ τ-realises to the hyperbolic-volume constant $\mathrm{Vol}(4_1) \approx {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$.
-
-Applying the algebraic topological mass formula ([algebraic topological mass](#prop:topological-mass-formula-algebraic)) to the muon–electron ratio eliminates the overall mass scale. This gives $m_\mu / m_e = \Phi_1(4_1) / \hbar_q^{2}$ at the $\mathbb{Q}(q)$ level. Here, $\Phi_1(4_1) = \tau_{\mathrm{arch}}(\mathrm{Vol}_q(4_1))$ is the $\tau_{\mathrm{arch}}$-image of the algebraic quantum volume ([Algebraic quantum volume $\mathrm{Vol}_q(K)$](#def:algebraic-quantum-volume)). Under $\tau_{\mathrm{arch}}$, the value $\Phi_1(4_1)$ specialises to the numerical hyperbolic volume $\mathrm{Vol}(4_1)$ via the volume conjecture \cite{kashaev1997, murakami-murakami2001}. This constitutes τ-side naming of the algebraic value, not a derivation input. Substituting $\hbar_q = 1 - q^{-1}$ and the CODATA value $m_\mu / m_e \approx 206.7682827(46)$ yields
+Take any volume-proportional ansatz $\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ (including $\rho \equiv 1$),
+with $m_e \neq 0$ and $\rho(4_1) \neq 0$, and suppose a relation
 
 $$
-  \hbar_q^{2}
-  = \frac{\mathrm{Vol}(4_1)}{m_\mu / m_e}
-  = \frac{{{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}}{{{ qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 7 }}}
-  \approx {{ qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q_sq | precision: 4 }},
-  \qquad
-  \hbar_q \approx {{ qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q | precision: 4 }},
+  a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)
 $$
 
-so $1/q = 1 - {{ qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q | precision: 4 }} = {{ qou.computations.q-pinning-50-digit.derived_50_digit.q_inv | precision: 4 }}$ and $q \approx {{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6 }}$.
+held for every skein triple, with $(a, b) \neq (0, 0)$.
 
-The relation fixes $q$ only. No skein relation holds for the mass functional
-itself: see [the remark](#rem:skein-mass-relation) for the figure-eight
-counterexample. $\square$
+In the standard diagram of the figure-eight knot $4_1$ there is a
+crossing $x$ such that changing $x$ gives the unknot and smoothing $x$
+gives the Hopf link; this is the first step of the Conway skein
+computation of $\nabla_{4_1}$ \cite{lickorish1997}. Orient $4_1$ so that
+$x$ is positive; then $(L_+, L_-, L_0) = (4_1, 0_1, \mathrm{Hopf})$. The
+complements of the unknot and of the Hopf link are a solid torus and
+$T^2 \times I$, which carry no hyperbolic structure, so their hyperbolic
+volume is $0$ \cite{thurston1978}. The relation gives
+$a\,\mathfrak{m}(4_1) = 0$.
+
+The figure-eight knot is amphichiral, and mirroring reverses the sign of
+every crossing while preserving hyperbolic volume. Applying the mirror to
+the triple above produces a triple $(L_+, L_-, L_0) = (0_1, 4_1, \mathrm{Hopf}^*)$
+in which every term other than $4_1$ again has volume $0$, so
+$b\,\mathfrak{m}(4_1) = 0$.
+
+Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
+$4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$,
+and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
+such relation exists.
+
+For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$, the Hecke skein relation gives
+$\mathrm{tr}_M(L_+) - \mathrm{tr}_M(L_-) = (q - q^{-1})\,\mathrm{tr}_M(L_0)$ up
+to framing and normalisation; taking absolute values yields only the
+inequality $\bigl|\mathfrak{m}(L_+) - \mathfrak{m}(L_-)\bigr| \le |q - q^{-1}|\,\mathfrak{m}(L_0)$,
+not a linear relation among the masses.
+
+The second paragraph of the remark requires no proof: the relation
+$m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the second calibration
+([three-calibration discipline](#def:three-calibration-discipline)), the
+equation that defines $q_0$, not a consequence of the formula. $\square$

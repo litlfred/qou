@@ -80,7 +80,7 @@ Three uses:
    = 1/\varepsilon$, and the regularised value is the
  standard-part.
 
-2. **CODATA fits**: the QOU mass formula's $\sim 4\%$ MAE on
+2. **CODATA \cite{codata2022} fits**: the QOU mass formula's $\sim 4\%$ MAE on
  $\mathcal{Q}$-values may be partly attributable to a small
  non-Frobenius deviation in the underlying algebra. An
  infinitesimal Frobenius axiom would absorb such deviations

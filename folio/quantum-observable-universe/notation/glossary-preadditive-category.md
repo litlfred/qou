@@ -1,0 +1,1 @@
+**:defterm[Preadditive category]{#preadditive-category}.** A preadditive category is a category whose hom-sets are abelian groups, with composition bilinear: $(f + f') \circ g = f \circ g + f' \circ g$ and $f \circ (g + g') = f \circ g + f \circ g'$.

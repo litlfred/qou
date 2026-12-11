@@ -1,0 +1,50 @@
+I, 1. Historische Einleitung. 151
+
+(22) B = — EA, (4A? — A,A,) + &" (2AJA® Ay)
++" (— 2A? + A?) + et, (Ay? — AyA,),
+als zugehörige Gleichung fünften Grades aber die nachstehende:
+
+ı,
+(23) + 10B?+50B— AQa— Y=0,
+
+wo II die Diseriminante der Jacobi’schen Gleichung (20) ist*).
+
+Die Multiplicatorgleichung sechsten Grades der elliptischen Functionen
+(auf welche Jacobi’s Bemerkung zunächst Bezug nahm) ist in (20)
+natürlich als besonderer Fall enthalten. Brioschi findet”*), dass die-
+selbe im Wesentlichen durch die Bedingung B—= 0 charakterisirt ist,
+worauf (23) eine Bring’sche Gleichung wird. Herrn Kronecker gebührt
+das Verdienst, zuerst auf den Fall A= 0 seine Aufmerksamkeit gerichtet
+und auch dessen Lösung durch elliptische Functionen bewerkstelligt zu
+haben. Wir brauchen seine anfänglichen Formeln, wie er dieselben
+in seinem Briefe an Hermite angibt***), und wie Brioschi dieselben
+sodann in der sogleich noch ausführlicher zu besprechenden Abhand-
+lung im ersten Bande der Atti des Istitnto Lombardof) bewiesen
+hat, hier nicht ausführlich mitzutheilen. Denn sie vereinfachen sich
+beträchtlich, wenn man statt des Moduls % (den Hr. Kronecker ge-
+brauchte) die rationalen Invarianten des elliptischen Integrals: g,, 95, 4
+einführt, und in dieser vereinfachten Form haben wir die betreffenden
+Auflösungsformeln schon oben kennen gelernt (1, 5, $ 8). In der That
+ist die Jacobische Gleichung sechsten Grades mit A = 0 nichts Anderes,
+als jene einfachste Resolvente sechsten Grades, welche wir I, 4, $ 15 beim
+Tkosaeder aufgestellt haben, wir haben nur
+
+(24) Aa, h=aı, =— 2’
+und entsprechend
+(25) B=-f,‚(=—-H
+
+zu setzen. Zugleich verwandelt sich für A = 0 die Resolvente fünften
+Grades (23) in folgende Bu
+(26) + 10Ba’ + 45BB — V = 0,
+
+was mit Formel (27) von I, 4, $ 11 übereinstimmt. Wir erwähnen
+
+*) Ich habe entgegen der ursprünglichen Formel von Brioschi die Zahlen-
+coefficienten hier so angegeben, wie dies später Joubert gethan hat (Sur P’equation
+du sixieme degre, Comptes Rendus t. 64, 1867).
+
+*#) | c. p. 175, 256.
+er) Comptes Rendus t. 46 (Juni 1858). a
++) Sul metodo di Kronecker per la risoluzione delle equazioni di quinto grado
+
+(Nov. 1858).

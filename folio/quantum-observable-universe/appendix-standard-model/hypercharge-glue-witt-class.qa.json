@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50fbd01025b2",
+          "ts": "fe2ee6bf113c",
+          "lean": "d9cfda45737f",
+          "lean_statement": "79faa5f7392e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:01.896Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Part 1: glue_exists_iff_level (l.127, hyp IsUnit ℓ, ↔ ℓ∈{1,13,37,49}) + glue_iff_of_level (l.132) + glue_iff (l.122). Part 2: perp_card (l.144, 30), perp_eq_span (l.148), quotient_form (l.154, =24k² over 60 = 2k²/5), su5_witt_order_two (l.167, ⟨(1,2)⟩ isotropic and 5 elements). Part 3: negY_isometry (l.181), isotropic_neg_form_iff (l.96), glue_sign_blind (l.196). Witt-equivalence A ~ H⊥/H and 'Lagrangian ⇔ trivial class' are cited (DGNO 2010, DMNO 2013) in both Lean docstring and narrative proof. The 'no condition stated through the metric group' clause is a meta-consequence of the proved isom"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:01.896Z"
+}

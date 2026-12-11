@@ -1,0 +1,70 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-01T14:16:44.113379+00:00",
+  "commitSha": "771cb3964cf1b904ff44117e621b3b4e9c4aba5b",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 14046,
+  "computation": "collision-height-cut-probe",
+  "scriptFile": "collision_height_cut_probe.py",
+  "scriptHash": "0368646eb132",
+  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/collision_height/collision_height_cut_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/collision_height/collision_height_cut_probe.py"
+  },
+  "description": "Exact rational cut {g_L | g_R} on the matrix-test (reading 2) dual value g* for three bonded particles in H_9(q), valid for every q in a ball around the 50-digit proton pin. Verified from a rational certificate by exact LDL^T over Q and ball arithmetic in q; no float. Model units. Lean: QOU.Confinement.CollisionSDP (weak_duality, symmPart_posSemidef_iff).",
+  "parameters": {
+    "q_hat": "1.1099785827513808075916690956107688798744991218736",
+    "radius": "1e-50",
+    "arb_prec_bits": 600,
+    "blend_eps": "1/100000000000000000000000000000000000000000000"
+  },
+  "data": {
+    "checks": {
+      "mu_nonneg": true,
+      "Yhat_symmetric": true,
+      "Yhat_psd_over_Q": true,
+      "weights_nonneg": true,
+      "weights_sum_one": true,
+      "weights_in_state_set": true,
+      "mixture_alone_nonneg": true,
+      "mixture_pd_every_block": true,
+      "cut_nonempty": true
+    },
+    "g_L": "3034604564033126810860344962754041670218637639242059339212549374752902345175270760816223231199885440619143064153590313618600586746264274898280784412009719447078816701968223130289149/129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+    "g_R": "234020922291049901850209430826378222866721599803941610154223492574574027255435672515828467862938553121159882750852845727276047006650023892469908485413202931467717104151117679/10000000000000000000000000000000000000000000000000000000000000281561280242741719264564866402755702194615477002348461473461341783910000000000000000000000000000000000000000000",
+    "g_L_decimal": "23.4020922291049901850209430826378222866721598742892204751638",
+    "g_R_decimal": "23.4020922291049901850209430826378222866721599803941610154223",
+    "width_decimal": "1.0610e-43",
+    "argmin_lower": [
+      [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    ],
+    "all_checks_pass": true
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact fmpq/arb character arithmetic over Hecke tableaux; no q0 is read"
+}

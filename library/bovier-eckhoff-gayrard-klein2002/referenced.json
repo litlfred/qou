@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Metastability and low lying spectra in reversible Markov chains",
+    "version": "math/0007160v1",
+    "document_number": "Commun. Math. Phys. 228(2), 219-255 (2002); DOI 10.1007/s002200200609",
+    "date": "2002-07-01",
+    "publisher": "Springer (Communications in Mathematical Physics; arXiv:math/0007160v1)"
+  },
+  "source": {
+    "file": "litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/0007160v1.pdf",
+    "sha256": "43b20161a2213a0e72eae21a5a3f701348acd46dd3a4d1922a34e6517eeeb042",
+    "bytes": 327763,
+    "mtime": "2026-12-01T21:05:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/dc17d28b05a14d470e23d32b883591ca56a68000/library/arxiv-math-0007160v1/0007160v1.pdf"
+      }
+    },
+    "note": "Full PDF stored in litlfred/qou-private (PR #6); fair-use directly cited theorem record in candidates.json and cropped snapshot in folio/bib-qa-images/bovier-eckhoff-gayrard-klein2002.png."
+  },
+  "withheld": {
+    "what": "full uncropped document text and non-cited pages",
+    "why": "Owner ruling 2026-12-01: full PDFs stay in litlfred/qou-private; public qou holds bibliographic metadata, fair-use directly cited theorem claims, and cropped snapshot."
+  }
+}

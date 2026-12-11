@@ -28,18 +28,18 @@ namespace QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
 
 open Matrix QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `FE` on the `(2,1)` weight space. -/
-def FEp (q : R) : Matrix (Fin 3) (Fin 3) R := !![q⁻¹ ^ 2, q⁻¹, 1; q⁻¹, 1, q; 1, q, q ^ 2]
+noncomputable def FEp (q : R) : Matrix (Fin 3) (Fin 3) R := !![Ring.inverse q ^ 2, Ring.inverse q, 1; Ring.inverse q, 1, q; 1, q, q ^ 2]
 /-- `EF` on the `(2,1)` weight space. -/
-def EFp (q : R) : Matrix (Fin 3) (Fin 3) R := !![1 + q⁻¹ ^ 2, q⁻¹, 1; q⁻¹, 2, q; 1, q, q ^ 2 + 1]
+noncomputable def EFp (q : R) : Matrix (Fin 3) (Fin 3) R := !![1 + Ring.inverse q ^ 2, Ring.inverse q, 1; Ring.inverse q, 2, q; 1, q, q ^ 2 + 1]
 /-- `FE` on the `(1,2)` weight space. -/
-def FEn (q : R) : Matrix (Fin 3) (Fin 3) R := !![1 + q⁻¹ ^ 2, q⁻¹, 1; q⁻¹, 2, q; 1, q, q ^ 2 + 1]
+noncomputable def FEn (q : R) : Matrix (Fin 3) (Fin 3) R := !![1 + Ring.inverse q ^ 2, Ring.inverse q, 1; Ring.inverse q, 2, q; 1, q, q ^ 2 + 1]
 /-- `EF` on the `(1,2)` weight space. -/
-def EFn (q : R) : Matrix (Fin 3) (Fin 3) R := !![q⁻¹ ^ 2, q⁻¹, 1; q⁻¹, 1, q; 1, q, q ^ 2]
+noncomputable def EFn (q : R) : Matrix (Fin 3) (Fin 3) R := !![Ring.inverse q ^ 2, Ring.inverse q, 1; Ring.inverse q, 1, q; 1, q, q ^ 2]
 
-/-- The commutator `[E, F] = (K - K⁻¹)/(q - q⁻¹)` acts by `+1` on the `(2,1)` space. -/
+/-- The commutator `[E, F] = (K - K⁻¹)/(q - Ring.inverse q)` acts by `+1` on the `(2,1)` space. -/
 theorem EFp_eq (q : R) : EFp q = FEp q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [EFp, FEp] <;> ring
 
@@ -47,52 +47,60 @@ theorem EFp_eq (q : R) : EFp q = FEp q + 1 := by
 theorem FEn_eq (q : R) : FEn q = EFn q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [FEn, EFn] <;> ring
 
-theorem FEp_comm₁ (q : R) (hq : q ≠ 0) : FEp q * A₁ q = A₁ q * FEp q := by
+theorem FEp_comm₁ (q : R) (hq : IsUnit q) : FEp q * A₁ q = A₁ q * FEp q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [FEp, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [FEp, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem FEp_comm₂ (q : R) (hq : q ≠ 0) : FEp q * A₂ q = A₂ q * FEp q := by
+theorem FEp_comm₂ (q : R) (hq : IsUnit q) : FEp q * A₂ q = A₂ q * FEp q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [FEp, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [FEp, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem EFn_comm₁ (q : R) (hq : q ≠ 0) : EFn q * B₁ q = B₁ q * EFn q := by
+theorem EFn_comm₁ (q : R) (hq : IsUnit q) : EFn q * B₁ q = B₁ q * EFn q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [EFn, B₁, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [EFn, B₁, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem EFn_comm₂ (q : R) (hq : q ≠ 0) : EFn q * B₂ q = B₂ q * EFn q := by
+theorem EFn_comm₂ (q : R) (hq : IsUnit q) : EFn q * B₂ q = B₂ q * EFn q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [EFn, B₂, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [EFn, B₂, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
 /-- Sector scalars on the proton space: `FE` has roots `0` and `[3] = q² + 1 + q⁻²`. -/
-theorem FEp_sector (q : R) (hq : q ≠ 0) :
-    FEp q * (FEp q - (q ^ 2 + 1 + q⁻¹ ^ 2) • (1 : Matrix (Fin 3) (Fin 3) R)) = 0 := by
+theorem FEp_sector (q : R) (hq : IsUnit q) :
+    FEp q * (FEp q - (q ^ 2 + 1 + Ring.inverse q ^ 2) • (1 : Matrix (Fin 3) (Fin 3) R)) = 0 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [FEp, Matrix.mul_apply, Fin.sum_univ_three, Matrix.sub_apply, Matrix.one_apply] <;>
-    field_simp <;> ring
+    grind
 
 /-- Sector scalars on the neutron space: `EF` has the same roots `0` and `[3]`. -/
-theorem EFn_sector (q : R) (hq : q ≠ 0) :
-    EFn q * (EFn q - (q ^ 2 + 1 + q⁻¹ ^ 2) • (1 : Matrix (Fin 3) (Fin 3) R)) = 0 := by
+theorem EFn_sector (q : R) (hq : IsUnit q) :
+    EFn q * (EFn q - (q ^ 2 + 1 + Ring.inverse q ^ 2) • (1 : Matrix (Fin 3) (Fin 3) R)) = 0 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [EFn, Matrix.mul_apply, Fin.sum_univ_three, Matrix.sub_apply, Matrix.one_apply] <;>
-    field_simp <;> ring
+    grind
 
 /-- `P` sends `EF` on the proton space to `FE` on the neutron space. -/
-theorem intertwine_EF_FE (q : R) (hq : q ≠ 0) : P q * EFp q = FEn q * P q := by
+theorem intertwine_EF_FE (q : R) (hq : IsUnit q) : P q * EFp q = FEn q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, EFp, FEn, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [P, EFp, FEn, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
 /-- `P` sends `FE` on the proton space to `EF` on the neutron space. -/
-theorem intertwine_FE_EF (q : R) (hq : q ≠ 0) : P q * FEp q = EFn q * P q := by
+theorem intertwine_FE_EF (q : R) (hq : IsUnit q) : P q * FEp q = EFn q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, FEp, EFn, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp
+    simp [P, FEp, EFn, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-private theorem trace_conj (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+private theorem trace_conj (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (Xp Xn : Matrix (Fin 3) (Fin 3) R) (hX : P q * Xp = Xn * P q) (w : List Bool) :
     trace (Xn * word (B₁ q) (B₂ q) w) = trace (Xp * word (A₁ q) (A₂ q) w) := by
   have hdet : IsUnit (P q).det := by
     rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    exact hq2.neg.mul (hq.ringInverse.pow 4)
   have hw : word (B₁ q) (B₂ q) w = P q * word (A₁ q) (A₂ q) w * (P q)⁻¹ := by
     rw [intertwine_word q hq w, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
   have hXn : Xn = P q * Xp * (P q)⁻¹ := by
@@ -106,18 +114,18 @@ private theorem trace_conj (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 
 /-- **State-swapped traces.** For every braid word, `FE` on the neutron space has the same
 plain trace as `EF` on the proton space. -/
-theorem trace_FEn_eq_EFp (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
+theorem trace_FEn_eq_EFp (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace (FEn q * word (B₁ q) (B₂ q) w) = trace (EFp q * word (A₁ q) (A₂ q) w) :=
   trace_conj q hq hq2 _ _ (intertwine_EF_FE q hq) w
 
 /-- … and `EF` on the neutron space matches `FE` on the proton space. -/
-theorem trace_EFn_eq_FEp (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
+theorem trace_EFn_eq_FEp (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace (EFn q * word (B₁ q) (B₂ q) w) = trace (FEp q * word (A₁ q) (A₂ q) w) :=
   trace_conj q hq hq2 _ _ (intertwine_FE_EF q hq) w
 
 /-- **Symmetric insertion.** `FE + EF` has equal plain traces on the two weight spaces for every
 braid word, so it adds nothing to the `K`-weight ratio. -/
-theorem trace_symmetric_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
+theorem trace_symmetric_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace ((FEn q + EFn q) * word (B₁ q) (B₂ q) w)
       = trace ((FEp q + EFp q) * word (A₁ q) (A₂ q) w) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,

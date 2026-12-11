@@ -55,7 +55,7 @@ reproduces the legacy triple, and the committed values carry the methodology tag
 `"manual-historical-volume-match"` — they are hand-assigned rather than derived.
 
 The ${}^{4}\mathrm{He}$ case uses the magic $A \cdot 8G$ closure rule rather than a
-census knot. A binding-arbiter probe against AME2020
+census knot. A binding-arbiter probe against AME2020 \cite{ame2020}
 does **not** confirm an
 integer $\nu_{\mathrm{SDP}}(⁴\mathrm{He})$: the data-pinned prefactor is
 $\rho_F(⁴\mathrm{He}) = B_{\mathrm{AME}}/(m_e A\,8G) \approx 1.889$, which sits
@@ -126,7 +126,7 @@ in QOU compute and content (per
 [`atom-knot-mass-derivation`](#conj:atom-knot-mass-derivation) §Notation):
 
 - $\nu_{\mathrm{SDP}}$ — integer Wedderburn multiplicity (this conjecture)
-- $\rho_K$ — CODATA-fit density per knot
+- $\rho_K$ — CODATA-fit \cite{codata2022} density per knot
 - $\rho_F$ — Kashaev prefactor in the formal derivation (unnamed, compute-only)
 
 The present convention consolidates around the canonical $\nu_{\mathrm{SDP}}$ name,

@@ -1,0 +1,9 @@
+sigma1 = Matrix([[-1/(q**3 + q), 1], [(q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1), q**3/(q**2 + 1)]])
+braid PASS
+P3_det PASS
+P3_tr PASS
+P3_sq PASS
+P1 PASS
+P2 PASS
+P4 PASS
+P5: electron character on (2,1) = tr Delta = 0 for all q: PASS

@@ -1,42 +1,42 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-22T15:05:16.039918+00:00",
-  "commitSha": "5ff5816dee7d6c44e6fe19f391401f072171f70f",
+  "computedAt": "2026-12-07T21:08:38.519305+00:00",
+  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
   "assertions": [
     {
       "name": "m_p_matches_codata_within_1ppm",
-      "computed": "0.000002851787521128885851270994254155494197045191587521683853869159611414295",
+      "computed": "0.00000285178752112888585127099425415549419704629813279175715970843",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
       "unit": "ppm",
       "source": "m_p substrate identity should match CODATA m_p within 1 ppm — observed 0.24 ppm, well within tolerance."
     },
     {
       "name": "m_n_matches_codata_within_10ppb",
-      "computed": "486288.2589992101947627729618449772467275564208716363755650358878854401",
+      "computed": "18352.1832901210962869565097130156759391248939822223164936160",
       "expected": "0.0",
       "passed": false,
-      "tolerance": "10.0",
+      "tolerance": "10.0000000000000000000000000000000000000000000000000000000000",
       "unit": "ppb",
-      "source": "m_n via the scored D1 = A Q_β (n→p+e+ν̄) against CODATA m_n at 10 ppb. It FAILS: −486 ppm, because the scored Q_β is −58.4 % (conditional on C1–C3). Kept failing on purpose: the tolerance is the target, not a bound sized to the miss. Before 2026-11-21 it also failed (+501 ppb) on the retired mixed base."
+      "source": "m_n via the scored D1 = A Q_β (n→p+e+ν̄) against CODATA m_n at 10 ppb. It FAILS: −18.4 ppm, because the scored Q_β is −2.20 % (covariant unit m_e·[2]²/m_rw·tower, owner rulings 2026-12-07; conditional on C1–C3). Kept failing on purpose: the tolerance is the target, not a bound sized to the miss. Before 2026-11-21 it also failed (+501 ppb) on the retired mixed base."
     },
     {
       "name": "borromean_v3_e3_plus_e21_equals_full_trace",
-      "computed": "7.244543263061369894007295432710233424546024958511310551666091911948401e-71",
+      "computed": "7.24454326306136989400729543271023342454602495851131055166609e-71",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-45",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-45",
       "unit": "dimensionless",
       "source": "Exact central idempotent trace decomposition tr(e_{(3)} V³) + tr(e_{(2,1)} V³) = tr(V³) on the 3-strand nucleon weight spaces W_p and W_n (QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_e3p_borromeanV3, trace_e21p_borromeanV3)."
     },
     {
       "name": "borromean_v3_conn_proton_closes_mup_gap_within_1sigma",
-      "computed": "0.36221687584065042857121592477269110063680957194783702852597928157126",
+      "computed": "0.362216875840650428571215924772691100636809571947837028525979",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
       "unit": "sigma",
       "source": "RECORD OF A SELECTED COMBINATION, not a zero-parameter prediction (bean qou-99qc, 2026-11-19): connected 4th-order Borromean proton QED term M_p^QED,conn = m_e·|tr_bar_conn(p, V³)| (+0.220077 keV, QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_QAdjp_borromeanV3), with the m_e scale and the adjacent-pair restriction both chosen. Checks that the recorded combination reproduces +8.06 ppb = +0.36σ; it is not evidence that the μ–p tension (9.5σ on the ratio) is closed."
     }
@@ -45,8 +45,8 @@
   "durationMs": 4,
   "computation": "m-p-substrate-identity-50dps",
   "scriptFile": "m_p_substrate_identity_50dps.py",
-  "scriptHash": "6f13b1f96b54",
-  "scriptCommitSha": "55ca73e75d5a1a020cd996effddd5a5f5c2762b2",
+  "scriptHash": "37d5192ac2ff",
+  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -62,7 +62,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -70,7 +70,7 @@
     ],
     "reproduce": "python3 -u computations/m_p_substrate_identity_50dps.py"
   },
-  "description": "Production substrate-categorical prediction of m_p and m_n from (m_e, m_μ, q_0) using Lean-proved closed forms for |tr_M(β_Bor)| and [3]_q!. The neutron uses the 3-input chain m_n = m_p + Q_β + m_e with Q_β the scored owner-ruled D1 = A cell |ε_flavour(V³)|·E₀ (−486 ppm on m_n, conditional on conjectures C1–C3; switched from the retired z = 1 mixed base on 2026-11-21, issue #8769); the Hecke-skein flavor-split is a secondary ratio. CAL-3 (Q_β) is NOT used as input — Q_β becomes a DERIVED quantity. Substrate identity: m_p = 2·m_μ·|tr_M|·[3]_q!/q^3 - 12·m_e where the '12' is the Ocneanu cancellation reciprocal.",
+  "description": "Production substrate-categorical prediction of m_p and m_n from (m_e, m_μ, q_0) using Lean-proved closed forms for |tr_M(β_Bor)| and [3]_q!. The neutron uses the 3-input chain m_n = m_p + Q_β + m_e with Q_β the scored owner-ruled D1 = A cell |ε_flavour(V³)|·E₀ (per-state ÷ dim W reading, owner ruling 2026-12-05; +177 ppm on m_n, conditional on conjectures C1–C3; switched from the retired z = 1 mixed base on 2026-11-21, issue #8769); the Hecke-skein flavor-split is a secondary ratio. CAL-3 (Q_β) is NOT used as input — Q_β becomes a DERIVED quantity. Substrate identity: m_p = 2·m_μ·|tr_M|·[3]_q!/q^3 - 12·m_e where the '12' is the Ocneanu cancellation reciprocal.",
   "contentBlock": "conj:proton-mass-substrate-identity",
   "auditOnly": "docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md",
   "parameters": {
@@ -89,17 +89,17 @@
     },
     "predictions": {
       "m_p_MeV": "938.27208942732424736394",
-      "m_n_MeV": "939.108522306748939071231",
-      "M_N_MeV": "938.6903058670365932175855",
-      "Q_beta_MeV": "0.3254339287346917072909656",
-      "Delta_m_pn_MeV": "0.8364328794246917072909656"
+      "m_n_MeV": "939.5481788631634971547335",
+      "M_N_MeV": "938.9101341452438722593367",
+      "Q_beta_MeV": "0.7650904851492497907934503",
+      "Delta_m_pn_MeV": "1.27608943583924979079345"
     },
     "predictions_pathC": {
-      "m_n_MeV": "939.108522306748939071231",
-      "m_n_residual_ppm": "-486.288258999",
-      "Delta_m_pn_MeV": "0.8364328794246917072909656",
-      "Delta_m_pn_ppb": "-353273135.13158983",
-      "Q_beta_N3_MeV": "0.3254339287346917072909656",
+      "m_n_MeV": "939.5481788631634971547335",
+      "m_n_residual_ppm": "-18.3521832901",
+      "Delta_m_pn_MeV": "1.27608943583924979079345",
+      "Delta_m_pn_ppb": "-13332282.322935043",
+      "Q_beta_N3_MeV": "0.7650904851492497907934503",
       "derivation": "m_n = m_p + Q_β(scored D1 = A, |eps_flavour(V^3)|*E0, C1-C3 conditional) + m_e"
     },
     "neutron_diagnostics": {
@@ -118,11 +118,11 @@
       "m_p_codata_MeV": "938.27208943",
       "m_p_residual_ppm": "-2.85178752113e-6",
       "m_n_codata_MeV": "939.56542194",
-      "m_n_residual_ppm": "-486.288258999",
+      "m_n_residual_ppm": "-18.3521832901",
       "M_N_codata_MeV": "938.918755685",
-      "M_N_residual_ppm": "-243.311592808",
+      "M_N_residual_ppm": "-9.1824129659",
       "Q_beta_codata_MeV": "0.78233355931",
-      "Q_beta_residual_ppm": "-584021.515041"
+      "Q_beta_residual_ppm": "-22040.5656328"
     },
     "lean_uniqueness_ref": {
       "proton": "qou:QOU.BraidKnot.PeriodicTableUniqueness.h_uniqueness_closed",
@@ -147,7 +147,7 @@
       "scored_insertion": "covariant all-pairs (owner 2026-11-20 16:44): connected part 0 on V³; *_derived_* = adjacent (option 1), labelled",
       "M_p_QED_conn_scored_MeV": "0.0",
       "Delta_m_QED_conn_scored_MeV": "0.0",
-      "Q_beta_two_term_derived_adjacent_MeV": "0.3253067044337278051562621",
+      "Q_beta_two_term_derived_adjacent_MeV": "0.7649632608482858886587468",
       "q_two_term_borromean_scored": "1.1099785827513808075916690956107688798744991218736",
       "M_p_QED_conn_derived_MeV": "0.0000901242572668167005355174",
       "Delta_m_QED_conn_derived_MeV": "-0.0001272243009639021347035417",
@@ -155,16 +155,16 @@
       "M_p_QED_conn_Kp_MeV": "0.0002442810826723042242804662",
       "Delta_m_QED_conn_MeV": "-0.0003316960446051788476748025",
       "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401187346409",
-      "Q_beta_two_term_plain_MeV": "0.3251022326900865284432908",
-      "Q_beta_two_term_MeV": "0.3254339287346917072909656",
-      "Q_beta_two_term_residual_ppm": "-584021.515041",
-      "m_n_two_term_MeV": "939.108522306748939071231",
-      "m_n_two_term_derived_adjacent_MeV": "939.1083950824479751690963",
+      "Q_beta_two_term_plain_MeV": "0.7647587891046446119457755",
+      "Q_beta_two_term_MeV": "0.7650904851492497907934503",
+      "Q_beta_two_term_residual_ppm": "-22040.5656328",
+      "m_n_two_term_MeV": "939.5481788631634971547335",
+      "m_n_two_term_derived_adjacent_MeV": "939.5480516388625332525987",
       "q_two_term_borromean_derived": "1.1099785878291231819349164390040016027877615118272",
       "dq_two_term_derived_vs_muon_ppb": "-7.0394293146",
       "mup_tension_two_term_derived_ppb": "128.01454681",
       "mup_tension_two_term_derived_sigma": "5.75420608795",
-      "m_n_two_term_residual_ppb": "-486288.258999",
+      "m_n_two_term_residual_ppb": "-18352.1832901",
       "q_two_term_borromean_plain": "1.1099785951508859990875652035986826212141034805412",
       "q_two_term_borromean_k_weighted": "1.1099785965145670927758217612084780842969279530571",
       "dq_two_term_plain_vs_muon_ppb": "-0.443119398451",

@@ -1,0 +1,49 @@
+I, 2. Einführung von & + iy. 59
+
+Betracht kommenden "Punktgruppen ‚einzeln darstellt. Es heisst dies
+offenbar nichts anderes, als dass es eine rationale Function der ge-
+suchten Art gibt, welche vom N" Grade ist, unter N die Anzahl
+der in Betracht kommenden nichthomogenen Substitutionen verstanden.
+Ehe wir diese_fundamentalen rationalen Functionen wirklich aufstellen
+und damit den kürzesten Beweis für ihre Existenz liefern, ist es nütz-
+lich, dass wir uns über ihre Stellung innerhalb der übrigen ungeändert
+bleibenden rationalen Functionen von z orientiren.
+
+Ich sage zunächst, dass jede solche rationale Function von 2 eine
+rationale Function von Z ist. In der That, sei R(z) eine solche Function,
+so wird R(z) für alle Punkte der Kugel, die aus einem durch die
+N Drehungen der in Betracht kommenden Gruppe hervorgehen, den-
+selben Werth annehmen. Aber die N in solcher Weise zusammen-
+geordneten Punkte sind immer, nach Voraussetzung, durch einen Werth
+von Z charakterisirt. Die Functionen Z und R, welche, durch Ver-
+mittelung von 2, jedenfalls algebraisch von einander abhängen, sind
+daher so verbunden, dass zu jedem Werthe von Z immer nur ein
+Werth von R gehört, d.h. R ist eine rationale Function von Z, was
+zu beweisen war. Dass umgekehrt auch jede rationale Function von
+Z eine Funetion .R(z) ist, braucht kaum erwähnt zu werden.
+
+Ich sage ferner, dass Z durch die ihm auferlegte Eigenschäft, von
+linearen Umformungen abgesehen, vollständig bestimmt ist. Sei nämlich
+Z eine zweite rationale Function von z, welche gleich Z die Eigen-
+schaft hat, gleich Const. gesetzt immer nur eine Gruppe zusammen-
+gehöriger Punkte darzustellen. So schliessen wir genau wie vorhin,
+dass Z’ von Z, aber ebensowohl, dass Z von Z’ rational abhängt:
+
+Daher ist Z’ eine lineare Function von Z: Z = SorE Dass wir
+
+umgekehrt jedes in solcher Weise eingeführte Z’ ebenso gut, wie das
+ursprüngliche Z, als fundamentale rationale Funetion würden gebrauchen
+können, ist_wieder. selhstverständlich.
+
+An letztere Bemerkung knüpft sich die weitere, dass wir unsere
+fundamentale rationale Function Z, um sie zu einer völlig bestimmten
+zu machen, noch drei unabhängigen Bedingungen unterwerfen können.
+Was zunächst die cyelischen Grüppen angeht, so setzen wir einfach:
+
+(89) z-@), .
+
+2a
+
+wo also Z für den einen Pol der cyelischen Gruppe verschwindet, für
+den anderen unendlich wird, und längs des Aequators den absoluten
+Betrag Eins annimmt. In den übrigen Fällen haben wir, wie wir

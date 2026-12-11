@@ -1,4 +1,4 @@
-| Quantity                                 | QOU prediction ($q = q_0$, :refterm[proton]{#categorical-proton} pin) | CODATA 2022          |
+| Quantity                                 | QOU prediction ($q = q_0$, :refterm[proton]{#categorical-proton} pin) | CODATA 2022 \cite{codata2022}          |
 | ---------------------------------------- | -------------------------------------- | -------------------- |
 | $q^{-1}$                                 | $0.900918284$                          | —                    |
 | $[9]_q$                                  | $10.3635176$                           | —                    |

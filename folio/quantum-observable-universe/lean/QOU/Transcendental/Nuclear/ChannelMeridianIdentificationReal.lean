@@ -19,7 +19,7 @@ There is no room here: the smallest nonzero winding already contributes
 `2π ≈ 6.28`, some sixty times `ln q₀`. -/
 theorem winding_eq_zero_of_boost_dominated {N k : ℕ} {t : ℝ}
     (ht : |t| < 2 * Real.pi)
-    (hboost : (meridian ((N : ℝ) * t) k).im ^ 2 < t ^ 2) :
+    (hboost : (meridian (2 * Real.pi) ((N : ℝ) * t) k).im ^ 2 < t ^ 2) :
     k = 0 := by
   rw [meridian_im] at hboost
   refine winding_eq_zero_of_lt_period (P := 2 * Real.pi) (by positivity) ht ?_
@@ -31,9 +31,9 @@ Combining §2 and §3: the colour is degenerate AND the angular deformation
 vanishes identically. -/
 theorem color_one_and_theta_zero {N k : ℕ} {t : ℝ}
     (ht0 : t ≠ 0) (htpi : |t| < 2 * Real.pi)
-    (hRe : (meridian ((N : ℝ) * t) k).re = t)
-    (hboost : (meridian ((N : ℝ) * t) k).im ^ 2 < t ^ 2) :
-    N = 1 ∧ (meridian ((N : ℝ) * t) k).im = 0 := by
+    (hRe : (meridian (2 * Real.pi) ((N : ℝ) * t) k).re = t)
+    (hboost : (meridian (2 * Real.pi) ((N : ℝ) * t) k).im ^ 2 < t ^ 2) :
+    N = 1 ∧ (meridian (2 * Real.pi) ((N : ℝ) * t) k).im = 0 := by
   refine ⟨color_eq_one_of_re_eq_log ht0 hRe, ?_⟩
   rw [meridian_im, winding_eq_zero_of_boost_dominated htpi hboost]
   norm_num

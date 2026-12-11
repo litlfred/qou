@@ -1,0 +1,276 @@
+{
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0",
+ "preregistration": "PREREGISTRATION_G_axial_edge.md",
+ "results": {
+  "q=1": {
+   "G_A_base": "5/3",
+   "G_V_base": "5/3",
+   "chiral C1 s->s^-1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C2 s->(s+s^-1)/2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C3 s->1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C4 s->s^2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C5 s->q-s": {
+    "mode": "X O X",
+    "dA": "19/3",
+    "dV": "19/3",
+    "dA_numeric": "6.33333333333333333333333333333"
+   },
+   "mirror C1 s->s^-1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C2 s->(s+s^-1)/2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C3 s->1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C4 s->s^2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C5 s->q-s": {
+    "mode": "X O X",
+    "dA": "19/3",
+    "dV": "19/3",
+    "dA_numeric": "6.33333333333333333333333333333"
+   },
+   "p_joint_odd_part": "0",
+   "p_joint_odd_part_numeric": "0"
+  },
+  "q^(1/2)=21/20": {
+   "G_A_base": "159151618083/94539819361",
+   "G_V_base": "159151618083/94539819361",
+   "chiral C1 s->s^-1": {
+    "mode": "X O X^-1",
+    "dA": "760921191040000/18386198609146641",
+    "dV": "760921191040000/18386198609146641",
+    "dA_numeric": "0.0413854547759242686817755395713"
+   },
+   "chiral C2 s->(s+s^-1)/2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C3 s->1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "chiral C4 s->s^2": {
+    "mode": "X O X^-1",
+    "dA": "4782459939548715637660544942881/27816744167086688430742256040000",
+    "dV": "4782459939548715637660544942881/27816744167086688430742256040000",
+    "dA_numeric": "0.171927379812027572108885493545"
+   },
+   "chiral C5 s->q-s": {
+    "mode": "X O X",
+    "dA": "404264879011446339504081516302881/61026411378439643960678400000000",
+    "dV": "404264879011446339504081516302881/61026411378439643960678400000000",
+    "dA_numeric": "6.62442489866397909930230333281"
+   },
+   "mirror C1 s->s^-1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C2 s->(s+s^-1)/2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C3 s->1": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C4 s->s^2": {
+    "mode": "X O X^-1",
+    "dA": "0",
+    "dV": "0",
+    "dA_numeric": "0"
+   },
+   "mirror C5 s->q-s": {
+    "mode": "X O X",
+    "dA": "10067232735651818544963/1210109687820800000000",
+    "dV": "10067232735651818544963/1210109687820800000000",
+    "dA_numeric": "8.31927290308796556729687419018"
+   },
+   "p_joint_odd_part": "0",
+   "p_joint_odd_part_numeric": "0"
+  }
+ },
+ "checks": [
+  {
+   "name": "q=1: A == M_V as matrices",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1 chiral C1 s->s^-1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 chiral C2 s->(s+s^-1)/2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 chiral C3 s->1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 chiral C4 s->s^2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 chiral C5 s->q-s: dA == dV",
+   "pass": true,
+   "detail": "dA=6.33333 (X O X)"
+  },
+  {
+   "name": "q=1 mirror C1 s->s^-1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 mirror C2 s->(s+s^-1)/2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 mirror C3 s->1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 mirror C4 s->s^2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q=1 mirror C5 s->q-s: dA == dV",
+   "pass": true,
+   "detail": "dA=6.33333 (X O X)"
+  },
+  {
+   "name": "q=1: single-factor odd part = (h/2) I",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: joint odd part = (h/2)(1\u2297R + R^-1\u22971)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20: A == M_V as matrices",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20 chiral C1 s->s^-1: dA == dV",
+   "pass": true,
+   "detail": "dA=0.0413855 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 chiral C2 s->(s+s^-1)/2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 chiral C3 s->1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 chiral C4 s->s^2: dA == dV",
+   "pass": true,
+   "detail": "dA=0.171927 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 chiral C5 s->q-s: dA == dV",
+   "pass": true,
+   "detail": "dA=6.62442 (X O X)"
+  },
+  {
+   "name": "q^(1/2)=21/20 mirror C1 s->s^-1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 mirror C2 s->(s+s^-1)/2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 mirror C3 s->1: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 mirror C4 s->s^2: dA == dV",
+   "pass": true,
+   "detail": "dA=0 (X O X^-1)"
+  },
+  {
+   "name": "q^(1/2)=21/20 mirror C5 s->q-s: dA == dV",
+   "pass": true,
+   "detail": "dA=8.31927 (X O X)"
+  },
+  {
+   "name": "q^(1/2)=21/20: single-factor odd part = (h/2) I",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20: joint odd part = (h/2)(1\u2297R + R^-1\u22971)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: joint odd part vanishes on p (prediction: mirror-odd is O(h))",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

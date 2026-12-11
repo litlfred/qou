@@ -1,11 +1,11 @@
-The adjoint trace induces an inner product on the intertwiner spaces. For $\phi, \psi \in \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})$, define:
+The adjoint trace induces an inner product on the intertwiner spaces. For $\phi, \psi \in \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})$, the composite $\phi^{\dagger} \circ \psi$ is an endomorphism of $V_j$, where $\phi^{\dagger}$ is the adjoint for the $\mathrm{SU}(2)$-invariant Hermitian product on $V_{1/2}^{\otimes n}$. Define:
 
 $$
   \langle \phi, \psi \rangle_{\mathrm{PL}}
   = 
-  \mathrm{tr}_{\mathrm{Ad}}\!\bigl(\phi^{\dagger} \circ \psi\bigr)
+  \mathrm{tr}_{V_j}\!\bigl(\phi^{\dagger} \circ \psi\bigr)
   = 
-  \int_A \!\circ \mu \circ (\phi^{\dagger} \circ \psi \otimes \mathrm{id}) \circ \mathrm{coev}_{V_j}.
+  \widetilde{\mathrm{ev}}_{V_j} \circ \bigl((\phi^{\dagger} \circ \psi) \otimes \mathrm{id}_{V_j^{\vee}}\bigr) \circ \mathrm{coev}_{V_j}.
 $$
 
 ```tex
@@ -13,14 +13,19 @@ $$
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
   \mathbf{1} \ar[r, "\mathrm{coev}_{V_j}"]
   & V_j \otimes V_j^{\vee}
-    \ar[r, "\phi^{\dagger} \circ \psi \otimes \mathrm{id}"]
-  & A \otimes V_j^{\vee}
-    \ar[r, "\int_A \circ \mu"]
+    \ar[r, "(\phi^{\dagger} \circ \psi) \otimes \mathrm{id}"]
+  & V_j \otimes V_j^{\vee}
+    \ar[r, "\widetilde{\mathrm{ev}}_{V_j}"]
   & \mathbf{1}
 \end{tikzcd}
 \end{equation}
 ```
 
-The PawLei basis $\{T_{\lambda}\}$ is strictly orthogonal under this pairing: $\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu} \|T_{\lambda}\|^2$, where the squared norm is a positive rational computable directly from the hook lengths of $\lambda$.
+Then:
 
-This orthogonality guarantees two physical structures. First, any categorical :refterm[hadron]{#hadron} state of valence $n$ admits a unique, orthogonal expansion into partial-wave amplitudes. Second, the inner product coincides with the restriction of the :refterm[Frobenius pairing]{#frobenius-pairing} to $\mathrm{End}(V_j) \subset A$. This compatibility ensures that integration over the gauge fibre commutes with the decomposition of physical states.
+1. $\langle \cdot, \cdot \rangle_{\mathrm{PL}}$ is conjugate-symmetric, $\overline{\langle \phi, \psi \rangle_{\mathrm{PL}}} = \langle \psi, \phi \rangle_{\mathrm{PL}}$, and positive-definite: $\langle \phi, \phi \rangle_{\mathrm{PL}} \geq 0$, with equality only for $\phi = 0$. This holds on all linear maps $V_j \to V_{1/2}^{\otimes n}$, hence on $\mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})$.
+2. If $\{T_{\lambda}\}$ is a family of isometries $V_j \to V_{1/2}^{\otimes n}$ with mutually orthogonal images, that is $T_{\lambda}^{\dagger} T_{\mu} = \delta_{\lambda\mu}\,\mathrm{id}_{V_j}$, then $\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu}\,(2j+1)$.
+
+Both parts hold verbatim with $\mathbb{C}$ replaced by any commutative star-ordered ring without zero divisors, the maps being matrices with $2j+1$ columns and $\dagger$ the conjugate transpose.
+
+**Remark.** The following is not part of the proved statement. The Gelfand--Tsetlin intertwiners $T_{\lambda}$, indexed by the same standard Young tableaux as the [PawLei count](#prop:pawlowski-leitner-basis), form such a family. Here $T_{\lambda}$ is the composite of isometric inclusions $V_{s_m} \hookrightarrow V_{s_{m-1}} \otimes V_{1/2}$ along the spin path $0 = s_0, s_1, \ldots, s_n = j$ recorded by $\lambda$; at the first step where two paths differ, the remaining factor of $T_{\mu}^{\dagger} T_{\lambda}$ is an intertwiner between non-isomorphic irreducibles, which vanishes by Schur's lemma \cite{okounkov-vershik1996}. Since the number of tableaux is $\dim \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})$ by the Clebsch--Gordan rule \cite{kassel1995}, item 2 then makes $\{T_{\lambda}\}$ an orthogonal basis of the intertwiner space with all squared norms $2j+1$.

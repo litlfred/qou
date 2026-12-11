@@ -12,7 +12,7 @@ was tree-dependent.
 Three measurement traps, all of which produced wrong numbers here before being
 fixed, and all of which inflate rather than deflate:
 
-1. **Docstring code fences quote the OLD definition.**  `QOU/IwahoriHecke/Defn.lean`
+1. **Docstring code fences quote the OLD definition.**  `HeckeTemperleyLieb/Defn.lean`
    and `TypeA.lean` were repaired on 2026-08-30 (`430d2f50c0`, closing `qou-b5gu`)
    and their docstrings quote the superseded `Set.univ` body inside ``` fences.
    A raw grep reports two declarations per file and counts a retired object as live.
@@ -37,31 +37,47 @@ import pathlib
 import re
 
 # (label, defining file relative to the paper root, declaration name)
+#
+# Owner ruling 2026-12-07 (docs/coordination/owner-rulings.md): A and C are the
+# canonical presentations.  Retired to fsh-guts the same day, so not listed:
+# the quadratic-only quotient `IwahoriHeckeQuot` (Quotient.lean), `Tw.lean`, and
+# the stand-in `structure HeckeAlgebra` in CasimirShared, PathIntegrals,
+# knot-eigenbasis-complete and the frobenius-antipode stub (ported onto C, or
+# renamed `ScalarTraceModel`).  Every other row has an explicit map to A or C;
+# see the map in PR #12957 and QOU/BraidsAndKnots/HeckeInfinitePresentationsEquiv.lean.
 DECLS = [
-    ("SchurWeyl.Hecke  (skein RingQuot, Fin n)",
-     "lean/QOU/SchurWeyl/HeckeAlgebra.lean", "Hecke"),
-    ("Hecke.IwahoriHecke  (Iwahori RingQuot, Fin n)",
-     "lean/QOU/Hecke/IwahoriHecke.lean", "IwahoriHecke"),
-    ("MathlibExt.IwahoriHecke.HeckeAlgebra  (general Coxeter matrix)",
-     "lean/QOU/MathlibExt/IwahoriHeckeAlgebra.lean", "HeckeAlgebra"),
-    ("IwahoriHecke.TypeA.IwahoriHeckeOfSn  (alias of the above)",
-     "lean/QOU/IwahoriHecke/TypeA.lean", "IwahoriHeckeOfSn"),
-    ("IwahoriHecke.Quotient.IwahoriHeckeQuot  (quadratic-only intermediate)",
-     "lean/QOU/IwahoriHecke/Quotient.lean", "IwahoriHeckeQuot"),
-    ("IwahoriHecke.IwahoriHecke  (alias; was the Set.univ defect qou-b5gu)",
-     "lean/QOU/IwahoriHecke/Defn.lean", "IwahoriHecke"),
+    ("A  MathlibExt.IwahoriHecke.HeckeAlgebra  (CANONICAL T-form, general Coxeter matrix)",
+     "lean/HeckeTemperleyLieb/IwahoriHeckeAlgebra.lean", "HeckeAlgebra"),
+    ("C  SchurWeyl.Hecke  (CANONICAL sigma-form, two-parameter, Fin n)",
+     "lean/HeckeTemperleyLieb/SchurWeyl/HeckeAlgebra.lean", "Hecke"),
+    ("B  Hecke.IwahoriHecke  (Iwahori RingQuot, Fin n; iwahoriEquivSigma to C)",
+     "lean/HeckeTemperleyLieb/IwahoriHecke.lean", "IwahoriHecke"),
+    ("B' IwahoriHecke.TypeA.IwahoriHeckeOfSn  (A at strandMatrix)",
+     "lean/HeckeTemperleyLieb/TypeA.lean", "IwahoriHeckeOfSn"),
+    ("D  IwahoriHecke.IwahoriHecke  (A at coxeterMatrixOn S)",
+     "lean/HeckeTemperleyLieb/Defn.lean", "IwahoriHecke"),
+    ("G  GoldmanIwahori.Hecke  (goldmanIwahoriEquiv to C)",
+     "lean/QOU/Core/HeckeGoldmanIwahori.lean", "Hecke"),
+    ("S  MassTheory.HeckeSectorRep.Hecke  (N-indexed; sectorEquivTower)",
+     "lean/QOU/MassTheory/HeckeSectorRep.lean", "Hecke"),
+    ("Hn MassTheory.HeckeSectorRep.Hn  (sectorEquiv to C)",
+     "lean/QOU/MassTheory/HeckeSectorRep.lean", "Hn"),
+    ("I  HeckeInf  (N-indexed; heckeInfEquivTower / heckeInfEquivSector)",
+     "lean/HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean", "HeckeInf"),
+    ("W  HeckeTowerWitness.HeckeTower  (N-indexed; sectorEquivTower)",
+     "lean/HeckeTemperleyLieb/HeckeTowerWitness.lean", "HeckeTower"),
+    ("P  MarkovTransfer.Pres  (presEquivHecke to C)",
+     "lean/HeckeTemperleyLieb/MarkovTransfer.lean", "Pres"),
+    ("T  StrandHecke  (categorical; k = 2, 3 equivalences)",
+     "lean/HeckeTemperleyLieb/HeckeBraidedMonoidalCategory.lean", "StrandHecke"),
+    ("Hecke.HeckeAlgebra  (class, sigma^2 = (q - q^-1) sigma + 1)",
+     "lean/HeckeTemperleyLieb/Algebra.lean", "HeckeAlgebra"),
+    ("H3.HeckeAlgebra  (class)",
+     "lean/HeckeTemperleyLieb/MarkovTraceOnHecke.lean", "HeckeAlgebra"),
     ("BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra  (structure)",
-     "lean/QOU/BraidKnot/IwahoriHeckeAPI.lean", "IwahoriHeckeAlgebra"),
-    ("Knot.HeckeTwBasis.Hecke  (Perm ->_0 R, a free module)",
-     "lean/QOU/Knot/HeckeTwBasis.lean", "Hecke"),
-    ("PathIntegrals.HeckeAlgebra  (parametrised carrier)",
-     "lean/QOU/PathIntegrals.lean", "HeckeAlgebra"),
-    ("Braiding.HeckeAlgebra  (CasimirShared; parametrised carrier)",
-     "lean/QOU/BraidKnot/CasimirShared.lean", "HeckeAlgebra"),
-    ("Braiding.HeckeAlgebra  (knot-eigenbasis-complete; content-block sibling)",
-     "braids-and-knots/knot-eigenbasis-complete.lean", "HeckeAlgebra"),
-    ("BraidKnot.HeckeAlgebra  (frobenius-antipode stub; content-block sibling)",
-     "braids-and-knots/frobenius-antipode-lean-stub.lean", "HeckeAlgebra"),
+     "lean/HeckeTemperleyLieb/IwahoriHeckeAPI.lean", "IwahoriHeckeAlgebra"),
+    ("HeckeTwBasis.Hecke  (Perm ->_0 R, a free module)",
+     "lean/BraidKnotOctonion/HeckeTwBasis.lean", "Hecke"),
 ]
 
 

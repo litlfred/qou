@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic
 
 
 /-!
@@ -81,4 +83,98 @@ theorem gravitational_planck_eq_one (q u : Rˣ)
   -- G · (ℏ/c)² = q²/(q-1)⁴ · (q-1)⁴/q² = 1
   rw [h1, h2, div_mul_div_comm, mul_comm (q ^ 2) (u ^ 4), div_self']
 
+/-! ## What the Planck-unit identity says
+
+The identity `G_Planck = 1` is equivalent to one equation on the cell entropy,
+`S_cell = c_q · ℏ_q³`.  So it records the choice of `S_cell`; it is not a
+constraint that `G_q` meets independently.  No field equation in this paper
+carries `G_q` as a coupling, and nothing here identifies `G_q` with Newton's
+constant.  The lemmas below make that dependence explicit, compute the Planck
+triple that `(ℏ_q, c_q, G_q)` defines, and prove that the area-scaling series
+of `rem:gravitational-constant-properties` sums to `(q − 1)² / q³`.  The
+series term `η_q · ℏ_q^{2k}` is the remark's ansatz; only its sum is proved. -/
+
+/-- For any cell entropy `S`, the coupling `c³ℏ/S` has Planck value `1` exactly
+    when `S = c · ℏ³`.  Pure commutative-group algebra in `Rˣ`. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem planck_eq_one_iff_cell_entropy (q u S : Rˣ) :
+    (1 / u) ^ 3 * (u / q) / S * (u / q / (1 / u)) ^ 2 = 1 ↔
+      S = (1 / u) * (u / q) ^ 3 := by
+  have key : (1 / u) ^ 3 * (u / q) / S * (u / q / (1 / u)) ^ 2
+      = ((1 / u) * (u / q) ^ 3) / S := by
+    apply Additive.ofMul.injective
+    simp only [ofMul_mul, ofMul_div, ofMul_pow, ofMul_one]
+    abel
+  rw [key, div_eq_one]
+  exact eq_comm
+
+/-- The paper's `S_cell = (q−1)²/q³` is `c_q · ℏ_q³`, so the Planck identity
+    `gravitational_planck_eq_one` is the case `S = S_cell` of
+    `planck_eq_one_iff_cell_entropy`. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem cellEntropy_eq_c_mul_hbar_cube (q u : Rˣ) :
+    cellEntropy q u = (1 / u) * (u / q) ^ 3 := by
+  simp only [cellEntropy]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_div, ofMul_pow, ofMul_one]
+  abel
+
+/-- Planck mass squared defined by `(ℏ_q, c_q, G_q)`:
+    `m_P² = ℏ_q c_q / G_q = (q−1)⁴ / q³`. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem planck_mass_sq (q u : Rˣ) :
+    (u / q) * (1 / u) / gravitationalConstant q u = u ^ 4 / q ^ 3 := by
+  simp only [gravitationalConstant, cellEntropy]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_div, ofMul_pow, ofMul_one]
+  abel
+
+/-- Planck length squared: `ℓ_P² = ℏ_q G_q / c_q³ = q`. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem planck_length_sq (q u : Rˣ) :
+    (u / q) * gravitationalConstant q u / (1 / u) ^ 3 = q := by
+  simp only [gravitationalConstant, cellEntropy]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_div, ofMul_pow, ofMul_one]
+  abel
+
+/-- Planck time squared: `t_P² = ℏ_q G_q / c_q⁵ = q (q−1)²`. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem planck_time_sq (q u : Rˣ) :
+    (u / q) * gravitationalConstant q u / (1 / u) ^ 5 = q * u ^ 2 := by
+  simp only [gravitationalConstant, cellEntropy]
+  apply Additive.ofMul.injective
+  simp only [ofMul_mul, ofMul_div, ofMul_pow, ofMul_one]
+  abel
+
 end QOU.Information
+
+namespace QOU.Information.Archimedean
+
+/-- **Area-scaling series closes to `S_cell`.**  For real `q > 1`, with
+    `η_q = (2q−1)/q³` and `ℏ_q = (q−1)/q`, the series `Σ_{k≥1} η_q ℏ_q^{2k}`
+    converges and equals `(q−1)²/q³`.  The summand is the ansatz of
+    `rem:gravitational-constant-properties`; this theorem proves its sum only. -/
+-- Ref: [leitner2026] §9/gravitational-constant
+theorem cell_entropy_series (q : ℝ) (hq : 1 < q) :
+    HasSum (fun k : ℕ => (2 * q - 1) / q ^ 3 * (((q - 1) / q) ^ 2) ^ (k + 1))
+      ((q - 1) ^ 2 / q ^ 3) := by
+  have hq0 : 0 < q := by linarith
+  set r : ℝ := ((q - 1) / q) ^ 2 with hr
+  have hr0 : 0 ≤ r := by positivity
+  have hr1 : r < 1 := by
+    have h1 : 0 ≤ (q - 1) / q := div_nonneg (by linarith) hq0.le
+    have h2 : (q - 1) / q < 1 := by rw [div_lt_one hq0]; linarith
+    have : r = ((q - 1) / q) * ((q - 1) / q) := by rw [hr, sq]
+    rw [this]; nlinarith
+  have hg := (hasSum_geometric_of_lt_one hr0 hr1).mul_left ((2 * q - 1) / q ^ 3 * r)
+  have hsum : (2 * q - 1) / q ^ 3 * r * (1 - r)⁻¹ = (q - 1) ^ 2 / q ^ 3 := by
+    have h1r : 1 - r = (2 * q - 1) / q ^ 2 := by
+      rw [hr]; field_simp; ring
+    have h2q : 2 * q - 1 ≠ 0 := by linarith
+    rw [h1r, hr]; field_simp
+  rw [← hsum]
+  convert hg using 1
+  funext k; ring
+
+end QOU.Information.Archimedean

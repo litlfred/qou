@@ -43,4 +43,10 @@ $$
 The composite is *bound* when the total is negative: $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) < 0$. The mutual linking energy overcomes the individual knot crossing costs. The composite is energetically favorable relative to the separated constituents.
 
 **:refterm[Proton]{#categorical-proton} binding.**
-The proton ([proton as Borromean hadron](#ex:hadron-proton)) consists of three quarks linked in a Borromean configuration. The Borromean linking contributes enough negative mutual crossing energy to make $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. This explains why the proton is a stable bound state: disassembling it into free quarks demands adding energy equal to $|\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p})|$.
+The proton ([proton as Borromean hadron](#ex:hadron-proton)) is not bound in this sense. Its Borromean braid word $(\sigma_0\sigma_1^{-1})^3$ has three positive and three negative crossings, so
+
+$$
+  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) = 3q - 3q^{-1} = 3(q - q^{-1}) > 0 \qquad (q > 1).
+$$
+
+The negative mutual crossings do not outweigh the positive ones, and crossing energy does not bind the proton. Its three constituents are held together by the Brunnian property of the Borromean link ([topological confinement](#rem:borromean-topological-confinement)), and its mass is read from the Jones–Markov trace of its braid class through the :refterm[mass identity]{#mass-identity}.

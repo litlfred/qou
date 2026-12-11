@@ -86,9 +86,9 @@ theorem ratio_star_fixed_of_shared_law {a b u : K} (hu : u ≠ 0)
 /-- **Shared conjugation law ⇒ the ratio is real** (`(a / b).im = 0`).
 
 The `ℂ` specialisation of `ratio_star_fixed_of_shared_law`: a complex number
-fixed by conjugation has zero imaginary part. This is the honest content of the
-numerical `Im(I_FW/Z_GGM) ≈ 1e-32` — realness follows from the SYMMETRY, not
-from the float bound. -/
+fixed by conjugation has zero imaginary part. Realness of `I_FW / Z_GGM`
+follows from shared conjugation covariance at the conjugate-paired `5₂` cubic
+roots (`y³ − 2y² + 3y − 1 = 0`), not from finite-precision bounds. -/
 theorem ratio_im_zero_of_shared_law {a b u : ℂ} (hu : u ≠ 0)
     (ha : star a = u * a) (hb : star b = u * b) :
     (a / b).im = 0 := by
@@ -111,8 +111,9 @@ are conjugation-covariant with a *common* law: for each `τ` there is a nonzero
 `u` (a phase, rooted in the saddle conjugate-pairing `V₂ = conj V₁`) with
 `conj (I_FW τ) = u * I_FW τ` and `conj (Z_GGM τ) = u * Z_GGM τ`.
 
-NOT proved. The 5₂ AK-integral probe (PR #4475) found `Im(I_FW/Z_GGM) ≈ 1e-32`
-— that numeric is EVIDENCE for this covariance, not a proof of it. A proof would
+NOT proved. The vanishing of `Im(I_FW / Z_GGM)` to working precision in the 5₂
+Andersen–Kashaev state-integral check (PR #4475) motivates this covariance
+hypothesis without proving it. A proof would
 follow from FW Thm 1.4 (bean `qou-h7yk`) plus the established saddle
 conjugate-pairing. Held as a `[SharedConjugationCovariance]` hypothesis so the
 downstream realness result is an honest §3b-cond conditional theorem. -/

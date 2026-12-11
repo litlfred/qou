@@ -1,10 +1,10 @@
 **Examples.**
 
-- *`quark`: $\ell = 0$, $n_0 = 1$, $[K]_M = [\sigma_0]$ in $H_1(q)$.*
-- *`neutrino`: $\ell = 0$, $n_0 = 1$, $[K]_M = [\mathbf{1}]$ (unknot $0_1$, no crossings). Confined and stable at $q_0$; the Frobenius-PSD cone is satisfied since $\Phi^* = \mathbf{1} \succeq 0$.*
-- *`photon`: $\ell = 0$, $n_0 = 4$, $[K]_M = [\mathbf{1}_{B_4}]$ (four-strand identity in $B_4$, no crossings). Confined at $q_0$ via the Reeb-bundle holonomy.*
-- *`proton`: $\ell = 1$, $n_0 = 3$, $[K]_M = [B_3(\mathrm{uud})]$ with crossing types $(pp, pn, pn)$.*
-- *`neutron`: $\ell = 1$, $n_0 = 3$, $[K]_M = [B_3(\mathrm{udd})]$.*
-- *`electron`: $\ell = 1$, $n_0 = 2$, $[K]_M = [\sigma_1^3]$ (trefoil $3_1$).*
-- *`He4`: $\ell = 2$, $n_0 = 4$ nucleons, $[K]_M$ determined by the canonical ILP ground-state configuration for $(Z,N)=(2,2)$.*
+- *`quark`: $\ell = 0$, $n_0 = 1$, $[K]_M = [\mathbf{1}]$ in $H_1(q)$, a single labelled strand ($c = 1$) in the one-dimensional one-strand Hecke algebra. Unconfined in isolation under the Brunnian $c \ge 3$ layer; enters confined states only inside a three-component Borromean baryon closure or the $c = 2$ Hopf-closure meson fallback ($\sigma_0^{\pm 2} \in B_2$).*
+- *`neutrino`: $\ell = 0$, $n_0 = 1$, $[K]_M = [\mathbf{1}]$ (unknot $0_1$, $c = 1$, no crossings). Unconfined propagation boundary case: trivial single-component closure propagating freely as vacuum drag rather than by link confinement.*
+- *`photon`: $\ell = 0$, $n_0 = 3$, an element $\gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q)$ on the affine $3$-plane $1 + W$ through the identity, with $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$. Gauge/holonomy boundary case propagated via Reeb-bundle holonomy rather than Brunnian link closure (its chiral vertex $\sigma_0\sigma_1^{-1}$ is a single :refterm[Borromean step]{#borromean-step} with $\chi_{(2,1)} = -(1 + h^2) < 0$ alone).*
+- *`proton`: $\ell = 1$, $n_0 = 3$, $[K]_M = [B_3(\mathrm{uud})]$ with crossing types $(pp, pn, pn)$. Brunnian $c = 3$ Borromean closure $\mathcal{B}_3 = V_0^3$, confined and stable on the single-nucleon window $h^2 \le \sqrt{3} - 1$ ($1 < q \le q_N \approx 1.51546$), including $q_0$.*
+- *`neutron`: $\ell = 1$, $n_0 = 3$, $[K]_M = [B_3(\mathrm{udd})]$. Brunnian $c = 3$ Borromean closure confined on the same window $1 < q \le q_N$, with an open $\beta$-decay channel to the proton at $q_0$.*
+- *`electron`: $\ell = 1$, $n_0 = 3$, $[K]_M = [\sigma_0\sigma_1\sigma_0]$ in $B_3$, whose closure is a two-component Hopf link ($c = 2$ fallback). Sits on the exact $q$-invariant zero-character boundary $\chi_{(2,1)}(\sigma_0\sigma_1\sigma_0; q) = 0$ with $\chi_{(3)}(\sigma_0\sigma_1\sigma_0; q) = q^3 > 0$, and therefore never deconfines at any $q > 0$.*
+- *`He4`: $\ell = 2$, $n_0 = 4$ nucleons, $[K]_M$ determined by the canonical ILP ground-state configuration for $(Z,N)=(2,2)$, confined at $q_0$ below the multi-nucleon dissociation threshold (cf. $q_D \approx 1.49375$ for a bonded pair in $H_6(q)$).*
 - *`benzene`: $\ell = 3$, $n_0 = 6$ atom-strands.*

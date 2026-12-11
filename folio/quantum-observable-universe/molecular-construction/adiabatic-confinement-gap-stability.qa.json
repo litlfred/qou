@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a44aadf2a4bf",
+          "ts": "1a7239f28959",
+          "lean": "c1840e847a48",
+          "lean_statement": "b90782bd1815"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-endo-mol-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:51:19.308Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref now QOU.Molecular.AdiabaticConfinement.adiabatic_confinement_gap_stability (new sibling .lean, sorry-free, axioms propext/Classical.choice/Quot.sound), over [CommRing K][LinearOrder K][IsStrictOrderedRing K]: Part 1 fiber invariance for every y and LP optimality of a complementary-slackness pair; Part 2 shadow-price independence of c(g) on ker A and, for 0 < Delta <= c(g), |delta_V| < Delta, the margin 0 < Delta - |delta_V| <= c(g) + delta_V; Part 3 the flip. adiabatic_ratio_lt_one_iff gives the field equivalence eta < 1 iff |delta_V| < Delta. Scope note: delta_V(g) is a given element of K, as in the statement; no Weyl/Kato-type spectral perturbation bound is claimed or proved, so the word 'adiabatic' is interpretation, not content. Previous ref covered Part 2 positivity only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T18:51:19.308Z"
+}

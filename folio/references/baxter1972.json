@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baxter1972",
+  "type": "article-journal",
+  "title": "Partition function of the eight-vertex lattice model",
+  "author": [
+    {
+      "family": "Baxter",
+      "given": "Rodney J."
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "volume": "70",
+  "issue": "1",
+  "page": "193-228",
+  "DOI": "10.1016/0003-4916(72)90335-1",
+  "URL": "https://doi.org/10.1016/0003-4916(72)90335-1",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Star-triangle / Yang–Baxter relation in the eight-vertex model (survey row E1).",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:31:55.902745+00:00",
+  "commitSha": "dcc4beeb4d1a3ab4322fff5c4effe9e5e5990d0e",
+  "assertions": [
+    {
+      "name": "prediction_P22",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D14"
+    },
+    {
+      "name": "prediction_P23",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D14"
+    },
+    {
+      "name": "prediction_P24",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D14"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 5,
+  "computation": "shell-coulomb-attribution-radial-plus-shell",
+  "scriptFile": "radial_plus_shell_probe.py",
+  "scriptHash": "0cb6b2778791",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/radial_plus_shell_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/radial_plus_shell_probe.py"
+  },
+  "description": "D14: radial placement plus the D12a shell energy against production's layer fold (removing the shell double count); diagnostic, nothing wired.",
+  "data": {
+    "layers_production": {
+      "rms_heavy_detrended": "12.6849619382",
+      "mean_abs_err_pct": "30.6870444025",
+      "dip_Z": "3.89590690208",
+      "dip_N": "-1.96787292984",
+      "residual_Pb208": "-530.782431055"
+    },
+    "radial": {
+      "rms_heavy_detrended": "10.30848875",
+      "mean_abs_err_pct": "30.034174796",
+      "dip_Z": "-4.31075073753",
+      "dip_N": "-7.87814946782",
+      "residual_Pb208": "-552.804234923"
+    },
+    "radial_plus_shell": {
+      "rms_heavy_detrended": "9.73059155109",
+      "mean_abs_err_pct": "30.3132702795",
+      "dip_Z": "0.649575943542",
+      "dip_N": "-2.38032680129",
+      "residual_Pb208": "-542.642664527"
+    },
+    "layers_plus_shell": {
+      "rms_heavy_detrended": "14.4480910115",
+      "mean_abs_err_pct": "30.966139886",
+      "dip_Z": "8.85623358315",
+      "dip_N": "3.52994973669",
+      "residual_Pb208": "-520.620860659"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

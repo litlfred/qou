@@ -2,17 +2,16 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-tower-binding-energy",
+  "@id": "papers/quantum-observable-universe/blocks/rem-tower-binding-energy",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:tower-binding-energy",
-  "kind": "proposition",
+  "label": "rem:tower-binding-energy",
+  "kind": "remark",
   "title": "Nuclear binding energy from the $3$-channel brane tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"

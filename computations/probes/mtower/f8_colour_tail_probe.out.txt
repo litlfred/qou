@@ -1,0 +1,13 @@
+q0 = 1.109978582751380807591669  [2]^2 = 4.043706208532521989402019  q/t = 0.55198185502620507284
+check Sum_k tau_k - [2]^2 (4000 terms) = 0.0
+check closed form vs direct partial sum at K = 10: 0.0
+| eps (relative to [2]^2) | K(eps) | T(K)/[2]^2 |
+|---|---|---|
+| 1e-6 | 25 | 5.69838e-7 |
+| 1e-9 | 36 | 8.28054e-10 |
+| 1e-12 | 48 | 6.62633e-13 |
+| 1e-15 | 59 | 9.60406e-16 |
+  K = 29: relative tail 5.29865e-8
+  K = 59: relative tail 9.60406e-16
+  F = f: |F| <= 1 on (0,1] (f <= x, Lean dilogq_partial_le), so error <= T(K).
+  F = g = f - f(1): |g| <= f(1) <= 1, so error <= f(1) T(K).

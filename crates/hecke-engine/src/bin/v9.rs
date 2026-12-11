@@ -685,7 +685,11 @@ impl Eng {
 // computations/probes/v9_markov_trace_convention_d_probe.py, which checks the
 // same recursion for cyclicity and the Markov property. Bean qou-m7py.
 
-const Q0_50: &str = "1.1099785827513808075916690956107688798744991218736";
+/// The proton pin as a 50-significant-digit decimal, SOLVED from the KG's CODATA
+/// `m_p/m_e` by [`qou_constants::q0`] (issue #11247) rather than typed.
+fn q0_50() -> String {
+    qou_constants::q0::decimal(&qou_constants::q0::proton(320), 50)
+}
 const TW_CAP: usize = 4_000_000;
 
 mod markov {
@@ -838,7 +842,7 @@ mod markov {
         let maxc = tr.iter().flat_map(|p| p.terms.values())
             .map(|v| v.to_string().len()).max().unwrap_or(1) as u32;
         let prec = 4 * (maxc + 200);
-        let q = MpFloat::with_val(prec, MpFloat::parse(super::Q0_50).unwrap());
+        let q = MpFloat::with_val(prec, MpFloat::parse(super::q0_50()).unwrap());
         let t = MpFloat::with_val(prec, q.sqrt_ref());
         let q2 = MpFloat::with_val(prec, &q * &q);
         let z = MpFloat::with_val(prec, MpFloat::with_val(prec, &q2 * &q) / (q2 + 1u32));
@@ -926,7 +930,7 @@ fn main() {
             computed, value: None, exact_z_t: None, reason: None,
             method: computed.then(|| "v9: Ocneanu recursion on the strip-free T_w expansion".to_string()),
             z: "q^3/(q^2+1)".to_string(),
-            q0: Q0_50.to_string(),
+            q0: q0_50(),
             normalisation: "divided by 2^pn_count, like the *_f64 fields".to_string(),
         };
         if mid_stripped {

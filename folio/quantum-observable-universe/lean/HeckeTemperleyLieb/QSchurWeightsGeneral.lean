@@ -98,7 +98,7 @@ theorem contentSum_add_cell (μ : Partition) :
   simp [cellContent, Partition.length]
 
 -- Ref: [wenzl1988] Theorem 5 + induction
--- Ref: [ram1991] Theorem 3.1
+-- Ref: [ram1991] Theorem 3.8
 /-- **THEOREM (q-Schur weight — base case, derived).** Conditional on the
     `WenzlBranching` data, the closed form `y_λ = q^{c(λ)} / [n]_q!` holds at
     the induction base `λ = (1)` (`n = 1`):
@@ -126,7 +126,7 @@ theorem qSchur_weight_base (q : ℝ) (hq : 1 < q) [W : WenzlBranching q] :
     (the inductive step across all `λ`) is the open part of
     `prop:q-schur-y-lambda-closed-form` and is *named*, not asserted, here. -/
 -- Ref: [wenzl1988] Theorem 5 + induction
--- Ref: [ram1991] Theorem 3.1
+-- Ref: [ram1991] Theorem 3.8
 def qSchur_weight_closed_form (q : ℝ) [W : WenzlBranching q] : Prop :=
   ∀ lam : Partition, W.weight lam = q ^ (contentSum lam) / qFactorial q lam.size
 
@@ -139,7 +139,6 @@ def qSchur_weight_closed_form (q : ℝ) [W : WenzlBranching q] : Prop :=
     partitions of `n` (the §3b-cond carrier; not asserted).  Follows from the
     q-analog of Burnside's identity `Σ_λ (f^λ)² q^{c(λ)} = [n]_q!`. -/
 -- Ref: [wenzl1988] equation (1.5)
--- Ref: [ram1991] Theorem 4.2
 def qSchur_normalisation (q : ℝ) [W : WenzlBranching q] (parts : List Partition) : Prop :=
   (parts.map (fun lam => qDim q lam * W.weight lam)).sum = 1
 

@@ -1012,6 +1012,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] sibling projects `tc.twisted_condition` (self-assuming), and its shape `coboundary p = a(p)·dev(p)·a(p)⁻¹` (same a on both sides, no Čech indices) differs from the md's a_ij·g·a_jk⁻¹. Library ref: `claim_cocycle_deviation` and `claim_cech_cocycle` are class fields returned verbatim. S↔P: the commutation step is right (central a's give a_ij a_jk a_ik⁻¹ g_ijk), but \"vanishing … imposes d(g_ijk)=a_ij g_ijk a_jk⁻¹\" is a non-sequitur: δ of a Čech 2-cochain has four indices, the right side has three; the H²(M,𝒪^×) class claim is never argued"
+      },
+      {
+        "field_hash": {
+          "md": "3138ccb38c23",
+          "ts": "4f16399afb27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:24:38.000Z",
+        "reviewed_sha": "ed6303b712672534f7625d56060763a2039d0a6f",
+        "notes": "Objection obsolete: the lemma was restated (2026-11-22) to the recursion as hypothesis; the ill-formed d(g) = a g a^-1 equation and the H^2 class claim are gone. The proof notes the conclusion is the hypothesis and derives the recursion from g^(n+1)_ij = a_ij g_ij with central a, identifying the prefactor as the Cech coboundary of a; Lean projection of a differently shaped field is stated."
+      },
+      {
+        "field_hash": {
+          "md": "5ba7d8c841da",
+          "ts": "497242af406a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Block is now the remark rem:descent-cocycle-deviation-computation: it shows the recursion holds when the transition functions are multiplied by central 2-morphism data, by regrouping central factors; no tautological proof claim remains."
       }
     ],
     "da-lean-narrative-divergence": [

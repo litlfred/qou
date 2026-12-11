@@ -77,9 +77,9 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic
 import MathlibExt.AlienBridgeEquation
 
-namespace QOU.Mathlib.QAlienBridge
+namespace QAlienBridge
 
-open QOU.Mathlib.AlienBridge
+open AlienBridge
 
 variable {R A Ω : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
@@ -614,4 +614,4 @@ theorem shift_mul_eq_id_iff {G : Type*} [Group G] (q : G) :
 theorem monomial_eigenvalue_mem_zpowers {G : Type*} [Group G] (q : G) (n : ℤ) :
     q ^ n ∈ Subgroup.zpowers q := Subgroup.mem_zpowers_iff.mpr ⟨n, rfl⟩
 
-end QOU.Mathlib.QAlienBridge
+end QAlienBridge

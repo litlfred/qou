@@ -1,0 +1,15 @@
+q0 = 1.109978582751380807591669  dps = 210  ladder n = 40
+== P1: pivots ==
+  a_0 = 0.55198185502620507284;  log_p a_0 = 2.84759441355 (not an integer: no m with a_0 = p^m)
+  x = 1: pivots d_0..4 = 1.497290546, 1.432391636, 1.423739034, 1.40067203, 1.371064449
+         factors 1 + q^-(2m+1), m = 0..4 = 1.900918284, 1.731233708, 1.593508584, 1.48172347, 1.390992663
+         prod pivots / prod factors (n = 40) = 0.998867680905  (-> 1 as n -> oo; the pivots are not the factors individually)
+== P2: shunts are invariant under every det-preserving symmetric gauge ==
+  shunts s_0..4 = 0.23559135, -0.05020083, -0.011563399, -0.004946112, -0.0027037328;  negative: 38 of 39
+== P3: passive form by congruence S = diag(J^-1 1) ==
+  min v_i = 2400.643256 (> 0: M-matrix)
+  SJS: off-diagonals <= 0: True;  min shunt (row sum) = 2400.643256;  max |row_i - v_i| = 5.97e-204
+  x = 0.3: h ln det(1 + xJ/q) = 0.280021349651618737  h ln[det(S^2 + x SJS/q)/det S^2] = 0.280021349651618737  f(x) = 0.280163535240839858
+  x = 1.0: h ln det(1 + xJ/q) = 0.822577425761881212  h ln[det(S^2 + x SJS/q)/det S^2] = 0.822577425761881212  f(x) = 0.823051314580334299
+  x = 2.5: h ln det(1 + xJ/q) = 1.69949715389559319  h ln[det(S^2 + x SJS/q)/det S^2] = 1.69949715389559319  f(x) = 1.7006815379555289
+  max relative |det - forest ratio| = 5.95e-211 (identity exact); truncation error vs f is F10b's (n = 40)

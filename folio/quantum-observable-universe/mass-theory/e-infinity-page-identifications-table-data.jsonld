@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-e-infinity-page-identifications-table-data",
@@ -15,7 +14,7 @@
   "kind": "table",
   "title": "Identification of Hochschild $E_\\infty^{p,*}$ spectral-sequence pages with the six mass-formula terms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-e-infinity-page-identifications"
+    "papers/quantum-observable-universe/blocks/conj-e-infinity-page-identifications"
   ],
   "tags": [
     "extracted-table"

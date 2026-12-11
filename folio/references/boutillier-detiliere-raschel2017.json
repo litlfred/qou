@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boutillier-detiliere-raschel2017",
+  "type": "article-journal",
+  "title": "The Z-invariant massive Laplacian on isoradial graphs",
+  "author": [
+    {
+      "family": "Boutillier",
+      "given": "Cédric"
+    },
+    {
+      "family": "de Tilière",
+      "given": "Béatrice"
+    },
+    {
+      "family": "Raschel",
+      "given": "Kilian"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "208",
+  "page": "109-189",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1504.00792"
+}

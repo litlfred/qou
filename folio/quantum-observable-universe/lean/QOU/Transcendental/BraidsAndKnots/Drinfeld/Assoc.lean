@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 
 /-!
@@ -17,6 +18,9 @@ and its inverse is `Φ_KZ(ℏ t_{S_Y,S_Z}, ℏ t_{S_X,S_Y}) · reidx(sumAssoc)�
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+The leg blocks `blkX`, `blkY`, `blkZ` and `assocLegs` are algebraic and live in
+`QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean` (bean `qou-tnz5`).
 -/
 
 noncomputable section
@@ -37,11 +41,6 @@ variable {L : Type} [Fintype L] [DecidableEq L]
 theorem nonResonant_tB (S T : Finset L) : NonResonant (c • tB ℂ 2 S T) := by
   rw [tB_intCast]; exact nonResonant_cast hc _
 
-omit Ψ hc in
-theorem commute_smul_tB_diag (S T : Finset L) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    Commute (diag L a) (c • tB ℂ 2 S T) :=
-  ((commute_tB_diag S T a).symm).smul_right c
-
 /-- `Φ(ℏ t_{S,T}, ℏ t_{T,U})` on `V^{⊗L}`. -/
 def ΦB (S T U : Finset L) : EndL L :=
   Ψ.ΦN (c • tB ℂ 2 S T) (c • tB ℂ 2 T U) (nonResonant_tB Ψ hc S T) (nonResonant_tB Ψ hc T U)
@@ -61,18 +60,6 @@ theorem ΦB_swap_mul_ΦB (S T U : Finset L) :
   (Ψ.ΦN_swap_mul _ _ _ _).1
 
 end Blocks
-
-/-- The leg blocks of `(X ⊗ Y) ⊗ Z`. -/
-def blkX (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves X)).map (Function.Embedding.inl.trans Function.Embedding.inl)
-def blkY (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves Y)).map (Function.Embedding.inr.trans Function.Embedding.inl)
-def blkZ (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves Z)).map Function.Embedding.inr
-
-/-- The leg bijection `(X ⊗ Y) ⊗ Z ≃ X ⊗ (Y ⊗ Z)`. -/
-def assocLegs (X Y Z : Obj) : Leaves (tensor (tensor X Y) Z) ≃ Leaves (tensor X (tensor Y Z)) :=
-  Equiv.sumAssoc _ _ _
 
 /-- The associator matrix. -/
 def αmat (X Y Z : Obj) :

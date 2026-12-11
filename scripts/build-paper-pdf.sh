@@ -43,8 +43,24 @@ TEMPLATE="$FA/folio-assistant-sci/adapters/paper/latex/paper-preamble.tex"
 LAYOUT="$ROOT/folio/$PAPER/latex/layout.tex"
 [ -f "$TEMPLATE" ] || { echo "missing $TEMPLATE — run scripts/setup-folio-assistant.sh" >&2; exit 2; }
 command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
+# Ensure T2A Cyrillic encoding definitions and LH metrics (t2aenc.def, t2acmr.fd)
+# are present for "Задачи: ..." section headings; cm-super Type 1 outlines are
+# already installed by paper-pdf.yml.
+if command -v kpsewhich >/dev/null && ! kpsewhich t2aenc.def >/dev/null 2>&1; then
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && command -v sudo >/dev/null && command -v apt-get >/dev/null; then
+    echo "==> installing texlive-lang-cyrillic for T2A Cyrillic section headings"
+    sudo apt-get install -y -q --no-install-recommends texlive-lang-cyrillic
+  elif command -v tlmgr >/dev/null; then
+    echo "==> installing cyrillic, lh, lhcyr via tlmgr for T2A Cyrillic section headings"
+    tlmgr install cyrillic lh lhcyr || true
+  fi
+fi
 
 mkdir -p "$OUT"
+# Clean any previous paper's generated chapters, .aux/.bbl/.fdb_latexmk, and
+# logs when a single $OUT (e.g. paper-pdf.yml's build/paper) is reused across
+# multiple papers; keep only lean-data/ (the conditional HTTP cache).
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name lean-data -exec rm -rf {} +
 PRE="$OUT/preamble.tex"
 # The layout must follow the template's own \geometry call, so it is inserted
 # just before the line that marks the end of the template's preamble body.
@@ -70,6 +86,12 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
   # the declaration's page in the Lean viewer on gh-pages; else source search.
   # The lookups are written below.
   cat <<'TEX'
+% Lean's composition arrow and lattice top/bottom, written inside code spans in
+% proof prose (categorical-q-ext-deriv-unique-proof, qou-exists-axiom-2-proof);
+% without a mapping pdflatex stops on them and the bibliography never runs.
+\newunicodechar{≫}{\unimathsafe{\gg}}
+\DeclareUnicodeCharacter{22A5}{\unimathsafe{\bot}}
+\DeclareUnicodeCharacter{22A4}{\unimathsafe{\top}}
 \makeatletter
 % paper-preamble.tex passes #1 unbraced into \item[\hskip\labelsep\itshape #1.],
 % which prematurely closes \item[...] on any ']' inside a proof title (such as
@@ -129,6 +151,37 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 }
 \makeatother
 \usepackage{multicol}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+\DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
+\DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+% UTF-8 Russian Cyrillic ("Задачи: ...") + accented French ("Compléments ...")
+% across every paper built by build-paper-pdf.sh (idempotent with layout.tex).
+\makeatletter
+\@ifundefined{folio@cyrillic@ready}{%
+  \gdef\folio@cyrillic@ready{1}%
+  \IfFileExists{t2aenc.def}{%
+    \usepackage[T2A,T1]{fontenc}%
+    \@for\folio@cyr:={%
+      CYRA,cyra,CYRB,cyrb,CYRV,cyrv,CYRG,cyrg,CYRD,cyrd,%
+      CYRE,cyre,CYRYO,cyryo,CYRZH,cyrzh,CYRZ,cyrz,CYRI,cyri,%
+      CYRISHRT,cyrishrt,CYRK,cyrk,CYRL,cyrl,CYRM,cyrm,CYRN,cyrn,%
+      CYRO,cyro,CYRP,cyrp,CYRR,cyrr,CYRS,cyrs,CYRT,cyrt,%
+      CYRU,cyru,CYRF,cyrf,CYRH,cyrh,CYRC,cyrc,CYRCH,cyrch,%
+      CYRSH,cyrsh,CYRSHCH,cyrshch,CYRHRDSN,cyrhrdsn,CYRERY,cyrery,%
+      CYRSFTSN,cyrsftsn,CYREREV,cyrerev,CYRYU,cyryu,CYRYA,cyrya,%
+      CYRIE,cyrie,CYRII,cyrii,CYRYI,cyryi,CYRUSHRT,cyrushrt,%
+      CYRDJE,cyrdje,CYRGUP,cyrgup,CYRDZE,cyrdze,CYRJE,cyrje,%
+      CYRLJE,cyrlje,CYRNJE,cyrnje,CYRTSHE,cyrtshe,CYRDZHE,cyrdzhe,%
+      textnumero%
+    }\do{%
+      \expandafter\DeclareTextSymbolDefault\csname\folio@cyr\endcsname{T2A}%
+    }%
+  }{}%
+}{}
+\makeatother
 \InputIfFileExists{lean-doc-links.tex}{}{}
 TEX
 } > "$PRE"
@@ -151,13 +204,16 @@ echo "==> content -> LaTeX"
 # The fix is a platform allowlist entry, not a content change.
 # The generator writes the manifest's fixed date both into \date and as a
 # literal on the title page; both become the commit date.
-python3 -I - "$OUT/main.tex" "$BUILD_DATE" <<'PY2'
-import re, sys
-p, d = sys.argv[1], sys.argv[2]
+python3 -I - "$OUT/main.tex" "$BUILD_DATE" "$ROOT/folio/$PAPER/$PAPER.ts" <<'PY2'
+import pathlib, re, sys
+p, d, manifest_path = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 s = open(p, encoding="utf-8").read()
-s, n1 = re.subn(r"\\date\{[^}]*\}", lambda m: "\\date{%s}" % d, s, count=1)
-s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}(\})",
-                lambda m: m.group(1) + d + m.group(2), s, count=1, flags=re.S)
+# Only the date itself is replaced: since cat-harness-tools#2593 the line
+# goes on to a linked commit, "\\date{2026-11-29 (commit \\href{..}{\\texttt{..}})}",
+# and matching up to the first "}" cut it mid-group and broke every PDF.
+s, n1 = re.subn(r"(\\date\{)\d{4}-\d{2}-\d{2}", lambda m: m.group(1) + d, s, count=1)
+s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}",
+                lambda m: m.group(1) + d, s, count=1, flags=re.S)
 # The template reads the per-render flag with \IfFileExists{print-mode.tex}
 # {\input{print-mode.tex}}{}. latexpand (publish-paper-pdf.sh,
 # paper-diff-pdf.sh) does not understand the test, tries to inline the
@@ -165,8 +221,34 @@ s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}(\})",
 # \InputIfFileExists does the same thing and latexpand leaves it alone.
 s, n3 = re.subn(r"\\IfFileExists\{print-mode\.tex\}\{\\input\{print-mode\.tex\}\}\{\}",
                 lambda m: r"\InputIfFileExists{print-mode.tex}{}{}", s)
+# Idempotent bridge until index.lock.json re-pins cat-harness-tools with native
+# generateMainTex paper.emails support: attach a symbol footnote (\fnsymbol) to
+# the title-page author line when the manifest declares emails: [...] and the
+# titlepage does not yet contain a mailto: footnote.
+n_email = 0
+if manifest_path.exists():
+    msrc = manifest_path.read_text(encoding="utf-8")
+    em_block = re.search(r"emails\s*:\s*\[([^\]]*)\]", msrc)
+    emails = re.findall(r'"([^"]+)"|\'([^\']+)\'', em_block.group(1)) if em_block else []
+    first_email = next((a or b for a, b in emails if (a or b).strip()), "")
+    tp = re.search(r"\\begin\{titlepage\}[\s\S]*?\\end\{titlepage\}", s)
+    if first_email and tp and "mailto:" not in tp.group(0):
+        esc_url = re.sub(r"(?<!\\)([#%])", r"\\\1", first_email)
+        esc_txt = (first_email.replace("&", r"\&").replace("#", r"\#")
+                   .replace("%", r"\%").replace("_", r"\_"))
+        fn = (r"\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}"
+              rf"\footnote{{\href{{mailto:{esc_url}}}{{\texttt{{{esc_txt}}}}}}}"
+              r"\endgroup\setcounter{footnote}{0}")
+        tp_new, n_email = re.subn(
+            r"(\{\\LARGE\\bfseries [^\n]*\}\\\\\[0\.8em\]\n(?:\s*\\ifshowaffiliations[\s\S]*?\\else\n)?\s*\{\\large [^\n{}]+)(\}\\\\\[0\.4em\])",
+            lambda m: m.group(1) + fn + m.group(2),
+            tp.group(0),
+            count=1,
+        )
+        if n_email:
+            s = s[:tp.start()] + tp_new + s[tp.end():]
 open(p, "w", encoding="utf-8").write(s)
-print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}")
+print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}; author-email-footnote: {n_email}")
 PY2
 
 # Normalize back-matter appendix chaptering (\appendix + numbered \chapter{}),

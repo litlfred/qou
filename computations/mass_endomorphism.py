@@ -12,7 +12,7 @@ for every pair i<j by the Markov-trace factorization theorem
 Hecke braid relation + one Markov-property peel; non-adjacent
 pairs far-commute so σ_j is rightmost, and two successive
 Markov-property peels each contribute a factor z.  The earlier
-adjacent-only form (prop:mass-endomorphism-tower) empirically
+adjacent-only form (conj:mass-endomorphism-tower) empirically
 undercounts blow-up centres for A ≥ 3 atoms; see
 adjacent-vs-full-probe.witness.json.
 
@@ -66,6 +66,9 @@ agreement the corpus forbids.
 Usage:
     python3 computations/mass_endomorphism.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
 import sys
@@ -136,6 +139,9 @@ def qdim(part, n):
 # moved pyhecke.atom to the convention-D Markov trace z*a+b, but here that puts
 # the proton V-hat (1.2824) past the Phi_q pole at q0 and m_p/m_e = inf
 # (qou-2tuv). Kept, labelled, until the pole is resolved. No number moves.
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "
@@ -203,7 +209,7 @@ def mass_from_tower(vols):
     applies; for non-adjacent pairs (|i−j|≥2) far-commutativity
     makes σ_j rightmost and two successive Markov-peels each
     contribute a factor z.  The earlier adjacent-only restriction
-    (prop:mass-endomorphism-tower) was empirically refuted by the
+    (conj:mass-endomorphism-tower) was empirically refuted by the
     adjacent-vs-full-probe witness: including non-adjacent pairs
     closes the 2–3% heavy-atom bias (A ≥ 6) and is required for
     consistency with the Wedderburn blow-up count of the brane
@@ -487,8 +493,8 @@ if __name__ == "__main__":
     print(f"  Cross:     {n_cross:.4f}")
     print(f"  Total:     {n_total:.4f}")
     print()
-    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - 1836.152)/1836.152*100:.2f}%)")
-    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - 1838.684)/1838.684*100:.2f}%)")
+    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - _NI.M_P_OVER_M_E_CODATA2022)/_NI.M_P_OVER_M_E_CODATA2022*100:.2f}%)")
+    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - _NI.M_N_OVER_M_E_CODATA2022)/_NI.M_N_OVER_M_E_CODATA2022*100:.2f}%)")
     from qou_substrate.codata import codata as _codata
     _np = float(_codata("neutron-proton mass ratio").value_str)  # float64-ok: display-only % error in a report line
     print(f"m_n/m_p = {n_total / p_total:.6f}  (CODATA: {_np:.6f}, error {abs(n_total/p_total - _np)/_np*100:.4f}%)")
@@ -520,7 +526,7 @@ if __name__ == "__main__":
     w.set_description(
         "Mass endomorphism via Φ_q tower with z²-weighted cross-term. "
         f"m_p/m_e = {p_total / e_total:.4f} (CODATA: 1836.152, "
-        f"error {abs(p_total / e_total - 1836.152) / 1836.152 * 100:.2f}%). "
+        f"error {abs(p_total / e_total - _NI.M_P_OVER_M_E_CODATA2022) / _NI.M_P_OVER_M_E_CODATA2022 * 100:.2f}%). "
         "Cross-term weight z² = tr_M(σ₀σ₁) derived from Hecke algebra."
     )
     w.add_parameter("q0", fmt(q0_mp))

@@ -1,0 +1,48 @@
+{
+  "probe": "readout_vs_merges",
+  "beans": [
+    "qou-brng"
+  ],
+  "scriptFile": "readout_vs_merges_recheck.py",
+  "data": [
+    {
+      "A": 3,
+      "word": "V1V6V5V6V1V3V3V4V1V5V6V5",
+      "note": "2 merges, excess search",
+      "pass_q0": true,
+      "merges": 2,
+      "bits": "3.14530156047",
+      "schur_weyl_dev": "3.3e-41",
+      "two_A_minus_1": 5
+    },
+    {
+      "A": 3,
+      "word": "V2V3V4V2V6V3V6V3V3V4V4V0V3V3V0V2V6V0V2V5V1V5V4V2V1V3V3V4V4V4V6V0V4V3V2V6V6V6V6V6V6V5V6V5V3V4V6V1V4V6V6V5V0V3V0V1V6V5V4V5",
+      "note": "2 merges, excess search",
+      "pass_q0": true,
+      "merges": 2,
+      "bits": "4.06255468675",
+      "schur_weyl_dev": "9.76e-41",
+      "two_A_minus_1": 5
+    },
+    {
+      "A": 4,
+      "word": "V9V8V1V4V2V5V7V9V5V0",
+      "note": "best A = 4 readout, seeded from a core-extension passer",
+      "pass_q0": true,
+      "merges": 8,
+      "bits": "7.06991861374",
+      "schur_weyl_dev": "not run (A = 4 cost)",
+      "two_A_minus_1": 7
+    }
+  ],
+  "scriptHash": "cf00cedaf01d",
+  "scriptCommitSha": "unknown",
+  "commitSha": "3a3f077c4a52b148f9b9ac11733a6e0380c4e877",
+  "engine": "python",
+  "computedAt": "2026-12-05T04:49:46.699595+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "corpus helpers at the proton pin"
+}

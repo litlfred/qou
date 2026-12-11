@@ -192,7 +192,7 @@ def evaluate_c_lambda():
     print("   -> the ~0.1% golden near-match exists only under the excised C reading.")
 
     print("\n2. Inverting to the x that reproduces c_lambda_exp:")
-    x_star = mp.findroot(lambda x: ratio(x) - c_lambda_exp,
+    x_star = mp.findroot(lambda x: ratio(x) - c_lambda_exp,  # measured-inverse: target is the measured c_lambda
                          (mp.mpf("1.01"), mp.mpf(10)), solver='anderson')
     q_star = q_of_x_D(x_star)
     print(f"  x* (= cosh 2 eta*) : {mp.nstr(x_star, 15)}")

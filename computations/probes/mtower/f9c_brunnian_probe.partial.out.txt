@@ -1,0 +1,40 @@
+q0 = 1.109978582751380807591669
+== Brunnian checks (pure; deleting any one cable gives the identity, Artin action on F_m) ==
+  B3-Bor: m = 3, length 6, pure = True, deletions trivial = [True, True, True], full braid trivial = False
+  B3-Com: m = 3, length 8, pure = True, deletions trivial = [True, True, True], full braid trivial = False
+  B4-Com: m = 4, length 20, pure = True, deletions trivial = [True, True, True, True], full braid trivial = False
+  B4-sub: m = 4, length 6, pure = True, deletions trivial = [True, True, True, False], full braid trivial = False
+
+== x_1 of the pieces ==
+  def x=1/R^: p 0.2475810723  n 0.1835177801
+  bar x=1/R*: p 1.690564018  n 2.365952112
+  bar x=R*  : p 0.591518564  n 0.4226628235
+
+== control: juxtaposition (no coupler), kappa_1 ==
+  def x=1/R^: pn kappa = 1.0
+  bar x=1/R*: pn kappa = 4.04370620853252
+  bar x=R*  : pn kappa = 0.247297886748035
+  def x=1/R^: pnn juxtaposed / prod pieces = 1.0   [2]^(2(A-1)) = 16.3515599009245
+  def x=1/R^: ppn juxtaposed / prod pieces = 1.0   [2]^(2(A-1)) = 16.3515599009245
+  def x=1/R^: pnpn juxtaposed / prod pieces = 1.0   [2]^(2(A-1)) = 66.1209042905597
+  bar x=1/R*: pnn juxtaposed / prod pieces = 16.3515599009245   [2]^(2(A-1)) = 16.3515599009245
+  bar x=1/R*: ppn juxtaposed / prod pieces = 16.3515599009245   [2]^(2(A-1)) = 16.3515599009245
+  bar x=1/R*: pnpn juxtaposed / prod pieces = 66.1209042905597   [2]^(2(A-1)) = 66.1209042905597
+  bar x=R*  : pnn juxtaposed / prod pieces = 0.0611562447900437   [2]^(2(A-1)) = 16.3515599009245
+  bar x=R*  : ppn juxtaposed / prod pieces = 0.0611562447900437   [2]^(2(A-1)) = 16.3515599009245
+  bar x=R*  : pnpn juxtaposed / prod pieces = 0.0151238100980233   [2]^(2(A-1)) = 66.1209042905597
+
+== (a) Brunnian alone: kappa_1 = x(base+coupler)/prod x(pieces) ==
+  3H B3-Bor def x=1/R^: kappa_1 = 0.4825446215  ln kappa = -0.7286818827  binds = False
+  3H B3-Bor bar x=1/R*: kappa_1 = 0.5180222718  ln kappa = -0.6577370419  binds = False
+  3H B3-Bor bar x=R*  : kappa_1 = 1.930418931  ln kappa = 0.6577370419  binds = True
+  3H B3-Com def x=1/R^: kappa_1 = 0.4825446215  ln kappa = -0.7286818827  binds = False
+  3H B3-Com bar x=1/R*: kappa_1 = 0.5180222718  ln kappa = -0.6577370419  binds = False
+  3H B3-Com bar x=R*  : kappa_1 = 1.930418931  ln kappa = 0.6577370419  binds = True
+  3He B3-Bor def x=1/R^: kappa_1 = 0.4888930262  ln kappa = -0.7156115738  binds = False
+  3He B3-Bor bar x=1/R*: kappa_1 = 0.5311251097  ln kappa = -0.6327576739  binds = False
+  3He B3-Bor bar x=R*  : kappa_1 = 1.882795563  ln kappa = 0.6327576739  binds = True
+  3He B3-Com def x=1/R^: kappa_1 = 0.4888930262  ln kappa = -0.7156115738  binds = False
+  3He B3-Com bar x=1/R*: kappa_1 = 0.5311251097  ln kappa = -0.6327576739  binds = False
+  3He B3-Com bar x=R*  : kappa_1 = 1.882795563  ln kappa = 0.6327576739  binds = True
+  4He B4-Com def x=1/R^: kappa_1 = 1.176013866  ln kappa = 0.1621306398  binds = True

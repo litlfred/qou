@@ -44,7 +44,7 @@ would add fake precision without content (per the anti-laundering
 rule, AGENTS.md §Axiomatization is NOT a Proof).
 -/
 
-namespace QOU.Information
+namespace PNeqNpEquivalence
 
 /-- **Collapse of a conditioned equivalence (sorry-free).**  If `a`
     already holds, then the assertion `a ↔ b` is equivalent to the bare
@@ -275,4 +275,4 @@ theorem counting_faithfulness_of_one_lt {q : ℝ} {ss : ℕ → Prop}
     (hq : 1 < q) (hFP : ¬FPeqSharpP) : ¬JonesInFP :=
   fun hJ => hFP (C.jvw_sharp_p_hard (fun n => semisimple_of_one_lt hq n) hJ)
 
-end QOU.Information
+end PNeqNpEquivalence

@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Nuclear Interactions and Binding"
+msgstr "Interacciones nucleares y energía de enlace"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The Gröbner–Shirshov Reduction Engine"
+msgstr "El motor de reducción de Gröbner–Shirshov"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Confinement Operator Selection"
+msgstr "Selección del operador de confinamiento"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Operator selection by linear programming"
+msgstr "Selección de operadores mediante programación lineal"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Semidefinite selection and dual stability"
+msgstr "Selección semidefinida y estabilidad dual"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
+msgstr "Selección de isospín, supermultipletes $SU(4)$ de Wigner y la banda de interfaz"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Nuclear Binding Regimes and Magic Numbers"
+msgstr "Regímenes de enlace nuclear y números mágicos"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Derived Light-Atom Normal Forms"
+msgstr "Formas normales derivadas de átomos ligeros"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value"
+msgstr "Elemento de Garside tipado y valor $\\mathcal{Q}_q$ ponderado por Gram"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Transfer Matrices and Beta-Decay Transitions"
+msgstr "Matrices de transferencia y transiciones de desintegración beta"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Composite Atomic Braid and Wedderburn Binding Foundations"
+msgstr "Trenza atómica compuesta y fundamentos del enlace de Wedderburn"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure"
+msgstr "Masa de trenzas atómicas: localidad graduada por cruces y clausura CPT"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Branching $Q$-Value Factorisation"
+msgstr "Factorización de los valores $Q$ de ramificación"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Pair Production and Anyon Collapse"
+msgstr "Producción de pares y colapso de aniones"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Beta-Stability Closure"
+msgstr "Clausura de la estabilidad beta"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality"
+msgstr "Característica de Euler variable, fibrado especular y universalidad geométrica"

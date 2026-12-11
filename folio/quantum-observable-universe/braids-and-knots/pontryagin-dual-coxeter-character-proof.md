@@ -13,7 +13,7 @@ The proof splits into two short verifiable observations:
 
 2. **Surjectivity of the sign homomorphism** $\mathrm{sgn} \colon
    S_n \to \mathbb{Z}/2$ for $n \geq 2$. The transposition
-   $\mathrm{swap}(0, 1) \in S_n$ has sign $-1$, witnessing the
+   $(0\;1) \in S_n$ has sign $-1$, witnessing the
    non-trivial sign class. Combined with the identity (trivial
    class), this realises both elements of $\mathbb{Z}/2$, so the
    sign homomorphism is surjective. By the universal property of

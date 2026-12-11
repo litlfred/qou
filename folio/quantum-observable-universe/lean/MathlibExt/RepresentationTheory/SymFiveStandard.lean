@@ -31,7 +31,7 @@ Nothing here is specific to any model; the file imports only Mathlib.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.RepresentationTheory.SymFiveStandard
+namespace RepresentationTheory.SymFiveStandard
 
 open Matrix
 
@@ -181,4 +181,4 @@ theorem gram_invariant (σ : Equiv.Perm (Fin 5)) : (std σ)ᵀ * gram * std σ =
     incl_std, transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (perm σ)ᵀ, perm_transpose_mul,
     Matrix.one_mul]
 
-end QOU.MathlibExt.RepresentationTheory.SymFiveStandard
+end RepresentationTheory.SymFiveStandard

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barry-rodejohann-zhang-2011-light-sterile",
+  "type": "article-journal",
+  "title": "Light Sterile Neutrinos: Models and Phenomenology",
+  "author": [
+    {
+      "family": "Barry",
+      "given": "James"
+    },
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    },
+    {
+      "family": "Zhang",
+      "given": "He"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1105.3911",
+  "note": "ACCESS: arXiv open page; UNVERIFIED: journal venue, volume, pages, DOI. Seesaw and A4 flavour-symmetry realisations of eV-scale sterile neutrinos. Context for neutrino-sector mass relations; no QOU derivation rule. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

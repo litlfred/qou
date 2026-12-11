@@ -332,3 +332,12 @@ docs/_data/
 # Rust Cargo workspace build outputs (top-level Cargo.toml + crates/*)
 /target/
 crates/*/target/
+# ... and the per-package crates under tools/ (pyhecke-native, hecke-engine and the
+# hecke-engine-* bindings). `maturin build --release` from tools/pyhecke-native/ is the
+# documented way to build the PyO3 extension (that package is not on PyPI, so a
+# container without it is the default), and it writes tools/pyhecke-native/target/ --
+# measured 351 MB of release objects and wheels. Without this rule that lands as
+# untracked output and the repo's stop hook asks for it to be committed, against the
+# file-hygiene rule "never commit .lake/, lake-packages/, or build/"
+# (skills/local/qou-lean-rules.md; was AGENTS.md section 8 before #10342 split it).
+tools/*/target/

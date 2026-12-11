@@ -1,4 +1,4 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark).**
+**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
 The **eigenvalues** of the photon-electron transfer matrix $T_{\gamma e}(q)$ determine the orbital shell structure of an atom. Shell $n$ corresponds to the $n$-th power $T_{\gamma e}^n$. The shell energies satisfy a **Chebyshev recurrence** in $q$.
 
 ## The characteristic polynomial
@@ -94,10 +94,10 @@ $$
   \frac{\lambda_+^n - \lambda_-^n}{\lambda_+ - \lambda_-}
 $$
 
-These correspond to **Chebyshev polynomials of the second kind** in the variable $\frac{1}{2}(q - q^{-1})$:
+These are Fibonacci-type polynomials in $h = q - q^{-1}$, that is, **Chebyshev polynomials of the second kind** at the imaginary argument $\tfrac{i}{2}(q - q^{-1})$ up to a power of $i$:
 
 $$
-  (T^n)_{21} =  U_{n-1}\!\left(\tfrac{q - q^{-1}}{2}\right)
+  (T^n)_{21} = i^{-(n-1)}\, U_{n-1}\!\left(\tfrac{i(q - q^{-1})}{2}\right)
 $$
 
 ## The traced volume at shell $n$
@@ -154,4 +154,4 @@ $$
   }
 $$
 
-The initial conditions are $\hat{V}(0, q) = 1$ (no crossings) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (one crossing).
+The initial conditions are $\hat{V}(0, q) = z$ (no crossings, $T^0 = \mathbb{I}$) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (one crossing).

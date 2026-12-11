@@ -41,7 +41,7 @@ structure DressedParticle where
 /-- The dressing morphism `dress_S : P_bare → P_dressed` in
     the confinement category. -/
 -- Ref: [leitner2026] braids-and-knots/dressed-particle
-noncomputable def dressMorphism (D : DressedParticle) :
+def dressMorphism (D : DressedParticle) :
     ConfMorphism D.bare D.composite :=
   ConfMorphism.dress D.bare D.composite D.shell.nucleus.name
 

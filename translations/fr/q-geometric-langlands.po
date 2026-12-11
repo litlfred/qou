@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Geometric Langlands Correspondence"
+msgstr "Correspondance de Langlands géométrique $q$-déformée"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Introduction"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$\\mathbb{G}_m$-torsors and $q$-local systems"
+msgstr "$\\mathbb{G}_m$-torseurs et $q$-systèmes locaux"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Hecke correspondences"
+msgstr "$q$-correspondances de Hecke"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "The $q$-Geometric Langlands conjecture"
+msgstr "La conjecture de Langlands géométrique $q$-déformée"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Opers and the spectral side"
+msgstr "$q$-opers et côté spectral"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Classical limit and physical interpretation"
+msgstr "Limite classique et interprétation physique"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Spectral trace and Tannaka--Krein duality"
+msgstr "Trace spectrale et dualité de Tannaka–Krein"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Geometric stability via the Weil bound"
+msgstr "Stabilité géométrique par la borne de Weil"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$L$-values, mirror symmetry, and the quantum Langlands dual"
+msgstr "Valeurs $L$, symétrie miroir et dual de Langlands quantique"

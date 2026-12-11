@@ -40,8 +40,7 @@ pure arithmetic, no archimedean input):
   **interval bound** `2 < trB q < 3` for every `q ∈ [1, 6/5]` (which contains every
   documented q₀ pin, muon- or proton-anchored: q₀ ≈ 1.10998);
 * `trB_not_intCast` / `no_SL2Z_realizes_trB` — the concrete prune on the whole
-  interval, and `no_SL2Z_realizes_trB_q0_proxy` at the 6-digit rational proxy
-  `q = 110998/100000` of the documented q₀.
+  interval.
 
 The exact q₀ (transcendental, pinned by `m_μ/m_e = Vol(4₁)/ℏ_q²`) is not a rational,
 so the archimedean statement "tr B(q₀) ∉ ℤ" is carried here by the interval form:
@@ -135,11 +134,7 @@ theorem no_SL2Z_realizes_trB {q : ℚ} (h1 : 1 ≤ q) (h2 : q ≤ 6 / 5) :
         (((M : Matrix (Fin 2) (Fin 2) ℤ).trace : ℤ) : ℚ) = trB q :=
   not_exists_SL2Z_trace_eq (trB_not_intCast h1 h2)
 
-/-- The prune instantiated at the 6-digit rational proxy `q = 110998/100000` of the
-documented substrate q₀ ≈ 1.10998 (`trB` there ≈ 2.6423867 ∈ (2, 3)). -/
-theorem no_SL2Z_realizes_trB_q0_proxy :
-    ¬ ∃ M : Matrix.SpecialLinearGroup (Fin 2) ℤ,
-        (((M : Matrix (Fin 2) (Fin 2) ℤ).trace : ℤ) : ℚ) = trB (110998 / 100000) :=
-  no_SL2Z_realizes_trB (by norm_num) (by norm_num)
+-- `no_SL2Z_realizes_trB_q0_proxy` (the interval prune instantiated at a q₀ proxy) is retired to the
+-- Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); `no_SL2Z_realizes_trB` covers every q ∈ [1, 6/5].
 
 end QOU.BraidKnot.TrBIntegerTracePrune

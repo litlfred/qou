@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "lewis-zagier2001",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0101270v1.pdf",
+  "sha256": "2e21de5883d6498753d905c074b3897aa0f931d1c51b916d6a37c868ea9a5efa"
+ },
+ "provenance": {
+  "title": "Period functions for Maass wave forms. I",
+  "authors": "John Lewis; Don Zagier",
+  "year": 2001
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

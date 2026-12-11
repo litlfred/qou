@@ -22,6 +22,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevPeakValue.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevTailBound.lean
+
+Archimedean step: T2 log_kashaev_le ((2π/N)·log⟨4₁⟩_N against the volume).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
@@ -29,7 +31,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The peak term is positive — it is at least `N²`. -/
 theorem kashaevProd_argmax_pos {N : ℕ} (hN : 6 ≤ N) :

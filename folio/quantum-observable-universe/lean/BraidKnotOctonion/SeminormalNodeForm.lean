@@ -42,7 +42,7 @@ With `x_a`, `x_b` the nodes and `d` the axial distance, `Q^d·x_b = Q·x_a` turn
 
 `a(d) = (q − q⁻¹)/(1 − q^{−2d})`  into  `(q − q⁻¹)·Q·x_a/(Q·x_a − x_b)`,
 
-which is exactly the weight in `QOU.Mathlib.sum_prod_qratio_weighted`. -/
+which is exactly the weight in `LagrangeCoeffSum.sum_prod_qratio_weighted`. -/
 theorem seminormalParam_node_form (q : K) (hq : q ≠ 0) (xa xb : K) (hxb : xb ≠ 0) (d : ℤ)
     (hd : ((q ^ 2 : K)) ^ d * xb = q ^ 2 * xa) (hden : q ^ 2 * xa - xb ≠ 0) :
     seminormalParam q d = (q - q⁻¹) * (q ^ 2 * xa) / (q ^ 2 * xa - xb) := by
@@ -70,7 +70,8 @@ theorem seminormalParam_one' (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 - 1 ≠ 0) :
 `seminormalParam_node_form`'s hypothesis `Q^d · x_b = Q · x_a` is a statement about the axial
 distance between the addable cell and the removable corner.  These three lemmas supply it. -/
 
-open QOU.Mathlib YoungDiagram
+open QOU.Mathlib _root_.LagrangeCoeffSum YoungDiagram
+open _root_.LagrangeCoeffSum
 
 /-- A removable corner sits at the end of its row: `c = (b, μ_b − 1)`. -/
 theorem rowLen_of_isCornerCell {ν : YoungDiagram} {c : ℕ × ℕ} (hc : IsCornerCell ν c) :

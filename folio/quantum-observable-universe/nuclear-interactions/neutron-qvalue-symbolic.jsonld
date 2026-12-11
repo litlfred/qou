@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
@@ -15,8 +14,12 @@
   "kind": "proposition",
   "title": "Symbolic $Q$-value of free neutron decay",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutron-qvalue-symbolic"
   ],
   "tags": [
     "beta-decay",
@@ -27,7 +30,7 @@
     "prediction",
     "ansatz-dependent"
   ],
-  "leanRef": "qou:QOU.Confinement.neutron_qvalue_symbolic",
+  "leanRef": "qou:QOU.ParticleInteractions.neutron_qvalue_symbolic",
   "text": "neutron-qvalue-symbolic.md",
   "provenance": "authored"
 }

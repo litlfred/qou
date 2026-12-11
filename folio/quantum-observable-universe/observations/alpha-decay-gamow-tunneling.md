@@ -30,7 +30,7 @@ recovering the affine Geiger--Nuttall scaling in $Q_\alpha^{-1/2}$ at small $x$.
 
 ## Open-shell benchmark versus the $N = 126$ shell closure
 
-Evaluated at experimental AME2020 $Q_\alpha$ values across heavy ground-state emitters spanning $24$ orders of magnitude in observed half-life, the bare $S_\alpha = 1$ formula reproduces all five open-shell nuclei within $0.14$--$0.40\;\mathrm{dex}$ while isolating the classic closed-shell spectroscopic hindrance at magic $N = 126$ (${}^{210}\mathrm{Po}$):
+Evaluated at experimental AME2020 \cite{ame2020} $Q_\alpha$ values across heavy ground-state emitters spanning $24$ orders of magnitude in observed half-life, the bare $S_\alpha = 1$ formula reproduces all five open-shell nuclei within $0.14$--$0.40\;\mathrm{dex}$ while isolating the classic closed-shell spectroscopic hindrance at magic $N = 126$ (${}^{210}\mathrm{Po}$):
 
 | Nuclide | $N$ | $Q_\alpha$ (MeV) | $T_{1/2}^{\mathrm{exp}}$ | $T_{1/2}^{\mathrm{WKB}}$ | $\log_{10}(T^{\mathrm{WKB}}/T^{\mathrm{exp}})$ | $S_\alpha^{\mathrm{emp}}$ |
 |:--------|----:|-----------------:|-------------------------:|-------------------------:|-----------------------------------------------:|--------------------------:|

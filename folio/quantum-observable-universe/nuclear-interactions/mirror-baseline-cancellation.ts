@@ -2,13 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mirror-baseline-cancellation",
+  proofs: ["prf:mirror-baseline-cancellation"],
   title: "Mirror-pair cancellation of the bar-even binding baseline",
   uses: [
     "prop:delta-lambda-dt-index-unification",
-    "prop:bar-involution-invariance",
   ],
   lean: {
-    ref: "qou:QOU.BraidKnot.mirror_baseline_cancels",
+    ref: "qou:QOU.BraidKnot.mirror_baseline_cancellation_complete",
   },
   computation: {
     engine: "python+mpmath",
@@ -28,6 +28,7 @@ export default proposition({
     "writhe",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:bar-involution-invariance` from uses: the cancellation is ring arithmetic on the additive form f(Z,N) = beta(A) + zeta(Z-N) (Lean `mirror_baseline_cancels`); bar-even/bar-odd names the bar involution, not the Plancherel-weight invariance statement (owner: propagation runs both ways)." },
     {
       kind: "note",
       date: "2026-11-24",

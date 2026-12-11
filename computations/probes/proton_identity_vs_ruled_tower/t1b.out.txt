@@ -1,0 +1,6 @@
+validation: production piece p, centre chart, M_K = -1.5125404176695192043
+q0 1.1099785827513808076 K 20 f(1) 0.823051314580334
+centre M_S =   -0.545365668796933  U=m_e/f_U         -> -2.45437038524 MeV   rel miss vs -12 m_e: 0.59974308
+centre M_S =   -0.545365668796933  U=tower-summed U  -> -2.4787042874 MeV   rel miss vs -12 m_e: 0.59577473
+herm   M_S =   -0.884167205041775  U=m_e/f_U         -> -3.97911699951 MeV   rel miss vs -12 m_e: 0.35108852
+herm   M_S =   -0.884167205041775  U=tower-summed U  -> -4.01856803115 MeV   rel miss vs -12 m_e: 0.34465488

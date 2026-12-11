@@ -1,0 +1,148 @@
+{
+ "schema": "qou-probe-witness",
+ "producer": "coulomb_graph_capacitance_probe.py",
+ "issue": 10973,
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "dps": 30,
+ "data": {
+  "absolute_rows": [
+   {
+    "pair": "3H/3He",
+    "A": 3,
+    "cmp_MeV": "0.76375488",
+    "HF[lambda_bar_pi]_err_pct": "-91.8978",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-93.4238",
+    "direct[lambda_bar_pi]_err_pct": "-83.7956",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-86.8476"
+   },
+   {
+    "pair": "14C/14N(T=1)",
+    "A": 14,
+    "cmp_MeV": "2.938668546",
+    "HF[lambda_bar_pi]_err_pct": "-85.9571",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-88.602",
+    "direct[lambda_bar_pi]_err_pct": "-85.6224",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-88.3304"
+   },
+   {
+    "pair": "7Li/7Be",
+    "A": 7,
+    "cmp_MeV": "1.6442398",
+    "HF[lambda_bar_pi]_err_pct": "-89.877",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-91.7836",
+    "direct[lambda_bar_pi]_err_pct": "-87.7384",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-90.0478"
+   },
+   {
+    "pair": "11B/11C",
+    "A": 11,
+    "cmp_MeV": "2.764036",
+    "HF[lambda_bar_pi]_err_pct": "-89.0623",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-91.1224",
+    "direct[lambda_bar_pi]_err_pct": "-87.5434",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-89.8896"
+   },
+   {
+    "pair": "13C/13N",
+    "A": 13,
+    "cmp_MeV": "3.0028193",
+    "HF[lambda_bar_pi]_err_pct": "-84.5368",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-87.4492",
+    "direct[lambda_bar_pi]_err_pct": "-84.4703",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-87.3953"
+   },
+   {
+    "pair": "15N/15O",
+    "A": 15,
+    "cmp_MeV": "3.536532",
+    "HF[lambda_bar_pi]_err_pct": "-88.2606",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-90.4717",
+    "direct[lambda_bar_pi]_err_pct": "-87.0597",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-89.4969"
+   },
+   {
+    "pair": "23Na/23Mg",
+    "A": 23,
+    "cmp_MeV": "4.8385261",
+    "HF[lambda_bar_pi]_err_pct": "-89.4208",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-91.4134",
+    "direct[lambda_bar_pi]_err_pct": "-88.5972",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-90.7449"
+   },
+   {
+    "pair": "27Al/27Si",
+    "A": 27,
+    "cmp_MeV": "5.5947051",
+    "HF[lambda_bar_pi]_err_pct": "-89.0256",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-91.0926",
+    "direct[lambda_bar_pi]_err_pct": "-88.3245",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-90.5236"
+   },
+   {
+    "pair": "39K/39Ca",
+    "A": 39,
+    "cmp_MeV": "7.3068333",
+    "HF[lambda_bar_pi]_err_pct": "-86.5972",
+    "HF[q0^2 lambda_bar_pi]_err_pct": "-89.1216",
+    "direct[lambda_bar_pi]_err_pct": "-85.9971",
+    "direct[q0^2 lambda_bar_pi]_err_pct": "-88.6345"
+   }
+  ],
+  "c_free_rows": [
+   {
+    "pair": "14C/14N(T=1)",
+    "HF_rho_over_cmp": "1.73322",
+    "direct_rho_over_cmp": "0.887265"
+   },
+   {
+    "pair": "7Li/7Be",
+    "HF_rho_over_cmp": "1.24942",
+    "direct_rho_over_cmp": "0.75668"
+   },
+   {
+    "pair": "11B/11C",
+    "HF_rho_over_cmp": "1.34997",
+    "direct_rho_over_cmp": "0.768714"
+   },
+   {
+    "pair": "13C/13N",
+    "HF_rho_over_cmp": "1.90852",
+    "direct_rho_over_cmp": "0.958361"
+   },
+   {
+    "pair": "15N/15O",
+    "HF_rho_over_cmp": "1.44891",
+    "direct_rho_over_cmp": "0.798568"
+   },
+   {
+    "pair": "23Na/23Mg",
+    "HF_rho_over_cmp": "1.30572",
+    "direct_rho_over_cmp": "0.703682"
+   },
+   {
+    "pair": "27Al/27Si",
+    "HF_rho_over_cmp": "1.3545",
+    "direct_rho_over_cmp": "0.720511"
+   },
+   {
+    "pair": "39K/39Ca",
+    "HF_rho_over_cmp": "1.65421",
+    "direct_rho_over_cmp": "0.86414"
+   }
+  ],
+  "median_c_free": {
+   "HF": "0.354496025587",
+   "direct": "0.231285551492"
+  },
+  "P13b_direct_below_E12": false,
+  "P13c_HF_above_E12": false,
+  "checks": [
+   [
+    "KSCALE = 8*pi/3 (measured)",
+    true
+   ]
+  ]
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

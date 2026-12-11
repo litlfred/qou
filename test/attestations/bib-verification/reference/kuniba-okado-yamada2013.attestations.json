@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kuniba-okado-yamada2013",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 544,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1302.6298v3/arxiv-1302.6298v3.pdf"
+        },
+        "id": "kuniba-okado-yamada2013",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1302.6298v3. Source arXiv page: https://arxiv.org/abs/1302.6298. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "The transition matrix between two PBW bases of U_q^+(g) (two reduced words of w_0) equals the A_q(g) intertwiner, gamma = Phi, for every finite type. Coefficients lie in Z[q]. For A_2 this is the 3D R. With Lusztig's crystal limit, the PBW basis mod q is B(infinity), so the q = 0 reduction of the same matrix is the crystal transition (the combinatorial R of kuniba-okado2012). This is the cleanest available statement of 'PBW change of basis = 3D R', on which any use of crystal bases for braid words and tetrahedra can rest.",
+          "keyResults": [
+            {
+              "locator": "Thm 5 (main), eq. (1)",
+              "statement": "gamma^A_B (PBW transition coefficients) = Phi^A_B (intertwiner matrix elements), normalised Phi^{0..0}_{0..0} = 1.",
+              "useForFolio": "Identifies the PBW transition with the 3D R; ring-valued in Z[q], so admissible in CommRing Lean.",
+              "targets": [
+                "computations/klr_canonical_basis_filter.py",
+                "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+              ]
+            },
+            {
+              "locator": "Sec. 4 rank-2 cases",
+              "statement": "Explicit intertwiners for A_2, C_2 (3D K), G_2.",
+              "useForFolio": "Concrete matrices for checks."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Prior art wherever the corpus relates PBW / canonical bases of U_q^+ to tetrahedron or Y-Delta moves.",
+              "target": "computations/klr_canonical_basis_filter.py"
+            },
+            {
+              "action": "compute-check",
+              "rationale": "For A_2 (the B_3 setting of the KLR filter), compute gamma at q = 0 and check it against the combinatorial R of kuniba-okado2012 eq. (2.32).",
+              "target": "computations/klr_canonical_basis_filter.py"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

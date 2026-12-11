@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ostrik2005-slq2-nonsemisimple",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0509530v2.pdf",
+  "sha256": "d9ab5b10103c10035e4a76fc160a1e8c808913c7f54975deabb4ee636311caaa"
+ },
+ "provenance": {
+  "title": "Module categories over representations of SL_q(2) in the non-semisimple case",
+  "year": 2005
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

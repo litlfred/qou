@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wu1982-potts-model",
+  "type": "article-journal",
+  "title": "The Potts model",
+  "author": [
+    {
+      "family": "Wu",
+      "given": "F. Y."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "container-title": "Reviews of Modern Physics",
+  "volume": "54",
+  "page": "235-268",
+  "note": "ACCESS: Publisher: APS (Rev. Mod. Phys. 54, 235, January 1982, from the page header of the supplied scan). UNVERIFIED: DOI. Contains the duality, star-triangle (Y-Delta) and Temperley-Lieb/Tutte relations of the Potts model. Scanned PDF read for identification only. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

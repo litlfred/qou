@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The Mass Endomorphism"
+msgstr "تشاكل الكتلة الذاتي"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The mass identity"
+msgstr "متطابقة الكتلة"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Topological mass"
+msgstr "الكتلة الطوبولوجية"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Spectral sequence and shell condensation"
+msgstr "المتتالية الطيفية وتكاثف القشرات"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Categorical mass foundations: eigenspace decompositions"
+msgstr "أسس الكتلة الفئوية: تفكيكات الفضاءات الذاتية"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Categorical mass foundations: Markov trace and endomorphism"
+msgstr "أسس الكتلة الفئوية: أثر ماركوف والتشاكل الذاتي"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The complex volume $\\mathfrak{V}$: binding and decay as $\\operatorname{Re}$/$\\operatorname{Im}$"
+msgstr "الحجم العقدي $\\mathfrak{V}$: الربط والاضمحلال بوصفهما $\\operatorname{Re}$/$\\operatorname{Im}$"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
+msgstr "إحداثي هيكه $u$ والصيغ المغلقة للمميِّز $\\chi$"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+msgstr "الصيغ المغلقة للمميِّز $\\chi$ الدائري ونظرية التمثيلات التقاربية"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Per-block $\\chi$ closed forms, $\\Delta\\mathrm{tr}_M$ machinery, and canonical Markov weights"
+msgstr "الصيغ المغلقة لـ $\\chi$ لكل كتلة، وآليات $\\Delta\\mathrm{tr}_M$، وأوزان ماركوف القانونية"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Hecke-Baer-star foundation and chirality pairing"
+msgstr "أساس هيكه–بير-النجمي وإقران اليدوانية"

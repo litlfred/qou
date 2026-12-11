@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sondow1994-zeta-euler-transformation",
+  "type": "article-journal",
+  "title": "Analytic continuation of Riemann's zeta function and values at negative integers via Euler's transformation of series",
+  "author": [
+    {
+      "family": "Sondow",
+      "given": "Jonathan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "ACCESS: Proc. Amer. Math. Soc. 120(2), February 1994, 421-424 (page range UNVERIFIED), owner-supplied PDF (4 pp) 2026-12-06; copyright AMS, NOT placed in library/. Proves that the Euler-transformed series gives the analytic continuation of zeta to all s != 1 (the Hasse-Sondow series, Hasse's 1930 formula rediscovered). Wanted item 7; held for the HasseConvergence work."
+}

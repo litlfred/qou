@@ -61,8 +61,8 @@ universe u v w w'
 namespace MathlibExt.CechH2ColimitAndBundleClassification
 
 open CategoryTheory Opposite TopologicalSpace
-open QOU.CentralExtension
-open QOU.CentralExtension.CechGerbe
+open _root_.CentralExtension
+open CentralExtension.CechGerbe
 
 /-! ## §1. Additive Čech $\check{H}^2(\mathcal{U}; A)$, Prism Homotopy, and Filtered Colimit -/
 
@@ -709,7 +709,7 @@ theorem rawAdd_rel {p p' q q' : CechH2ColimRaw X A}
             (cechH2Transition_apply_trans _ hL2 q'.2).symm
   exact congrArg₂ (· + ·) e1 e2
 
-noncomputable instance instZero : Zero (CechH2Colim X A) where
+instance instZero : Zero (CechH2Colim X A) where
   zero := Quotient.mk (cechH2ColimSetoid X A) ⟨OpenCoverPreorder.topCover X, 0⟩
 
 noncomputable instance instAdd : Add (CechH2Colim X A) where
@@ -717,7 +717,7 @@ noncomputable instance instAdd : Add (CechH2Colim X A) where
     (fun p q => Quotient.mk (cechH2ColimSetoid X A) (rawAdd p q))
     (fun _ _ _ _ hp hq => Quotient.sound (rawAdd_rel hp hq))
 
-noncomputable instance instNeg : Neg (CechH2Colim X A) where
+instance instNeg : Neg (CechH2Colim X A) where
   neg := Quotient.lift
     (fun p => Quotient.mk (cechH2ColimSetoid X A) ⟨p.1, -p.2⟩)
     (fun _ _ ⟨𝒲, hp, hq, heq⟩ => Quotient.sound ⟨𝒲, hp, hq, by rw [map_neg, map_neg, heq]⟩)
@@ -770,7 +770,7 @@ noncomputable instance instAddCommGroup : AddCommGroup (CechH2Colim X A) where
   zsmul := zsmulRec
 
 /-- Canonical cocone homomorphism `Ȟ²(𝒰; A) →+ CechH2Colim X A` for `𝒰 : OpenCoverPreorder X`. -/
-noncomputable def ofCover (𝒰 : OpenCoverPreorder X) : CechH2 𝒰.idxFn A →+ CechH2Colim X A where
+def ofCover (𝒰 : OpenCoverPreorder X) : CechH2 𝒰.idxFn A →+ CechH2Colim X A where
   toFun x := Quotient.mk (cechH2ColimSetoid X A) ⟨𝒰, x⟩
   map_zero' := Quotient.sound
     ⟨𝒰.inter (OpenCoverPreorder.topCover X), OpenCoverPreorder.le_inter_left _ _,
@@ -788,7 +788,7 @@ theorem ofCover_transition {𝒰 𝒱 : OpenCoverPreorder X} (h : 𝒰 ≤ 𝒱)
 
 /-- Universal property of `CechH2Colim X A`: a compatible family of `AddMonoidHom`s out of
 `Ȟ²(𝒰; A)` descends to a single `AddMonoidHom` on `CechH2Colim X A`. -/
-noncomputable def desc {M : Type*} [AddCommGroup M]
+def desc {M : Type*} [AddCommGroup M]
     (φ : ∀ 𝒰 : OpenCoverPreorder X, CechH2 𝒰.idxFn A →+ M)
     (hφ : ∀ ⦃𝒰 𝒱 : OpenCoverPreorder X⦄ (h : 𝒰 ≤ 𝒱), (φ 𝒱).comp (cechH2Transition h) = φ 𝒰) :
     CechH2Colim X A →+ M where

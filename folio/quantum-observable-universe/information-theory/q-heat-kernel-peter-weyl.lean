@@ -3,6 +3,7 @@ import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Data.Int.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import QOU.BraidsAndKnots.HeckePresentationBridge
 
 
 /-!
@@ -116,6 +117,26 @@ theorem symInt_reflect {K : Type*} [Field K] (q : K) (c : ℤ) :
     simp only [inv_zpow, inv_inv]
     ring
 
+/-- **One summand on a Jucys–Murphy weight vector.** If the relative full twist `L_k` acts by
+    `q^{2c}`, the summand `q·L_k + q⁻¹·L_k⁻¹ − (q + q⁻¹)` acts by
+    `(q^c − q^{−c})(q·q^c − q⁻¹·q^{−c})` (`QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight`
+    with `a = q^c`, `b = q^{−c}`), and this equals `(q − q⁻¹)² [c]_q [c+1]_q`. Dividing by
+    `(q − q⁻¹)²` and summing over the cells gives `muLambda q λ`. -/
+-- Ref: [leitner2026] §9
+theorem reeb_weight_summand_eq_symInt {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
+    (hqq : q ≠ q⁻¹) (c : ℤ) :
+    (q ^ c - q⁻¹ ^ c) * (q * q ^ c - q⁻¹ * q⁻¹ ^ c)
+      = (q - q⁻¹) ^ 2 * (symInt q c * symInt q (c + 1)) := by
+  have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr hqq
+  have hq' : q⁻¹ ≠ 0 := inv_ne_zero hq
+  have key : ∀ X Y : K, (q - q⁻¹) ^ 2 * (X / (q - q⁻¹) * (Y / (q - q⁻¹))) = X * Y := by
+    intro X Y
+    have h2 : (q - q⁻¹) ^ 2 ≠ 0 := pow_ne_zero 2 hd
+    rw [div_mul_div_comm, ← sq, mul_div_assoc', mul_comm, mul_div_assoc, div_self h2, mul_one]
+  unfold symInt
+  rw [if_neg hqq, if_neg hqq, zpow_add_one₀ hq, zpow_add_one₀ hq', key]
+  ring
+
 /-- **Peter-Weyl heat-kernel convergence** (conjecture, archimedean).
 
     The named statement of `prop:q-heat-kernel-peter-weyl`: for `0 < q`,
@@ -138,6 +159,51 @@ theorem symInt_reflect {K : Type*} [Field K] (q : K) (c : ℤ) :
 def qHeatKernelPeterWeyl (q t : ℝ) (dLambda : YoungDiagram → ℝ)
     (_hq : 0 < q) (_hq1 : q ≠ 1) (_ht : 0 < t) : Prop :=
   Summable (fun lam : YoungDiagram => dLambda lam * Real.exp (-(muLambda q lam) * t))
+
+private theorem cellCasimir_aux {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hqq : q ≠ q⁻¹)
+    (n : ℤ) :
+    (q ^ n - q ^ (-n)) * (q * q ^ n - q⁻¹ * q ^ (-n))
+      = (q - q⁻¹) ^ 2 * ((q ^ n - q⁻¹ ^ n) / (q - q⁻¹) *
+          ((q ^ (n + 1) - q⁻¹ ^ (n + 1)) / (q - q⁻¹))) := by
+  have hsub : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr hqq
+  rw [inv_zpow, inv_zpow, zpow_neg, zpow_add₀ hq0, zpow_one]
+  have hx : q ^ n ≠ 0 := zpow_ne_zero n hq0
+  have hq2 : q ^ 2 - 1 ≠ 0 := by
+    intro h0; apply hsub
+    field_simp
+    linear_combination h0
+  generalize q ^ n = x at *
+  field_simp
+
+/-- One cell of the Reeb-holonomy Laplacian: the cleared per-cell value `cellCasimirVal` is
+`(q − q⁻¹)² [c]_q [c+1]_q` in symmetric `q`-integers, `c = j − i` the content. -/
+theorem cellCasimirVal_eq_symInt {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hqq : q ≠ q⁻¹)
+    (c : ℕ × ℕ) :
+    QOU.SchurWeyl.cellCasimirVal q c
+      = (q - q⁻¹) ^ 2 * (symInt q ((c.2 : ℤ) - c.1) * symInt q ((c.2 : ℤ) - c.1 + 1)) := by
+  unfold QOU.SchurWeyl.cellCasimirVal symInt
+  rw [if_neg hqq, if_neg hqq]
+  exact cellCasimir_aux q hq0 hqq _
+
+/-- **Part 2 of `prop:q-heat-kernel-peter-weyl`: the content-Casimir eigenvalue.** For `q` not a
+root of unity, under the Wedderburn decomposition `H_{m+1}(q) ≃ ∏_λ M_{d_λ}(K)` the Reeb-holonomy
+Laplacian `Σ_k (q·L_k + q⁻¹·L_k⁻¹ − (q + q⁻¹))`, with `L_k` the Jucys–Murphy elements (relative full
+twists), acts on the block of `λ ⊢ m+1` by the scalar `(q − q⁻¹)² μ_λ(q)`, where
+`μ_λ(q) = Σ_{□ ∈ λ} [c(□)]_q [c(□)+1]_q`. So `Δ_ξ^{(q)} = (q − q⁻¹)⁻² Σ_k (…)` acts by `μ_λ(q)`.
+
+Part 1 (the spectral decomposition of the heat flow and its convergence) is not proved here; it is
+named as `qHeatKernelPeterWeyl` below. -/
+theorem qHeatKernel_reebLaplacian_block_eigenvalue {K : Type*} [Field K] [CharZero K]
+    (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+    (hqq : q ≠ q⁻¹) (m : ℕ) (lam : Nat.Partition (m + 1)) :
+    QOU.SchurWeyl.heckeWedderburn q hq0 hq2 m
+        (QOU.BraidKnot.Hecke.reebLaplacianB (QOU.BraidKnot.Hecke.heckeBelow q m hq0) (m + 1)) lam
+      = ((q - q⁻¹) ^ 2 * muLambda q (QOU.Mathlib.partitionShape lam)) • 1 := by
+  rw [QOU.BraidKnot.Hecke.heckeWedderburn_reebLaplacianB q hq0 hq2 m lam]
+  congr 1
+  unfold muLambda contentSumQCasimir
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun c _ => cellCasimirVal_eq_symInt q hq0 hqq c
 
 end
 

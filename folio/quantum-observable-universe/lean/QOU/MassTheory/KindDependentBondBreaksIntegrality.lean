@@ -57,7 +57,7 @@ import BraidKnotOctonion.BrunnianTripleExhaustion
 
 namespace QOU.Mass.KindDependentBondBreaksIntegrality
 
-open QOU.Mass.BrunnianTripleExhaustion QOU.Mass.CarrierCrossingQuantisation
+open QOU.Mass.BrunnianTripleExhaustion CarrierCrossingQuantisation
 
 /-- `b₃/b₂` when the bond weight may depend on the **kind** of pair the interface
 joins.  `ρᵢ` is pair `i`'s weight in units of the reference pair's — and the

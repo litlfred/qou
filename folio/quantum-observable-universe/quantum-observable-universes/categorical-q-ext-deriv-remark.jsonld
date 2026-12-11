@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-categorical-q-ext-deriv-remark",
@@ -13,9 +12,10 @@
   ],
   "label": "rem:categorical-q-ext-deriv-remark",
   "kind": "remark",
-  "title": "Action of $d_q$ on horizontal and vertical forms",
+  "title": "Horizontal and vertical components of $d_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
   "tags": [

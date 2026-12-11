@@ -1,0 +1,21 @@
+w0=0.003467570353 w1=0.007958470459 w0/w1=0.43570814 E0 ruled=4.2274834 order0=4.1859814
+R1 g=279.52183 MeV = 66.1201 E0; predicted singlet B=0.969262; N14 gap=1.2553 (-45.72 %)
+PASS P1 R1 singlet predicted bound (>0.5 MeV) against unbound
+PASS P2 R1 N-14 gap about -46 %
+R2 B_s=0: g=495.34974 MeV = 117.174 E0; K=1.71766; N14 gap=2.22457 (-3.81 %)
+PASS P4 R2 B_s=0 gap within 4 % of 2.3127
+R2 B_s=-0.074: g=511.82751 MeV = 121.071 E0; K=1.8488; N14 gap=2.29857 (-0.611 %)
+PASS P4 R2 B_s=-0.074 gap within 4 % of 2.3127
+R3 flavour: g=641.53455; T=1 pair would bind 5.10563 MeV > deuteron: wrong sign
+PASS P3 R3 T=1 binds more than the deuteron (wrong sign)
+trial count 54
+tol 0.01: random-target hit probability 0.1054
+  R1 g=279.52183: hits [('2*m_pi*h0^-0', '279.14078', '-0.136'), ('hbar c/a', '279.14078', '-0.136')]
+  R2 g (B_s=0)=495.34974: hits []
+  R2 g (B_s=-0.074)=511.82751: hits []
+tol 0.002: random-target hit probability 0.02076
+  R1 g=279.52183: hits [('2*m_pi*h0^-0', '279.14078', '-0.136'), ('hbar c/a', '279.14078', '-0.136')]
+  R2 g (B_s=0)=495.34974: hits []
+  R2 g (B_s=-0.074)=511.82751: hits []
+zero-range: kappa=0.231606 fm^-1, r_np_rms=3.0531 fm vs corpus d=2.1207 fm (1.44x); data r_np ~ 3.9 fm
+5 / 5 checks

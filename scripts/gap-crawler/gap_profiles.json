@@ -1,0 +1,235 @@
+{
+  "_doc": "One query profile per open gap, seeded from docs/audits/2026-12-05-literature-and-gaps-table.md. 'queries' go to search backends; 'topic' are scoring terms (lowercase regex fragments); 'target' is the missing quantity a hit must give a RULE for; 'prereg' fills the test sketch. Scope (a): a profile never records that an ingredient is excluded.",
+  "gaps": [
+    {
+      "id": "edge-share",
+      "title": "Edge share / bond share in binding",
+      "target": "fraction of the contact energy carried by each bond (edge) of a many-strand cluster",
+      "queries": [
+        "simplicial effective resistance higher degree",
+        "Foster theorem matrix-tree higher dimensional",
+        "Kirchhoff edge weights simplicial complex energy partition"
+      ],
+      "topic": [
+        "effective resistance",
+        "matrix[- ]tree",
+        "foster",
+        "edge weights?",
+        "simplicial (complex|resistance)",
+        "kirchhoff"
+      ],
+      "seed_ids": [
+        "2511.10749",
+        "1203.1256",
+        "1501.00855",
+        "1402.2323"
+      ],
+      "prereg": "Predict per-edge share s(t) from the rule before looking at AME; pass if the rule fixes s without a free weight and keeps B(A) within the preregistered window; fail otherwise (scope a)."
+    },
+    {
+      "id": "pairing-scale",
+      "title": "Pairing scale (size x 29.7)",
+      "target": "size of the N=Z pairing correlation energy from a scale-free algebraic rule",
+      "queries": [
+        "isovector pairing SO(5) SU(4) exact solution q-deformed",
+        "Wigner supermultiplet Casimir pairing energy nuclei",
+        "quantum group U_q(su4) nuclear pairing"
+      ],
+      "topic": [
+        "pairing (energy|correlation|gap)",
+        "supermultiplet",
+        "casimir",
+        "su\\(4\\)",
+        "so\\(5\\)",
+        "u_q",
+        "isovector"
+      ],
+      "seed_ids": [
+        "nucl-th/0703068"
+      ],
+      "prereg": "Compute the Casimir-type ratio for each Young shape from the rule; H1: monotone in A with magnitude matching the measured pairing gap ratio within a stated window; H0: direction only."
+    },
+    {
+      "id": "shell-spin-orbit",
+      "title": "Shell gaps and the spin-orbit factor 1/2",
+      "target": "spin-orbit splitting and magic-number gaps from a Thomas-type or knot/Dirac rule",
+      "queries": [
+        "Thomas precession factor one half spin-orbit nuclear",
+        "derivation of nuclear spin-orbit coupling from relativistic mean field",
+        "tetrahedral magic numbers shell gaps"
+      ],
+      "topic": [
+        "spin[- ]orbit",
+        "thomas",
+        "dirac (operator|equation)",
+        "magic number",
+        "shell gap",
+        "relativistic mean",
+        "tetrahedral"
+      ],
+      "seed_ids": [],
+      "prereg": "State the predicted splitting fractions for 5He, 6Li, 7Li before reading data; H0 universal 1/2 (already unsupported by recorded fractions 0.50, 0.38, 0.34)."
+    },
+    {
+      "id": "bond-length-d",
+      "title": "Bond length d and c(A)",
+      "target": "nearest-neighbour spacing d in units of lambda_pi, and c(A), from a packing or cell rule",
+      "queries": [
+        "optimal packing cluster contact number bound",
+        "sticky sphere clusters maximal contacts",
+        "nuclear charge radius spacing lambda pion Compton"
+      ],
+      "topic": [
+        "contact number",
+        "packing",
+        "sticky",
+        "(nuclear|sphere|sticky) cluster",
+        "spacing",
+        "charge radius",
+        "compton"
+      ],
+      "seed_ids": [
+        "1210.5756",
+        "1101.4251",
+        "1310.3338"
+      ],
+      "prereg": "Derive d from the rule; pass if d within the smeared-charge window [1.37,1.45] lambda_pi with no tuned input."
+    },
+    {
+      "id": "qbeta-factor-qed",
+      "title": "Free-neutron Q_beta factor 2.236 and QED part",
+      "target": "electromagnetic part of m_n - m_p and the weak-vertex multiplier from the algebra, with no fitted scale",
+      "queries": [
+        "neutron proton mass difference electromagnetic contribution lattice QCD QED",
+        "Cottingham formula electromagnetic mass splitting",
+        "radiative corrections neutron beta decay Delta_R^V"
+      ],
+      "topic": [
+        "mass difference",
+        "electromagnetic (mass|self-energy|contribution)",
+        "cottingham",
+        "lattice qcd",
+        "qed",
+        "radiative correction",
+        "delta_r",
+        "neutron"
+      ],
+      "seed_ids": [],
+      "prereg": "Model's scored QED part must be nonzero and match the requirement band before any ladder factor is applied; existing T1: scored QED part is zero."
+    },
+    {
+      "id": "electron-mass",
+      "title": "Electron mass origin (CAL-1) and m_s/m-hat",
+      "target": "a ratio rule for lepton masses or for m_s/m-hat, derived not fitted",
+      "queries": [
+        "Koide formula derivation",
+        "lepton mass ratio from braid or knot invariants",
+        "strange quark mass ratio chiral perturbation theory"
+      ],
+      "topic": [
+        "koide",
+        "lepton mass",
+        "mass ratio",
+        "m_s",
+        "chiral perturbation",
+        "\\bbraids?\\b",
+        "\\bknots?\\b"
+      ],
+      "seed_ids": [],
+      "prereg": "Ratios only (absolute mass is excised); predict m_mu/m_e or m_s/m-hat to a stated ppm window before comparison."
+    },
+    {
+      "id": "coulomb-mirror",
+      "title": "Coulomb mirror displacement and heavy drift",
+      "target": "pair Coulomb sum over a lattice cluster; charge-symmetry-breaking remainder",
+      "queries": [
+        "Nolen-Schiffer anomaly mirror nuclei Coulomb displacement",
+        "FCC lattice Green function closed form shell sizes",
+        "charge symmetry breaking three-nucleon 3H 3He binding difference"
+      ],
+      "topic": [
+        "nolen",
+        "mirror nucle",
+        "displacement energy",
+        "coulomb (energy|displacement|sum)",
+        "lattice green",
+        "charge[- ]symmetry",
+        "3h",
+        "3he"
+      ],
+      "seed_ids": [
+        "nucl-th/0103005",
+        "1205.1359",
+        "1210.4725"
+      ],
+      "prereg": "Closed-form site-pair sum against exact enumeration; pass if identity holds at every tested A (already verified as an identity, not a closure)."
+    },
+    {
+      "id": "contact-budget",
+      "title": "Contact budget (6.11 percent) and light nuclei",
+      "target": "number of independent many-body contacts per site",
+      "queries": [
+        "three-nucleon contact term antisymmetrisation independent",
+        "light nuclei binding two-body only 3H underbinding"
+      ],
+      "topic": [
+        "contact (term|interaction|number)",
+        "three-nucleon",
+        "antisymmetri",
+        "3n force",
+        "underbind"
+      ],
+      "seed_ids": [
+        "0811.1338",
+        "1105.2919"
+      ],
+      "prereg": "Count independent contacts per k by antisymmetrisation; compare to the preregistered counts 2,1,1,0,0."
+    },
+    {
+      "id": "surface-term",
+      "title": "Surface term for N=50, 82 gaps",
+      "target": "surface energy of the open Temperley-Lieb / XXZ chain linked to the Markov trace",
+      "queries": [
+        "open Temperley-Lieb XXZ boundary energy U_q(sl2)",
+        "Jones Markov trace ground state energy Temperley-Lieb Hamiltonian"
+      ],
+      "topic": [
+        "temperley",
+        "xxz",
+        "boundary (energy|term)",
+        "surface energy",
+        "markov trace",
+        "u_q\\(sl"
+      ],
+      "seed_ids": [],
+      "prereg": "Need a theorem linking the Jones-Markov trace to the chain ground energy; test: exact diagonalisation at q0 vs the trace formula."
+    }
+  ],
+  "derive_terms": [
+    "we derive",
+    "derivation of",
+    "closed form",
+    "closed-form",
+    "exact formula",
+    "exactly solvable",
+    "theorem",
+    "from first principles",
+    "parameter[- ]free",
+    "without free parameters",
+    "no adjustable",
+    "we prove",
+    "analytic expression"
+  ],
+  "fit_terms": [
+    "we fit",
+    "fitted",
+    "adjusted to",
+    "phenomenolog",
+    "free parameter",
+    "empirical",
+    "parametri[sz]ed",
+    "fit to data",
+    "tuned",
+    "least[- ]squares"
+  ]
+}

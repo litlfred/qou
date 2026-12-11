@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Gravity and Spacetime Emergence"
+msgstr "Гравитация и возникновение пространства-времени"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Введение"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Positioning against canonical quantum-gravity programmes"
+msgstr "Позиционирование относительно канонических программ квантовой гравитации"

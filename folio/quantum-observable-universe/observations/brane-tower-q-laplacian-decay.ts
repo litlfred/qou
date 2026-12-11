@@ -3,13 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:brane-tower-q-laplacian-decay",
   title:
-    "Brane-tower convergence: q-Laplacian exponential decay drives the $\\hbar_q^{2n}$ tail bound",
-  lean: { ref: "qou:QOU.Observations.brane_tower_q_laplacian_decay", validation: "not_checked" },
+    "Brane-tower convergence: the q-heat resolvent bounds the $\\hbar_q^{2n}$ tower on every mode",
+  lean: { ref: "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le", validation: "not_checked" },
   uses: [
-    "rem:non-commutative-probability-dictionary",
-    "thm:jones-markov-trace",
+    "def:q-heat-equation",
+    "def:q-resolvent",
+    "conj:discrete-vortex-spectrum",
   ],
-  cites: ["wenzl1988"],
   tags: [
     "brane-tower",
     "q-laplacian",
@@ -22,8 +22,19 @@ export default proposition({
   proofs: ["prf:brane-tower-q-laplacian-decay"],
   authorNotes: [
     {
+      kind: "refined-framing",
+      date: "2026-12-03",
+      body:
+        "Restated in resolvent form on owner ruling (decision card, 2026-12-03). The earlier boxed bound " +
+        "$|T(\\rho) - \\hbar_q^2\\Delta^{(1)}(\\rho)| \\leq \\hbar_q^4\\|\\rho\\| q^{-2}/(1-q^{-2})$ held on the lowest mode only: " +
+        "its proof bounded $k = 1$ and multiplied by $\\|\\rho\\|$. At $q_0$ it fails on mode $k = 2$, and the series with all " +
+        "signs positive diverges from $k = 9$ (preregistered check, /mnt/project-files/dispersion-audit). The identification of " +
+        "the tower with the resolvent at $s = \\hbar_q^{-2}$ is an input, not derived. The old Lean file " +
+        "`QOU.Observations.brane_tower_q_laplacian_decay` derives the old form from a hypothesis that fails for general $\\rho$.",
+    },
+    {
       kind: "status",
-      body: "**Provable.** The result is a geometric series plus the explicit spectrum of the q-Laplacian; the proof block `prf:brane-tower-q-laplacian-decay` assembles the q-integer asymptotic and the iterated Laplacian estimate.",
+      body: "**Proved modulo one input.** Per mode the statement is the scalar inequalities of `QOU.Observations.BraneTowerResolvent` (sorry-free); Parseval assembles them. The input is that the tower is the q-heat resolvent at $s = \\hbar_q^{-2}$.",
     },
     {
       kind: "note",

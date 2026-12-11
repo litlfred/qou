@@ -69,6 +69,13 @@ GATES=(
   # safe: it is green at its own baseline, so it can only ever fire on a new
   # regression. Bean qou-y98b.
   "q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict|yes|yes"
+  # The q0 DATAFLOW ratchet: a witness whose value was computed from a
+  # muon-anchored input but carries no anchor stamp is invisible to the two
+  # gates above. The detector shipped with --strict and a 12-entry baseline
+  # (q0-dataflow-unstamped-baseline.json) and its bean called the class GATED,
+  # but it was in no array, so nothing ran it (bean qou-zk51; the qou-j6gb
+  # lesson again). Green at its baseline on main 84c93f9fc (2026-11-29).
+  "q0 dataflow unstamped ratchet|computations/audits/muon_anchor_reader_invisible_staleness_audit.py|--strict|no|yes"
   "mpf(<float>) source|computations/mpf_float_source_audit.py|--strict|yes|yes"
   "import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes"
   "never-raises-dps ratchet|computations/never_raises_dps_audit.py|--strict|yes|yes"
@@ -109,6 +116,14 @@ GATES=(
   # above owns). Blocks NEW copies; the 264 existing await a hand pass,
   # because some are deliberate freezes. Bean qou-psjm.
   "witness-value copy ratchet|computations/audits/witness_value_copy_audit.py|--baseline|yes|yes"
+  # The Rust half of the two ratchets above (issue #11247). Every CODATA/AME
+  # value a crate uses must come from qou-constants, generated from
+  # library/codata-* and library/ame-2020; q0 must be solved, never typed. The
+  # check keys a finding by (file, kind, literal), not by line, so moving a
+  # line is not "new". Ratchet, not --strict: 45 findings (39 keys) sit in the
+  # f64 hecke-engine bins and qou-gg-eval at arrival, so --strict would be red
+  # on arrival. The baseline drains only; --write-baseline refuses to grow it.
+  "rust constant provenance|scripts/rust-constant-provenance-check.py|--baseline|yes|yes"
   # The OTHER HALF of the ratchet above, split from it on 2026-08-24 (bean
   # qou-xt5l). The ratchet asks "did a value lose digits a double cannot
   # hold?"; an integral float answers no, because integers are exact in
@@ -231,14 +246,34 @@ GATES=(
   # chi_numpy, invisible to compute_audit_scan, and misdiagnosed as slow
   # hardware for six hours. Bean qou-5qwb.
   "numpy/mpmath dtype leak|computations/numpy_mpmath_dtype_leak_audit.py||yes|yes"
-  # ADVISORY, and it was never wired in at all until now (bean qou-d8gq).
-  # This audit already names, in prose, the exact shape that cost 642x in
-  # syt_prefix_cache -- "`BlockCache(float(Q0), float(HA_VAL))` seeds a cache
-  # with doubles" -- and nothing ever ran it, so nobody read it. Advisory
-  # rather than blocking because three of its five tiers are explicitly
-  # circumstantial ("lists of places to look", per its own docstring), and a
-  # gate that fails on a high-recall list gets muted rather than fixed.
-  "f64-into-mpmath (advisory)|computations/f64_into_mpmath_audit.py||yes|no"
+  # BLOCKING as of 2026-12-02 (beans qou-d8gq -> qou-f64g).
+  # Drained live actionable F64_ENGINE_ENTRY sites 10 -> 0 (0 propagating, 0
+  # terminal), held LAUNDERED at 0, drained pure-mpmath/sympy F64_CAST modules
+  # onto Q_MP / Q_50_DIGIT_STR / HA_MP / MPFR, and established the draining
+  # ratchet computations/f64-cast-baseline.json for the remaining legitimate
+  # numpy/Clarabel/SDP float64-engine modules (supporting inline
+  # `# float64-ok: <reason>` with mandatory reason).
+  "f64-into-mpmath|computations/f64_into_mpmath_audit.py|--strict|yes|yes"
+  # BLOCKING as of 2026-12-02 (bean qou-lz8f).
+  # Catches producers that hold mpmath.mpf values while calling bare
+  # `json.dump` / `json.dumps` without `default=` / `cls=` / `_ser` — which
+  # raises TypeError AFTER `open(out_path, "w")` has already truncated the
+  # witness on disk (measured on binding_ladder_catalog.py: 7352 -> 491 bytes).
+  # Hard-blocks PROVEN_RAW_MPF_DUMP at 0 and ratchets static candidates against
+  # computations/audits/mpf-json-encoder-baseline.json. Canonical safe writer:
+  # `qou_substrate.witness.atomic_write_json` / `WitnessBuilder.save()`.
+  "mpf json encoder ratchet|computations/audits/mpf_json_encoder_audit.py|--strict|yes|yes"
+  # BLOCKING as of 2026-12-07 (bean qou-oyde). The sibling class of the gate
+  # above: an import inside a truncating `with open(path, "w")` destroys the
+  # witness when the import raises, because open(..., "w") truncates before the
+  # body runs. Fired on main once (qbeta-chain-closed-form 6018 -> 0 bytes,
+  # 36501d7b01). 257 producers carried the provenance-stamp template; 256 were
+  # moved to atomic_write_json, and the one left (in an open PR) is baselined.
+  # Green at its baseline, so it can only fire on a new case.
+  "truncating-open import ratchet|computations/audits/truncating_open_import_audit.py|--strict|yes|yes"
+  # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
+  # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
+  "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the
@@ -573,6 +608,15 @@ GATES=(
   # errors) rather than repository facts. Green on arrival (0 live across 3,900+
   # folio/**/*.qa.json sidecars; bean qou-zkia).
   "QA evidence provenance|scripts/qa-evidence-provenance-gate.py|--strict|yes|yes"
+
+  # ADVISORY. Provenance DELETION by a producer re-run: a changed witness that
+  # lost scriptFile / commitSha / engine / auditOnly present at HEAD or at the
+  # merge-base. The provenance audits above count over witnesses that HAVE the
+  # fields, so a deletion shrinks their denominator instead of failing; the
+  # in-writer guard is bypassed by producers that json.dump directly. Keys on
+  # the file, so it is free when no witness changed. Bean qou-4un2. Advisory
+  # under the 2026-11-27 no-red-gates ruling.
+  "witness provenance drop|scripts/witness-provenance-drop-check.py||yes|no"
 )
 
 if [ "${1:-}" = "--list" ]; then

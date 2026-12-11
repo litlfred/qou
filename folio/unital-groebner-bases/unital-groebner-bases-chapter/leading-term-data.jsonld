@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/def-leading-term-data",
@@ -21,13 +20,12 @@
     "groebner-basis",
     "leading-term"
   ],
-  "leanRef": "ugb:QOU.GrobnerShirshov.ContentBlock.LeadingTermData",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.LM",
   "text": "leading-term-data.md",
-  "leanSource": "leading-term-data.lean",
   "meta": {
     "paperNumber": "3.3",
     "paperLocation": "§2, p. 3",
-    "formalStatus": "placeholder"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

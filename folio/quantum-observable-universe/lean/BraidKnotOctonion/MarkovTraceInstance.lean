@@ -107,7 +107,7 @@ theorem wtrace_one (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnit
           * ((seminormalRep q hq0 hq2 n ν.2) 1).trace
         = (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 := by
     intro ν
-    rw [map_one, Matrix.trace_one, numStandardYoungTableaux, Nat.card_eq_fintype_card]
+    rw [map_one, Matrix.trace_one, numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
     ring
   rw [Finset.sum_congr rfl fun ν _ => key ν]
   exact sum_dim_weight_eq_one q hq0 hq21 hgen (n + 1)

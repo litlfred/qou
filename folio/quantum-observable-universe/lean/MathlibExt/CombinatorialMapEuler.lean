@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# `QOU.RiemannSurface.CombinatorialMapEuler` — the Euler characteristic of a map is even
+# `CombinatorialMapEuler` — the Euler characteristic of a map is even
 
 Bean `qou-m3tr` (Bring milestone M3), step 2, parent `qou-qhcr`.
 
@@ -37,14 +37,25 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §I.2 (Euler characteris
 triangulated surface). The sign-parity argument is standard for permutation encodings of maps.
 -/
 
-namespace QOU.RiemannSurface.CombinatorialMapEuler
+namespace CombinatorialMapEuler
 
 open Equiv Equiv.Perm
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
+/-- The cycles of `π` as a finite type: the quotient by `SameCycle`, which is decidable on a
+finite type with decidable equality. Stated through `Fintype.card` rather than `Nat.card`, because
+`Nat.card` goes through cardinal arithmetic and so reaches Zorn's lemma (bean `qou-wb99`). -/
+instance cyclesFintype (π : Perm D) : Fintype (Quotient (SameCycle.setoid π)) :=
+  @Quotient.fintype D _ (SameCycle.setoid π) fun x y => inferInstanceAs (Decidable (π.SameCycle x y))
+
 /-- The number of cycles of `π`, fixed points included. -/
-noncomputable def numCycles (π : Perm D) : ℕ := Nat.card (Quotient (SameCycle.setoid π))
+def numCycles (π : Perm D) : ℕ := Fintype.card (Quotient (SameCycle.setoid π))
+
+/-- `numCycles` agrees with the cardinal-based count `Nat.card` of the cycles. -/
+theorem numCycles_eq_natCard (π : Perm D) :
+    numCycles π = Nat.card (Quotient (SameCycle.setoid π)) :=
+  Nat.card_eq_fintype_card.symm
 
 /-- Representative map: a fixed point to itself, a moved dart to its cycle. -/
 noncomputable def cycleRep (π : Perm D) (x : D) :
@@ -107,10 +118,11 @@ noncomputable def cyclesEquiv (π : Perm D) :
 
 theorem card_cycles (π : Perm D) :
     numCycles π = Fintype.card (Function.fixedPoints π) + π.cycleType.card := by
+  classical
   unfold numCycles
-  rw [Nat.card_congr (cyclesEquiv π), Nat.card_sum, Nat.card_eq_fintype_card]
+  rw [Fintype.card_congr (cyclesEquiv π), Fintype.card_sum]
   congr 1
-  rw [Nat.card_eq_card_toFinset, Finset.toFinset_coe, cycleType_def, Multiset.card_map]
+  simp only [Finset.coe_sort_coe, Fintype.card_coe, cycleType_def, Multiset.card_map]
   rfl
 
 /-- `sign π = (-1)^(|D| + c(π))`. -/
@@ -174,4 +186,4 @@ theorem exists_genus (σ α : Perm D) (hinv : α * α = 1) (hfix : ∀ x, α x �
   obtain ⟨k, hk⟩ := euler_even σ α hinv hfix
   exact ⟨1 - k, by rw [hk]; ring⟩
 
-end QOU.RiemannSurface.CombinatorialMapEuler
+end CombinatorialMapEuler

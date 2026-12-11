@@ -85,7 +85,7 @@ open YoungDiagram Finset
 
 namespace SeminormalRep
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
 /-- The seminormal trace weighted by an arbitrary `w`.
 
@@ -127,7 +127,7 @@ theorem wtraceW_one (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUni
       w ν.1 * ((seminormalRep q hq0 hq2 n ν.2) 1).trace
         = (numStandardYoungTableaux ν.1 : K) * w ν.1 := by
     intro ν
-    rw [map_one, Matrix.trace_one, numStandardYoungTableaux, Nat.card_eq_fintype_card]
+    rw [map_one, Matrix.trace_one, numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
     ring
   rw [Finset.sum_congr rfl fun ν _ => key ν]
   exact hnorm (n + 1)

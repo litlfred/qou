@@ -2,13 +2,16 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:jet-prolongation",
-  lean: { ref: "qou:QOU.JetProlongation", validation: "not_checked" },
+  lean: { ref: "qou:QOU.LiftingDescent.tangentRetract_comp_tangentSection", validation: "not_checked" },
   title: "Jet Prolongation",
   tags: ["jet-bundle", "frobenius-hopf", "prolongation"],
   examples: ["ex:jet-prolongation-su2", "rem:prolongation-categorical", "ex:brane-tower-levels"],
   uses: ["def:quantum-observable-universe", "def:categorical-jet"],
   proofs: ["prf:jet-prolongation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "lean.ref moved from the structure `QOU.JetProlongation`, which takes the Hopf data as fields, to `QOU.LiftingDescent.tangentRetract_comp_tangentSection`, the splitting the proof derives. The structure is kept." },
+    { kind: "refined-framing", date: "2026-12-07", body: "The no-integral clause now carries the hypothesis $\\dim G \\geq 1$ (owner: \"Fix all as proposed\", 2026-12-07): for finite $G$, $\\mathrm{Lie}(G) = 0$, $TG = G$ and the obstruction does not arise. The previous text read: \"in characteristic zero $\\mathcal{O}(TG)$ has no nonzero integral, since $TG$ contains the vector group $\\mathrm{Lie}(G)$.\"" },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration JetProlongation is a structure whose fields record base and jet Frobenius–Hopf objects with maps $\\ell$, $r$ and $r \\circ \\ell = \\mathrm{id}$; the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$ and its Hopf structure are not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-22",

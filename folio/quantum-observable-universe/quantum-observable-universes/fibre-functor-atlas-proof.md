@@ -1,24 +1,7 @@
-(1) A fibre functor $\tau'$ assigns to each object $X$ in
-$\mathbf{C}$ an $R$-module $\tau'(X)$ and to each morphism
-$f$ a linear map $\tau'(f)$, preserving the tensor product.
-This is a concrete coordinate system for the abstract
-category — an affine chart.
+**Proof.** The picture is that of an atlas: each fibre functor is a chart that presents $\mathbf{C}$ concretely by $R$-modules and linear maps, and a monoidal natural isomorphism between two fibre functors is a change of coordinates. Two changes of coordinates between the same pair of charts differ by a self-change of the source chart, and in exactly one way, because isomorphisms can be composed and inverted; that is the torsor statement. The cocycle consequences say that a consistent system of transitions is trivial on the diagonal and inverts when the two charts are exchanged; both are specialisations of the cocycle identity to repeated indices.
 
-(2) By the Tannaka–Krein theorem
-([$\mathrm{SU}(2)$ emergence](#thm:su2-emergence)), any monoidal natural
-isomorphism $\eta \colon \tau' \xrightarrow{\sim} \tau''$
-is determined by an element $g \in G = \mathrm{Aut}^{\otimes}(\tau)$
-acting on the fibre. The set of all such isomorphisms is a
-principal homogeneous space for $G$ — a $G$-torsor. For $q^2 \neq 1$ the group of points of $\mathrm{Aut}^{\otimes}(\tau)$ is the :refterm[maximal torus]{#maximal-torus} $T$, so the transition functions take values in $T$ and the atlas is a $T$-torsor, matching the $\mathrm{U}(1)$ [chart swap](#prop:reeb-u1-chart-swap). The full $G$ acts only at the symmetric point $q = 1$.
+*Torsor.* Fix $\eta_0 \colon \tau' \Rightarrow \tau''$. The map $g \mapsto \eta_0 \circ g$ sends an automorphism of $\tau'$ to an isomorphism $\tau' \Rightarrow \tau''$. It has an inverse, $\eta \mapsto \eta_0^{-1} \circ \eta$: composing in either order gives back the starting element, because $\eta_0^{-1} \circ \eta_0$ and $\eta_0 \circ \eta_0^{-1}$ are identities. So the map is a bijection, compatible with precomposition by automorphisms, and the isomorphisms form a torsor under $\mathrm{Aut}(\tau')$, or are empty when no $\eta_0$ exists. The argument uses only composition and inverses of isomorphisms, so it holds in any category; applied to fibre functors with monoidal natural transformations, the automorphism group is $\mathrm{Aut}^{\otimes}(\tau')$. This is `iso_torsor`.
 
-(3) If $\eta_{01} \colon \tau' \to \tau''$ and
-$\eta_{12} \colon \tau'' \to \tau'''$ are monoidal natural
-isomorphisms, their composition $\eta_{12} \circ \eta_{01}$
-is the unique monoidal natural isomorphism $\tau' \to \tau'''$
-corresponding to the group product $g_{12} \cdot g_{01}$.
-The cocycle identity $g_{02} = g_{12} \cdot g_{01}$ is
-the associativity of composition in the functor category.
+*Cocycle consequences.* Setting $i = j = k$ in the cocycle condition gives $g_{ii} = g_{ii}\, g_{ii}$, and cancelling $g_{ii}$ in the group gives $g_{ii} = 1$. Setting $k = i$ gives $g_{ii} = g_{ji}\, g_{ij}$, so $g_{ji}\, g_{ij} = 1$ by the first step, and therefore $g_{ji} = g_{ij}^{-1}$. These derivations use only the group axioms, so they hold for any group and any index set. This is `fibre_functor_atlas`, and `fibre_functor_atlas_torsor` packages both parts.
 
-(4) Connectedness: any two fibre functors are isomorphic
-(Tannaka–Krein). Simple transitivity: the isomorphism is
-unique up to $G$. $\square$
+*Remark.* For a neutral Tannakian category over an algebraically closed field, Deligne's theorem \cite{deligne1990} shows that any two fibre functors are isomorphic, so no isomorphism set is empty. The theorem uses the symmetry; when the braiding of $\mathbf{C}$ is not a symmetry, as for $q^2 \neq 1$, non-isomorphic monoidal fibre functors can exist even over an algebraically closed field \cite{etingof-gelaki-nikshych-ostrik2015-tensor-categories}. $\square$

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-q-zero-stokes-region-identification",
@@ -15,7 +14,7 @@
   "kind": "conjecture",
   "title": "Aether $q_0$ identification via Stokes region of the generating function (over $\\mathbb{Z}[q, q^{-1}]$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification",
+    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
     "papers/quantum-observable-universe/blocks/rem-dilog-saddle-regime"
   ],
   "cites": [

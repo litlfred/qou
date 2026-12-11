@@ -1,7 +1,7 @@
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.QuantumObservableUniverse.exists_axiom_3_chern
+# QOU.Core.exists_axiom_3_chern
 
 **Placeholder canonical** for content block
 [`lem:qou-exists-axiom-3`](../../../quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.md): *Axiom 3 — vanishing categorical Chern classes for the adjoint bundle*.
@@ -9,10 +9,10 @@ import Mathlib.Data.Real.Basic
 The lemma is *named* as a `Prop` over a primitive-data carrier
 (pattern C of the vacuity-fix playbook) rather than asserted via a
 self-assuming projection; the `lean.ref` URI
-`qou:QOU.QuantumObservableUniverse.exists_axiom_3_chern` resolves to
+`qou:QOU.Core.exists_axiom_3_chern` resolves to
 it.  An instance of the proposition is the open vanishing claim. -/
 
-namespace QOU.QuantumObservableUniverse
+namespace QOU.Core
 
 
 /-- Carrier for the `exists_axiom_3_chern` data — only the
@@ -51,4 +51,4 @@ is the open vanishing claim. -/
 def exists_axiom_3_chern [ctx : ExistsAxiom3ChernContext] : Prop :=
     ctx.c_1 = 0 ∧ ctx.c_2 = 0
 
-end QOU.QuantumObservableUniverse
+end QOU.Core

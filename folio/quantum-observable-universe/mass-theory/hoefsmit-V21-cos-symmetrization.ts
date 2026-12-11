@@ -13,6 +13,7 @@ export default proposition({
     "hoefsmit1974",
     "wenzl1988",
     "jones1985",
+    "codata2022",
   ],
   tags: [
     "hecke-algebra",

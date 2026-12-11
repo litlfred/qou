@@ -55,7 +55,7 @@ from experimental_constants import M_E_MEV
 
 # Stale muon-pin q₀ for the q₀-stability test (vs canonical m_p-pin).
 Q0_STALE_MUON_PIN = "1.10997859555418057528159407960950937799328227995870"
-Q_BETA_CODATA_MEV = mp.mpf("0.78233341")  # CODATA 2022
+Q_BETA_CODATA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))  # CODATA 2022
 
 
 def bridge_test(q0_str: str) -> dict:

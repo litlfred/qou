@@ -136,6 +136,9 @@ NF3      = qint(1) * qint(2) * qint(3)   # [3]_q!
 # moved pyhecke.atom to the convention-D Markov trace z*a+b, but here that puts
 # the proton V-hat (1.2824) past the Phi_q pole at q0 and m_p/m_e = inf
 # (qou-2tuv). Kept, labelled, until the pole is resolved. No number moves.
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "
@@ -389,7 +392,7 @@ def main():
             "block previously compared against a hardcoded 1.84% that "
             "mass_endomorphism does not produce, and reported 405.218."
         )
-        .set_content_block("prop:mass-endomorphism-tower")
+        .set_content_block("conj:mass-endomorphism-tower")
         .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_parameter("mpmath_dps", mp.mp.dps)

@@ -1,0 +1,52 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "lasserre2001",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 527,
+      "entry": {
+        "id": "lasserre2001",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1137/S1052623400366802"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1137/S1052623400366802). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Metadata verified via Crossref only; no open full text located.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Defines the moment / sum-of-squares hierarchy of SDP relaxations, each level a lower bound that increases monotonically with the level and converges to the global minimum. Our two-particle versus three-particle bounds are an instance of level 2 versus level 3 of such a hierarchy.",
+          "keyResults": [
+            {
+              "locator": "main convergence theorem (theorem number not verified; full text not held)",
+              "statement": "The sequence of moment SDP relaxations of a polynomial optimisation problem over a compact basic semi-algebraic set gives monotonically non-decreasing lower bounds converging to the global minimum (under an Archimedean/Putinar condition).",
+              "useForFolio": "Frames the pair-to-triple gap as a hierarchy level gap; monotonicity guarantees the three-particle bound dominates.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "lasserre2001"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

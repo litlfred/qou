@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # QOU.ArchimedeanUniverse.heisenberg_commutator
@@ -33,8 +34,7 @@ namespace QOU.ArchimedeanUniverse
 
 /-- The `q`-Planck constant `ℏ_q = 1 − q⁻¹` — **defined** from the
     substrate parameter `q`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- The `q`-deformed commutator `[X̂, P̂]_q = J · ℏ_q(q)` — **defined**
     from `J` and `q` via the manuscript identity. -/
 noncomputable def commutator_q (q J : ℝ) : ℝ := J * hbarQ q

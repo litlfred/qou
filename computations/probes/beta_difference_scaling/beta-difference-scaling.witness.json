@@ -1,0 +1,77 @@
+{
+ "description": "Beta- Q difference-then-scale diagnostic (scope a; prereg PREREGISTRATION.md); exact rational arithmetic",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_is_1009": true
+ },
+ "allPassed": true,
+ "data": {
+  "n": 1009,
+  "bands": {
+   "1-19": {
+    "n": 37,
+    "T1_corr_e0_e1": "0.84246",
+    "median_abs_e": "0.090023",
+    "median_abs_e1_minus_e0": "0.13302",
+    "T2_median_B_over_Q": "5.2436",
+    "T2_error_ratio_dQ_over_dB": "7.1321",
+    "T3_k_median": "0.35704",
+    "T3_k_q25": "0.24218",
+    "T3_k_q75": "0.51865",
+    "T3_iqr_over_median": "0.77434",
+    "T4_median_relQ_err_raw": "0.64205",
+    "T4_with_band_k_oracle": "0.39332",
+    "T4_decoy_shuffled_k": "0.7559",
+    "T5_sign_flip_fraction": "0.13514"
+   },
+   "20-59": {
+    "n": 180,
+    "T1_corr_e0_e1": "0.92819",
+    "median_abs_e": "0.10119",
+    "median_abs_e1_minus_e0": "0.018024",
+    "T2_median_B_over_Q": "40.923",
+    "T2_error_ratio_dQ_over_dB": "7.8027",
+    "T3_k_median": "0.18269",
+    "T3_k_q25": "-0.034376",
+    "T3_k_q75": "0.54196",
+    "T3_iqr_over_median": "3.1547",
+    "T4_median_relQ_err_raw": "0.78956",
+    "T4_with_band_k_oracle": "1.421",
+    "T4_decoy_shuffled_k": "1.1077",
+    "T5_sign_flip_fraction": "0.27222"
+   },
+   "60-149": {
+    "n": 493,
+    "T1_corr_e0_e1": "0.97686",
+    "median_abs_e": "0.062111",
+    "median_abs_e1_minus_e0": "0.0059075",
+    "T2_median_B_over_Q": "182.11",
+    "T2_error_ratio_dQ_over_dB": "17.746",
+    "T3_k_median": "-0.16468",
+    "T3_k_q25": "-0.87257",
+    "T3_k_q75": "0.32996",
+    "T3_iqr_over_median": "7.3022",
+    "T4_median_relQ_err_raw": "1.1022",
+    "T4_with_band_k_oracle": "3.0166",
+    "T4_decoy_shuffled_k": "1.2224",
+    "T5_sign_flip_fraction": "0.60446"
+   },
+   "150-399": {
+    "n": 299,
+    "T1_corr_e0_e1": "0.98975",
+    "median_abs_e": "0.029158",
+    "median_abs_e1_minus_e0": "0.003988",
+    "T2_median_B_over_Q": "782.72",
+    "T2_error_ratio_dQ_over_dB": "101.87",
+    "T3_k_median": "-1.4607",
+    "T3_k_q25": "-4.6674",
+    "T3_k_q75": "1.8646",
+    "T3_iqr_over_median": "4.4719",
+    "T4_median_relQ_err_raw": "2.9702",
+    "T4_with_band_k_oracle": "1.3722",
+    "T4_decoy_shuffled_k": "0.9257",
+    "T5_sign_flip_fraction": "0.65552"
+   }
+  }
+ }
+}

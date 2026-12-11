@@ -4,6 +4,7 @@ export default proposition({
   title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
   lean: { ref: "qou:BraidKnotOctonion.symbolic_character_table", validation: "not_checked" },
   uses: ["prop:wedderburn-trace-identity"],
+  proofs: ["prf:symbolic-character-table"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
     {

@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic Chemistry from Hopf Chains"
+msgstr "Química orgánica a partir de cadenas de Hopf"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Covalent bonding as shared sub-Hopf links"
+msgstr "El enlace covalente como enlaces sub-Hopf compartidos"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Molecular Hopf chains and rings"
+msgstr "Cadenas y anillos moleculares de Hopf"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Carbon chains, benzene, and organic chain taxonomy"
+msgstr "Cadenas de carbono, benceno y taxonomía de las cadenas orgánicas"

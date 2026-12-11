@@ -7,6 +7,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_b_sq_eq_q3_over_q2sq" },
   uses: ["prop:frobenius-lepton-meson-bridge"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration hoefsmit_b_sq_eq_q3_over_q2sq proves the $q$-integer identity $[3]_q/[2]_q^2 = 1 - 1/[2]_q^2$ for $[2]_q \\neq 0$; that this ratio equals the square of the off-diagonal Hoefsmit entry $b$ of the $(2,1)$ block of $H_3(q)$ is not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling states the identity in terms of $[2]_q$ alone and needs only $[2]_q \\neq 0$." },
     {
       kind: "refined-framing",

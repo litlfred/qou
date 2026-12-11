@@ -1,0 +1,19 @@
+delta = 2.010896866707; Hecke relations in the 2-row reps: 6.1e-16; 2-row trace vs exact Ocneanu, n=3..6: 6.9e-18
+4He chain, 2-row vs factorized: tr 6.9e-18, tr x^dag x 2.7e-15
+
+ nucleus  wiring    extra bonds  ln|tr x| atom-free /A   ln tr(x^dag x) atom-free /A
+    2H      chain       0        -0.338411                +0.005470
+    3H      chain       0        -0.528028                -0.025739
+    3H       ring       1        -0.698099                -0.008669
+    3H   complete       1        -0.698099                -0.008669
+   3He      chain       0        -0.388907                +0.043821
+   3He       ring       1        -0.560538                +0.080096
+   3He   complete       1        -0.560538                +0.080096
+   4He      chain       0        -0.518496                +0.010827
+   4He       ring       1        -0.684982                +0.042244
+   4He   complete       3        -0.687888                +0.052701
+
+placement of the closing bonds (complete graph), ln tr(x^dag x) atom-free /A:
+    3H   closing first +0.020896   closing last -0.008669
+   3He   closing first +0.082546   closing last +0.080096
+   4He   closing first +0.080916   closing last +0.052701

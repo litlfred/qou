@@ -45,7 +45,7 @@ import json
 import pathlib
 
 from mpmath import (arg, conj, fabs, im, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re)
 
 SADDLE = [1, -2, 3, -1]        # y^3 - 2y^2 + 3y - 1
 PLASTIC_NEG = [1, 0, -1, 1]    # X^3 - X + 1, roots = -(plastic numbers)
@@ -60,9 +60,11 @@ def main() -> int:
     tol = mpf(10) ** -45
     gates = []
 
-    roots = polyroots(SADDLE, maxsteps=1200, extraprec=6000)
-    y3 = re([r for r in roots if fabs(im(r)) < tol][0])
-    y1 = [r for r in roots if im(r) > tol][0]
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(SADDLE)
+    y3, y1 = roots[0], roots[1]
     y2 = conj(y1)
     d = 1 - y3 * y1
     a3 = (1 - y3) / d
@@ -79,7 +81,7 @@ def main() -> int:
         u = (t - 1) / t
         generic.append(fabs((u ** 3 - u + 1)
                             - (t ** 3 - 2 * t ** 2 + 3 * t - 1) / t ** 3))
-    pl_roots = polyroots(PLASTIC_NEG, maxsteps=1200, extraprec=6000)
+    pl_roots = all_roots_mp(PLASTIC_NEG)
     gates.append({
         "gate": "G1",
         "claim": "THE NEGATIVE THAT MATTERS. The anharmonic map y -> 1 - 1/y carries the 5_2 "

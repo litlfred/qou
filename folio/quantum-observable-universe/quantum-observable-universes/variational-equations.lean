@@ -1,14 +1,16 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
+import QOU.Electromagnetism.DiscreteAmpere
+import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 
 /-!
-# QOU.variational_equations — Three variational equations
+# QOU.Core.variational_equations — Three variational equations
 
 From δS_q = 0, three variational equations emerge:
 
 1. Gravity: R_λ - ½ tr(R_λ) id_A = T_q[∇, ψ]  (Einstein)
-2. Gauge: ∇ ⋆_q F_∇ + q · [F_∇, ⋆_q F_∇] = J_ψ  (Yang–Mills)
+2. Gauge: d_∇ ⋆_q F_∇ = ⋆_q J_ψ  (Yang–Mills, (n−1)-forms)
 3. Matter: D_∇ ψ = 0  (transport)
 
 LaTeX label: `prop:variational-equations`
@@ -78,7 +80,7 @@ structure GravitationalEquation extends VariationalEquation where
 structure GaugeEquation extends VariationalEquation where
   /-- The covariant divergence of the curvature. -/
   covDiv : R_q
-  /-- The nonlinear q-correction: q · [F, ⋆F]. -/
+  /-- A correction term; zero in the degree-consistent statement `d_∇ ⋆_q F = ⋆_q J`. -/
   qCorrection : R_q
   /-- This is a gauge equation. -/
   is_gauge : eqType = .gauge
@@ -115,3 +117,32 @@ structure UnifiedAction where
 end
 
 end QOU
+
+namespace QOU.VariationalEquations
+
+/-- **Item (3), the transport equation.** If the first variation
+`δ ↦ ⟨D_∇ψ, δ⟩` of the matter term vanishes in every direction and the
+pairing is non-degenerate, then `D_∇ψ = 0`. -/
+theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+    (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ : M)
+    (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
+  hB Dψ h
+
+/-- **The variational equations, items (2) and (3).** Item (2) in the abelian
+finite case: on a cochain complex with coboundary `d₁` the Stokes property is
+the adjointness of `d₁` and `d₁ᵀ`, and the first variation of the gauge action
+vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). Item (3): vanishing
+first variation of the matter term under a non-degenerate pairing gives
+`D_∇ψ = 0`. Item (1) is a hypothesis of the statement and is not derived. -/
+theorem variational_equations {K : Type*} [Field K] {E F : Type*} [Fintype E] [Fintype F]
+    [DecidableEq E] (d1 : Matrix F E K) (J A : E → K)
+    {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M)
+    (hB : B.Nondegenerate) (Dψ : M) :
+    ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
+        d1.transpose.mulVec (d1.mulVec A) = J) ∧
+      ((∀ δ : M, B Dψ δ = 0) → Dψ = 0) :=
+  ⟨QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
+    transport_of_variation B hB Dψ⟩
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/variational-equations.ts
+end QOU.VariationalEquations

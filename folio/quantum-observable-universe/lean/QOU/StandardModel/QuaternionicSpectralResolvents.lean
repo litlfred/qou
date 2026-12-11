@@ -1,40 +1,44 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Data.Fintype.Fin
 
 /-!
-# QOU.QuaternionicSpectralResolvents
+# `QOU.QuaternionicSpectralResolvents` — Ordered-Ring Spectral Resolvent Carrier
 
-**Canonical declaration** for content block at
-[`quantum-observable-universe/brings-surface/quaternionic-spectral-resolvents.ts`](quantum-observable-universe/brings-surface/quaternionic-spectral-resolvents.ts).
+Canonical declaration for `quantum-observable-universe/brings-surface/quaternionic-spectral-resolvents.ts`,
+formulated over an ordered commutative ring `R` with abstract `logMap` / `expMap` maps satisfying
+the unit-interval sign and round-trip axioms (`epic qou-dk7p` algebraic strangler). The concrete
+`ℝ` constructor via `Real.log` / `Real.exp` lives in
+`QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal`.
 
-Formalises the manuscript **definition** of the quaternionic spectral
-resolvents `ω₀,…,ω₃ : 𝒮 → J^∞E` on Bring's surface: with `q ∈ ℂ`,
-`0 < |q| ≤ 1` and `r = −ln|q|` (so `|q| = e^{−r}`), the resolvent `ω₀` is the
-uncertainty component and `ω₁,ω₂,ω₃` are the space-like and time-like components
-carried by the quaternion units `𝐢,𝐣,𝐤`. The abstract quaternion algebra is
-axiomatised (`H` with the Hamilton relations) since the Mathlib quaternion
-cone is outside the available olean set; the scale `r = −ln|q|` is over `ℝ`
-(§7c archimedean).
+-- Ref: [leitner2026] quantum-observable-universe/brings-surface/quaternionic-spectral-resolvents.ts
 -/
+
+set_option autoImplicit false
 
 namespace QOU
 
-/-- Data for the quaternionic spectral resolvents at a substrate value `q`.
-
-    A `definition` carrier: the modulus `|q|` with `0 < |q| ≤ 1`, the scale
-    `r = −ln|q|`, the quaternion carrier `H` with its imaginary units
-    `𝐢,𝐣,𝐤`, and the four resolvents. -/
-structure QuaternionicSpectralResolvents where
+/-- Data for the quaternionic spectral resolvents over an ordered ring `R` with abstract
+logarithm/exponential maps on `(0, 1]`. -/
+structure QuaternionicSpectralResolvents (R : Type) [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] where
   /-- The modulus `|q|`. -/
-  qAbs : ℝ
+  qAbs : R
   /-- `|q| > 0`. -/
   qAbs_pos : 0 < qAbs
   /-- `|q| ≤ 1` (inside the closed unit disc). -/
   qAbs_le_one : qAbs ≤ 1
-  /-- The scale `r`. -/
-  r : ℝ
-  /-- `r = −ln|q|`. -/
-  r_def : r = -Real.log qAbs
+  /-- Abstract logarithm map on `R`. -/
+  logMap : R → R
+  /-- Abstract exponential map on `R`. -/
+  expMap : R → R
+  /-- Non-positivity of `logMap` on `(0, 1]`. -/
+  log_nonpos : 0 < qAbs → qAbs ≤ 1 → logMap qAbs ≤ 0
+  /-- Round-trip `expMap (logMap |q|) = |q|` on `0 < |q|`. -/
+  exp_log : 0 < qAbs → expMap (logMap qAbs) = qAbs
+  /-- The radial scale `r`. -/
+  r : R
+  /-- `r = -logMap |q|`. -/
+  r_def : r = -logMap qAbs
   /-- The quaternion carrier. -/
   H : Type
   /-- `H` is a ring. -/
@@ -46,21 +50,19 @@ structure QuaternionicSpectralResolvents where
   /-- The four spectral resolvents `ω₀,…,ω₃` (as elements of `H`). -/
   ω : Fin 4 → H
 
--- Ref: [leitner2026] quantum-observable-universe/brings-surface/quaternionic-spectral-resolvents.ts
-
 namespace QuaternionicSpectralResolvents
 
-variable (W : QuaternionicSpectralResolvents)
+variable {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+variable (W : QuaternionicSpectralResolvents R)
 
-/-- The scale `r = −ln|q|` is non-negative on the closed unit disc
-    (`0 < |q| ≤ 1`), so `|q| = e^{−r}` with `r ≥ 0`. -/
+/-- The scale `r = -logMap |q|` is non-negative on `(0, 1]`. -/
 theorem r_nonneg : 0 ≤ W.r := by
   rw [W.r_def, neg_nonneg]
-  exact Real.log_nonpos W.qAbs_pos.le W.qAbs_le_one
+  exact W.log_nonpos W.qAbs_pos W.qAbs_le_one
 
-/-- Recovering the modulus from the scale: `|q| = e^{−r}`. -/
-theorem qAbs_eq_exp_neg_r : W.qAbs = Real.exp (-W.r) := by
-  rw [W.r_def, neg_neg, Real.exp_log W.qAbs_pos]
+/-- Recovering the modulus from the scale: `|q| = expMap (-r)`. -/
+theorem qAbs_eq_exp_neg_r : W.qAbs = W.expMap (-W.r) := by
+  rw [W.r_def, neg_neg, W.exp_log W.qAbs_pos]
 
 end QuaternionicSpectralResolvents
 

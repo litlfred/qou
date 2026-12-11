@@ -3,7 +3,7 @@
 T6 — F_ℓ derivation via per-braid mass tower at q_0.
 
 Test whether the canonical per-braid mass tower
-(prop:per-braid-mass-tower; post-2026-05-17 −Li_2^q form)
+(conj:per-braid-mass-tower; post-2026-05-17 −Li_2^q form)
 applied DIRECTLY to electron + muon braids gives CODATA m_μ/m_e
 WITHOUT the SUPERSEDED `ρ_q = 1/ℏ_q²` dimensional factor.
 

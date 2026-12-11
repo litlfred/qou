@@ -24,6 +24,8 @@ That file no longer exists — the library was split, and `Fermion` now lives at
   folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Particles.lean
 -/
 
+set_option autoImplicit false
+
 open scoped Topology Manifold CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
@@ -60,23 +62,46 @@ structure QHarmonicForm (M : Type*) extends ReebDecomposition M where
   /-- The q-Laplacian vanishes: `Δ_q α = 0`. -/
   q_laplacian_vanishes : ∀ (p : M), q_laplacian p = 0
 
-/-- **Fermion**: a q-harmonic form with non-trivial vertical component.
+/-- **Fermion**: a q-harmonic form with a non-trivial component of non-zero
+    torus weight.
+
+    The paper's definition (`def:fermion-boson-decomposition`) uses the weight
+    split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
+    `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
+    and `vertical` as the non-zero-weight part.
 
     LaTeX: `\label{def:fermion}` -/
 structure Fermion (M : Type*) extends QHarmonicForm M where
-  /-- The vertical component is non-trivial: `ι_ξ α_V ≠ 0`. -/
+  /-- The non-zero-weight component is non-trivial: `wt_{≠0} α ≠ 0`. -/
   vertical_nontrivial : ∃ (p : M), vertical p ≠ 0
 
-/-- **Boson**: a q-harmonic form that is purely horizontal.
+/-- **Boson**: a q-harmonic form that is `T`-invariant (weight zero).
+
+    The paper's definition (`def:fermion-boson-decomposition`) uses the weight
+    split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
+    `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
+    and `vertical` as the non-zero-weight part.
 
     LaTeX: `\label{def:boson}` -/
 structure Boson (M : Type*) extends QHarmonicForm M where
-  /-- The form is purely horizontal: `ι_ξ α = 0`. -/
+  /-- The non-zero-weight component vanishes: `wt_{≠0} α = 0`. -/
   purely_horizontal : ∀ (p : M), vertical p = 0
 
 /-- A boson's total form equals its horizontal component. -/
 theorem Boson.total_eq_horizontal {M : Type*} (b : Boson M) (p : M) :
     b.total p = b.horizontal p := by
   simpa [b.purely_horizontal p] using b.decomp p
+
+/-- Constructive cellular `QHarmonicForm` on a product `E × Bool` of a horizontal edge set `E`
+(carrying a harmonic 1-cochain `ωH : E → ℝ` with zero horizontal Laplacian) and a two-sheeted
+Reeb fiber (`±cV`, whose discrete vertical Laplacian `(±cV) + (∓cV) = 0` vanishes identically). -/
+def cellularReebQHarmonicForm {E : Type*} (ωH : E → ℝ) (cV : ℝ) :
+    QHarmonicForm (E × Bool) where
+  total p := ωH p.1 + (if p.2 then cV else -cV)
+  horizontal p := ωH p.1
+  vertical p := if p.2 then cV else -cV
+  decomp _ := rfl
+  q_laplacian p := (if p.2 then cV else -cV) + (if !p.2 then cV else -cV)
+  q_laplacian_vanishes p := by cases p.2 <;> simp
 
 end QOU

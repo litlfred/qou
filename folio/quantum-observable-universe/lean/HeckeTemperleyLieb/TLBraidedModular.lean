@@ -99,7 +99,7 @@ theorem ribbon_jw (ω : Kˣ) (k : ℕ) {δ : K} (n : ℕ) (hS : JWSpec δ n) (hn
   rw [jw_mul_fullTwist hS, smul_smul, tMatrix, Matrix.diagonal_apply_eq,
     ← twist_eq_tMatrix ω n]
   congr 1
-  field_simp
+  rw [mul_comm _ (ω : K), ← mul_assoc, inv_mul_cancel₀ ω.ne_zero, one_mul]
 
 /-- **The modular relation for the braid-derived `S`.** `δ·(S T)³ = −G·S²`. -/
 theorem braid_modular_relation (ω : Kˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) {ε : K}

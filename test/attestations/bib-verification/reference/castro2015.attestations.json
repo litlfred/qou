@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "castro2015",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 513,
+      "entry": {
+        "id": "castro2015",
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T23:00:00Z",
+        "verified_by": {
+          "kind": "agent"
+        },
+        "fixes_applied": 0,
+        "fix_commit": null,
+        "note": "Metadata only. Published title 'Physics of the so_q(4) hydrogen atom', authors P. G. Castro and R. Kullock, Theor. Math. Phys. 185(2) 1678-1684 (2015) and DOI 10.1007/s11232-015-0372-1 checked against the Crossref record; arXiv 1211.6578 (submitted 2012-11-28, v3 2015-03-05, arXiv title 'On the physics of the so_q(4) hydrogen atom') checked against the arXiv abstract page, which lists the same DOI. The full text was NOT examined: arxiv.org was refused by this session's network policy for direct download, so no library/ entry exists yet.",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1007/s11232-015-0372-1"
+        },
+        "relevance": {
+          "verdict": "undetermined",
+          "rationale": "Full text not held, so the claim below is the requesting session's summary and is UNVERIFIED against the paper. Requesting session (bean qou-ezhl, the hydrogen 1/n^2 ladder): the energy depends on j and m, giving 4j+1 states, and the spectrum reduces to 1/n^2 only at q = 1. CAUTION: the arXiv abstract says the authors derive the spectrum 'in a physically consistent way', report a breaking of the degeneracy and a smaller Hilbert space, and argue that using the deformed Casimir, as earlier work did, leads to inconsistencies in the physical interpretation. So this paper may criticise, rather than share, the substitute-the-q-Casimir step attributed to Kibler and Negadi; read the text before citing it as doing the same thing. Expected verdict once read: supporting.",
+          "keyResults": [],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "Fetch arXiv 1211.6578v3 into library/arxiv-1211.6578v3/ from a session whose network allows arxiv.org, then confirm the (j, m)-dependent energy formula, the 4j+1 count, and what the paper says about the deformed-Casimir route.",
+              "target": "castro2015"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent"
+          },
+          "assessed_at": "2026-11-28T23:00:00Z"
+        }
+      }
+    }
+  ]
+}

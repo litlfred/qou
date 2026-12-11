@@ -9,6 +9,8 @@ description: >
   mutating claimed child executor beans) paired with the 5-step non-destructive
   takeover and returning-agent re-entry reconciliation via
   `scripts/swarm-handover-snapshot.py`.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Epic Continuity & Bidirectional Stall / Re-Entry Handover
@@ -108,6 +110,14 @@ nice -n 10 python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sh
    - **Donor cache protection:** Keep `.lake` donor checkouts (`ws4-mathlib-infra`) pinned on `origin/main`; compile feature Lean modules into `/tmp/lean-ovl-*` via `LEAN_PATH`.
 5. **Reconcile the epic lease table, post sibling notes & resume queues:**
    Record a `triage: <UTC>` or `checkpoint: <epic> <UTC>` update on `origin/cat/cat-harness/beans` reflecting the reconciled worktree leases, post 1–3 sentence coordination updates on sibling PRs whose scope shifted (`coordinate.md` §3/§8a), and restart the Merge Steward + worker dispatch queues.
+
+### 2a. Post-Stall Sibling Audit & User-Intent Gate (`STRICT`, 2026-12-01)
+
+Whenever a swarm resumes after a quota stall, rate-limit window, or coordinator handover:
+
+1. **Audit all stalled / returning sibling worktrees & open PRs BEFORE waking or merging:** Inspect every sibling's local branch/worktree diff (`scripts/swarm-handover-snapshot.py`) and any unmerged PRs opened immediately prior to the stall.
+2. **Cross-check against latest owner chat & card rulings (`docs/coordination/owner-rulings.md`):** A sibling frozen mid-turn holds the *pre-stall* prompt context and does not automatically see rulings, reframings, or scope splits issued while it was parked. Never let a returning sibling blindly finish and push a pre-stall plan whose premises were superseded (e.g. an assumed axiom since proved as a theorem, a retired calibration wording, or a file slice reassigned to another sibling).
+3. **Send an explicit User-Intent Gate wakeup brief:** Before a resumed sibling edits or opens a PR, send a wakeup message summarizing (a) the new `origin/main` SHA to rebase onto, (b) every intervening owner ruling affecting its files or mathematical premises, (c) updated file-slice boundaries with active siblings, and (d) whether queue submission (`ready-to-merge`) is authorized or gated on an active owner decision card.
 
 ---
 

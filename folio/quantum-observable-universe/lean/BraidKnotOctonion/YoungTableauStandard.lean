@@ -72,7 +72,7 @@ the guard is necessary rather than defensive.
 Unguarded, `branching_two_one` was **false, not merely open** — already at
 `k = 3`, where the shapes `(3)` and `(1,1,1)` each contribute a spurious `1` and
 `3 · 4 = 12 ≠ 6 = 3!`.  A `sorry` in front of a false proposition is worse than an
-open gap, so the definition is fixed rather than the statement weakened; guarded,
+open gap, so the definition is fixed rather than statement weakened; guarded,
 the identity checks out at `k = 3` and `k = 4` (arithmetic in the
 `skewSYT_nonempty_of_not_le` docstring).
 
@@ -124,27 +124,6 @@ structure SkewStandardYoungTableau (outer inner : YoungDiagram) where
   content : (outer.cells \ inner.cells).image (fun c => entry c.1 c.2)
     = Finset.range (outer.cells \ inner.cells).card
 
-/-- `f^{outer/inner}` — the number of skew standard Young tableaux of shape
-`outer / inner`.
-
-**The containment guard is load-bearing, not defensive.**  The classical skew
-count is `0` unless `inner ⊆ outer` (the skew shape `λ/μ` is undefined
-otherwise), but `SkewStandardYoungTableau` imposes no containment: it fills the
-set difference `outer.cells \ inner.cells`, which stays perfectly well-behaved —
-and inhabited — when `inner ⊄ outer`.  `skewSYT_nonempty_of_not_le` below exhibits
-that, and records the arithmetic showing that the unguarded count makes
-`branching_two_one` false. -/
-noncomputable def fDimSkew (outer inner : YoungDiagram) : ℕ :=
-  if inner ≤ outer then Nat.card (SkewStandardYoungTableau outer inner) else 0
-
-theorem fDimSkew_of_le {outer inner : YoungDiagram} (h : inner ≤ outer) :
-    fDimSkew outer inner = Nat.card (SkewStandardYoungTableau outer inner) :=
-  if_pos h
-
-theorem fDimSkew_of_not_le {outer inner : YoungDiagram} (h : ¬ inner ≤ outer) :
-    fDimSkew outer inner = 0 :=
-  if_neg h
-
 /-- Two skew tableaux with the same entry map are equal (the remaining fields are
 propositions). -/
 theorem SkewStandardYoungTableau.ext {outer inner : YoungDiagram}
@@ -157,6 +136,56 @@ theorem SkewStandardYoungTableau.ext {outer inner : YoungDiagram}
       have he : e₁ = e₂ := funext fun i => funext fun j => h i j
       subst he
       rfl
+
+/-- There are finitely many skew standard tableaux of a given shape: a tableau is determined by
+its entries on the skew cells (`zeros` pins the rest), and those lie in `Fin |skew|` by
+`content`. -/
+instance SkewStandardYoungTableau.instFinite (outer inner : YoungDiagram) :
+    Finite (SkewStandardYoungTableau outer inner) := by
+  refine Finite.of_injective
+    (fun T : SkewStandardYoungTableau outer inner =>
+      fun c : {x : ℕ × ℕ // x ∈ outer.cells \ inner.cells} =>
+        (⟨T.entry c.1.1 c.1.2, by
+          have : T.entry c.1.1 c.1.2 ∈ Finset.range (outer.cells \ inner.cells).card := by
+            rw [← T.content]; exact Finset.mem_image_of_mem (fun c => T.entry c.1 c.2) c.2
+          simpa using this⟩ : Fin (outer.cells \ inner.cells).card))
+    (fun T₁ T₂ h => SkewStandardYoungTableau.ext fun i j => ?_)
+  by_cases hm : (i, j) ∈ outer.cells \ inner.cells
+  · exact congrArg Fin.val (congrFun h ⟨(i, j), hm⟩)
+  · simp only [Finset.mem_sdiff, YoungDiagram.mem_cells, not_and, not_not] at hm
+    by_cases ho : (i, j) ∈ outer
+    · rw [T₁.zeros (Or.inl (hm ho)), T₂.zeros (Or.inl (hm ho))]
+    · rw [T₁.zeros (Or.inr ho), T₂.zeros (Or.inr ho)]
+
+/-- `f^{outer/inner}` — the number of skew standard Young tableaux of shape
+`outer / inner`.
+
+**The containment guard is load-bearing, not defensive.**  The classical skew
+count is `0` unless `inner ⊆ outer` (the skew shape `λ/μ` is undefined
+otherwise), but `SkewStandardYoungTableau` imposes no containment: it fills the
+set difference `outer.cells \ inner.cells`, which stays perfectly well-behaved —
+and inhabited — when `inner ⊄ outer`.  `skewSYT_nonempty_of_not_le` below exhibits
+that, and records the arithmetic showing that the unguarded count makes
+`branching_two_one` false. -/
+noncomputable def fDimSkew (outer inner : YoungDiagram) : ℕ :=
+  if inner ≤ outer then @Fintype.card (SkewStandardYoungTableau outer inner) (Fintype.ofFinite _)
+  else 0
+
+/-- `fDimSkew` as a `Fintype.card`, for any `Fintype` instance. Proofs that go through this
+lemma rather than the `Nat.card` one avoid `Cardinal`, and so Zorn's lemma. -/
+theorem fDimSkew_of_le_fintype {outer inner : YoungDiagram}
+    [Fintype (SkewStandardYoungTableau outer inner)] (h : inner ≤ outer) :
+    fDimSkew outer inner = Fintype.card (SkewStandardYoungTableau outer inner) :=
+  (if_pos h).trans (@Fintype.card_congr _ _ (Fintype.ofFinite _) _ (Equiv.refl _))
+
+theorem fDimSkew_of_le {outer inner : YoungDiagram} (h : inner ≤ outer) :
+    fDimSkew outer inner = Nat.card (SkewStandardYoungTableau outer inner) := by
+  letI := Fintype.ofFinite (SkewStandardYoungTableau outer inner)
+  rw [fDimSkew_of_le_fintype h, Nat.card_eq_fintype_card]
+
+theorem fDimSkew_of_not_le {outer inner : YoungDiagram} (h : ¬ inner ≤ outer) :
+    fDimSkew outer inner = 0 :=
+  if_neg h
 
 /-! ## The shape `(2,1)` -/
 
@@ -607,8 +636,10 @@ theorem skew_le_straight (k : ℕ) :
       ≤ (∑ p : Nat.Partition k, dimSYT p) := by
   refine Finset.sum_le_sum (fun p _ => ?_)
   by_cases h : mu21 ≤ partitionShape p
-  · rw [fDimSkew_of_le h]
-    exact card_skew_le_card_straight h
+  · letI := Fintype.ofFinite (SkewStandardYoungTableau (partitionShape p) mu21)
+    letI := Fintype.ofFinite (QOU.Mathlib.StandardYoungTableau (partitionShape p))
+    rw [fDimSkew_of_le_fintype h]
+    exact Fintype.card_le_of_injective _ (straightOfSkew_injective h)
   · rw [fDimSkew_of_not_le h]
     exact Nat.zero_le _
 

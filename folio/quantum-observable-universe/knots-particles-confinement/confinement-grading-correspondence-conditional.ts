@@ -24,6 +24,7 @@ export default conjecture({
     "computational-shortcut",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: duplicate of the above, conditional form. Same content, same defect.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     { kind: "status", date: "2026-11-21", body: "Demoted from `conj:confinement-grading-correspondence-conditional` (owner, #8526, 2026-11-21; bean qou-tm3c). The block's display is that of `conj:confinement-grading-correspondence`, and the Lean class field `confinement_eq_klr_top_degree` is the conclusion (AGENTS.md §3b-cond item 5)." },
     {
       kind: "status",

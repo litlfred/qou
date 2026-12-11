@@ -161,14 +161,14 @@ theorem geom_oneSub {R : Type*} [CommRing R] (Q : R) :
   | 0 => by simp
   | n + 1 => by rw [Finset.sum_range_succ, add_mul, geom_oneSub Q n, pow_succ]; ring
 
-theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (h : k ≤ m) :
+/-- **Two-row principal specialisation, over a commutative ring** (owner card 2026-12-04,
+"Yes, unit hypotheses"): `s_{(m,k)}(1, Q) = Q^k (1 + Q + ⋯ + Q^{m−k})`, given that every
+`1 − Q^i` (`i > 0`) is a unit.  The field form is `schurPrincipal_twoRow`. -/
+theorem schurPrincipal_twoRow_ring {R : Type*} [CommRing R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (h : k ≤ m) :
     schurPrincipal 2 Q (twoRow m k h) = Q ^ k * ∑ i ∈ range (m - k + 1), Q ^ i := by
-  have hne : ∀ i : ℕ, 0 < i → (1 : R) - Q ^ i ≠ 0 := fun i hi hc =>
-    hgen i hi (by linear_combination -hc)
   set d := m - k with hd
   have hmd : m = k + d := by omega
-  -- the two products over the two rows
   have hcells := cells_twoRow h
   have hdisj : Disjoint ((range m).image (fun j => ((0:ℕ), j)))
       ((range k).image (fun j => ((1:ℕ), j))) := by
@@ -176,23 +176,22 @@ theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
   rw [schurPrincipal, nPart, nPart_twoRow h, hcells, Finset.prod_union hdisj,
     Finset.prod_image (by intro a _ b _ hab; simpa using hab),
     Finset.prod_image (by intro a _ b _ hab; simpa using hab)]
-  -- rewrite the row-0 and row-1 factors into nat-power form
   have e0 : ∀ j ∈ range m,
-      (1 - Q ^ (((2:ℕ):ℤ) + content (0, j))) / (1 - Q ^ hook (twoRow m k h) (0, j))
-        = (1 - Q ^ (j + 2)) / (1 - Q ^ (if j < k then m - j + 1 else m - j)) := by
+      (1 - QOU.QInteger.ringZpow Q (((2:ℕ):ℤ) + content (0, j)))
+          * Ring.inverse (1 - Q ^ hook (twoRow m k h) (0, j))
+        = (1 - Q ^ (j + 2)) * Ring.inverse (1 - Q ^ (if j < k then m - j + 1 else m - j)) := by
     intro j hj
     rw [hook_twoRow_row0 h (Finset.mem_range.mp hj)]
-    congr 2
-    · have : ((2:ℕ):ℤ) + content (0, j) = ((j + 2 : ℕ) : ℤ) := by unfold content; push_cast; ring
-      rw [this, zpow_natCast]
+    have : ((2:ℕ):ℤ) + content (0, j) = ((j + 2 : ℕ) : ℤ) := by unfold content; push_cast; ring
+    rw [this, QOU.QInteger.ringZpow_natCast]
   have e1 : ∀ j ∈ range k,
-      (1 - Q ^ (((2:ℕ):ℤ) + content (1, j))) / (1 - Q ^ hook (twoRow m k h) (1, j))
-        = (1 - Q ^ (j + 1)) / (1 - Q ^ (k - j)) := by
+      (1 - QOU.QInteger.ringZpow Q (((2:ℕ):ℤ) + content (1, j)))
+          * Ring.inverse (1 - Q ^ hook (twoRow m k h) (1, j))
+        = (1 - Q ^ (j + 1)) * Ring.inverse (1 - Q ^ (k - j)) := by
     intro j hj
     rw [hook_twoRow_row1 h (Finset.mem_range.mp hj)]
-    congr 2
-    · have : ((2:ℕ):ℤ) + content (1, j) = ((j + 1 : ℕ) : ℤ) := by unfold content; push_cast; ring
-      rw [this, zpow_natCast]
+    have : ((2:ℕ):ℤ) + content (1, j) = ((j + 1 : ℕ) : ℤ) := by unfold content; push_cast; ring
+    rw [this, QOU.QInteger.ringZpow_natCast]
   rw [Finset.prod_congr rfl e0, Finset.prod_congr rfl e1]
   congr 1
   have hmd' : m = d + k := by omega
@@ -200,16 +199,14 @@ theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
   set B := ∏ x ∈ range k, (1 - Q ^ (d + x + 2)) with hB
   set C := ∏ x ∈ range d, (1 - Q ^ (x + 1)) with hC
   set P := ∏ x ∈ range d, (1 - Q ^ (x + 2)) with hP
-  have hA0 : A ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hne _ (by omega)
-  have hB0 : B ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hne _ (by omega)
-  have hC0 : C ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hne _ (by omega)
-  have hQ1 : (1 : R) - Q ≠ 0 := by simpa using hne 1 one_pos
-  -- row 1 collapses to 1
+  have hAu : IsUnit A := IsUnit.prod_iff.mpr fun i _ => hgen _ (by omega)
+  have hBu : IsUnit B := IsUnit.prod_iff.mpr fun i _ => hgen _ (by omega)
+  have hCu : IsUnit C := IsUnit.prod_iff.mpr fun i _ => hgen _ (by omega)
+  have hQ1 : IsUnit ((1 : R) - Q) := by simpa using hgen 1 one_pos
   have hrefl1 : ∏ x ∈ range k, (1 - Q ^ (k - x)) = A := by
     rw [hA, ← Finset.prod_range_reflect (fun x => 1 - Q ^ (x + 1)) k]
     exact Finset.prod_congr rfl fun x hx => by
       have := Finset.mem_range.mp hx; rw [show k - 1 - x + 1 = k - x by omega]
-  -- row 0 numerator and denominator
   have hnum : ∏ x ∈ range m, (1 - Q ^ (x + 2)) = P * B := by
     rw [hP, hB, hmd', Finset.prod_range_add]
   have hden : ∏ x ∈ range m, (1 - Q ^ (if x < k then m - x + 1 else m - x)) = B * C := by
@@ -224,19 +221,26 @@ theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
       exact Finset.prod_congr rfl fun x hx => by
         have := Finset.mem_range.mp hx
         rw [if_neg (by omega), show d - 1 - x + 1 = k + d - (k + x) by omega]
-  rw [Finset.prod_div_distrib, Finset.prod_div_distrib, hrefl1, div_self hA0, mul_one,
-    hnum, hden]
-  -- P * B / (B * C) = geometric sum
-  rw [mul_comm P B, mul_div_mul_left _ _ hB0]
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, ← QOU.QInteger.inverse_prod,
+    ← QOU.QInteger.inverse_prod, hrefl1, Ring.mul_inverse_cancel _ hAu, mul_one, hnum, hden]
   have htel := prod_oneSub_telescope R Q d
   rw [← hP, ← hC] at htel
   have hgeo : (∑ i ∈ range (d + 1), Q ^ i) * (1 - Q) = 1 - Q ^ (d + 1) := geom_oneSub Q (d + 1)
   have hPC : P = C * ∑ i ∈ range (d + 1), Q ^ i := by
-    refine mul_right_cancel₀ hQ1 ?_
+    refine (hQ1.mul_left_inj).mp ?_
     rw [mul_assoc, hgeo]
     exact htel
-  rw [hPC]
-  exact mul_div_cancel_left₀ _ hC0
+  have hB1 : B * Ring.inverse B = 1 := Ring.mul_inverse_cancel _ hBu
+  have hC1 : C * Ring.inverse C = 1 := Ring.mul_inverse_cancel _ hCu
+  rw [hPC, Ring.mul_inverse_rev]
+  linear_combination (norm := ring1)
+    (∑ i ∈ range (d + 1), Q ^ i) * (Ring.inverse C * C * hB1 + hC1)
+
+theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (h : k ≤ m) :
+    schurPrincipal 2 Q (twoRow m k h) = Q ^ k * ∑ i ∈ range (m - k + 1), Q ^ i :=
+  schurPrincipal_twoRow_ring Q
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) h
 
 theorem qBracket_pieri {R : Type*} [CommRing R] (x : R) (d : ℕ) :
     (∑ i ∈ range (d + 1), x ^ i) * (1 + x)
@@ -258,13 +262,14 @@ theorem card_twoRow (h : k ≤ m) : (twoRow m k h).cells.card = m + k := by
     Finset.card_image_of_injective _ (by intro a b hab; simpa using hab),
     Finset.card_range, Finset.card_range]
 
-theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (hk : k < m) :
+theorem schurPrincipal_twoRow_pieri_ring {R : Type*} [CommRing R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hk : k < m) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m k hk.le)
       = schurPrincipal 2 Q (twoRow (m + 1) k (by omega))
         + schurPrincipal 2 Q (twoRow m (k + 1) (by omega)) := by
-  rw [schurPrincipal_twoRow Q hgen hk.le, schurPrincipal_twoRow Q hgen (by omega : k ≤ m + 1),
-    schurPrincipal_twoRow Q hgen (by omega : k + 1 ≤ m),
+  rw [schurPrincipal_twoRow_ring Q hgen hk.le,
+    schurPrincipal_twoRow_ring Q hgen (by omega : k ≤ m + 1),
+    schurPrincipal_twoRow_ring Q hgen (by omega : k + 1 ≤ m),
     show m + 1 - k + 1 = (m - k) + 2 by omega,
     show m - (k + 1) + 1 = m - k by omega]
   set d := m - k with hd
@@ -274,30 +279,70 @@ theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
           rw [qBracket_pieri Q d]
     _ = Q ^ k * ∑ i ∈ range (d + 2), Q ^ i + Q ^ (k + 1) * ∑ i ∈ range d, Q ^ i := by ring
 
-theorem schurPrincipal_twoRow_pieri_diag {R : Type*} [Field R] (Q : R)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (m : ℕ) :
+theorem schurPrincipal_twoRow_pieri_diag_ring {R : Type*} [CommRing R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (m : ℕ) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m m le_rfl)
       = schurPrincipal 2 Q (twoRow (m + 1) m (by omega)) := by
-  rw [schurPrincipal_twoRow Q hgen le_rfl, schurPrincipal_twoRow Q hgen (by omega : m ≤ m + 1),
+  rw [schurPrincipal_twoRow_ring Q hgen le_rfl,
+    schurPrincipal_twoRow_ring Q hgen (by omega : m ≤ m + 1),
     show m - m + 1 = 1 by omega, show m + 1 - m + 1 = 2 by omega]
   simp [Finset.sum_range_succ]
   ring
+
+theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (hk : k < m) :
+    (1 + Q) * schurPrincipal 2 Q (twoRow m k hk.le)
+      = schurPrincipal 2 Q (twoRow (m + 1) k (by omega))
+        + schurPrincipal 2 Q (twoRow m (k + 1) (by omega)) :=
+  schurPrincipal_twoRow_pieri_ring Q
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
+
+theorem schurPrincipal_twoRow_pieri_diag {R : Type*} [Field R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (m : ℕ) :
+    (1 + Q) * schurPrincipal 2 Q (twoRow m m le_rfl)
+      = schurPrincipal 2 Q (twoRow (m + 1) m (by omega)) :=
+  schurPrincipal_twoRow_pieri_diag_ring Q
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
+
+/-- **Two-row branching of the convention-D Ocneanu weight, over a commutative ring**
+(owner card 2026-12-04, "Yes, unit hypotheses"). -/
+theorem ocneanuWeight_twoRow_branching_ring {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i)) (hk : k < m) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k hk.le)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
+        + ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) := by
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    card_twoRow, card_twoRow, card_twoRow, QOU.QInteger.inverse_pow, QOU.QInteger.inverse_pow,
+    QOU.QInteger.inverse_pow, show m + 1 + k = (m + k) + 1 by omega,
+    show m + (k + 1) = (m + k) + 1 by omega]
+  have hpieri := schurPrincipal_twoRow_pieri_ring (R := R) (q ^ 2) hgen hk
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (norm := ring1) Ring.inverse (q ^ 2 + 1) ^ (m + k + 1) * hpieri
+    - schurPrincipal 2 (q ^ 2) (twoRow m k hk.le) * Ring.inverse (q ^ 2 + 1) ^ (m + k) * hv
+
+/-- **Branching at the diagonal, over a commutative ring.** -/
+theorem ocneanuWeight_twoRow_branching_diag_ring {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i)) (m : ℕ) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m m le_rfl)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) := by
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21, card_twoRow, card_twoRow,
+    QOU.QInteger.inverse_pow, QOU.QInteger.inverse_pow, show m + 1 + m = (m + m) + 1 by omega]
+  have hpieri := schurPrincipal_twoRow_pieri_diag_ring (R := R) (q ^ 2) hgen m
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (norm := ring1) Ring.inverse (q ^ 2 + 1) ^ (m + m + 1) * hpieri
+    - schurPrincipal 2 (q ^ 2) (twoRow m m le_rfl) * Ring.inverse (q ^ 2 + 1) ^ (m + m) * hv
 
 theorem ocneanuWeight_twoRow_branching {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
     (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) (hk : k < m) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k hk.le)
       = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
         + ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    card_twoRow, card_twoRow, card_twoRow]
-  have hpow : ∀ n : ℕ, ((q ^ 2 + 1 : R)) ^ n ≠ 0 := fun n => pow_ne_zero _ hq21
-  have hpieri := schurPrincipal_twoRow_pieri (R := R) (q ^ 2) hgen hk
-  rw [show m + 1 + k = (m + k) + 1 by omega, show m + (k + 1) = (m + k) + 1 by omega,
-    pow_succ]
-  field_simp
-  linear_combination ((q ^ 2 + 1 : R) ^ (m + k)) * hpieri
+  have h := ocneanuWeight_twoRow_branching_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 /-- **Branching at the diagonal `k = m`.**  `twoRow m (m+1)` is not a partition, so `(1,k)` is not
 an addable corner here and only one term survives.  The third addable corner `(2,0)` again
@@ -306,12 +351,8 @@ theorem ocneanuWeight_twoRow_branching_diag {R : Type*} [Field R] (q : R) (hq : 
     (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) (m : ℕ) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m m le_rfl)
       = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21, card_twoRow, card_twoRow]
-  have hpieri := schurPrincipal_twoRow_pieri_diag (R := R) (q ^ 2) hgen m
-  have hpow : ((q ^ 2 + 1 : R)) ^ (m + m) ≠ 0 := pow_ne_zero _ hq21
-  rw [show m + 1 + m = (m + m) + 1 by omega, pow_succ]
-  field_simp
-  linear_combination ((q ^ 2 + 1 : R) ^ (m + m)) * hpieri
+  have h := ocneanuWeight_twoRow_branching_diag_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 end QOU.SchurWeyl

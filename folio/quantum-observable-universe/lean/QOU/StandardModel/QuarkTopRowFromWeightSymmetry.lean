@@ -1,0 +1,110 @@
+import QOU.StandardModel.QuarkWordMassDeterminant
+
+/-!
+# The generation-3 up-type strand from the weight symmetry of the fibre
+
+Owner card 2026-12-05: "Derive the top row". Context: Table 4 of the knot–particle dictionary
+assigns the bottom quark `𝔟` (generation 3, `T₃ = −½`, descent `T(2,6)`) but no generation-3
+strand of weight `T₃ = +½` (owner card 2026-12-03: "No, keep top deprecated").
+`QuarkWordMassDeterminant.det_missing_top_can_be_negative` shows that without such a strand the
+sign of `det M_u · det M_d` is not forced.
+
+## The argument
+
+A quark strand carries the fibre `V`, the fundamental 2-dimensional representation of
+`U_q(sl₂)` (`def:up-quark`, `def:down-quark`). In the weight basis `v₊, v₋`:
+`K = diag(q, q⁻¹)`, `E v₋ = v₊`, `F v₊ = v₋`, `E v₊ = F v₋ = 0`.
+
+* `E_vMinus`: `E v₋ = v₊`. So a sub-representation of the fibre that contains the down line
+  contains the up line (`up_mem_of_down_mem`). A strand that carries `T₃ = −½` as a weight of
+  `V` also carries `T₃ = +½`.
+* `weights_inv_closed`: the two `K`-eigenvalues `q`, `q⁻¹` are exchanged by inversion (the Weyl
+  reflection).
+* `flavour_counts_equal`: hence the flavour-resolved quarks are pairs (generation word, weight
+  line) in `Fin n × Fin 2`, with exactly `n` of each weight. With the bottom present at
+  generation 3, a generation-3 up-type pair exists.
+* `det_square_three_generations`: with all three rows, `det M_u · det M_d` is the perfect square
+  `(m₀ m₁ m₂)²`, and over an ordered ring it is `≥ 0`.
+
+So the top row is forced by the representation theory of the fibre, not by data. What stays
+open: its word mass `m₂` equals the bottom's only through the shared generation word, and the
+masses themselves (`μ_u`, `μ_d`, the word masses) stay open inputs. No measured value enters.
+
+Table 4 restores the row (owner card 2026-12-05, "Restore the top row").
+-/
+
+namespace QOU.StandardModel.QuarkWords
+
+open Matrix
+
+variable {R : Type*} [CommRing R]
+
+/-- The up weight vector `v₊`. -/
+def vPlus : Fin 2 → R := ![1, 0]
+
+/-- The down weight vector `v₋`. -/
+def vMinus : Fin 2 → R := ![0, 1]
+
+/-- The raising operator `E` on the fibre `V`. -/
+def opE : Matrix (Fin 2) (Fin 2) R := !![0, 1; 0, 0]
+
+/-- The lowering operator `F` on the fibre `V`. -/
+def opF : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, 0]
+
+/-- The Cartan element `K = diag(q, q⁻¹)` for a unit `q`. -/
+def opK (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := !![(q : R), 0; 0, ((q⁻¹ : Rˣ) : R)]
+
+theorem K_vPlus (q : Rˣ) : opK q *ᵥ vPlus = (q : R) • (vPlus : Fin 2 → R) := by
+  ext i; fin_cases i <;> simp [opK, vPlus, Matrix.mulVec, dotProduct]
+
+theorem K_vMinus (q : Rˣ) : opK q *ᵥ vMinus = ((q⁻¹ : Rˣ) : R) • (vMinus : Fin 2 → R) := by
+  ext i; fin_cases i <;> simp [opK, vMinus, Matrix.mulVec, dotProduct]
+
+/-- **Raising the down line gives the up line.** -/
+theorem E_vMinus : opE *ᵥ (vMinus : Fin 2 → R) = vPlus := by
+  ext i; fin_cases i <;> simp [opE, vMinus, vPlus, Matrix.mulVec, dotProduct]
+
+theorem F_vPlus : opF *ᵥ (vPlus : Fin 2 → R) = vMinus := by
+  ext i; fin_cases i <;> simp [opF, vMinus, vPlus, Matrix.mulVec, dotProduct]
+
+/-- **A sub-representation of the fibre containing the down line contains the up line.** -/
+theorem up_mem_of_down_mem (W : Submodule R (Fin 2 → R))
+    (hE : ∀ v ∈ W, opE *ᵥ v ∈ W) (hd : (vMinus : Fin 2 → R) ∈ W) :
+    (vPlus : Fin 2 → R) ∈ W := by
+  rw [← E_vMinus]; exact hE _ hd
+
+/-- And conversely, via `F`. -/
+theorem down_mem_of_up_mem (W : Submodule R (Fin 2 → R))
+    (hF : ∀ v ∈ W, opF *ᵥ v ∈ W) (hu : (vPlus : Fin 2 → R) ∈ W) :
+    (vMinus : Fin 2 → R) ∈ W := by
+  rw [← F_vPlus]; exact hF _ hu
+
+/-- The down line alone is not `E`-stable: `E v₋ = v₊ ∉ R·v₋` when `1 ≠ 0`. -/
+theorem down_line_not_E_stable [Nontrivial R] :
+    ¬ ∀ v ∈ Submodule.span R {(vMinus : Fin 2 → R)}, opE *ᵥ v ∈ Submodule.span R {vMinus} := by
+  intro h
+  have := h _ (Submodule.subset_span rfl)
+  rw [E_vMinus, Submodule.mem_span_singleton] at this
+  obtain ⟨a, ha⟩ := this
+  have h0 := congrFun ha 0
+  simp [vMinus, vPlus] at h0
+
+/-- **The two weights are exchanged by inversion** (the Weyl reflection). -/
+theorem weights_inv_closed (q : Rˣ) : (q⁻¹)⁻¹ = q ∧ q⁻¹ * q = 1 := by
+  simp
+
+/-- **Equal flavour counts.** In `Fin n × Fin 2` (generation word, weight line), each weight
+line occurs exactly `n` times. -/
+theorem flavour_counts_equal (n : ℕ) (w : Fin 2) :
+    (Finset.univ.filter (fun p : Fin n × Fin 2 => p.2 = w)).card = n := by
+  rw [show (Finset.univ.filter (fun p : Fin n × Fin 2 => p.2 = w)) =
+      Finset.univ.map ⟨fun k => (k, w), fun a b h => by simpa using h⟩ by
+    ext ⟨k, w'⟩; simp [eq_comm]]
+  simp
+
+/-- **With the top row, the three-generation product is a perfect square.** -/
+theorem det_square_three_generations (m : Fin 3 → R) (q : Rˣ) :
+    (massUp m (q : R)).det * (massDown m ((q⁻¹ : Rˣ) : R)).det = (m 0 * m 1 * m 2) ^ 2 := by
+  rw [det_product_square_of_dual_weights m _ _ (cartan_weights_dual q), Fin.prod_univ_three]
+
+end QOU.StandardModel.QuarkWords

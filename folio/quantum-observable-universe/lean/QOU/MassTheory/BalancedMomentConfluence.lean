@@ -1,97 +1,45 @@
-/-
-# Per-`n` balanced moment confluence — discharging the `hmom` hypothesis
-# of `balanced_kernel_tendsto_schwinger`
+import QCalculus.QDifferenceConfluentObstruction
 
-The Lean tranche the merged `BalancedKernelConfluence` module named as its
-own residual: the balanced q-Borel normalizer
+/-!
+# Per-`n` balanced moment fibre algebra over a generic field
 
-  `N^bal_q(n) = q^{−(n−1)(n−2)/4} · [n−1]_q!`
+Purely algebraic fibre half of the balanced q-Borel normalizer
 
-(probe: `computations/probes/qborel_confluence_pos_probe.py`, audit:
-`docs/audits/2026-07-25-qborel-confluence-pos-attack.md`) formalized, its
-exact fibre algebra proved, and its archimedean `q → 1` limit
-`N^bal_q(n) → (n−1)!` proved — which converts the merged theorem's
-explicit moment-convergence hypothesis `hmom` into the balanced-moment
-*representability* hypothesis (the conjecture's genuine (REP) content).
+  `N^bal(n) = (v^{C(n-1, 2)})⁻¹ · [n-1]_{v²}!`
 
-## The quarter-power formulation (honest choice, stated up front)
+in the half-variable `v` (`v² = q`), together with the exact finite-sum closed
+form `sum_c2_closed_form` over `ℚ` for the quadratic coefficient `c₂(n)`.
 
-`q^{(n−1)(n−2)/4}` needs quarter-powers of `q`, which do not exist in a
-generic field. The probe's own C4b split resolves this: work in the
-half-variable `v = q^{1/2}` (the probe's `q̃ = √q`), where the exponent
-`(n−1)(n−2)/4` in `q` becomes `(n−1)(n−2)/2 = C(n−1, 2)` in `v` — an
-**integer** (`Nat.choose (n−1) 2`), since `(n−1)(n−2)` is a product of
-consecutive integers. So:
+The real-analytic `q → 1` limit (`balancedNormalizerR`, `tendsto_balancedNormalizerR`,
+`BalancedH2Expansion`, `balanced_kernel_tendsto_schwinger_of_confluence`) lives
+behind the analytic boundary in
+`QOU.Transcendental.MassTheory.BalancedMomentConfluenceReal`.
 
-* generic side (§7c, `Field K`, no `ℝ`): `balancedNormalizer v n :=
-  (v^{C(n−1,2)})⁻¹ · [n−1]_{v²}!` — every exponent a natural number, no
-  `rpow`, no ordering;
-* archimedean side (`ℝ`): `balancedNormalizerR q n :=
-  balancedNormalizer (√q) n`, which for `q > 0` is exactly
-  `q^{−(n−1)(n−2)/4}·[n−1]_q!` since `(√q)^{C(n−1,2)} = q^{(n−1)(n−2)/4}`.
+## Main results
 
-PROVED here (sorry-free):
-
-* `pow_mul_qint_inv` / `pow_choose_mul_qfact_inv` — the bar transform of
-  the q-integer and q-factorial: `q^k·[k+1]_{q⁻¹} = [k+1]_q` and
-  `q^{C(m,2)}·[m]_{q⁻¹}! = [m]_q!` (exact fibre algebra, generic field).
-* `balancedNormalizer_inv` — **bar-invariance** (the Attack-E repair, now
-  Lean-exact, previously probe-only): `N^bal_{v⁻¹}(n) = N^bal_v(n)`.
-* `sq_balancedNormalizer` — the geometric-mean identity
-  `N^bal(n)² = [n−1]_{q}!·[n−1]_{q⁻¹}!` at `q = v²` (probe C1b), fully
-  polynomial — the squared form needs no quarter-powers at all.
-* `balancedNormalizer_succ` — the exact positive-kernel split (probe C4d):
-  `N^bal(k+1) = [k]_{q⁻¹}!·v^{C(k,2)}`, i.e. `A(k)·B(k)` with
-  `B(k) = q^{k(k−1)/4}` realized as the integer power `v^{k(k−1)/2}`.
-* `tendsto_balancedNormalizerR` — **the per-`n` confluence limit**
-  (archimedean): `N^bal_q(n) → (n−1)!` as `q → 1` — a finite product of
-  terms continuous at `q = 1`, evaluated by `[k]_1 = k`.
-* `balanced_kernel_tendsto_schwinger_of_confluence` — **the `hmom`
-  discharge**: the merged conditional theorem restated with `hmom`
-  replaced by (i) `qs → 1` and (ii) the balanced-moment representability
-  `∫ s^k dK_j = N^bal_{q_j}(k+1)` — hypothesis (ii) is the conjecture's
-  open (REP) content; the moment *convergence* is now proved, not
-  assumed.
-* `sum_c2_closed_form` — the quantitative `h²` coefficient's closed form
-  `Σ_{k=1}^{n−1}(k²−1)/24 = (n−1)(n−2)(2n+3)/144` as exact finite-sum
-  algebra over `ℚ` (probe C2's symbolic summation, now Lean-proved).
-
-NOT proved here (the honest residual):
-
-* the full quantitative asymptotic `log(N^bal_{e^h}(n)/(n−1)!) =
-  c₂(n)h² + O(h⁴)` — needs `Real.log` power-series expansion machinery;
-  carried as the content-bearing hypothesis class `BalancedH2Expansion`
-  (probe-exact at every tested order, sympy; NO instance in this repo —
-  fabricating one would violate §Axiomatization-is-NOT-a-Proof). Nothing
-  downstream consumes it; the qualitative `hmom` discharge above needs
-  only the proved limit.
-* the two classical Mathlib-gap classes (Fréchet–Shohat, Carleman
-  determinacy) — unchanged, inherited from `BalancedKernelConfluence`.
-* the (REP) hypothesis itself — that the substrate's kernels carry the
-  balanced moments; at `q ≠ 1` moments do not even pin the kernel
-  (audit §3.1), so this needs derivation input beyond moments.
-
-Base ring (§7c): the fibre algebra is generic `{K : Type*} [Field K]`
-(inverses are algebraic, no ordering); only the confluence limit and the
-`h²`-expansion class are wall-side `ℝ` (continuity, `Real.sqrt`,
-`Real.exp`/`Real.log`).
+* `pow_mul_qint_inv` / `pow_choose_mul_qfact_inv` — bar transform of `[k+1]_q`
+  and `[m]_q!` over any `[Field K]`.
+* `balancedNormalizer_inv` — bar-invariance `N^bal_{v⁻¹}(n) = N^bal_v(n)`.
+* `sq_balancedNormalizer` — polynomial square identity
+  `N^bal(n)² = [n-1]_{v²}! · [n-1]_{(v²)⁻¹}!`.
+* `balancedNormalizer_succ` — positive-kernel factorization
+  `N^bal(k+1) = [k]_{(v²)⁻¹}! · v^{C(k,2)}`.
+* `qint_one`, `qfact_one`, `balancedNormalizer_one` — classical Specialization
+  at `v = 1`.
+* `sum_c2_closed_form`, `sum_c2_closed_form_of_one_le` — exact rational sum
+  `∑_{k=1}^{n-1} (k² - 1)/24 = (n-1)(n-2)(2n+3)/144`.
 
 -- Ref: [leitner2026] predicted-spectra, conj:schwinger-measure-computational-time;
 --      computations/probes/qborel_confluence_pos_probe.py (C1, C2, C4);
---      docs/audits/2026-07-25-qborel-confluence-pos-attack.md §1-§2;
---      docs/audits/2026-07-25-balanced-moment-confluence-lean.md.
+--      docs/audits/2026-07-25-balanced-moment-confluence-lean.md; bean `qou-dk7p`.
 -/
 
-import QCalculus.QDifferenceConfluentObstruction
-import QOU.MassTheory.BalancedKernelConfluence
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+set_option autoImplicit false
 
 namespace QOU.Archimedean.BalancedMomentConfluence
 
-open Finset Filter Topology MeasureTheory
+open Finset
 open QOU.Mass.QDifferenceConfluentObstruction (qint qfact)
-open QOU.MathlibExt.FrechetShohat
 
 /-! ## Fibre algebra (generic field — §7c: no `ℝ`, no ordering) -/
 
@@ -131,16 +79,12 @@ theorem pow_choose_mul_qfact_inv (q : K) (hq : q ≠ 0) (m : ℕ) :
         _ = qfact q (m + 1) := rfl
 
 /-- **The balanced q-Borel normalizer in the half-variable** `v = q^{1/2}`:
-`N^bal(n) = v^{−C(n−1,2)} · [n−1]_{v²}!`. For `v² = q` this is exactly the
-probe's `q^{−(n−1)(n−2)/4}·[n−1]_q!` — the quarter-power of `q` is the
-integer power `C(n−1,2) = (n−1)(n−2)/2` of `v`. -/
+`N^bal(n) = v^{−C(n−1,2)} · [n−1]_{v²}!`. For `v² = q` this is the integer-power
+realization of `q^{−(n−1)(n−2)/4}·[n−1]_q!`. -/
 def balancedNormalizer (v : K) (n : ℕ) : K :=
   (v ^ ((n - 1).choose 2))⁻¹ * qfact (v ^ 2) (n - 1)
 
-/-- **Bar-invariance of the balanced normalizer** (the Attack-E repair,
-previously probe-only, now Lean-exact): the balanced form equals its
-bar-transform, `N^bal_{v⁻¹}(n) = N^bal_v(n)`. At `q = v²` this is
-bar-covariance `q ↦ q⁻¹` of the balanced q-Borel weight. -/
+/-- **Bar-invariance of the balanced normalizer:** `N^bal_{v⁻¹}(n) = N^bal_v(n)`. -/
 theorem balancedNormalizer_inv (v : K) (hv : v ≠ 0) (n : ℕ) :
     balancedNormalizer v⁻¹ n = balancedNormalizer v n := by
   have hv2 : (v ^ 2 : K) ≠ 0 := pow_ne_zero _ hv
@@ -151,9 +95,7 @@ theorem balancedNormalizer_inv (v : K) (hv : v ≠ 0) (n : ℕ) :
   field_simp
 
 /-- **Geometric-mean (squared) factorization** (probe C1b):
-`N^bal(n)² = [n−1]_{q}! · [n−1]_{q⁻¹}!` at `q = v²` — the balanced
-normalizer is the geometric mean of the bar pair. The squared form is
-fully polynomial in `q` and needs no quarter-powers at all. -/
+`N^bal(n)² = [n−1]_{q}! · [n−1]_{q⁻¹}!` at `q = v²`. -/
 theorem sq_balancedNormalizer (v : K) (hv : v ≠ 0) (n : ℕ) :
     balancedNormalizer v n ^ 2
       = qfact (v ^ 2) (n - 1) * qfact ((v ^ 2)⁻¹) (n - 1) := by
@@ -163,12 +105,8 @@ theorem sq_balancedNormalizer (v : K) (hv : v ≠ 0) (n : ℕ) :
   rw [← hb, ← pow_mul, two_mul, pow_add]
   field_simp
 
-/-- **The exact positive-kernel split** (probe C4d / audit (i)):
-`N^bal(k+1) = [k]_{q⁻¹}! · q^{k(k−1)/4}` with the half-weight factor
-`q^{k(k−1)/4}` realized as the integer power `v^{C(k,2)}`
-(`C(k,2) = k(k−1)/2`). This is the `A(k)·B(k)` factorization whose two
-factors the probe realizes as manifestly positive kernels (Jackson
-q-Gamma × theta/log-normal). -/
+/-- **The exact positive-kernel split** (probe C4d):
+`N^bal(k+1) = [k]_{(v²)⁻¹}! · v^{C(k,2)}`. -/
 theorem balancedNormalizer_succ (v : K) (hv : v ≠ 0) (k : ℕ) :
     balancedNormalizer v (k + 1)
       = qfact ((v ^ 2)⁻¹) k * v ^ (k.choose 2) := by
@@ -178,9 +116,11 @@ theorem balancedNormalizer_succ (v : K) (hv : v ≠ 0) (k : ℕ) :
   rw [Nat.add_sub_cancel, ← hb, ← pow_mul, two_mul, pow_add]
   field_simp
 
+/-- Evaluation of `[k]_1` over any field. -/
 @[simp] theorem qint_one (k : ℕ) : qint (1 : K) k = (k : K) := by
   simp [qint]
 
+/-- Evaluation of `[m]_1!` over any field. -/
 @[simp] theorem qfact_one (m : ℕ) : qfact (1 : K) m = (m.factorial : K) := by
   induction m with
   | zero => simp [qfact]
@@ -198,68 +138,10 @@ the classical `(n−1)!`. -/
 
 end Fibre
 
-/-! ## Archimedean side (`ℝ` — wall-side by construction: continuity,
-`Real.sqrt`) -/
+/-! ## Exact rational `c₂(n)` finite-sum identity -/
 
-/-- The real balanced normalizer in the substrate variable `q`:
-`N^bal_q(n) = balancedNormalizer (√q) n`. For `q > 0` this is exactly
-`q^{−(n−1)(n−2)/4}·[n−1]_q!` (the probe's normalizer), the quarter-powers
-of `q` being integer powers of `√q`. -/
-noncomputable def balancedNormalizerR (q : ℝ) (n : ℕ) : ℝ :=
-  balancedNormalizer (Real.sqrt q) n
-
-theorem continuous_qint (k : ℕ) : Continuous fun v : ℝ => qint v k := by
-  simp only [qint]
-  exact continuous_finset_sum _ fun i _ => continuous_pow i
-
-theorem continuous_qfact (m : ℕ) : Continuous fun v : ℝ => qfact v m := by
-  induction m with
-  | zero =>
-      show Continuous fun _ : ℝ => (1 : ℝ)
-      exact continuous_const
-  | succ m ih =>
-      show Continuous fun v : ℝ => qint v (m + 1) * qfact v m
-      exact (continuous_qint (m + 1)).mul ih
-
-theorem continuousAt_balancedNormalizer {v : ℝ} (hv : v ≠ 0) (n : ℕ) :
-    ContinuousAt (fun w : ℝ => balancedNormalizer w n) v := by
-  simp only [balancedNormalizer]
-  exact ((continuous_pow _).continuousAt.inv₀ (pow_ne_zero _ hv)).mul
-    ((continuous_qfact _).comp (continuous_pow 2)).continuousAt
-
-/-- **The per-`n` balanced moment confluence** (the audit-§2 qualitative
-statement, PROVED): `N^bal_q(n) → (n−1)!` as `q → 1`. The normalizer is a
-finite product of terms continuous at `q = 1` (each `[k]_q → k`), so the
-limit is the evaluation `[n−1]_1! = (n−1)!`. -/
-theorem tendsto_balancedNormalizerR (n : ℕ) :
-    Tendsto (fun q : ℝ => balancedNormalizerR q n) (𝓝 1)
-      (𝓝 ((n - 1).factorial : ℝ)) := by
-  have h : ContinuousAt (fun q : ℝ => balancedNormalizerR q n) 1 := by
-    have h2 : ContinuousAt (fun v : ℝ => balancedNormalizer v n) (Real.sqrt 1) := by
-      rw [Real.sqrt_one]
-      exact continuousAt_balancedNormalizer one_ne_zero n
-    exact h2.comp Real.continuous_sqrt.continuousAt
-  have hval : balancedNormalizerR (1 : ℝ) n = ((n - 1).factorial : ℝ) := by
-    simp [balancedNormalizerR, Real.sqrt_one]
-  simpa [hval] using h.tendsto
-
-/-- Sequence form of the confluence: along any `qs → 1`,
-`N^bal_{qs j}(n) → (n−1)!`. This is exactly the shape of the `hmom`
-hypothesis of `balanced_kernel_tendsto_schwinger`. -/
-theorem tendsto_balancedNormalizerR_seq {qs : ℕ → ℝ}
-    (hqs : Tendsto qs atTop (𝓝 1)) (n : ℕ) :
-    Tendsto (fun j => balancedNormalizerR (qs j) n) atTop
-      (𝓝 ((n - 1).factorial : ℝ)) :=
-  (tendsto_balancedNormalizerR n).comp hqs
-
-/-! ## The quantitative `h²` layer -/
-
-/-- **The `c₂(n)` closed-form sum identity** (probe C2's symbolic
-summation, Lean-proved): with `m = n − 1`,
-`Σ_{k=1}^{m} (k²−1)/24 = m(m−1)(2m+5)/144`, i.e.
-`Σ_{k=1}^{n−1}(k²−1)/24 = (n−1)(n−2)(2n+3)/144` — Attack E's predicted
-`h²` coefficient of `log(N^bal_{e^h}(n)/(n−1)!)`. Pure finite-sum algebra
-over `ℚ`. -/
+/-- **The `c₂(n)` closed-form sum identity** (probe C2's symbolic summation):
+with `m = n − 1`, `∑_{k=1}^{m} (k²−1)/24 = m(m−1)(2m+5)/144` over `ℚ`. -/
 theorem sum_c2_closed_form (m : ℕ) :
     ∑ k ∈ Finset.range m, (((k : ℚ) + 1) ^ 2 - 1) / 24
       = (m : ℚ) * ((m : ℚ) - 1) * (2 * (m : ℚ) + 5) / 144 := by
@@ -272,7 +154,7 @@ theorem sum_c2_closed_form (m : ℕ) :
       ring
 
 /-- `n`-indexed form of `sum_c2_closed_form` for `n ≥ 1`:
-`c₂(n) = Σ_{k=1}^{n−1}(k²−1)/24 = (n−1)(n−2)(2n+3)/144`. -/
+`c₂(n) = ∑_{k=1}^{n−1}(k²−1)/24 = (n−1)(n−2)(2n+3)/144`. -/
 theorem sum_c2_closed_form_of_one_le {n : ℕ} (hn : 1 ≤ n) :
     ∑ k ∈ Finset.range (n - 1), (((k : ℚ) + 1) ^ 2 - 1) / 24
       = ((n : ℚ) - 1) * ((n : ℚ) - 2) * (2 * (n : ℚ) + 3) / 144 := by
@@ -280,51 +162,5 @@ theorem sum_c2_closed_form_of_one_le {n : ℕ} (hn : 1 ≤ n) :
   rw [Nat.add_sub_cancel_left, sum_c2_closed_form]
   push_cast
   ring
-
-/-- **The quantitative `h²` asymptotic (probe-exact, Lean-open) —
-content-bearing hypothesis class, NO instance in this repo.** The probe
-proves (sympy, exact rationals, every order tested through `h³`):
-`log(N^bal_{e^h}(n)/(n−1)!) = c₂(n)·h² + O(h⁴)` with `h¹ = h³ = 0` and
-`c₂(n) = (n−1)(n−2)(2n+3)/144` (the sum identity `sum_c2_closed_form`).
-Formalizing the remainder bound needs `Real.log`/series-expansion
-machinery out of scope this tranche; the class carries the statement so
-any future consumer wears it in its type (§3b-cond). Fabricating an
-instance would violate §Axiomatization-is-NOT-a-Proof. Nothing in this
-file consumes it — the `hmom` discharge needs only the PROVED qualitative
-limit `tendsto_balancedNormalizerR`. -/
-class BalancedH2Expansion : Prop where
-  expansion : ∀ n : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ δ : ℝ, 0 < δ ∧
-    ∀ h : ℝ, 0 < h → h < δ →
-      |Real.log (balancedNormalizerR (Real.exp h) n / ((n - 1).factorial : ℝ))
-          - (((n - 1) * (n - 2) * (2 * n + 3) : ℕ) : ℝ) / 144 * h ^ 2|
-        ≤ C * h ^ 4
-
-/-! ## The `hmom` discharge -/
-
-/-- **Balanced-kernel weak convergence with `hmom` DISCHARGED** — the
-corollary of the merged `balanced_kernel_tendsto_schwinger` in which the
-bare moment-convergence hypothesis `hmom` is *replaced by the proved
-per-`n` confluence*: if the kernels' Stieltjes moments are the balanced
-normalizers at fibre parameters `qs j → 1` (hypothesis `hrep` — the
-conjecture's open (REP) representability content), then the kernels
-converge weakly to the unit Schwinger measure `e^{−s}·ds`, conditional
-only on the two classical Mathlib-gap classes. The hypothesis surface
-shrinks: moment *convergence* is now a theorem
-(`tendsto_balancedNormalizerR_seq`); what remains is *representability*
-(`hrep`) plus the two named classical theorems. -/
-theorem balanced_kernel_tendsto_schwinger_of_confluence
-    [FrechetShohatStieltjes] [CarlemanDeterminacyStieltjes]
-    (K : ℕ → ProbabilityMeasure ℝ) (qs : ℕ → ℝ)
-    (hqs : Tendsto qs atTop (𝓝 1))
-    (hsupp : ∀ j, (K j : Measure ℝ) (Set.Iio 0) = 0)
-    (hint : ∀ j k, Integrable (fun s : ℝ => s ^ k) (K j : Measure ℝ))
-    (hrep : ∀ j k, ∫ s, s ^ k ∂(K j : Measure ℝ)
-      = balancedNormalizerR (qs j) (k + 1)) :
-    Tendsto K atTop (𝓝 schwingerProbabilityMeasure) := by
-  refine QOU.Archimedean.BalancedKernelConfluence.balanced_kernel_tendsto_schwinger
-    K hsupp hint fun k => ?_
-  have h := tendsto_balancedNormalizerR_seq hqs (k + 1)
-  rw [Nat.add_sub_cancel] at h
-  simpa [hrep] using h
 
 end QOU.Archimedean.BalancedMomentConfluence

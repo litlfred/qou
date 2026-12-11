@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-complex-volume-sign-placement",
@@ -13,7 +12,7 @@
   ],
   "label": "prop:complex-volume-sign-placement",
   "kind": "proposition",
-  "title": "Where the complex volume can carry the hypercharge sign",
+  "title": "The hypercharge sign in the complex volume",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
     "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign"

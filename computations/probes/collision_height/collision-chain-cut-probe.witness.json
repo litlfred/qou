@@ -1,0 +1,95 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-01T14:16:29.569568+00:00",
+  "commitSha": "771cb3964cf1b904ff44117e621b3b4e9c4aba5b",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 6915,
+  "computation": "collision-chain-cut-probe",
+  "scriptFile": "collision_chain_cut_probe.py",
+  "scriptHash": "3c133d3e4009",
+  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/collision_height/collision_chain_cut_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/collision_height/collision_chain_cut_probe.py"
+  },
+  "description": "Exact rational cut {L_chain | U_chain} on the chained (pairwise) matrix-test value g_chain for three bonded particles in H_9(q): Sym E_L, Sym E_R >= 0 on the live H_6 blocks (Markov conditional expectation H_9 -> H_6 and its strand-flipped twin), alone and group characters >= 0. Valid for every q in a ball around the 50-digit proton pin; y9, y6 and E are rebuilt in ball arithmetic. Verified from a rational certificate by exact LDL^T over Q; no float; E in the orthogonal frame. Model units. g_chain is an outer relaxation, so L_chain is also a lower bound on the full matrix-test value g*. Lean: QOU.Confinement.CollisionSDP (weak_duality, symmPart_posSemidef_iff).",
+  "parameters": {
+    "q_hat": "1.1099785827513808075916690956107688798744991218736",
+    "radius": "1e-50",
+    "arb_prec_bits": 600,
+    "blend_eps": "1/10000000000000000000000000000000000000000",
+    "blend_state": [
+      3,
+      3,
+      3,
+      2,
+      2
+    ]
+  },
+  "data": {
+    "checks": {
+      "E_trace_preserving": true,
+      "flip_preserves_characters": true,
+      "gram_positive": true,
+      "y9_positive": true,
+      "y9_normalised": true,
+      "multipliers_nonneg": true,
+      "Y_symmetric": true,
+      "Y_psd_over_Q": true,
+      "blend_eps_in_0_1": true,
+      "base_weights_sum_one": true,
+      "weights_nonneg": true,
+      "weights_sum_one": true,
+      "weights_in_state_set": true,
+      "mixture_alone_nonneg": true,
+      "mixture_group_nonneg": true,
+      "mixture_pd_every_block_both_sides": true,
+      "cut_nonempty": true
+    },
+    "pd_per_block": {
+      "L(6,)": true,
+      "L(5, 1)": true,
+      "L(4, 2)": true,
+      "L(3, 3)": true,
+      "R(6,)": true,
+      "R(5, 1)": true,
+      "R(4, 2)": true,
+      "R(3, 3)": true
+    },
+    "L_chain": "306659884664538903290236218000245832118931989004584625475488861257850014835567657797719981704051818968904914358873771605879716278374138696008883019167826407617530884681488169910165/16209045190941378744189093217543598246142368094697019140608036444104112544581672446873855659949624196438272994575393707743731058888327247296433104820757670652582741419537146576896",
+    "U_chain": "2364882393226341106510865180123579306215389115818029197361427061805041057263098070082629884631923318772459334367347280275530320365275863731025584107340376795813/125000000000000000000000000000000000000004866372858658508795095428382981639352215555899163327493468632902241499266494495000000000000000000000000000000000000000",
+    "L_chain_decimal": "18.9190591458107288520869214409886344497201789955095907681591",
+    "U_chain_decimal": "18.9190591458107288520869214409886344497223763889767253519943",
+    "width_decimal": "2.1974e-39",
+    "argmin_lower": [
+      [
+        3,
+        3,
+        3,
+        2,
+        2
+      ]
+    ],
+    "all_checks_pass": true
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact fmpq/arb character arithmetic over Hecke tableaux; no q0 is read"
+}

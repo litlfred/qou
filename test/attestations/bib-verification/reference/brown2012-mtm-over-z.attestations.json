@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "brown2012-mtm-over-z",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 520,
+      "entry": {
+        "id": "brown2012-mtm-over-z",
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1102.1312"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Bibliographic metadata checked through the web-search route (see folio/references/brown2012-mtm-over-z.json note). Full text NOT read and NOT ingested: arxiv.org, export.arxiv.org, doi.org and publisher hosts return 403 from the agent proxy (2026-11-29). Locators below are from abstract pages or rendered-HTML excerpts; confirm against the PDF before citing a theorem number.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "The coaction \u0394 on motivic MZVs is the working 'invariant' that decides independence of iterated-integral words \u2014 the motivic analogue of testing whether an S-polynomial reduces to zero.",
+          "keyResults": [
+            {
+              "locator": "Thm 1.1; coaction eq. (1.5); Zagier formula eq. (1.8)",
+              "statement": "The motivic MZVs \u03b6^m(n_1..n_r) with n_i \u2208 {2,3} are a basis of the motivic MZVs; \u03c0_1^mot(P^1\u2216{0,1,\u221e}) generates MT(Z).",
+              "useForFolio": "Mapping note for the owner question on a higher analogue of S-polynomials/Gr\u00f6bner bases intermediating with polylogarithms and path-ordered exponentials (gs-polylog mapping.md, 2026-11-29).",
+              "targets": [
+                "QOU.MathlibExt (MagnusChenAndAssociatorConjugation.lean)",
+                "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA (PR #10310)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "PDF needed in uploads/ (host blocked from sandbox).",
+              "target": "library/"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

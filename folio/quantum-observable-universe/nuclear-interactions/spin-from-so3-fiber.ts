@@ -30,6 +30,7 @@ export default conjecture({
     "conditional-on-class",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: ILL-POSED. \"SO(3) acting on the 3 colour sheets\": a connected group acting continuously on a 3-point set acts trivially, so the \"continuous lift\" is empty unless the sheets span a vector space, which the text never sets up. A₅ ⊂ SO(3) is finite, so \"extending to the full SO(3)\" is not determined by the A₅ data. The Family A identity (3q²+4+3q⁻²)/4 = 5/2 + (3/4)h² checks out.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-06-01",

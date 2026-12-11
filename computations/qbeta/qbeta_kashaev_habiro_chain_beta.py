@@ -126,7 +126,7 @@ def main() -> int:
 
     targets = {
         2: mpf("-1"),
-        3: mpf("-2.06934257711516783787971951725"),
+        3: __import__("qbeta_utils").c3_proton_extracted(60),
         4: mpf("0"),
     }
 

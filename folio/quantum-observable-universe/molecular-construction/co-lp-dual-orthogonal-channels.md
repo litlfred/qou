@@ -2,7 +2,7 @@ This remark records the derivation behind [LP dual for $CO$: covalent active-set
 
 ## Orthogonal channels, not one chain
 
-A multiple bond is not one braid chain made "tighter" by stacking shared pairs into a common orbital. Each bond is an independent covalent channel — the reduced $4$-strand $[\mathfrak{p}_A,\, e_B,\, e_A,\, \mathfrak{p}_B]$ channel of [$H_2$](#prop:h2-lp-dual-binding) — sitting in its own orthogonal orbital ($\sigma$ head-on, $\pi_x, \pi_y$ lateral). Because distinct orbitals are orthogonal, electrons in different channels share no $e$–$e$ crossing. The channels bind independently and additively. The single $\sigma$ channel binds at ${{ qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4 }}\;\text{eV}$ (the $H_2$-scale covalent channel).
+A multiple bond is not one braid chain made "tighter" by stacking shared pairs into a common orbital. Each bond is an independent covalent channel — the reduced $4$-strand $[\mathfrak{p}_A,\, e_B,\, e_A,\, \mathfrak{p}_B]$ channel of [$H_2$](#conj:h2-lp-dual-binding) — sitting in its own orthogonal orbital ($\sigma$ head-on, $\pi_x, \pi_y$ lateral). Because distinct orbitals are orthogonal, electrons in different channels share no $e$–$e$ crossing. The channels bind independently and additively. The single $\sigma$ channel binds at ${{ qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4 }}\;\text{eV}$ (the $H_2$-scale covalent channel).
 
 ## Failure of a single chain
 

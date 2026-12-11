@@ -25,4 +25,7 @@ export default conjecture({
     "klr",
     "crystal-truncation",
   ],
+  authorNotes: [
+    { kind: "deprecated", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE (as stated). Simple H_n(q)-modules at q of order e are labelled by e-restricted partitions (Dipper–James), not by partitions with at most k−1 columns: n = 4, k = 2 gives 2 simples ((1⁴), (2,1,1)) against 1 partition. Module categories of cyclotomic KLR algebras are not modular tensor categories; Bakalov–Kirillov's MTCs come from quantum-group tilting modules modulo negligibles.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+  ],
 });

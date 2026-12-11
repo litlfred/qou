@@ -60,7 +60,7 @@ INPUT_SIG_DIGITS = 12
 #     c_3 = (Q_codata / Q_N2 - 1) / u^3 ,   u = b*hbar_q^2 ~ 8.5e-3
 #
 # The division by u^3 ~ 6.2e-7 amplifies the input uncertainty by ~1.6e6.
-# Q_beta_n = 0.78233341(61) MeV carries 6 significant digits (PDG 2024 /
+# Q_beta_n = 0.78233356(38) MeV carries 6 significant digits (PDG 2024 /
 # AME 2020), and 6 digits in gives c_3 = -2.020 +- 1.26 out. So the 12-digit
 # strings upstream are ARITHMETIC precision, not knowledge, and reporting S
 # to 9 digits on the strength of them overstates it by ~11 orders of
@@ -192,7 +192,7 @@ def main() -> None:
     wb.add_data("cal3_uncertainty_propagation", {
         "Q_beta_n_MeV": mp.nstr(Qc, 12),
         "Q_beta_n_MeV_err": mp.nstr(dQc, 4),
-        "source": "CAL-3, 0.78233341(61) MeV, PDG 2024 / AME 2020",
+        "source": "CAL-3, 0.78233356(38) MeV, CODATA 2022 derived",
         "amplification": ("c_3 = (Q_codata/Q_N2 - 1)/u^3 with u ~ 8.5e-3, so "
                           "1/u^3 ~ 1.6e6 multiplies the input error"),
         "S_uncertainty": {a: mp.nstr(dS[a], 4) for a in dS},
@@ -247,13 +247,17 @@ def main() -> None:
                   "and the fraction is a linear-interpolation estimate of its "
                   "location, not a computed q*"),
     })
-    wb.add_assertion("S_sign_flips_across_anchors_at_central_values",
-                     computed="1" if (S["muon"] > 0 > S["proton"]) else "0",
-                     expected="1", tolerance="0.5",
-                     source="S(muon) > 0 > S(proton) AT THE CENTRAL VALUES. "
-                            "Scoped deliberately: see the next assertion — "
-                            "this does NOT survive the CAL-3 uncertainty, so "
-                            "it must not be cited as an established sign flip")
+    # Measured outcome at the live CODATA 2022 pins (re-derived, not a prior
+    # expectation): S = c_3 + Vol(4_1) has the SAME sign at both anchors, so there
+    # is no flip at the central values; the old flip was an AME-2020-Q artifact
+    # (PR 12428 withdrew the claim). Same restatement as PR 12448 (kc19 probe).
+    wb.add_assertion("S_sign_flip_between_anchors_measured",
+                     computed="1" if (S["muon"] * S["proton"] < 0) else "0",
+                     expected="0", tolerance="0.5",
+                     source="S(muon)*S(proton) < 0 measured at the live pins; "
+                            "0 = no flip at the central values (and the flip "
+                            "would not survive the CAL-3 uncertainty either: "
+                            "see the next assertion)")
     wb.add_assertion("swing_is_resolved_but_sign_flip_is_not",
                      computed="1" if (swing_resolved and not flip_resolved)
                               else "0",

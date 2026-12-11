@@ -1,0 +1,39 @@
+q0 = 1.109978582751380807591669  dps = 70  K = 4  tau_k = 1.0, 0.7527021133, 0.5054042265, 0.3192625845
+        p: x_k = 1/R^_k = 0.7443475154577, 0.97086132350344, 0.71644876533338, 0.26909983953796
+        n: x_k = 1/R^_k = 0.62875303297913, 0.67079911365435, 0.31651653012251, 0.06266733346407
+        G: x_k = 1/R^_k = 0.24765397258578, 0.44874645855235, 0.66372836396816, 1.8946308739255
+   bond.p: x_k = 1/R^_k = 0.36979931525128, 0.63202795236701, 0.49437352416826, 0.17100238129181
+   bond.n: x_k = 1/R^_k = 0.31256205163315, 0.44154554081112, 0.22988680676818, 0.044329682555086
+   bond.G: x_k = 1/R^_k = 0.12334134137182, 0.30601529720446, 0.6363335913532, 2.6067405672918
+
+| nucleus | pieces | A(atom) - Sum A(pieces) | splay Sum tau Delta | layer k=1 splay | bond part Sum[M(Y)-M(bond.Y)] | B = bond - splay | B (MeV, Q_beta) | B (MeV, E_0 4.2275) | AME |
+|---|---|---|---|---|---|---|---|---|---|
+| 2H | p+bond.n | 0.0 | -1.75527162616 | -0.709632608764 | 0.441548860721 | 2.19682048688 | 1.7186461 | 9.2870586 | 2.224566 |
+| 3H | p+bond.n+bond.n | 0.0 | -2.84311116363 | -1.14973603722 | 0.883097721442 | 3.72620888507 | 2.9151377 | 15.752548 | 8.481798 |
+| 3He | p+bond.p+bond.n | 0.0 | -3.0699938635 | -1.18619996535 | 1.04399481536 | 4.11398867886 | 3.2185108 | 17.391887 | 7.718043 |
+| 4He | p+bond.p+bond.n+bond.n | 0.0 | -3.98008232977 | -1.53487645721 | 1.48554367608 | 5.46562600585 | 4.2759418 | 23.105934 | 28.295673 |
+
+chart-free ratios B/B(2H) (lead with these):
+  3H/2H: splay-binding 1.696   AME 3.813
+  3He/2H: splay-binding 1.873   AME 3.469
+  4He/2H: splay-binding 2.488   AME 12.72
+  -> 4He/2H fails the registered factor-2 test; the splay grows ~linearly in the piece count (no saturation).
+
+splay vs -h ln p_S (F10j(a) unframed, #10540 @ c63da54e5; p at 6 digits, so ratios to 4):
+   2H: -h ln p_S = 0.51991, 0.42827, 0.34312, 0.10883
+       splay(K=4)/(h ln p_S) in [3.376, 16.13];  splay(k=1)/(h ln p_S) in [1.365, 6.52]
+   3H: -h ln p_S = 0.77862, 0.28661, 0.31271, 0.30364, 0.27848
+       splay(K=4)/(h ln p_S) in [3.651, 10.21];  splay(k=1)/(h ln p_S) in [1.477, 4.129]
+  3He: -h ln p_S = 0.7468, 0.28958, 0.30761, 0.29974, 0.28683
+       splay(K=4)/(h ln p_S) in [4.111, 10.7];  splay(k=1)/(h ln p_S) in [1.588, 4.136]
+  4He: -h ln p_S = 0.86242, 0.5367, 0.38112, 0.27062, 0.33075, 0.38222, 0.47064
+       splay(K=4)/(h ln p_S) in [4.615, 14.71];  splay(k=1)/(h ln p_S) in [1.78, 5.672]
+splay vs projector binding (F10j(b) unframed, lowest-spin blocks):
+  2H: B_proj = 0.4701341601   -splay(K=4)/B_proj = 3.7336   -splay(k=1)/B_proj = 1.5094
+  3H: B_proj = 1.155293568   -splay(K=4)/B_proj = 2.4609   -splay(k=1)/B_proj = 0.99519
+  3He: B_proj = 1.075044117   -splay(K=4)/B_proj = 2.8557   -splay(k=1)/B_proj = 1.1034
+  4He: B_proj = 0.9677826794   -splay(K=4)/B_proj = 4.1126   -splay(k=1)/B_proj = 1.586
+  -> no channel coincides (no ratio = 1 at K = 4) and no ratio is constant across nuclei:
+     the splay defect and -h ln p_lambda DIFFER (unchanged by the unframing correction).
+
+S2 identity f(ab) - f(a) - f(b) = h ln[E(ab)/(E(a)E(b))]: max dev 3.87e-66

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weyl1923",
+  "type": "article-journal",
+  "title": "Repartición de corriente en una red conductora",
+  "author": [
+    {
+      "family": "Weyl",
+      "given": "Hermann"
+    }
+  ],
+  "container-title": "Revista Matemática Hispano-Americana",
+  "volume": "5",
+  "page": "153-164",
+  "issued": {
+    "date-parts": [
+      [
+        1923
+      ]
+    ]
+  },
+  "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+}

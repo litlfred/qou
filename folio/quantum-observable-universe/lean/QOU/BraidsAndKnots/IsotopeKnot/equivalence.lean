@@ -1,77 +1,65 @@
-import Mathlib.Data.Nat.Basic
+import QOU.Confinement.AtomKnot
+import QOU.BraidsAndKnots.IsotopeKnot
 
 /-!
-# QOU.BraidKnot.IsotopeKnot.equivalence
+# QOU.BraidsAndKnots.IsotopeKnot.equivalence — the isotope relation is an equivalence
 
-**Placeholder canonical** for content block at
-[`quantum-observable-universe/braids-and-knots/isotope-knot-equivalence.ts`](quantum-observable-universe/braids-and-knots/isotope-knot-equivalence.ts).
+Content block: `prop:isotope-knot-equivalence`
+(`knots-particles-confinement/isotope-knot-equivalence.md`), on the atom-knots
+`QOU.BraidKnot.AtomKnot` of `def:atom-knot`.
 
-The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.BraidKnot.IsotopeKnot.equivalence` resolves to a real declaration in the `qou`
-Lake package.
+Two atom-knots are isotopes (`def:isotope-knot`) when they have the same proton
+count `Z` and the same proton-quark block. That is the relation "`f K₁ = f K₂`"
+for the feature map `f K = (K.Z, K.protonBlock)`, so it is the isotope
+equivalence `IsoEquiv` of the carrier `QOU.BraidKnot.IsotopeKnot` with invariant
+`f` (`isIsotope_iff_isoEquiv`), and `QOU.BraidKnot.IsotopeKnot.isoEquiv_equivalence`
+makes it an equivalence. At fixed `Z` the relation is agreement of the
+proton-quark blocks alone, again an equivalence (`equivalence_fixedZ`).
+
+LaTeX: `\label{prop:isotope-knot-equivalence}`
 -/
 
-namespace QOU.BraidKnot.IsotopeKnot
+namespace QOU.BraidsAndKnots.IsotopeKnot
 
+open QOU.BraidKnot
 
-/-- Abstract context for the `equivalence` claim — manuscript-themed
-    typed fields below; the three equivalence-relation laws are
-    captured as reflexivity / symmetry / transitivity sub-claims on
-    the atom-knot type at fixed `Z`. -/
-class EquivalenceContext where
-  /-- Proton number `Z`. -/
-  Z : ℕ
-  /-- Neutron number `N`. -/
-  N : ℕ
-  /-- The atom-knot type at fixed `Z`. -/
-  AtomKnot : Type
-  /-- The isotope relation `∼` on atom-knots at fixed `Z`. -/
-  isotope : AtomKnot → AtomKnot → Prop
-  /-- Manuscript sub-claim (reflexivity): `K ∼ K` for every atom-knot. -/
-  claim_reflexivity : ∀ K : AtomKnot, isotope K K
-  /-- Manuscript sub-claim (symmetry): `K₁ ∼ K₂ → K₂ ∼ K₁`. -/
-  claim_symmetry : ∀ K₁ K₂ : AtomKnot, isotope K₁ K₂ → isotope K₂ K₁
-  /-- Manuscript sub-claim (transitivity):
-      `K₁ ∼ K₂ → K₂ ∼ K₃ → K₁ ∼ K₃`. -/
-  claim_transitivity :
-    ∀ K₁ K₂ K₃ : AtomKnot,
-      isotope K₁ K₂ → isotope K₂ K₃ → isotope K₁ K₃
+/-- The isotope relation on atom-knots: same proton count and same
+proton-quark block (`def:isotope-knot`). -/
+def isIsotope (K₁ K₂ : AtomKnot) : Prop :=
+  K₁.Z = K₂.Z ∧ K₁.protonBlock = K₂.protonBlock
 
-/-- **Manuscript statement** (full body):
+/-- The proton-block invariant `K ↦ (Z, w_{q^Z})` as an isotope carrier. -/
+def protonInvariant : QOU.BraidKnot.IsotopeKnot AtomKnot (ℕ × List ℕ) :=
+  ⟨fun K => (K.Z, K.protonBlock)⟩
 
-**Proposition.**
-*The [isotope](#def:isotope-knot) relation is an equivalence on
-$\{\text{atom-knots with fixed } Z\}$.*
+/-- Being isotopes is equality of the proton-block invariant. -/
+theorem isIsotope_iff_isoEquiv (K₁ K₂ : AtomKnot) :
+    isIsotope K₁ K₂ ↔ protonInvariant.IsoEquiv K₁ K₂ := by
+  simp [isIsotope, protonInvariant, QOU.BraidKnot.IsotopeKnot.IsoEquiv, Prod.ext_iff]
 
-*Proof.*
+/-- At fixed `Z`, two atom-knots of that proton count are isotopes exactly when their
+proton-quark blocks agree. -/
+theorem isIsotope_iff_of_Z {Z : ℕ} (K₁ K₂ : {K : AtomKnot // K.Z = Z}) :
+    isIsotope K₁.1 K₂.1 ↔ K₁.1.protonBlock = K₂.1.protonBlock := by
+  simp [isIsotope, K₁.2, K₂.2]
 
-- ***Reflexivity:*** *$K \sim K$ trivially since $w_{q^Z}^{(1)} =
-  w_{q^Z}^{(2)} = w_{q^Z}$ for $K_1 = K_2$.*
+/-- **The isotope relation is an equivalence relation** (the statement of
+`prop:isotope-knot-equivalence`): on all atom-knots, and, for each `Z`, on the
+atom-knots of proton count `Z`, where it is agreement of the proton-quark blocks. -/
+theorem equivalence :
+    Equivalence isIsotope ∧
+      ∀ Z : ℕ, Equivalence (fun K₁ K₂ : {K : AtomKnot // K.Z = Z} =>
+        K₁.1.protonBlock = K₂.1.protonBlock) := by
+  have hiso : Equivalence isIsotope := by
+    have e := protonInvariant.isoEquiv_equivalence
+    exact ⟨fun K => (isIsotope_iff_isoEquiv K K).2 (e.refl K),
+      fun h => (isIsotope_iff_isoEquiv _ _).2 (e.symm ((isIsotope_iff_isoEquiv _ _).1 h)),
+      fun h₁ h₂ => (isIsotope_iff_isoEquiv _ _).2
+        (e.trans ((isIsotope_iff_isoEquiv _ _).1 h₁) ((isIsotope_iff_isoEquiv _ _).1 h₂))⟩
+  refine ⟨hiso, fun Z => ⟨fun K => ?_, fun {K₁ K₂} h => ?_, fun {K₁ K₂ K₃} h₁ h₂ => ?_⟩⟩
+  · exact (isIsotope_iff_of_Z K K).1 (hiso.refl K.1)
+  · exact (isIsotope_iff_of_Z K₂ K₁).1 (hiso.symm ((isIsotope_iff_of_Z K₁ K₂).2 h))
+  · exact (isIsotope_iff_of_Z K₁ K₃).1
+      (hiso.trans ((isIsotope_iff_of_Z K₁ K₂).2 h₁) ((isIsotope_iff_of_Z K₂ K₃).2 h₂))
 
-- ***Symmetry:*** *$K_1 \sim K_2$ iff $w_{q^Z}^{(1)} =
-  w_{q^Z}^{(2)}$, which is symmetric in $K_1, K_2$.*
-
-- ***Transitivity:*** *If $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$ and
-  $w_{q^Z}^{(2)} = w_{q^Z}^{(3)}$, then $w_{q^Z}^{(1)} =
-  w_{q^Z}^{(3)}$ by transitivity of equality in $S_{n(K)}$.*
-
-*The equivalence classes at fixed $Z$ are parametrised by the
-neutron-quark block $w_{\bar q^N}$ and inter-nucleon connector
-$w_{\mathrm{inter}}$, giving the standard isotope chart for
-element $Z$ (e.g. $Z = 6$: ${}^{12}\mathrm{C}, {}^{13}\mathrm{C},
-{}^{14}\mathrm{C}, \ldots$).  $\square$*
-
-**Quotient structure.**
-*The quotient $\{\text{atom-knots}\}/{\sim}$ at fixed $Z$ is the
-**element class** for $Z$.  This recovers the chemical element
-concept categorically — element = isotope class.*
-
-    The Lean encoding below splits the manuscript claim into named
-    sub-claim fields; concretisation requires per-block manuscript
-    translation. -/
--- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/isotope-knot-equivalence.ts
-theorem equivalence [ctx : EquivalenceContext] :
-    Equivalence ctx.isotope :=
-  ⟨ctx.claim_reflexivity, fun h => ctx.claim_symmetry _ _ h, fun h1 h2 => ctx.claim_transitivity _ _ _ h1 h2⟩
-
-end QOU.BraidKnot.IsotopeKnot
+end QOU.BraidsAndKnots.IsotopeKnot

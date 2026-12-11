@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "905c3ba0254c",
+          "ts": "2a9b7e7e771e",
+          "lean": "0acf81f39531",
+          "lean_statement": "108ee84b0ca5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:08.606Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Class B: lean.ref = MathlibExt.Electrical.KronTower.effRes_tower (RefinementTower.lean:116) proves only item 1: '∀ n, (T.net n).effRes (X.ι n a) (X.ι n b) = (T.net 0).effRes a b' (sorry-free, matches item 1 hypotheses via KronTower.Exact). The .md asserts four items; items 2 (series/stellar towers exist), 3 (free/wired monotonicity, R^W_n <= R^F_m, Dedekind cuts, sup<=inf) and 4 (Royden decomposition, Dirichlet principle) are not in the referenced declaration (only named in authorNotes: StellarTower/Exhaustion/RealLimits/Harmonic). Narrative proof is explanatory and covers all four. Fix: add a bundling theorem conjoining effRes_tower, Level.towerExact/TriLevel.towerExact, RF_antitone/RW_monotone/RW_le_RF_all/cut inclusion/wiredLimit_le_freeLimit_real, royden_split/royden_unique/royden_orthogonal/dirichlet_principle/solutions_affine and repoint lean.ref; or narrow .md to item 1."
+      },
+      {
+        "field_hash": {
+          "md": "905c3ba0254c",
+          "ts": "40f685745943",
+          "lean": "148db44887be",
+          "lean_statement": "0559c02fdccb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.076Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "kron-tower-resistance.lean:32-79 kron_tower_resistance_full states items 1-4 with the .md hypotheses: item 1 via KronTower.Exact (liouville, conn of net (n+1), equiv e onto S n with exact Kron conductances = 'isomorphic to the Kron reduction'), effRes_tower; item 2 Level (conn, loop=0) and TriLevel (distinct, SidesPos, conn, loop) give Nonempty L.tower.Exact plus share_le_half 'at most half'; item 3 Antitone RF, Monotone RW, RW n <= RF m, IsCut wired/free, wired subset free, iSup RW <= iInf RF in R; item 4 royden_split/unique/orthogonal, dirichlet_principle, solutions_affine, harmonic_eq_of_boundary. lean-verify sorry-free. Narrative proof explains each item (Kron item 3 + induction; half-share; embeddings/collapse via item 6; cross-term vanishing)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

@@ -1,0 +1,1 @@
+**:defterm[Vector space]{#vector-space}.** A vector space over a field $K$ is an abelian group $V$ with a scalar multiplication $K \times V \to V$ that is associative, unital and distributive (that is, a module over the field $K$).

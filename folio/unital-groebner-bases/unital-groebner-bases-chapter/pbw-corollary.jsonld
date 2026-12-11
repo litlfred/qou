@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/cor-pbw",
@@ -27,6 +26,7 @@
     "lie-algebra",
     "groebner-basis"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.cor_3_2_2_pbw",
   "text": "pbw-corollary.md",
   "meta": {
     "paperNumber": "9",

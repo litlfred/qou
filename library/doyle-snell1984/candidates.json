@@ -1,0 +1,52 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "doyle-snell1984",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "1bb83ea976f49c2db0ae08e9e8909a49ec8bdf6477f42ac30dfa5091353df677",
+  "file": "0001057v1.pdf"
+ },
+ "provenance": {
+  "title": "Random Walks and Electric Networks",
+  "authors": "Peter G. Doyle, J. Laurie Snell",
+  "arxiv": "math/0001057v1",
+  "doi": "10.5948/UPO9781614440222"
+ },
+ "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.4",
+   "name": "Rayleigh's Monotonicity Law and Series/Parallel Effective Resistance",
+   "statement": "Increasing any branch resistance R_xy cannot decrease the effective resistance R_eff between source and sink; resistors in series add (R = sum_e r_e) and conductances in parallel add (C_eff = sum_gamma R_gamma^{-1}).",
+   "section_file": null,
+   "section_title": "Rayleigh's Monotonicity Law and Series/Parallel Effective Resistance",
+   "pages": "49-53",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Derived from Thomson's Principle (Dirichlet energy minimization over unit flows): raising edge resistances raises the quadratic energy sum_e i_e^2 r_e pointwise for every unit flow i.",
+   "formalization_candidate": true,
+   "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/doyle-snell1984.png.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-cited-01",
+   "block_iri": "library/doyle-snell1984/blocks/thm-cited-01",
+   "claim_id": "doyle-snell1984#theorem:1.4",
+   "lean_status": "formalized",
+   "lean_decls": [
+    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+   ],
+   "needs_lean_proof": false
+  }
+ ]
+}

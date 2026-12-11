@@ -1,0 +1,23 @@
+=== q = 1
+  parent_weights(ab,bc,ca) : ['1.0', '1.0', '1.0']
+  q-barycentre : {'area_fractions(ab,bc,ca)': ['0.333333333333333', '0.333333333333333', '0.333333333333333'], 'P1_kron_residual': '4.6673e-61', 'P2_area_split_residual': '2.4892e-60', 'P4_old_side_child_weights': ['-1.0', '-1.0', '-1.0'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333333333333333', '0.333333333333333', '0.333333333333333']}
+  centroid : {'area_fractions(ab,bc,ca)': ['0.333333333333333', '0.333333333333333', '0.333333333333333'], 'P1_kron_residual': '4.6673e-61', 'P2_area_split_residual': '2.4892e-60', 'P4_old_side_child_weights': ['-1.0', '-1.0', '-1.0'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333333333333333', '0.333333333333333', '0.333333333333333']}
+  circumcentre : {'area_fractions(ab,bc,ca)': ['0.333333333333333', '0.333333333333333', '0.333333333333333'], 'P1_kron_residual': '6.223e-61', 'P2_area_split_residual': '6.223e-60', 'P4_old_side_child_weights': ['-1.0', '-1.0', '-1.0'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333333333333333', '0.333333333333333', '0.333333333333333']}
+  P5_circumcentre_formula_residual : 3.1115e-61
+=== q = 1.1
+  parent_weights(ab,bc,ca) : ['1.0', '1.1', '0.909090909090909']
+  q-barycentre : {'area_fractions(ab,bc,ca)': ['0.332326283987915', '0.302114803625378', '0.365558912386707'], 'P1_kron_residual': '3.1115e-61', 'P2_area_split_residual': '4.9784e-60', 'P4_old_side_child_weights': ['-1.0', '-1.1', '-0.909090909091'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333081570996979', '0.325528700906344', '0.341389728096677']}
+  centroid : {'area_fractions(ab,bc,ca)': ['0.333333333333333', '0.333333333333333', '0.333333333333333'], 'P1_kron_residual': '1.5558e-61', 'P2_area_split_residual': '1.2446e-60', 'P4_old_side_child_weights': ['-1.00606060606', '-0.906060606061', '-1.09696969697'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333081570996979', '0.325528700906344', '0.341389728096677']}
+  circumcentre : {'area_fractions(ab,bc,ca)': ['0.333836858006042', '0.348942598187311', '0.317220543806647'], 'P1_kron_residual': '3.1115e-61', 'P2_area_split_residual': '2.4892e-60', 'P4_old_side_child_weights': ['-1.00454545455', '-0.817768595041', '-1.20045454545'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.333081570996979', '0.325528700906344', '0.341389728096677']}
+  P5_circumcentre_formula_residual : 3.1115e-61
+=== q = 2
+  parent_weights(ab,bc,ca) : ['1.0', '2.0', '0.5']
+  q-barycentre : {'area_fractions(ab,bc,ca)': ['0.285714285714286', '0.142857142857143', '0.571428571428571'], 'P1_kron_residual': '6.223e-61', 'P2_area_split_residual': '9.9568e-60', 'P4_old_side_child_weights': ['-1.0', '-2.0', '-0.5'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.321428571428571', '0.285714285714286', '0.392857142857143']}
+  centroid : {'area_fractions(ab,bc,ca)': ['0.333333333333333', '0.333333333333333', '0.333333333333333'], 'P1_kron_residual': '4.6673e-61', 'P2_area_split_residual': '9.9568e-60', 'P4_old_side_child_weights': ['-1.33333333333', '-0.333333333333', '-1.83333333333'], 'P4_num_negative': 3, 'P6_kennelly_dir_avg_fractions': ['0.321428571428571', '0.285714285714286', '0.392857142857143']}
+  circumcentre : {'area_fractions(ab,bc,ca)': ['0.357142857142857', '0.428571428571429', '0.214285714285714'], 'P1_kron_residual': '3.1115e-61', 'P2_area_split_residual': '4.9784e-60', 'P4_old_side_child_weights': ['-1.25', '0.125', '-3.25'], 'P4_num_negative': 2, 'P6_kennelly_dir_avg_fractions': ['0.321428571428571', '0.285714285714286', '0.392857142857143']}
+  P5_circumcentre_formula_residual : 3.1115e-61
+=== P3 Kennelly star, exact child energy fractions (ab,bc,ca)
+  (1, 0, 0) [q*(q**2 + 2*q + 2)/(2*(q + 1)*(q**2 + q + 1)), 1/(2*(q**2 + q + 1)), (q**3 + 2*q**2 + q + 1)/(2*(q + 1)*(q**2 + q + 1))]
+  (0, 1, 0) [(2*q**2 + 2*q + 1)/(2*(q + 1)*(q**2 + q + 1)), (q**3 + q**2 + 2*q + 1)/(2*(q + 1)*(q**2 + q + 1)), q**2/(2*(q**2 + q + 1))]
+  (0, 0, 1) [q/(2*(q**2 + q + 1)), (q**4 + q**3 + 2*q**2 + 1)/(2*(q**2 + 1)*(q**2 + q + 1)), (q**4 + 2*q**2 + q + 1)/(2*(q**2 + 1)*(q**2 + q + 1))]
+q-barycentre weights (a,b,c): [1/(q*(q + 1.0) + 1), q**2/(q*(q + 1.0) + 1), 1.0*q/(q*(q + 1.0) + 1)]

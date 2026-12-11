@@ -10,9 +10,9 @@ $$
   S(K) \;=\; \sum_\lambda y_\lambda \dim_\lambda |\Delta\theta_\lambda(K)|,
 $$
 
-where $y_\lambda$ are the canonical Wenzl weights ([Markov trace](#def:markov-trace)). 
+where $y_\lambda$ are the canonical Wenzl weights of the Markov trace.
 
-The **Lever 3 normalisation** asserts that the binding energy $B(K)$ is proportional to this accumulated phase:
+The **Lever 3 normalisation** conjectures that the binding energy $B(K)$ is proportional to this accumulated phase:
 
 $$
   B(K) \;=\; \rho \cdot S(K),
@@ -22,20 +22,18 @@ for a universal normalisation scale $\rho$ (energy per radian).
 
 ### The $\rho$-free mirror prediction (Lever 3)
 
-The absolute scale $\rho$ requires a complete determination of $\Delta_\lambda$. However, the **ratio** of binding energies for the $A=3$ mirror pair ($^3\mathrm{H}$ and $^3\mathrm{He}$) is structurally independent of $\rho$:
+The absolute scale $\rho$ requires a determination of $\Delta_\lambda$. However, under linear proportionality $B(K) = \rho \cdot S(K)$, the **ratio** of binding energies for the $A=3$ mirror pair ($^3\mathrm{H}$ and $^3\mathrm{He}$) is independent of $\rho$:
 
 $$
   \frac{B(^3\mathrm{H})}{B(^3\mathrm{He})} \;=\; \frac{\rho \cdot S(^3\mathrm{H})}{\rho \cdot S(^3\mathrm{He})} \;=\; \frac{S(^3\mathrm{H})}{S(^3\mathrm{He})}.
 $$
 
 Evaluated on the aether with no free parameters and no fits, this $\rho$-free geometric ratio yields:
-- Predicted: $1.1173$
-- Experimental (AME): $1.0990$
+- Model value: $1.1173$
+- Experimental comparison (AME \cite{ame2020}): $1.0990$
 
-This constitutes a **1.67% genuine prediction** of the mirror asymmetry directly from the $q$-Reeb phase shifts, formally establishing that the rotation channels capture the structural origin of the $A=3$ binding split. 
+This gives a $1.67\%$ deviation on the $A=3$ mirror binding ratio from the $q$-Reeb phase shifts alone.
 
-### The absolute scale derivation
+### The absolute scale
 
-Deriving the absolute scale $\rho \approx 18.5$ MeV/rad, or equivalently the per-block coefficient $\rho_\lambda$, remains the central underdetermined problem of the $\Delta_\lambda$ determination. Crucially, **there are no empirical fits**; the absolute scale must be derived fundamentally from the aether.
-
-Isolating the symmetric strong (cosh) channel by removing the antisymmetric inter-nucleon (sinh) term pulls the Deuteron's phase sum up toward this $A=3$ universal scale, identifying the sinh channel as the carrier of the doubly-magic/anomaly deviations. A unified derivation of $\rho$ from the aether remains an open foundational gate.
+The absolute scale $\rho \approx 18.5$ MeV/rad, or equivalently the per-block coefficient $\rho_\lambda$, is governed by the $\Delta_\lambda$ profile without empirical fits. Isolating the symmetric (cosh) channel by removing the antisymmetric inter-nucleon (sinh) term shifts the deuteron phase sum toward the $A=3$ scale, placing the anomaly deviations in the sinh channel.

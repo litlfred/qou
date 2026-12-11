@@ -53,6 +53,9 @@ topological; volumes are computed, not tuned); nothing wired; L2 unchanged.
 -- Ref: [manuscript] docs/audits/2026-07-24-borromean-index-bridge-invariant.md
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import hashlib
 import importlib.util
@@ -156,7 +159,7 @@ def main() -> int:
     print(f"\nProper route — state-integral saddle (Bloch–Wigner dilog at the shapes):")
     print(f"  4₁ : 2·D(e^{{iπ/3}}) = {VOL_41:.8f}   (Vol(4₁)=2.02988321, CS=0 amphichiral)")
     print(f"  𝓑₃ : 8·D(i)         = {VOL_BOR:.8f}   (8G = Vol(𝓑₃); matches Jones #4208 + NZ #4253)")
-    ok = abs(VOL_41 - 2.0298832) < 1e-6 and abs(VOL_BOR - 7.3277247) < 1e-6
+    ok = abs(VOL_41 - _NI.VOL_4_1_7DP) < 1e-6 and abs(VOL_BOR - _NI.VOL_BORROMEAN_7DP) < 1e-6
     print(f"\nVERDICT: {'CONFIRMED' if ok else 'CHECK'} — the two index-series routes fail; the "
           f"state-integral saddle (classical dilog at the symmetry-fixed shapes) gives Vol "
           f"exactly on both sides. Arrow (A)'s volume piece goes through the saddle, not the "
@@ -190,7 +193,7 @@ def main() -> int:
             "route1_naive_q1": "FAILS: I^tot sign-indefinite near q=1 (tail-dominated)",
             "route2_circle_method": f"FAILS: coeffs peak+decay, no exp(V/(1-q)) singularity; fit V={V_circle:.1f}",
             "saddle_vol_4_1": VOL_41, "saddle_vol_borromean": VOL_BOR,
-            "vol_4_1_exact": 2.0298832128, "vol_borromean_8G": 7.3277247534,
+            "vol_4_1_exact": _NI.VOL_4_1_10DP, "vol_borromean_8G": _NI.VOL_BORROMEAN_10DP,
             "verdict_saddle_gives_vol": bool(ok),
             "note": "state-integral saddle = Borel sum critical value = Bloch-Wigner D(shape); "
                     "amphichiral 4_1 CS=0 -> real saddle. Shared (Vol, torsion=64 #4253) anchor "

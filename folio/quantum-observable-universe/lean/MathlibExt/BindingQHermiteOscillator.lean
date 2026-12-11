@@ -32,7 +32,7 @@ Standard reference recurrence (Rogers–Szegő):
 Ground ring: a generic field (the family is **fibre-level / q-formal**, §7c — no archimedean
 evaluation). The recurrence is the conjectural/definitional input; the consequences are derived. -/
 
-namespace QOU.Mass.BindingQHermiteOscillator
+namespace BindingQHermiteOscillator
 
 variable {K : Type*} [Field K]
 
@@ -95,4 +95,4 @@ theorem rogers_szego_even_at_neg_one (H : ℕ → K) (q : K)
       rogers_szego_t_neg_one_two_step H q (2 * j), ih, Finset.prod_range_succ]
     ring
 
-end QOU.Mass.BindingQHermiteOscillator
+end BindingQHermiteOscillator

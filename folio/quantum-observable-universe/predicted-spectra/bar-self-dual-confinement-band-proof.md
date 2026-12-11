@@ -1,29 +1,5 @@
-The fixed point of $\iota$ on $\mathbb{R}_{>0}$ is $q = 1$, lying in $\mathcal{B}$. For $a > 0$, the interval $(a, 1/a)$ is $\iota$-invariant if and only if $a < 1$. Among intervals $(a, 1/a)$ contained in $\mathbb{R}_{>0} \setminus \{1/\varphi^2, \varphi^2\}$, the maximal one is $(1/\varphi^2, \varphi^2)$. Any larger choice $(a, 1/a)$ with $a < 1/\varphi^2$ contains the node $1/\varphi^2$. Hence $\mathcal{B}$ is maximal.
+An interval mapped to itself by $q \mapsto q^{-1}$ must be centred on the fixed point $q = 1$ in the multiplicative sense, so it has the form $(a, 1/a)$. Growing such an interval moves both endpoints outward together, and it stops as soon as either endpoint reaches a golden node. Because the two nodes are themselves exchanged by the involution, they are reached at the same moment.
 
-The interval $\mathcal{B} = (1/\varphi^2, \varphi^2)$ unifies three disjoint phase regimes into a single bar-symmetric structure:
+**Invariant intervals.** The involution $\iota(q) = q^{-1}$ reverses order on $\mathbb{R}_{>0}$ and maps an open interval $(a, b)$ onto $(1/b, 1/a)$. The interval is invariant exactly when $(1/b, 1/a) = (a, b)$, that is, when $b = 1/a$. It is non-empty exactly when $a < 1$, and then it contains the unique fixed point $q = 1$.
 
-| Side | $q$ regime | Sub-band | Phase | Order parameter |
-|------|------------|----------|-------|-----------------|
-| sub-classical | $q < 1/\varphi^2$ | below $\mathcal{B}$ | low-density deconfined (QGP) | $\Delta(\mathcal{E}_q) > 0$ |
-| classical band | $q \in \mathcal{B}$ | inside $\mathcal{B}$ | confined hadronic | $\Delta(\mathcal{E}_q) < 0$ |
-| super-classical | $q > \varphi^2$ | above $\mathcal{B}$ | high-density deconfined (CFL/strangelet limit) | $\Delta(\mathcal{E}_{1/q}) > 0$ |
-
-Both deconfined regimes are governed by the same algebraic threshold $s^2 - s - 1 = 0$, applied directly on the super-classical side and via $\iota$ on the sub-classical side.
-
-The observed universe sits at $q_0 \approx 1.1100 \in \mathcal{B}$, with margins
-
-$$
-  d_-(q_0)  :=  q_0 - 1/\varphi^2 \approx 0.728,
-  \qquad
-  d_+(q_0)  :=  \varphi^2 - q_0 \approx 1.508.
-$$
-
-The bar-image $\iota(q_0) = 1/q_0 \approx 0.901$ also lies in $\mathcal{B}$, with margins
-
-$$
-  d_-\bigl(\iota(q_0)\bigr) \approx 0.519,
-  \qquad
-  d_+\bigl(\iota(q_0)\bigr) \approx 1.717.
-$$
-
-The pair $(q_0, \iota(q_0))$ defines a bar-orbit in $\mathcal{B}$. Confinement statements holding at $q_0$ automatically hold at $\iota(q_0)$. Any phase-boundary argument is stated once for $\mathcal{B}$ and applied to both endpoints by bar symmetry. $\square$
+**Maximality.** The golden nodes $1/\varphi^2$ and $\varphi^2$ are exchanged by $\iota$. An invariant interval $(a, 1/a)$ avoids both nodes when $a \geq 1/\varphi^2$, since then $1/a \leq \varphi^2$ as well. If $a < 1/\varphi^2$, the interval contains $1/\varphi^2$, and with it $\varphi^2$. So the invariant intervals avoiding the nodes are those with $1/\varphi^2 \leq a < 1$, and the largest of them is $\mathcal{B} = (1/\varphi^2, \varphi^2)$. $\square$

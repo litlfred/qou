@@ -64,7 +64,8 @@ this should be replaced by the Mathlib pair.
 -- classical, and `d^{c(σ)}` is its standard form.
 -/
 
-namespace QOU.MassTheory
+namespace TensorTraceCharacter
+open _root_.OrbitCount _root_.OrbitQuotientCount _root_.AtomWordShadow
 
 open Equiv Equiv.Perm Finset
 
@@ -145,4 +146,4 @@ theorem trace_permMatrixOf_two (σ : Perm α) (R : Type*) [AddCommMonoidWithOne 
   rw [trace_permMatrixOf_indexPerm]
   simp
 
-end QOU.MassTheory
+end TensorTraceCharacter

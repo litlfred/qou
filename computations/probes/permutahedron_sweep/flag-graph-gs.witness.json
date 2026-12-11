@@ -1,0 +1,43 @@
+{
+  "schema": "qou-witness/v1",
+  "computation": "flag-graph-gs-normal-form",
+  "arithmetic": "exact integer",
+  "seed": 1,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer check at integer q (a prime power); not the physical q0",
+  "all_pass": true,
+  "rows": [
+    {
+      "q": 2,
+      "n": 3,
+      "flags": 21,
+      "relations_hold": true,
+      "words_agree": 30,
+      "words": 30
+    },
+    {
+      "q": 3,
+      "n": 3,
+      "flags": 52,
+      "relations_hold": true,
+      "words_agree": 30,
+      "words": 30
+    },
+    {
+      "q": 2,
+      "n": 4,
+      "flags": 315,
+      "relations_hold": true,
+      "words_agree": 30,
+      "words": 30
+    },
+    {
+      "q": 5,
+      "n": 3,
+      "flags": 186,
+      "relations_hold": true,
+      "words_agree": 30,
+      "words": 30
+    }
+  ]
+}

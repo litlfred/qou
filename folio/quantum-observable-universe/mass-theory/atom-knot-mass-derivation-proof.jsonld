@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-atom-knot-mass-derivation-proof-sketch",
@@ -25,7 +24,8 @@
     "references/kashaev1997",
     "references/mostow1968",
     "references/murakami-murakami2001",
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/ame2020"
   ],
   "text": "atom-knot-mass-derivation-proof.md",
   "leanSource": "atom-knot-mass-derivation-proof.lean",

@@ -1,0 +1,1 @@
+**:defterm[Group action]{#group-action}.** A group action of a group (or monoid) $G$ on a set $X$ is a map $G \times X \to X$, $(g, x) \mapsto g \cdot x$, with $1 \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$.

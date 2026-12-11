@@ -1,3 +1,3 @@
-Two hadrons sharing a crossing partition, localisation point $p$, and :refterm[Hecke normal form]{#hecke-normal-form} coincide up to braid isotopy.
+Two hadrons whose linking braids have the same :refterm[Hecke normal form]{#hecke-normal-form} define the same element of $H_n(R, q)$; in particular every linear functional on $H_n(R, q)$, such as the Markov trace, takes equal values on them. Isotopic linking braids have the same Hecke class.
 
-The Hecke normal form furnishes a canonical representative. Thus, uniqueness denotes uniqueness of the Hecke class in the algebra $H_n(R, q)$.
+The normal form enters only as a representative: the word $\mathrm{nf}(x)$ evaluates back to $x$. The statement therefore holds for any choice of representative words, and what it determines is the Hecke class of the linking, not the hadron itself: it does not identify the two hadrons as composites (their constituents, localisation points and linking words may differ), and it does not conclude that their linking braids are isotopic.

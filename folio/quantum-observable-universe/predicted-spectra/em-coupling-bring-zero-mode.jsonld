@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
@@ -25,7 +24,8 @@
     "references/bloch2000",
     "references/riera-rodriguez-1992",
     "references/beardon1983",
-    "references/ratcliffe"
+    "references/ratcliffe",
+    "references/codata2022"
   ],
   "tags": [
     "alpha-em",

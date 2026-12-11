@@ -14,7 +14,7 @@ This command builds the PDF locally to save GitHub CI minutes. It generates the 
 ## Behavior
 1. Run the `build.ts` script to generate `main.tex` and the chapters:
    ```bash
-   bun run --preload scripts/preload-registry.ts ../folio-assistant/content/pipeline/build.ts \
+   bun run --preload scripts/preload-registry.ts cat-harness-tools/pipeline/build.ts \
      folio/quantum-observable-universe/quantum-observable-universe.ts \
      --out-dir chapters/ \
      --generate-main \
@@ -28,7 +28,7 @@ This command builds the PDF locally to save GitHub CI minutes. It generates the 
 3. Split the generated `main.pdf` into individual per-chapter PDFs:
    ```bash
    mkdir -p chapters-pdf/
-   python3 ../folio-assistant/scripts/split-pdf-by-chapter.py \
+   python3 cat-harness-tools/scripts/split-pdf-by-chapter.py \
      --input main.pdf \
      --output-dir chapters-pdf/
    ```

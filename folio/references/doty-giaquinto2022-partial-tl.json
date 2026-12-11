@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "doty-giaquinto2022-partial-tl",
+  "type": "article",
+  "title": "The partial Temperley-Lieb algebra and its representations",
+  "author": [
+    {
+      "family": "Doty",
+      "given": "Stephen"
+    },
+    {
+      "family": "Giaquinto",
+      "given": "Anthony"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2208.04296",
+  "note": "Referenced source (text withheld, fair use): library/doty-giaquinto2022-partial-tl/. Uploaded copy: 2208.04296v1.pdf."
+}

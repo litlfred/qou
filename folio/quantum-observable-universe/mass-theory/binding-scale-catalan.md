@@ -30,7 +30,7 @@ scale at which binding enters the atomic mass formula; no argument on
 record derives $\lvert\alpha_{q_0}\rvert = m_e \cdot \mathrm{Vol}(\mathcal{B}_3)$
 from the algebraic scale $\alpha_q$.
 
-**Comparison boundary.** With $m_e$ set to its CODATA value (the
+**Comparison boundary.** With $m_e$ set to its CODATA \cite{codata2022} value (the
 CAL-1 unit), $\alpha \approx 3.7445\;\mathrm{MeV}$. This numerical
 value is where the statement meets measurement; it is not part of the
 conjecture.

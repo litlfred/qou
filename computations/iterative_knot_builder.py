@@ -166,7 +166,7 @@ def main():
     # 5 minutes in seconds
     TIMEOUT_SECONDS = 300
     
-    sequence = [
+    isotope_roster = [
         (1, 0), # p
         (1, 1), # D
         (2, 1), # 3He
@@ -185,7 +185,7 @@ def main():
     
     manager = multiprocessing.Manager()
     
-    for (Z, N) in sequence:
+    for (Z, N) in isotope_roster:
         print(f"Constructing atom Z={Z}, N={N} (A={Z+N}) [Timeout: {TIMEOUT_SECONDS}s]")
         return_dict = manager.dict()
         p = multiprocessing.Process(target=worker, args=(Z, N, return_dict))

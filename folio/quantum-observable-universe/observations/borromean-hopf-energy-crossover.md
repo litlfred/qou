@@ -23,9 +23,9 @@ $$
   3 \cdot \tfrac{1}{3}(q + q^{-1})
   = 
   q + q^{-1}
-   \approx  2.011  \text{Skein units}.
+  \quad \text{Skein units}.
 $$
-*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For any $q > 1$, $M_D \ll M_B$.*
+*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For $1 < q < q_1$, where $q_1 \approx 16.54$ is the unique root in $(1, \infty)$ of $(q^2+1)(q-1)^2 = 14.6554\,q^3$, one has $M_D < M_B$; the inequality reverses for $q > q_1$.*
 
 *2. Binding energy comparison.*
 *The binding energy per baryon number is:*
@@ -41,27 +41,7 @@ $$
   \frac{7.32772 q^2}{(q-1)^2}.
 $$
 
-*3. Evaluation at $q = q_0$.*
-*Evaluating the respective bindings at the aether parameter gives:*
-$$
-  \frac{3}{2}(q + q^{-1})
-  = 
-  \frac{3}{2}(q_0 + q_0^{-1})
-  = 
-  \frac{3}{2} \times 2.0108
-  =  3.016.
-$$
-$$
-  \frac{V_B}{\hbar_q^2}
-  = 
-  \frac{7.32772}{(0.09908)^2}
-  = 
-  \frac{7.32772}{0.0098172}
-  =  746.4.
-$$
-*At $q = q_0$, the inequality $3.016 \ll 746.4$ demonstrates that the Borromean binding vastly exceeds the Hopf-diquark binding. The Borromean phase dominates energetically by a factor of roughly $250$.*
-
-*4. Compression energy.*
+*3. Compression energy.*
 *At baryon density $\rho$, the compression energy (kinetic plus Pauli exclusion) per baryon scales as*
 $$
   \mathfrak{E}_{\mathrm{comp}}(\rho)
@@ -79,3 +59,11 @@ $$
   \frac{3}{2}(q + q^{-1}).
 $$
 *At this density, the compression energy exactly closes the gap between the Borromean and Hopf binding energies.*
+
+**Derivation within the model.** The three parts follow from formulas that the model takes as given rather than derives: the topological mass formula $\mathfrak{m} = V/\hbar_q^2$, the crossing-energy assignment $\tfrac{1}{3}(q + q^{-1})$ per Hopf pair, and the Fermi-gas form of the compression energy. 
+
+Part (1): with $\mathfrak{m} = V/\hbar_q^2$ and $V_B = 7.32772$, two Borromean baryons give $M_B = 2V_B/\hbar_q^2 = 14.6554\,q^2/(q-1)^2$. Each of the three Hopf pairs has $\mathrm{Vol}(\mathcal{L}_H) = 0$ and contributes only its crossing energy $\tfrac{1}{3}(q + q^{-1})$, so $M_D = q + q^{-1}$. The inequality $M_D < M_B$ is equivalent to $(q^2+1)(q-1)^2 < 14.6554\,q^3$. The difference $g(q) = (q^2+1)(q-1)^2 - 14.6554\,q^3$ is negative at $q = 1$ and as $q \to 1^{+}$, positive for large $q$, and $g(q)/q^2 = (q + q^{-1})(q - 2 + q^{-1}) - 14.6554\,q$ has a single sign change on $(1, \infty)$, at $q_1 \approx 16.54$.
+
+Part (2): per baryon number, the Borromean binding is the volume term $V_B/\hbar_q^2$ of one baryon, and the diquark binding is that of three Hopf links shared between two baryon-number units, $\tfrac{3}{2}(q + q^{-1})$. Both sides of the crossover inequality are continuous on $q > 1$; as $q \to 1^{+}$ the right side diverges while the left tends to $3$, and as $q \to \infty$ the left side diverges while the right tends to $V_B$. Hence the crossover set is non-empty, and it begins at the root of $\tfrac{3}{2}(q + q^{-1}) = V_B\,q^2/(q-1)^2$, approximately $q = 6.63$.
+
+Part (3): the compression energy is the Fermi-gas kinetic energy with $\hbar_q$ in place of $\hbar$. The Borromean volume $V_B$ enters the mass in its denominator, while the diquark phase carries zero volume, so its kinetic energy is independent of $V_B$. The critical density is defined by the displayed equality.

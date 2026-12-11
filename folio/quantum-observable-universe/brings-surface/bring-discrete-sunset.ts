@@ -10,6 +10,12 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-11-29",
+      body:
+        "Parts (v) and (vi): Lean, sorry-free, by `decide +kernel`: `QOU/BringsSurface/BringFosterSunsetOperator.lean` (`sunset_on_types`, `bubble_on_types`, `sunset_splits_two`, `bubble_splits_two`, `foster_edge`, `foster_sum`, `kirchhoff_index`). Exact values from the graph-theory critique of 2026-11-29. Graph facts only: this graph has first Betti number 31, so it is not a reduction graph of Bring's curve, and no Arakelov or mass statement follows.",
+    },
+    {
+      kind: "status",
       date: "2026-11-28",
       body:
         "Bean `qou-u81q`, owner card 2026-11-28 (\"Both\"). Lean, sorry-free, by `decide +kernel` on integer matrices: `QOU/BringsSurface/BringDiscreteSunset.lean`. Probe: `computations/probes/bring_discrete_sunset_probe.py`. This is the combinatorial Laplacian of the 1-skeleton of the map, not the hyperbolic Laplacian; it is a finite model of the selection rule, and its numbers are not eigenvalues of the surface.",

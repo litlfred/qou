@@ -89,7 +89,7 @@ open HadronicMass CODATAChain ArchimedeanUniverse Torsion
        instanton with `⋆_q F = F` (Proposition `categorical_self_duality`).
 
     3. **Topological mass**: a stable vortex's mass decomposes categorically
-       as `m = baseline + Σᵢ exceptional` via the descent involution
+       as `m = baseline + Σᵢ exceptional` via the descent projection
        (Theorem `topological_mass_decomposition`).  This categorical
        decomposition is **not** the canonical absolute-mass form: per the
        owner ruling (2026-06-24) the absolute nucleon mass is the
@@ -136,7 +136,10 @@ theorem lightning_path_synthesis :
           (Finset.univ.sum fun i => tmd.exceptionalContribution i))
     -- Pillar 4: the substrate parameter is derived (the former CODATA
     -- nucleon rows held by construction and were removed, PR #8897)
-    ∧ |Calculations.derived_q - MassDerivation.substrate_q| < 0.001
+    ∧ (∀ q : ℝ, q > 1 →
+        MassDerivation.experimental_mu_e_ratio =
+          KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →
+        |q - MassDerivation.substrate_q| < 0.001)
     -- Pillar 5: Descartes terminality
     ∧ (∀ (dc : ArchimedeanCondition) (tk : TannakaKreinRigidity),
         dc.eulerChar = -6 ∧ tk.iso_count = 1) :=

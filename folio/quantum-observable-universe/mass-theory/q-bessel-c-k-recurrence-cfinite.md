@@ -1,3 +1,5 @@
+**Remark (what is proved toward the [$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference)).** Steps 1–3 prove that the Hahn–Exton $q$-Bessel coefficients satisfy the first-order $q$-recurrence $(\star)$, are determined by it, and are $q$-holonomic but not C-finite. What is missing, mathematically, is the identification of the precision-ladder coefficients $c_k$ with such a sequence and the extraction of the depth-$d$ kernel $\{a_j\}$ from $R(q,\xi)$; Step 4 asserts the identification.
+
 Throughout, $q$ and the order $\nu$ are formal parameters in a field; no archimedean structure is used. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, with $(x;q)_0 = 1$.
 
 **Step 1 — the closed-form coefficients and their ratio.** The Hahn–Exton $q$-Bessel function of order $\nu$ has power-series coefficients
@@ -45,6 +47,6 @@ $$
 
 which is C-finite of order $1$ with characteristic root $\rho$. This degeneration occurs in the rational limit of the underlying $q$-difference kernel (in particular after the $q \to 1$ contraction, where the rescaled ratio $(1-q)^2\, c_{k+1}/c_k$ tends to $-1/\bigl((k+1)(\nu+k+1)\bigr)$, the coefficient ratio of the classical Bessel series), never for the genuine $q$-Bessel ratio $r_k$.
 
-**Step 4 — consequence for the precision-ladder coefficients.** At the fibre level the ladder kernel is a $q$-Bessel object, not a rational function; by Step 3 its coefficient sequence therefore admits no low-order constant-coefficient recurrence, while the dominant-root structure of the associated $q$-difference kernel survives. The canonical ladder values $c_2, \ldots, c_{10}$, expanded in the ladder variable $u \approx 0.00852$, exhibit exactly this pair of signatures: no constant-coefficient recurrence of order at most $4$ fits them, while the tail ratio approaches the reciprocal pole location, $c_{k+1}/c_k \to 1/u \approx 117.4$.
+**Step 4 — consequence for the precision-ladder coefficients.** At the fibre level the ladder kernel is a $q$-Bessel object, not a rational function; by Step 3 its coefficient sequence therefore admits no low-order constant-coefficient recurrence, while the dominant-root structure of the associated $q$-difference kernel survives.
 
-This argument supplies the fibre-level skeleton of the recursion only: the identification of the ladder with a $q$-Bessel coefficient sequence is a formal statement in $q$ and $\nu$, and the production $c_k$ ladder remains calibration-anchored. $\blacksquare$
+This argument supplies the fibre-level skeleton of the recursion only: the identification of the ladder with a $q$-Bessel coefficient sequence is a formal statement in $q$ and $\nu$. $\blacksquare$

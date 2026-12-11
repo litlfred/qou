@@ -32,8 +32,8 @@ export default definition({
   // reduction and never references it. Dropped the spurious forward edge.
   uses: [
     "conj:wigner-axiom",
-    "thm:qou-obstruction-reduction",
+    "conj:qou-obstruction-reduction",
     "rem:kummer-filtration-obstruction",
-    "prop:ns-obstruction-tower",
+    "conj:ns-obstruction-tower",
   ],
 });

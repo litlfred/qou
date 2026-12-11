@@ -34,13 +34,4 @@ $\sum_{\lambda \in \Lambda_k} w_\lambda \leq \sum_\lambda w_\lambda
 $\mathfrak{m}_{q,\mathcal{K}}(\mathcal{T}) = \sum_k \alpha_k
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(\mathcal{T})$ is therefore
 absolutely convergent for any bounded $|\alpha_k|$, with no
-super-exponential divergence at large $n$.*
-
-**Plancherel distribution at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) (small $n$).**
-
-See [Table](#tbl:plancherel-weight-boundedness-table-data).
-
-Full tables for $n \in \{3, 4, 5, 6, 9, 12\}$ — including q-deformed
-dimensions, signed content (chirality marker $= 0$), and
-depth-stratified groupings used by mass-tower computations — are
-produced by the formal derivation. $\square$
+super-exponential divergence at large $n$.* $\square$

@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "czarnecki-marciano-sirlin2019",
+  "type": "article-journal",
+  "title": "Radiative corrections to neutron and nuclear beta decays revisited",
+  "author": [
+    {
+      "literal": "Czarnecki, Marciano, Sirlin"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "100",
+  "page": "073008",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1907.06737. Title confirmed from a search result; journal fields (PRD 100, 073008) from the corpus, not page-verified."
+}

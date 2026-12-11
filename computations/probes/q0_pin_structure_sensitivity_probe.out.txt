@@ -1,0 +1,64 @@
+q0 pin structure sensitivity (mp.dps = 70)
+
+== baseline (a=2,k=-3,c=12)
+   q0 = 1.109978582751380807591669095610768879874   dq0/q0 = 0.0 ppb
+   m_p           pred=      938.272089427324  err=   -0.00285179 ppb  miss100x=0.92267
+   m_mu          pred=      105.658397811342  err=       211.206 ppb  miss100x=970.25
+   Q_beta        pred=     0.325433928734692  err=   -5.84022e+8 ppb  miss100x=1.2024e+8
+   m_n           pred=      939.108522306749  err=     -486288.0 ppb  miss100x=9.5187e+7
+   Delta_pn      pred=     0.836432879424692  err=   -3.53273e+8 ppb  miss100x=8.1472e+7
+   alpha_em_inv  pred=      137.035999126951  err=     -0.365226 ppb  miss100x=238.33
+   m_K/m_pi      pred=       3.5371186208535  err=       51.4279 ppb  miss100x=0.19506
+
+== A1 k=0  [3]_q! bar-Schur
+   q0 = 1.131541629920295627059525241758381995684   dq0/q0 = 19426543.0 ppb
+   m_p           pred=      938.272089427324  err=   -0.00285179 ppb  miss100x=0.92267
+   m_mu          pred=      76.7548267098299  err=   -2.73557e+8 ppb  miss100x=1.2567e+9
+   Q_beta        pred=     0.314858419030734  err=   -5.97539e+8 ppb  miss100x=1.2302e+8
+   m_n           pred=      939.097946797045  err=     -497544.0 ppb  miss100x=9.7391e+7
+   Delta_pn      pred=     0.825857369720734  err=    -3.6145e+8 ppb  miss100x=8.3358e+7
+   alpha_em_inv  pred=      157.692288348249  err=    1.50736e+8 ppb  miss100x=9.8363e+10
+   m_K/m_pi      pred=       3.5665515068666  err=     8.3212e+6 ppb  miss100x=31562.0
+
+== A2 c=0  (drop 12)
+   q0 = 1.110325730915659732645545444970516666712   dq0/q0 = 312752.13 ppb
+   m_p           pred=      938.272089427324  err=   -0.00285179 ppb  miss100x=0.92267
+   m_mu          pred=      105.060204613942  err=   -5.66137e+6 ppb  miss100x=2.6007e+7
+   Q_beta        pred=     0.325262875693363  err=    -5.8424e+8 ppb  miss100x=1.2028e+8
+   m_n           pred=      939.108351253708  err=     -486470.0 ppb  miss100x=9.5223e+7
+   Delta_pn      pred=     0.836261826383363  err=   -3.53405e+8 ppb  miss100x=8.1503e+7
+   alpha_em_inv  pred=      137.329464967333  err=    2.14152e+6 ppb  miss100x=1.3975e+9
+   m_K/m_pi      pred=      3.53755630656453  err=      123792.0 ppb  miss100x=469.54
+
+== A3 c=3  (Bring Reeb tau=-3)
+   q0 = 1.110238630912557139230537163043081725623   dq0/q0 = 234282.14 ppb
+   m_p           pred=      938.272089427324  err=   -0.00285179 ppb  miss100x=0.92267
+   m_mu          pred=      105.209778813327  err=   -4.24573e+6 ppb  miss100x=1.9504e+7
+   Q_beta        pred=     0.325305790001446  err=   -5.84185e+8 ppb  miss100x=1.2027e+8
+   m_n           pred=      939.108394168016  err=     -486425.0 ppb  miss100x=9.5214e+7
+   Delta_pn      pred=     0.836304740691446  err=   -3.53372e+8 ppb  miss100x=8.1495e+7
+   alpha_em_inv  pred=      137.255721394435  err=    1.60339e+6 ppb  miss100x=1.0463e+9
+   m_K/m_pi      pred=      3.53744637763338  err=       92713.5 ppb  miss100x=351.66
+
+== A4 a=1  (drop 2)
+   q0 = 1.078561062935081780298579402743380843473   dq0/q0 = -28304618.0 ppb
+   m_p           pred=      938.272089427324  err=   -0.00285179 ppb  miss100x=0.92267
+   m_mu          pred=      195.508585762325  err=    8.50384e+8 ppb  miss100x=3.9065e+9
+   Q_beta        pred=     0.341100581797776  err=   -5.63996e+8 ppb  miss100x=1.1611e+8
+   m_n           pred=      939.124188959812  err=     -469614.0 ppb  miss100x=9.1924e+7
+   Delta_pn      pred=     0.852099532487776  err=    -3.4116e+8 ppb  miss100x=7.8679e+7
+   alpha_em_inv  pred=      115.009158954247  err=   -1.60738e+8 ppb  miss100x=1.0489e+11
+   m_K/m_pi      pred=      3.50260257432571  err=   -9.75819e+6 ppb  miss100x=37013.0
+
+== A5 muon pin (CAL-2 alone)
+   q0 = 1.1099785956427390466817951293800017527   dq0/q0 = 11.61406 ppb
+   m_p           pred=      938.271860620094  err=      -243.863 ppb  miss100x=78900.0
+   m_mu          pred=      105.658375495673  err=  -5.48526e-62 ppb  miss100x=2.5198e-61
+   Q_beta        pred=     0.325433922382005  err=   -5.84022e+8 ppb  miss100x=1.2024e+8
+   m_n           pred=      939.108293493166  err=     -486532.0 ppb  miss100x=9.5235e+7
+   Delta_pn      pred=     0.836432873072005  err=   -3.53273e+8 ppb  miss100x=8.1472e+7
+   alpha_em_inv  pred=      137.036010002596  err=       78.9982 ppb  miss100x=51550.0
+   m_K/m_pi      pred=      3.53711863708466  err=       56.0167 ppb  miss100x=0.21247
+
+d(m_p/m_e)/dq at baseline = -34733.707012337146613
+dln q0 / dc  (per unit of c) = -2.59378673182e-5  -> ppb per unit c: -25937.86732

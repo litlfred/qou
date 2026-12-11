@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.HookSumComplete
 # QOU.Common.TwistUnconditional — the balanced quantum-dimension twist, unconditional
 
 Wires the general hook-sum identity (`QOU.HookSumComplete.hookSum_eq`, proved for
-every sorted partition) into `QOU.BalancedQuantumTwist.balanced_quantum_twist`,
+every sorted partition) into `BalancedQuantumTwist.balanced_quantum_twist`,
 whose hook-exponent was previously supplied by the caller as a hypothesis. The
 adapter instantiates the abstract twist for a concrete partition `λ` (a
 weakly-decreasing `List ℕ`):
@@ -24,7 +24,7 @@ hypothesis remaining** — only the (structural) sortedness of the partition.
 
 namespace QOU.TwistUnconditional
 
-open Finset QOU.BalancedQuantumTwist QOU.HookSumComplete
+open Finset BalancedQuantumTwist QOU.HookSumComplete
 
 variable {K : Type*} [Field K]
 

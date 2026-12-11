@@ -1,0 +1,6 @@
+{
+ "status": "stated",
+ "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+ "basis": "arXiv submission math-ph/0305057v1 dated 27 May 2003 (only version; confirmed via export.arxiv.org API this session), inside arXiv's 1991-2003 assumed-licence window. Published as Trans. Amer. Math. Soc. 357 (2005) 3443-3458. PDF fetched from export.arxiv.org/pdf/math-ph/0305057v1 (sha256 2370d107757627e4be062fb185ed0ffd2780c5ed7d7ccf8c6e7b66d417ac2221), not committed (kept out of the public repo; derived KG only, owner ruling: derived KG is fair use). Note: the task-supplied id math/0305057 is a different paper (Millionschikov); the Kenyon-Schlenker paper is math-ph/0305057.",
+ "written_by": "mtower F3c ingest child (session_01EucfRmdPJPaA1LWfsZ3Gyd)"
+}

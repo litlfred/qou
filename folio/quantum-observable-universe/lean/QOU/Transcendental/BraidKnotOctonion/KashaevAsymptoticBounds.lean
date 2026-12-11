@@ -20,13 +20,15 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevFullSum.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevLogAsymptotic.lean
+
+Archimedean step: T2 kashaev_bounds_of_model (the peak-term bounds read through the log asymptotic).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The main term of `log g_{k*}` — step 7's, named. -/
 noncomputable def peakLogMain (N : ℕ) : ℝ :=

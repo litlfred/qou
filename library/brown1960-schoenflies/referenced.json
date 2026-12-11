@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "A proof of the generalized Schoenflies theorem",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "DOI 10.1090/S0002-9904-1960-10400-4",
+    "date": "1960",
+    "publisher": "Bulletin of the American Mathematical Society"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/S0002-9904-1960-10400-4.pdf",
+    "sha256": "51ec0a58ade08e2689a3e1c8bfacdea904a7aa027fc595cd102314cf848a67aa",
+    "bytes": 287141,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/S0002-9904-1960-10400-4.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1090/S0002-9904-1960-10400-4"
+    }
+  ]
+}

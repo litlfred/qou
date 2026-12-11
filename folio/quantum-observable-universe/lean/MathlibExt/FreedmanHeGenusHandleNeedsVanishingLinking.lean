@@ -1,5 +1,5 @@
 /-
-QOU.Mass.FreedmanHeGenusHandleNeedsVanishingLinking — the complement-genus lower
+FreedmanHeGenusHandleNeedsVanishingLinking — the complement-genus lower
 bound on `ac(L_k, L)` is stated **for Borromean links**, and the derived carrier
 is the opposite of Borromean: every one of its components is linked.
 
@@ -58,7 +58,7 @@ AGENTS.md §7c neither is assumed.
 import Mathlib.Data.Fin.Basic
 import Mathlib.Order.Basic
 
-namespace QOU.Mass.FreedmanHeGenusHandleNeedsVanishingLinking
+namespace FreedmanHeGenusHandleNeedsVanishingLinking
 
 variable {ι : Type*}
 
@@ -151,4 +151,4 @@ theorem genus_handle_available_at_no_component_of_the_carrier {m : ℕ} (hm : 2 
     (k : Fin m) : ¬ BrunnianAt (atomCarrier m).lk k :=
   no_component_is_brunnian hm (atomCarrier m) k
 
-end QOU.Mass.FreedmanHeGenusHandleNeedsVanishingLinking
+end FreedmanHeGenusHandleNeedsVanishingLinking

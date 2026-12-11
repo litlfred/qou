@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/ex-half-life-shell-worked",
@@ -16,8 +15,8 @@
   "title": "Shell structure in half-lives: ${}^3\\mathrm{H}$ and ${}^{14}\\mathrm{C}$ as worked examples",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification",
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
-    "papers/quantum-observable-universe/blocks/prop-skein-coulomb-enhancement"
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
+    "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement"
   ],
   "tags": [
     "half-life",

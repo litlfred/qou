@@ -41,8 +41,8 @@ structure CategoricalReeb (C : Type u) [Category.{v} C]
   /-- The canonical 1-form `θ_A`, abstractly a morphism `A → 𝟙`
       dual to `ξ`. -/
   theta : A ⟶ (𝟙_ C)
-  /-- The vertical projection `π_V : Ω¹(A) → Ω¹(A)` (non-zero weight
-      component under the torus action). -/
+  /-- The vertical contact projection `π_V = θ_A ∧ ι_ξ : Ω¹(A) → Ω¹(A)`.
+      The record takes it as a field and does not impose this formula. -/
   proj_V : forms ⟶ forms
   /-- The differential `d : A → Ω¹(A)`. -/
   d : A ⟶ forms

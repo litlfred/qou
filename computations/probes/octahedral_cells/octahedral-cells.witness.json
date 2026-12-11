@@ -1,0 +1,184 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T03:45:37.805810+00:00",
+  "commitSha": "32ff18331a575a7465d770c9635f9ccff7dbfe73",
+  "assertions": [
+    {
+      "name": "no_octahedra_A4",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "K4 has no octahedron"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "octahedral-cells",
+  "scriptFile": "octahedral_cells_probe.py",
+  "scriptHash": "0c76b6b62b4a",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/octahedral_cells/octahedral_cells_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/octahedral_cells/octahedral_cells_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): octahedral cells as extensive strong term; nothing wired.",
+  "results": {
+    "w_oct": {
+      "OV": "5.05331",
+      "OV-any": "5.05331",
+      "O4": "13.5722"
+    },
+    "oct_counts": {
+      "4": 0,
+      "8": 1,
+      "16": 4,
+      "40": 16,
+      "56": 22,
+      "208": 111
+    },
+    "production": {
+      "TF": {
+        "mean_pct": "3.60039",
+        "weighted_pct": "2.12191",
+        "mean_signed_MeV": "-9.94661",
+        "mean_pct_A<=20": "21.7814",
+        "mean_pct_21-59": "7.71024",
+        "mean_pct_A>=60": "2.10559",
+        "err_4He_pct": "-24.741",
+        "residual_projection_MeV": {
+          "vol": "1.7097",
+          "surf": "-1.9684",
+          "asym": "-9.8018",
+          "coul": "-0.19064"
+        }
+      },
+      "OV": {
+        "mean_pct": "3.52952",
+        "weighted_pct": "2.2009",
+        "mean_signed_MeV": "-2.93713",
+        "mean_pct_A<=20": "21.8519",
+        "mean_pct_21-59": "7.21683",
+        "mean_pct_A>=60": "2.0927",
+        "err_4He_pct": "-24.741",
+        "residual_projection_MeV": {
+          "vol": "1.7797",
+          "surf": "-2.2131",
+          "asym": "-10.832",
+          "coul": "-0.19948"
+        }
+      },
+      "OV-any": {
+        "mean_pct": "7.92063",
+        "weighted_pct": "8.51333",
+        "mean_signed_MeV": "89.0014",
+        "mean_pct_A<=20": "22.9501",
+        "mean_pct_21-59": "4.21294",
+        "mean_pct_A>=60": "7.77314",
+        "err_4He_pct": "-24.741",
+        "residual_projection_MeV": {
+          "vol": "0.71795",
+          "surf": "-0.21102",
+          "asym": "-10.522",
+          "coul": "-0.20348"
+        }
+      },
+      "O4": {
+        "mean_pct": "3.72406",
+        "weighted_pct": "2.66187",
+        "mean_signed_MeV": "8.87901",
+        "mean_pct_A<=20": "22.5272",
+        "mean_pct_21-59": "6.51727",
+        "mean_pct_A>=60": "2.4013",
+        "err_4He_pct": "-24.741",
+        "residual_projection_MeV": {
+          "vol": "1.8977",
+          "surf": "-2.6252",
+          "asym": "-12.569",
+          "coul": "-0.21437"
+        }
+      }
+    },
+    "one_density": {
+      "TF": {
+        "mean_pct": "13.0067",
+        "weighted_pct": "13.1294",
+        "mean_signed_MeV": "-139.253",
+        "mean_pct_A<=20": "22.4448",
+        "mean_pct_21-59": "11.2788",
+        "mean_pct_A>=60": "12.8221",
+        "err_4He_pct": "-24.291",
+        "residual_projection_MeV": {
+          "vol": "1.5858",
+          "surf": "-2.3561",
+          "asym": "-8.6186",
+          "coul": "0.035496"
+        }
+      },
+      "OV": {
+        "mean_pct": "12.4224",
+        "weighted_pct": "12.4782",
+        "mean_signed_MeV": "-132.242",
+        "mean_pct_A<=20": "22.441",
+        "mean_pct_21-59": "10.7109",
+        "mean_pct_A>=60": "12.2077",
+        "err_4He_pct": "-24.291",
+        "residual_projection_MeV": {
+          "vol": "1.6562",
+          "surf": "-2.6019",
+          "asym": "-9.6484",
+          "coul": "0.02663"
+        }
+      },
+      "OV-any": {
+        "mean_pct": "4.98044",
+        "weighted_pct": "4.01348",
+        "mean_signed_MeV": "-40.263",
+        "mean_pct_A<=20": "23.0872",
+        "mean_pct_21-59": "6.20692",
+        "mean_pct_A>=60": "3.93078",
+        "err_4He_pct": "-24.291",
+        "residual_projection_MeV": {
+          "vol": "0.59607",
+          "surf": "-0.60739",
+          "asym": "-9.3273",
+          "coul": "0.022459"
+        }
+      },
+      "O4": {
+        "mean_pct": "11.4718",
+        "weighted_pct": "11.3854",
+        "mean_signed_MeV": "-120.424",
+        "mean_pct_A<=20": "22.9723",
+        "mean_pct_21-59": "9.85535",
+        "mean_pct_A>=60": "11.1719",
+        "err_4He_pct": "-24.291",
+        "residual_projection_MeV": {
+          "vol": "1.7746",
+          "surf": "-3.0156",
+          "asym": "-11.384",
+          "coul": "0.011696"
+        }
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,18 +1,9 @@
-Eigenvalue on $\mathcal{X}_5$: the automorphism $\phi_5(x, y) = (\zeta_5 x, y)$
-pulls back the coordinate function $x$ to
-$(\phi_5^{-1})^{*}(x) = \zeta_5^{-1} x$ under the left-action convention
-$\sigma \cdot f = f \circ \sigma^{-1}$, so $x$ is an eigenvector with
-eigenvalue $\zeta_5^{-1}$.
+**Proof.** The map is built from one coincidence, that $x$ and $w_1$ have the same $\mathbb{Z}_5$-weight, and the rest is that powers of a single non-constant function are linearly independent. Throughout, $\mathcal{O}(\mathcal{X}_5)$ is the coordinate ring of the affine curve $y^2=x^5-1$, and the left action on functions is $\sigma\cdot f=f\circ\sigma^{-1}$.
 
-Eigenvalue on Bring: the cyclic permutation $\sigma(x_j) = x_{j+1}$
-diagonalises on the Lagrange resolvents as $\sigma(w_k) = \zeta_5^{-k} w_k$
-([discrete Fourier transform diagonalising $C_5$ on Bring's surface](#prop:lagrange-resolvent-transform));
-specialising to $k = 1$ gives $\sigma(w_1) = \zeta_5^{-1} w_1$.
+*Weight of $x$.* On $\mathcal{X}_5$ the generator acts by $\phi_5(x,y)=(\zeta_5x,y)$ ([the $\mathbb{Z}_5$ automorphism](#prop:x5-z5-automorphism)); it preserves the curve because $(\zeta_5x)^5=x^5$. Its inverse multiplies $x$ by $\zeta_5^{-1}$, so $\sigma\cdot x=x\circ\phi_5^{-1}=\zeta_5^{-1}x$.
 
-Both $x$ and $w_1$ span their respective weight-$(-1)$ eigenspaces
-(one-dimensional in each coordinate ring).  The linear map
-$x \mapsto w_1$ is therefore a canonical $\mathbb{Z}_5$-equivariant
-isomorphism of weight-$(-1)$ subspaces, and the extension to powers
-$x^{k} \mapsto w_1^{\,k}$ carries weight $\zeta_5^{-k}$ on both sides,
-hence is $\mathbb{Z}_5$-equivariant on the five-term cyclic isotypical
-decomposition.  $\square$
+*Weight of $w_1$.* On Bring's surface the cyclic permutation $x_j\mapsto x_{j+1}$ is diagonalised by the discrete Fourier transform: the Lagrange resolvents satisfy $\sigma(w_k)=\zeta_5^{-k}w_k$ ([the discrete Fourier transform on Bring's surface](#prop:lagrange-resolvent-transform)). At $k=1$ this is $\sigma(w_1)=\zeta_5^{-1}w_1$, the same weight as $x$. Weights multiply under products, so $x^k$ and $w_1^{\,k}$ both carry $\zeta_5^{-k}$.
+
+*Why the map is only defined on powers.* The weight-$\zeta_5^{-1}$ part of $\mathcal{O}(\mathcal{X}_5)$ is much larger than the line through $x$: $y$ is invariant, so $xy$, $xy^2$ and $x^6$ have the same weight, and likewise on Bring's surface. Matching the two generators therefore does not match the whole isotypical components, and the statement restricts to the spans of the powers.
+
+*Linear independence.* On $\mathcal{X}_5$ the function $x$ is not constant, so a nonzero polynomial relation $\sum c_kx^k=0$ would confine $x$ to finitely many values on an infinite curve; hence the powers $x^k$ are independent. On Bring's surface, $w_0=x_0+\dots+x_4$ cuts out the hyperplane containing the curve, and the curve spans that hyperplane (it is the canonical model of a genus-$4$ curve, which lies in no smaller linear subspace). Since $w_1$ is a linear form independent of $w_0$, it does not vanish identically on the curve. The homogeneous coordinate ring of an irreducible curve is a domain, so every power $w_1^{\,k}$ is nonzero, and nonzero homogeneous elements of different degrees are linearly independent. The assignment $x^k\mapsto w_1^{\,k}$ is therefore a bijection between bases, hence a linear isomorphism of the two spans, and it commutes with $\sigma$ because corresponding basis vectors have the same weight. $\square$

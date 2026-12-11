@@ -1,0 +1,50 @@
+48 I, 2. Einführung von & + iy.
+
+gruppen nur zwei besondere, jede allein aus einem Punkte, nämlich
+aus einem der beiden Pole, bestehend. Dementsprechend gibt es bei
+ihnen : zwei ausgezeichnete, und zwar lineare Grundformen. Halten
+wir an dem Coordinatensysteme fest, das in $ 4 bei Behandlung der
+cyelischen Gruppen eingeführt wurde, so sind dies einfach 2, und 2,
+selbst. Aber auch die allgemeinen Grundformen können wir hier sehr
+leicht bilden und zwar vermöge einer Schlussweise, die uns auch in
+den folgenden Fällen äusserst nützlich sein wird. Wir bilden, um zu
+den allgemeinen Grundformen überzugehen, die n*" Potenzen von 2,
+und 2, und überzeugen uns, dass sie bei den einzelnen Substitutionen
+(18) je dem gleichen Factor (— 1)* annehmen. Hieraus schliessen
+wir, dass A,2% + A,22, unter A,:A, einen beliebigen Parameter ver-
+standen, jedenfalls auch eine invariante Form ist. Weil der Grad der-
+selben gleich n (gleich der Anzahl der Rotationen der Gruppe)
+ist, ist sie zugleich eine Grundform. Augenscheinlich ist sie ohne
+Weiteres die allgemeine Grundform. Denn wir können A,:A, so be-
+stimmen, dass A,2” + A,2% für einen. beliebigen Kugelpunkt ver-
+schwindet und also gerade die aus ihm vermöge der Rotationen der
+eyelischen Gruppe hervorgehende Punktgruppe darstellt. Somit haben
+wir bei den eyelischen Gruppen die zunächst vorliegenden Fragen
+überhaupt erledigt. Wir können das Resultat dahin aussprechen, dass
+bei den cyclischen Gruppen (18) die allgemeinste invariante Form durch
+
+(85) #3] [a0 + 292)
+
+gegeben sei, wo «, ß irgend welche positive gamse Zahlen, AD, A® ürgend-
+welche Parameter bedeuten.
+
+In den übrigen Fällen gestaltet sich die Theorie nur dadurch
+etwas abweichend, dass bei ihnen unter den allgemeinen Punktgruppen
+von jedesmal N getrennten Punkten drei von geringerer Punktesahl
+auftreten. Wir wollen für die Multiplieitäteh, die diesen besonderen
+Punktgruppen beizulegen sind, sofern wir sie unter die allgemeinen
+Punktgruppen subsumiren wollen, die Bezeichnungen »,, v,, v; wieder
+aufnehmen, die wir in $ 9 des vorigen Kapitels verwandten. Besagte
+
+Punktgruppan enthalten dann nur bezüglich 5 2 und Bi getrennte
+
+Punkte und liefern uns dementsprechend 3 ausgezeichnete Grundformen
+
+F,, F,, F, resp. von demselben Grade. Wir bilden Fy, F%, Fr. So
+
+zeigt sich, dass diese Potenzen bei den jeweils in Betracht kommenden
+
+homogenen Substitutionen alle denselben constanten Factor annehmen.
+
+Daher ist jede lineare Combination '
+AFFE HR + AMFr

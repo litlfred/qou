@@ -1,0 +1,13 @@
+  PASS n=2: y^2 = P_(S_n)(q^2) y   (P = q**2 + 1)
+  PASS n=2: canonical trace tau_0(y/P) = 1/P_(S_n)(q^2)
+  PASS n=3: y^2 = P_(S_n)(q^2) y   (P = (q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+  PASS n=3: canonical trace tau_0(y/P) = 1/P_(S_n)(q^2)
+  PASS n=4: y^2 = P_(S_n)(q^2) y   (P = (q**2 + 1)**2*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+  PASS n=4: canonical trace tau_0(y/P) = 1/P_(S_n)(q^2)
+  PASS H_2: tr_z(e_2) = (1 + q z)/(1 + q^2); at z = 0 it is 1/P_(S_2)(q^2)
+  PASS H_2: at convention D, z_D = q^3/(q^2+1), tr_z(e_2) = [3]/[2]^2 = tau(P_2) (F12c)
+  PASS H_2: tr_z(e_2) = 1/P_(S_2) only at z = 0 (q > 0)
+
+  Karoubi / categorical dimension of (V^(x)j, e_j) = [j+1]; normalised by [2]^j it is tau(P_j) (F12c), not 1/P.
+
+  PASS 9  FAIL 0

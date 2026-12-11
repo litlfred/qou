@@ -38,6 +38,6 @@ physical observables, real-analytic bounds, transcendental constants, or numeric
 evaluation at the aether parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. The two experimental inputs
-are the AME deuteron binding $+2.224566\ \mathrm{MeV}$ and the $pn({}^1S_0)$ virtual
+are the AME \cite{ame2020} deuteron binding $+2.224566\ \mathrm{MeV}$ and the $pn({}^1S_0)$ virtual
 state at $-0.066\ \mathrm{MeV}$; the argument itself is a statement about the
 factorisation and holds over any ordered field.

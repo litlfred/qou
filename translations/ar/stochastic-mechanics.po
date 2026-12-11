@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Stochastic Mechanics"
+msgstr "الميكانيكا العشوائية"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Markov axioms and braid-link enumeration"
+msgstr "مسلّمات ماركوف وإحصاء الضفائر والوصلات"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Markov closure map and $c_k$ extraction"
+msgstr "تطبيق انغلاق ماركوف واستخراج $c_k$"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical limit: construction"
+msgstr "النهاية الكلاسيكية: البناء"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical limit: implications"
+msgstr "النهاية الكلاسيكية: التبعات"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical and reverse limits of the $q$-machinery"
+msgstr "النهايتان الكلاسيكية والعكسية لآليات $q$"

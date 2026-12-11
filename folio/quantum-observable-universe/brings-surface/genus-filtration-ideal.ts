@@ -1,6 +1,9 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `genus_filtration_ideal` is a definition of a proposition over an assumed context (genus $4$, rank $5$, exponent $5$, and the killing of $T_{2,p}$ for primes $p \\geq 11$), not a theorem; the sibling file proves the irreducible count $2 + 3 = 5$, the Chebyshev degree and leading-coefficient facts, and $(p-1)/2 > 4$ for $p \\geq 11$, while that $\\mathfrak{I}_4 = (u^5)$ kills $T_{2,p}$ is not formalised." },
+  ],
   label: "prop:genus-filtration-ideal",
   title:
     "Genus-filtration ideal and the Chebyshev obstruction for $T_{2,p}$",
@@ -14,7 +17,7 @@ export default proposition({
     "hecke-algebra",
     "completeness",
   ],
-  lean: { ref: "qou:QOU.MassTheory.genus_filtration_ideal",
+  lean: { ref: "qou:QOU.Archimedean.genus_filtration_obstruction",
     validation: "not_checked",
   },
   uses: [

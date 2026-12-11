@@ -114,7 +114,7 @@ theorem ocneanuWeight_conventionD_ne_zero_of_two_rows {R : Type*} [Field R] (q :
     (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1)
     (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu ≠ 0 := by
-  rw [ocneanuWeight]
+  rw [ocneanuWeight_eq_div]
   refine div_ne_zero (Finset.prod_ne_zero_iff.mpr ?_) (Finset.prod_ne_zero_iff.mpr ?_)
   · intro c hc
     exact ocneanuNumFactor_conventionD_ne_zero q hq0 hq21 hgen c.1 c.2

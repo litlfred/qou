@@ -14,6 +14,9 @@ Usage:
     cd computations
     python3 h2-integer-lp.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -307,7 +310,7 @@ best_2 = max(results_2, key=lambda r: r[2])
 best_3 = max(results_3, key=lambda r: r[2])
 best_4 = max(results_4, key=lambda r: r[2])
 
-obs = 4.478
+obs = _NI.D0_H2_EV
 for n, best in [(1, best_1), (2, best_2), (3, best_3), (4, best_4)]:
     label, Phi, bind, E = best
     ratio = E / obs if obs > 0 else 0

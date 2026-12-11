@@ -1,4 +1,5 @@
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.MassTheory.BlochWignerUnitCircle
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
@@ -19,6 +20,8 @@ Declaration names and namespace are unchanged by the split.
 -/
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 /- **Phase-1 wiring (2026-05-30); updated 2026-11-22 (bean `qou-fv70`).**  The
     Bloch-Wigner unit-circle function `D(e^{iθ}) = Cl_2 θ` is defined in

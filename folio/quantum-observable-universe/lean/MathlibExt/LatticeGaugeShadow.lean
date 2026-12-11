@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import MathlibExt.NonAbelianStokes
 
 /-!
-# QOU.Mathlib.LatticeGaugeShadow — the algebraic core of the lattice-QCD-from-QOU shadow
+# LatticeGaugeShadow — the algebraic core of the lattice-QCD-from-QOU shadow
 
 This file formalises the **structural / categorical** core of the
 "lattice QCD as the `q → 1` shadow of the `q`-deformed surface state-sum"
@@ -68,7 +68,7 @@ Ref: [leitner2026] rem:lattice-qcd-from-qou, conj:pachner-pentagon-borromean,
      def:q-flat-connection, rem:two-observer-parallelogram
 -/
 
-namespace QOU.Mathlib.LatticeGaugeShadow
+namespace LatticeGaugeShadow
 
 /-! ## Target 1 — the null scalar channel: a cyclic character kills the ordering defect -/
 
@@ -137,4 +137,4 @@ theorem matrix_trace_annihilates_orderingDefect
     (orderingDefect A B).trace = 0 := by
   rw [orderingDefect, Matrix.trace_sub, Matrix.trace_mul_comm, sub_self]
 
-end QOU.Mathlib.LatticeGaugeShadow
+end LatticeGaugeShadow

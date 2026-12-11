@@ -20,6 +20,8 @@ export default proposition({
   ],
   cites: ["greenberg1964", "han-nambu1965"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the headline said the decuplet 'is realized by the Borromean baryon', which the body itself denies as a selection and no Lean carries; it now states the proved content (symmetric channel of dimension 10 with distinct decuplet weights at $\\dim V = 3$, 4 at $\\dim V = 2$) and calls the Borromean baryon a consistent carrier, not a selector. `lean.ref` repointed from `RowCapObstruction.eightfold_channels_at_three` (binomial arithmetic on definitions encoding the answer) to `HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10` (finrank of degree-3 forms, quantum-dimension identity, Ocneanu normalisation). Added the $[3]_q \\neq 0$ hypothesis for the Ocneanu normalisation and relabelled the $q_0$ numbers as quantum dimensions, not weights. Proof now says the Hecke symmetriser step is not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: triple since the 2026-12-05 owner ruling, so" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): , whose weight\ndiagram and its degeneracy are treated in\n[the octet proposition](#prop:baryon-octet-decomposition)" },
     {
       kind: "note",
@@ -27,13 +29,12 @@ export default proposition({
       body: "Vector-space and quantum `W₃^{⊗3}` wiring (`qou-8fw2`, `qou-8fl1`, `qou-3oi0`): `QOU.EightfoldWay.SymmetricChannelDimension` (`finrank_homogeneousSubmodule`, `decuplet_dim = 10`, `quadruplet_dim = 4`, `decuplet_ne_quadruplet`) and `QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10` (`(q² + q⁻²)[5]_q + 2 [2]_q [4]_q + 1 = [3]_q³` and rank-3 Ocneanu weight normalization at `z₃ = q³/[3]_q`) are now wired in `QOU.lean` alongside `RowCapObstruction.eightfold_channels_at_three`.",
     },
   ],
-  // Lean backs the DIMENSION claim the block states: the fully-symmetric
-  // Schur-Weyl channel at N = 3 has dimension C(5,3) = 10 (the decuplet).
-  // `eightfold_channels_at_three` proves sorry-free that weylDimSym 3 = 10
-  // (= (3+2).choose 3), alongside the octet (8) and singlet (1) and the
-  // 10 + 2·8 + 1 = 27 = 3³ channel arithmetic. It does NOT formalise the
-  // topological realisation by the Borromean baryon (that is def:borromean-
-  // baryon + the weight table) nor quantum Schur-Weyl duality itself
-  // (chapter open problem, bean qou-8pl3); this backs the dimension shadow.
-  lean: { ref: "qou:QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three" },
+  // Lean backs the DIMENSION and quantum-dimension claims: Sym³ of a
+  // 3-dimensional space has finrank 10 and of a 2-dimensional one 4 (stars
+  // and bars, not a table), the q = 1 values (10, 8, 1), the identity
+  // dim_q 10 + 2 dim_q 8 + 1 = [3]_q³ for q ≠ 0, and the Ocneanu
+  // normalisation when [3]_q ≠ 0. It does NOT formalise the Borromean
+  // realisation (a consistent carrier only, as the statement says), the
+  // Hecke-symmetriser computation, nor quantum Schur-Weyl duality itself.
+  lean: { ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10" },
 });

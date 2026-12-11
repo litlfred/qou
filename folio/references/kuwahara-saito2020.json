@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuwahara-saito2020",
+  "type": "article-journal",
+  "title": "Gaussian concentration bound and ensemble equivalence in generic quantum many-body systems including long-range interactions",
+  "author": [
+    {
+      "family": "Kuwahara",
+      "given": "Tomotaka"
+    },
+    {
+      "family": "Saito",
+      "given": "Keiji"
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aop.2020.168278",
+  "note": "arXiv:1906.10872 [cond-mat.stat-mech]. DOI from the arXiv abstract page; volume and article number not verified. NOT held in library/: arxiv.org is refused by this container's egress proxy. Cited result: Theorem 1, Eq. (10): log tr(e^{-tau F} rho) <= -tau <F>_beta + tau^2 Fbar/(beta_c - beta - |tau|) for |tau| < beta_c - beta, beta < beta_c = 1/(8 e^3 g k), rho the Gibbs state of a k-body Hamiltonian with sum_{X ni v} ||h_X|| <= g."
+}

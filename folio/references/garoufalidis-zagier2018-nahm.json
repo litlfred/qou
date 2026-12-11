@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garoufalidis-zagier2018-nahm",
+  "type": "article",
+  "title": "Asymptotics of Nahm sums at roots of unity",
+  "author": [
+    {
+      "family": "Garoufalidis",
+      "given": "Stavros"
+    },
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1812.07690",
+  "note": "Referenced source (text withheld, fair use): library/garoufalidis-zagier2018-nahm/. Uploaded copy: 1812.07690v1.pdf."
+}

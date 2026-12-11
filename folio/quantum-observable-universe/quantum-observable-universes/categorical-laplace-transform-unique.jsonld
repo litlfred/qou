@@ -2,30 +2,28 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-laplace-unique",
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:categorical-laplace-unique",
-  "kind": "proposition",
+  "label": "conj:categorical-laplace-unique",
+  "kind": "conjecture",
   "title": "Uniqueness of the categorical Laplace transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
-    "papers/quantum-observable-universe/blocks/prop-q-exponential-unique"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-categorical-laplace-unique"
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "tags": [
     "uniqueness",
-    "laplace"
+    "laplace",
+    "conditional"
   ],
-  "leanRef": "qou:QOU.CategoricalLaplace.unique",
   "text": "categorical-laplace-transform-unique.md",
   "leanSource": "categorical-laplace-transform-unique.lean",
   "provenance": "authored"

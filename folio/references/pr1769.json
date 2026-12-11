@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1769",
   "type": "webpage",
-  "title": "S(q) = Q_β(q) / E_0(q) vanishes at the classical point q = 1",
+  "title": "$S(q) = Q_\\beta(q) / E_0(q)$ vanishes at the classical point $q = 1$",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

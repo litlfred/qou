@@ -1,0 +1,88 @@
+{
+ "q0Anchor": "proton",
+ "q0AnchorReason": "evaluates the crossing logarithm at the proton pin Q_50_DIGIT_STR",
+ "preregistration": "PREREGISTRATION_I_kappa_derivation.md",
+ "needed_shift": "0.08805096645975907507489002",
+ "results": {
+  "q=1": {
+   "chiral all-orders shift": "(0.0 + 0.0j)",
+   "chiral eps=1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(-26.31894506957162298355864 + 0.0j)",
+    "rel_miss_vs_needed": "n/a"
+   },
+   "chiral eps=-1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(-26.31894506957162298355864 + 0.0j)",
+    "rel_miss_vs_needed": "n/a"
+   },
+   "mirror all-orders shift": "(0.0 + 0.0j)",
+   "mirror eps=1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(0.0 + 0.0j)",
+    "rel_miss_vs_needed": "n/a"
+   },
+   "mirror eps=-1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(0.0 + 0.0j)",
+    "rel_miss_vs_needed": "n/a"
+   }
+  },
+  "q0 proton": {
+   "chiral all-orders shift": "(0.1173866905799661571740429 + 0.0j)",
+   "chiral eps=1": {
+    "first_order": "(1.5874635898880640083e-62 - 9.5576877911482096346e-62j)",
+    "E_L": "(-26.10570205245534382934879 - 3.483532097507434563486599j)",
+    "rel_miss_vs_needed": "-297.483992193"
+   },
+   "chiral eps=-1": {
+    "first_order": "(1.5874635898880640083e-62 + 9.5576877911482096346e-62j)",
+    "E_L": "(-26.10570205245534382934879 + 3.483532097507434563486599j)",
+    "rel_miss_vs_needed": "-297.483992193"
+   },
+   "mirror all-orders shift": "(0.0 + 0.0j)",
+   "mirror eps=1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(-2.0995176613621332117491e-62 - 3.809608223888975225853854e-63j)",
+    "rel_miss_vs_needed": "-1.0"
+   },
+   "mirror eps=-1": {
+    "first_order": "(0.0 + 0.0j)",
+    "E_L": "(-2.0995176613621332117491e-62 + 3.809608223888975225853854e-63j)",
+    "rel_miss_vs_needed": "-1.0"
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "q=1: Pi_A idempotent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: exp(log R) = R",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: Pi_A idempotent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: exp(log R) = R",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "prediction 1: Re<E_L> != 0 at q = 1",
+   "pass": true,
+   "detail": "(-26.3189450695716229835586426663364030275031984193087750037689 + 0.0j)"
+  },
+  {
+   "name": "prediction 2: Re<E_L> at q0 not within 1 % of 0.08805",
+   "pass": true,
+   "detail": "-297.483992193"
+  }
+ ]
+}

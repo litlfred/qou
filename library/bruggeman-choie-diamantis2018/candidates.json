@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bruggeman-choie-diamantis2018",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1404.6718v1.pdf",
+  "sha256": "189d9ca21f33a35b5ac8197f0f2cee38515f5cd4466d3635862fd8cbab49ce29"
+ },
+ "provenance": {
+  "title": "Holomorphic automorphic forms and cohomology",
+  "authors": "Roelof Bruggeman; YoungJu Choie; Nikolaos Diamantis",
+  "year": 2018
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

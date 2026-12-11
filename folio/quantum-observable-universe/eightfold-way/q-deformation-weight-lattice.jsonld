@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-q-deformation-weight-lattice",
@@ -16,7 +15,8 @@
   "title": "The $q$-deformation and the invariance of the root datum",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
-    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
   "leanRef": "qou:QOU.EightfoldWay.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",

@@ -1,8 +1,5 @@
-Because $G = \mathrm{Aut}^{\otimes}(\tau) \cong \mathrm{SU}(2)$
-([$\mathrm{SU}(2)$ emergence](#thm:su2-emergence)), the simple objects of $\mathbf{C}$
-are indexed by a spin label $j \in \{0, \tfrac12, 1, \tfrac32, \ldots\}$,
-with $V_j$ denoting the simple object of categorical dimension $2j + 1$.
+*Proof.* First take $q$ not a root of unity. By hypothesis $\mathbf{C} \simeq \mathrm{Rep}(\mathrm{SU}_q(2))$ is the category of finite-dimensional type-$1$ modules of $U_q(\mathfrak{sl}_2)$, which is semisimple for such $q$. For such $q$ the simple type-$1$ modules are, up to isomorphism, the highest-weight modules $V_j$, $j \in \tfrac12\mathbb{Z}_{\ge 0}$, with $V_j$ of dimension $2j+1$ and weights $q^{2j}, q^{2j-2}, \ldots, q^{-2j}$ \cite[Ch.~VI]{kassel1995}; under $\tau$ this dimension is $\dim \tau(V_j) = 2j + 1$, while the quantum dimension is $[2j+1]_q$. At $q = 1$ the hypothesis is $\mathbf{C} \simeq \mathrm{Rep}(\mathrm{SU}(2))$, and the same classification is that of the irreducible representations of $\mathrm{SU}(2)$, equivalently the finite-dimensional simple $U(\mathfrak{sl}_2)$-modules \cite[Ch.~V]{kassel1995}.
 
-The symplectic form $\epsilon \colon \Lambda^2 V \to \mathbf{1}$
-([quantum observable universe](#def:quantum-observable-universe), axiom (iii)) is the
-unique (up to scalar) $G$-invariant alternating pairing on $V$.
+Since $j \mapsto 2j + 1$ is injective, $V_{1/2}$ is the only simple object of dimension $2$, so the fundamental object is $V = V_{1/2}$. By the Clebsch--Gordan rule $V_{1/2} \otimes V_{1/2} \cong V_0 \oplus V_1$, and $V^* \cong V$, so $\mathrm{End}(V) \cong V \otimes V^* \cong \mathbf{1} \oplus V_1$. The adjoint object $\mathrm{Ad}(A)$ is the complement of the unit in $\mathrm{End}(V)$, hence $\mathrm{Ad}(A) \cong V_1$, of dimension $3$. The symplectic form $\epsilon\colon \Lambda^2 V \to \mathbf{1}$ of axiom (iii) is the projection onto the summand $V_0$, which occurs once, so it is unique up to scalar.
+
+The Lean theorem `spin_labels` checks the dimension bookkeeping: $j \mapsto 2j + 1$ is injective, so $V_{1/2}$ is the only label of dimension $2$, the adjoint label has dimension $3$, and $2 \cdot 2 = 1 + 3$. The classification itself is cited. $\square$

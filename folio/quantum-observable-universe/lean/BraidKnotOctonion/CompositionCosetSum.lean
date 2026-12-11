@@ -89,7 +89,7 @@ theorem eq_of_mul_mem {c : Composition (n + 1)} {e₁ e₂ : Perm (Fin (n + 1))}
     (by simpa [inv_inv] using hmem)
   simpa using congrArg (·⁻¹) h
 
-variable (K : Type*) [Field K] (q : K)
+variable (K : Type*) [CommRing K] (q : K)
 
 /-- **`x_μ · T_e = Σ_{v ∈ S_μ} T_{e·v}`.**  Every coefficient is `1`; no `q` appears. -/
 theorem xComp_mul_Tw (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfComp c)]

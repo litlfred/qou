@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xu-et-al2015-po212",
+  "type": "article",
+  "title": "Alpha decay width of 212Po from a quartetting wave function approach",
+  "author": [
+    {
+      "family": "Xu",
+      "given": "Chang"
+    },
+    {
+      "family": "Ren",
+      "given": "Zhongzhou"
+    },
+    {
+      "family": "Röpke",
+      "given": "G."
+    },
+    {
+      "family": "Schuck",
+      "given": "P."
+    },
+    {
+      "family": "Funaki",
+      "given": "Y."
+    },
+    {
+      "family": "Horiuchi",
+      "given": "H."
+    },
+    {
+      "family": "Tohsaki",
+      "given": "A."
+    },
+    {
+      "family": "Yamada",
+      "given": "T."
+    },
+    {
+      "family": "Zhou",
+      "given": "Bo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1511.07584",
+  "note": "Referenced source (text withheld, fair use): library/xu-et-al2015-po212/. Uploaded copy: 1511.07584v1.pdf."
+}

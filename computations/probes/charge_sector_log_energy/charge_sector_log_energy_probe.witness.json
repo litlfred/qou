@@ -1,0 +1,267 @@
+{
+  "engine": "mpmath+sympy",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T19:36:16.452884+00:00",
+  "commitSha": "d1ccc9f13a1f1657fc87b65783fc3c172b1f60db",
+  "assertions": [
+    {
+      "name": "nucleon_sectors_equal_trace",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.BraidsAndKnots.NucleonWeightSpaceTraces.trace_word_eq"
+    },
+    {
+      "name": "electron_all_down_sector_trace_is_q3",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorWeights.electron_weight_A"
+    },
+    {
+      "name": "ratio_B_is_one_third",
+      "computed": "1/3",
+      "expected": "1/3",
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorLogEnergy.ratioB_eq_third"
+    },
+    {
+      "name": "ratio_A_below_two_thirds_at_q0",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorLogEnergy.ratioA_lt_two_thirds"
+    },
+    {
+      "name": "ratio_Aprime_below_two_ninths_at_q0",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorLogEnergy.ratioA'_lt_two_ninths"
+    },
+    {
+      "name": "B_gives_negative_proton_energy",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "positivity excludes normalisation B"
+    },
+    {
+      "name": "mass_chart_gives_negative_proton_energy_in_every_normalisation",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)"
+    },
+    {
+      "name": "sector_labels_not_markov_stable",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "k = n - 2d changes parity with n"
+    },
+    {
+      "name": "full_framed_trace_markov_invariant",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "def:mass-identity"
+    },
+    {
+      "name": "legendre_B_window_empty",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "no c makes e and p both positive under B"
+    },
+    {
+      "name": "legendre_sup_below_lean_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorLogEnergy.legendre_ratio_lt_third"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "charge_sector_log_energy_probe",
+  "scriptFile": "charge_sector_log_energy_probe.py",
+  "scriptHash": "878a8b82cb97",
+  "scriptCommitSha": "a65c3550369b9d404644ac00a27bb6c6f9334f97",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/charge_sector_log_energy/charge_sector_log_energy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/charge_sector_log_energy/charge_sector_log_energy_probe.py"
+  },
+  "description": "Exact charge-sector weights of beta_Bor (K = q^{+-1}) and the electron s0 s1 s0 (K = q^-3, from the affine charge map k = 2Q - 1 fixed by p and n), read with the additive energy E = -Lambda log Z and Lambda fixed by CAL-1 on the same functional. Reports (m_n - m_p)/m_e in normalisations B, A, A' (Lean QOU.Nuclear.ChargeSectorLogEnergy).",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "q0_pin": "proton (qou_substrate.constants.q_at)",
+    "work_dps": 80,
+    "output_dps": 50
+  },
+  "data": {
+    "nucleon_sector_traces": {
+      "3": "1",
+      "1": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+      "-1": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+      "-3": "1"
+    },
+    "electron_sector_traces": {
+      "3": "q**3",
+      "1": "q**3",
+      "-1": "q**3",
+      "-3": "q**3"
+    },
+    "normalisations": {
+      "B": {
+        "mass_chart_euler": {
+          "w_e": "-6",
+          "ratio_np_over_me_exact": "1/3",
+          "ratio_np_over_me_at_q0": "0.33333333333333333333333333333333333333333333333333",
+          "limit_q_to_1": "1/3",
+          "proton_energy_over_me_at_q0": "-0.15412531881637437230480899610345738773531727052694"
+        },
+        "Zn_over_Zp": "q**(-2)",
+        "Ze": "q**(-6)",
+        "ratio_np_over_me_exact": "1/3",
+        "ratio_np_over_me_at_q0": "0.33333333333333333333333333333333333333333333333333",
+        "limit_q_to_1": "1/3",
+        "limit_q_to_infinity": "1/3",
+        "proton_energy_over_electron_at_q0": "-1.9184153966877800942296265200594423128446737177817",
+        "ratio_np_over_me_by_electron_sector_at_q0": {
+          "3": "undefined (E_e = 0)",
+          "1": "1.0000000000000000000000000000000000000000000000000",
+          "-1": "0.50000000000000000000000000000000000000000000000000",
+          "-3": "0.33333333333333333333333333333333333333333333333333"
+        },
+        "comparison_measured_over_model": "7.5929648676594232558"
+      },
+      "A": {
+        "mass_chart_euler": {
+          "w_e": "-3*(q - 1)*(q + 1)/(q**2 + 1)",
+          "ratio_np_over_me_exact": "2*(q**2 + 1)/(3*(q - 1)*(q + 1))",
+          "ratio_np_over_me_at_q0": "6.4124939974784174411259542437020760610704322222307",
+          "limit_q_to_1": "oo",
+          "proton_energy_over_me_at_q0": "-1.9649830453083441450502473674237680055650866485495"
+        },
+        "Zn_over_Zp": "q**(-2)",
+        "Ze": "q**3/(q**2 + 1)**3",
+        "ratio_np_over_me_exact": "-log(q**(2/3))/log(q/(q**2 + 1))",
+        "ratio_np_over_me_at_q0": "0.099573990201564060452174249211289243773522964140252",
+        "limit_q_to_1": "0",
+        "limit_q_to_infinity": "2/3",
+        "proton_energy_over_electron_at_q0": "0.42692717226304406435386768400525682421990066282822",
+        "ratio_np_over_me_by_electron_sector_at_q0": {
+          "3": "0.14198931953910475680181203127951462472555357255647",
+          "1": "0.12433506785896228709103134069227785940054071865576",
+          "-1": "0.11058542192029093775428029576441318634971525389805",
+          "-3": "0.099573990201564060452174249211289243773522964140252"
+        },
+        "comparison_measured_over_model": "25.418166773234846247"
+      },
+      "A'": {
+        "mass_chart_euler": {
+          "w_e": "-3*(3*q**2 + 1)/(q**2 + 1)",
+          "ratio_np_over_me_exact": "2*(q**2 + 1)/(3*(3*q**2 + 1))",
+          "ratio_np_over_me_at_q0": "0.31686224599855853511582231593389666760979628158759",
+          "limit_q_to_1": "1/3",
+          "proton_energy_over_me_at_q0": "-0.097096222051876442198983391975095201091773449319619"
+        },
+        "Zn_over_Zp": "q**(-2)",
+        "Ze": "1/(q**3*(q**2 + 1)**3)",
+        "ratio_np_over_me_exact": "log(q**(2/3))/log(q**3 + q)",
+        "ratio_np_over_me_at_q0": "0.076670752058811984326010995989459676041426300543714",
+        "limit_q_to_1": "0",
+        "limit_q_to_infinity": "2/9",
+        "proton_energy_over_electron_at_q0": "0.32872869014779537119397836383617282038361656309353",
+        "ratio_np_over_me_by_electron_sector_at_q0": {
+          "3": "0.099573990201564060452174249211289243773522964140252",
+          "1": "0.090556880290803393738768272566281701907358197856861",
+          "-1": "0.083037282994955632242665474458217650679738778749446",
+          "-3": "0.076670752058811984326010995989459676041426300543714"
+        },
+        "comparison_measured_over_model": "33.011131640894269503"
+      }
+    },
+    "legendre_family_Aprime": {
+      "electron_log_energy": "2.7217867965996387020105258621607346093362332735297",
+      "electron_euler_weight": "6.3118911301572304370299585756091704066985958124854",
+      "proton_log_energy": "0.89472940850776317489953342282411899727095778309849",
+      "proton_euler_weight": "-0.61286078274101579679889540101157391971330781067629",
+      "c_window_electron_and_proton_positive": [
+        "-0.43121573874989166091",
+        "1.4599227650137635074"
+      ],
+      "ratio_at_c0_log_chart": "0.076670752058811984326010995989459676041426300543714",
+      "ratio_sup_on_window": "0.26209399275082489986778735635905470117370250073143",
+      "lean_bound_two_over_we": "0.31686224599855853511582231593389666760979628158759"
+    },
+    "legendre_family_all_normalisations": {
+      "B": {
+        "c_window": [
+          "-0.10434072031951951232",
+          "-1.2987408292140621112"
+        ],
+        "window_empty": true
+      },
+      "A": {
+        "c_window": [
+          "-6.7194680195811170866",
+          "1.4599227650137635074"
+        ],
+        "window_empty": false,
+        "ratio_sup_on_window": "1.2263541960932443363796049043362021242940522201574"
+      },
+      "A'": {
+        "c_window": [
+          "-0.43121573874989166091",
+          "1.4599227650137635074"
+        ],
+        "window_empty": false,
+        "ratio_sup_on_window": "0.26209399275082489986778735635905470117370250073143"
+      }
+    },
+    "markov": {
+      "sector_label_parity_flips_on_stabilisation": true,
+      "full_framed_trace_invariant_electron": true
+    },
+    "comparison_only": {
+      "measured_np_over_me": "2.5309882892198077519",
+      "Ze_A_that_would_match": "0.92085694976862419427",
+      "nucleon_scale_that_would_match_over_me": "12.128478131400841956",
+      "E0_over_me": "8.1917611721945038989",
+      "alpha_bind_8G_over_me": "7.3277247534177521204"
+    }
+  },
+  "caveats": [
+    "Diagnostic, scope (a). Measured masses enter only comparison_only and the comparison_measured_over_model fields. Not pre-registered (see docstring). The antineutrino energy is taken as 0; the 6-strand pair word fixes none."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

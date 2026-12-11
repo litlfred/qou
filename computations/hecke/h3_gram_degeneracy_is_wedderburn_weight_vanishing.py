@@ -223,7 +223,10 @@ def main() -> int:
         "z_D = -1/q forces q^4+q^2+1 = 0, no real root")
 
     # --- the melt DIRECTION under C, numerically at 50 dps ---
-    psi = mp.findroot(lambda x: x ** 3 - x ** 2 - 1, mp.mpf("1.4"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    psi = real_root_in([1, -1, 0, -1], 1, 2).approx()  # supergolden ratio, x^3 = x^2 + 1
     u_th = 1 / psi
     q_th = u_th ** 2
     y21C = sp.lambdify(u, sp.simplify(Y21.subs(z, Z_C)), "mpmath")

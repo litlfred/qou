@@ -35,7 +35,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Complex Set
 open scoped Real
@@ -91,4 +91,4 @@ theorem analyticAt_cpow_const {t : ℝ} {z : ℂ} (hz : z ∈ slitPlane) :
     AnalyticAt ℂ (fun w : ℂ => w ^ (t : ℂ)) z :=
   analyticAt_id.cpow analyticAt_const hz
 
-end QOU.Mathlib.Borel
+end Borel

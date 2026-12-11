@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "roche1990",
+  "type": "article-journal",
+  "title": "Ocneanu cell calculus and integrable lattice models",
+  "author": [
+    {
+      "family": "Roche",
+      "given": "Ph."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "127",
+  "page": "395-424",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). From the first page of the PDF (30 pp). UNVERIFIED: DOI. Ocneanu cell calculus applied to RSOS / integrable lattice models; a source for the cell (path) language of Hecke and Temperley-Lieb Markov traces."
+}

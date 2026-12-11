@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-shell-closure-stability",
@@ -13,9 +12,10 @@
   ],
   "label": "prf:shell-closure-stability",
   "kind": "proof",
-  "title": "Proof of Shell closure stability: categorical shell closures are local terminal objects",
+  "title": "Proof of Shell closure stability: monotone stability index and tight dual blocks at closures",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-stability"
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-stability",
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
   ],
   "text": "shell-closure-stability-proof.md",
   "provenance": "authored"

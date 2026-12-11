@@ -149,7 +149,11 @@ def main() -> int:
     print(f"  sign pattern: {signs}   (Lean h6_signs_of_small + chi_signs_of_small)")
 
     # informational: where 1 + 2 chi_5 changes sign
-    root = mp.findroot(lambda t: 1 + 2 * chi21(5, t), mp.mpf("0.09"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    # 1 + 2 chi_5(x) = -2x^5 - 10x^4 - 10x^3 + 10x^2 + 10x - 1: the unique root in [1/12, 1/10]
+    root = real_root_in([-2, -10, -10, 10, 10, -1], "1/12", "1/10").approx()
     print(f"  informational: 1 + 2 chi_5(x) = 0 at x* = {mp.nstr(root, 12)}  (> 1/12 = 0.0833, < 1/10)")
 
     elapsed = time.time() - t0

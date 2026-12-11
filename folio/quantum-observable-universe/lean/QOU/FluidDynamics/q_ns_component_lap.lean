@@ -430,10 +430,10 @@ variable {K : Type*} [Field K] (q : Kˣ)
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
 /-- Diagonal entry of `L` on `α^a β^m ζ^k`: `[a+k]_{q⁻²} [m+k+1]_{q²}`. -/
-noncomputable def cdiag (a m k : ℕ) : K := jk (qi * qi) (a + k) * jk ((q : K) * q) (m + k + 1)
+def cdiag (a m k : ℕ) : K := jk (qi * qi) (a + k) * jk ((q : K) * q) (m + k + 1)
 
 /-- Subdiagonal entry: the coefficient of `α^a β^m ζ^k` in `L(α^a β^m ζ^{k+1})`. -/
-noncomputable def csub (m k : ℕ) : K := (q : K) * jk (qi * qi) (k + 1) * jk ((q : K) * q) (m + k + 1)
+def csub (m k : ℕ) : K := (q : K) * jk (qi * qi) (k + 1) * jk ((q : K) * q) (m + k + 1)
 
 /-- `L(α^a β^m ζ^n)`, read in the coordinate `ζ`. -/
 noncomputable def clapX (a m : ℕ) : ℕ → K[X]

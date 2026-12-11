@@ -1,16 +1,9 @@
-*Existence.*
-By [QU-to-QOU lifting](#thm:qu-to-qou) and
-[genus-maximal :refterm[descent]{#descent}](#prop:genus-maximal-descent), the base curve is a smooth
-genus-$4$ curve $\Sigma$ with $\chi(\Sigma) = -6$.
-The Hurwitz bound gives $\lvert\mathrm{Aut}(\Sigma)\rvert \leq 252$;
-among genus-$4$ curves, :refterm[Bring's surface]{#brings-surface} achieves the maximum
-$\lvert S_5\rvert = 120$ (Edge, 1978), and the $S_5$-equivariant structure
-uniquely determines $\Sigma_4 \subset \mathbb{P}^4_R$.
-The :refterm[descent]{#descent} data (branch locus with $6$ points, $S_5$-symmetric
-ramification) defines a map $\Sigma \to \Sigma_4$, extending to a QOU
-morphism by functoriality of the Haar state on
-$\mathcal{O}_q(\mathrm{SU}(2))$.
+**Proof.** A morphism in $\mathbf{C}_{-6}$ has two layers, a map of base curves and a QOU map over it. On base curves the terminal property is a classical rigidity statement about Bring's curve, which is item 1. Item 2 adds the lifting hypothesis and reads off terminality.
 
-*Uniqueness.*
-By Tannaka--Krein rigidity, any two fibre-preserving monoidal functors
-between Tannakian categories are correspondingly isomorphic.
+*The base curve has genus four and is Bring's curve.* The Descartes condition $\chi_{\mathrm{eu}}(M_0)=-6$ and $\chi=2-2g$ for a closed orientable surface give $g=4$, so the base curve $\Sigma$ of an object of $\mathbf{C}_{-6}$ is a genus-$4$ curve with a faithful action of $S_5$. The Hurwitz bound allows at most $84(g-1)=252$ automorphisms, and in genus $4$ the largest automorphism group that occurs has order $120$; Bring's curve is the genus-$4$ curve with automorphism group $S_5$, and it is the only one carrying a faithful $S_5$-action \cite{edge1978}, \cite{weber2005}. Hence $\Sigma\cong\Sigma_4$, and $\mathrm{Aut}(\Sigma)=S_5$, since a faithful $S_5$ inside a group of order at most $120$ fills it.
+
+*Why only isomorphisms can occur.* A non-constant holomorphic map $f\colon\Sigma\to\Sigma_4$ of degree $d$ satisfies Riemann--Hurwitz, $2g(\Sigma)-2=d\,(2g(\Sigma_4)-2)+R$ with $R\ge0$, that is $6=6d+R$, so $d=1$ and $R=0$: $f$ is an isomorphism. This is why the category must be restricted to $S_5$-curves: a genus-$4$ curve not isomorphic to $\Sigma_4$ has no non-constant map to it at all.
+
+*Existence and uniqueness of the equivariant isomorphism.* Fix faithful actions $\rho\colon S_5\to\mathrm{Aut}(\Sigma)$ and $\rho_4\colon S_5\to\mathrm{Aut}(\Sigma_4)$, and any isomorphism $f_0\colon\Sigma\to\Sigma_4$. Conjugating by $f_0$ carries $\rho(S_5)=\mathrm{Aut}(\Sigma)$ onto $\mathrm{Aut}(\Sigma_4)=\rho_4(S_5)$, so $f_0\rho(g)f_0^{-1}=\rho_4(\theta(g))$ for an automorphism $\theta$ of $S_5$. Every automorphism of $S_5$ is inner, $\theta(g)=hgh^{-1}$, and then $f=\rho_4(h)^{-1}f_0$ satisfies $f\rho(g)=\rho_4(g)f$ for all $g$: an equivariant isomorphism exists. If $f'$ is another, then $f'f^{-1}$ is an automorphism $\rho_4(k)$ of $\Sigma_4$ commuting with every $\rho_4(g)$, so $k$ lies in the centre of $S_5$, which is trivial; hence $f'=f$. Without equivariance uniqueness would fail, because the $120$ automorphisms of $\Sigma_4$ all preserve $\chi$; this is why the morphisms are required to be $S_5$-equivariant.
+
+*The QOU layer.* A morphism to the Bring QOU lies over an $S_5$-equivariant map of base curves. That map is not constant, since its image point would be fixed by all of $S_5$, while the stabiliser of a point under a finite group of automorphisms of a curve is cyclic and $S_5$ is not. So it is a non-constant map, which by the two steps above must be the unique $S_5$-equivariant isomorphism $f$. Under the lifting hypothesis of item 2, $f$ lifts to exactly one QOU map, so the hom-set from any object to the Bring QOU has exactly one element, which is terminality. The hypothesis is needed: the algebra data of both universes is built from $\mathrm{Rep}(\mathrm{SU}_q(2))$ at the same $q$ ([Bring's surface is a QOU](#prop:brings-is-qou)), so a lift is to be expected, but no construction of it is given here, and Tannaka--Krein reconstruction identifies fibre functors only up to isomorphism, so it does not by itself give uniqueness of the lift. $\square$

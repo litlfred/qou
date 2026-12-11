@@ -1,0 +1,51 @@
+{
+ "results": {
+  "trefoil s0^3 s1": {
+   "zD_equal": false,
+   "zD_diff_at_q1": "0",
+   "zD_diff_at_q=11/10": "0.086440640835779554195",
+   "zS_equal": false,
+   "zS_diff_at_q1": "0",
+   "zS_diff_at_q=11/10": "0.20029146045633434245"
+  },
+  "Hopf s0^2 s1": {
+   "zD_equal": false,
+   "zD_diff_at_q1": "0",
+   "zD_diff_at_q=11/10": "-1.1804977678499357346",
+   "zS_equal": false,
+   "zS_diff_at_q1": "0",
+   "zS_diff_at_q=11/10": "-2.1572078863088688396"
+  },
+  "electron s0 s1 s0": {
+   "zD_equal": false,
+   "zD_diff_at_q1": "0",
+   "zD_diff_at_q=11/10": "-1.1804977678499357346",
+   "zS_equal": false,
+   "zS_diff_at_q1": "0",
+   "zS_diff_at_q=11/10": "-2.1572078863088688396"
+  },
+  "fig-8 (s0 s1^-1)^2": {
+   "zD_equal": true,
+   "zD_diff_at_q1": "0",
+   "zD_diff_at_q=11/10": "0",
+   "zS_equal": true,
+   "zS_diff_at_q1": "0",
+   "zS_diff_at_q=11/10": "0"
+  },
+  "Borromean V^3": {
+   "zD_equal": true,
+   "zD_diff_at_q1": "0",
+   "zD_diff_at_q=11/10": "0",
+   "zS_equal": true,
+   "zS_diff_at_q1": "0",
+   "zS_diff_at_q=11/10": "0"
+  }
+ },
+ "predictions_held": {
+  "P1": true,
+  "P2": false,
+  "P3": true
+ },
+ "trefoil_ratio_zD": "-u**20*(u**12 - u**8 - 1)/(u**12 + u**4 - 1)",
+ "scope": "(a) exact, no measured input, nothing wired"
+}

@@ -3,7 +3,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.PhiQPiece — Φ_q-piece sub-link of a braid closure
+# PhiQPiece — Φ_q-piece sub-link of a braid closure
 
 For a braid `β ∈ B_n` and a subset `S ⊆ {0, …, n-2}` of its crossing
 indices, the **Φ_q-piece** `K_S ⊆ S³` is the link obtained by smoothing
@@ -24,7 +24,7 @@ LaTeX label: `def:phi-q-piece`
 - [kauffman1991] Knots and Physics, World Scientific, ISBN 978-981-02-0343-7
 -/
 
-namespace QOU.PhiQPiece
+namespace PhiQPiece
 
 /-- Abstract braid: a finite list of (signed) Hecke-generator indices.
     `n` is the number of strands; each generator index is a `Fin (n-1)`.
@@ -66,4 +66,4 @@ noncomputable def subLink (β : Braid) (S : Finset (Fin (β.n - 1))) :
 theorem subLink_empty (β : Braid) :
     (subLink β ∅).hypVolume = 0 := rfl
 
-end QOU.PhiQPiece
+end PhiQPiece

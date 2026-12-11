@@ -1,0 +1,200 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1208.1586v4",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "489a020274ec1316f9062624c50aa5f84bdc93ed9198b6331559b84da15caf06",
+    "file": "arxiv-1208.1586v4.pdf"
+  },
+  "provenance": {
+    "title": "TETRAHEDRON AND 3D REFLECTION EQUATIONS FROM QUANTIZED ALGEBRA OF FUNCTIONS",
+    "authors": "ATSUO KUNIBA AND MASATO OKADO",
+    "arxiv": {
+      "id": "1208.1586",
+      "version": "4",
+      "primary_class": "math-ph",
+      "stamp_date": "26 Feb 2019"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 10,
+    "by_kind": {
+      "theorem": 6,
+      "proposition": 4,
+      "remark": 1,
+      "example": 4
+    },
+    "formalization_candidates": 10
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.4",
+      "name": null,
+      "statement": "yields the ﬁrst ever solution to it.",
+      "section_file": null,
+      "section_title": "Introduction",
+      "pages": "1-4",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "2.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Quantized algebra of functions Aq(SLn)",
+      "pages": "4-6",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2.2",
+      "name": "[39, 40]",
+      "statement": null,
+      "section_file": null,
+      "section_title": "Quantized algebra of functions Aq(SLn)",
+      "pages": "4-6",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[39, 40]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2.3",
+      "name": null,
+      "statement": "The equation (2.15) with R000",
+      "section_file": null,
+      "section_title": "Aq(SL3) and intertwiner",
+      "pages": "6-9",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "2.4",
+      "name": null,
+      "statement": "The matrices R and R = (Rabc",
+      "section_file": null,
+      "section_title": "Aq(SL3) and intertwiner",
+      "pages": "6-9",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "3.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Representations of Aq(Sp6)",
+      "pages": "12-13",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "3.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Constraints on parameters",
+      "pages": "13-16",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.4",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Constraints on parameters",
+      "pages": "13-16",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.5",
+      "name": null,
+      "statement": "(i) The matrix elements Kcmdn",
+      "section_file": null,
+      "section_title": "Constraints on parameters",
+      "pages": "13-16",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.8",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Birational 3D K",
+      "pages": "18-19",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ export default remark({
   cites: [
     "wenzl1988",
     "hoefsmit1974",
+    "codata2022",
   ],
   computation: {
     engine: "mpmath",

@@ -124,7 +124,7 @@ does not re-derive it as though it were news.
 There is a second, independent reason, and it is sharper: bean `qou-4g4a` proves the
 admissible interface band `[z − h, z] = [0.40362773835082593616, 0.61268803714646525160]`
 lies **strictly between** the two isospin weights — `μ₋` is 63.22 % below the floor and
-`μ₊` 22.85 % above the ceiling, with a 7.56 % margin on the tighter of the two `q`
+`μ₊` 22.85 % above the ceiling, with a 12.6 % margin on the tighter of the two `q`
 conditions, so it is not a knife-edge and not fixable by a better `q`. Using an isospin
 projector *as* the interface is therefore not merely unmotivated but **unavailable**: the
 two mechanisms compute on disjoint sets. (That separation on the lower side is a

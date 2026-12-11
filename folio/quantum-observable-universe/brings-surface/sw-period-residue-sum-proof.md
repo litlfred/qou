@@ -1,34 +1,13 @@
-By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), the $n$-th prolonged
-Seiberg--Witten differential $\lambda_{\mathrm{SW}}^{(n)}$ is the Cartan
-component of the abelianised connection on the :refterm[exceptional divisor]{#exceptional-divisor}
-$\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$. As a connection $1$-form on a
-genus-zero curve it is meromorphic, with poles confined to the branch points
-$z_c$ (the only points where the prolonged connection degenerates).
+**Proof.** The identity itself is the classical residue theorem; the work lies in saying which cycles it applies to and what it then forces.
 
-$\mathcal{S}_c$ is compact, so $\lambda_{\mathrm{SW}}^{(n)}$ has finitely many
-poles $p_1,\dots,p_k$, all at branch points. For a cycle $\gamma$ bounding a
-region whose poles are $E \subseteq \{p_1,\dots,p_k\}$, the residue theorem gives
+**The residue-sum identity.** By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), $\lambda_{\mathrm{SW}}^{(n)}$ is the Cartan component of the abelianised connection, a meromorphic $1$-form on the $z$-line whose poles lie at the branch points $z_c$, the only places where the prolonged connection degenerates. There are finitely many of them, $p_1,\dots,p_k$. Let $\gamma$ be a cycle that bounds a region $D$ of the $z$-line, with $\gamma$ avoiding the poles and $D$ containing exactly the poles in $E\subseteq\{p_1,\dots,p_k\}$. Cutting a small disc around each $p\in E$ out of $D$ leaves a region on which $\lambda_{\mathrm{SW}}^{(n)}$ is holomorphic, hence closed; Stokes' theorem then equates $\oint_\gamma\lambda_{\mathrm{SW}}^{(n)}$ with the sum of the integrals around the small circles, and each of these is $2\pi i\,\mathrm{Res}_p\lambda_{\mathrm{SW}}^{(n)}$ by the Laurent expansion at $p$ \cite{ahlfors1979}, \cite[Thm. 10.21]{forster1981}. This is the displayed formula. Its right-hand side is a finite sum of local Laurent coefficients, so once $E$ is known the period $a_D^{(n)}$ is computed without any contour integration.
 
-$$
-\oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}
-\;=\;
-2\pi i \sum_{p_j\,\in\,E}\mathrm{Res}_{p_j}\,\lambda_{\mathrm{SW}}^{(n)},
-$$
+**Why $E$ must be a proper subset.** The argument needs a cycle that bounds, and it gives nothing for a cycle that does not. On the $z$-line $\mathbb{P}^1(\mathbb{C})$ this is no restriction, since $H_1(\mathbb{P}^1)=0$ and every cycle bounds; but the same fact means there is no non-bounding cycle whose period could carry independent information. In the other direction, if $D$ is taken to contain every pole, its complement in the compact surface contains none, so applying the same Stokes argument to the complement shows $\oint_\gamma\lambda_{\mathrm{SW}}^{(n)}=0$: the residues of a meromorphic $1$-form on a compact Riemann surface sum to zero \cite[Thm. 10.21]{forster1981}. Hence a nonzero period $a_D^{(n)}$ is possible only if $E$ omits some poles. The statement therefore depends on a choice of $E$, and the identity does not single one out.
 
-the right-hand side being a finite sum of local residues. Identifying the
-left-hand side with the prolonged period $a_D^{(n)}$ of
-[Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation) gives the residue-sum
-shape: the period is computed by collecting residues, with no contour
-integration — *once $E$ is known*.
+**Classical-jet vanishing.** Under the classical prolongation the level-$n$ form is $d/dz$ applied to a meromorphic function $g$, so $\lambda_{\mathrm{SW}}^{(n)}=dg$ is exact. In a local coordinate $t$ at any pole, the Laurent series of $dg/dt$ is the termwise derivative of the Laurent series of $g$, and the derivative of $t^{m}$ is $m\,t^{m-1}$, which is never a nonzero multiple of $t^{-1}$. So every individual residue vanishes, and every residue sum is zero whatever $E$ is. This is the coefficient computation in the statement: at a simple branch point $z=z_c+t^2$ the residue slot of a $z$-derivative is multiplied by $(-2)+2=0$. A nonzero period at level $n$ therefore needs a prolongation that is not a classical derivative, such as a $q$-difference operator, before any choice of $E$ can help.
 
-**Scope.** The argument cannot run over all $k$ poles, nor appeal to a period
-over a generating cycle of $\mathcal{S}_c$. $\mathbb{P}^1(\mathbb{C})$ has
-$H_1 = 0$, so there is no generating cycle; and the residue theorem on a compact
-Riemann surface states that the residues over *all* poles **sum to zero**, which
-would give $a_D^{(n)} = 0$ at every level rather than the positive binding period
-the keystone requires. This vanishing is a derived consequence rather than a
-claim, and its contrapositive — a nonzero period forces a nonzero total
-residue — is what forces $E$ to be a *proper* subset. The companion statement
-[The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) carries the
-residue-sum shape as an explicit hypothesis; it does not derive it.
-$\qquad\blacksquare$
+**Bar-symmetry of the branch locus.** The branch points are the zeros of the discriminant $D(z,1)=-(16z^6+24z^5+35z^4+50z^3+35z^2+24z+16)$ of the colour cubic. Its coefficients are palindromic, so $z^6D(1/z,1)=D(z,1)$ and the zero set is stable under $z\mapsto1/z$. Palindromic polynomials of even degree reduce to half the degree in $w=z+z^{-1}$: using $z^2+z^{-2}=w^2-2$ and $z^3+z^{-3}=w^3-3w$, one finds $-z^{-3}D(z,1)=C(w)=16w^3+24w^2-13w+2$. The discriminant of $C$ is $-80000<0$, so $C$ has one real root $w_0$ and a complex-conjugate pair; the sign change $C(-2)=-4<0<23=C(-1)$ places $w_0$ in $(-2,-1)$. Because $|w_0|<2$, the two solutions of $z+z^{-1}=w_0$ are $e^{\pm i\theta}$ with $2\cos\theta=w_0$: they lie on the unit circle, where $z\mapsto1/z$ is complex conjugation, and the involution exchanges them, so the pair is stable. For a non-real root $w$ of $C$ the two solutions of $z+z^{-1}=w$ cannot lie on the unit circle, since $|z|=1$ would make $w=z+\bar z$ real, so they form a reciprocal pair off the circle, and the conjugate root gives a second such pair. The six branch points thus split as $2+4$, two on the unit circle and four off it in two reciprocal pairs, and the unit circle runs through two poles, so it is not an admissible $\gamma$.
+
+**Six poles at every level.** $D(z,1)$ is squarefree (its discriminant in $z$ is nonzero), so it has exactly six distinct roots, and they do not depend on $n$; what grows with $n$ is the order of the poles, not their number. A one-to-one matching of poles with partitions $\lambda\vdash n$ would need $p(n)\le6$, which fails from $p(5)=7$ on. This bounds only a pole-by-partition bijection and says nothing about the numerical value of the six-point residue sum.
+
+**What is assumed.** The Lean development takes the identity "period $=2\pi i\cdot\sum$ residues" as a field of the record it receives and returns it, so it does not formalise the residue theorem or the role of $E$. The cited declaration derives the consequence above: if the residues in the record sum to zero, the period is zero, and contrapositively a nonzero period forces a nonzero residue total. The body-order reading and the pole-order growth are not part of the statement; they are recorded in the [remark](#rem:sw-period-residue-sum-body-order) that follows. $\qquad\blacksquare$

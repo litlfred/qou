@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Notation Register, Categorical Glossary, and Index of Definitions"
+msgstr "سجل الرموز، والمسرد الفئوي، وفهرس التعريفات"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Symbol register and key collision avoidances"
+msgstr "سجل الرموز وأهم ما يُتجنَّب من تصادماتها"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of monoidal, rigid, and enriched categorical notions"
+msgstr "مسرد المفاهيم الفئوية الأحادية الشكل والصلبة والمُغناة"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of geometric, information-theoretic, and homological notions"
+msgstr "مسرد المفاهيم الهندسية والمعلوماتية والهومولوجية"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Index of definitions, theorems, propositions, and conjectures"
+msgstr "فهرس التعريفات والمبرهنات والقضايا والحدسيات"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Definition and notation indices by volume"
+msgstr "فهارس التعريفات والرموز بحسب المجلد"

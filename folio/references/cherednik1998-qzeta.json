@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cherednik1998-qzeta",
+  "type": "article",
+  "title": "On q-analogues of Riemann's zeta",
+  "author": [
+    {
+      "family": "Cherednik",
+      "given": "Ivan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9804099",
+  "note": "Referenced source (text withheld, fair use): library/cherednik1998-qzeta/. Uploaded copy: 9804099v3.pdf."
+}

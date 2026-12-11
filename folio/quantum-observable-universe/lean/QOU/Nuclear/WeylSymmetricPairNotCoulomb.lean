@@ -69,7 +69,7 @@ section GellMannNishijima
 variable {K : Type*} [Field K]
 
 /-- Strand charge `T₃ + B/2` with `B = 1/3`: `u ↦ 1/2 + 1/6`, `d ↦ −1/2 + 1/6`. -/
-noncomputable def strandCharge (u : Bool) : K :=
+def strandCharge (u : Bool) : K :=
   if u then 1 / 2 + 1 / 6 else -1 / 2 + 1 / 6
 
 /-- A three-strand block with `n` `u`-strands has charge `n − 1`. -/

@@ -1,0 +1,52 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bovier-eckhoff-gayrard-klein2004",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "2d015e365407e98cef1bb819f6018536baaa0c32f917b154483cd751de84f9f3",
+  "file": "bovier-eckhoff-gayrard-klein2004-jems-6-399.pdf"
+ },
+ "provenance": {
+  "title": "Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times",
+  "authors": "Anton Bovier, Michael Eckhoff, V\u00e9ronique Gayrard, Markus Klein",
+  "arxiv": null,
+  "doi": "10.4171/JEMS/14"
+ },
+ "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.2",
+   "name": "Sharp Eyring-Kramers asymptotics for capacities and mean exit times",
+   "statement": "In the small-noise regime epsilon -> 0, the Dirichlet capacity between metastable wells concentrates on minimal mountain-pass saddles z* of height hat{F}(x, D) = inf_omega sup_t F(omega(t)), yielding E_{x_i} tau_D ~ (2*pi / |lambda_1(z*)|) sqrt(|det nabla^2 F(z*)| / det nabla^2 F(x_i)) exp((F(z*) - F(x_i)) / epsilon).",
+   "section_file": null,
+   "section_title": "Sharp Eyring-Kramers asymptotics for capacities and mean exit times",
+   "pages": "407-408",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Combines the exact capacity-exit-time representation (2.27)-(2.28) with upper/lower Dirichlet variational bounds localized in tubes around minimal saddle points (\u00a75-\u00a76).",
+   "formalization_candidate": true,
+   "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/bovier-eckhoff-gayrard-klein2004.png.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-cited-01",
+   "block_iri": "library/bovier-eckhoff-gayrard-klein2004/blocks/thm-cited-01",
+   "claim_id": "bovier-eckhoff-gayrard-klein2004#theorem:3.2",
+   "lean_status": "formalized",
+   "lean_decls": [
+    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+   ],
+   "needs_lean_proof": false
+  }
+ ]
+}

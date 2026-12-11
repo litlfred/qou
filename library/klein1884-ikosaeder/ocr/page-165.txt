@@ -1,0 +1,46 @@
+156 II, 1. Historische Einleitung.
+
+Form, nur noch einen wesentlichen Parameter enthält. Hermite, und
+nach ihm wieder .Brioschi, haben sich ausführlich damit beschäftigt, die
+betreffende Tschirnhaustransformation in explieiter Form herzustellen.
+Wir würden genauer auf diese Arbeiten eingehen müssen, wenn
+selbige nicht wesentlich von der wiederholt genannten Forderung be-
+herrscht wären, die Invarianten der binären Form fünfter Ordnung
+zur Geltung zu bringen. So also sei hier nur kurz verwiesen: zu-
+nächst auf die elegante Mittheilung Hermites an Borchardt im
+59. Bande des Journals für Mathematik (1861), sodann auf dessen
+wiederholt genannte ausführliche Abhandlung Sur Vequation du cin-
+quieme degre, deren zweite Hälfte (Comptes Rendus t. 62 [1866] pag.
+715, 919, 959, 1054, 1161) der genauen Durchführung sämmtlicher
+bei der Kronecker’schen Methode nothwendig scheinender Rechnungen
+gewidmet ist, endlich auf eine Reihe von Bemerkungen, welche dann
+wieder Herr Brioschi den Hermite’schen Entwickelungen hinzugefügt
+hat (Comptes Rendus t. 63 [1866, 2], t. 73 [1871, 2], t. 80 [1875, 1])*).
+
+$ 7. Ueber Kroneeker’s Arbeit von 1861.
+
+Hatte Herr Kronecker in der ersten Mittheilung an Hermite seine
+Methode zur Auflösung der Gleichungen fünften Grades nur beiläufig
+und sozusagen an einem Beispiele demonstrirt, so ist er später (1861)
+ausführlicher auf Wesen und Prineipien derselben eingegangen **).
+Wir müssen hierüber an dieser Stelle um so ausführlicher berichten,
+als die betreffenden Ueberlegungen unserer eigenen Entwickelungen
+im Folgenden vielfach zu Grunde liegen, andererseits Herr Kronecker
+nur eine ausserordentlich knappe Darstellung gegeben und dabei alle
+Beweise bei Seite gelassen hat.
+
+Zunächst: Herr Kronecker unterscheidet ausdrücklich zwischen dem
+transcendenten und dem algebraischen Theile der Lösung. Der letztere,
+eigentlich wichtige, besteht in dem Inbegriff aller derjenigen alge-
+braischen Operationen, die nothwendig sind, um die allgemeine Glei-
+chung fünften Grades durch eine möglichst einfach gewählte Normal-
+gleichung zu ersetzen; wie man die Wurzeln dieser letzteren gegebenen
+Falles berechnen will, durch convergente unendliche Processe oder
+durch empirische Tabellen etc. ‘ete., ist eine Frage für sich, welche
+nicht weiter berührt wird. Sonach kommen jetzt die Jacobi’schen
+
+*) Man vergl. auch M. Roberts im ersten Bande der 2. Serie der Annali di
+Matematica (1867): Note sur les equations du cinquieme degre.
+**) Nämlich in der bereits genannten Mittheilung in den Berliner Monats-
+berichten, aus welcher sodann derjenige Theil, der sich auf Gleichungen fünften
+Grades bezieht, im 59. Bande von Borchardt's Jourmal wieder abgedruckt wurde.

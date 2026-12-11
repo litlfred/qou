@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kleiman1968",
+  "type": "chapter",
+  "title": "Algebraic cycles and the Weil conjectures",
+  "author": [
+    {
+      "family": "Kleiman",
+      "given": "Steven L."
+    }
+  ],
+  "container-title": "Dix exposés sur la cohomologie des schémas",
+  "publisher": "North-Holland",
+  "publisher-place": "Amsterdam",
+  "page": "359-386",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  }
+}

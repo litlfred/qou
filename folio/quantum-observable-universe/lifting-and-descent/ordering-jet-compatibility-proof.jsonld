@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-ordering-jet-compatibility",
@@ -15,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the admissible ordering extends through the jet tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "ordering-jet-compatibility-proof.md",
   "provenance": "authored"

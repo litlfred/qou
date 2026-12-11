@@ -38,16 +38,25 @@ structure QHarmonicForm (M : Type*) extends ReebDecomposition M where
   /-- The q-Laplacian vanishes: `Δ_q α = 0`. -/
   q_laplacian_vanishes : ∀ (p : M), q_laplacian p = 0
 
-/-- **Fermion**: a q-harmonic form with non-trivial vertical component.
+/-- **Fermion**: a q-harmonic form with a non-trivial component of non-zero
+    torus weight.
+    The paper's definition (`def:fermion-boson-decomposition`) uses the weight
+    split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
+    `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
+    and `vertical` as the non-zero-weight part.
     LaTeX: `\label{def:fermion}` -/
 structure Fermion (M : Type*) extends QHarmonicForm M where
-  /-- The vertical component is non-trivial. -/
+  /-- The non-zero-weight component is non-trivial: `wt_{≠0} α ≠ 0`. -/
   vertical_nontrivial : ∃ (p : M), vertical p ≠ 0
 
-/-- **Boson**: a q-harmonic form that is purely horizontal.
+/-- **Boson**: a q-harmonic form that is `T`-invariant (weight zero).
+    The paper's definition (`def:fermion-boson-decomposition`) uses the weight
+    split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
+    `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
+    and `vertical` as the non-zero-weight part.
     LaTeX: `\label{def:boson}` -/
 structure Boson (M : Type*) extends QHarmonicForm M where
-  /-- The form is purely horizontal: `ι_ξ α = 0`. -/
+  /-- The non-zero-weight component vanishes: `wt_{≠0} α = 0`. -/
   purely_horizontal : ∀ (p : M), vertical p = 0
 
 /-- A boson's total form equals its horizontal component. -/

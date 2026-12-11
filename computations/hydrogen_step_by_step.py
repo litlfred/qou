@@ -4,7 +4,7 @@ hydrogen_step_by_step.py — full per-term decomposition of m(¹H)
 Walks every term of the canonical 6-term mass tower for ¹H
 (= 1 proton + 1 electron, bound by ~13.6 eV) under the
 post-2026-05-03 paper-canonical convention (symmetric Li_2^q
-brane-tower per `prop:mass-endomorphism-tower`).
+brane-tower per `conj:mass-endomorphism-tower`).
 
 Goal: produce a single witness JSON listing every input, every
 term, every gap, and the cumulative error vs CODATA m(¹H).

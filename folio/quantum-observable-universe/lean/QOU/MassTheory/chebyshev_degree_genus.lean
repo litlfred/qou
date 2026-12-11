@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Degree.Definitions
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Data.Nat.Prime.Defs
 
 /-!
@@ -145,5 +146,53 @@ theorem chebyshev_degree_genus
     (heckeRecurrence p).leadingCoeff = 1 := by
   obtain ⟨hdeg, hmon⟩ := hecke_deg_monic p hp_pos
   exact ⟨hdeg, hmon⟩
+
+/-- Even/odd parts of the Hecke recurrence: `a (2k+1) = E_k(s²)` and
+    `a (2k) = s · O_k(s²)`, with `E_0 = 1`, `O_0 = 0`,
+    `O_{k+1} = E_k + O_k`, `E_{k+1} = u · O_{k+1} + E_k`. -/
+noncomputable def heckeEvenOdd : ℕ → Polynomial ℤ × Polynomial ℤ
+  | 0 => (1, 0)
+  | (k + 1) =>
+      let E := (heckeEvenOdd k).1
+      let O := (heckeEvenOdd k).2
+      (X * (E + O) + E, E + O)
+
+/-- **Parity split.** Odd-index terms are polynomials in `u = s²`; even-index
+    terms are `s` times polynomials in `u`. -/
+theorem hecke_split (k : ℕ) :
+    heckeRecurrence (2 * k + 1) = expand ℤ 2 (heckeEvenOdd k).1 ∧
+    heckeRecurrence (2 * k) = X * expand ℤ 2 (heckeEvenOdd k).2 := by
+  induction k with
+  | zero => simp [heckeRecurrence, heckeEvenOdd]
+  | succ k ih =>
+    obtain ⟨h1, h0⟩ := ih
+    have e2 : heckeRecurrence (2 * (k + 1))
+        = X * heckeRecurrence (2 * k + 1) + heckeRecurrence (2 * k) := by
+      rw [show 2 * (k + 1) = 2 * k + 2 by ring]; rfl
+    have e3 : heckeRecurrence (2 * (k + 1) + 1)
+        = X * heckeRecurrence (2 * (k + 1)) + heckeRecurrence (2 * k + 1) := by
+      rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 2 by ring]; rfl
+    have hE : heckeRecurrence (2 * (k + 1))
+        = X * expand ℤ 2 ((heckeEvenOdd (k + 1)).2) := by
+      rw [e2, h1, h0]; simp [heckeEvenOdd, map_add]; ring
+    refine ⟨?_, hE⟩
+    rw [e3, hE, h1]; simp [heckeEvenOdd, map_add, map_mul, expand_X]; ring
+
+/-- **Chebyshev degree equals Seifert genus, in `u = s²`**
+    ([`lem:chebyshev-degree-genus`]).  For odd `p`, `a p = g(s²)` for a
+    monic `g ∈ ℤ[u]` of degree `(p − 1)/2 = g(T_{2,p})`. -/
+-- Ref: [leitner2026] brings-surface/chebyshev-degree-genus.md
+theorem chebyshev_degree_genus_in_u (p : ℕ) (hp : Odd p) :
+    ∃ g : Polynomial ℤ, heckeRecurrence p = expand ℤ 2 g ∧
+      g.natDegree = (p - 1) / 2 ∧ g.Monic := by
+  obtain ⟨k, rfl⟩ := hp
+  obtain ⟨hdeg, hmon⟩ := hecke_deg_monic (2 * k + 1) (by omega)
+  have hs := (hecke_split k).1
+  refine ⟨(heckeEvenOdd k).1, hs, ?_, ?_⟩
+  · rw [hs, natDegree_expand] at hdeg
+    omega
+  · rw [hs] at hmon
+    unfold Monic at hmon ⊢
+    rwa [leadingCoeff_expand two_pos] at hmon
 
 end QOU.Archimedean

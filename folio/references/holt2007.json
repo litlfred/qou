@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "holt2007",
+  "type": "article-journal",
+  "title": "Shell model description of the 14C dating beta decay with Brown-Rho-scaled NN interactions",
+  "author": [
+    {
+      "family": "Holt",
+      "given": "J. W."
+    },
+    {
+      "family": "Brown",
+      "given": "G. E."
+    },
+    {
+      "family": "Kuo",
+      "given": "T. T. S."
+    },
+    {
+      "family": "Holt",
+      "given": "J. D."
+    },
+    {
+      "family": "Machleidt",
+      "given": "R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0710.0310",
+  "note": "arXiv:0710.0310. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. Lett. 100, 062501 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevLett.100.062501"
+}

@@ -143,7 +143,8 @@ def main():
 
     # LEMMA 3 — framing GF = χ_λ/(1 − t q^{2c}) (corollary of proved θ_λ=q^{2c})
     log("=== LEMMA 3: framing GF Σ_m t^m χ_λ(β·Δ^{2m}) = χ_λ(β)/(1−t·q^{2c}) ===")
-    DELTA2 = [(0, 'sigma'), (1, 'sigma')] * 3
+    import named_braid_words as NBW  # noqa: E402
+    DELTA2 = NBW.full_twist("gen_name")
     t = sp.Symbol('t')
     chi, bp, bn = diff_chars(1)
     lemma3_ok = True

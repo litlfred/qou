@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "rudyak2001-pl-structures",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0105047v2.pdf",
+  "sha256": "4ab70e0d17a86c89c1cd89d3dfec1fe7733710ea4f12a85c8915f0e20510ce81"
+ },
+ "provenance": {
+  "title": "Piecewise linear structures on topological manifolds",
+  "year": 2001
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

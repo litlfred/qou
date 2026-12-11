@@ -73,9 +73,9 @@ namespace QOU.BringsSurface.HurwitzBoundAndTriangleGroups
 open MulAction Equiv
 open QOU.BringRegularMap
 open QOU.BringsSurface.BringMapChain
-open QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.MapGenusNonneg
+open CombinatorialMapQuotient
+open CombinatorialMapEuler
+open MapGenusNonneg
 open QOU.BringsSurface.IrreducibleH1ForcesGenusFour
 open QOU.BringsSurface.RiemannHurwitzCellular
 open QOU.BringsSurface.GenusFourFromEquivariantMap
@@ -725,7 +725,9 @@ theorem exists_branchedRH_of_orientable_surface
         + (Nat.card (Cycles (B.sigma * B.alpha)) : ℕ) = 2 - 2 * (M.genus : ℤ) := by
     have he := B.euler_char_eq_two_sub_two_genus
     rw [barycentric_surface_genus M] at he
-    exact he
+    simpa only [OrientableCombinatorialSurface.euler_char, OrientableCombinatorialSurface.num_vertices,
+      OrientableCombinatorialSurface.num_edges, OrientableCombinatorialSurface.num_faces,
+      numCycles_eq_natCard] using he
   letI iV := cycleAction (G := G) hσB
   letI iE := cycleAction (G := G) hαB
   letI iF := cycleAction (G := G) (hσB.mul hαB)

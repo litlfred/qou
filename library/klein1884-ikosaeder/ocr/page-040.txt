@@ -1,0 +1,49 @@
+1, 2. Einführung von x + iy. 31
+
+hinausführt. Es sind dies die homogenen Variabelen. Indem wir z durch
+2,:2, ersetzen, spaltet sich die Substitution (1) (und analog jede Sub-
+stitution (2)) in zwei getrennte Operationen:
+
+(8) W =a2,+P%,
+
+2 = ya + 02,
+wo nun der absolute Werth der Substitutionsdeterminante («d — By)
+von besonderer Wichtigkeit sein wird. Statt der Gleichungen f(2)—=0
+
+oder f (> ) = 0 werden wir dann, indem wir mit einer geeigneten
+2
+
+Potenz von 2, multiplieiren, die Form f(2,, 2) zu betrachten haben.
+Diese Form hat immer (was ein erster Vortheil der homogenen Schreib-
+weise ist) denselben Grad, wie die zugehörige Punktgruppe, indem
+das Auftreten des Punktes z— © jetzt durch einen Factor 2, von f
+indieirt ist. Wir erkennen zugleich, dass mit dem Uebergange zur
+Form f eine neue Unterscheidung gesetzt ist. Denn bei den Sub-
+stitutionen (3) braucht f nicht absolut ungeändert zu bleiben, es kann
+sich um einen Factor ändern, und es wird sich darum handeln, diesen
+Factor zu bestimmen. Hierüber hinaus aber gewinnen wir, indem wir
+die formentheoretischen Betrachtungen voranstellen, den Anschluss an
+diejenige wichtige Disciplin der modernen Algebra, welche man als
+Invariantentheorie der binären Formen bezeichnet; dieselbe wird uns in
+den complicirteren Fällen behülflich sein, um aus einer Form f alle
+anderen in einfacher Weise abzuleiten. Ich nenne gleich das Resultat,
+in welchem die hiermit geschilderten Betrachtungen ceulminiren (siehe
+den vorletzten Paragraphen dieses Kapitels). Es ist dieses, dass für
+jede umseren Rotationsgruppen entsprechende Gruppe” von linearen Substitu-
+tionen (1) eine zugehörige rationale Function:
+
+(4) Z= ER)
+
+gefunden wird, welche die verschiedenen zur Gruppe gehörigen Punktgruppen
+repräsentirt, indem mam sie einer wechselnden Constanten gleichsetzt. Aber
+zugleich gewinnen wir, indem wir jene Substitutionsgruppen etc. wirk-
+lich aufstellen, eine Reihe neuer Probleme, an welche später die weiter-
+gehende Entwieklung anzuknüpfen haben wird”).
+
+*) Man vergleiche durchwvg die bereits genannte Arbeit: Ueber binäre Formen
+mit linearen Transformationen in sich selbst, im 9. Bande der Math. Annalen (1875).
+Es ist dort zum ersten Male der Gedankengang, der nun in den Entwicklungen des
+ersten und zweiten Kapitels des Textes zur ausführlichen Darlegung gelangt, in seinen
+Grundzügen angegeben. Die hauptsächlichen Resultate hatte ich bereits im Juni
+1874 der Erlanger physikalisch-medicinischen Gesellschaft mitgetheilt (cf. Sitzungs-
+berichte derselben).

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ge-meng-wang-yang-2024",
+  "type": "article-journal",
+  "title": "On the Volume Conjecture for hyperbolic Dehn-filled 3-manifolds along the twist knots",
+  "author": [
+    {
+      "family": "Ge",
+      "given": "Huabin"
+    },
+    {
+      "family": "Meng",
+      "given": "Yunpeng"
+    },
+    {
+      "family": "Wang",
+      "given": "Chuwen"
+    },
+    {
+      "family": "Yang",
+      "given": "Yuxuan"
+    }
+  ],
+  "URL": "https://arxiv.org/abs/2410.20489",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-04; five-tetrahedron Whitehead triangulation, W((p,q),(1,−p′)) = K_p′(p,q)."
+}

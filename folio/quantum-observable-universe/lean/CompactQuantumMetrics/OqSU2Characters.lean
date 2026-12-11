@@ -174,30 +174,37 @@ theorem exists_nondiag_char_at_one [Nontrivial R] :
 
 section haar
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable (q : Rˣ)
 
-/-- **Haar is invariant under every point of `Aut⊗(τ)`** (right translation), for
-`q² ≠ 1`. -/
-theorem haarState_rightTrans_char (hq : (q : K) ^ 2 ≠ 1) (χ : OqSU2 K q →ₐ[K] K)
-    (x : OqSU2 K q) : haarState q (rightTrans q χ x) = haarState q x := by
-  have hu : IsUnit ((q : K) ^ 2 - 1) := (sub_ne_zero.mpr hq).isUnit
-  rw [char_eq_diagChar hu χ]
-  exact haarState_rightTrans_diagChar q _ x
+/-- **Every zero-weight functional (hence Haar) is invariant under right translation by every
+point of `Aut⊗(τ)`** over `[CommRing R]` when `q² − 1` is a unit. -/
+theorem zeroWeightFunctional_rightTrans_char (lam : ℕ → R) (hq : IsUnit ((q : R) ^ 2 - 1))
+    (χ : OqSU2 R q →ₐ[R] R) (x : OqSU2 R q) :
+    zeroWeightFunctional q lam (rightTrans q χ x) = zeroWeightFunctional q lam x := by
+  rw [char_eq_diagChar hq χ]
+  exact zeroWeightFunctional_rightTrans_diagChar q lam _ x
 
-/-- **Haar is invariant under every point of `Aut⊗(τ)`** (left translation), for
-`q² ≠ 1`. -/
-theorem haarState_leftTrans_char (hq : (q : K) ^ 2 ≠ 1) (χ : OqSU2 K q →ₐ[K] K)
-    (x : OqSU2 K q) : haarState q (leftTrans q χ x) = haarState q x := by
-  have hu : IsUnit ((q : K) ^ 2 - 1) := (sub_ne_zero.mpr hq).isUnit
-  rw [char_eq_diagChar hu χ]
-  exact haarState_leftTrans_diagChar q _ x
+/-- **Every zero-weight functional (hence Haar) is invariant under left translation by every
+point of `Aut⊗(τ)`** over `[CommRing R]` when `q² − 1` is a unit. -/
+theorem zeroWeightFunctional_leftTrans_char (lam : ℕ → R) (hq : IsUnit ((q : R) ^ 2 - 1))
+    (χ : OqSU2 R q →ₐ[R] R) (x : OqSU2 R q) :
+    zeroWeightFunctional q lam (leftTrans q χ x) = zeroWeightFunctional q lam x := by
+  rw [char_eq_diagChar hq χ]
+  exact zeroWeightFunctional_leftTrans_diagChar q lam _ x
 
-/-- **The modular automorphism is a point of `Aut⊗(τ)` acting on both sides.**
-Woronowicz's `σ = (q⁻²α, β, γ, q²δ)` of `haarState_modular` is left translation by the
-diagonal character `χ_{q⁻¹}` composed with right translation by the same character:
-`σ(x) = χ_{q⁻¹} ⋆ x ⋆ χ_{q⁻¹}`. -/
+theorem haarStateUnits_rightTrans_char (uSq : ℕ → Rˣ) (hq : IsUnit ((q : R) ^ 2 - 1))
+    (χ : OqSU2 R q →ₐ[R] R) (x : OqSU2 R q) :
+    haarStateUnits q uSq (rightTrans q χ x) = haarStateUnits q uSq x :=
+  zeroWeightFunctional_rightTrans_char q _ hq χ x
+
+theorem haarStateUnits_leftTrans_char (uSq : ℕ → Rˣ) (hq : IsUnit ((q : R) ^ 2 - 1))
+    (χ : OqSU2 R q →ₐ[R] R) (x : OqSU2 R q) :
+    haarStateUnits q uSq (leftTrans q χ x) = haarStateUnits q uSq x :=
+  zeroWeightFunctional_leftTrans_char q _ hq χ x
+
+/-- **The modular automorphism is a point of `Aut⊗(τ)` acting on both sides (`[CommRing R]`).** -/
 theorem modularAut_eq_twoSided :
-    modularAut q = (leftTrans q (diagCharAlgHom q q⁻¹)).comp
+    modularAut (R := R) q = (leftTrans q (diagCharAlgHom q q⁻¹)).comp
       (rightTrans q (diagCharAlgHom q q⁻¹)) := by
   rw [leftTrans_diagChar, rightTrans_diagChar]
   apply algHom_ext <;> simp [modularAut, torusScaleAlgHom, smul_smul] <;> ring_nf

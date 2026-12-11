@@ -1,9 +1,4 @@
-The proof is the constructive sequential cyclotomic-division
-algorithm. The general existence/uniqueness of the cyclotomic
-expansion (with $a_m \in \mathbb{Z}[q^{\pm 1}]$, no termination)
-is the content of
-([Habiro completion](#prop:full-pole-structure-mass-trace)); the
-present proof specialises to atomic braids and establishes termination.
+The idea is that the $q$-Pochhammer symbols form a staircase, $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, so an integer polynomial can be expanded in them by dividing successively by $1 - u, 1 - u^2, 1 - u^3, \ldots$ and keeping the remainder at each stage. Each division takes the remainder as the next coefficient and lowers the degree of the quotient by the degree of the divisor, so the process stops, and the degree bound on the remainders makes the coefficients unique. The general existence of a cyclotomic expansion of the cleared numerator, with no termination claim, is part 2 of the [Habiro completion](#prop:full-pole-structure-mass-trace); the steps below give termination and the depth bound.
 
 ### Step 1: Integrality of $p(u)$
 
@@ -16,7 +11,7 @@ $\mathrm{tr}_M$ via $q$-hook products
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, also cyclotomic in $u$.
 Markov–Jones integrality \cite{jones1987} Thm 3 gives
 $\mathrm{tr}_M(T_w, q) \in \mathbb{Z}[u, u^{-1}] \cdot D(u)^{-1}$;
-multiplying by $D(u)$ yields $p(u) \in \mathbb{Z}[u, u^{-1}]$.
+multiplying by $D(u)$ yields a Laurent polynomial in $\mathbb{Z}[u, u^{-1}]$, and multiplying further by a suitable power $u^{e}$ clears its negative powers. We write $p(u) \in \mathbb{Z}[u]$ for the resulting polynomial and $d := \deg p$.
 
 ### Step 2: Sequential cyclotomic division
 
@@ -35,26 +30,25 @@ gives **integrality** and the **degree bound**.
 
 ### Step 3: Termination
 
-At each step $\deg p_{m+1} = \deg p_m - (m+1) + \deg a_m \leq
-\deg p_m - 1$, so $\deg p_m$ is strictly decreasing in any step
-producing a nonzero $a_m$. The process terminates after finitely
-many steps. The total degree gain $\sum_{k=0}^m (k+1) =
-\binom{m+2}{2}$ then gives $m_{\max} \leq \lceil \sqrt{2d} \rceil$
-where $d = \deg p$.
+If $\deg p_m \leq m$, then $a_m = p_m$ and $p_{m+1} = 0$, so the
+recursion stops. If $\deg p_m > m$, then $\deg(p_m - a_m) = \deg p_m$
+because $\deg a_m \leq m$, and therefore
+$\deg p_{m+1} = \deg p_m - (m+1)$. Hence, as long as the recursion
+runs, $\deg p_m = d - \sum_{k=0}^{m-1}(k+1) = d - \binom{m+1}{2}$,
+which is strictly decreasing, and the process terminates after finitely
+many steps. The last step $M = m_{\max}$ is reached with $p_M \neq 0$ (for $p \neq 0$), so $\deg p_M = d - \binom{M+1}{2} \geq 0$, which is the bound $M(M+1)/2 \leq d$ of the statement, and hence $M \leq \lceil \sqrt{2d} \rceil$.
 
 ### Step 4: Reconstruction and uniqueness
 
-Unrolling the recursion gives
+Unrolling the recursion, $p_m = a_m + (1 - u^{m+1})\,p_{m+1}$ at each stage, so substituting each line into the one before gives
 $p(u) = \sum_{m \leq m_{\max}} a_m(u)\,(u; u)_m$. For uniqueness,
-at the smallest $m$ where $a_m \neq a_m'$ the polynomial
-$a_m - a_m'$ would be divisible by $1 - u^{m+1}$, but
+suppose two such expansions differ and let $m$ be the smallest index where $a_m \neq a_m'$. Subtracting the expansions, the terms below $m$ cancel, every term above $m$ contains the factor $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, and cancelling the common factor $(u;u)_m$ (a nonzero element of the domain $\mathbb{Z}[u]$) shows that
+$a_m - a_m'$ is divisible by $1 - u^{m+1}$, but
 $\deg(a_m - a_m') \leq m < m+1 = \deg(1 - u^{m+1})$ — contradiction.
 
-## Computational verification
+## Examples
 
-The symbolic pipeline the formal derivation implements
-the cyclotomic-division algorithm and verifies the corollary for
-the smallest atomic braids:
+For the smallest atomic braids the algorithm gives:
 
 | Braid | $\deg_u p(u)$ | # Habiro terms | $m_{\max}$ | $\sqrt{2 d}$ bound |
 |:------|:-:|:-:|:-:|:-:|
@@ -62,15 +56,9 @@ the smallest atomic braids:
 | neutron $(Z{=}0, N{=}1)$  | $40$  | $9$  | $8$  | $\lceil \sqrt{80} \rceil = 9$   |
 | deuteron $(Z{=}1, N{=}1)$ | $104$ | $14$ | $13$ | $\lceil \sqrt{208} \rceil = 15$ |
 
-Observed $m_{\max}$ saturates the Step-3 bound to within one step,
+In these examples the number of Habiro terms is within one of the Step-3 bound,
 consistent with the cyclotomic structure of $p(u)$ inherited from
-Markov–Jones integrality. Pointwise agreement with the
-canonical-interpolation pipeline at $q_0 \approx 1.1100$ to 50
-decimal digits cross-validates the two paths:
-
-- $\mathrm{tr}_M(\mathrm{proton}, q_0) = 2.12258250945\ldots$
-- $\mathrm{tr}_M(\mathrm{neutron}, q_0) = 1.58939344595\ldots$
-- $\mathrm{tr}_M(\mathrm{deuteron}, q_0) = 0.17743692421\ldots$
+Markov–Jones integrality.
 
 These finite Habiro expansions realise the atomic-braid Markov
 trace as the **finitely-supported** elements of the Habiro ring

@@ -1,0 +1,490 @@
+{
+  "schema": "witness/v1",
+  "probe": "qbeta_network_dispersal_threshold_probe",
+  "issue": 10846,
+  "model": "Metropolis KMS chain on {0,1}^9 lumped to birth-death on u=0..9; threshold = first passage to level b",
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874",
+  "Lambda_MeV": "3.7444596599416103248",
+  "comparison": {
+    "tau_n_s_PDG": "878.4",
+    "needed_T_hbar_over_Lambda": "4.997073254e+24"
+  },
+  "max_mean_first_passage": {
+    "start": 9,
+    "threshold": 0,
+    "closed_form_in_q": "q**2*(280*q**16 + 2555*q**14 + 10405*q**12 + 24875*q**10 + 38629*q**8 + 40751*q**6 + 29809*q**4 + 15551*q**2 + 7129)/280",
+    "value_hbar_over_Lambda": "1567.6315084373893207",
+    "seconds": "2.755628039e-19",
+    "shortfall_orders_of_magnitude": "21.5035"
+  },
+  "all_pairs": [
+    {
+      "start": 0,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "1.0"
+    },
+    {
+      "start": 0,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "2.2264567192957197573"
+    },
+    {
+      "start": 0,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "3.7965876338052859302"
+    },
+    {
+      "start": 0,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "5.9337889596090011739"
+    },
+    {
+      "start": 0,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "9.1215229435482500951"
+    },
+    {
+      "start": 0,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "14.605693263527758203"
+    },
+    {
+      "start": 0,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "26.508188123113015095"
+    },
+    {
+      "start": 0,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "64.820654359968300256"
+    },
+    {
+      "start": 0,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "322.59231084120780913"
+    },
+    {
+      "start": 1,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1374.1167380863083222"
+    },
+    {
+      "start": 1,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "1.2264567192957197573"
+    },
+    {
+      "start": 1,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "2.7965876338052859302"
+    },
+    {
+      "start": 1,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "4.9337889596090011739"
+    },
+    {
+      "start": 1,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "8.1215229435482500951"
+    },
+    {
+      "start": 1,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "13.605693263527758203"
+    },
+    {
+      "start": 1,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "25.508188123113015095"
+    },
+    {
+      "start": 1,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "63.820654359968300256"
+    },
+    {
+      "start": 1,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "321.59231084120780913"
+    },
+    {
+      "start": 2,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1512.4051142618809717"
+    },
+    {
+      "start": 2,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "138.28837617557264944"
+    },
+    {
+      "start": 2,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "1.5701309145095661729"
+    },
+    {
+      "start": 2,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "3.7073322403132814166"
+    },
+    {
+      "start": 2,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "6.8950662242525303378"
+    },
+    {
+      "start": 2,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "12.379236544232038446"
+    },
+    {
+      "start": 2,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "24.281731403817295338"
+    },
+    {
+      "start": 2,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "62.594197640672580499"
+    },
+    {
+      "start": 2,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "320.36585412191208937"
+    },
+    {
+      "start": 3,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1543.1886227498946265"
+    },
+    {
+      "start": 3,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "169.07188466358630428"
+    },
+    {
+      "start": 3,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "30.783508488013654842"
+    },
+    {
+      "start": 3,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "2.1372013258037152437"
+    },
+    {
+      "start": 3,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "5.3249353097429641649"
+    },
+    {
+      "start": 3,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "10.809105629722472273"
+    },
+    {
+      "start": 3,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "22.711600489307729165"
+    },
+    {
+      "start": 3,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "61.024066726163014326"
+    },
+    {
+      "start": 3,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "318.7957232074025232"
+    },
+    {
+      "start": 4,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1554.1813978683178581"
+    },
+    {
+      "start": 4,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "180.0646597820095359"
+    },
+    {
+      "start": 4,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "41.776283606436886464"
+    },
+    {
+      "start": 4,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "10.992775118423231621"
+    },
+    {
+      "start": 4,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "3.1877339839392489212"
+    },
+    {
+      "start": 4,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "8.6719043039187570295"
+    },
+    {
+      "start": 4,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "20.574399163504013921"
+    },
+    {
+      "start": 4,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "58.886865400359299082"
+    },
+    {
+      "start": 4,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "316.65852188159880795"
+    },
+    {
+      "start": 5,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1559.5192596249312234"
+    },
+    {
+      "start": 5,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "185.40252153862290117"
+    },
+    {
+      "start": 5,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "47.114145363050251733"
+    },
+    {
+      "start": 5,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "16.330636875036596891"
+    },
+    {
+      "start": 5,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "5.3378617566133652698"
+    },
+    {
+      "start": 5,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "5.4841703199795081083"
+    },
+    {
+      "start": 5,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "17.386665179564765"
+    },
+    {
+      "start": 5,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "55.699131416420050161"
+    },
+    {
+      "start": 5,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "313.47078789765955903"
+    },
+    {
+      "start": 6,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1562.6848790437320211"
+    },
+    {
+      "start": 6,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "188.56814095742369892"
+    },
+    {
+      "start": 6,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "50.279764781851049481"
+    },
+    {
+      "start": 6,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "19.496256293837394639"
+    },
+    {
+      "start": 6,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "8.5034811754141630178"
+    },
+    {
+      "start": 6,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "3.1656194188007977481"
+    },
+    {
+      "start": 6,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "11.902494859585256892"
+    },
+    {
+      "start": 6,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "50.214961096440542053"
+    },
+    {
+      "start": 6,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "307.98661757768005092"
+    },
+    {
+      "start": 7,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1564.8236528160576541"
+    },
+    {
+      "start": 7,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "190.70691472974933188"
+    },
+    {
+      "start": 7,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "52.418538554176682445"
+    },
+    {
+      "start": 7,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "21.635030066163027603"
+    },
+    {
+      "start": 7,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "10.642254947739795981"
+    },
+    {
+      "start": 7,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "5.3043931911264307117"
+    },
+    {
+      "start": 7,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "2.1387737723256329636"
+    },
+    {
+      "start": 7,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "38.312466236855285161"
+    },
+    {
+      "start": 7,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "296.08412271809479403"
+    },
+    {
+      "start": 8,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1566.3994559832225568"
+    },
+    {
+      "start": 8,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "192.28271789691423455"
+    },
+    {
+      "start": 8,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "53.99434172134158511"
+    },
+    {
+      "start": 8,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "23.210833233327930268"
+    },
+    {
+      "start": 8,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "12.218058114904698646"
+    },
+    {
+      "start": 8,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "6.8801963582913333766"
+    },
+    {
+      "start": 8,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "3.7145769394905356285"
+    },
+    {
+      "start": 8,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "1.5758031671649026649"
+    },
+    {
+      "start": 8,
+      "threshold": 9,
+      "T_hbar_over_Lambda": "257.77165648123950887"
+    },
+    {
+      "start": 9,
+      "threshold": 0,
+      "T_hbar_over_Lambda": "1567.6315084373893207"
+    },
+    {
+      "start": 9,
+      "threshold": 1,
+      "T_hbar_over_Lambda": "193.51477035108099848"
+    },
+    {
+      "start": 9,
+      "threshold": 2,
+      "T_hbar_over_Lambda": "55.226394175508349041"
+    },
+    {
+      "start": 9,
+      "threshold": 3,
+      "T_hbar_over_Lambda": "24.442885687494694199"
+    },
+    {
+      "start": 9,
+      "threshold": 4,
+      "T_hbar_over_Lambda": "13.450110569071462578"
+    },
+    {
+      "start": 9,
+      "threshold": 5,
+      "T_hbar_over_Lambda": "8.1122488124580973078"
+    },
+    {
+      "start": 9,
+      "threshold": 6,
+      "T_hbar_over_Lambda": "4.9466293936572995598"
+    },
+    {
+      "start": 9,
+      "threshold": 7,
+      "T_hbar_over_Lambda": "2.8078556213316665961"
+    },
+    {
+      "start": 9,
+      "threshold": 8,
+      "T_hbar_over_Lambda": "1.2320524541667639313"
+    }
+  ],
+  "verdict": "scope-(a) negative: on the nine-strand configuration graph with KMS (q^2u) weights, every mean first-passage time is a rational function of q of bounded degree, at most about 1.6e3 hbar/Lambda at q0 (21.5 orders short). A lifetime needs a suppression of roughly 10^24 that this dispersal model does not contain. A threshold picture needs a separate small factor (a weak coupling, or a barrier grown with strand number) that has to be derived. It cannot be put in by hand.",
+  "weak_link_test": {
+    "Gamma_per_s": "0.00104198002659278",
+    "tau_n_bare_s_corpus": "959.711294342125",
+    "pi_u0_stationary": "0.000727210986749865",
+    "A_leak_everywhere": {
+      "mean_absorption_s": "959.711294342125",
+      "ratio_to_tau_n_bare": "1.0",
+      "rel_err_vs_PDG_pct": "9.2567503"
+    },
+    "B_leak_at_threshold_u0": {
+      "mean_absorption_s": "1319715.06458033",
+      "ratio_to_tau_n_bare": "1375.11673808631",
+      "rel_err_vs_PDG_pct": "150140.79"
+    },
+    "verdict": "The long wait comes from the weak link, not from the network: with the corpus leak rate the shortfall closes. A (leak from every configuration) reproduces tau_n_bare to 1 + O(Gamma*hbar/Lambda). B (leak only at the threshold level) multiplies it by 1/pi(u=0), so a threshold-state reading over-counts unless the coupling state carries stationary weight ~1. Which internal configurations couple to the leptons is the open question: it must reproduce the (1 + 3 g_A^2) structure, not be chosen."
+  }
+}

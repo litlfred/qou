@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
+msgstr "Algoritmos computacionales, de certificado dual y de matrices de transferencia"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
+msgstr "Algoritmos computacionales y de certificado dual $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Transfer-matrix notation, general form, and knot-pair operators"
+msgstr "Notación de matrices de transferencia, forma general y operadores de pares de nudos"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+msgstr "Matrices de interacción, formas normales inductivas de Gröbner--Shirshov y testigos de Pauli"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Worked light-nucleus transfer-matrix examples"
+msgstr "Ejemplos desarrollados de matrices de transferencia de núcleos ligeros"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Shell-structure and heavy-atom transfer-matrix examples"
+msgstr "Ejemplos de estructura de capas y de matrices de transferencia de átomos pesados"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Exact $5_2$ trace-field and Habiro star identities"
+msgstr "Identidades exactas del cuerpo de trazas de $5_2$ y de la estrella de Habiro"

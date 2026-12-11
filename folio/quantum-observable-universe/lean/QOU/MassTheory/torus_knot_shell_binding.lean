@@ -63,7 +63,7 @@ def magicNumber : ℕ → ℕ
     magic-number sequence from the torus-knot shell construction.  That
     derivation — reconciling the `r×s` shell capacities with the shell
     occupancies as a from-`q` result — is the open problem
-    `conj:magic-numbers-bring` (see `prop:torus-knot-shell-binding`,
+    `conj:magic-numbers-bring` (see `rem:torus-knot-shell-binding`,
     `rem:shell-construction-rules`).  The proposition asserts the
     *construction* (`torusCD_recurrence`, GS normal-form preservation);
     the *recovery* is conjectural. -/

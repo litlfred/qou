@@ -92,10 +92,10 @@ theorem totalCharge_proton : ((2 : R) / 3 + 2 / 3 + -1 / 3) = 1 := by ring
 theorem totalCharge_neutron : ((-1 : R) / 3 + -1 / 3 + 2 / 3) = 0 := by ring
 
 /-- The convention-D Markov parameter. -/
-noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- The single-strand clasp scalar `E₄(σ₃²) = 1 + (q − q⁻¹)·z_D`. -/
-noncomputable def merScalar (q : R) : R := 1 + (q - q⁻¹) * zD q
+def merScalar (q : R) : R := 1 + (q - q⁻¹) * zD q
 
 omit [CharZero R] in
 theorem merScalar_eq (q : R) (h2 : q ^ 2 + 1 ≠ 0) :
@@ -130,7 +130,7 @@ theorem pMinusN_at_classical_point (b02 b12 : R) :
   rw [pMinusN_factorised]; ring
 
 /-- Probe-measured closed form of `tr_D((σ₀σ₁⁻¹)³)` (not derived here). -/
-noncomputable def trBor (q : R) : R :=
+def trBor (q : R) : R :=
   1 - (q ^ 2 - 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (q ^ 4 * (q ^ 2 + 1) ^ 2)
 
 theorem trBor_one : trBor (1 : R) = 1 := by unfold trBor; norm_num
@@ -138,7 +138,7 @@ theorem trBor_one : trBor (1 : R) = 1 := by unfold trBor; norm_num
 /-- Probe-measured numerator scale of the connected pair term (not derived
 here): the symmetrised connected pair terms are `−connK q / q⁸` for the pairs
 `(0,1)`, `(0,2)` and `+connK q / q⁶` for `(1,2)`. -/
-noncomputable def connK (q : R) : R :=
+def connK (q : R) : R :=
   (q ^ 2 - 1) ^ 5 * (q ^ 4 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) / (2 * (q ^ 2 + 1) ^ 4)
 
 theorem connK_one : connK (1 : R) = 0 := by unfold connK; norm_num

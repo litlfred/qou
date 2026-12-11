@@ -15,7 +15,7 @@ By the three-regime theory, the 15 inter-nucleon operators follow the predicted 
 
 ## Scaling
 
-The inductive reduction for $A = 16$ requires at most 15 Hecke multiplications. At $A = 16$, the unreduced braid word contains $\sim 10^{10}$ terms. The inductive approach reduces this to $\leq 128$ normal-form terms within $\leq 480$ Hecke steps, remaining tractable.
+The inductive reduction for $A = 16$ requires at most 15 Hecke multiplications. At $A = 16$, the unreduced braid word contains $\sim 10^{10}$ terms. The inductive approach reduces after every multiplication, so each intermediate stays inside the normal-form basis and its size is bounded as in [inductive Gröbner--Shirshov reduction](#prop:inductive-gb-reduction).
 
 ## Doubly magic prediction
 

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-physics-names-knot-operations",
@@ -16,7 +15,7 @@
   "title": "Physics names $\\leftrightarrow$ categorical knot operations (table; depends on $q_0$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-borromean-baryon-interpretation",
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
+    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness",
     "papers/quantum-observable-universe/blocks/conj-cp-violation-spectral-form",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"

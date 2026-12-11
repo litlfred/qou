@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bost-connes1995",
+  "type": "article-journal",
+  "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+  "author": [
+    {
+      "family": "Bost",
+      "given": "Jean-Benoît"
+    },
+    {
+      "family": "Connes",
+      "given": "Alain"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "container-title": "Selecta Mathematica (New Series)",
+  "volume": "1",
+  "issue": "3",
+  "page": "411-457",
+  "DOI": "10.1007/BF01589495",
+  "note": "Referenced source (text withheld, fair use): library/bost-connes1995/. Uploaded copy: M_95_38.pdf + bostconnesscan.pdf."
+}

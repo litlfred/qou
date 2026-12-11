@@ -967,6 +967,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The costate is unconstrained instead of being ∫∘S(ψ). There is a type error: ψ*⊗Dψ lands in Hom(A, Ω¹(A)), not End(A), and with D: A → Ω¹ the square D² is ill-typed."
+      },
+      {
+        "field_hash": {
+          "md": "4fc246e11a41",
+          "ts": "46540a5c9afb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:31.000Z",
+        "reviewed_sha": "7c039ef27015b7b292693f25f773516b3fd6667b",
+        "notes": "Objection no longer applies: the definition now types D_nabla as A -> A (endomorphism representatives), so D^2 is defined, and the costate is fixed as int_A . mu . ((S . psi) x id) . l^-1, as in the Lean costate_formula. The proof now traces each composite's source and target."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1457,6 +1472,21 @@
         "reviewed_at": "2026-11-28T22:22:59.639Z",
         "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
         "notes": "Removed templated strategy preamble; proof states the construction/uniqueness argument directly (qou-9iqh)."
+      },
+      {
+        "field_hash": {
+          "md": "4fc246e11a41",
+          "ts": "46540a5c9afb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:31.000Z",
+        "reviewed_sha": "7c039ef27015b7b292693f25f773516b3fd6667b",
+        "notes": "No strategy preamble: the opening says what existence means here (well-typedness) and the proof checks it term by term."
       }
     ],
     "trap-thesis-restatement": [

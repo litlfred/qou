@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "doyle-snell1984",
+  "type": "book",
+  "title": "Random Walks and Electric Networks",
+  "author": [
+    {
+      "family": "Doyle",
+      "given": "Peter G."
+    },
+    {
+      "family": "Snell",
+      "given": "J. Laurie"
+    }
+  ],
+  "collection-title": "Carus Mathematical Monographs",
+  "collection-number": "22",
+  "publisher": "Mathematical Association of America",
+  "publisher-place": "Washington, DC",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "DOI": "10.5948/UPO9781614440222",
+  "URL": "https://arxiv.org/abs/math/0001057",
+  "note": "Open-access GNU FDL edition (arXiv:math/0001057v1); full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0001057v1/. Fair-use KG + snapshot folio/bib-qa-images/doyle-snell1984.png (§1.3–1.4 Series/Parallel & Rayleigh's Monotonicity Law).",
+  "library": {
+    "docId": "doyle-snell1984",
+    "dir": "library/doyle-snell1984",
+    "stage": "candidates",
+    "pages": 120,
+    "arxiv": "math/0001057v1",
+    "pdf": "library/doyle-snell1984/doyle-snell1984.pdf"
+  }
+}

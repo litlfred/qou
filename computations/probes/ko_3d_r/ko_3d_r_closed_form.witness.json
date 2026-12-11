@@ -1,0 +1,13 @@
+{
+ "C1_integral_laurent": true,
+ "n_elements": 256,
+ "C2_q0_is_combinatorial_R": true,
+ "C3_R_squared_is_identity": true,
+ "C4_tetrahedron_equation": true,
+ "C4_vectors_checked": 210,
+ "C4_total_occupation_max": 4,
+ "example_R_111_111": "(-1)*x^4 + (-1)*x^2 + 1 * q^0",
+ "seconds": 0.0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact Laurent polynomials in q and the q = 0 limit; never evaluates at the aether modulus q0"
+}

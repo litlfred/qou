@@ -19,7 +19,7 @@ integration and Stokes on surfaces); [leitner2026]
 oriented edges `(e, s)`, where `s = true` means the edge is traversed along its
 orientation. A connection assigns a transport `U e` in a group `G` to each
 edge. The **Yekutieli face holonomy** is the path-ordered product
-`holonomy [U e₀^{±1}, U e₁^{±1}, …]` of `MathlibExt.YekutieliIntegration`.
+`holonomy [U e₀^{±1}, U e₁^{±1}, …]` of `YekutieliIntegration`.
 This is the discrete multiplicative integral; in a non-abelian `G` its value
 depends on the order and on the basepoint (up to conjugation).
 
@@ -56,7 +56,7 @@ Base ring (§7c): generic `CommRing R`, generic `Group G`; no `ℝ`.
 
 namespace QOU.FluidDynamics.DECYekutieli
 
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 
 variable {E : Type*} [DecidableEq E]
 

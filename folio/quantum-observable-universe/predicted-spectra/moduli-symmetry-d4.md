@@ -1,4 +1,4 @@
-The two natural involutions on the :refterm[aether]{#aether} moduli line $\mathbb{C}^\times$,
+The two natural symmetries of the :refterm[aether]{#aether} moduli line $\mathbb{C}^\times$, a rotation $\sigma$ of order $4$ and an involution $\tau$,
 
 $$
   \sigma\colon q \mapsto iq
@@ -37,12 +37,12 @@ $$
               1/\varphi,\;i/\varphi,\;-1/\varphi,\;-i/\varphi\,\bigr\}.
 $$
 
-The eight elements partition by stabilizer into two cosets:
+The eight elements partition into two $\langle\sigma\rangle$-orbits:
 
-| Coset | Elements | Generator | Real / imaginary |
+| $\langle\sigma\rangle$-orbit | Elements | Generator | Real / imaginary |
 |-------|----------|-----------|------------------|
-| $\sigma\langle 1\rangle$-orbit through $\varphi$ | $\{\varphi, i\varphi, -\varphi, -i\varphi\}$ | $\sigma^k \cdot \varphi$ | real (golden quartet $Q_+$) plus imaginary axis |
-| $\sigma\langle 1\rangle$-orbit through $1/\varphi$ | $\{1/\varphi, i/\varphi, -1/\varphi, -i/\varphi\}$ | $\sigma^k \cdot 1/\varphi$ | bar-image of $Q_+$, by $\tau$ |
+| $\sigma\langle 1\rangle$-orbit through $\varphi$ | $\{\varphi, i\varphi, -\varphi, -i\varphi\}$ | $\sigma^k \cdot \varphi$ | real points $\pm\varphi$, imaginary points $\pm i\varphi$ |
+| $\sigma\langle 1\rangle$-orbit through $1/\varphi$ | $\{1/\varphi, i/\varphi, -1/\varphi, -i/\varphi\}$ | $\sigma^k \cdot 1/\varphi$ | the $\tau$-image of row 1 |
 
 The intersection $G_8 \cap \mathbb{R}$ recovers the golden quartet
 $Q = \{\,\varphi,\,-\varphi,\,1/\varphi,\,-1/\varphi\,\}$

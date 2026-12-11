@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic Chemistry from Hopf Chains"
+msgstr "Органическая химия из цепочек Хопфа"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Covalent bonding as shared sub-Hopf links"
+msgstr "Ковалентная связь как общие подзацепления Хопфа"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Molecular Hopf chains and rings"
+msgstr "Молекулярные цепочки и кольца Хопфа"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Carbon chains, benzene, and organic chain taxonomy"
+msgstr "Углеродные цепочки, бензол и таксономия органических цепочек"

@@ -56,6 +56,16 @@ export default folio({
       url: "/viewer/#/view/leitner2005-formal-groups",
     }),
     paperRef({
+      dir: "fothleitner2003-quaternionic-flags",
+      title: "Geometry of Four-Vector Fields on Quaternionic Flag Manifolds",
+      description:
+        "Foth and Leitner, CMP 238 (2003), with errata: quatrisson " +
+        "structures, the Bruhat normal form over the quaternions, and " +
+        "the invariant 4-vector fields on HP^1.",
+      tags: ["quaternionic-flags", "quatrisson", "formalization"],
+      url: "/viewer/#/view/fothleitner2003-quaternionic-flags",
+    }),
+    paperRef({
       dir: "visualizer",
       title: "QOU Visualizer",
       description:

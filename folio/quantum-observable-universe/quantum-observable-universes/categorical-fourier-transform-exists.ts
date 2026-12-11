@@ -1,15 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-fourier-exists",
+export default conjecture({
+  label: "conj:categorical-fourier-exists",
   title: "Existence of the categorical Fourier transform",
-  lean: { ref: "qou:QOU.CategoricalFourier.exists",
-    validation: "not_checked",
-  },
   uses: [
     "def:categorical-fourier",
     "prop:categorical-laplace-exists",
+    "prop:categorical-coordinate-ring",
+    "conj:categorical-laplace-monoidal",
   ],
-  proofs: ["prf:categorical-fourier-exists"],
-  tags: ["existence", "fourier", "peter-weyl"],
+  tracking: ["qou-kdos"],
+  tags: ["existence", "fourier", "peter-weyl", "conditional"],
 });

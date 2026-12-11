@@ -55,10 +55,12 @@
 -/
 
 import Mathlib.Tactic
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 import QCalculus.QDifferenceConfluentObstruction
 import QOU.MassTheory.BindingGevreyHalf
 
 namespace QOU.Mass.KeystoneBridgeC1Binding
+open _root_.InvolutionNumbers
 
 open QOU.Mass.QDifferenceConfluentObstruction
 open QOU.BraidKnot.KeystoneC8SuperExpBound
@@ -164,5 +166,54 @@ theorem keystone_bridge_involution (me : ℚ) (n : ℕ) :
   have hI : involutionNumber (m + 2)
       = involutionNumber (m + 1) + (m + 1) * involutionNumber m := rfl
   rw [hI]; push_cast; ring
+
+/-! ## DP-4 (`qou-xd62`): `[CommRing A]` Divided-Power Keystone Bridge & `involution_ode` -/
+
+/-- **Exact sequence identification (`qou-xd62`):** `DividedPowers.involution` equals
+`InvolutionNumbers.involutionNumber` at every `m : ℕ`. -/
+theorem involution_eq_involutionNumber :
+    ∀ m : ℕ, DividedPowers.involution m = involutionNumber m := by
+  intro m
+  induction m using Nat.twoStepInduction with
+  | zero => rfl
+  | one => rfl
+  | more n ih1 ih2 =>
+    simp [DividedPowers.involution, involutionNumber, ih1, ih2]
+
+/-- **`[CommRing A]` divided-power C1 ↔ binding kernel (`keystone_bridge_binding_dp_kernel`):**
+for any `f : ℕ → A` obeying the involution recurrence over `[CommRing A]`, `a ∈ I`, and `me : A`,
+the `me`-scaled divided-power carrier `B_k(a) = me · f_k · γ_k(a)` satisfies the depth-2 kernel
+`(n + 3) · B_{n+3}(a) = a · B_{n+2}(a) + a² · B_{n+1}(a)` with `me` preserved homogeneously and no
+factorial inverted. -/
+theorem keystone_bridge_binding_dp_kernel {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (f : ℕ → A) (me : A)
+    (hrec : ∀ n, f (n + 2) = f (n + 1) + ((n + 1 : ℕ) : A) * f n) (n : ℕ) :
+    ((n + 3 : ℕ) : A) * (me * f (n + 3) * hI.dpow (n + 3) a) =
+      a * (me * f (n + 2) * hI.dpow (n + 2) a) +
+        a ^ 2 * (me * f (n + 1) * hI.dpow (n + 1) a) := by
+  have hk := dp_normalized_classical_kernel hI ha f hrec (n + 1)
+  rw [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl] at hk
+  linear_combination me * hk
+
+/-- **`[CommRing A]` keystone involution ODE (`keystone_bridge_involution_ode`):**
+the `me`-scaled divided-power series of `involutionNumber` solves `F' = (a + a² X) F` over **every**
+`[CommRing A]` via `DividedPowers.involution_ode`. -/
+theorem keystone_bridge_involution_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (me : A) :
+    PowerSeries.derivative A
+        (PowerSeries.C me * DividedPowers.dpSeries hI (fun m => (involutionNumber m : A)) a) =
+      (PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X) *
+        (PowerSeries.C me * DividedPowers.dpSeries hI (fun m => (involutionNumber m : A)) a) := by
+  have hseq : (fun m => (involutionNumber m : A)) = fun m => (DividedPowers.involution m : A) := by
+    funext m
+    rw [involution_eq_involutionNumber]
+  rw [hseq]
+  set F := DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a
+  have hcmul : PowerSeries.derivative A (PowerSeries.C me * F) =
+      PowerSeries.C me * PowerSeries.derivative A F := by
+    ext k
+    simp [PowerSeries.coeff_derivative, PowerSeries.coeff_C_mul]
+  rw [hcmul, DividedPowers.involution_ode hI ha]
+  ring
 
 end QOU.Mass.KeystoneBridgeC1Binding

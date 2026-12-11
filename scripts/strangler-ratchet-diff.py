@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""strangler-ratchet-diff — fail only on strangler growth that THIS change adds.
+
+WHY THIS EXISTS (2026-12-04)
+----------------------------
+qou has four drain-only Lean ratchets (`scripts/lean-qa.py --fast`):
+transcendental boundary, divided powers, base ring (§7c), MathlibExt namespace.
+Each strangler was driven to zero (or to a frozen baseline) and then quietly
+regrew, because nothing runs the ratchets when a PR merges. Measured on main
+673c10b84, 2026-12-04: three of the four were red — 11 analytic modules outside
+`QOU/Transcendental/`, 21 new MathlibExt files in a `QOU.*` namespace, and 806
+new base-ring files. A whole-tree `--check` cannot be a merge gate while a
+backlog exists (it would block every PR on someone else's debt), so it was
+never run at all.
+
+This script is the diff-scoped form. It runs every strict ratchet on the
+working tree and on the merge base, and reports only findings that are new or
+larger here than there. Existing backlog never fails it; a PR that adds a file
+across a drain-only line always does. It also refuses a PR that GROWS a
+ratchet's baseline JSON, which is the other way a regression hides.
+
+    python3 scripts/strangler-ratchet-diff.py               # vs merge-base with origin/main
+    python3 scripts/strangler-ratchet-diff.py --base <ref>
+    python3 scripts/strangler-ratchet-diff.py --base HEAD --warn   # commit hook: this commit's delta
+    python3 scripts/strangler-ratchet-diff.py --selftest
+
+Exit 0 clean, 1 growth found, 3 base unavailable (UNKNOWN, never PASS).
+Skill: skills/local/strangler-guard.md.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# The strict ratchets come from scripts/lean-qa.py (every `strict` gate whose
+# command is `python3 scripts/<x>.py --check`), so a ratchet registered there is
+# guarded here with no edit. Baselines are any docs/audits/*baseline*.json.
+def ratchets() -> dict:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lean_qa", ROOT / "scripts/lean-qa.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return {g["id"]: g["cmd"][1] for g in m.GATES
+            if g["mode"] == "strict" and g["cmd"][-1] == "--check" and g["cmd"][0] == "python3"}
+
+
+# Paths a ratchet reads. Only these are extracted for the merge base.
+TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
+
+FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
+COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
+
+
+def git(*a, cwd=ROOT):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True)
+
+
+def parse(out: str) -> dict:
+    """NEW/GREW lines -> {(path, class): current count}. Lines without counts
+    (transcendental, namespace) count as 1 per (path, rest-of-line)."""
+    found = {}
+    for line in out.splitlines():
+        m = FINDING.match(line.strip())
+        if not m:
+            continue
+        _, path, rest = m.groups()
+        c = COUNT.match(rest)
+        if c:
+            found[(path, c["cls"] or "count")] = int(c["new"])
+        else:
+            # Drop a trailing "| <line>: <source>" excerpt: line numbers move
+            # between base and head and must not make an old finding look new.
+            rest = rest.split("|", 1)[0]
+            found[(path, re.sub(r"\s+", " ", rest).strip())] = 1
+    return found
+
+
+def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
+    p = root / script
+    if not p.exists():
+        return None
+    r = subprocess.run([sys.executable, str(p), "--check"], cwd=root,
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode not in (0, 1):
+        # The ratchet itself failed (traceback, missing tool). Its silence is
+        # not "no findings": an empty base would make every head finding new.
+        raise RuntimeError(f"{script} exited {r.returncode} in {root}: {r.stderr.strip()[-300:]}")
+    return parse(r.stdout + r.stderr), r.stdout
+
+
+def base_tree(sha: str) -> Path | None:
+    """Extract the ratchet inputs at `sha` once, cached per sha."""
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v2-{sha[:12]}"
+    if (cache / ".done").exists():
+        return cache
+    r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
+                       capture_output=True)
+    if r.returncode != 0:
+        return None
+    cache.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+        t.extractall(cache, filter="data") if sys.version_info >= (3, 12) else t.extractall(cache)
+    # Some ratchets list files with `git ls-files` (divided-power-survey.py):
+    # give the extracted tree an index, or they fail and read as empty.
+    for cmd in (["git", "init", "-q"], ["git", "add", "-A"]):
+        if subprocess.run(cmd, cwd=cache, capture_output=True).returncode != 0:
+            return None
+    (cache / ".done").write_text(sha)
+    return cache
+
+
+def baseline_growth(base_root: Path, rel: str) -> list[str]:
+    head, base = ROOT / rel, base_root / rel
+    if not head.exists() or not base.exists():
+        return []
+    h, b = json.loads(head.read_text()), json.loads(base.read_text())
+
+    def entries(d):
+        for k in ("files", "modules", "outside", "baseline"):
+            v = d.get(k) if isinstance(d, dict) else None
+            if isinstance(v, (dict, list)):
+                return v
+        return d
+
+    he, be = entries(h), entries(b)
+    if isinstance(he, dict) and isinstance(be, dict):
+        out = [f"{rel}: baseline gained {k}" for k in sorted(set(he) - set(be))]
+        for k in sorted(set(he) & set(be)):
+            hv, bv = he[k], be[k]
+            if isinstance(hv, dict) and isinstance(bv, dict):
+                out += [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
+                        for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+        return out
+    if isinstance(he, list) and isinstance(be, list):
+        return [f"{rel}: baseline gained {k}" for k in sorted(set(map(str, he)) - set(map(str, be)))]
+    return []
+
+
+def resolve_base(ref: str | None) -> str | None:
+    """Merge base with origin/main. A shallow clone has no merge base until it
+    is deepened; never fall back to origin/main itself, which may be AHEAD of
+    HEAD and would make every module main has since moved read as new here."""
+    if ref:
+        r = git("rev-parse", ref)
+        return r.stdout.strip() if r.returncode == 0 else None
+    git("fetch", "--quiet", "origin", "main")
+    for deepen in (None, "200", "2000"):
+        if deepen:
+            git("fetch", "--quiet", f"--deepen={deepen}", "origin", "main")
+        r = git("merge-base", "HEAD", "FETCH_HEAD")
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    return None
+
+
+def selftest() -> int:
+    sample = ("NEW  QOU/A.lean  ['analysis']\nGREW X/B.lean  field-class: 3 -> 6\n"
+              "STALE Y.lean field-class: 1 -> 0\nnoise\n")
+    got = parse(sample)
+    assert got == {("QOU/A.lean", "['analysis']"): 1, ("X/B.lean", "field-class"): 6}, got
+    dp = parse("  NEW   a/Z.lean  | 67: def s := b n / n !\n  GREW  a/T.lean  (10 -> 11)\n")
+    assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
+    r = ratchets()
+    assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
+    print("selftest ok")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--base")
+    ap.add_argument("--warn", action="store_true", help="report, always exit 0")
+    ap.add_argument("--quiet", action="store_true", help="print nothing when clean (hook)")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    sha = resolve_base(a.base)
+    broot = base_tree(sha) if sha else None
+    if broot is None:
+        if a.quiet:
+            return 0
+        print("strangler-ratchet-diff: UNKNOWN — merge base not available (fetch origin/main)")
+        return 0 if a.warn else 3
+    bad = []
+    rs = ratchets()
+    try:
+        bad = check_all(rs, broot)
+    except RuntimeError as e:
+        print(f"strangler-ratchet-diff: UNKNOWN — {e}")
+        return 0 if a.warn else 3
+    for bl in sorted([*(ROOT / "docs/audits").glob("*baseline*.json"),
+                      *(ROOT / "scripts").glob("*baseline*.json")]):
+        bad += [f"baseline: {x}  (baselines only shrink)"
+                for x in baseline_growth(broot, str(bl.relative_to(ROOT)))]
+    return report(bad, sha, rs, a)
+
+
+def check_all(rs: dict, broot: Path) -> list:
+    bad = []
+    for gid, script in rs.items():
+        h = run_ratchet(ROOT, script)
+        if h is None:
+            continue
+        memo = broot / f".findings-{gid}.json"
+        if memo.exists():
+            b = ({tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}, "")
+        else:
+            b = run_ratchet(broot, script) or ({}, "")  # absent at base: all new
+            memo.write_text(json.dumps({"\t".join(k): v for k, v in b[0].items()}))
+        for key, n in sorted(h[0].items()):
+            if n > b[0].get(key, 0):
+                bad.append(f"{gid}: {key[0]}  {key[1]}" + (f"  ({b[0].get(key, 0)} -> {n})" if n > 1 else ""))
+    return bad
+
+
+def report(bad: list, sha: str, rs: dict, a) -> int:
+    if not bad:
+        if a.quiet:
+            return 0
+        print(f"strangler-ratchet-diff: clean vs {sha[:10]} ({len(rs)} ratchets: {', '.join(rs)})")
+        return 0
+    print(f"strangler-ratchet-diff: {len(bad)} new crossing(s) vs {sha[:10]}:")
+    for x in bad:
+        print("  " + x)
+    print("Fix at the source (move behind QOU/Transcendental/, restate over a generic ring,"
+          " use the Mathlib namespace). Never grow a baseline. Skill: strangler-guard.")
+    return 0 if a.warn else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

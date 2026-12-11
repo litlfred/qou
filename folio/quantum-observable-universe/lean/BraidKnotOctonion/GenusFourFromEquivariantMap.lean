@@ -40,8 +40,8 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §I.2 and §V.1.
 namespace QOU.BringsSurface.GenusFourFromEquivariantMap
 
 open MulAction Equiv
-open QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.MapGenusNonneg
-  QOU.RiemannSurface.CombinatorialMapEuler QOU.BringsSurface.GenusFourFromGermStabilisers
+open CombinatorialMapQuotient MapGenusNonneg
+  CombinatorialMapEuler QOU.BringsSurface.GenusFourFromGermStabilisers
 
 set_option linter.unusedSectionVars false
 
@@ -107,7 +107,8 @@ theorem quotient_genus [Fintype D] [DecidableEq D] [Nonempty D]
   have hinv' := quotPerm_involutive hα hinv
   have hfix' := quotAlpha_fixedPointFree hα hfix hfree
   have hconn' := orbits_quot_eq_one hσ hα hconn
-  exact exists_genus_nonneg (quotPerm hσ) (quotPerm hα) hinv' hfix' hconn'
+  simpa only [numCycles_eq_natCard] using
+    exists_genus_nonneg (quotPerm hσ) (quotPerm hα) hinv' hfix' hconn'
 
 end Quotient
 
@@ -145,7 +146,8 @@ theorem chi_eq_neg_six_of_equivariant_map
   obtain ⟨hA, hYA⟩ := quotient_genus hσA hαA hinv hfix hEA hconn
   obtain ⟨hS, hYS⟩ := quotient_genus hσS hαS hinv hfix hES hconn
   have hX : ((Nat.card (Cycles σ) : ℕ) : ℤ) - (Nat.card (Cycles α) : ℕ)
-      + (Nat.card (Cycles (σ * α)) : ℕ) = 2 - 2 * g := hg
+      + (Nat.card (Cycles (σ * α)) : ℕ) = 2 - 2 * g := by
+    simpa only [numCycles_eq_natCard] using hg
   have hg2 : 2 ≤ g := by omega
   have hgdim : g = 1 ∨ g = 3 ∨ g = 4 ∨ g = 5 := by omega
   have h4 : g = 4 := by

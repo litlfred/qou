@@ -1,0 +1,52 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "nakata2001",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 523,
+      "entry": {
+        "id": "nakata2001",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1063/1.1360199"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1063/1.1360199). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Metadata verified via Crossref only; no open full text located; locators are descriptive.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "First variational 2-RDM computation posed as a semidefinite program with the P, Q (and G) conditions; establishes that the pair-only relaxation is a rigorous lower bound. Supporting rather than core: it has no three-index conditions.",
+          "keyResults": [
+            {
+              "locator": "whole paper (section numbers not verified; full text not held)",
+              "statement": "Variational minimisation of the energy over 2-RDMs subject to P, Q, G positivity, solved by a primal-dual interior-point SDP, gives a lower bound on the ground-state energy.",
+              "useForFolio": "Precedent for the collision SDP's two-particle bound as a lower bound.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "nakata2001"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

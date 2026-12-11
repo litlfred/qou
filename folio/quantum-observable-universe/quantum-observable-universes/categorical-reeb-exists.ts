@@ -1,12 +1,9 @@
-import { theorem } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default theorem({
-  label: "thm:categorical-reeb-exists",
+export default conjecture({
+  label: "conj:categorical-reeb-exists",
   title: "Existence of the categorical Reeb derivation",
-  lean: { ref: "qou:QOU.categorical_reeb_exists",
-    validation: "not_checked",
-  },
   uses: ["def:categorical-reeb"],
-  proofs: ["prf:categorical-reeb-exists"],
+  tracking: ["qou-n2un"],
   tags: ["existence", "reeb", "derivation"],
 });

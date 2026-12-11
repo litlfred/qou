@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
@@ -27,7 +26,7 @@
     "delta-q",
     "force-carrier"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot",
+  "leanRef": "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot_seminormal",
   "text": "alpha-shift-torus-knot.md",
   "leanSource": "alpha-shift-torus-knot.lean",
   "provenance": "authored"

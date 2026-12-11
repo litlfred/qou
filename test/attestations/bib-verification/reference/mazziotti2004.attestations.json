@@ -1,0 +1,52 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "mazziotti2004",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 525,
+      "entry": {
+        "id": "mazziotti2004",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1103/PhysRevLett.93.213001"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1103/PhysRevLett.93.213001). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Metadata verified via Crossref only; no open full text located. Note: this letter is about the algorithm; for T1/T2 in Mazziotti's work see Phys. Rev. A 71, 062503 (2005), not yet recorded.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Mazziotti's first-order (low-rank, nonlinear) SDP algorithm for the variational 2-RDM method; relevant as the solver route that makes large 2-RDM relaxations practical. The T2 condition itself is implemented in his later PRA 71, 062503 (2005), which is not ingested here.",
+          "keyResults": [
+            {
+              "locator": "whole letter (equation numbers not verified; full text not held)",
+              "statement": "Variational 2-RDM energies with two-positivity (D, Q, G) conditions obtained by a first-order matrix-factorisation SDP algorithm, with large speed-ups over interior-point methods.",
+              "useForFolio": "Possible solver route if the collision SDP is scaled up.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "mazziotti2004"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

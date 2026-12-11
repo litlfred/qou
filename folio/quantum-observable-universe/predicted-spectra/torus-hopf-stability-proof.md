@@ -1,12 +1,21 @@
-The :refterm[torus knot generators]{#torus-knot-generators} $T_{m,n} \in \mathcal{G}$ have meridional winding $m \in \{2, 3\}$, forced by the genus-4 bound. For any triple $[K_1, K_2, K_3]_p \oplus \mathcal{L}_H$ drawn from $\mathcal{G}$:
+**Proof.** The idea is that the crossing energy only counts crossings by sign, so the stability condition is a comparison between two crossing counts, weighted by $q$ and $q^{-1}$.
 
-1. The Hopf link $\mathcal{L}_H$ contributes a negative baseline :refterm[crossing energy]{#crossing-energy} via the strong binding term $\tfrac{1}{2}(n_+ + n_-)(q + q^{-1})$.
-2. The Coulomb correction $Q(\mathfrak{H}) \cdot (q - q^{-1})$ satisfies $|Q(\mathfrak{H})| \leq 1$ for all generators in $\mathcal{G}$, because the genus constraint bounds the maximum crossing asymmetry between $m = 2$ and $m = 3$ strands.
-3. Since $\tanh(\ln q) \approx 0.104$, the Coulomb correction is at most $\sim 10\%$ of the strong baseline, insufficient to overcome binding.
+By the [crossing-energy definition](#def:crossing-energy), each positive crossing of the braid word contributes $q$ and each negative crossing contributes $-q^{-1}$. Summing over the word of $\mathfrak{H}$ gives
 
-In particular:
+$$
+  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) = n_+\, q - n_-\, q^{-1}.
+$$
 
-- **:refterm[Proton]{#categorical-proton}** $\mathfrak{p} = [T_{2,3}, T_{2,3}, T_{2,3}^{\sigma}]_p \oplus \mathcal{L}_H$: The :refterm[Coulomb charge]{#coulomb-charge} is $Q(\mathfrak{p}) = +1$. The positive Coulomb correction reduces binding but does not overcome it, leaving $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$.
-- **:refterm[Neutron]{#categorical-neutron}** $\mathfrak{n} = [T_{2,3}, T_{2,3}^{\sigma}, T_{2,3}^{\sigma}]_p \oplus \mathcal{L}_H$: The Coulomb charge is $Q(\mathfrak{n}) = 0$. The strong baseline binding is undiminished.
+Since $q > 0$, multiplying by $q$ preserves the sign of an inequality, so
 
-Both are stable hadrons. $\square$
+$$
+  n_+\, q - n_-\, q^{-1} < 0
+  \iff
+  n_+\, q^2 - n_- < 0
+  \iff
+  n_+\, q^2 < n_- .
+$$
+
+This is the stated criterion, and it is exactly the [hadron](#def:hadron) stability condition for $\mathfrak{H}$.
+
+For $q > 1$ we have $q^2 > 1$, so $n_- > n_+ q^2 \geq n_+$ whenever $n_+ \geq 1$; when $n_+ = 0$ the condition reads $n_- > 0$. In both cases a stable composite has more negative than positive crossings. If every crossing is positive, then $n_- = 0$ and $n_+ q^2 < 0$ is impossible, so such a composite, for example positive trefoils linked by a positive Hopf link, is never stable. $\square$

@@ -5,7 +5,7 @@ import QOU.LiftingDescent.HomologicalCondensation
 /-!
 # QOU.Interactions.BringShellBinding — Bring's surface, six torus knots, and the magic ladder
 
-The archimedean-universe chapter (`prop:torus-knot-shell-binding`)
+The archimedean-universe chapter (`rem:torus-knot-shell-binding`)
 derives the empirical magic ladder `{2, 8, 20, 28, 50, 82, 126}`
 from the six torus knots that embed on Bring's surface
 (`def:brings-surface`):
@@ -16,12 +16,12 @@ This module:
 
 1. Records the six torus knots as concrete data.
 2. Proves the cumulative shell sizes match the magic ladder
-   (assuming the shell-size assignment from `prop:torus-knot-shell-binding`).
+   (assuming the shell-size assignment from `rem:torus-knot-shell-binding`).
 3. States the equivalence between Bring-shell-binding and the
    five other magic-ladder conjectures.
 
 LaTeX label: cross-cutting; cross-references
-`prop:torus-knot-shell-binding`, `def:brings-surface`,
+`rem:torus-knot-shell-binding`, `def:brings-surface`,
 `conj:magic-requires-higher-cohomology`.
 
 ## References
@@ -51,7 +51,7 @@ def TorusKnot.crossingNumber (T : TorusKnot) : ℕ :=
   Nat.min (T.p * (T.q - 1)) (T.q * (T.p - 1))
 
 /-- The six torus knots that embed on Bring's surface (per
-    `prop:torus-knot-shell-binding`). Listed in cumulative-shell
+    `rem:torus-knot-shell-binding`). Listed in cumulative-shell
     order. -/
 def bringSixTorusKnots : List TorusKnot := [
   ⟨2, 3⟩,  -- T_{2,3} — trefoil, crossing 3
@@ -76,7 +76,7 @@ def bringCumulativeShells : List ℕ :=
 
 /-- **Theorem (computational).** The cumulative shell sizes of the
     six Bring torus knots are `{2, 8, 20, 28, 50, 82}`. -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem bringCumulativeShells_eq :
     bringCumulativeShells = [2, 8, 20, 28, 50, 82] := by
   decide
@@ -84,12 +84,12 @@ theorem bringCumulativeShells_eq :
 /-- **Lemma.** Each cumulative shell value is in the magic ladder
     (subset relation; the full ladder includes 126 which requires a
     7th torus knot not yet identified — open question). -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem bringCumulativeShells_subset_magicLadder :
     ∀ x ∈ bringCumulativeShells, x ∈ magicLadder := by
   intro x hx
   rw [bringCumulativeShells_eq] at hx
-  unfold magicLadder QOU.Common.magicSet
+  unfold magicLadder MagicNumbers.magicSet
   -- x ∈ {2, 8, 20, 28, 50, 82} ⇒ x ∈ {2, 8, 20, 28, 50, 82, 126}
   fin_cases hx <;> simp
 
@@ -111,7 +111,7 @@ def magicToBringKnot (n : ℕ) : Option TorusKnot :=
     corresponding Bring torus knot exists, has crossing number ≥ 3
     (= non-Hopf), and the crossing number monotonically grows along
     the ladder. -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem bring_knot_non_hopf_at_magic
     (n : ℕ) (hn : n ∈ ({2, 8, 20, 28, 50, 82} : Set ℕ)) :
     ∃ T : TorusKnot, magicToBringKnot n = some T ∧ T.q ≥ 3 := by
@@ -129,7 +129,7 @@ theorem bring_knot_non_hopf_at_magic
     proved (modulo the n=126 7th-knot question). The reverse
     direction — that NO non-magic n arises as a cumulative shell
     size — is conjectural. -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 class BringShellBindingConjecture where
   /-- The 7th torus knot generating the n=126 shell. Currently
       unspecified in the paper; this typeclass field encodes the
@@ -145,7 +145,7 @@ class BringShellBindingConjecture where
 
 /-- Re-export: the proved-cumulative-shells theorem combined with
     the conjectural 7th-knot extension yields the full magic ladder. -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem magic_ladder_from_bring_knots
     [_B : BringShellBindingConjecture] :
     bringCumulativeShells ⊆ ([2, 8, 20, 28, 50, 82, 126] : List ℕ) := by
@@ -208,15 +208,15 @@ def magicIndex (n : ℕ) : Option ℕ :=
 
 /-- **Theorem.** `magicAt` and `magicIndex` are inverses on
     `{1, ..., 7}` and `{2, 8, 20, 28, 50, 82, 126}`. -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem magicAt_magicIndex (n : ℕ) (hn : n ∈ magicLadder) :
     magicAt (magicIndex n).get! = some n := by
-  -- Ref: [leitner2026] prop:torus-knot-shell-binding
-  -- `magicLadder` is the `Finset`-coercion of `QOU.Common.magicSet`; unfold to
+  -- Ref: [leitner2026] rem:torus-knot-shell-binding
+  -- `magicLadder` is the `Finset`-coercion of `MagicNumbers.magicSet`; unfold to
   -- the `insert`-chain, turn membership into the 7-way disjunction via
   -- `Finset.mem_insert`/`mem_singleton`, then discharge each concrete value by
   -- `decide` (`magicAt ∘ magicIndex` is computable on each magic number).
-  unfold magicLadder QOU.Common.magicSet at hn
+  unfold magicLadder MagicNumbers.magicSet at hn
   simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.coe_singleton,
     Set.mem_singleton_iff, Finset.mem_insert, Finset.mem_singleton,
     Finset.mem_coe] at hn
@@ -239,7 +239,7 @@ theorem magicIndex_magicAt (i : ℕ) (hi : 1 ≤ i ∧ i ≤ 7) :
     `i = 1..7` to the LIST of torus knots from the 6-element
     Bring-embeddable basis that mediate that shell.
 
-    **Structure (per `prop:torus-knot-shell-binding` Table iv):**
+    **Structure (per `rem:torus-knot-shell-binding` Table iv):**
     The 6 Bring-embeddable torus knots (all with genus ≤ 4)
     combine across 7 shells, with some shells using a *single*
     knot and some using a *combination* of two. Several knots
@@ -330,7 +330,7 @@ def shellSizeAt (i : ℕ) : Option ℕ :=
   | _ => none
 
 /-- **Cumulative shell sizes match the magic numbers.** -/
--- Ref: [leitner2026] prop:torus-knot-shell-binding
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem shellSizes_cumulative_match_magic :
     ∀ i, 1 ≤ i → i ≤ 7 →
       ∃ n s, magicAt i = some n
@@ -389,7 +389,7 @@ theorem shellSizes_cumulative_match_magic :
 theorem bring_partial_subsumes_magic :
     ∀ n ∈ ({2, 8, 20, 28, 50, 82} : Set ℕ), n ∈ magicLadder := by
   intro n hn
-  unfold magicLadder QOU.Common.magicSet
+  unfold magicLadder MagicNumbers.magicSet
   rcases hn with h | h | h | h | h | h
   all_goals (subst h; simp)
 

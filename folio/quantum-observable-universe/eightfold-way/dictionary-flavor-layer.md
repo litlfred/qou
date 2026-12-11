@@ -1,8 +1,9 @@
 The knot--particle dictionary of [the knots-particles
 chapter](#chap:knots-particles-confinement)
-maps each particle to a specific braid configuration: leptons to torus
-knots $T(2, 2k+1)$, bosons to torus links $T(2, 2k)$, quarks to
-unknot strands in the Borromean braid, and composite hadrons to
+maps each particle to a specific braid configuration: the charged lepton
+of generation $g$ to a torus link $T(2, 2g)$ of linking number $g$, the
+$W$, $Z$ and Higgs bosons to the torus links $T(2,4)$, $T(2,6)$, $T(2,8)$,
+quarks to unknot strands in the Borromean braid, and composite hadrons to
 products under $\bowtie_K$.  This chapter adds the *flavor layer*:
 each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y)$
 from the hexagonal weight lattice.
@@ -14,9 +15,9 @@ from the hexagonal weight lattice.
 Particle & Braid & $I_3$ & $Y$ & Status \\
 \hline
 \multicolumn{5}{c}{\textit{Quarks (unknot strands in Borromean braid)}} \\
-$u$ & $\sigma_i^{+1}$ strand & $+\tfrac{1}{2}$ & $+\tfrac{1}{3}$ & conditional on $N=3$ \\
-$d$ & $\sigma_i^{-1}$ strand & $-\tfrac{1}{2}$ & $+\tfrac{1}{3}$ & conditional on $N=3$ \\
-$s$ & $\sigma_j^{-1}$ (2nd gen) & $0$ & $-\tfrac{2}{3}$ & conditional on $N=3$ \\
+$u$ & $\sigma_i$ strand, weight $+\tfrac12$ & $+\tfrac{1}{2}$ & $+\tfrac{1}{3}$ & conditional on $N=3$ \\
+$d$ & $\sigma_i$ strand, weight $-\tfrac12$ & $-\tfrac{1}{2}$ & $+\tfrac{1}{3}$ & conditional on $N=3$ \\
+$s$ & $\sigma_i$ strand, weight $-\tfrac12$ (2nd gen) & $0$ & $-\tfrac{2}{3}$ & conditional on $N=3$ \\
 \hline
 \multicolumn{5}{c}{\textit{Mesons ($q\bar{q}$ via $\bowtie_K$)}} \\
 $\pi^+$ & $u \bowtie_K \bar{d}$ & $+1$ & $0$ & octet (\S\ref{sec:meson-octet}) \\
@@ -38,35 +39,36 @@ $r, g, b$ & $G_2$ stabilizer (\S\ref{sec:color-algebra}) & --- & --- & passes th
 ```
 
 **Epistemic tiers.**
-The isospin $I_3$ column is *derived* (writhe-to-isospin map,
-no fitted parameters).  The hypercharge $Y$ column is *open*
+The isospin $I_3$ column is *imported*: every matter quark strand
+carries positive crossings, and the up/down distinction is the strand
+weight, so no writhe difference produces it.  The hypercharge $Y$ column is *open*
 (candidate: ribbon twist; battery: Gell-Mann--Nishijima consistency).
 The quark flavor assignments are *conditional on $N = 3$*
 (the central open problem of this chapter).  The color assignments
 follow from the octonionic $G_2$ route but remain at the
 discrete-skeleton level pending the continuous $G_2$ completion.
 
-**What the $(I_3, Y)$ columns are.**  With one exception they are
+**What the $(I_3, Y)$ columns are.**  They are
 the standard $\mathrm{SU}(3)_{\mathrm{f}}$ flavour assignments, imported from the
 eightfold-way classification and placed against the braid column to show
 that the dictionary is *consistent* with it.  They are not outputs
-of the braid construction.  The exception is $I_3$ on the nucleon
-doublet, where the writhe difference reproduces $\Delta I_3 = 1$
-scale-free --- that entry is derived.  Every $Y$ entry, and every quark
+of the braid construction.  This includes $I_3$ on the nucleon doublet:
+the proton and the neutron have the same writhe, and $\Delta I_3 = 1$
+comes from the strand weights.  Every $Y$ entry, and every quark
 row, is either open or conditional on $N = 3$.
 
 **Ordered :refterm[meson]{#categorical-meson} content and 3-strand clasp injectivity.**  While unordered
 multiset content collides on the neutral charmed and strange mesons
 $\bar D^0$ and $K^0$, keeping the antiquark-first orientation maps
-$\bar D^0 = (-5, +3)$ to $(5, 3)$ and $K^0 = (+3, -5)$ to $(3, 5)$ inside
+$\bar D^0 = (-4, +2)$ to $(4, 2)$ and $K^0 = (+2, -4)$ to $(2, 4)$ inside
 the 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2) =
 \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3$ ([the meson
 mass-splitting remark](#rem:meson-mass-splitting)).  Pairing $(n_1, n_2)$
 with the $(V_2, W_3^*)$-framed constituent strand charges
 ([the flavour-charges remark](#rem:flavor-charge-assignments)) separates
-$\bar D^0$ ($((5,3), -\tfrac{2}{3}, +\tfrac{2}{3})$) from $K^0$
-($((3,5), +\tfrac{1}{3}, -\tfrac{1}{3})$) and separates $K^-$
-($((3,5), -\tfrac{2}{3}, -\tfrac{1}{3})$) from $K^0$, making the framed
+$\bar D^0$ ($((4,2), -\tfrac{2}{3}, +\tfrac{2}{3})$) from $K^0$
+($((2,4), +\tfrac{1}{3}, -\tfrac{1}{3})$) and separates $K^-$
+($((2,4), -\tfrac{2}{3}, -\tfrac{1}{3})$) from $K^0$, making the framed
 clasp invariant injective across all five dictionary meson families
 without fitted parameters.
 

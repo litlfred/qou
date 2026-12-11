@@ -18,6 +18,9 @@ sharpening what the binding-closure gap must still supply).
 
 -- Ref: [whipple1917] https://doi.org/10.1112/plms/s2-16.1.301
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import json
 import os
 
@@ -68,13 +71,13 @@ try:
     rows = list(walk(beo))
     # first row is the deuteron (A=2, B_AME ~ 2.22)
     for ev, od, ame in rows:
-        if abs(ame - 2.2245662) < 1e-3:
+        if abs(ame - _NI.AME2020_B_H2_MEV) < 1e-3:
             observed["2"] = {"B_even": ev, "B_odd": od, "B_AME": ame}
             break
     # all labelled isotopes, for the factor-2 generalization falsification below
     _labels = {
-        2.2245662: ("2H", 2), 8.4817962: ("3H", 3),
-        7.71804132: ("3He", 3), 28.2956624: ("4He", 4),
+        _NI.AME2020_B_H2_MEV: ("2H", 2), _NI.AME2020_B_H3_MEV: ("3H", 3),
+        _NI.AME2020_B_He3_MEV: ("3He", 3), _NI.AME2020_B_He4_MEV: ("4He", 4),
     }
     for ev, od, ame in rows:
         for key, (iso, A) in _labels.items():

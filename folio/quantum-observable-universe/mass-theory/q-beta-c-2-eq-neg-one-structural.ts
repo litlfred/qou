@@ -9,11 +9,11 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-over-e0-classical-vanishing",
     "prop:t-beta-markov-frobenius-collapse",
   ],
-  cites: ["jones1987", "wenzl1988"],
+  cites: ["jones1987", "wenzl1988", "codata2022"],
   computation: {
     engine: "sympy",
     script:

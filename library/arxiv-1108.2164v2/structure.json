@@ -1,0 +1,614 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1108.2164v2",
+ "source": {
+  "file": "arxiv-1108.2164v2.pdf",
+  "sha256": "7d04e08c5129d37a9d4b4fe6f2edab992236b4cb3d4dabe2d240a18e54145a0a",
+  "bytes": 189165,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1108.2164",
+   "version": "2",
+   "primary_class": "math.CO",
+   "stamp_date": "11 Mar 2013"
+  },
+  "doi": "10.1088/1751-8113/46/12/125005",
+  "title": "Lattice Green\u2019s Functions of the Higher-Dimensional Face-Centered Cubic Lattices",
+  "authors_raw": "Christoph Koutschan",
+  "title_lines": [
+   "Lattice Green\u2019s Functions of the Higher-Dimensional",
+   "Face-Centered Cubic Lattices"
+  ],
+  "abstract": "We study the face-centered cubic lattice (fcc) in up to six di mensions. In particular, we are concerned with lattice Green\u2019s function s (LGF) and return probabilities. Computer algebra techniques, such as the me thod of creative telescoping, are used for deriving an ODE for a given LGF. For the four- and \ufb01ve-dimensional fcc lattices, we give rigorous proofs of th e ODEs that were conjectured by Guttmann and Broadhurst. Additionally, we \ufb01 nd the ODE of the LGF of the six-dimensional fcc lattice, a result that was not believed to be achievable with current computer hardware.",
+  "docinfo": {
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181012001111-04'00'",
+   "Creator": "dvips(k) 5.991 Copyright 2011 Radical Eye Software",
+   "Title": "arXiv:1108.2164v2  [math.CO]  11 Mar 2013"
+  },
+  "title_raw": "Lattice Green\u2019s Functions of the Higher-Dimensional Face-Centered Cubic Lattices",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "metadata": "arXiv:1108.2164v2 [math.CO] 11 Mar 2013",
+   "text": "Lattice Green\u2019s Functions of the Higher-Dimensional Face-Centered Cubic Lattices",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.85,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Bravais Lattices",
+   "page": 2,
+   "source": "inferred",
+   "number": "1.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Random Walks",
+   "page": 3,
+   "source": "inferred",
+   "number": "1.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Lattice Green\u2019s Function",
+   "page": 3,
+   "source": "inferred",
+   "number": "1.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Di\ufb00erential Equation Detour",
+   "page": 5,
+   "source": "inferred",
+   "number": "1.4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "An Experimental Mathematics Approach",
+   "page": 6,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Starting from the Integral Representation",
+   "page": 7,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Counting the walks",
+   "page": 7,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Multi-Step guessing",
+   "page": 8,
+   "source": "inferred",
+   "number": "2.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "A Computer Algebra Approach",
+   "page": 9,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Creative Telescoping",
+   "page": 9,
+   "source": "inferred",
+   "number": "3.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Results",
+   "page": 11,
+   "source": "inferred",
+   "number": "3.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "2. The full equation is too long to be printed here, but can be found in [14].",
+   "page": 14,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Outlook",
+   "page": 15,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgments",
+   "page": 15,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 15,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1112,
+   "n_words": 164,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2355,
+   "n_words": 387,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-11-bravais-lattices",
+   "number": "1.1",
+   "title": "Bravais Lattices",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 2412,
+   "n_words": 491,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-12-random-walks",
+   "number": "1.2",
+   "title": "Random Walks",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1789,
+   "n_words": 345,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-13-lattice-greens-function",
+   "number": "1.3",
+   "title": "Lattice Green\u2019s Function",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 3304,
+   "n_words": 698,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-14-the-di\ufb00erential-equation-detour",
+   "number": "1.4",
+   "title": "The Di\ufb00erential Equation Detour",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 3122,
+   "n_words": 648,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-2-an-experimental-mathematics-approach",
+   "number": "2",
+   "title": "An Experimental Mathematics Approach",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 982,
+   "n_words": 179,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-21-starting-from-the-integral-representation",
+   "number": "2.1",
+   "title": "Starting from the Integral Representation",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 1251,
+   "n_words": 226,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-22-counting-the-walks",
+   "number": "2.2",
+   "title": "Counting the walks",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1556,
+   "n_words": 283,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-23-multi-step-guessing",
+   "number": "2.3",
+   "title": "Multi-Step guessing",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2523,
+   "n_words": 604,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-3-a-computer-algebra-approach",
+   "number": "3",
+   "title": "A Computer Algebra Approach",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 251,
+   "n_words": 42,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-31-creative-telescoping",
+   "number": "3.1",
+   "title": "Creative Telescoping",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 5409,
+   "n_words": 1071,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-32-results",
+   "number": "3.2",
+   "title": "Results",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 14,
+   "n_chars": 7977,
+   "n_words": 1538,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-1-2-the-full-equation-is-too-long-to-be-printed",
+   "number": "1",
+   "title": "2. The full equation is too long to be printed here, but can be found in [14].",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 802,
+   "n_words": 117,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-4-outlook",
+   "number": "4",
+   "title": "Outlook",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 971,
+   "n_words": 173,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 542,
+   "n_words": 88,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 2989,
+   "n_words": 376,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 16,
+  "toc_inferred_entries": 16,
+  "toc_inferred_mean_confidence": 0.744,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 17,
+  "chars_total": 39347,
+  "furniture_lines_stripped": 0
+ }
+}

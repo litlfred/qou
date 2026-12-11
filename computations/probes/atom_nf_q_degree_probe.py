@@ -91,7 +91,7 @@ agreeing with the real function.
 * Nothing here is anchor-dependent: `q` is a symbol from start to finish and
   no q₀ is ever substituted.
 
-Reference: prop:mass-endomorphism-tower, thm:wedderburn-mass-formula
+Reference: conj:mass-endomorphism-tower, thm:wedderburn-mass-formula
 """
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+**Proof sketch.** Two parts of the statement are not argued below: the enumeration in part 1 (the $28$ Graver binomials, $17$ circuits, $27$-element universal Gröbner basis and $73$ chambers), which is the exact finite computation attached to the proposition and is not reproduced here; and the fact that the eleven binomials of $\mathcal{G}_{\mathrm{phys}}$ form the reduced Gröbner basis of $I_{A_0}$ for costs in $\mathcal{C}_{\mathrm{phys}}$, of which only the strict cost decrease is shown.
+
 ## Kernel invariance and strict cost drop across $\mathcal{G}_{\mathrm{phys}}$
 
 Each of the eleven exponent vectors $g \in \mathcal{G}_{\mathrm{phys}}$ satisfies $A_0 g = 0$ by direct evaluation on the two rows of $A_0$, so adding any multiple of the rows of $A_0$ to the motif cost vector leaves $c \cdot g$ unchanged. Under the five chamber inequalities $0 < B_d$, $B_d < B_h$, $B_d < B_t$, $2 B_t < B_\alpha$, and $2 B_h < B_\alpha$, positivity of $B_t$ and $B_h$ follows by transitivity from $0 < B_d$. The eleven cost drops $c \cdot g$ then decompose as positive sums inside $R$:

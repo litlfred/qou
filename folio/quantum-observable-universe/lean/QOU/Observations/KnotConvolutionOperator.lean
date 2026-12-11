@@ -81,22 +81,21 @@ theorem ofJones_connSum (J J' Jsum : ℕ → R) (h : ∀ N, Jsum N = J N * J' N)
 
 end ConvOp
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 /-- Habiro's cyclotomic sum for the normalised coloured Jones polynomial of `4₁`. -/
-def habiroJ41 (q : F) (N : ℕ) : F :=
+noncomputable def habiroJ41 (q : F) (N : ℕ) : F :=
   ∑ m ∈ Finset.range N,
-    ∏ j ∈ Finset.range m, (q ^ N + (q ^ N)⁻¹ - q ^ (j + 1) - (q ^ (j + 1))⁻¹)
+    ∏ j ∈ Finset.range m, (q ^ N + Ring.inverse (q ^ N) - q ^ (j + 1) - Ring.inverse (q ^ (j + 1)))
 
 /-- **At `q^N = 1` the Habiro sum is the corpus Kashaev sum `Σ_{m<N} habiro41 q m`.** -/
-theorem habiroJ41_at_root (q : F) (N : ℕ) (hN : q ^ N = 1) (hq : q ≠ 0) :
+theorem habiroJ41_at_root (q : F) (N : ℕ) (hN : q ^ N = 1) (hq : IsUnit q) :
     habiroJ41 q N = ∑ m ∈ Finset.range N, habiro41 q m := by
   unfold habiroJ41 habiro41
   refine Finset.sum_congr rfl fun m _ => Finset.prod_congr rfl fun j _ => ?_
-  rw [hN, inv_one]
-  have : q ^ (j + 1) ≠ 0 := pow_ne_zero _ hq
-  field_simp
-  ring
+  rw [hN, Ring.inverse_one]
+  have e := Ring.mul_inverse_cancel _ (hq.pow (j + 1))
+  linear_combination (-1 : F) * e
 
 /-- `J'_1(4₁) = 1` (colour 1 is the trivial block). -/
 theorem habiroJ41_one (q : F) : habiroJ41 q 1 = 1 := by
@@ -104,8 +103,8 @@ theorem habiroJ41_one (q : F) : habiroJ41 q 1 = 1 := by
 
 /-- `J'_2(4₁) = Q² − Q + 1 − Q⁻¹ + Q⁻²` in Habiro's variable `Q`. With `Q = q²` (the corpus
 variable) the ring mass of the 4₁ word `(σ₁σ₂⁻¹)²` is `[2]` times this (probe check). -/
-theorem habiroJ41_two (q : F) (hq : q ≠ 0) :
-    habiroJ41 q 2 = q ^ 2 + (q ^ 2)⁻¹ - q - q⁻¹ + 1 := by
+theorem habiroJ41_two (q : F) :
+    habiroJ41 q 2 = q ^ 2 + Ring.inverse (q ^ 2) - q - Ring.inverse q + 1 := by
   simp [habiroJ41, Finset.sum_range_succ, Finset.prod_range_succ]
   ring
 

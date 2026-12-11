@@ -1,10 +1,10 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:ns-obstruction-computation",
+  interprets: "conj:ns-obstruction-computation",
   label: "rem:ns-obstruction-computation-interpretation",
   title: "Scope of the local Euler-index and jet-scaling decomposition",
-  uses: ["prop:ns-obstruction-computation"],
+  uses: ["conj:ns-obstruction-computation"],
   authorNotes: [
     {
       kind: "refined-framing",
@@ -22,7 +22,7 @@ export default remark({
         "$H^2(\\Sigma_4, \\mathcal{O}_{\\Sigma_4}) = 0$ forces $\\delta_n = 0$, and the restated " +
         "`def:ns-regular-qou` places $\\mathrm{NS}(A) = e(\\xi)$ in the global surface group " +
         "$H^2(\\mathcal{S}, \\mathbb{Z})$.",
-      see: "prop:ns-obstruction-computation",
+      see: "conj:ns-obstruction-computation",
     },
   ],
 });

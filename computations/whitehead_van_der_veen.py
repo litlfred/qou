@@ -31,6 +31,9 @@ window product) reaches N≫23 (the state-sum TN ceiling) for the sharper VC
 estimate; here we only push to a few hundred.  Audit-only; no wiring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import cmath
 import json
@@ -38,7 +41,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-VOL_4G = 3.663862376708876   # Vol(Whitehead) = 4·Catalan = 8·Λ(π/4)
+VOL_4G = _NI.VOL_WHITEHEAD   # Vol(Whitehead) = 4·Catalan = 8·Λ(π/4)
 
 # Whitehead link parameters in van der Veen's W_{a,b,c,d} notation.
 WHITEHEAD_ABCD = (0, 1, 1, 0)

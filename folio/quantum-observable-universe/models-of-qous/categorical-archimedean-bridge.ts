@@ -10,6 +10,7 @@ export default proposition({
   uses: [
     "def:spatial-realization-functor",
     "def:categorical-q-ext-deriv",
+    "def:categorical-reeb",
   ],
   proofs: ["prf:categorical-archimedean-bridge"],
   examples: [
@@ -23,5 +24,8 @@ export default proposition({
     "rem:c-aether-via-levi",
     "ex:reeb-decomposition",
     "rem:gr-aether-geometry",
+  ],
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration categorical_archimedean_bridge proves the commuting square only by projecting the field bridge of the structure CategoricalArchimedeanBridge, so it assumes the conclusion; the correspondence between $\\pi_V \\circ d$ and $\\varTheta \\wedge \\mathcal{L}_\\xi$ under $\\tau$ is not formalised." },
   ],
 });

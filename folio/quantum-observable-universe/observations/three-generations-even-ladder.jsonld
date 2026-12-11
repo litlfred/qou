@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-three-generations-even-ladder",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-generations-even-ladder",
+  "kind": "proposition",
+  "title": "Three generations on the even lepton ladder, conditional on null-homologous components",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface",
+    "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots"
+  ],
+  "tags": [
+    "leptons",
+    "generations",
+    "s5",
+    "torus-link",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.EvenLadderEssentialCurves.three_generations_even_ladder",
+  "text": "three-generations-even-ladder.md",
+  "provenance": "authored"
+}

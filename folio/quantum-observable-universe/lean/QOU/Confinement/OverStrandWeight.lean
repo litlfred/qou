@@ -32,6 +32,11 @@ strand keeps its flavour. By 3, at `h ≠ 0` that is consistent with `Ř` only i
 by 2, `e₁` is the `K = q` vector forced by convention D, i.e. `T³ = +½` under
 `K = q^{2T³}`. The identification of the corpus flavour with the `gl₂` weight space is the
 standard Schur–Weyl reading at level 2; it is stated here, not derived.
+
+**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
+(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
+weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
+so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic

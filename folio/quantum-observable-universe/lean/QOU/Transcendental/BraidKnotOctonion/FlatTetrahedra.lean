@@ -52,7 +52,7 @@ import BraidKnotOctonion.ShapeParameter
 
 namespace QOU.Knot.FlatTet
 
-open Real Complex QOU.Archimedean QOU.MathlibExt
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
 
 /-! ## §1 — a flat tetrahedron has zero volume, for **every** real shape
 

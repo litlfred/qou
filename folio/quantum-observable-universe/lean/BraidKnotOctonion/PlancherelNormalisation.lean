@@ -125,16 +125,16 @@ theorem sum_map_sytDim_sq_eq_factorial (k : ℕ) [SnWedderburnPartitionBridge.Sn
   rw [← List.sum_toFinset (fun l => (sytDim l) ^ 2) hnd]
   exact sum_sytDim_sq_eq_factorial k
 
-/-- The normalisation in the ℝ form `tiltNorm` takes. -/
+/-- The normalisation in the ℝ form `tiltNormZero` takes. -/
 theorem tiltNorm_zero_eq_factorial (k : ℕ) [SnWedderburnPartitionBridge.SnIsotypicSpechtSplit ℚ] :
-    tiltNorm k 0 = (Nat.factorial k : ℝ) := by
-  unfold tiltNorm
+    tiltNormZero k = (Nat.factorial k : ℝ) := by
+  unfold tiltNormZero
   have hcast : ((((partsOf k).map (fun l => (sytDim l) ^ 2)).sum : ℕ) : ℝ)
-      = ((partsOf k).map (fun l => tilt 0 (sytDim l))).sum := by
+      = ((partsOf k).map (fun l => tiltZero (sytDim l))).sum := by
     rw [Nat.cast_list_sum, List.map_map]
     refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
     simp only [Function.comp_apply]
-    rw [tilt_zero]
+    rw [tiltZero_eq]
     push_cast
     ring
   rw [← hcast, sum_map_sytDim_sq_eq_factorial k]

@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:hecke-normal-form"],
-  cites: ["geckpfeiffer2000", "weibel1994"],
+  cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
     "cohomology",
@@ -20,7 +20,13 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration gb_spectral_sequence returns $d \\circ d = 0$ as a field of the structure it assumes; the length filtration on Hochschild cochains, its compatibility with $d$ and the page statements are not formalised.",
+    },
     { kind: "note", date: "2026-11-21", body: "Moved out of the prose by the voice-leak drain (qou-d4kh, W14b, 2026-11-21): the n = 3 example is computed by `computations/probes/gb_spectral_sequence_h3_probe.py`." },
+    { kind: "note", date: "2026-12-04", body: "The n = 2, 3, 4 example is computed exactly over Q(q) by `computations/probes/gb_spectral_sequence_generic_exact_probe.py` (python-flint; result in `gb-spectral-sequence-generic-exact.result.json`). At n = 4 in cochain degree 2 the rational rank is pinned by the forcing argument; a direct rational rank was not computed. Audit: docs/audits/2026-12-04-gg-gap-gb-ss-and-bounds.md." },
     {
       kind: "refined-framing",
       date: "2026-11-20",

@@ -1,0 +1,162 @@
+{
+ "description": "Aggregate step-2 states: R1 q-ILP pick (fewest crossings), R2 energy pick (largest B_A),\nR3 Z(q0)-average (weight 1, labelled probe), and the saturated webs K_A. Writes closed-web-qilp.witness.json.",
+ "exploratory": true,
+ "q0Anchor": "proton",
+ "data": {
+  "K": 6,
+  "B2": "-0.395827638935",
+  "states": {
+   "3": [
+    {
+     "loop_edges": [],
+     "cost": 30,
+     "BA_over_B2": "2.58602"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "cost": 42,
+     "BA_over_B2": "2.6499"
+    }
+   ],
+   "4": [
+    {
+     "loop_edges": [],
+     "cost": 42,
+     "BA_over_B2": "4.2577"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "cost": 54,
+     "BA_over_B2": "4.28897"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       3
+      ]
+     ],
+     "cost": 60,
+     "BA_over_B2": "4.21463"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "cost": 72,
+     "BA_over_B2": "4.23102"
+    },
+    {
+     "loop_edges": [
+      [
+       1,
+       3
+      ]
+     ],
+     "cost": 54,
+     "BA_over_B2": "4.26685"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "cost": 66,
+     "BA_over_B2": "4.2976"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "cost": 72,
+     "BA_over_B2": "4.2283"
+    },
+    {
+     "loop_edges": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "cost": 84,
+     "BA_over_B2": "4.24914"
+    }
+   ]
+  },
+  "readings": {
+   "3": {
+    "R1_qILP_pick": {
+     "loop_edges": [],
+     "ratio": "2.58602"
+    },
+    "R2_energy_pick": {
+     "loop_edges": [],
+     "ratio": "2.58602"
+    },
+    "R3_Z_average": "2.60022",
+    "R1_share_of_Z": "0.7777",
+    "saturated_K_A": "2.6499"
+   },
+   "4": {
+    "R1_qILP_pick": {
+     "loop_edges": [],
+     "ratio": "4.2577"
+    },
+    "R2_energy_pick": {
+     "loop_edges": [
+      [
+       0,
+       3
+      ]
+     ],
+     "ratio": "4.21463"
+    },
+    "R3_Z_average": "4.26068",
+    "R1_share_of_Z": "0.5246",
+    "saturated_K_A": "4.24914"
+   }
+  },
+  "ame": {
+   "3": "3.81",
+   "4": "12.72"
+  }
+ }
+}

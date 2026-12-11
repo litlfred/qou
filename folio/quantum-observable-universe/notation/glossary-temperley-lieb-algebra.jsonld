@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-temperley-lieb-algebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-temperley-lieb-algebra",
+  "kind": "remark",
+  "title": "Temperley–Lieb algebra",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "temperley-lieb-algebra"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.TemperleyLieb.TemperleyLiebAlgebra",
+  "text": "glossary-temperley-lieb-algebra.md",
+  "provenance": "authored"
+}

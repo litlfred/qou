@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.IdealTetObtuseReduction.ThirdAngleAcuteOfObtuse
+
 /-
   H4-5, obtuse case — the ANALYTIC reduction (setup for the open geometric proof).
 
@@ -14,7 +16,7 @@
   the triangle and Milnor's subdivision has one piece enter with a MINUS sign.
   That signed geometry is now CLOSED, in `ObtuseTiling.lean` — see the ROUTE
   STATUS note below, which this header used to call `qou-w3eg` H4-5's remaining
-  open step.  Nothing below claims a volume: this file is still the analytic
+  open step. Nothing below claims a volume: this file is still the analytic
   bookkeeping only.
 
   What IS settled here is the analytic bookkeeping that step will consume, so the
@@ -76,35 +78,25 @@
 
   **The analytic-continuation route did NOT close it and should not be credited
   with it.**  Its right-hand half stands as described; its left half is still
-  open for the reason given, and is now moot for this case.  Bean `qou-w3eg`.
+  open for the reason given, and is now moot this case. Bean `qou-w3eg`.
 
   Archimedean (ℝ): ordering and `Real.pi` — §7c.
 
   -- Ref: [milnor1982] Appendix (the circumcentre subdivision; obtuse minus sign)
   -- Ref: [thurston1978] Ch. 7
   -- Ref: [leitner2026] beans qou-w3eg (H4-5, obtuse), qou-idvt
+
+The earlier steps of this file are a chain of modules under `IdealTetObtuseReduction/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 lob_sum_eq_reflected
 -/
-import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real
-open QOU.Archimedean.IdealTetrahedronConcavity
-
-/-- **An admissible angle triple has at most one obtuse angle.**  If two of
-`α, β, γ > 0` summing to `π` were both `≥ π/2`, the third would be `≤ 0`.  So
-Milnor's obtuse case is a single configuration, not a family. -/
-theorem at_most_one_obtuse {α β γ : ℝ} (hγ : 0 < γ)
-    (hsum : α + β + γ = π) : ¬ (π / 2 ≤ α ∧ π / 2 ≤ β) := by
-  rintro ⟨hae, hbe⟩
-  linarith
-
-/-- **The reflected argument is acute.**  If `γ ≥ π/2` then `α + β = π − γ ≤ π/2`.
-This is what makes the `−Λ(α+β)` term of `lob_sum_eq_reflected` an
-acute-argument Lobachevsky value in the obtuse case. -/
-theorem third_angle_acute_of_obtuse {α β γ : ℝ} (hγ : π / 2 ≤ γ)
-    (hsum : α + β + γ = π) : α + β ≤ π / 2 := by
-  linarith
+open _root_.IdealTetrahedronConcavity
 
 /-- **The Λ-sum in reflected form.**  From `γ = π − (α+β)` and
 `Lob_pi_sub : Λ(π − t) = −Λ(t)`,

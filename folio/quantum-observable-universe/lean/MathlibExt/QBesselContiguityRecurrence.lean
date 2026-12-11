@@ -32,19 +32,20 @@ This file proves: (1) (★) ⟹ the closed product form of the coefficients
 geometric). The order-2 C-finite pole structure is in
 `RationalCoeffRecurrence.pole_reciprocal_is_char_root`.
 
-Generic base ring `[Field K]` (no archimedean structure — `q`, `a` are formal
-fibre parameters; cf. AGENTS.md §7c). Sorry-free.
+Generic base ring `[CommRing K]` (no archimedean structure — `q`, `a` are formal
+fibre parameters; cf. AGENTS.md §7c). Division is `Ring.inverse`, and each
+non-degeneracy hypothesis is `IsUnit` (over a field: `≠ 0`). Sorry-free.
 -/
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 open scoped BigOperators
 
-namespace QOU.QBeta
+namespace QBesselContiguityRecurrence
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **First-order linear recurrence ⟹ product solution.** If `c_{k+1} = r_k · c_k`
 for all `k`, then `c_k = c_0 · ∏_{j<k} r_j`. -/
@@ -58,20 +59,22 @@ theorem first_order_solution (r c : ℕ → K)
 /-- The Hahn–Exton q-Bessel coefficient ratio `r_k = −q^k / [(1−q^{k+1})(1−a q^k)]`
 (with `a = q^{ν+1}`). The `q^k`-dependence is what makes the `c_k` q-holonomic
 rather than C-finite. -/
-def qbesselRatio (q a : K) (k : ℕ) : K :=
-  -q ^ k / ((1 - q ^ (k + 1)) * (1 - a * q ^ k))
+noncomputable def qbesselRatio (q a : K) (k : ℕ) : K :=
+  -q ^ k * Ring.inverse ((1 - q ^ (k + 1)) * (1 - a * q ^ k))
 
 /-- **q-Bessel contiguity ⟹ closed-form coefficients (q-holonomic).** From the
 first-order q-recurrence (★) and the non-degeneracy of its denominators, the
 coefficients are the q-hypergeometric product `c_k = c_0 · ∏_{j<k} r_j`. -/
 theorem qbessel_coeff_closed_form (q a : K) (c : ℕ → K)
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ k) ≠ 0)
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ k)))
     (hrec : ∀ k, c (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ k)) = -q ^ k * c k)
     (k : ℕ) :
     c k = c 0 * ∏ j ∈ Finset.range k, qbesselRatio q a j := by
   refine first_order_solution (qbesselRatio q a) c (fun n => ?_) k
-  rw [qbesselRatio, div_mul_eq_mul_div, eq_div_iff (hD n)]
-  linear_combination hrec n
+  have hi := Ring.mul_inverse_cancel _ (hD n)
+  rw [qbesselRatio]
+  linear_combination (Ring.inverse ((1 - q ^ (n + 1)) * (1 - a * q ^ n))) * hrec n
+    - c (n + 1) * hi
 
 /-- **C-finite degeneration.** When the ratio is a *constant* `ρ` (the rational /
 `q → 1` limit), the sequence is geometric `c_k = c_0 · ρ^k` — C-finite of order 1
@@ -125,14 +128,14 @@ theorem qPochhammer_succ (x q : K) (k : ℕ) :
 
 /-- Explicit power-series coefficient of Jackson's first-kind `q`-Bessel function
 `J_ν^{(1)}(x; q)` (with `a = q^ν`): `A_k = (-1)^k / ((q; q)_k (a q; q)_k)`. -/
-def jacksonFirstCoeff (q a : K) (k : ℕ) : K :=
-  (-1 : K) ^ k / (qPochhammer q q k * qPochhammer (a * q) q k)
+noncomputable def jacksonFirstCoeff (q a : K) (k : ℕ) : K :=
+  (-1 : K) ^ k * Ring.inverse (qPochhammer q q k * qPochhammer (a * q) q k)
 
 /-- **Forward first-kind Jackson `q`-Bessel contiguity in index `k`.**
 The explicit `q`-Pochhammer power-series coefficients `jacksonFirstCoeff q a k` satisfy the
 first-order `q`-holonomic recurrence `A_{k+1} (1 - q^{k+1})(1 - a q^{k+1}) = -A_k`. -/
 theorem jacksonFirstCoeff_recurrence (q a : K) (k : ℕ)
-    (hD : (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0) :
+    (hD : IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))) :
     jacksonFirstCoeff q a (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
       = -jacksonFirstCoeff q a k := by
   unfold jacksonFirstCoeff
@@ -144,36 +147,41 @@ theorem jacksonFirstCoeff_recurrence (q a : K) (k : ℕ)
     rw [show q * q ^ k = q ^ (k + 1) by rw [← pow_succ'],
       show a * q * q ^ k = a * q ^ (k + 1) by rw [mul_assoc, ← pow_succ']]
     ring
-  rw [hden, ← div_div, div_mul_cancel₀ _ hD, pow_succ, mul_neg_one, neg_div]
+  have hi := Ring.inverse_mul_cancel _ hD
+  rw [hden, Ring.mul_inverse_rev]
+  linear_combination (-(-1 : K) ^ k * Ring.inverse (qPochhammer q q k * qPochhammer (a * q) q k))
+    * hi
 
 /-- **Jackson's First Kind q-Bessel coefficient ratio.**
 Associated with the quantum hyperbolic plane `SU_q(1,1)`, its ratio is
 `r_k = -1 / [(1-q^{k+1})(1-a q^{k+1})]` (with `a = q^ν`).
 -/
-def qbesselFirstKindRatio (q a : K) (k : ℕ) : K :=
-  -1 / ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
+noncomputable def qbesselFirstKindRatio (q a : K) (k : ℕ) : K :=
+  -1 * Ring.inverse ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
 
 /-- **Jackson's First Kind q-Bessel contiguity.** -/
 theorem qbessel_first_kind_coeff_closed_form (q a : K) (c : ℕ → K)
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0)
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))))
     (hrec : ∀ k, c (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))) = -c k)
     (k : ℕ) :
     c k = c 0 * ∏ j ∈ Finset.range k, qbesselFirstKindRatio q a j := by
   refine first_order_solution (qbesselFirstKindRatio q a) c (fun n => ?_) k
-  rw [qbesselFirstKindRatio, div_mul_eq_mul_div, eq_div_iff (hD n)]
-  linear_combination hrec n
+  have hi := Ring.mul_inverse_cancel _ (hD n)
+  rw [qbesselFirstKindRatio]
+  linear_combination (Ring.inverse ((1 - q ^ (n + 1)) * (1 - a * q ^ (n + 1)))) * hrec n
+    - c (n + 1) * hi
 
 /-- Explicit power-series coefficient of Jackson's second-kind `q`-Bessel function
 `J_ν^{(2)}(x; q)` (with `a = q^ν`, so `a^k q^{k²} = q^{k(k+ν)}`):
 `B_k = (-1)^k a^k q^{k²} / ((q; q)_k (a q; q)_k)`. -/
-def jacksonSecondCoeff (q a : K) (k : ℕ) : K :=
-  ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2)) / (qPochhammer q q k * qPochhammer (a * q) q k)
+noncomputable def jacksonSecondCoeff (q a : K) (k : ℕ) : K :=
+  ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2)) * Ring.inverse (qPochhammer q q k * qPochhammer (a * q) q k)
 
 /-- **Forward second-kind Jackson `q`-Bessel contiguity in index `k`.**
 The explicit `q`-Pochhammer power-series coefficients `jacksonSecondCoeff q a k` satisfy the
 first-order `q`-holonomic recurrence `B_{k+1} (1 - q^{k+1})(1 - a q^{k+1}) = -(a q^{2k+1}) B_k`. -/
 theorem jacksonSecondCoeff_recurrence (q a : K) (k : ℕ)
-    (hD : (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0) :
+    (hD : IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))) :
     jacksonSecondCoeff q a (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
       = -(a * q ^ (2 * k + 1)) * jacksonSecondCoeff q a k := by
   unfold jacksonSecondCoeff
@@ -190,24 +198,29 @@ theorem jacksonSecondCoeff_recurrence (q a : K) (k : ℕ)
         = -(a * q ^ (2 * k + 1)) * ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2)) := by
     rw [show (k + 1) ^ 2 = k ^ 2 + (2 * k + 1) by ring, pow_add, pow_succ, pow_succ]
     ring
-  rw [hden, hnum, ← div_div, div_mul_cancel₀ _ hD, mul_div_assoc]
+  have hi := Ring.inverse_mul_cancel _ hD
+  rw [hden, hnum, Ring.mul_inverse_rev]
+  linear_combination (-(a * q ^ (2 * k + 1)) * ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2))
+    * Ring.inverse (qPochhammer q q k * qPochhammer (a * q) q k)) * hi
 
 /-- **Jackson's Second Kind q-Bessel coefficient ratio.**
 Also associated with `SU_q(1,1)`, its ratio is
 `r_k = -a q^{2k+1} / [(1-q^{k+1})(1-a q^{k+1})]` (with `a = q^ν`).
 -/
-def qbesselSecondKindRatio (q a : K) (k : ℕ) : K :=
-  -(a * q ^ (2 * k + 1)) / ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
+noncomputable def qbesselSecondKindRatio (q a : K) (k : ℕ) : K :=
+  -(a * q ^ (2 * k + 1)) * Ring.inverse ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
 
 /-- **Jackson's Second Kind q-Bessel contiguity.** -/
 theorem qbessel_second_kind_coeff_closed_form (q a : K) (c : ℕ → K)
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0)
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))))
     (hrec : ∀ k, c (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))) = -(a * q ^ (2 * k + 1)) * c k)
     (k : ℕ) :
     c k = c 0 * ∏ j ∈ Finset.range k, qbesselSecondKindRatio q a j := by
   refine first_order_solution (qbesselSecondKindRatio q a) c (fun n => ?_) k
-  rw [qbesselSecondKindRatio, div_mul_eq_mul_div, eq_div_iff (hD n)]
-  linear_combination hrec n
+  have hi := Ring.mul_inverse_cancel _ (hD n)
+  rw [qbesselSecondKindRatio]
+  linear_combination (Ring.inverse ((1 - q ^ (n + 1)) * (1 - a * q ^ (n + 1)))) * hrec n
+    - c (n + 1) * hi
 
 /--
 **Lever-1 Fibre Kernel — Hahn-Exton contiguity ratio (shared Habiro-ring class).**
@@ -228,7 +241,7 @@ element. The bare Hahn-Exton ratio is likewise structurally excluded for the par
 the q-Bessel ratio re-exported as the class representative, not a claim that `D(m)` is
 governed by it.
 -/
-def lever1HabiroRatio (q a : K) (k : ℕ) : K :=
+noncomputable def lever1HabiroRatio (q a : K) (k : ℕ) : K :=
   qbesselRatio q a k
 
 /--
@@ -239,24 +252,11 @@ def lever1HabiroRatio (q a : K) (k : ℕ) : K :=
 satisfies `hrec` (it does not — held-out falsified, see `lever1HabiroRatio` scope note).
 -/
 theorem lever1_habiro_closed_form (q a : K) (D : ℕ → K)
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ k) ≠ 0)
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ k)))
     (hrec : ∀ k, D (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ k)) = -q ^ k * D k)
     (k : ℕ) :
     D k = D 0 * ∏ j ∈ Finset.range k, lever1HabiroRatio q a j := by
   -- Follows identically since lever1HabiroRatio is qbesselRatio
   exact qbessel_coeff_closed_form q a D hD hrec k
 
-end QOU.QBeta
-
-namespace QOU.Nuclear.QBeta
-export QOU.QBeta (
-  first_order_solution qbesselRatio qbessel_coeff_closed_form
-  geometric_of_constant_ratio qbessel_second_order_factor qbessel_second_order_recurrence
-  qPochhammer qPochhammer_zero qPochhammer_succ
-  jacksonFirstCoeff jacksonFirstCoeff_recurrence
-  qbesselFirstKindRatio qbessel_first_kind_coeff_closed_form
-  jacksonSecondCoeff jacksonSecondCoeff_recurrence
-  qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form
-  lever1HabiroRatio lever1_habiro_closed_form
-)
-end QOU.Nuclear.QBeta
+end QBesselContiguityRecurrence

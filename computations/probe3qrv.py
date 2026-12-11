@@ -21,8 +21,9 @@ def trace_word(word, n=3, label=""):
 
 
 hn = float(h0)
-bor_interleaved = [(1.0, 0.0, 0), (1.0, -hn, 1)] * 3
-bor_grouped = [(1.0, 0.0, 0)] * 3 + [(1.0, -hn, 1)] * 3
+import named_braid_words as NBW  # noqa: E402
+bor_interleaved = NBW.borromean_core("triple", coeff=(1.0, 0.0), inv_coeff=(1.0, -hn))
+bor_grouped = NBW.borromean_grouped("triple", coeff=(1.0, 0.0), inv_coeff=(1.0, -hn))
 
 print("\n[1] Markov trace of the PURE Borromean word, same machinery:")
 v_int = trace_word(bor_interleaved, 3, "(s0 s1^-1)^3 interleaved (true beta_Bor)")

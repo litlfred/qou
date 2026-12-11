@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rydberg-qdim-ladder-not-rydberg",
+  "kind": "proposition",
+  "title": "The quantum-dimension ladder is not the Rydberg ladder away from $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
+    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square"
+  ],
+  "tags": [
+    "hydrogen",
+    "rydberg",
+    "quantum-dimension",
+    "no-go",
+    "q-deformation"
+  ],
+  "leanRef": "qou:QOU.Observations.RydbergContentLadder.qdim_ladder_ne_rydberg",
+  "text": "rydberg-qdim-ladder-not-rydberg.md",
+  "provenance": "authored"
+}

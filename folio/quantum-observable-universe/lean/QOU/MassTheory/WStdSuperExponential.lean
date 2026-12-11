@@ -71,6 +71,7 @@ the instance at `r = √2` — keep their names in
 -/
 
 namespace QOU.Mass.WStd
+open _root_.InvolutionNumbers
 
 open Finset QOU.Mathlib QOU.BraidKnot.YoungTableauStandard
 

@@ -1,0 +1,3 @@
+cone orders (2, 4, 5) -> order-3 exceptional fibre: False
+|H1| fig-8 +2 = 2  Borromean(+-1^3) = 1 -> 3-torsion: False
+both preregistered predictions negative

@@ -64,8 +64,8 @@ msgid "Conditional"
 msgstr "有条件"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-contributions.md:1
-msgid "Corrections and contributions are welcome through the repository. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's contributing guide. A contributor whose pull request is merged into the paper's source is listed among its authors."
-msgstr "欢迎通过代码仓库提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的贡献指南。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。"
+msgid "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors."
+msgstr "欢迎通过<a0>代码仓库</a0>提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的<a1>贡献指南</a1>。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。"
 
 #: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
 msgid "Derived"
@@ -228,3 +228,28 @@ msgstr "作者说明"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Status: a work in progress"
+msgstr "现状：尚在进行中的工作"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Verification and source"
+msgstr "验证与源代码"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Authoring method"
+msgstr "撰写方法"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Compute infrastructure"
+msgstr "计算基础设施"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Contributions and authorship"
+msgstr "贡献与作者身份"

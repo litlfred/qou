@@ -21,7 +21,7 @@ use num_bigint::BigInt;
 use num_rational::BigRational;
 use serde::{Deserialize, Serialize};
 
-/// Linear Hecke factor $(c_m 2^{c_e} h^{c_h})\,\sigma_{\text{gen}} + (d_m 2^{d_e} h^{d_h})\,\mathbf{1}$,
+/// Linear Hecke factor $(c_m 2^{c_e} h^{c_h})\\,\sigma_{\text{gen}} + (d_m 2^{d_e} h^{d_h})\\,\mathbf{1}$,
 /// repeated `repeat` times.
 #[derive(Clone, Debug, Deserialize)]
 struct DyadicStepSpec {
@@ -87,7 +87,7 @@ enum PeelRequest {
     /// at each level $m = 2 \dots L + 1$ so $\operatorname{tr}_{TL}(E_m) = P_m(q) / (q + q^{-1})^m$.
     TlDyadicTraceWalk { levels: Vec<Vec<DyadicStepSpec>> },
     /// Homogeneous division-free Markov tower peeling returning
-    /// $z_{\mathrm{den}}^{\,n-1} \operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(x) \in \mathbb{Z}[\frac{1}{2}][q, q^{-1}]$,
+    /// $z_{\mathrm{den}}^{\\,n-1} \operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(x) \in \mathbb{Z}[\frac{1}{2}][q, q^{-1}]$,
     /// defaulting to balanced Temperley–Lieb $z_{\mathrm{num}} = q^2$, $z_{\mathrm{den}} = q + q^{-1}$.
     MarkovTowerHomogeneous {
         num_strands: usize,

@@ -137,7 +137,7 @@ hypothesis is likely removable, but that needs the `CharZero` uses inside
 theorem specht_finrank_eq_numSYT (μ : YoungDiagram) :
     Module.finrank k (Specht.SpechtSubmodule (k := k) μ) = QOU.BraidKnot.numSYT μ := by
   rw [Module.finrank_eq_nat_card_basis (standardBasis (k := k) (μ := μ))]
-  rfl
+  exact (QOU.BraidKnot.numSYT_eq_natCard μ).symm
 
 /-- Zero-subtracted difference between the standard-basis Specht finrank and `numSYT μ` vanishes. -/
 theorem specht_finrank_sub_numSYT_eq_zero (μ : YoungDiagram) :

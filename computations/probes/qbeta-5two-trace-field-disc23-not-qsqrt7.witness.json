@@ -1,9 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-18T16:20:45.416739+00:00",
-  "commitSha": "a7db1ffa29276e931fdd34d1a981483253b716be",
+  "computedAt": "2026-12-04T19:45:37.284813+00:00",
+  "commitSha": "93a6b5f12cbc156fedb98c9fb7f13eae8ecc781f",
   "assertions": [
+    {
+      "name": "exact_root_solves_the_corpus_saddle_at_m_1",
+      "computed": "True",
+      "expected": "True",
+      "passed": true
+    },
     {
       "name": "geometric_shapes_satisfy_cubics_of_disc_minus_23",
       "computed": "True",
@@ -36,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 11,
   "computation": "qbeta-5two-trace-field-disc23-not-qsqrt7",
   "scriptFile": "qbeta_5two_trace_field_disc23_not_qsqrt7.py",
-  "scriptHash": "9b6f1a155aa3",
-  "scriptCommitSha": "0ae4375720aa50b6c641c3c22fed3cb491b1ce9d",
+  "scriptHash": "490daa62b55e",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -48,13 +54,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_5two_trace_field_disc23_not_qsqrt7.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_5two_trace_field_disc23_not_qsqrt7.py"
   },
   "description": "Certifies that the 5_2 invariant trace field is the cubic of discriminant -23 and that Q(sqrt-7) cannot embed in it (tower law, scope-(b)); identifies Q(sqrt-7) as the Alexander/abelian layer and Q(sqrt-23) as the S_3 quadratic resolvent. Retracts the premise of the 2026-07-18 bar-odd-action-home audit.",
   "auditOnly": "docs/audits/2026-08-11-5two-trace-field-is-disc-minus-23.md",
@@ -75,7 +89,7 @@
     "im_z1_over_sqrt7_identify": "None",
     "im_z1_over_sqrt7_cubic_relation": "None",
     "im_z1_over_sqrt23": "-0.2725577978142021839538019",
-    "im_z1_over_sqrt23_cubic_relation": "[-1, 10, 0, -184]",
+    "im_z1_over_sqrt23_cubic_relation": "[184, 0, -10, 1]",
     "im_z1_over_sqrt23_cubic_disc": "-178112",
     "im_z1_over_sqrt23_disc_squarefree_part": "23",
     "exclusion_scope": "(b) structural -- tower law, [Q(sqrt-7):Q]=2 nmid [K:Q]=3",

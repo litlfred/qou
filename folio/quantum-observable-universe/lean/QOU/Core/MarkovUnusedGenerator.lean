@@ -248,7 +248,7 @@ Consequently `MarkovBondRule.bond_pp_nn`, stated there conditionally on
 
 Given as a `def` rather than an `instance`: it is a construction to be applied
 to a specific tower, not something typeclass search should attempt to build. -/
-noncomputable def bondRuleOfTower {R : Type*} [Field R] {A : Type*} [Ring A]
+noncomputable def bondRuleOfTower {R : Type*} [CommRing R] {A : Type*} [Ring A]
     [Algebra R A] (T : MarkovTower R A) (q : R)
     (hz : T.z = MarkovBondRule.markovZ q) :
     MarkovBondRule.BondRule R A q where

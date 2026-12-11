@@ -1,0 +1,42 @@
+PASS P1.1 Fock product = sum [n+1] t^n, n<=20
+PASS P1.2 Z_F(-t) Z_B(t) = 1
+PASS P1.3 char poly x^2-[2]x+1
+PASS P1.3 first row of (1-tM)^-1 e1 = 1/(1-[2]t+t^2)
+PASS P1.4 (1/2)/p+ = 1/(1+o)
+PASS P1.4 (1/2)/p- = 1/(1-o)
+PASS P1.4 up mode: 1-tp*q = 1+o
+PASS P1.4 down mode: 1-tm/q = 1-o
+PASS P1.4 tp - tm = -h
+PASS P1.5 1 - q o has numerator -(q^3-q^2-q-1)/(q^2+1)
+PASS P1.5 f(1)<0<f(2)
+Hq ln series: lambda*(11*lambda**3/6 - lambda**2 + lambda - 2)
+Hsigma ln series: lambda**4/6 - lambda**2
+(1+o)^-2 ln series: lambda*(-lambda**3 + 6*lambda - 12)/6
+D2 1/(1-o^2) ln series: -lambda**4/6 + lambda**2
+PASS P1.6 ln Hq and ln(1+o)^-2 agree through lambda^2, differ at lambda^3
+PASS S2.1 value at o=0 is 1 for all (h=o=0 at q=1)
+PASS S2.2 H_sigma bar-even pointwise
+PASS S2.2 H_q not bar-even
+PASS S2.2 (1+o)^-2 not bar-even
+PASS S2.2 H_sigma bar image = right image => no handedness (left twin = itself)
+PASS S2.3 o(-q)=o(q)
+PASS S2.3 H_sigma(-q) != H_sigma(q)
+PASS S2.3 (1+o)^-2 is a function of o (even under q->-q)
+PASS S2.4 H_sigma denominator - 1 = h^2([2]-1)/[2]^2
+PASS S2.4 lambda coeff of ln: Hq -2, (1+o)^-2 -2, H_sigma 0
+   lambda^2 coeffs Hq, (1+o)^-2, Hsigma: 1 1 -1
+PASS S2.5 sigma eigenvalues at q=1: (1,-1); series 1/(1-t^2)
+PASS S2.6 sigma pair: t+ - t- = o h
+PASS S2.6 H_sigma = (1+qo)^-1 (1-o/q)^-1
+   q=2 exact Hq 50/143
+   q=2 exact Hsigma 50/77
+   q=2 exact (1+o)^-2 25/64
+   q=2 exact D2 25/16
+   q=2 exact D1 1250/9317
+   q=2 exact D3 25/46
+   q=2 exact D4 -7/50
+   q=2 exact D5 100/391
+PASS S2.7/decoys: all 8 weights pairwise distinct at q=2 (exact rationals)
+PASS decoys D1..D5 differ from Hq and (1+o)^-2
+
+SUMMARY: 27/27 pass

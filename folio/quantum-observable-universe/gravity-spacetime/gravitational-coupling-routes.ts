@@ -1,0 +1,40 @@
+import { remark } from "../../schema/builders";
+
+/**
+ * Status of the three candidate routes to a gravitational coupling
+ * (owner choices C, D, E on issue #10362, 2026-11-29): Fefferman
+ * Einstein–Hilbert / CR Yamabe, spectral-action induced gravity, and
+ * Jacobson horizon thermodynamics via the entropy pole.
+ */
+export default remark({
+  label: "rem:gravitational-coupling-routes",
+  title: "Routes to a gravitational coupling",
+  interprets: "conj:gravitational-coupling-fefferman",
+  lean: {
+    ref: "qou:QOU.GravitySpacetime.horizontalCurvatureWeight_eq_one_iff",
+  },
+  uses: [
+    "conj:gravitational-coupling-fefferman",
+    "def:q-yang-mills-levi",
+    "def:categorical-dirac-operator",
+    "def:gravitational-constant",
+    "conj:lqg-entropy-qdim-partition-pole",
+    "rem:archimedean-realisations",
+    "prose:cr-structure-lorentzian-lift",
+  ],
+  cites: [
+    "lee1986",
+    "chamseddine-connes-1997",
+    "jacobson1995",
+    "domagala-lewandowski-2004",
+    "meissner2004",
+  ],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-29",
+      body: "The value $s_\\star(q_0) \\approx 1.3108$ was computed with mpmath (30 dps) from the definitions `qouPunctureQDim` and `qouCasimir` in `lqg-entropy-qdim-partition-pole.lean`, by solving $Z_1(s) = 1$. Lee's constant factor relating the Fefferman and Webster scalar curvatures is not quoted here; check it against \\cite{lee1986} before writing Route 1 as a theorem.",
+    },
+  ],
+  tags: ["gravity", "newton-constant", "fefferman-metric", "spectral-action", "horizon-thermodynamics", "scope"],
+});

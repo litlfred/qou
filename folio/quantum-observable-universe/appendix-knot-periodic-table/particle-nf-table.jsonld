@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-particle-nf-table",
@@ -15,6 +14,7 @@
   "kind": "remark",
   "title": "Particle normal forms in $H_3(q)$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",

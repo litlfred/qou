@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Long-element $\\chi_\\lambda(w_0)$ sign-character weighting of the $c_k$ chain at $H_3$",
   lean: {
-    ref: "qou:QOU.BraidKnot.chi_lambda_w0_sign_weighting",
+    ref: "qou:QOU.MassTheory.Backing.ChiLambdaW0SignWeighting.chi_lambda_w0_sign_weighting",
     validation: "not_checked",
   },
   uses: [
@@ -39,6 +39,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration chi_lambda_w0_sign_weighting proves $S_k^{(w_0)} = c_k^{(3)} - c_k^{(1,1,1)}$ and that this sum is negative at $k = 5, 6$ for the recorded coefficient values; the comparison with the signs of the extracted $c_k$ and the failure of the Plancherel-weighted sum are not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",

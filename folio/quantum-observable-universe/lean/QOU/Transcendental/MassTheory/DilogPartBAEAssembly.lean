@@ -29,9 +29,12 @@ the a.e. no-resonance set; the remaining measure-side plumbing (`ENNReal` summab
 Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-a0li, qou-zuuz
+
+Archimedean step: T2 `tendsto_boundary_majorant` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 

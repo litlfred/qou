@@ -46,7 +46,7 @@ throughout):
      relations, and `𝓑₃`-dressed Wedderburn LP-cone stability (`AtomicAndHadronicLpStabilityCommRing`)
      into `IsFreeElectronOnShell` and `IsBoundElectronOnShell` (plus specialization of
      `BringHKData.onShell`), proving `ofLevelWord n` is bound on-shell under `𝓑₃`-dressed
-     pairing while refuting bare `σ₀⁻¹`, positron `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, trefoil `(σ₀σ₁)²`, and
+     pairing while refuting bare `σ₀⁻¹`, time-reversed electron `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, trefoil `(σ₀σ₁)²`, and
      negative-curl `σ₀σ₁σ₀σ₂⁻¹`.
 
 2. **§2 — Direct Braid-Word Readout of `(n, ℓ, m_ℓ, s)` & Pauli `2n²` Capacity:**
@@ -73,7 +73,7 @@ throughout):
      each 3D harmonic-oscillator shell `(N + 1)(N + 2) = 2(N + 1) + N(N + 1)` across the
      `|S₃| = 3! = 6` Borromean spin-orbit threshold (`N(N + 1) > 3! ↔ N ≥ 3`) evaluates
      **by theorem** to `[2, 8, 20, 28, 50, 82, 126] = QOU.Conjectures.magicNumbers`
-     (`toFinset = QOU.Common.magicSet`), paired with an unconditional proof of word-length
+     (`toFinset = MagicNumbers.magicSet`), paired with an unconditional proof of word-length
      histogram palindromicity `isPalindromeHistogram (gsLengthHistogram A)` for **all `A : ℕ`**.
 
 -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §2.5.
@@ -163,8 +163,8 @@ theorem exponentSum_evalSignedGenInBraidGroup {m : ℕ} (w : List (SignedBraidGe
 def electronGroundCore : SignedArtinWord :=
   [(0, true), (1, true), (0, true)]
 
-/-- Positron mirror braid word `e⁺ = σ₀⁻ σ₁⁻ σ₀⁻` in `B₃`. -/
-def positronGroundCore : SignedArtinWord :=
+/-- Time-reversed electron braid word `e⁻ᵀ = σ₀⁻ σ₁⁻ σ₀⁻` in `B₃` (mirror; not the positron under Route A). -/
+def electronTimeReversedGroundCore : SignedArtinWord :=
   [(0, false), (1, false), (0, false)]
 
 /-- 4-crossing trefoil word `σ₀⁺ σ₁⁺ σ₀⁺ σ₁⁺` in `B₃` (1-component knot, off-shell for `e⁻`). -/
@@ -471,9 +471,9 @@ theorem boundElectronOnShell_dressed_and_bare_refuted
   exact hbound.2 hbare_ann
 
 /-- **Explicit topological off-shell refutations** across four distinct braid failure modes:
-positron mirror `σ₀⁻σ₁⁻σ₀⁻`, 1-component trefoil `(σ₀σ₁)²`, bare `σ₀⁻`, and negative curl `σ₀σ₁σ₀σ₂⁻`. -/
+time-reversed electron `σ₀⁻σ₁⁻σ₀⁻`, 1-component trefoil `(σ₀σ₁)²`, bare `σ₀⁻`, and negative curl `σ₀σ₁σ₀σ₂⁻`. -/
 theorem offShell_braid_words_refuted :
-    ¬ IsTopologicalElectronWord positronGroundCore ∧
+    ¬ IsTopologicalElectronWord electronTimeReversedGroundCore ∧
       ¬ IsTopologicalElectronWord trefoilB3Word ∧
       ¬ IsTopologicalElectronWord bareInverseCrossing ∧
       ¬ IsTopologicalElectronWord negCurlElectronAttempt := by
@@ -1166,12 +1166,12 @@ def derivedNuclearMagicClosure (K : ℕ) : ℕ :=
 /-- **Derived nuclear magic closures `[2, 8, 20, 28, 50, 82, 126]` (`0` hardcoded magic numbers, `0 sorry`):**
 proves that `derivedNuclearMajorShellCap` evaluates to `[2, 6, 12, 8, 22, 32, 44]` and
 `derivedNuclearMagicClosure` evaluates to `[2, 8, 20, 28, 50, 82, 126]`, matching both
-`QOU.Conjectures.magicNumbers` (`List ℕ`) and `QOU.Common.magicSet` (`Finset ℕ`). -/
+`QOU.Conjectures.magicNumbers` (`List ℕ`) and `MagicNumbers.magicSet` (`Finset ℕ`). -/
 theorem derived_nuclear_magic_eq_canonical :
     ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMajorShellCap) = [2, 6, 12, 8, 22, 32, 44] ∧
       ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure) = [2, 8, 20, 28, 50, 82, 126] ∧
       ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure) = QOU.Conjectures.magicNumbers ∧
-      (([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure).toFinset) = QOU.Common.magicSet := by
+      (([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure).toFinset) = MagicNumbers.magicSet := by
   exact ⟨by decide, by decide, by decide, by decide⟩
 
 /-- Palindromicity predicate on a word-length degree histogram. -/

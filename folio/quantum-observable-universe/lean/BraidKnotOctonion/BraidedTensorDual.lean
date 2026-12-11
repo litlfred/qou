@@ -13,14 +13,14 @@ In a braided category with two exact pairings `X ⊣ X'` and `Y ⊣ Y'` there ar
 exhibit `X ⊗ Y` as a right dual of `Y' ⊗ X'`:
 
 * **swap-then-tensor** — build the tensor pairing `X ⊗ Y ⊣ Y' ⊗ X'`
-  (`QOU.MathlibExt.tensorExactPairing`) and turn it around with
+  (`MathlibExt.tensorExactPairing`) and turn it around with
   `CategoryTheory.BraidedCategory.exactPairing_swap`;
 * **tensor-then-swap** — turn each pairing around first, then tensor.
 
 They are **not** the same pairing, and the discrepancy is the monodromy
-`(β_ X Y).hom ≫ (β_ Y X).hom`.  That is the obstruction to `QOU.MathlibExt.drinfeldIso` being
+`(β_ X Y).hom ≫ (β_ Y X).hom`.  That is the obstruction to `MathlibExt.drinfeldIso` being
 monoidal, and hence the reason a braided right-rigid category is not pivotal in the monoidal sense
-— see the module docstring of `QOU.MathlibExt.PivotalCategory`.
+— see the module docstring of `MathlibExt.PivotalCategory`.
 
 ## The mechanism
 
@@ -35,6 +35,7 @@ only at the cost of an **inverse** braiding past the other leg.  The two leftove
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open CategoryTheory MonoidalCategory Category BraidedCategory
 
@@ -344,7 +345,7 @@ theorem twist_drinfeld_monoidal_tensorDoubleDualIso [BalancedCategory C] (X Y : 
 
 /-- **A ribbon category is pivotal** — in the literature's monoidal sense.
 
-This replaces the `pivotalOfBraided` instance that `QOU.MathlibExt.PivotalCategory` used to carry.
+This replaces the `pivotalOfBraided` instance that `MathlibExt.PivotalCategory` used to carry.
 Braiding alone is not enough: `drinfeldIso` misses monoidality by the inverse monodromy.  A
 balancing supplies exactly that monodromy (`BalancedCategory.twist_tensor`), so `θ ≫ drinfeldIso`
 is monoidal and the class is satisfied.

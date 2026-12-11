@@ -59,7 +59,6 @@ Output: deuteron-two-body-kernel-overshoot.witness.json
 """
 from __future__ import annotations
 
-import json
 import os
 import sys as _sys
 import time
@@ -177,7 +176,7 @@ def locate_the_miss(me, q):
     rows = []
 
     # (1) the colour weight t — the only interface degree of freedom
-    t_star = mp.findroot(lambda x: B_sym_2H(me, q, x) - B_AME_2H, mp.mpf("0.27"))
+    t_star = mp.findroot(lambda x: B_sym_2H(me, q, x) - B_AME_2H, mp.mpf("0.27"))  # measured-inverse: target is the AME binding
     delta_over_4 = flavor_split_leading(q) / 4
     rows.append({
         "ingredient": "colour weight t",
@@ -235,7 +234,7 @@ def locate_the_miss(me, q):
 
     # (5) the substrate modulus q itself, if the pin were abandoned
     try:
-        q_star = mp.findroot(lambda x: B_sym_2H(me, x, t_derived(x)) - B_AME_2H,
+        q_star = mp.findroot(lambda x: B_sym_2H(me, x, t_derived(x)) - B_AME_2H,  # measured-inverse: target is the AME binding
                              q * mp.mpf("0.9"))
         rows.append({
             "ingredient": "substrate modulus q_0 (pin abandoned)",
@@ -431,18 +430,22 @@ def main():
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "deuteron-two-body-kernel-overshoot.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, fh, indent=1)
-        fh.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=1,
+        ensure_ascii=True,
+    )
 
     print(f"q0            = {mp.nstr(q, 22)}   (proton pin)")
     print(f"m_e           = {mp.nstr(me, 12)} MeV")

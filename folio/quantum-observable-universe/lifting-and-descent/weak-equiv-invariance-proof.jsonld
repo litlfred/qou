@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-weak-equiv-invariance",
@@ -15,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of Weak equivalence invariance of physical states",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance"
+    "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
+    "papers/quantum-observable-universe/blocks/lem-descent",
+    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "text": "weak-equiv-invariance-proof.md",
   "provenance": "authored"
