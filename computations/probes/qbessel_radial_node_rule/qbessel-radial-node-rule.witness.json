@@ -1,0 +1,88 @@
+{
+ "id": "qbessel-radial-node-rule",
+ "prereg": "PREREGISTRATION.md",
+ "data": {
+  "N0_overlap": "-1.50739e-26",
+  "f": {
+   "8": {
+    "node": "0.508818635464",
+    "nodeless": "0.508818635464"
+   },
+   "9": {
+    "node": "0.506936513453",
+    "nodeless": "0.506936513453"
+   },
+   "14": {
+    "node": "0.502264806965",
+    "nodeless": "0.502264806965"
+   },
+   "15": {
+    "node": "0.503766970352",
+    "nodeless": "0.503039000333"
+   },
+   "19": {
+    "node": "0.503440408138",
+    "nodeless": "0.502285010914"
+   },
+   "20": {
+    "node": "0.503034673874",
+    "nodeless": "0.501911177406"
+   },
+   "21": {
+    "node": "0.50212036768",
+    "nodeless": "0.501014497153"
+   }
+  },
+  "mirrors": {
+   "17O/17F": {
+    "AME": "3.5428119",
+    "ball": "3.086393",
+    "ball_err_pct": "-12.882957",
+    "node": "3.3227484",
+    "node_err_pct": "-6.2115498",
+    "nodeless": "3.3227484",
+    "nodeless_err_pct": "-6.2115498"
+   },
+   "29Si/29P": {
+    "AME": "5.7245797",
+    "ball": "4.5203588",
+    "ball_err_pct": "-21.03597",
+    "node": "4.9947382",
+    "node_err_pct": "-12.74926",
+    "nodeless": "4.9416349",
+    "nodeless_err_pct": "-13.676895"
+   },
+   "39K/39Ca": {
+    "AME": "7.3068333",
+    "ball": "5.5578856",
+    "ball_err_pct": "-23.935782",
+    "node": "5.9719552",
+    "node_err_pct": "-18.268901",
+    "nodeless": "5.9619531",
+    "nodeless_err_pct": "-18.405788"
+   },
+   "41Ca/41Sc": {
+    "AME": "7.2778936",
+    "ball": "5.7536872",
+    "ball_err_pct": "-20.942961",
+    "node": "6.1087007",
+    "node_err_pct": "-16.06499",
+    "nodeless": "6.0970831",
+    "nodeless_err_pct": "-16.224619"
+   }
+  },
+  "mean_abs_err_pct": {
+   "ball": "19.6994",
+   "node": "13.3237",
+   "nodeless": "13.6297"
+  },
+  "kappa4_Z20": "1.51765297649",
+  "sigma_over_R0": "0.396895072",
+  "sigma_ratio_to_lawH": "1.914031",
+  "checks": {
+   "N0": true,
+   "N1_node_beats_ball": true,
+   "N2_sigma_within_15pct": false
+  }
+ }
+}
