@@ -18,7 +18,10 @@ export default proposition({
     "magic-numbers",
     "shell-model",
   ],
-  lean: { ref: "qou:QOU.Archimedean.cohomological_embedding",
+  // `cohomological_embedding_forced` derives g = 4, χ = −6 and the six-knot list
+  // (`embeddable_genus_four_iff`) from the hypotheses of (iv), and carries the
+  // rank bound (iii). Items (i), (ii) are definitions (`embeddable`, k_max).
+  lean: { ref: "qou:QOU.Archimedean.cohomological_embedding_forced",
     validation: "not_checked",
   },
   uses: ["rem:fivefold-symmetry"],

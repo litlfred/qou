@@ -97,6 +97,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "Lean boundary_perm_realises_S3 proves the six table entries of CanonicalBraid.boundaryPerm are distinct bijections of ColorSector and that there are six. But boundaryPerm is a hand-written table: the narrative proof's Step 2 (the footprint of a word is the composite of its letters' footprints, i.e. pi(beta)) is not checked, so nothing ties the garside and 3-cycle rows to sigma1 sigma2 sigma1, sigma1 sigma2, sigma2 sigma1. The Reeb-flow trajectory part is prose only (the Lean docstring says so). Fix: add decide lemmas boundaryPerm .garside = p1 o p2 o p1, .threeCyclePos = p1 o p2, .threeCycleNeg = p2 o p1 (p_i = boundaryPerm .sigma_i), and say in the md that the flow reading is the conditional input."
+      },
+      {
+        "field_hash": {
+          "md": "ec78381315c3",
+          "ts": "8c651fcfb398",
+          "lean": "c3078461845b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean"
+        },
+        "result": "pass",
+        "notes": "Lean six_canonical_knot_operators: wordFootprint (composite of letter transpositions, rightmost first) of each canonical word equals the table row (boundaryPerm_eq_wordFootprint, garside/threeCycle footprint lemmas), six distinct bijections, six of them. The flow reading (letter = active-tube transposition, word = concatenation) is the statement's stated input, as the narrative says.",
+        "reviewed_at": "2026-12-11T19:23:06.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Core/SixCanonicalKnotOperators.lean:236"
       }
     ],
     "proof-statement-integrity": [

@@ -1194,6 +1194,25 @@
         "severity": "major",
         "evidence": "vacuous: cohomological-embedding.lean:109-124 concludes exists ce, ce.genus = 4 witnessed by 'genus := 4 / genus_eq := rfl'; the genus is not deduced from the knot hypotheses of (iv).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "4a5566786498",
+          "ts": "291786af47e2",
+          "lean": "a4b19e12ebc4"
+        },
+        "result": "warn",
+        "notes": "Lean cohomological_embedding_forced now derives (iv) from its hypotheses: T23,T29 embeddable and T2,11 not ⇒ g=4, χ=−6, and the embeddable T_{r,s} (2≤r<s) are exactly the six (embeddable_genus_four_iff), plus the rank-≤4 bound (iii). Warn: (i) is the definition embeddable; (ii)'s k_max initial-segment remark and the Hodge splitting display (cited farkas-kra1992) are not in Lean.",
+        "reviewed_at": "2026-12-11T19:23:07.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/cohomological-embedding.lean:169"
       }
     ],
     "milnor-amalgamated-flow": [

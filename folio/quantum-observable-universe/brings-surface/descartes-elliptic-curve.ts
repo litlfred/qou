@@ -15,7 +15,10 @@ export default proposition({
     "golden-ratio",
     "weierstrass",
   ],
-  lean: { ref: "qou:QOU.Archimedean.descartes_elliptic_curve",
+  // `descartes_elliptic_curve_weierstrass` combines the ring-first shift identity
+  // `descartesColourCubic_shift` (with 3t = 1), the s-forms `descartes_p_sForm`,
+  // `descartes_r_sForm` (with s·u = 1) and the q-forms `descartes_elliptic_curve`.
+  lean: { ref: "qou:QOU.Archimedean.descartes_elliptic_curve_weierstrass",
     validation: "not_checked",
   },
   uses: [

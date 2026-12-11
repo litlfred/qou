@@ -2,17 +2,16 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ramified-disc-fusion",
-  // The ref now names a DECLARATION, not the module.
-  //
-  // Target: `resolvent_agreement`, whose own docstring says it satisfies the
-  // third claim of this block's narrative — the cyclic monodromy generator
-  // (rgb) acts on the Lagrange resolvent by multiplication by ζ⁻¹.
-  //
-  // Claims 1 (fusion into a single degree-3 ramified disc) and 2 (monodromy
-  // C₃, Galois closure S₃) are NOT formalised; the module supplies only
-  // `galois_group_order : Fintype.card S₃ = 6` alongside them.
+  // Target: `ramified_disc_fusion` (BraidKnotOctonion/RamifiedDiscFusion.lean).
+  // Over any commutative ring with ζ³ = 1 it proves that every permutation
+  // of the three sectors is a translation j ↦ j + m or a reflection
+  // j ↦ m − j of ℤ/3, and that these act on the (unnormalised) resolvents
+  // w_k = Σ_j ζ^{kj} c_j by ζ^{mk}·w_k(c∘σ) = w_k(c), resp.
+  // w_k(c∘σ) = ζ^{mk}·w_{−k}(c). `ramified_disc_fusion_cyclic` is the (rgb)
+  // case. The geometric reading (fusion, C₃ monodromy) is not part of the
+  // proposition and is not formalised.
   lean: {
-    ref: "qou:QOU.BraidsKnots.resolvent_agreement",
+    ref: "qou:QOU.BraidsKnots.ramified_disc_fusion",
     validation: "not_checked",
   },
   title: "Ramified-disc fusion at the foundry boundary",

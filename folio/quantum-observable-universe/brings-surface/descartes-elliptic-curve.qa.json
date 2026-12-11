@@ -1191,6 +1191,25 @@
         "severity": "major",
         "evidence": "disagree: descartes-elliptic-curve.lean:77-82 introduces p_z, r_z as free lets and proves only their s-substitution; nothing connects them to the colour cubic via X = x-(z+1)/3, and the s-form with (s^2+s-1) is not proved.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "10564c9703ce",
+          "ts": "ec9b12f21b67",
+          "lean": "2fdf45e6b030"
+        },
+        "result": "pass",
+        "notes": "Lean descartes_elliptic_curve_weierstrass: colour cubic F(x−(z+1)/3,z)=x^3+p x+r (ring-first shift lemma with 3t=1), s-forms 3s^2 p and 27s^3 r with the (s^2+s−1) factor (ring-first with su=1), and q-forms weierstrass_p/r. Narrative proof explains shift, substitution and q-forms in that order.",
+        "reviewed_at": "2026-12-11T19:23:06.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.lean:219"
       }
     ],
     "milnor-amalgamated-flow": [

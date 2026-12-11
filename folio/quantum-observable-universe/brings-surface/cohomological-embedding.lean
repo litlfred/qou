@@ -138,4 +138,53 @@ theorem t211_not_embeddable : ¬ embeddable 2 11 4 := by
 /-- The Euler characteristic of Σ₄ is −6. -/
 theorem euler_char_genus_4 : (2 : ℤ) - 2 * 4 = -6 := by decide
 
+/-! ## Part (iv) derived from its hypotheses -/
+
+/-- At genus `4` the embeddable torus knots `T_{r,s}` with `2 ≤ r < s` are exactly
+`T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}`. The Seifert bound forces `s ≤ 10`,
+and the remaining pairs are a finite check. -/
+theorem embeddable_genus_four_iff (r s : ℕ) (hr : 2 ≤ r) (hrs : r < s) :
+    embeddable r s 4 ↔
+      (r, s) ∈ ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) := by
+  constructor
+  · intro ⟨hcop, hrank⟩
+    have hs : s ≤ 10 := by
+      by_contra hs
+      push_neg at hs
+      have h1 : 1 * 10 ≤ (r - 1) * (s - 1) :=
+        Nat.mul_le_mul (by omega) (by omega)
+      unfold seifertRank at hrank
+      omega
+    interval_cases s <;> interval_cases r <;> simp_all [seifertRank] <;> revert hcop <;> decide
+  · intro h
+    simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at h
+    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      exact ⟨by decide, by decide⟩
+
+/-- **Proposition (`prop:cohomological-embedding`), parts (iii) and (iv).**
+If `T_{2,3}` and `T_{2,9}` embed on `Σ_g` and `T_{2,11}` does not, then `g = 4`,
+`χ(Σ_g) = 2 − 2g = −6`, and the embeddable torus knots `T_{r,s}` (`2 ≤ r < s`) are exactly
+the six listed. Independently of `g`, any evaluation matrix of four `r = 2` and two `r = 3`
+knots on the irreducibles of `H₂(q) ⊕ H₃(q)` with the block support has rank at most `4`. -/
+theorem cohomological_embedding_forced (g : ℕ)
+    (h23 : embeddable 2 3 g) (h29 : embeddable 2 9 g) (h211 : ¬ embeddable 2 11 g) :
+    g = 4 ∧ (2 : ℤ) - 2 * g = -6 ∧
+    (∀ r s : ℕ, 2 ≤ r → r < s → (embeddable r s g ↔
+      (r, s) ∈ ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)))) ∧
+    (∀ (K : Type) [Field K] (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) K),
+      (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) →
+      (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) → M.rank ≤ 4) := by
+  have hg : g = 4 := by
+    have _ := h23
+    have h4 : 4 ≤ g := by
+      have := h29.2; simpa [seifertRank] using this
+    have h5 : g < 5 := by
+      by_contra hc; push_neg at hc
+      exact h211 ⟨by decide, by simp [seifertRank]; omega⟩
+    omega
+  subst hg
+  exact ⟨rfl, by norm_num, embeddable_genus_four_iff,
+    fun _ _ M h23 h32 =>
+      QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32⟩
+
 end QOU.Archimedean

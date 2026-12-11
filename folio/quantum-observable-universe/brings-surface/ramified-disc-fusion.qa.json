@@ -1348,6 +1348,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "Lean resolvent_agreement does not state the proposition. Its 'resolvent zeta' is the fixed vector (1, zeta^-1, zeta^-2) in C^3, not the resolvent w_k = (1/sqrt 3) sum_j zeta^(kj) c_j of amplitudes c_j; the theorem shows this vector, precomposed with the 3-cycle, equals zeta^-1 times itself (an eigenvector of the shift, i.e. the k = 1 case only, with no c_j). The transposition claims (fix w_0, swap w_1 and w_2 up to phase) and the faithful S_3 on span(w_1, w_2) have no Lean. Fix: over a CommRing with zeta^3 = 1 (scale 1/sqrt 3 dropped, ring-first), define w c k = sum_j zeta^(k j) c_j and prove w (c o shift) k = zeta^(-k) w c k (or zeta^(2k)) and w (c o neg) k = w c (-k), matching the narrative's two computations."
+      },
+      {
+        "field_hash": {
+          "md": "e9e3999edd85",
+          "ts": "4ff530c308b7",
+          "lean": "048f084309bb",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/RamifiedDiscFusion.lean"
+        },
+        "result": "pass",
+        "notes": "Lean ramified_disc_fusion now states the proposition ring-first (ζ^3=1, 1/√3 dropped): every σ∈S3 is j↦j+m or j↦m−j (finite check) and acts on w_k=Σζ^{kj}c_j by ζ^{mk}w_k(c∘σ)=w_k(c) or w_k(c∘σ)=ζ^{mk}w_{−k}(c); (rgb) case ramified_disc_fusion_cyclic. Narrative proof explains the same translation/reflection computations. Faithfulness on span(w1,w2) is proof prose, not part of the statement.",
+        "reviewed_at": "2026-12-11T19:23:06.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/RamifiedDiscFusion.lean:131"
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -115,4 +115,31 @@ theorem leftMul_star_flips (w p : BringCone R) (hw : star w * w = 1) (hww : w * 
     _ = -((w * star w) * (qI * (p * qI))) := by noncomm_ring
     _ = -(qI * (p * qI)) := by rw [hww, one_mul]
 
+/-- **Conjugation exchanges the two `SU(2)` factors of `Spin(4)`.** `Spin(4)` acts on `ℍ` by
+pairs of unit quaternions, `(a, b) · p = a p b̄`. Conjugating this action by `star` gives the
+action of the swapped pair: `star (a · p̄ · b̄) = b p ā`, i.e. `star ∘ ρ(a, b) ∘ star = ρ(b, a)`. -/
+theorem star_spin4_swap (a b p : BringCone R) :
+    star (a * star p * star b) = b * p * star a := by
+  simp only [StarMul.star_mul, star_star, mul_assoc]
+
+/-- **Proposition (`prop:quaternion-conjugation-orientation`).**
+(1) `star` reverses products, so it turns `L_q` into `R_{q̄}`, and it exchanges the two factors
+of the `Spin(4)` action `p ↦ a p b̄`; (2) conjugation has coordinate determinant `−1`, `L_q` has
+`(N q)²`, which is `1` for a unit; (3) `star` keeps `Γ_i` and sends `Γ_u` to `p ↦ i p u` for
+pure `u`; (4) for a unit `w` anticommuting with `i`, `L_w ∘ star` sends `Γ_i` to `−Γ_i`. -/
+theorem quaternion_conjugation_orientation :
+    (∀ q p : BringCone R, star (q * p) = star p * star q) ∧
+    (∀ a b p : BringCone R, star (a * star p * star b) = b * p * star a) ∧
+    (Matrix.diagonal ![(1 : R), -1, -1, -1]).det = -1 ∧
+    (∀ q : BringCone R, (leftMulMat q).det = (Quaternion.normSq q) ^ 2) ∧
+    (∀ q : BringCone R, Quaternion.normSq q = 1 → (leftMulMat q).det = 1) ∧
+    (∀ p : BringCone R, star (chiralGammaU qI (star p)) = chiralGammaU qI p) ∧
+    (∀ u p : BringCone R, star u = -u → star (chiralGammaU u (star p)) = qI * p * u) ∧
+    (∀ w p : BringCone R, star w * w = 1 → w * star w = 1 → w * qI = -(qI * w) →
+      w * star (chiralGammaU qI (star (star w * p))) = -(chiralGammaU qI p)) :=
+  ⟨star_leftMul, star_spin4_swap, star_coord_det, leftMul_det,
+   fun q hq => by rw [leftMul_det, hq, one_pow],
+   star_chiralGamma, star_chiralGammaU,
+   fun w p hw hww hanti => leftMul_star_flips w p hw hww hanti⟩
+
 end QOU.Tetraplectic

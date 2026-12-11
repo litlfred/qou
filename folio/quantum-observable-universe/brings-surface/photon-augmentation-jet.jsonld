@@ -27,7 +27,7 @@
     "jet",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.PhotonJet.hecke_sub_mul_self",
+  "leanRef": "qou:QOU.PhotonJet.photon_augmentation_jet",
   "text": "photon-augmentation-jet.md",
   "provenance": "authored"
 }

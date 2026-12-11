@@ -9,12 +9,12 @@ export default proposition({
   title: "Quaternion conjugation, orientation and the cone chirality",
   uses: ["prop:hypercharge-sign-is-bring-orientation", "prop:complex-volume-sign-placement"],
   lean: {
-    ref: "qou:QOU.Tetraplectic.leftMul_star_flips",
+    ref: "qou:QOU.Tetraplectic.quaternion_conjugation_orientation",
   },
   tags: ["brings-surface", "quaternions", "chirality"],
   authorNotes: [
     { kind: "status", date: "2026-12-04", body: "Answered by prop:bring-cone-2i-action: built through 2I, the reflection acts as -1 on the H^0(B,K) cone, which is neither star nor L_w star." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `leftMul_star_flips` proves item 4 only; items 1–3 are the sibling theorems `star_leftMul`, `star_coord_det`, `leftMul_det` and `star_chiralGamma` in the same module, and the reading of conjugation as exchanging the two $\\mathrm{SU}(2)$ factors of $\\mathrm{Spin}(4)$ is not formalised." },
+    { kind: "note", date: "2026-12-11", body: "The Lean declaration `quaternion_conjugation_orientation` collects all four items: `star_leftMul` and `star_spin4_swap` (item 1; the $\\mathrm{Spin}(4)$ action is $p \\mapsto a\\,p\\,\\bar b$ and conjugation turns the pair $(a,b)$ into $(b,a)$), `star_coord_det` and `leftMul_det` (item 2), `star_chiralGamma` and `star_chiralGammaU` (item 3), `leftMul_star_flips` (item 4)." },
     {
       kind: "status",
       date: "2026-11-28",
