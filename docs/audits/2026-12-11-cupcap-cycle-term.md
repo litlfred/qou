@@ -69,3 +69,20 @@ Rule P1 of the derived port placement (one strand pair per bond, `ThreeStrandPor
 | Q3 \|B(³He) − B(³H)\| < 0.3 MeV | **holds** (0.025 / 0.015 MeV): the strong part is charge symmetric |
 
 Reading: once the port rule is respected, the cycle term almost vanishes. The cell term is 0.004–0.031 `ln[2]_q` (at most 0.09 MeV), and A = 3 binding is essentially three bonds at `E0 ln[2]_q` = 2.953 MeV each. The positive many-body term of the corpus K3 route came from breaking P1, not from the triangle itself. The remaining ³H excess (+0.41 MeV) is the per-bond scale: the same bond gives 2.953 MeV for the deuteron against AME 2.225. That is a pair question, not a many-body one. Nothing is wired.
+
+## Addendum 3: ⁴He under port rule P1 (owner card "Check 4He, then close bean"), preregistered
+This uses the corpus quark-disjoint (Tait) route, where every strand carries exactly one bond, with the relabelling average over the orders of p p n n. Preregistration: Amendment 2. Probe: `he4_port_rule.py`.
+
+| transport | L / ln[2]_q (primary) | B | AME |
+|---|---|---|---|
+| over | 5.903 | 17.43 MeV (−38.4 %) | 28.296 |
+| under | 5.978 | 17.65 MeV (−37.6 %) | 28.296 |
+
+| prediction | outcome |
+|---|---|
+| R1 bare cells exactly 6 ln[2]_q | holds |
+| R2 cell term \|L − 6\| ≤ 0.15 | holds (−0.10 / −0.02; at A = 4 the cell term is slightly negative) |
+| R3 within 10 % of AME | **fails** (−38 %), as predicted |
+
+## Conclusion for qou-brng
+Under the ruled bond word and port rule P1, the bond network is additive. Trees and matchings read exactly one `ln[2]_q` per bond, and the cycle and cell corrections are at most about 0.1 `ln[2]_q` at A = 3 and 4, with either sign. So **the bonds supply no positive many-body binding term**. The data still need one. ³H comes out +5 % and ⁴He −38 %. AME's ratio B(⁴He)/B(³H) = 3.34, while bonds give 6/3 = 2. That leaves about 10.6 MeV at A = 4 that pair bonds cannot give. The earlier positive "cycle" term came only from routes that break P1. This many-body deficit is a four-body (or saturation) effect outside the bond network; compare the M1 coupler's four-body Brunnian letter (bound u₄ ≤ 1.97 MeV, too small to close it) and bean qou-h1e0 (strong deficit).
