@@ -143,33 +143,33 @@ difference `μ_d − μ_u`, not the pair. -/
 noncomputable def pair_skein_mass (q μ_a μ_b : ℝ) : ℝ :=
   (q ^ 3 * μ_a + q⁻¹ * μ_b) / (q ^ 2 + 1)
 
-/-- Pair Skein mass for two up quarks: `𝒮_{uu}(q)`. -/
-noncomputable def S_uu (μ_u : ℝ) : ℝ := pair_skein_mass substrate_q μ_u μ_u
+/-- Pair Skein mass for two up quarks: `𝒮_{uu}(q)`, symbolic in `q`. -/
+noncomputable def S_uu (q μ_u : ℝ) : ℝ := pair_skein_mass q μ_u μ_u
 
-/-- Pair Skein mass for up-down quarks: `𝒮_{ud}(q)`. -/
-noncomputable def S_ud (μ_u μ_d : ℝ) : ℝ := pair_skein_mass substrate_q μ_u μ_d
+/-- Pair Skein mass for up-down quarks: `𝒮_{ud}(q)`, symbolic in `q`. -/
+noncomputable def S_ud (q μ_u μ_d : ℝ) : ℝ := pair_skein_mass q μ_u μ_d
 
-/-- Pair Skein mass for two down quarks: `𝒮_{dd}(q)`. -/
-noncomputable def S_dd (μ_d : ℝ) : ℝ := pair_skein_mass substrate_q μ_d μ_d
+/-- Pair Skein mass for two down quarks: `𝒮_{dd}(q)`, symbolic in `q`. -/
+noncomputable def S_dd (q μ_d : ℝ) : ℝ := pair_skein_mass q μ_d μ_d
 
 /-- The proton mass decomposes as `m_p = 𝒮_{uu} + 2 · 𝒮_{ud}`.
     This is the Skein recursion iterated across all three crossing pairs
     of the Borromean braid with quark content (u₁, u₂, d). -/
-noncomputable def proton_from_pair_skein (μ_u μ_d : ℝ) : ℝ :=
-  S_uu μ_u + 2 * S_ud μ_u μ_d
+noncomputable def proton_from_pair_skein (q μ_u μ_d : ℝ) : ℝ :=
+  S_uu q μ_u + 2 * S_ud q μ_u μ_d
 
 /-- The neutron mass decomposes as `m_n = 2 · 𝒮_{ud} + 𝒮_{dd}`.
     This is the Skein recursion iterated across all three crossing pairs
     of the Borromean braid with quark content (u, d₁, d₂). -/
-noncomputable def neutron_from_pair_skein (μ_u μ_d : ℝ) : ℝ :=
-  2 * S_ud μ_u μ_d + S_dd μ_d
+noncomputable def neutron_from_pair_skein (q μ_u μ_d : ℝ) : ℝ :=
+  2 * S_ud q μ_u μ_d + S_dd q μ_d
 
 /-- The proton--neutron mass difference from the pair Skein decomposition:
     `m_n − m_p = 𝒮_{dd} − 𝒮_{uu}`.
     Only the same-flavor crossing pair changes when swapping u ↔ d. -/
-theorem pair_skein_mass_splitting (μ_u μ_d : ℝ) :
-    neutron_from_pair_skein μ_u μ_d - proton_from_pair_skein μ_u μ_d
-      = S_dd μ_d - S_uu μ_u := by
+theorem pair_skein_mass_splitting (q μ_u μ_d : ℝ) :
+    neutron_from_pair_skein q μ_u μ_d - proton_from_pair_skein q μ_u μ_d
+      = S_dd q μ_d - S_uu q μ_u := by
   unfold neutron_from_pair_skein proton_from_pair_skein
   ring
 
@@ -178,9 +178,9 @@ theorem pair_skein_mass_splitting (μ_u μ_d : ℝ) :
 
     The factor `(q³ + q⁻¹)/(q² + 1) = κ = trace₂ z_D (σ + σ⁻¹)` is the
     convention-D splitting constant. -/
-theorem pair_skein_splitting_formula (μ_u μ_d : ℝ) :
-    S_dd μ_d - S_uu μ_u =
-      (substrate_q ^ 3 + substrate_q⁻¹) / (substrate_q ^ 2 + 1)
+theorem pair_skein_splitting_formula (q μ_u μ_d : ℝ) :
+    S_dd q μ_d - S_uu q μ_u =
+      (q ^ 3 + q⁻¹) / (q ^ 2 + 1)
       * (μ_d - μ_u) := by
   unfold S_dd S_uu pair_skein_mass
   ring
@@ -189,7 +189,7 @@ theorem pair_skein_splitting_formula (μ_u μ_d : ℝ) :
 /-! ## Section 10: Substrate-pure Flavor Split
 
 The proton-neutron mass splitting `Δm = m_n - m_p` admits a closed-form
-expression in substrate atoms (i.e. in `substrate_q` only, NOT in the
+expression in substrate atoms (i.e. in `q` only, NOT in the
 fitted `μ_u` / `μ_d`).  The closed form is
 
   `Δm / M_N = (q - 1)² · (1 - q⁻⁴) / 3`
