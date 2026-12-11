@@ -1,5 +1,6 @@
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
@@ -183,7 +184,7 @@ theorem closure_ico_s5_a2 :
         · exact H.mul_mem (H.mul_mem hg hx) (H.inv_mem hg)
         · rw [H.mul_mem_iff_of_index_two hind2, H.mul_mem_iff_of_index_two hind2, H.inv_mem_iff]
           exact ⟨fun hgx => absurd (hgx.2 hx) hg, fun hgi => absurd hgi hg⟩⟩
-    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal H hnorm with hbot | htop
+    rcases (haveI := hnorm; IsSimpleGroup.eq_bot_or_eq_top_of_normal H) with hbot | htop
     · exfalso
       rw [hbot] at hs5
       exact absurd (congrArg Subtype.val (Subgroup.mem_bot.1 hs5)) (by decide)

@@ -67,7 +67,7 @@ theorem polySurrealEval_eq_aeval (p : ℝ[X]) (x : K) :
 /-- `polySurrealEval` of the constant polynomial. -/
 @[simp]
 theorem polySurrealEval_C (c : ℝ) (x : K) :
-    polySurrealEval (C c) x = SurrealField.ofReal c := by
+    polySurrealEval (C c) x = SurrealField.ofReal (K := K) c := by
   unfold polySurrealEval
   exact Polynomial.eval₂_C _ _
 
@@ -121,7 +121,7 @@ theorem polySurrealEval_one (x : K) :
 -- Ref: [conway1976] §1
 theorem polySurrealEval_ofReal (p : ℝ[X]) (r : ℝ) :
     polySurrealEval p (SurrealField.ofReal (K := K) r) =
-      SurrealField.ofReal (p.eval r) := by
+      SurrealField.ofReal (K := K) (p.eval r) := by
   refine Polynomial.induction_on' p ?_ ?_
   · -- additivity
     intro p q hp hq
@@ -221,8 +221,8 @@ theorem polySurrealEval_isInfinitesimal_diff (p : ℝ[X])
     have hcoeff_fin : IsFinite (SurrealField.ofReal (K := K) c) :=
       ofReal_isFinite c
     have heq : SurrealField.ofReal (K := K) c * (a + δ) ^ n
-                - SurrealField.ofReal c * a ^ n
-              = SurrealField.ofReal c * ((a + δ) ^ n - a ^ n) := by
+                - SurrealField.ofReal (K := K) c * a ^ n
+              = SurrealField.ofReal (K := K) c * ((a + δ) ^ n - a ^ n) := by
       ring
     rw [heq, mul_comm]
     exact (isInfinitesimal_pow_diff ha hδ n).mul_finite hcoeff_fin
@@ -243,7 +243,7 @@ theorem polySurrealEval_isInfinitesimal_diff (p : ℝ[X])
 theorem polySurrealEval_witness (f : ℝ[X])
     {δ : K} (hδ : IsInfinitesimal δ) :
     IsInfinitesimal
-      (polySurrealEval f (1 + δ) - SurrealField.ofReal (f.eval 1)) := by
+      (polySurrealEval f (1 + δ) - SurrealField.ofReal (K := K) (f.eval 1)) := by
   -- (1 : K) = ofReal 1
   have h1 : (1 : K) = SurrealField.ofReal (K := K) 1 := by
     rw [map_one]
@@ -251,7 +251,7 @@ theorem polySurrealEval_witness (f : ℝ[X])
   --   = polySurrealEval f (ofReal 1 + δ) - polySurrealEval f (ofReal 1)
   -- by polySurrealEval_ofReal.
   have hreal : polySurrealEval f (SurrealField.ofReal (K := K) 1)
-                = SurrealField.ofReal (f.eval 1) :=
+                = SurrealField.ofReal (K := K) (f.eval 1) :=
     polySurrealEval_ofReal f 1
   rw [h1, ← hreal]
   exact polySurrealEval_isInfinitesimal_diff f
@@ -264,10 +264,10 @@ theorem polySurrealEval_witness (f : ℝ[X])
 theorem polySurrealEval_witness_at (p : ℝ[X]) (r : ℝ)
     {δ : K} (hδ : IsInfinitesimal δ) :
     IsInfinitesimal
-      (polySurrealEval p (SurrealField.ofReal r + δ)
-        - SurrealField.ofReal (p.eval r)) := by
-  have hreal : polySurrealEval (K := K) p (SurrealField.ofReal r)
-                = SurrealField.ofReal (p.eval r) :=
+      (polySurrealEval p (SurrealField.ofReal (K := K) r + δ)
+        - SurrealField.ofReal (K := K) (p.eval r)) := by
+  have hreal : polySurrealEval (K := K) p (SurrealField.ofReal (K := K) r)
+                = SurrealField.ofReal (K := K) (p.eval r) :=
     polySurrealEval_ofReal p r
   rw [← hreal]
   exact polySurrealEval_isInfinitesimal_diff p
@@ -284,25 +284,25 @@ theorem polySurrealEval_witness_at (p : ℝ[X]) (r : ℝ)
 theorem standardPart_polySurrealEval (p : ℝ[X]) (r : ℝ)
     {δ : K} (hδ : IsInfinitesimal δ) :
     standardPart (polySurrealEval (K := K) p
-        (SurrealField.ofReal r + δ)) = p.eval r := by
+        (SurrealField.ofReal (K := K) r + δ)) = p.eval r := by
   -- The lift at the perturbed point is finite (it differs from ofReal
   -- (p.eval r) by an infinitesimal, and ofReal is finite).
   have hwitness :
       IsInfinitesimal (polySurrealEval (K := K) p
-          (SurrealField.ofReal r + δ)
-        - SurrealField.ofReal (p.eval r)) :=
+          (SurrealField.ofReal (K := K) r + δ)
+        - SurrealField.ofReal (K := K) (p.eval r)) :=
     polySurrealEval_witness_at p r hδ
   have hfin : IsFinite (polySurrealEval (K := K) p
-                (SurrealField.ofReal r + δ)) := by
+                (SurrealField.ofReal (K := K) r + δ)) := by
     have hfin_ofReal : IsFinite (SurrealField.ofReal (K := K) (p.eval r)) :=
       ofReal_isFinite _
     have hsum := hfin_ofReal.add hwitness.isFinite
     have heq : SurrealField.ofReal (K := K) (p.eval r)
                 + (polySurrealEval (K := K) p
-                    (SurrealField.ofReal r + δ)
-                  - SurrealField.ofReal (p.eval r))
+                    (SurrealField.ofReal (K := K) r + δ)
+                  - SurrealField.ofReal (K := K) (p.eval r))
               = polySurrealEval (K := K) p
-                  (SurrealField.ofReal r + δ) := by ring
+                  (SurrealField.ofReal (K := K) r + δ) := by ring
     rwa [heq] at hsum
   -- Use uniqueness of standard-part decomposition.
   have hspec := standardPart_spec hfin
@@ -455,7 +455,7 @@ theorem substrateQ_isClose_one : IsClose (substrateQ (K := K)) 1 := by
     `polySubstrateEval p` is `IsClose` to `ofReal (p.eval 1)`. -/
 theorem polySubstrateEval_isClose_ofReal (p : ℝ[X]) :
     IsClose (polySubstrateEval (K := K) p)
-            (SurrealField.ofReal (p.eval 1)) := by
+            (SurrealField.ofReal (K := K) (p.eval 1)) := by
   unfold polySubstrateEval substrateQ
   have h1 : (1 : K) = SurrealField.ofReal (K := K) 1 := by rw [map_one]
   rw [h1]

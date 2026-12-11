@@ -197,7 +197,7 @@ theorem log_borromeanDen {N l : ℕ} (hN : 1 ≤ N) (hsurv : N ≤ 2 * l + 1)
       intro h
       exact hsin (by linarith [h] : Real.sin (π * j / N) = 0))
   unfold borromeanDen
-  rw [Real.log_prod _ _ hfac]
+  rw [Real.log_prod hfac]
   -- split the erased window at N and mirror the upper half
   have hset : (Finset.Icc (l + 1) (2 * l + 1)).erase N
       = Finset.Icc (l + 1) (N - 1) ∪ Finset.Icc (N + 1) (2 * l + 1) := by
@@ -360,7 +360,7 @@ theorem hasDerivAt_borromeanFunctional {a : ℝ} (h1 : π / 2 < a) (h2 : a < π)
       simpa using ((hasDerivAt_id a).const_mul 4).sub_const (2 * π)
     exact hd.comp a hlin
   have hsum := (hc1.const_mul (-4)).add hc2
-  convert hsum using 1
+  refine hsum.congr_deriv ?_
   rw [show (2:ℝ) * a / 2 = a by ring,
     show ((4:ℝ) * a - 2 * π) / 2 = 2 * a - π by ring]
   ring

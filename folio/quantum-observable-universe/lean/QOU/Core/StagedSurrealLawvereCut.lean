@@ -85,7 +85,7 @@ section SurrealPoleJetLaurent
 variable {R : Type*} [CommRing R]
 
 /-- Extract the coefficient of `T^m` (`ω^m`, Conway grade `m : ℤ`) from `f : LaurentPolynomial R`. -/
-def laurentCoeff (f : LaurentPolynomial R) (m : ℤ) : R := f.toFun m
+def laurentCoeff (f : LaurentPolynomial R) (m : ℤ) : R := f.coeff m
 
 @[simp] theorem laurentCoeff_zero (m : ℤ) : laurentCoeff (0 : LaurentPolynomial R) m = 0 := rfl
 
@@ -124,23 +124,21 @@ theorem laurentCoeff_C (r : R) (m : ℤ) :
 theorem laurentCoeff_C_mul (r : R) (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (C r * f) m = r * laurentCoeff f m := by
   classical
-  induction f using Finsupp.induction_linear with
-  | zero => simp
+  induction f using LaurentPolynomial.induction_on' with
   | add g h ihg ihh =>
     rw [mul_add, laurentCoeff_add, laurentCoeff_add, ihg, ihh, mul_add]
-  | single d s =>
-    rw [single_eq_C_mul_T, ← mul_assoc, ← C.map_mul, laurentCoeff_C_mul_T, laurentCoeff_C_mul_T]
+  | C_mul_T d s =>
+    rw [← mul_assoc, ← C.map_mul, laurentCoeff_C_mul_T, laurentCoeff_C_mul_T]
     split_ifs <;> ring
 
 theorem laurentCoeff_mul_T (f : LaurentPolynomial R) (d m : ℤ) :
     laurentCoeff (f * T d) m = laurentCoeff f (m - d) := by
   classical
-  induction f using Finsupp.induction_linear with
-  | zero => simp
+  induction f using LaurentPolynomial.induction_on' with
   | add g h ihg ihh =>
     rw [add_mul, laurentCoeff_add, laurentCoeff_add, ihg, ihh]
-  | single k s =>
-    rw [single_eq_C_mul_T, mul_assoc, ← T_add, laurentCoeff_C_mul_T, laurentCoeff_C_mul_T]
+  | C_mul_T k s =>
+    rw [mul_assoc, ← T_add, laurentCoeff_C_mul_T, laurentCoeff_C_mul_T]
     split_ifs with h1 h2 h2
     · rfl
     · omega
