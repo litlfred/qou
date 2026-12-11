@@ -141,7 +141,7 @@ def borromean_hopf_energy_crossover (ctx : BorromeanHopfEnergyCrossoverContext) 
   |ctx.E_D| > |ctx.E_B|
 
 /-- **Symbolic crossover thresholds (proved), `rem:borromean-hopf-energy-crossover`.**
-    Over any ordered field `K`, with `q > 1` and a free Borromean volume
+    Over any ordered commutative ring `K`, with `q > 1` and a free Borromean volume
     `V_B > 0`, take the two phase masses and binding energies in the
     denominator-free form of the remark
     (`ħ_q = (q-1)/q`, so `V_B/ħ_q² = V_B q²/(q-1)²`):
@@ -152,7 +152,7 @@ def borromean_hopf_energy_crossover (ctx : BorromeanHopfEnergyCrossoverContext) 
     binding exactly when `2 V_B q³ < 3 (q²+1)(q-1)²`. No value of `V_B` and
     no measured input enters. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/borromean-hopf-energy-crossover.md
-theorem borromean_hopf_crossover_symbolic {K : Type*} [Field K] [LinearOrder K]
+theorem borromean_hopf_crossover_symbolic {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (q V_B M_B M_D E_B E_D : K)
     (hq : 1 < q) (hV : 0 < V_B)
     (hMB : M_B * (q - 1) ^ 2 = 2 * V_B * q ^ 2) (hMD : M_D * q = q ^ 2 + 1)

@@ -9,7 +9,7 @@ $$
 
 *be the **Bloch-Wigner dilogarithm** on $\mathbb{C} \setminus \{0,1\}$. Assume:*
 
-- *(L) the archimedean limit of [the dilogarithm limit conjecture](#conj:dilogarithm-archimedean-limit): $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$ for every shape parameter $z \in \mathbb{C} \setminus \{0,1\}$;*
+- *(L) the archimedean limit of the quantum dilogarithm, an open conjecture: $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$ for every shape parameter $z \in \mathbb{C} \setminus \{0,1\}$;*
 - *(C1) the aether's mass-formula state sum is pentagon-coherent:
    $\tau_{\text{arch}}$ is a real-valued homomorphism on the Bloch group $B(\mathbb{C})$
    whose values $f(z) = \tau_{\text{arch}}([z])$ on the symbols are continuous on

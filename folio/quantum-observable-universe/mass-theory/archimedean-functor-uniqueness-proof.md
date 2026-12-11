@@ -27,4 +27,4 @@ $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$,
 which is hypothesis (L): the requirement then reads $c\,D = D$, and since $D$ is not
 identically zero, $c = 1$. Agreement at one point where $D \neq 0$ is
 enough; taking $z = i$, where $D(i) > 0$, gives
-$\tau_{\text{arch}} = D$ on all of $\mathbb{C} \setminus \{0,1\}$. Hypothesis (L) is the open conjecture [on the archimedean limit](#conj:dilogarithm-archimedean-limit); the proposition holds conditionally on it. $\square$
+$\tau_{\text{arch}} = D$ on all of $\mathbb{C} \setminus \{0,1\}$. Hypothesis (L) is an open conjecture on the archimedean limit of the quantum dilogarithm; the proposition holds conditionally on it. $\square$

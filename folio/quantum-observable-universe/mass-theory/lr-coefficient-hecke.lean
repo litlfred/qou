@@ -125,17 +125,16 @@ theorem lr_coefficient_hecke_support (lam mu nu : YoungDiagram)
   lrCoeff_eq_zero_of_not_support (fun ⟨hle, hcard⟩ => h.elim (· hle) (· hcard))
 
 open LittlewoodRichardson in
-open scoped Classical in
-/-- **Empty second factor.** `c^λ_{μ∅} = δ_{λμ}`; in particular `c^μ_{μ∅} = 1`. -/
-theorem lr_coefficient_hecke_empty (lam mu : YoungDiagram) :
-    lrCoeff mu ⊥ lam = if lam = mu then 1 else 0 :=
-  lrCoeff_bot_right mu lam
+/-- **Empty second factor.** `c^λ_{μ∅} = δ_{λμ}`; in particular `c^μ_{μ∅} = 1`. Equality of
+Young diagrams is decided by the hypothesis `[DecidableEq YoungDiagram]`. -/
+theorem lr_coefficient_hecke_empty [DecidableEq YoungDiagram] (lam mu : YoungDiagram) :
+    lrCoeff mu ⊥ lam = if lam = mu then 1 else 0 := by
+  convert lrCoeff_bot_right mu lam
 
 open LittlewoodRichardson in
 /-- `c^μ_{μ∅} = 1` for the concrete LR count. -/
 theorem lr_coefficient_hecke_empty_self (mu : YoungDiagram) : lrCoeff mu ⊥ mu = 1 := by
-  classical
-  rw [lr_coefficient_hecke_empty, if_pos rfl]
+  simpa using lrCoeff_bot_right mu mu
 
 open LittlewoodRichardson in
 /-- **The combinatorial half of `prop:lr-coefficient-hecke`.** For the concrete LR count

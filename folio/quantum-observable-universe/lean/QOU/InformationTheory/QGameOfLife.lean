@@ -147,22 +147,27 @@ theorem heckeShift_isUnit
   · rw [mul_smul_comm, hR, smul_smul, ← hu, Units.inv_mul, one_smul]
   · rw [smul_mul_assoc, hL, smul_smul, ← hu, Units.inv_mul, one_smul]
 
-/-- **The shifts of the `q`-Toffoli factors are units for every `q > 0`** (ordered field): for `d`
-between `0` and `−(q − q⁻¹) = q⁻¹ − q`, the shifted eigenvalue `q + d` lies between `q` and `q⁻¹`, so is
-positive, and `d − q⁻¹` lies between `−q⁻¹` and `−q`, so is negative; hence `σ + d` is a unit. This covers
-the three shifts `d ∈ {0, −ħ/2, −ħ}` of `prop:toffoli-lp-stability` item 4. -/
+/-- **The shifts of the `q`-Toffoli factors are units for every `q > 0`** (ordered commutative ring
+in which positive elements are units, e.g. any ordered field): for `d` between `0` and
+`−(q − q⁻¹) = q⁻¹ − q`, the shifted eigenvalue `q + d` lies between `q` and `q⁻¹`, so is positive, and
+`d − q⁻¹` lies between `−q⁻¹` and `−q`, so is negative; hence `σ + d` is a unit. This covers
+the three shifts `d ∈ {0, −ħ/2, −ħ}` of `prop:toffoli-lp-stability` item 4. The field step
+"positive implies invertible" is the named hypothesis `hunit`. -/
 theorem heckeShift_isUnit_of_between
-    {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (hunit : ∀ x : K, 0 < x → IsUnit x)
     (q : Kˣ) (hq : 0 < (q : K)) (d : K) {σ : A}
     (hquad : σ ^ 2 = ((q : K) - ((q⁻¹ : Kˣ) : K)) • σ + 1)
     (hd : (0 ≤ d ∧ d ≤ ((q⁻¹ : Kˣ) : K) - q) ∨ (((q⁻¹ : Kˣ) : K) - q ≤ d ∧ d ≤ 0)) :
     IsUnit (σ + d • (1 : A)) := by
   have hqi : 0 < ((q⁻¹ : Kˣ) : K) := by
-    have : ((q⁻¹ : Kˣ) : K) = (q : K)⁻¹ := Units.val_inv_eq_inv_val q
-    rw [this]; exact inv_pos.mpr hq
+    have hmul : (0 : K) < (q : K) * ((q⁻¹ : Kˣ) : K) := by rw [q.mul_inv]; exact one_pos
+    exact pos_of_mul_pos_right hmul hq.le
   have hpos : 0 < (q : K) + d := by rcases hd with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
-  have hneg : d - ((q⁻¹ : Kˣ) : K) < 0 := by rcases hd with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
-  exact heckeShift_isUnit q d hquad (isUnit_iff_ne_zero.mpr hpos.ne') (isUnit_iff_ne_zero.mpr hneg.ne)
+  have hneg : 0 < ((q⁻¹ : Kˣ) : K) - d := by rcases hd with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
+  have h2 : IsUnit (d - ((q⁻¹ : Kˣ) : K)) := by
+    rw [← neg_sub]; exact (hunit _ hneg).neg
+  exact heckeShift_isUnit q d hquad (hunit _ hpos) h2
 
 /-- **All-proton Toffoli factorisation:** if `σ₀² = hσ₀ + 1` then `σ₁ + hσ₀σ₁ = σ₀²σ₁`, so the all-proton
 `T_q` is a product of two crossings and hence a unit. -/
@@ -174,9 +179,11 @@ theorem toffoli_allProton_eq_sq_mul
 
 /-- **Every product of shifted crossings is a unit** (`prf:q-game-of-life`, Toffoli factors): a
 `q`-Toffoli gate written as a product of factors `σᵢ + dᵢ`, each `σᵢ` a Hecke crossing and each shift
-`dᵢ` between `0` and `q⁻¹ − q`, is a unit for every `q > 0`. -/
+`dᵢ` between `0` and `q⁻¹ − q`, is a unit for every `q > 0`, over any ordered commutative ring in which
+positive elements are units (`hunit`; every ordered field). -/
 theorem qToffoli_factors_isUnit
-    {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (hunit : ∀ x : K, 0 < x → IsUnit x)
     (q : Kˣ) (hq : 0 < (q : K)) (factors : List (A × K))
     (hfac : ∀ p ∈ factors, p.1 ^ 2 = ((q : K) - ((q⁻¹ : Kˣ) : K)) • p.1 + 1 ∧
       ((0 ≤ p.2 ∧ p.2 ≤ ((q⁻¹ : Kˣ) : K) - q) ∨ (((q⁻¹ : Kˣ) : K) - q ≤ p.2 ∧ p.2 ≤ 0))) :
@@ -186,7 +193,7 @@ theorem qToffoli_factors_isUnit
   | cons p ps ih =>
     rw [List.map_cons, List.prod_cons]
     obtain ⟨hquad, hd⟩ := hfac p (by simp)
-    exact (heckeShift_isUnit_of_between q hq p.2 hquad hd).mul
+    exact (heckeShift_isUnit_of_between hunit q hq p.2 hquad hd).mul
       (ih (fun x hx => hfac x (by simp [hx])))
 
 end HeckeCrossingInvertibility
