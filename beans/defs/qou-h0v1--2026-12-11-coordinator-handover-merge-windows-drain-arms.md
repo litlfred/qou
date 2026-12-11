@@ -134,8 +134,7 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
   - **C1′ #13426**, stacked on #13422 (head 17600374ddc). Refuted (a): the cap of 24 was reached, at about 0.45 MeV per added shell.
   - **C2 #13423** (f16558692aa). Refuted: odd-A 10.008 → 10.544 %. The bias is removed but the spread grows.
   - **C3 #13424** (db34b1302c2). Refuted: Q_α 150–179 21.58 → 56.48 %, B 0.556 → 0.920 %.
-  - **Combined #13425** (23b01eade1f). No winner, so it equals arm_4. D1's T(T+4) arm (#13406) has not run and was excluded.
-  - All five PRs are drafts that record the refutations. qou-9t44 is closed as refuted.
+  - **Combined #13425** (23b01eade1f). No winner, so it equals arm_4. D1's T(T+4) arm (#13406) has not run and was excluded. All five PRs stay drafts; qou-9t44 is closed as refuted.
 - **Mechanisms.**
   - C1/C1′: arm_4's l² centroid term (D = 11/500) plus a single-j coupling growing like (N + 3/2) pull the low-K orbitals of every shell to the Fermi level at oblate β₂ = 0.35, so the Strutinsky shell correction never converges.
   - C2: the gaps in the model's own Nilsson ordering near closures, for example ²⁰⁹Bi blocking f7/2 at −1.6 MeV.
@@ -143,8 +142,7 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
 - **Next step.** Bean qou-dn2m: a full deformed-oscillator diagonalisation with ΔN = 2 mixing. Preregister the convergence rule and plateau check before any run. Not started.
 - **Tooling.** `triaxial_nilsson_strutinsky.py` (exact Wigner–Eckart single-j matrix elements; Strutinsky in ħω units, one table per grid point). The C1 producer has a JSONL restart checkpoint keyed by a hash of the library and grid (`QOU_C1_CHECKPOINT`). Run every heavy step under `flock heavy.lock`, with the worktree held until the push is done.
 - **Traps.**
-  - Wire a refutation criterion as outcome data, never as an assertion; otherwise `allPassed` is false.
-  - Pass `q0Anchor` to `wb.save()` explicitly.
+  - Wire a refutation criterion as outcome data, never as an assertion; otherwise `allPassed` is false. Pass `q0Anchor` to `wb.save()` explicitly.
   - Two reboots and three disk dips cost about 3 hours of compute; checkpoint anything longer than 10 minutes.
 
 ## Sibling: drain
