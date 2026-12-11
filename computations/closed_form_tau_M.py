@@ -143,6 +143,26 @@ InterfaceKind = Literal["positive", "negative", "averaged", "averaged_weighted"]
 PnConvention = Literal["chi_lambda_braid", "strict_averaged", "bring_color_weighted"]
 
 
+def _keeps_type(q) -> bool:
+    """True for an exact rational or an Arb ball (bean qou-sdx10): those are not cast to mpf."""
+    if isinstance(q, Fraction):
+        return True
+    try:
+        from flint import arb, fmpq
+    except ImportError:
+        return False
+    return isinstance(q, (arb, fmpq))
+
+
+def _is_ball(q) -> bool:
+    """True for an Arb ball (bean qou-sdx10)."""
+    try:
+        from flint import arb
+    except ImportError:
+        return False
+    return isinstance(q, arb)
+
+
 def markov_z(q: mp.mpf) -> mp.mpf:
     """Markov parameter z(q) = q^3 / (q^2 + 1) — registry convention **D**.
 
@@ -169,13 +189,13 @@ def markov_z(q: mp.mpf) -> mp.mpf:
     Registry: docs/coordination/trace-convention-registry.md.
     Forcing: docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md.
     """
-    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
+    q = q if _keeps_type(q) else mp.mpf(q)  # an exact q stays exact, a ball stays a ball (qou-sdx10)
     return q ** 3 / (q ** 2 + 1)
 
 
 def hecke_h(q: mp.mpf) -> mp.mpf:
     """Hecke skein parameter h(q) = q - q^{-1}."""
-    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
+    q = q if _keeps_type(q) else mp.mpf(q)  # an exact q stays exact, a ball stays a ball (qou-sdx10)
     return q - 1 / q
 
 
@@ -395,6 +415,11 @@ def closed_form_ratio(
         n_pp = max(0, Z - 1)
         n_nn = max(0, N - 1)
         has_pn = Z >= 1 and N >= 1
+        if _is_ball(q):
+            # ball q: ring arithmetic, no working precision (qou-sdx10)
+            f_pn = z - h * (1 - delta_m_over_M / 2) / 2
+            prod_g = (z ** n_pp) * ((z - h) ** n_nn)
+            return prod_g * f_pn if has_pn else prod_g
         f_pn = z - h * (mp.mpf(1) / 2 - delta_m_over_M / 4)
         with mp.workdps(mp.mp.dps + 16):
             zg = +z
@@ -404,7 +429,7 @@ def closed_form_ratio(
         return +prod_g
 
     kinds = canonical_interface_kinds(Z, N, pn_convention=pn_convention)
-    product = mp.mpf(1)
+    product = 1 if _is_ball(q) else mp.mpf(1)
     for kind in kinds:
         product *= interface_factor(kind, q)
     return product
@@ -437,8 +462,11 @@ def closed_form_tau_M(
     Output:
       tr_M(𝓑_K) = tr_M^3(𝓑_p)^Z · tr_M^3(𝓑_n)^N · ∏_i f_i(q).
     """
-    constit_part = (mp.mpf(tau_M_proton_H3) ** Z
-                    * mp.mpf(tau_M_neutron_H3) ** N)
+    if _is_ball(q):  # ball q: keep the taus as balls (qou-sdx10)
+        constit_part = tau_M_proton_H3 ** Z * tau_M_neutron_H3 ** N
+    else:
+        constit_part = (mp.mpf(tau_M_proton_H3) ** Z
+                        * mp.mpf(tau_M_neutron_H3) ** N)
     interface_part = closed_form_ratio(
         Z, N, q, pn_convention=pn_convention
     )
