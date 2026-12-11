@@ -1349,6 +1349,21 @@
         "reviewed_at": "2026-12-11T15:34:11.614Z",
         "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
         "evidence": "Statement with (T),(L),(V) (skein-mass-from-linking.md) = lean/BraidKnotOctonion/skein_mass_from_linking.lean:165 skein_mass_from_linking_of_resolution (M real module, mass linear map, hT, hV, hbarQ q = 1-q^-1); compiled, axioms standard. Proof is the linearity bookkeeping the Lean does (map_add/map_smul/map_sum). Q in Z[q^±1], torus-knot case and the restriction of (L) moved to rem:skein-mass-linking-coefficient. Nit: module docstring lines 6-102 still describe the older def-only disposition."
+      },
+      {
+        "field_hash": {
+          "md": "b3a9aa50ec03",
+          "ts": "55abaa748bb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:22.571Z",
+        "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
+        "evidence": "round 2: only the Lean module/def docstrings changed (skein_mass_from_linking.lean:69-109,128-130), now describing (T),(L),(V) and skein_mass_from_linking_of_resolution; file compiles lean-direct, lean.ref axioms propext/choice/Quot.sound; statement and proof unchanged"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3060,6 +3075,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:34:11.614Z",
+  "updated_at": "2026-12-11T16:27:22.571Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

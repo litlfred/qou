@@ -1293,6 +1293,21 @@
         "reviewed_at": "2026-12-11T15:34:10.030Z",
         "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
         "evidence": "Statement (quantum-dilog-convergence.md) 1<q, |z|<q, multipliable and nonzero = lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogTprodNeZero.lean quantumDilog_converges_ne_zero (k+1 reindexing of k>=1); compiled, axioms standard. Proof: uniform lower bound 1-|z|/q, geometric comparison of g_k, one-plus-summable criterion, nonzero via summable logs = Lean hden_ge/hbound/multipliable_one_add_of_summable/tprod_one_add_ne_zero_of_summable. Pre-existing scope note after the square in -proof.md quotes numerical values (Phi_q(0.989)); not part of the argument, could move to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "6339f0f37cf9",
+          "ts": "1f4deda23a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:23.162Z",
+        "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
+        "evidence": "round 2: statement .md and Lean quantumDilog_converges_ne_zero unchanged; -proof.md:31 numeric scope note removed from the proof and moved verbatim to rem:quantum-dilog-convergence-scope (checked diff word for word); proof now has no numerical values"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2518,6 +2533,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:34:10.030Z",
+  "updated_at": "2026-12-11T16:27:23.162Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
