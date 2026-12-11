@@ -12,15 +12,14 @@
   ],
   "label": "prf:gb-residue-spectral-sum",
   "kind": "proof",
-  "title": "Proof sketch (the claim is a conjecture): the residue spectral sum for the mass trace (Mittag-Leffler form)",
+  "title": "Proof: the residue spectral sum for the mass trace (partial-fraction form)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum",
-    "papers/quantum-observable-universe/blocks/def-cyclotomic-principal-part",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
   ],
   "cites": [
     "references/jones1987",
-    "references/ahlfors1979",
     "references/lang2002algebra"
   ],
   "text": "gb-residue-spectral-sum-proof.md",

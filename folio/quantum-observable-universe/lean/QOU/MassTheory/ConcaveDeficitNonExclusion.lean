@@ -133,20 +133,23 @@ theorem deficit_secant₀ (d : GridData R) (c : R) :
     (d.deficit c).secant₀ = c - d.secant₀ := by
   have hx : d.x₁ ≠ 0 := ne_of_gt d.hx₁
   simp only [GridData.deficit, GridData.secant₀]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ hx)
 
 theorem deficit_secant₁ (d : GridData R) (c : R) :
     (d.deficit c).secant₁ = c - d.secant₁ := by
   have hx : d.x₂ - d.x₁ ≠ 0 := sub_ne_zero_of_ne (ne_of_gt d.hx₁₂)
   simp only [GridData.deficit, GridData.secant₁]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ hx)
   all_goals ring
 
 theorem deficit_secant₂ (d : GridData R) (c : R) :
     (d.deficit c).secant₂ = c - d.secant₂ := by
   have hx : d.x₃ - d.x₂ ≠ 0 := sub_ne_zero_of_ne (ne_of_gt d.hx₂₃)
   simp only [GridData.deficit, GridData.secant₂]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ hx)
   all_goals ring
 
 /-- **Subtracting from a line exchanges convexity for concavity, exactly.**
@@ -253,8 +256,8 @@ theorem slope_deficitFun {n : ℕ} (x f : Fin (n + 1) → R) (c : R)
     slope x (deficitFun x f c) i = c - slope x f i := by
   have h : x i.succ - x i.castSucc ≠ 0 := sub_ne_zero_of_ne (ne_of_gt (hx i))
   simp only [slope, deficitFun]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ h)
 
 /-- **Uniform in the grid size.** The deficit's slopes are antitone — the
 discrete concavity of `ψ` — exactly when the data's slopes are monotone, its

@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
   ],
   "leanRef": "qou:QOU.WedderburnMass.plancherel_term_7",
   "text": "plancherel-term-7-formulation.md",

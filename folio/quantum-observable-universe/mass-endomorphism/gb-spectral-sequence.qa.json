@@ -68,19 +68,6 @@
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found. Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T01:04:03.000Z",
-        "reviewed_sha": "6dcb2fffdc5070a45bda19a2044a693f4d93ace7",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-narrative-lean-equiv. The content accurately reflects the necessary properties without overclaiming.",
         "reviewed_at": "2026-07-07T23:31:21.966149Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -90,6 +77,19 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found. Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T01:04:03.000Z",
+        "reviewed_sha": "6dcb2fffdc5070a45bda19a2044a693f4d93ace7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
         }
       },
       {
@@ -106,22 +106,24 @@
         "reviewed_at": "2026-12-11T19:31:14.518Z",
         "reviewed_sha": "155daf0915fa3cc8e82a2a609e44280af1546901",
         "evidence": "lean.ref QOU.BraidKnot.gb_spectral_sequence (lean/QOU/BraidsAndKnots/GBSpectralSequence.lean:85) returns the class field d_squared_zero of the abstract class GBSpectralSequence (free graded pieces, no instance), so it proves nothing about H_n. Part (3) weight bounds and page stabilisation are genuinely proved in NonKoszulLengthFiltrationStabilization.lean (hochschild_coxeter_weight_bounds:239, coxeter_hochschild_diff_vanishes_above_k_plus_two_N:258, radical_filtration_stabilizes_at_Lmax_succ:186); part (1) L_a L_b in L_{a+b} and d(F^p) in F^p, part (2) E_1 = HH(nil-Coxeter), the abutment HH^*(H_n,H_n) and the semisimple abutment are not formalised. Narrative proof (md lines on (1)-(3)) is mathematically sound."
+      },
+      {
+        "field_hash": {
+          "md": "80273844d3af",
+          "ts": "364074011e61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:48:24.733Z",
+        "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
+        "evidence": "lean.ref QOU.BraidKnot.gb_spectral_sequence_filtration (GBSpectralSequenceFiltration.lean:206-235) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Part (1): conjunct 1 = mul_le_of_generated (L_a L_b <= L_{a+b} from generation in degree one with G={1}u{T_s}; the Hecke inputs L_0=R.1, T_w=T_s T_sw, the step rule are hypotheses supplied by the Setting rule, as the .md proof says); conjunct 2 = hochschildDiff_mem (d F^p C^k <= F^p C^{k+1}, signs match the displayed differential; cochains as functions of tuples, multilinear case is a special case, explained in .md); F^{p+1}<=F^p is InFiltration.anti and the Z-extension is extZ_mul, both proved in the same file (lines 85-103, 192-194) but not conjuncts of the bundle (note). Part (2): conjuncts 3-4 = hochschild_coxeter_weight_bounds and coxeter_hochschild_diff_vanishes_above_k_plus_two_N (window [-N,kN], d_r=0 for r>(k+2)N), matching .md (2). Existence/E_0/E_1 (Weibel Thm 5.4.1), convergence (Classical Convergence Thm 5.5.1), d o d=0 and HH^0 (sec 9.1), separable vanishing (sec 9.2, Thm 9.2.11) are provedIn weibel1994: locators verified against the Weibel chapter PDFs at math.mit.edu/~hrm/palestine/weibel/. Narrative proof explains the induction and the face-weight bookkeeping. Old part (2) is in rem:gb-spectral-sequence-first-page with bean qou-6ks0; beans qou-qek8/qou-liep exist."
       }
     ],
     "proof-statement-integrity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-statement-integrity. The content accurately reflects the necessary properties without overclaiming.",
@@ -134,12 +136,10 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-self-assuming-projection": [
+      },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
         "reviewed_at": "2026-07-08T00:35:07.000Z",
         "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
         "reviewer": {
@@ -149,7 +149,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-self-assuming-projection": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-no-self-assuming-projection. The content accurately reflects the necessary properties without overclaiming.",
@@ -162,9 +164,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-trivial-true": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -177,7 +177,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-trivial-true": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-no-trivial-true. The content accurately reflects the necessary properties without overclaiming.",
@@ -190,9 +192,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-false-premise": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -205,7 +205,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-false-premise": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-no-false-premise. The content accurately reflects the necessary properties without overclaiming.",
@@ -218,9 +220,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-decide-masking": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -233,7 +233,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-decide-masking": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-no-decide-masking. The content accurately reflects the necessary properties without overclaiming.",
@@ -246,9 +248,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-unused-hypotheses": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -261,7 +261,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-unused-hypotheses": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-no-unused-hypotheses. The content accurately reflects the necessary properties without overclaiming.",
@@ -274,12 +276,10 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-rater-strategy-clarity": [
+      },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
         "reviewed_at": "2026-07-08T00:35:07.000Z",
         "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
         "reviewer": {
@@ -288,11 +288,10 @@
           "agent_skill": "local/qa-agent-drain-heuristic",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
-        },
-        "score": {
-          "value": 0.85
         }
-      },
+      }
+    ],
+    "proof-rater-strategy-clarity": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-rater-strategy-clarity. The content accurately reflects the necessary properties without overclaiming.",
@@ -305,9 +304,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-rater-goal-plausibility": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
@@ -323,7 +320,9 @@
         "score": {
           "value": 0.85
         }
-      },
+      }
+    ],
+    "proof-rater-goal-plausibility": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-rater-goal-plausibility. The content accurately reflects the necessary properties without overclaiming.",
@@ -336,9 +335,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-rater-novelty": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
@@ -354,7 +351,9 @@
         "score": {
           "value": 0.85
         }
-      },
+      }
+    ],
+    "proof-rater-novelty": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies proof-rater-novelty. The content accurately reflects the necessary properties without overclaiming.",
@@ -366,6 +365,22 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
         }
       }
     ],
@@ -2671,6 +2686,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T19:31:14.518Z",
+  "updated_at": "2026-12-11T21:48:24.733Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

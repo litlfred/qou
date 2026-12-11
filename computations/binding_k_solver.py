@@ -113,8 +113,11 @@ Raw float64 fields: 773 → 524.  The remaining 524 are two layers that cannot b
 made exact at this problem size, and they are left as honest float64 rather than
 rendered at 60 digits (which is the laundering the gate forbids):
 
-  * **The matrix layer** — `chi`, `min_eig_sym`, `eigenvalues_sym` come
-    from `numpy` on the seminormal blocks. (`det` no longer does: it is
+  * **The matrix layer** — `chi` comes from `numpy` on the seminormal
+    blocks. (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
+    certified enclosures in ball arithmetic at the exact pin, with the proved
+    radius in `min_eig_sym_radius` and the PSD verdict decided from the ball;
+    bean qou-vhbw, `certified_spectra.py`.) (`det` no longer does: it is
     ±q^k exactly, from the content formula in `exact_block_det`, and is
     emitted as an mpf at the exact pin with `det_exact` = "±q^k"; bean
     qou-vhbw.)  `build_seminormal_matrices`
@@ -351,6 +354,16 @@ def exact_block_det(shape, braid_word):
     return (-1) ** ((e * m_minus) % 2), e * chi_tau
 
 
+import certified_spectra as _cs  # noqa: E402  ball-arithmetic spectra (qou-vhbw)
+_PIN_BALL: list = []
+
+
+def _pin_ball():
+    if not _PIN_BALL:
+        _PIN_BALL.append(_cs.pin_ball(256))
+    return _PIN_BALL[0]
+
+
 def _det_at(sign, k, q):
     """sign · q^k as an mpf at the exact pin when q is the float pin."""
     qq = Q0_PROTON_EXACT if q == Q0 else mpf(q)
@@ -373,8 +386,28 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         # det exactly (qou-vhbw): ±q^k from the content formula, no LU.
         det_sign, det_k = exact_block_det(lam, braid_word)
         det = _det_at(det_sign, det_k, q)
-        Msym = (M + M.T) / 2.0
-        eigs = sorted(np.linalg.eigvalsh(Msym).tolist())
+        # Spectrum of the symmetric part, CERTIFIED (bean qou-vhbw): the block
+        # is rebuilt in ball arithmetic at the exact pin and each eigenvalue
+        # is enclosed by Weyl + Ostrowski (certified_spectra), so `min_eig`
+        # comes with a proved radius and the PSD verdict is decided, not
+        # guessed. Off the pin (q != Q0) the old float path is kept.
+        if q == Q0:
+            M_ball = _cs.word_image(lam, braid_word, _pin_ball())
+            balls = _cs.certified_sym_eigs((M_ball + M_ball.transpose()) / 2)
+            eigs = [float(b.mid()) for b in balls]
+            min_ball = balls[0]
+            min_eig_radius = float(min_ball.rad())
+            if min_ball > -1e-9:
+                psd = True
+            elif min_ball < -1e-9:
+                psd = False
+            else:
+                raise AssertionError(f"PSD verdict undecided for {lam}: {min_ball}")
+        else:
+            Msym = (M + M.T) / 2.0
+            eigs = sorted(np.linalg.eigvalsh(Msym).tolist())
+            min_eig_radius = None
+            psd = eigs[0] >= -1e-9
         min_eig = eigs[0]
         min_eig_overall = min(min_eig_overall, min_eig)
         out[lam] = {
@@ -383,7 +416,8 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
             "det_exact": f"{'-' if det_sign < 0 else ''}q^{det_k}",
             "eigenvalues_sym": eigs,
             "min_eig_sym": min_eig,
-            "psd_within_tol": min_eig >= -1e-9,
+            "min_eig_sym_radius": min_eig_radius,
+            "psd_within_tol": psd,
             "matrix": M.tolist(),
         }
     return {
@@ -731,6 +765,7 @@ def analyze_atom(atom: dict) -> dict:
                 "det": v["det"],
                 "det_exact": v["det_exact"],
                 "min_eig_sym": v["min_eig_sym"],
+                "min_eig_sym_radius": v["min_eig_sym_radius"],
                 "psd_within_tol": v["psd_within_tol"],
             }
             for lam, v in K["per_block"].items()
