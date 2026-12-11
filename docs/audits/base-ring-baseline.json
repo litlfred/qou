@@ -1903,10 +1903,6 @@
   "QOU/BraidsAndKnots/ChiralityWritheRibbon.lean": {
    "field-tactic": 2
   },
-  "QOU/BraidsAndKnots/ClosedFormInterfaceFactors.lean": {
-   "field-class": 1,
-   "field-tactic": 12
-  },
   "QOU/BraidsAndKnots/ColourFlavourMirror.lean": {
    "field-class": 1
   },
@@ -4081,10 +4077,6 @@
   },
   "QOU/StandardModel/TorusFamilyTrace.lean": {
    "field-class": 1
-  },
-  "QOU/StandardModel/TorusLinkElectroweakSchurRatio.lean": {
-   "field-class": 1,
-   "field-tactic": 22
   },
   "ToricConicOpt/ConfinementLayerTower.lean": {
    "field-class": 3,
