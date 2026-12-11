@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:qbeta-trace-counit-convergence",
+  tracking: ["qou-cj06", "qou-qynz"],
   lean: {
     ref: "qou:QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence",
     validation: "not_checked",

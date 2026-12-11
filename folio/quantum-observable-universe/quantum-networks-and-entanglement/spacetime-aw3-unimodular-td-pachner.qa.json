@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "449162ad0ec6",
+          "ts": "07d02dc6b6d9",
+          "lean": "1b9e8b15d729"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot-04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:24:00.000Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:spacetime-aw3-unimodular-td-pachner / prf:spacetime-aw3-unimodular-td-pachner and spacetime_open_interface_closures_package in QOU/Spacetime/OpenInterfaceClosures.lean (Stage T2, 0 sorry, 0 custom axioms, 0 Matrix/Module/[Field]/R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:24:00.000Z"
+}

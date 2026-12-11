@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5a1d2646f26d",
+          "ts": "0e78a8f5f706",
+          "lean": "9780a2676e6c",
+          "lean_statement": "f4ec107eea12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:38.115Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "BraidKnotOctonion/BindingIsovectorChiralResidue.lean:61 binding_isovector_mirror_from_chiral derives bindingOdd Z N - bindingOdd N Z = 4*kappa*(Z-N) from the conditional class WLambdaChiralBinding (:43, field bindingOdd_eq_chiral = the md:2 hypothesis 'b = kappa*2(Z-N)'), over CommRing by ring. A-independence is in :71. This is the same conditional statement at the same generality. Minor notes: the class has no instance, as the md declares; the docstring at :68 says the slope is '2κ' where md:8 and the proof say 4κ."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:18:38.115Z"
+}

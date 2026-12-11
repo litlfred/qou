@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
-import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Transcendental.MassTheory.FormCThermalCharge.KmsMeanChargeEq
 
 /-!
 # Form C's two-loop defect in the corpus's own thermal language
@@ -26,40 +25,17 @@ fixed by its classical-point data (`Δ(0) = 0`, `Δ'(0) = ζ(2)`, `Δ'' ~ log x`
 claim becomes: *the two-loop slot is the triple proper-time antiderivative of the mean
 thermal charge.* That is still a physical identification, and it is not proved here. No
 measured value enters.
+
+The earlier steps of this file are a chain of modules under `FormCThermalCharge/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 kmsMeanCharge_eq_bose
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Archimedean
 namespace FormCThermalCharge
-
 open Real AlphaEmFormCConditionalContent
-
-/-- The thermal step's eigenvalue on Reeb weight `n`: `σ_q|_{A_n} = q^{−2n}`. -/
-noncomputable def thermalEigen (q : ℝ) (n : ℕ) : ℝ := (q ^ 2)⁻¹ ^ n
-
-/-- **`Δ_{B₃}` is the `n^{−3}`-weighted thermal defect.** -/
-theorem deltaB3_eq_thermal (q : ℝ) :
-    deltaB3 q = ∑' n : ℕ, (1 - thermalEigen q (n + 1)) / ((n + 1 : ℕ) : ℝ) ^ 3 := rfl
-
-/-- The KMS mean Reeb charge of one mode per weight `n ≥ 0`, Gibbs weights `σ_q|_{A_n}`. -/
-noncomputable def kmsMeanCharge (q : ℝ) : ℝ :=
-  (∑' n : ℕ, (n : ℝ) * thermalEigen q n) / (∑' n : ℕ, thermalEigen q n)
-
-/-- **`⟨ξ⟩_{KMS} = 1/(q² − 1)`** for `q > 1`. -/
-theorem kmsMeanCharge_eq {q : ℝ} (hq : 1 < q) : kmsMeanCharge q = 1 / (q ^ 2 - 1) := by
-  have hq2 : 1 < q ^ 2 := by nlinarith
-  set u : ℝ := (q ^ 2)⁻¹ with hu
-  have hu0 : 0 ≤ u := by positivity
-  have hu1 : u < 1 := inv_lt_one_of_one_lt₀ hq2
-  have hnorm : ‖u‖ < 1 := by rw [Real.norm_eq_abs, abs_of_nonneg hu0]; exact hu1
-  unfold kmsMeanCharge thermalEigen
-  rw [← hu, tsum_coe_mul_geometric_of_norm_lt_one hnorm, tsum_geometric_of_lt_one hu0 hu1]
-  have h1u : 1 - u ≠ 0 := by linarith
-  have hq2' : q ^ 2 - 1 ≠ 0 := by linarith
-  have hqq : q ^ 2 ≠ 0 := by positivity
-  rw [hu]
-  field_simp
 
 /-- **The KMS mean charge is the Bose factor at `x = 2 log q`**, i.e. `Δ_{B₃}'''`. -/
 theorem kmsMeanCharge_eq_bose {q : ℝ} (hq : 1 < q) :

@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.MassTheory.skein_finiteness_bound
 
 
 /-!
@@ -244,6 +245,18 @@ theorem q_factorial_exceeds_iff (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) 
     rw [f2] at h'
     nlinarith
   · exact absurd h (not_lt.mpr (q_factorial_bounded_below_5 q hq).le)
+
+/-- **Statement of `prop:skein-finiteness-bound`.** For `q > 1` and `A ≥ 2`:
+    (i) the Skein polynomial is the product of the traced volumes, `P = ∏ᵢ V̂ᵢ`;
+    (ii) positivity of every traced volume `V̂ᵢ` (`i = 0, …, A−2`) gives `P > 0`;
+    (iii) the boxed inequality `[A−1]_q! > [2]_q^{A−1}` holds exactly when `A ≥ 5`.
+    The comparison with the sign change of the trace of the full normal form is
+    heuristic and is not part of this statement. -/
+theorem skein_finiteness_bound_statement (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) :
+    (∀ V : Fin (A - 1) → ℝ, skeinPoly V = Finset.univ.prod V) ∧
+    (∀ V : Fin (A - 1) → ℝ, (∀ i, 0 < V i) → 0 < skeinPoly V) ∧
+    (qFactorial q (A - 1) > qInt q 2 ^ (A - 1) ↔ 5 ≤ A) :=
+  ⟨skeinPoly_eq_prod, skeinPoly_pos, q_factorial_exceeds_iff q hq A hA⟩
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Transfer matrix eigenvalue ratio = q²

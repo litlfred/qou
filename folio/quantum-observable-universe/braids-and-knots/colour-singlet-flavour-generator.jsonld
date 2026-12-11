@@ -15,7 +15,7 @@
   "title": "On colour singlets the rescaled strand braid is the flavour Hecke generator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "tags": [
     "braid-group",

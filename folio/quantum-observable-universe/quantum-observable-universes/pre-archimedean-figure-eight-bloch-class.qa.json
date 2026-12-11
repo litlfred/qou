@@ -1,0 +1,76 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "04f5bac2ecfc",
+          "ts": "82dcd80ce28f",
+          "lean": "cb0f5fb9c7aa",
+          "lean_statement": "80dbb3e87f92"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:50.582Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "pre-archimedean-figure-eight-bloch-class.ts:8 ref 'fig8Class_cyclotomic' proves only item 4 ('2[ζ6] ∈ B(ℚ(ζ6))', PreArchimedeanBloch.lean:375); items 1–3 are habiro41_succ (:390), nahm41_iff_phi6 (:399), nahm41_mem_blochGroup (:410), not in the ref's statement",
+        "notes": "All four items are proved sorry-free (by grep) in QOU/MassTheory/PreArchimedeanBloch.lean, with P(F), δ into the ℤ-exterior algebra and B(F)=ker δ matching the statement, and the inline proof follows the same argument (1−X=X⁻¹ so δ[X]=X∧X⁻¹=0). Agreement is partial only because lean.ref names item 4. Proposed fix: add a bundling theorem (items 1–4 as a conjunction) and point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "04f5bac2ecfc",
+          "ts": "48226c94f383"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:03.805Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "minor",
+        "evidence": "pre-archimedean-figure-eight-bloch-class.md:23: '*Proof.* Item 1 is the last factor of the product. For item 2, multiply the Nahm equation by X.'",
+        "notes": "figure_eight_bloch_class_statement proves items 1-4 (habiro41_succ, nahm41_iff_phi6, [X] in B(F) with delta[X]=0, 2[zeta6] in B(Q(zeta6))) sorry-free and the math is right, but the inline proof is a one-clause-per-item list: it does not say that the Nahm equation is the shift ratio at q=1, nor show -(1-X)^2=X for item 2; and the statement omits the admissibility of (x,y) in the five-term relation and that q is a unit. Fix: expand the proof by 3-4 explanatory sentences and add 'for x != y in F minus {0,1}' and 'q in F^x'."
+      },
+      {
+        "field_hash": {
+          "md": "c0203c2a9345",
+          "ts": "48226c94f383"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:57.419Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "minor",
+        "evidence": "pre-archimedean-figure-eight-bloch-class.md:22: 'Every statement is algebraic over F; ... The Bloch-Wigner function D is a homomorphism B(C) -> R, and D(e^{i pi/3}) = 1/2 Vol(4_1).' (no Remark marker)",
+        "notes": "figure_eight_bloch_class_statement matches items 1-4 (ring form specialises to the field form: x != y is Suslin admissibility over F), the proof now explains the shift ratio and the -(1-X)^2 step, and the math is right. Remaining: the paragraph after the end-of-proof mark is not marked as outside the proved statement although it asserts D(e^{i pi/3}) = Vol(4_1)/2 and the hyperbolic-class identification. Fix: open md line 22 with '**Remark (not part of the proved statement).**' (as in palatini-trace-reversal)."
+      },
+      {
+        "field_hash": {
+          "md": "14ffe6c3caf5",
+          "ts": "48226c94f383"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review5-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:14.983Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "notes": "figure_eight_bloch_class_statement matches items 1-4 (Suslin ring form with unit hypotheses specialises to the field form; fiveRel argument order matches the displayed relation), the proof explains the shift ratio, the -(1-X)^2 step and delta[X] = X ^ X^{-1} = 0, and the math is correct. The post-proof paragraph is now marked as a Remark outside the proved statement; no measured numbers or history wording."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:07:14.983Z"
+}

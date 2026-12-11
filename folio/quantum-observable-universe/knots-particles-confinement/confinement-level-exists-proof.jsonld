@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Existence of the confinement level",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-level-exists"
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-exists",
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
   ],
   "text": "confinement-level-exists-proof.md",
   "provenance": "authored"

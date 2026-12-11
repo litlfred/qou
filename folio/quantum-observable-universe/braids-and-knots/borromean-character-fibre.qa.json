@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e8005b4f694b",
+          "ts": "a06155cf07ea",
+          "lean": "d96ec1ad13a0",
+          "lean_statement": "9646007842ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:21.388Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Mass.BorromeanSL2ZFibre.fibre_two_point (lean/QOU/MassTheory/BorromeanSL2ZFibre.lean:498): any-length Word with InB3Letters, writhe w = 0, chi21 equal to beta_Bor's at q = i and q = 2 implies IsConj (eval w) (eval [a,b',a,b',a,b']) in B3 -- exactly the narrative statement. Proof via fibre_two_point_of discharges both classical facts (kernelIsDeltaFour, BraidThreeSL2ZKernel.lean:263; positiveRepresentatives via SL2Z.exists_conj_posProd); no sorry/axiom in the cone files read. Narrative follows the same steps (Burau at t=-1, trace bound 2+rl, Delta^4 writhe 12, 340-word check, q=2 separation) with explanation.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:21.388Z"
+}

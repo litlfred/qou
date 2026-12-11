@@ -29,4 +29,14 @@ export default conjecture({
     ],
     status: "experimental",
   },
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): hypothesis class BenzeneThreadingSelection (no instance)" },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Open conjecture, tracked by bean `qou-vg0g`.** The selection claim is not proved; "+
+        "the bean records what remains open.",
+    },
+  ],
 });

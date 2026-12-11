@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands"
   ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
   "leanRef": "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting",
   "text": "meson-octet-decomposition.md",
   "leanSource": "meson-octet-decomposition.lean",

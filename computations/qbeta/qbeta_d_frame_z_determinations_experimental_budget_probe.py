@@ -85,7 +85,6 @@ Anchor: the MUON pin, which is the only convention-free one — the proton pin i
 fixed *through* `F_Bor` and so presupposes what is under test.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -441,15 +440,19 @@ def main() -> int:
     }
 
     out = HERE / "qbeta-d-frame-z-determinations-experimental-budget.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="sympy+mpmath",
-            q0_anchor="muon",
-            q0_value=mp.nstr(base["q0"], 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy+mpmath",
+        q0_anchor="muon",
+        q0_value=mp.nstr(base["q0"], 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

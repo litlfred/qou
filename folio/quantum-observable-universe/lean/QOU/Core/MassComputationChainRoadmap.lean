@@ -285,7 +285,8 @@ theorem wedderburn_weights_H3 (q : ℝ) (hq : q - q⁻¹ ≠ 0) :
       qIntBal q 3 * qIntBal q 2 * qIntBal q 1 = qIntBal q 3 * qIntBal q 2 := by
   -- Ref: [leitner2026] prop:schur-weyl-mass-decomposition formulas
   have h1 : qIntBal q 1 = 1 := by
-    simp only [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]; rw [pow_one, pow_one]; exact div_self hq
+    simp only [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]; rw [pow_one, pow_one]
+    simp only [Ring.inverse_eq_inv']; exact mul_inv_cancel₀ hq
   exact ⟨h1, by rw [h1, mul_one]⟩
 
 /-! ## Gap 7: Atomic braid word `atom_braid_word_3A(Z, N)` at H_{3A}

@@ -7,7 +7,7 @@ export default remark({
     ref: "qou:QOU.BraidKnot.Kirby.ModularSurgeryDatum.chainWord_blowUp_interior",
   },
   uses: [],
-  cites: ["kirby1978", "fennrourke1979", "reshetikhin1991", "lickorish1997"],
+  cites: ["kirby1978", "fennrourke1979", "reshetikhin1991", "lickorish1997", "neumann1981"],
   tags: ["kirby-calculus", "surgery", "lens-space", "reshetikhin-turaev", "modular-data"],
   authorNotes: [
     {
@@ -21,6 +21,12 @@ export default remark({
       date: "2026-12-07",
       body:
         "Round 2 (milestone qou-rtxm, bean rtkb, lane kirby2): plumbing trees are now done in `lean/BraidKnotOctonion/KirbyPlumbingTree.lean` (sorry-free; axioms propext/Classical.choice/Quot.sound). `PlumbingDatum` (`ModularSurgeryDatum` + `S` symmetric + vacuum row `S_{0λ}` as units, named fields), the tree contraction `planted`/`eval` of the state sum with vertex factor `θ^a S_{0λ}^{2−deg}`, `eval_chainTree` (= `chainEval` on chains), and Neumann's moves anywhere in a tree: `eval_leafBlowUp(_pos/_neg)`, `eval_edgeBlowUp(_pos/_neg)`, `eval_zeroAbsorb`, `eval_zeroLeaf`, `eval_zeroLeaf_root`. `Σ(2,3,5)`: `e8Tree`, `PTree.linkMat`, `e8_linkMat_mul_inv`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton`; the star `(−1; −2, −3, −5)`: `isUnit_det_linkMat_star235`. Non-vacuity: `tlPlumbing` (SU(2)_k over any field with a primitive 4(k+2)-th root). Still not done: the signature b±. The prose of this remark is unchanged; a sentence on trees is proposed in the PR.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Plumbing-tree sentence added on the owner's card 'Merge PRs 13013, 13069 and 13126, and update the volume wording?', choice 'Merge all three, update wording' (2026-12-07T21:42:34Z, milestone qou-rtxm). Lean: `QOU.BraidKnot.Kirby.PlumbingDatum.eval_leafBlowUp(_pos/_neg)`, `eval_edgeBlowUp(_pos/_neg)`, `eval_zeroAbsorb`, `eval_zeroLeaf`, `eval_zeroLeaf_root`, `eval_chainTree`; `e8Tree`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton` (lean/BraidKnotOctonion/KirbyPlumbingTree.lean). Cited, not formalised (Neumann 1981): that surgery on `PTree.linkMat` is the boundary of the plumbing, and that Neumann's moves preserve the manifold. Not done: the signature b±.",
     },
   ],
 });

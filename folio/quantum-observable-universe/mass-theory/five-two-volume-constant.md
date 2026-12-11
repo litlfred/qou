@@ -44,11 +44,12 @@ from the cubic, with no numerical input. Evaluated to 79 digits, $\mathrm{V}_{5_
 SnapPy's recorded volume $2.82812208833\ldots$; that agreement checks the definition and is not part
 of the proposition.
 
-The proposition does not say that $T$ triangulates $S^3 \setminus 5_2$. What is proved is that the
-volume of $\mathbb{H}^3/\Gamma$, for $\Gamma$ the image of Riley's parabolic representation of the
-$5_2$ knot group at a root of $u^3 - u^2 + 2u - 1$ \cite{riley1972}, equals $\mathrm{V}_{5_2}$,
-conditional on one named hypothesis: that three placed ideal tetrahedra of shape $y_1$ form a
-fundamental domain for $\Gamma$. No such domain is constructed. That $\Gamma$ is the holonomy of the
+The proposition does not say that $T$ triangulates $S^3 \setminus 5_2$. Let $\Gamma$ be the image of
+Riley's parabolic representation of the $5_2$ knot group at the root $u = 1 - y_1$ of
+$u^3 - u^2 + 2u - 1$ \cite{riley1972}. In Riley's coordinates three placed ideal tetrahedra of shape
+$y_1$ form an explicit ideal triangulation, and its face pairings, which generate $\Gamma$, its edge
+cycles and its cusp condition are proved. The identification of the volume of $\mathbb{H}^3/\Gamma$
+with $\mathrm{V}_{5_2}$ is conditional only on Poincaré's polyhedron theorem \cite{ratcliffe}. That $\Gamma$ is the holonomy of the
 complete hyperbolic structure on $S^3 \setminus 5_2$, so that $\mathrm{V}_{5_2}$ is its hyperbolic
 volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978}, with the
 volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is not

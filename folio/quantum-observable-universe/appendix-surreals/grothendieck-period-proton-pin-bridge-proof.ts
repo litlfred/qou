@@ -5,4 +5,7 @@ export default proof({
   of: "thm:grothendieck-period-proton-pin-bridge",
   title: "Proof of the transcendence transfer and the conditional period discharge",
   uses: ["thm:grothendieck-period-proton-pin-bridge", "prop:habiro-tail-archimedean-action"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Parts 1 and 2 are proved in Lean without `sorry`, with $\\pi$'s transcendence as an explicit hypothesis where it is used. For the pure Tate case the Lean enters the three periods by their classical values $\\pi^2/5$, $\\pi^2/6$ and $4\\pi^3/125$, so it checks the collapse of the generated algebra to $\\mathbb{Q}[\\pi]$ and its transcendence degree; the three evaluations themselves are the cited results named above, not part of this formal check. In part 3 the period conjecture and Schanuel's conjecture are hypothesis classes with no instance, and the four reals are arbitrary symbols constrained only by the period class, so the Lean theorem is conditional exactly as the statement is. $\\square$" },
+  ],
 });

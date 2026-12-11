@@ -1,10 +1,4 @@
-import Mathlib.Analysis.Complex.PhragmenLindelof
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Complex.Convex
+import QOU.Transcendental.Zeta.CarlsonTheorem.NormSGe
 
 /-!
 # Carlson's theorem
@@ -31,63 +25,19 @@ Proof, from Mathlib's Phragmén–Lindelöf principle (`PhragmenLindelof.eq_zero
 4. Phragmén–Lindelöf then gives zero; divide back, and pass from `Re ≥ 1` to `Re ≥ 0` by the
    identity theorem and continuity.
 
-Archimedean step: T1 QOU.Transcendental.Zeta.CarlsonTheorem.carlson
 (uniqueness of a type-`< π` interpolation from its values on `ℕ`; proved here from
 Phragmén–Lindelöf, not assumed).
 
 Sorry-free, axiom-free.
+
+The earlier steps of this file are a chain of modules under `CarlsonTheorem/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 carlson
 -/
 
 open Complex Filter Topology Set Asymptotics Bornology
-
 namespace QOU.Transcendental.Zeta.CarlsonTheorem
-
-
-theorem norm_sin_sq (z : ℂ) : ‖sin z‖ ^ 2 = Real.sin z.re ^ 2 + Real.sinh z.im ^ 2 := by
-  have h : sin z = ((Real.sin z.re * Real.cosh z.im : ℝ) : ℂ) +
-      ((Real.cos z.re * Real.sinh z.im : ℝ) : ℂ) * I := by
-    conv_lhs => rw [← re_add_im z]
-    rw [sin_add_mul_I]
-    push_cast
-    ring
-  rw [h, Complex.sq_norm, normSq_add_mul_I]
-  have h1 := Real.cosh_sq z.im
-  have h2 := Real.sin_sq_add_cos_sq z.re
-  linear_combination (Real.sin z.re ^ 2) * h1 + (Real.sinh z.im ^ 2) * h2
-
-theorem abs_sinh_im_le (z : ℂ) : |Real.sinh z.im| ≤ ‖sin z‖ := by
-  refine (sq_le_sq₀ (abs_nonneg _) (norm_nonneg _)).1 ?_
-  rw [sq_abs, norm_sin_sq]
-  nlinarith [sq_nonneg (Real.sin z.re)]
-
-theorem one_le_norm_sin_of_re {z : ℂ} (h : Real.sin z.re ^ 2 = 1) : 1 ≤ ‖sin z‖ := by
-  refine (sq_le_sq₀ zero_le_one (norm_nonneg _)).1 ?_
-  rw [norm_sin_sq, h, one_pow]
-  nlinarith [sq_nonneg (Real.sinh z.im)]
-
-theorem one_le_norm_sin_of_im {z : ℂ} (h : 1 ≤ |z.im|) : 1 ≤ ‖sin z‖ := by
-  refine le_trans ?_ (abs_sinh_im_le z)
-  rw [Real.abs_sinh]
-  have := Real.self_le_sinh_iff.2 (abs_nonneg z.im)
-  linarith
-
-theorem exp_div_four_le_sinh {t : ℝ} (ht : 1 ≤ t) : Real.exp t / 4 ≤ Real.sinh t := by
-  rw [Real.sinh_eq]
-  have h1 : 2 ≤ Real.exp t := by linarith [Real.add_one_le_exp t]
-  have h2 : Real.exp (-t) * Real.exp t = 1 := by rw [← Real.exp_add]; simp
-  nlinarith [Real.exp_pos (-t)]
-
-/-- `S w = sin (π w)`. -/
-noncomputable def S (w : ℂ) : ℂ := sin (↑Real.pi * w)
-
-theorem S_im (w : ℂ) : (↑Real.pi * w).im = Real.pi * w.im := by simp
-theorem S_re (w : ℂ) : (↑Real.pi * w).re = Real.pi * w.re := by simp
-
-theorem norm_S_ge {w : ℂ} (h : 1 ≤ |w.im|) : Real.exp (Real.pi * |w.im|) / 4 ≤ ‖S w‖ := by
-  refine le_trans ?_ (abs_sinh_im_le _)
-  rw [S_im, Real.abs_sinh, abs_mul, abs_of_pos Real.pi_pos]
-  apply exp_div_four_le_sinh
-  nlinarith [Real.two_le_pi]
 
 theorem S_eq_zero_iff {w : ℂ} : S w = 0 ↔ ∃ k : ℤ, w = k := by
   constructor
@@ -153,7 +103,6 @@ theorem differentiableAt_quot {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
       filter_upwards [(differentiable_S w).continuousAt.eventually_ne hs] with z hz
       simp [quot, hz]
     exact (hfw.div (differentiable_S w) hs).congr_of_eventuallyEq heq
-
 
 section Bounds
 variable {f : ℂ → ℂ} {C τ : ℝ}
@@ -242,7 +191,6 @@ theorem norm_quot_near (hb : ∀ w : ℂ, -1 ≤ w.re → ‖f w‖ ≤ C * Real
     exact ⟨⟨by linarith, by linarith⟩, abs_le.1 him⟩
 
 end Bounds
-
 
 section Main
 

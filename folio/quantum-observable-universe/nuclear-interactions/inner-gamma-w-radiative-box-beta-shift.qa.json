@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "849cd6df2468",
+          "ts": "346f1a6aff70",
+          "lean": "40340a60863b",
+          "lean_statement": "dc28c963f790"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:05:35.727Z",
+        "reviewed_sha": "0e515ce3aee7b05c6db0607f680d5d8a113e53ee",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:inner-gamma-w-radiative-box-beta-shift (and prf:inner-gamma-w-radiative-box-beta-shift) and the four conjuncts of QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 [Module], 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:05:35.727Z"
+}

@@ -2,7 +2,7 @@ The pieces of the symmetry term fit together as one picture, with a clear line b
 
 **The picture.** Fold the nucleons in layers. A full layer is a closed shell of the tetrahedral fold (4, 16, 40, 80, 140 sites). Protons and neutrons fill their own ladders. Making the nucleus lopsided by $T$ moves $T$ nucleons up the ladder of one species and $T$ down the other, and the energy cost is the second difference of the ladder energy. The [Pauli-ladder conjecture](#conj:pauli-ladder-fermi-spacing) is this picture with the Fermi-gas spacing.
 
-**What is proved** (all in the Lean file `FoldLevelLadder.lean`, over a generic ring or field, no measured value):
+**What is proved** (over a generic ring or field, with no measured value):
 
 - The layer counts and the closed form $3\operatorname{cl}(n) = 2n(n+1)(n+2)$.
 - Inside one layer the ladder is flat, so the second difference is zero. A smooth symmetry term needs the levels to split, so a closed shell alone gives nothing between closures.

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80dd58f0bbf1",
+          "ts": "8ee992cc09e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:organic-toolbox-oc1-oc6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T18:06:41.220Z",
+        "reviewed_sha": "92f90a4bce9f5fd76a43f64fe5f7adf319b26060",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-5 of thm:organic-gb-confinement-toolbox (and prf:organic-gb-confinement-toolbox) and all five conjuncts of QOU.Molecular.OrganicConfinementAndToolbox.organic_confinement_and_toolbox_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 LinearMap, 0 [Field], 0 R/C/Q)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T18:06:41.220Z"
+}

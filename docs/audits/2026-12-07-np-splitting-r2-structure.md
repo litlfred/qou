@@ -79,11 +79,13 @@ Exactly (Lean `unitF_eq_repIndep`):
 
 `1/f = 1/(a h) · (q² + q⁻²) · q⁻³`, and `(q² + q⁻²)·q⁻³ = m_e^{class}/[2]`, `m_e^{class} = [4]/q³`.
 
-So the current unit is the representative-independent one multiplied by the electron's class mass. That class mass has a bar-invariant part `[4]/[2] = q² + q⁻²` (the quantum dimension ratio; it supplies the classical 2) and a handed part `q⁻³`, which is the framing factor `q^{−2w}`-type piece of the electron's class mass. **The R2 handedness error is that framing factor.**
+So the current unit is the representative-independent one multiplied by the electron's class mass. That class mass has a bar-invariant part `[4]/[2] = q² + q⁻²` (the quantum dimension ratio; it supplies the classical 2) and a handed part `q⁻³`, the chiral part of the electron's class mass (the positive Hopf link; correction 2026-12-07: not framing, which the class form already removes — see `2026-12-07-np-framing-free-unit.md` F1). **The R2 handedness error is that chiral factor.**
 
-**Post-hoc observation (Reading, unscored).** This was seen after the numbers above were known. Keep the quantum-dimension part of the electron's class mass and drop its framing factor, so the unit is `1/(a h) · [4]/[2]`. Then the cell is `(t/3)(q⁴+1)·tower = 1.29691 MeV`, +0.28 % from the target. That is the `q³` diagnostic of part 1, now with a structural name. It is not a fix:
+**Post-hoc observation (Reading, unscored).** This was seen after the numbers above were known. Keep the quantum-dimension part of the electron's class mass and drop its chiral factor `q⁻³`, so the unit is `1/(a h) · [4]/[2]`. Then the cell is `(t/3)(q⁴+1)·tower = 1.29691 MeV`, +0.28 % from the target. That is the `q³` diagnostic of part 1, now with a structural name. It is not a fix:
 (i) `def:mass-identity` reads masses with the framing `q^{−n−2w}`, so dropping the framing for the electron only would contradict the mass identity unless the nucleon sector masses drop theirs too (V³ has writhe 0, so they have none to drop);
 (ii) +0.28 % is far outside the precision goal;
 (iii) it was found after the fact.
 
 **Open question for the owner, stated without a recommendation on the reading:** is the mass unit read from the electron's *framed* class mass (`[4]/q³`, the current U-1/T12 reading) or from its framing-independent quantum dimension (`[4]`)? Answering this is a ruling on the unit (gap 2), not on ε. In the framing-independent reading the remaining +0.28 % stays open.
+
+*Answered 2026-12-07 (owner card 19:31Z, "Test framing-free [4] for consistency"):* the `q⁻³` is chirality, not framing, and an achiral reading of every mass removes the n–p splitting. See `2026-12-07-np-framing-free-unit.md`.

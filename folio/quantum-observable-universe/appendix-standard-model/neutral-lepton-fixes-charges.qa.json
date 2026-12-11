@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b44399b8c8b5",
+          "ts": "fcb68322c22e",
+          "lean": "ccb2625db224",
+          "lean_statement": "e772ac195755"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:10.501Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = neutral_lepton_iff (l.76-77); item 2 = neutral_lepton_iff_three_eighths (l.101, via Su3Su2U1Z6GroupAndCommutant.lean:326 traceRatio lemma); item 3 = charges_at_one_sixth (l.110-116); item 4 = qWeight5_neg (l.140); closing sentence = colourSinglet_charges_integer (l.157). qWeight5 is the honest diagonal of T3 + α•Y0 (Su3Su2U1Z6GroupAndCommutant.lean:195-198), Y0 = diag(-2,-2,-2,3,3), T3 = diag(0,0,0,1/2,-1/2). Field K with CharZero. Only gap: Lean item 2 carries `hden : 1 + 60 * α ^ 2 ≠ 0`, absent from md:7; harmless over ℚ/ℝ and the equivalence still holds when it fails (both sides fa"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:10.501Z"
+}
