@@ -106,4 +106,115 @@ theorem curvature_antisymm
 
 end ObservationParallelogram
 
+/-! ## The curvature of a pair of `q`-flat connections
+
+A `q`-flat connection (`def:q-flat-connection`) in one direction is the
+`q`-difference operator `∇_A = σ − A`: a shift `σ` of sections minus
+left multiplication by a connection matrix `A`.  Two observation directions
+give two such operators, `∇₁ = σ₁ − A₁` and `∇₂ = σ₂ − A₂`, with commuting
+shifts.  The sections form a module `M` over a possibly non-commutative ring
+`S` of matrix-valued functions; each shift `τᵢ : M → M` is additive and
+semilinear over a ring endomorphism `σᵢ` of `S`
+(`τᵢ (a • m) = σᵢ a • τᵢ m`).
+
+Shifting first in one direction and then in the other agrees on sections
+(`τ₁ τ₂ = τ₂ τ₁`), but the connection matrices pick up different shifted
+factors in the two orders.  The defect is the **curvature**
+
+  `K = σ₂(A₁) A₂ − σ₁(A₂) A₁ ∈ S`,
+
+characterised by the structure equation `structure_equation`: for every
+section `s`,
+
+  `τ₁(∇₂ s) − τ₂(∇₁ s) = σ₂(A₁) ∇₂ s − σ₁(A₂) ∇₁ s + K s`.
+
+So `K s` is what remains of the mixed covariant shift once both covariant
+derivatives of `s` are accounted for; in particular `K` annihilates every
+section flat in both directions, and the pair is integrable only if `K` acts
+as zero on the flat sections. -/
+
+/-- Two commuting `q`-difference connections `∇ᵢ = τᵢ − Aᵢ` on a module of
+    sections `M` over a ring `S`. -/
+structure QFlatPair (S M : Type*) [Ring S] [AddCommGroup M] [Module S M] where
+  /-- Shift of coefficients in direction `i`. -/
+  σ₁ : S →+* S
+  σ₂ : S →+* S
+  /-- Shift of sections in direction `i`. -/
+  τ₁ : M →+ M
+  τ₂ : M →+ M
+  /-- Connection matrices. -/
+  A₁ : S
+  A₂ : S
+  /-- The shifts are semilinear over the coefficient shifts. -/
+  τ₁_smul : ∀ (a : S) (m : M), τ₁ (a • m) = σ₁ a • τ₁ m
+  τ₂_smul : ∀ (a : S) (m : M), τ₂ (a • m) = σ₂ a • τ₂ m
+  /-- The two shifts of sections commute. -/
+  τ_comm : ∀ m : M, τ₁ (τ₂ m) = τ₂ (τ₁ m)
+
+namespace QFlatPair
+
+variable {S M : Type*} [Ring S] [AddCommGroup M] [Module S M]
+
+/-- The `q`-flat connection in direction 1, `∇₁ s = τ₁ s − A₁ s`. -/
+def nabla₁ (C : QFlatPair S M) (s : M) : M := C.τ₁ s - C.A₁ • s
+
+/-- The `q`-flat connection in direction 2, `∇₂ s = τ₂ s − A₂ s`. -/
+def nabla₂ (C : QFlatPair S M) (s : M) : M := C.τ₂ s - C.A₂ • s
+
+/-- The curvature of the pair, `K = σ₂(A₁) A₂ − σ₁(A₂) A₁`. -/
+def curvature (C : QFlatPair S M) : S := C.σ₂ C.A₁ * C.A₂ - C.σ₁ C.A₂ * C.A₁
+
+/-- **Structure equation.** The mixed covariant shift of a section equals the
+    covariant terms plus the curvature acting on the section:
+    `τ₁(∇₂ s) − τ₂(∇₁ s) = σ₂(A₁)·∇₂ s − σ₁(A₂)·∇₁ s + K·s`. -/
+theorem structure_equation (C : QFlatPair S M) (s : M) :
+    C.τ₁ (C.nabla₂ s) - C.τ₂ (C.nabla₁ s)
+      = C.σ₂ C.A₁ • C.nabla₂ s - C.σ₁ C.A₂ • C.nabla₁ s + C.curvature • s := by
+  simp only [nabla₁, nabla₂, curvature, map_sub, C.τ₁_smul, C.τ₂_smul, C.τ_comm, smul_sub,
+    sub_smul, mul_smul]
+  abel
+
+/-- The curvature annihilates every section flat in both directions. -/
+theorem curvature_smul_flat (C : QFlatPair S M) (s : M)
+    (h₁ : C.nabla₁ s = 0) (h₂ : C.nabla₂ s = 0) : C.curvature • s = 0 := by
+  have h := C.structure_equation s
+  rw [h₁, h₂, map_zero, map_zero, sub_zero, smul_zero, smul_zero, sub_zero, zero_add] at h
+  exact h.symm
+
+end QFlatPair
+
+namespace ObservationParallelogram
+
+/-- The germ connection pair of a two-observer parallelogram: connection
+    matrices `Aᵢ = 1 + δqᵢ`, with the two increments fixed by both
+    coefficient shifts (germ-level data at the point `p` are constant to
+    first order). -/
+def germConnection {S M : Type*} [Ring S] [AddCommGroup M] [Module S M]
+    (P : ObservationParallelogram S) (σ₁ σ₂ : S →+* S) (τ₁ τ₂ : M →+ M)
+    (h₁ : ∀ (a : S) (m : M), τ₁ (a • m) = σ₁ a • τ₁ m)
+    (h₂ : ∀ (a : S) (m : M), τ₂ (a • m) = σ₂ a • τ₂ m)
+    (hc : ∀ m : M, τ₁ (τ₂ m) = τ₂ (τ₁ m)) : QFlatPair S M :=
+  ⟨σ₁, σ₂, τ₁, τ₂, 1 + P.δq₁, 1 + P.δq₂, h₁, h₂, hc⟩
+
+/-- **Germ commutator = curvature of the `q`-flat connection.** For the
+    germ connection pair `∇ᵢ = τᵢ − (1 + δqᵢ)` of two observations whose
+    increments are fixed by both coefficient shifts, the curvature of the
+    pair is the commutator of the two increments, and both equal the
+    transport defect around the parallelogram:
+
+      `K = [δq₁, δq₂] = F_q`. -/
+theorem commutator_eq_qflat_curvature {S M : Type*} [Ring S] [AddCommGroup M] [Module S M]
+    (P : ObservationParallelogram S) (σ₁ σ₂ : S →+* S) (τ₁ τ₂ : M →+ M)
+    (h₁ : ∀ (a : S) (m : M), τ₁ (a • m) = σ₁ a • τ₁ m)
+    (h₂ : ∀ (a : S) (m : M), τ₂ (a • m) = σ₂ a • τ₂ m)
+    (hc : ∀ m : M, τ₁ (τ₂ m) = τ₂ (τ₁ m))
+    (hσ₁ : σ₁ P.δq₂ = P.δq₂) (hσ₂ : σ₂ P.δq₁ = P.δq₁) :
+    (P.germConnection σ₁ σ₂ τ₁ τ₂ h₁ h₂ hc).curvature = obsCommutator P.δq₁ P.δq₂
+      ∧ obsCommutator P.δq₁ P.δq₂ = P.Fq := by
+  refine ⟨?_, P.commutator_eq_curvature⟩
+  simp only [germConnection, QFlatPair.curvature, map_add, map_one, hσ₁, hσ₂, obsCommutator]
+  noncomm_ring
+
+end ObservationParallelogram
+
 end QOU.LocalQ

@@ -1,37 +1,9 @@
-*Part (1).*  When $q$ is not a root of unity, the Iwahori--Hecke algebra
-$H_n(R, q)$ is semisimple, its Poincaré polynomial
-$\prod_{k=1}^{n}[k]_q$ (up to a unit) being non-zero, and by Tits's deformation
-theorem it is then isomorphic to $\mathbb{C}[S_n]$ as an abstract algebra
-(see \cite{geckpfeiffer2000}).  By $q$-Schur--Weyl duality \cite{jimbo1986}
-the image of $H_n(R, q)$ in $\mathrm{End}(V^{\otimes n})$ is the
-commutant of $\mathrm{SU}_q(2)$, which is the Temperley--Lieb
-quotient $\mathrm{TL}_n(q)$; the decomposition of $V^{\otimes n}$ is
-the standard result for $\mathrm{SU}_q(2)$ \cite[Chapter~10]{chari1994guide}.  The
-restriction to partitions with at most two parts reflects
-$\mathrm{rank}(\mathrm{SU}(2)) = 1$: the Young diagrams are at most
-two-rowed.
+The three parts rest on three classical facts, and the proof's job is to show how they fit together. Semisimplicity of the Hecke algebra away from roots of unity, with $q$-Schur--Weyl duality, splits each $V^{\otimes n}$ into finitely many blocks labelled by two-row partitions. The Markov trace is a weighted sum of the characters of those blocks, and each weight is a quantum dimension, so no block is invisible to it. The direct limit is a union of finite-dimensional pieces, so spanning at each finite level is spanning in the limit.
 
-*Part (2).*  Alexander's theorem \cite{alexander1923} guarantees surjectivity of the
-braid closure map $\beta \mapsto \hat{\beta}$.  The Markov trace on
-$H_n(R, q)$ is the unique trace satisfying the Markov property
-$\mathrm{tr}_M(x \sigma_n) = z\,\mathrm{tr}_M(x)$ for
-$x \in H_n(R, q)$ and a parameter $z$ determined by $q$ (the
-$\sigma_n^{-1}$ stabilisation then carries the derived loop value
-$z_{-} = z - (q - q^{-1})$).  On each
-irreducible summand $S_\lambda$, the trace restricts to a non-zero
-scalar multiple $y_\lambda\,\chi_\lambda$ of the character.  On the
-Temperley--Lieb quotient the Markov trace is the normalised quantum
-trace of $\mathrm{End}(V^{\otimes n})$, so for $\ell(\lambda) \le 2$ the
-weight $y_\lambda$ is a non-zero multiple of the quantum dimension
-$\dim_q V_\lambda = [\lambda_1 - \lambda_2 + 1]_q$, which is non-zero
-because $q$ is not a root of unity.  Every such summand is therefore
-detected by some braid closure; the trivial braid already suffices, since
-$y_\lambda\,\chi_\lambda(1) = y_\lambda \dim S_\lambda \neq 0$.
+*Part (1): the blocks.* For $q$ not a root of unity, the Poincaré polynomial $\sum_{w \in S_n} q^{2\ell(w)} = \prod_{k=1}^{n} (1 + q^{2} + \dots + q^{2(k-1)})$ of $H_n(R, q)$ is non-zero, and this is the condition for $H_n(R, q)$ to be semisimple. Tits's deformation theorem then makes $H_n(R, q)$ isomorphic to $\mathbb{C}[S_n]$ as an abstract algebra, so its simple modules $S_\lambda$ are labelled by partitions $\lambda \vdash n$ \cite{geckpfeiffer2000}. Jimbo's $q$-Schur--Weyl duality \cite{jimbo1986} says that the image of $H_n(R, q)$ in $\mathrm{End}(V^{\otimes n})$ is exactly the commutant of $\mathrm{SU}_q(2)$, which is the Temperley--Lieb quotient $\mathrm{TL}_n(q)$. Two mutually commuting semisimple actions with each the full commutant of the other decompose the space as $\bigoplus_\lambda V_\lambda \otimes S_\lambda$ (the double-centraliser theorem; for $\mathrm{SU}_q(2)$ see \cite[Chapter~10]{chari1994guide}). Only partitions with at most two rows occur, because $V$ is two-dimensional and the $q$-antisymmetriser on three or more strands acts on $V^{\otimes n}$ by zero. The block $V_\lambda$ then has highest weight $\lambda_1 - \lambda_2$, that is, spin $(\lambda_1 - \lambda_2)/2$.
 
-*Part (3).*  $V_{\mathrm{phys}} := \varinjlim V^{\otimes n}$ is
-the algebraic direct limit along $\iota_n(x) = x \otimes v_0$ — the
-union of its finite-dimensional subspaces $V^{\otimes n}$, each of which is completely decomposed
-by (1) — and so the irreducible summands, indexed by the partitions
-$\lambda$ with $\ell(\lambda) \le 2$, span $V_{\mathrm{phys}}$. The construction
-remains within rigid algebraic categories without any metric
-completion.
+*Part (2): every block is seen by the trace.* Alexander's theorem \cite{alexander1923} makes the closure map $\beta \mapsto \hat\beta$ from braids to oriented links surjective. So the braid closures are all links, and the trace values $\mathrm{tr}_M(\rho_n(\beta))$ are their Jones polynomials up to framing \cite{jones1987}. The Markov trace is a trace on a semisimple algebra, so it is a linear combination of the irreducible characters, $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$, with one weight per block. On the Temperley--Lieb quotient it is the normalised quantum trace of $\mathrm{End}(V^{\otimes n})$. Taking the quantum trace of a block $V_\lambda \otimes S_\lambda$ gives $\dim_q V_\lambda$ times the character of $S_\lambda$, so $y_\lambda$ is a non-zero multiple of $\dim_q V_\lambda = [\lambda_1 - \lambda_2 + 1]_q$. That quantum integer is non-zero because $q$ is not a root of unity. Hence every block with $\ell(\lambda) \le 2$ carries a non-zero weight, and the trivial braid already detects it: its component is $y_\lambda\,\chi_\lambda(1) = y_\lambda \dim S_\lambda \ne 0$. The Markov parameter $z$ in $\mathrm{tr}_M(x\sigma_n) = z\,\mathrm{tr}_M(x)$ is fixed by $q$, and the $\sigma_n^{-1}$ stabilisation then carries $z - (q - q^{-1})$. Neither changes which blocks are detected.
+
+*Part (3): spanning in the limit.* $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ along $\iota_n(x) = x \otimes v_0$ is the union of the finite-dimensional spaces $V^{\otimes n}$. Any vector of $V_{\mathrm{phys}}$ therefore already lies in some $V^{\otimes n}$, and there Part (1) writes it as a finite sum of components in the blocks $V_\lambda \otimes S_\lambda$. Each $\iota_n$ intertwines $H_n(R, q)$ with its restriction from $H_{n+1}(R, q)$, so a block at level $n$ lands in a sum of blocks at level $n+1$, by the branching rule for two-row partitions (add one box). So the blocks labelled by two-row partitions span $V_{\mathrm{phys}}$ with finite sums only, and no metric completion is needed. $\square$
+
+This proof rests on cited results that are not formalised: semisimplicity, Jimbo's duality and the double-centraliser decomposition for Part (1), and Alexander's theorem and the identification of the Markov trace with the quantum trace for Part (2). The formal counterpart checks the combining step: given the decomposition, a trace that splits as a sum over blocks, and a detecting braid for each block, every vector lies in a detected block. It also computes the case $n = 2$ outright. There the braiding on $V \otimes V$ satisfies the Hecke relation, every vector splits as a $q$-eigenvector (the block $\lambda = (2)$) plus a $(-q^{-1})$-eigenvector (the block $\lambda = (1,1)$), and the weights $[3]_q$ and $[1]_q$ are non-zero for every $q > 0$.

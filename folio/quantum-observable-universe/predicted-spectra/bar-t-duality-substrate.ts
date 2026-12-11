@@ -18,7 +18,7 @@ export default proposition({
     "hecke-bar",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate",
+    ref: "qou:QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes",
     validation: "not_checked",
   },
   uses: [

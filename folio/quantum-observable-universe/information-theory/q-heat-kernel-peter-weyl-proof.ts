@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:q-heat-kernel-peter-weyl",
-  title: "Proof of Peter--Weyl decomposition of the $q$-heat kernel (archimedean)",
+  title: "Proof of Content-Casimir eigenvalue of the $q$-heat kernel on Peter--Weyl components (archimedean)",
   uses: ["prop:q-heat-kernel-peter-weyl"],
   cites: ["fulton-harris1991", "drinfeld1990", "kohno1987"],
   authorNotes: [

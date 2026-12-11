@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cima-matheson-ross2006",
+  "type": "book",
+  "title": "The Cauchy Transform",
+  "author": [
+    {
+      "family": "Cima",
+      "given": "Joseph A."
+    },
+    {
+      "family": "Matheson",
+      "given": "Alec L."
+    },
+    {
+      "family": "Ross",
+      "given": "William T."
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "collection-title": "Mathematical Surveys and Monographs",
+  "collection-number": 125,
+  "ISBN": "978-0-8218-3871-6",
+  "DOI": "10.1090/surv/125",
+  "URL": "https://doi.org/10.1090/surv/125"
+}

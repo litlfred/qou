@@ -5,7 +5,7 @@ export default proposition({
   title: "Continued fractions as Stern–Brocot words and their located Lawvere cuts",
   tags: ["surreals", "lawvere-cuts", "continued-fractions", "stern-brocot", "braid-group"],
   lean: {
-    ref: "qou:QOU.Core.SternBrocotCut.limitCut_located",
+    ref: "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts",
     validation: "leanok",
   },
   uses: ["thm:staged-surreal-lawvere-cuts"],

@@ -1,0 +1,79 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T16:40:31.706265+00:00",
+  "commitSha": "2865ae1355c2b262d37829686d1ebf1c272888d5",
+  "assertions": [
+    {
+      "name": "prediction_T1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum T"
+    },
+    {
+      "name": "prediction_T2",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum T"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 6,
+  "computation": "shell-sign-test-tensor",
+  "scriptFile": "tensor_arm.py",
+  "scriptHash": "abe21c4b2f07",
+  "scriptCommitSha": "505cb906042aad71986be143341b706f3325c850",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_sign_test/tensor_arm.py",
+      "--extended"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_sign_test/tensor_arm.py --extended"
+  },
+  "description": "Addendum T: single-frequency Dirac tensor reading C_T = -2 (q0 - 1) against the corpus C and zero, extended detrend basis; AME2020 comparison only; nothing wired.",
+  "data": {
+    "scores": {
+      "ZERO": {
+        "rms_M": "12.6095",
+        "rms_O": "11.7244",
+        "rms_all": "12.0584",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.0"
+      },
+      "KR(C)": {
+        "rms_M": "11.9147",
+        "rms_O": "10.5863",
+        "rms_all": "11.0947",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "1.41481"
+      },
+      "KR(C_T)": {
+        "rms_M": "12.8267",
+        "rms_O": "11.8384",
+        "rms_all": "12.2121",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.443216"
+      }
+    }
+  }
+}

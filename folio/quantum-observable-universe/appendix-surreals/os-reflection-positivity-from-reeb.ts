@@ -13,7 +13,7 @@ export default conjecture({
     "def:reeb-thermal-circle",
     "def:reeb-charge-circle",
     "rem:reeb-u1-five-roles",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "def:contact-affine-chart",
     "def:frobenius-hopf-aether",
     "def:archimedean-realization-functor",

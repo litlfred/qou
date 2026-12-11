@@ -8,4 +8,4 @@ $$
 $$
 Since $q > 1$, $q^{-n} \to 0$, so for each fixed $x$ the ratio is below $\tfrac12$ from some index $N$ on. Beyond $N$ the terms are dominated by a geometric series of ratio $\tfrac12$, so the series converges absolutely. As $x$ was arbitrary, the power series has infinite radius of convergence and $\exp_q$ is entire. At $x = 0$ the series is the constant $1$.
 
-The hypothesis $q > 1$ is used only in the lower bound; at $q = 1$ the series is the ordinary exponential, where $[n]_q! = n!$ and the same test applies with ratio $|x|/(n+1)$. The Lean declaration `QOU.QExp.qExpTerm_summable` proves the summability by this ratio argument. $\square$
+The hypothesis $q > 1$ is used only in the lower bound; at $q = 1$ the series is the ordinary exponential, where $[n]_q! = n!$ and the same test applies with ratio $|x|/(n+1)$. $\square$

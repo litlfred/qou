@@ -99,4 +99,13 @@ theorem cusp_holonomy_hyperbola_and_reconstruct {ω : R} (hω : ω ^ 2 - ω + 1 
   rw [he, ho]
   ring
 
+/-- **`prop:meridian-holonomy-boost`, all three identities.** For `q ≠ 0` the bar-parity
+shapes lie on the hyperbola `barEven(q)² − barOdd(q)² = 4`, and for all `q, q'` they obey the
+boost addition laws for the product holonomy `q q'`. -/
+theorem meridian_holonomy_boost {q : R} (hq : q ≠ 0) (q' : R) :
+    barEven q ^ 2 - barOdd q ^ 2 = 4 ∧
+    2 * barEven (q * q') = barEven q * barEven q' + barOdd q * barOdd q' ∧
+    2 * barOdd (q * q') = barOdd q * barEven q' + barEven q * barOdd q' :=
+  ⟨holonomy_hyperbola hq, barEven_mul q q', barOdd_mul q q'⟩
+
 end QOU.Knot.CuspShapeBarParity

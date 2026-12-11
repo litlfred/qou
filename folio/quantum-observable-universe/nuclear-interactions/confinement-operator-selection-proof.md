@@ -2,7 +2,7 @@
 
 A topological principle selects the Borromean braid $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ as the confinement operator. The model encodes confinement, the requirement that no proper subset of the three quarks can be isolated, as the requirement that the braid closure be a nontrivial three-component Brunnian link. $\mathcal{B}_3$ is a crossing-minimal three-strand braid with this property (shown below).
 
-This selection takes place on braid space, where the Brunnian condition can be stated. A minimum-action functional on the Frobenius Gram matrix selects a different operator. The normal form $\mathrm{NF}(\mathcal{B}_3)$ is $\approx 99.8\%$ the identity $\mathbf{1}$, so in operator space $\mathcal{B}_3$ carries almost no cost of its own, and a cost-minimising program settles on the cheapest mesonic channel $L_\pm$. The Gram and Markov-trace data therefore serve as a consistency check on the operator that the topology selects.
+This selection takes place on braid space, where the Brunnian condition can be stated. A minimum-action functional on the Frobenius Gram matrix selects a different operator. The normal form $\mathrm{NF}(\mathcal{B}_3)$ is $\approx 99.8\%$ the identity $\mathbf{1}$, and the identity is the most costly channel, so in operator space $\mathcal{B}_3$ carries nearly the maximal cost and a cost-minimising program settles on the cheapest mesonic channel $L_\pm$. The Gram and Markov-trace data therefore serve as a consistency check on the operator that the topology selects.
 
 ## Candidate operator comparison
 

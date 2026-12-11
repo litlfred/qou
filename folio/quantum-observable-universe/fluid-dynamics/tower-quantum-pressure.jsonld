@@ -24,7 +24,7 @@
     "hecke",
     "discrete"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DiscreteQuantumPressure.qp_up_sub_down",
+  "leanRef": "qou:QOU.FluidDynamics.DiscreteQuantumPressure.tower_quantum_pressure",
   "text": "tower-quantum-pressure.md",
   "provenance": "authored"
 }

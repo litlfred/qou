@@ -13,11 +13,11 @@ producer defect (does not reproduce at its own commit) from an upstream change (
 | `probes/vertex_variants_impact/variants_impact` | byte-identical (58146c6a99) | `m_symbolic` columns move | mass table regenerated 2026-12-07 (8c523c6ef2, 5e017024a3) | regenerated, `.out.txt` too |
 | `probes/inter_alpha_dirac_split/singlet-handedness` | identical with argument `12` | a plain run stops at m = 4 | written with `MAXM = 12`, default was 8 | default set to 12; plain run byte-identical |
 | `probes/isospin_bond_classes/isospin-bond-classes` | NOT identical at 8cbe1db68b; identical at its first commit 42e5863686 | Pauli rows and `need` move | the 91a7000ebc float64 regeneration ran on a stale base; then the Pauli ladder (e039af1c) and corpus Coulomb inputs moved | regenerated, see §2 |
-| `probes/one_density_three_radii/one-density-three-radii` | byte-identical (1090111831) | variants silently stale | `parts/*.json` cache is not keyed on its inputs, see §3 | see §3 |
+| `probes/one_density_three_radii/one-density-three-radii` | byte-identical (1090111831) | variants silently stale | `parts/*.json` cache is not keyed on its inputs, see §3 | parts keyed on inputs; regenerated; all 7 verdicts unchanged |
 | `probes/odd_odd_nz_wire/score` | byte-identical on the pre-wiring tree 2a7eb6415f | F1 / W2 flip | baseline is the mass table #12717 itself rewired, see §4 | guard added; `score.json` kept |
-| `deltalambda/carrier-saturation-mechanism` (`qou-37kk`) | — | reproduces; 10/10 assertions pass | settled by the 80-dps proton-pin upgrade 4d79fe902e, which re-anchored the probe and its assertions | bean closed |
+| `deltalambda/carrier-saturation-mechanism` (`qou-37kk`) | — | reproduces; 10/10 assertions pass | settled by the 80-dps proton-pin upgrade 4d79fe902e, which re-anchored the probe and its assertions | bean completed |
 | `dilog-archimedean-partB` (named in `qou-37kk`) | — | reproduces; 7/7 pass | only the printed digit count differs with the mpmath version | nothing |
-| `probes/pairing_strand_scale/bcs` | — | no live producer | `bcs_probe.py` retired to fsh-guts (owner card 2026-12-07 01:30Z: no numeric root solver) | witness names `fsh-guts/retired-probes/pairing_strand_scale/bcs_probe.py` |
+| `probes/pairing_strand_scale/bcs` | — | no live producer | `bcs_probe.py` retired to fsh-guts (owner card 2026-12-07 01:30Z: no numeric root solver) | witness retired beside its producer to `fsh-guts/retired-probes/pairing_strand_scale/` with `scripts/retire-to-fsh-guts.sh` (the q0-anchor refill ratchet exempts only fsh-guts and `_deprecated` paths) |
 
 ## 1. capped-share: `strong_contact_budget_mev` and `evaluate()` now label proton-rich nuclei differently
 
@@ -43,7 +43,14 @@ conclusion of `docs/audits/2026-12-05-isospin-bond-classes.md` (production step 
 
 `one_density_probe.py` with no argument reads any `parts/<variant>.json` that exists and computes only the rest. The
 parts are not keyed on their inputs (mass table, binding table, shell term), so after the 2026-12-07 mass-table change a
-plain run mixed stale variants with a fresh diagnostic. PENDING: fresh variants on main.
+plain run mixed stale variants with a fresh diagnostic. Each part now carries `_inputs_key`, a hash of the three input
+witnesses' payloads (provenance stamps excluded) and of the code it runs (shell term, Coulomb, Pauli ladder, the
+producer), and a plain run recomputes any part whose key does not match.
+
+All six variants were recomputed on main. Every preregistered prediction keeps its verdict (P1, P2 true; P3 to P7
+false). The binding means fall by about 0.26 points with the 2026-12-07 mass table (V0 6.107 -> 5.843 %, V4 16.84 ->
+16.58 %, V5 16.16 -> 15.92 %); the mirror medians do not move. The conclusion of the 1090111831 audit (one density fits
+the mirror pairs, the binding mean gets much worse) stands.
 
 ## 4. odd_odd_nz_wire/score: a decision record that cannot be re-run after its own wiring
 

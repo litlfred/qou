@@ -1,0 +1,122 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T05:20:31.069641+00:00",
+  "commitSha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+  "assertions": [
+    {
+      "name": "tl3_h3_aw3_and_takemura_q_heun_bijection_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OpenInterfaceClosures.tl3_rep_exact_relations, hecke_h3_skein_and_braid, aw3_zhedanov_q_commutator_closure & takemura_q_heun_accessory_shift_and_bijection"
+    },
+    {
+      "name": "unimodular_td_cometric_cancels_linear_drift_within_0p05pct_of_equatorial_nu",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OpenInterfaceClosures.td_unimodular_cometric_cancels_linear_drift & td_unimodular_vs_raw_linear_drift_contrast"
+    },
+    {
+      "name": "klv_shaped_pachner_2_3_and_rogers_pentagon_cocycle_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OpenInterfaceClosures.kashaev_luo_vartanov_pachner_2_3_angle_cocycle & pachner_2_3_regge_action_jump"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 57,
+  "computation": "pachner-2-3-regge-cocycle",
+  "scriptFile": "pachner_2_3_regge_cocycle_probe.py",
+  "scriptHash": "3ccff3fdacfe",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/spacetime/pachner_2_3_regge_cocycle_probe.py"
+    ],
+    "reproduce": "python3 -u computations/spacetime/pachner_2_3_regge_cocycle_probe.py"
+  },
+  "description": "85-dps proton-pinned verification for QOU.Spacetime.OpenInterfaceClosures (Wave-4 Phase 1C, qou-w4s4, RT-06 & RT-07): TL_3/H_3 (2,1) Zhedanov AW(3) q-commutator closure and Takemura q-Heun accessory bijection, unimodular T_d cometric O(h) linear-drift cancellation reconciling (2 q_0^{-2/3} + q_0^{4/3})/3 = 1.00495685 (bar-dual metric 1.00473219, bar-symmetrized 1.00484452) with nu_{q_0}/nu_1 = 1.00453674 (0.0418% / 0.0195% / 0.0306%), and Kashaev-Luo-Vartanov shaped vs curved q_0-cell 2 <-> 3 bistellar Pachner Regge and Rogers pentagon cocycle.",
+  "data": {
+    "substrate_anchor": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "ln_q0": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "h_step_q0_minus_1": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "h_skein_q0_minus_q0inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "delta_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908"
+    },
+    "aw3_q_heun_accessory_bijection": {
+      "tl3_max_relation_resid": "0.0",
+      "hecke_h3_max_skein_braid_resid": "0.0",
+      "aw3_zhedanov_q_commutator_max_resid": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "takemura_q_heun_accessory_shift_max_resid": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-96",
+      "takemura_q_heun_bijection_roundtrip_max_resid": "0.0",
+      "accessory_slope_minus_delta_q0": "-2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "accessory_inverse_slope_minus_delta_inv": "-0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890"
+    },
+    "unimodular_td_cometric_viscosity": {
+      "g_perp_q0_minus_two_thirds": "0.9328037155110772498571910156660811840712495883274144710213195789808269723874096689244",
+      "g_par_q0_four_thirds": "1.149263106951298604571830909316702296681626805436336061362848472923851572341624709182",
+      "det_unimodular_resid": "0.0",
+      "td_unimodular_scalar_avg": "1.004956845991151034762070980216288221608041994030388334468495876961835172372148015677",
+      "td_unimodular_bar_dual_metric_avg": "1.004732188066407506954194207212290980295815450066835360806388348294647718436226067005",
+      "td_unimodular_bar_sym_avg": "1.004844517028779270858132593714289600951928722048611847637442112628241445404187041341",
+      "td_unimodular_jet_second_order_1_plus_4_9_u2": "1.004838660407464974240121678293519330653638587793843227179960171091937005023725001985",
+      "td_unimodular_jet2_resid": "0.0001181855836860605219493019227688909544034062365451072885357058698981673484230136916268",
+      "td_unimodular_jet3_resid": "0.00005010418707941787826777865603966853877449095055627881471151371730074513064481156785739",
+      "td_k4_tensor_isotropy_max_resid": "0.0",
+      "equatorial_polar_nu_q0_over_nu1": "1.004536737778980371287552589201516361547994300216754597722774592012255553661437653828",
+      "equatorial_polar_jet_1_plus_5_12_u2": "1.004536244131998413350114073400174372487786176056728025481212660398690942209742189361",
+      "unimodular_vs_equatorial_rel_diff": "0.0004182108989856539145666358819184938786504405785747681875558046493052743322006028041077",
+      "unimodular_vs_equatorial_pct": "0.04182108989856539145666358819184938786504405785747681875558046493052743322006028041077",
+      "unimodular_bar_dual_vs_equatorial_pct": "0.01945675853122844394236744717118329398995742478716080855547549082968761801162263206490",
+      "unimodular_bar_sym_vs_equatorial_pct": "0.03063892421489691769951551768151634092750074132231881365552797788010752561584145623783",
+      "quadratic_jet_gap_u2_over_36": "0.0003024162754665608900076048933449581658524117371152016987475106932460628139828126240881",
+      "raw_non_unimodular_avg_2_plus_q0sq_over_3": "1.077350818055587977089934837845212061616560474305666600494428975389094676510264349445",
+      "raw_vs_equatorial_pct": "7.248523377810823804749158222128033111520894002168646727674666795091416824760962036730"
+    },
+    "pachner_2_3_regge_and_pentagon_cocycle": {
+      "shaped_angle_conservation_max_resid": "0.0",
+      "shaped_regge_action_jump_resid": "0.0",
+      "rogers_dilog_pentagon_5term_resid": "0.0",
+      "q_cell_edge_ell_2_ln_q0": "0.2086814406390390246318125599461447941074885616579686065017245179040025951516706908122",
+      "q_int_3_at_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "theta_tet_euclidean_rad": "1.230959417340774682134929178247987375710340009355094839055548333663992314478256087853",
+      "theta_tet_q0_rad": "1.228419843201267596804590672603042304610120633835109938544162127766568287338719889466",
+      "theta_oct_q0_rad": "1.905560900104049451086096284053208641983660709537541202847638847031942514173031837534",
+      "tet_dihedral_shift_eucl_minus_q0_rad": "0.002539574139507085330338505644945071100219375519984900511386205897424027139536198386998",
+      "tet_dihedral_leading_jet_h2_over_12sqrt2_rad": "0.002575413036108303561705587102361478078851259474983204062905007831953491798144451046754",
+      "fcc_deficit_delta_q0_rad": "0.01522382056895238114391285324650387520677611200490935916628723501861120954891454325620",
+      "fcc_deficit_delta_q0_deg": "0.8722606666654230816754235057926477163109179014419897332653859031311880979329901914602",
+      "fcc_deficit_leading_jet_h2_over_2sqrt2_rad": "0.01545247821664982137023352261416886847310755684989922437743004699172095078886670628052",
+      "fcc_deficit_closed_form_half_cos_resid": "5.140585792292031732515486508503270965134965201715536978815028479916277779990555035050e-98",
+      "unshaped_q_cell_regge_curvature_scale_ell_delta": "0.003176928808359217636093636844501755380851131746919447761174105083127734244539694637644"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

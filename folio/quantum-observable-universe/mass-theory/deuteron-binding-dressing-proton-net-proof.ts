@@ -5,7 +5,7 @@ export default proof({
   title: "Proof that the deuteron binding dressing is the proton net coefficient",
   uses: [
     "prop:deuteron-binding-dressing-proton-net",
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:neutron-qvalue-symbolic",
     "def:bar-involution",
   ],

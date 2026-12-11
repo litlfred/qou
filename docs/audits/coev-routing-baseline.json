@@ -45,37 +45,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSplit.lean": {
-   "N3": [
-    "classical-choice"
-   ],
-   "N4": [
-    "classical-choice"
-   ],
-   "splitFam": [
-    "classical-choice"
-   ],
-   "splitR": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/CechSubdivMesh.lean": {
-   "Bounded": [
-    "classical-choice"
-   ],
-   "compactSpace_pspace": [
-    "classical-choice"
-   ],
-   "e2": [
-    "classical-choice"
-   ],
-   "longs": [
-    "classical-choice"
-   ],
-   "subdiv": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "realRoot": [
     "classical-choice"
@@ -148,12 +117,6 @@
    ]
   },
   "HyperrealLimitTransfer.lean": {
-   "flatBirthday": [
-    "classical-choice"
-   ],
-   "hyperrealOfReal": [
-    "classical-choice"
-   ],
    "surrealBaseHyperreal": [
     "classical-choice"
    ],

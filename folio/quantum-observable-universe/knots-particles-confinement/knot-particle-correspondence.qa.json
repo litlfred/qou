@@ -1243,6 +1243,43 @@
         "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
         "severity": "major",
         "evidence": "Lean (no_surjection_onto_infinite) encodes only the cardinality remark. The decomposition tr_M = sum y_lambda chi_lambda and 'each summand contributes' are not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "21845758c8d5",
+          "ts": "f007eb976d7a",
+          "lean": "8b64e277627d",
+          "lean_statement": "2a1ac6c3a1a8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-D",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:00.821Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Lean encodes only the cardinality part (consistent with the 2026-12-07 ruling). knot-particle-correspondence.lean:31 'def TwoRowPartition (n : ℕ) : Type := Fin (n / 2 + 1)' is a bare Fin type, not tied to V^{⊗n} or U_q(su2) summands; :52 'theorem no_surjection_onto_infinite (n : ℕ) (K : Type*) [Infinite K] (f : TwoRowPartition n → K) : ¬ Function.Surjective f' takes infinitude of link types as a hypothesis on an arbitrary K and has no n ≥ 2; the claim 'closures of n-strand braids realise infinitely many link types' and the summand labelling by two-row partitions are unproved. The Lean is the generic fact that a finite type has no surjection onto an infinite one.",
+        "notes": "Smallest fix: narrow the statement to 'there are ⌊n/2⌋+1 two-row labels, and no map from a finite label set onto an infinite set of link types is surjective', citing Schur-Weyl and T(2,k) distinctness as unformalised inputs; or prove infinitude (pairwise distinct T(2,k) via determinant) and instantiate K."
+      },
+      {
+        "field_hash": {
+          "md": "f7b985ce9ea9",
+          "ts": "5a17c762257c",
+          "lean": "5b0992419cf9",
+          "lean_statement": "5a1cb771b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:36.870Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "Narrowed statement (floor(n/2)+1 two-row partitions; no map from them onto an infinite set is surjective; Schur-Weyl labelling [jimbo1986] and infinitude of T(2,k) [rolfsen] granted as cited inputs) matches knot_particle_correspondence (.lean:88-90): card_twoRowPartitions proved by explicit bijection j<->(n-j,j) (.lean:61-81), non-surjection via Finite.of_surjective. Markov-trace weighting paragraph is outside the statement and marked cited, Lean pending. No sorry/axiom; compiles. Narrative proof explains the size mismatch and how the inputs connect.",
+        "notes": "Lean content is thin (pigeonhole) but it is exactly what the narrowed statement claims."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2480,6 +2517,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-16T07:05:16.529Z",
+  "updated_at": "2026-12-08T00:38:36.870Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

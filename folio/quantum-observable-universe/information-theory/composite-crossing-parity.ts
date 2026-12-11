@@ -12,6 +12,7 @@ export default conjecture({
   ],
   label: "conj:composite-crossing-parity",
   title: "Sublimation from shell-filling representation theory",
+  tracking: ["qou-rfp0", "qou-3nva"],
   tags: [
     "sublimation",
     "shell-structure",
@@ -24,7 +25,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:shell-structure-eigenvalues",
     "rem:noble-gas-characterization",
   ],

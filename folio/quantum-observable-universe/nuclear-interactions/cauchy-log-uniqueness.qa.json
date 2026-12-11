@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f55c16887c74",
+          "ts": "5eaede00cb0a",
+          "lean": "c909498102a7",
+          "lean_statement": "ec33ca5bd62b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:16:09.900Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "cauchy-log-uniqueness.lean:20-22 states F continuous on Ioi 0 with F(xy)=F x+F y for x,y>0 implies F x = F(exp 1)*log x for x>0, exactly the .md:1 statement; proof follows the same G(t)=F(e^t) continuous-additive-hence-linear route as the narrative; no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:16:09.900Z"
+}

@@ -13,7 +13,7 @@ export default theorem({
     "generating-functions",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12.ursellClusterSeq_moment_cumulant_ode",
+    ref: "qou:QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences",
     validation: "leanok",
   },
   uses: [

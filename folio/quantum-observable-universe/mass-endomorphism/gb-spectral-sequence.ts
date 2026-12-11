@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:hecke-normal-form"],
-  cites: ["geckpfeiffer2000", "weibel1994"],
+  cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
     "cohomology",

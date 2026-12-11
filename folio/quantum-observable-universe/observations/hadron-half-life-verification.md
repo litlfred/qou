@@ -1,8 +1,8 @@
-The beta-decay framework ([hadron half-life](#prop:hadron-half-life)) is verified against measured lifetimes.
+The beta-decay framework ([hadron half-life](#def:hadron-half-life)) is verified against measured lifetimes.
 
 ## Quantities from $q$ and $\mu_0$
 
-The half-life formula depends only on $q$ and $\mu_0$. Every physical constant factors into $q$-dependent components ([hadron half-life](#prop:hadron-half-life)):
+The half-life formula depends only on $q$ and $\mu_0$. Every physical constant factors into $q$-dependent components ([hadron half-life](#def:hadron-half-life)):
 
 See [Table 1](#tbl:hadron-half-life-verification-table1-data).
 
@@ -63,7 +63,7 @@ The MAE is $4.5\%$.
 
 ## $T_{3,5}$ weak vertex
 
-The weak force is mediated by $T_{3,5}$. The vertex form factor is the canonical Markov trace of the $T_{3,5}$ braid word in $H_3(q)$, the coupling of the rate formula ([hadron half-life](#prop:hadron-half-life)), and it has a closed form:
+The weak force is mediated by $T_{3,5}$. The vertex form factor is the canonical Markov trace of the $T_{3,5}$ braid word in $H_3(q)$, the coupling of the rate formula ([hadron half-life](#def:hadron-half-life)), and it has a closed form:
 
 $$
   \mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}\bigl((\sigma_1\sigma_2)^5\bigr)

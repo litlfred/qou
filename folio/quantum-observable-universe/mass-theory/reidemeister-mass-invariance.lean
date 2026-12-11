@@ -111,7 +111,7 @@ theorem invariant_under_R3 {γ : Type*} (f : KnotDiagram → γ) (K : KnotDiagra
     cannot be carried by it; that needs a real diagram type, such as the
     Reidemeister codes of `PLDiagram` (PR #8962).
 
-    **Not encoded:** the block's dependency on `conj:borromean-quark`.  The
+    **Not encoded:** the block's dependency on `def:borromean-quark`.  The
     `BorromeanQuark` class below constrains a functional `ℝ → ℝ` of `q`; the
     functionals here are `KnotDiagram → R_q`, and nothing in the corpus relates
     the two, so no field links them. -/
@@ -261,7 +261,7 @@ end
 
 /-! ## §3b-cond conditional-class hypothesis
 
-This proposition is conditional on the conjecture [`conj:borromean-quark`]
+This proposition is conditional on the Borromean quark model [`def:borromean-quark`]
 (see `folio/quantum-observable-universe/observations/borromean-quark.lean`
 for the canonical `class BorromeanQuark` declaration).  The local stub
 below mirrors that class name so the §3b-cond audit
@@ -275,7 +275,7 @@ canonical class from the sibling stub file instead. -/
     `QOU.Archimedean.borromean_volume`). -/
 def borromeanVolume : ℝ := 7.32772
 
-/-- Local mirror of `conj:borromean-quark`'s axiomatised class, **parametrised
+/-- Local mirror of `def:borromean-quark`'s axiomatised class, **parametrised
     on the mass functional**.
 
     ## Why the parameter, and what it fixes

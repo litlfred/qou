@@ -29,7 +29,7 @@
     "marginal-stability",
     "gap-a4"
   ],
-  "leanRef": "qou:QOU.MassTheory.ReebPnMagnitude.ss_det_zero_at_criticality",
+  "leanRef": "qou:QOU.MassTheory.Backing.ReebPnMagnitudeCriticality.reeb_pn_magnitude_criticality",
   "text": "reeb-pn-magnitude-criticality.md",
   "provenance": "authored"
 }

@@ -31,7 +31,8 @@
     "dedekind-cut",
     "dirichlet-principle"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.KronTower.effRes_tower",
+  "leanRef": "qou:QOU.QuantumNetworks.kron_tower_resistance_full",
   "text": "kron-tower-resistance.md",
+  "leanSource": "kron-tower-resistance.lean",
   "provenance": "authored"
 }

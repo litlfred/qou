@@ -12,7 +12,7 @@
   ],
   "label": "prop:antiparticle-crossing-reversal",
   "kind": "proposition",
-  "title": "Crossing reversal agrees with time reversal on traces",
+  "title": "Crossing reversal is the word part of the antiparticle",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
@@ -30,7 +30,7 @@
     "antiparticle",
     "crossing-energy"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.antiparticle_crossing_reversal",
+  "leanRef": "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3",
   "text": "antiparticle-crossing-reversal.md",
   "leanSource": "antiparticle-crossing-reversal.lean",
   "provenance": "authored"

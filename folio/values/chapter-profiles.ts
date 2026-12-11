@@ -14,7 +14,7 @@
  * qou). No entry was added, removed or reordered.
  */
 
-import type { QRegime } from "../../folio-assistant/cat-harness-tools/pipeline/qa-checkers-q-usage";
+import type { QRegime } from "../../folio-assistant-sci/pipeline/qa-checkers-q-usage";
 
 export const CHAPTER_EXPECTED_REGIMES: Record<string, ReadonlySet<QRegime>> = {
   // ── Front matter ───────────────────────────────────────────────

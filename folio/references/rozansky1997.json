@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rozansky1997",
+  "type": "article-journal",
+  "title": "Higher order terms in the Melvin-Morton expansion of the colored Jones polynomial",
+  "author": [
+    {
+      "family": "Rozansky",
+      "given": "L."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "183",
+  "issue": "2",
+  "page": "291-306",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf02506408",
+  "URL": "https://doi.org/10.1007/bf02506408"
+}

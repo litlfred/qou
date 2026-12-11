@@ -271,6 +271,12 @@ Optionally use MCP tools for precision:
 One finding per drifted block. Equivalent pairs produce an implicit
 "OK" line in the summary table.
 
+Record each verdict on the block as criterion `proof-narrative-lean-equiv`
+with `folio/pipeline/qa-agent-entry.ts` (`pass` for equivalent, `fail` with
+evidence for drift). The [`result-completeness`](result-completeness.md)
+ratchet reads that verdict: a result proved here needs a current `pass`, and a
+change to its statement makes the old one stale.
+
 ## Output format
 
 ```
@@ -371,6 +377,8 @@ blocks and extrapolate.
 ## Checklist
 
 - [ ] Dual-sibling blocks enumerated
+- [ ] Result blocks with no Lean sibling are a `conj:` with beans or cite an
+      external paper; otherwise flagged ([`qou-content-architecture`](qou-content-architecture.md) §3)
 - [ ] Class-A stubs identified via bulk grep
 - [ ] Class-B/C/D findings produced with quoted statements
 - [ ] Each finding has verified file paths + line numbers
