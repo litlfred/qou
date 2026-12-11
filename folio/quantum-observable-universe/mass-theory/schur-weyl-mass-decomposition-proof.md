@@ -1,4 +1,4 @@
-The idea is to realise the Markov trace as a normalised quantum trace on $V^{\otimes n}$, with $V$ two-dimensional. Quantum Schur–Weyl duality then splits $V^{\otimes n}$ into pieces $V(\lambda) \otimes S^\lambda$. On each piece the quantum trace factors as the $q$-dimension of $V(\lambda)$ times the Specht character, and the $q$-dimension is a Schur polynomial.
+The decomposition is Wenzl's description of the Markov-trace weights at level $2$ \cite{wenzl1988}, cited here; the steps below sketch why it holds and rest on the cited Schur–Weyl duality and hook-content formula. The idea is to realise the Markov trace as a normalised quantum trace on $V^{\otimes n}$, with $V$ two-dimensional. Quantum Schur–Weyl duality then splits $V^{\otimes n}$ into pieces $V(\lambda) \otimes S^\lambda$. On each piece the quantum trace factors as the $q$-dimension of $V(\lambda)$ times the Specht character, and the $q$-dimension is a Schur polynomial.
 
 **Step 1: a quantum-trace model of $\mathrm{tr}_M$.** Let $V = K e_1 \oplus K e_2$ with $K = \mathbb{Q}(q)$, and let $\check R$ act on $V \otimes V$ by
 

@@ -11,6 +11,7 @@ import { lemma } from "../../schema/builders";
  */
 export default lemma({
   label: "lem:piece-a-specht-character-trace",
+  tracking: ["qou-9k9a"],
   title:
     "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   lean: {
@@ -34,6 +35,7 @@ export default lemma({
     "cell-content",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in jucys1974 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.BraidKnot.PieceA.trace_centralC2_specht_module` derives the traces from the content spectrum and the Artin–Wedderburn decomposition supplied as hypotheses; for those inputs it is a wrapper around the cited theorem. Formalising the cited theorem in Lean is bean qou-9k9a." },
     {
       kind: "status",
       date: "2026-12-09",

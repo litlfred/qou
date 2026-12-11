@@ -1,3 +1,7 @@
+That these matrices define a representation of $H_n(R, q)$ is Hoefsmit's
+theorem \cite{hoefsmit1974}, cited here and not re-proved; what follows
+sketches why it holds.
+
 The classical Young seminormal form (Young \cite{young1901}, Rutherford
 \cite{rutherford1948}) represents the symmetric group $S_n$ on the basis
 of standard Young tableaux with diagonal entry $1/\rho$ for the

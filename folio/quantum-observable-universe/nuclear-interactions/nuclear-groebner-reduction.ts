@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in kangleeleeoh2002 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.Archimedean.nuclear_groebner_reduction` is a proposition naming the existence of a reduced normal form and is not proved; it is a wrapper around the cited theorem. Formalising the cited theorem in Lean is bean qou-z2lc." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration nuclear_groebner_reduction is a proposition naming the existence of a reduced normal form of bounded length and is not proved; that G is a Gröbner–Shirshov basis of the ideal and that the normal form is unique are not formalised." },
     {
       kind: "refined-framing",
@@ -10,6 +11,12 @@ export default proposition({
     },
   ],
   label: "prop:nuclear-groebner-reduction",
+  tracking: ["qou-z2lc"],
+  provedIn: {
+    cite: "kangleeleeoh2002",
+    locator:
+      "§4, Prop. 4.3 (pp. 275–276): the quadratic relation, far commutation and the family T_{i+1,j}T_{i+1} − T_i T_{i+1,j} form a Gröbner–Shirshov basis of the type-A Iwahori–Hecke algebra (the q-deformation of the bokut2001 completion), with T = qσ and their parameter q² in this paper's convention; uniqueness of the remainder by the diamond lemma of bergman1978",
+  },
   title:
     "Unique nuclear normal form via Gröbner reduction in $H_n(q)$",
   tags: [
@@ -32,5 +39,5 @@ export default proposition({
     "unital-groebner-bases:def:division-algorithm",
     "def:hecke-normal-form",
   ],
-  cites: ["bokut2001", "bergman1978"],
+  cites: ["bokut2001", "bergman1978", "kangleeleeoh2002"],
 });

@@ -66,7 +66,9 @@ structure GlobalGluing (R : Type*) [CommRing R] where
 
 attribute [instance] GlobalGluing.instVac
 
-/-- The global algebra inherits a ring structure from the local data. -/
+/-- The global algebra inherits a ring structure from the local data.
+
+    **Wrapper (2026-12-11).** The paper cites the gluing of twisted deformations in the smooth setting (`provedIn yekutieli2015-twisted-dq`); this declaration is a wrapper around the cited theorem and does not prove it. It reads the ring structure from a field of `GlobalGluing`. Formalising the cited theorem in Lean is bean `qou-dm62`. -/
 -- Ref: [yekutieli2010] §4
 instance global_gluing {R : Type*} [CommRing R]
     (gg : GlobalGluing R) : Ring gg.tqm.GlobalAlgebra :=

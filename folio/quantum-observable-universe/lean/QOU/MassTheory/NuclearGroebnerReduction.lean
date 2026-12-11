@@ -127,7 +127,9 @@ theorem max_word_length_bound (A : ℕ) (w : NuclearBraidWord)
         exact hgen g (List.mem_toFinset.mp hg)
     _ = A - 1 := Finset.card_range _
 
-/-- Top-level alias matching the manifest declaration. -/
+/-- Top-level alias matching the manifest declaration.
+
+    **Wrapper (2026-12-11).** The paper cites the Gröbner–Shirshov basis of H_n(q) (Prop. 4.3) (`provedIn kangleeleeoh2002`); this declaration is a wrapper around the cited theorem and does not prove it. It names the existence of a reduced normal form and is not proved. Formalising the cited theorem in Lean is bean `qou-z2lc`. -/
 -- Ref: [leitner2026] §6/nuclear-groebner-reduction
 noncomputable def nuclear_groebner_reduction (q : ℝ) (hq : 1 < q)
     (p n : ℕ) : Prop :=

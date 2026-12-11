@@ -26,6 +26,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:confinement-nf-partial-proof",
+  tracking: ["qou-0eri"],
   title:
     "Partial formal proof of $\\mathrm{conj}:\\mathrm{confinement\\text{-}nf\\text{-}structure\\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1",
   uses: [
@@ -55,6 +56,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in schrijver1986theory (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality` takes a certified optimal pair from the class `HasFiniteLPDuality` (and `HasStrictComplementarity` for $T_1$); it is a wrapper around the cited LP theorems and does not prove them. Formalising the cited theorem in Lean is bean qou-0eri." },
     {
       kind: "status",
       date: "2026-12-09",

@@ -28,7 +28,9 @@ def partitionCountOfThree : ℕ := 3
     ([`prop:three-parameters-wedderburn`]).
 
     The number of calibration parameters equals the number of
-    irreducible representations of `H₃(R, q)`, which equals 3. -/
+    irreducible representations of `H₃(R, q)`, which equals 3.
+
+    **Wrapper (2026-12-11).** The paper cites the Wedderburn–Artin decomposition of H_3(q) (`provedIn geckpfeiffer2000`); this declaration is a wrapper around the cited theorem and does not prove it. It does not construct the isomorphism. Formalising the cited theorem in Lean is bean `qou-t2t6`. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/three-parameters-wedderburn.md
 theorem three_parameters_wedderburn :
     partitionCountOfThree = 3 := by

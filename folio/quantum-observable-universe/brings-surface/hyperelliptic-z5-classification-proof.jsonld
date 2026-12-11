@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification"
   ],
+  "cites": [
+    "references/bolza1887"
+  ],
   "text": "hyperelliptic-z5-classification-proof.md",
   "provenance": "authored"
 }

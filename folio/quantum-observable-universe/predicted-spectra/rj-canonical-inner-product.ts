@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:rj-canonical-inner-product",
+  tracking: ["qou-rxun"],
   title:
     "Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality",
   tags: [
@@ -30,6 +31,7 @@ export default proposition({
       "Thm. 1 & §3 (torus-knot Adams-operation hook formula for general coprime (r, s)); Markov trace character weights w_λ = d_λ(q)/[2]_q^r, two-row radical, and Schur orthogonality on R(H_r(q)) in wenzl1988, §2–§3, Thm. 3.4 & jones1987, §5–§6",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in rosso-jones1993 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.Archimedean.rj_canonical_inner_product` proves $z = q^2/[2]_q$, a hook-product identity and part (iii) at $r = 2$ (sibling files: $r = 3, 4$); for general $r$ it is a wrapper around the cited theorem. Formalising the cited theorem in Lean is bean qou-rxun." },
     {
       kind: "status",
       date: "2026-12-09",

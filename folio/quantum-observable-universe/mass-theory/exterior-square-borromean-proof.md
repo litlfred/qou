@@ -16,6 +16,11 @@ $$
 For the second summand: $\Lambda^2$ of the standard rep of $S_n$
 (of dimension $n - 1$) is the irreducible representation indexed
 by the partition $(n - 2, 1, 1)$, of dimension $\binom{n - 1}{2}$.
+This is the classical theorem that the exterior powers of the standard
+representation are irreducible and are the hook representations
+\cite{fulton-harris1991}, cited here and not re-proved. Irreducibility
+comes from the character: the character of $\Lambda^k$ of the standard
+representation has norm $1$ in the character inner product.
 For $n = 10$: $\Lambda^2 V_{(9,1)} = V_{(8,1,1)}$ of dimension
 $\binom{9}{2} = 36$.
 

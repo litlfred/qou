@@ -31,7 +31,9 @@ open scoped BigOperators
 
 Given a Hecke-algebra-like carrier `A` with trace `trM`, normal-form
 function `nf`, and per-vertex local volume `vertexVolume`, packages
-the three identities of the reconciliation. -/
+the three identities of the reconciliation.
+
+    **Wrapper (2026-12-11).** The paper cites the Markov property of the Ocneanu trace (`provedIn jones1987`); this declaration is a wrapper around the cited theorem and does not prove it. It carries a trace, a parameter and generators as data and states neither stabilisation identity. Formalising the cited theorem in Lean is bean `qou-nhd1`. -/
 class HasReconciliation
     (A : Type u) (R : Type v)
     [CommMonoid R] [Mul A] where

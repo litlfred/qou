@@ -112,7 +112,9 @@ theorem qNum_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hq1 : q ≠ 1) (hn : 0 < n) :
     `complete` field already provides the surjectivity direction.
     Sorry retained with this diagnosis.
 
-    LaTeX: `\label{lem:feynman-eigenbasis-decomposition}` -/
+    LaTeX: `\label{lem:feynman-eigenbasis-decomposition}`
+
+    **Wrapper (2026-12-11).** The paper cites the q-Schur–Weyl decomposition of V^{⊗n} (`provedIn jimbo1986`); this declaration is a wrapper around the cited theorem and does not prove it. It returns the summand-count field of its input structure. Formalising the cited theorem in Lean is bean `qou-qy9v`. -/
 -- Ref: [chari1994guide] Chari & Pressley, "A Guide to Quantum Groups," CUP 1994
 theorem eigenbasis_decomposition
     (decomp : PathIntegrals.SchurWeylDecomposition) :

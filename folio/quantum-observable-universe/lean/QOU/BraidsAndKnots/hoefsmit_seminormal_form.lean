@@ -70,7 +70,9 @@ class HoefsmitSeminormalContext (n : ℕ) where
 /-- **Hoefsmit seminormal form matrix entries** ([`prop:hoefsmit-seminormal-form`]).
 
     `ρ_λ(σᵢ)_{s s'}` evaluates to `a_ρ` on the diagonal, `b` on the
-    swap-i result (when valid), and `0` elsewhere. -/
+    swap-i result (when valid), and `0` elsewhere.
+
+    **Wrapper (2026-12-11).** The paper cites Hoefsmit's seminormal representation (`provedIn hoefsmit1974`); this declaration is a wrapper around the cited theorem and does not prove it. It reads the case split off `HoefsmitSeminormalContext`; that the matrices satisfy the Hecke and braid relations is not proved here. Formalising the cited theorem in Lean is bean `qou-kaz0`. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.md
 -- Ref: [hoefsmit1974]
 theorem hoefsmit_seminormal_form

@@ -133,10 +133,14 @@ structure LinkModel where
   close : AnyBraid → carrier
 
 /-- **Markov's theorem** (statement; Lean-pending): two braids have isotopic closures iff they are Markov
-equivalent. -/
+equivalent.
+
+    **Wrapper (2026-12-11).** The paper cites Markov's theorem (`provedIn birman1974`); this declaration is a wrapper around the cited theorem and does not prove it. It is the statement as a `Prop`; only the easy direction is proved in this file. Formalising the cited theorem in Lean is bean `qou-b44n`. -/
 def MarkovTheorem (M : LinkModel) : Prop := ∀ a b : AnyBraid, M.close a = M.close b ↔ MarkovEquiv a b
 
-/-- **Alexander's theorem** (statement; Lean-pending): every link is the closure of a braid. -/
+/-- **Alexander's theorem** (statement; Lean-pending): every link is the closure of a braid.
+
+    **Wrapper (2026-12-11).** The paper cites Alexander's theorem (`provedIn alexander1923`); this declaration is a wrapper around the cited theorem and does not prove it. It is the statement as a `Prop`, not a proof. Formalising the cited theorem in Lean is bean `qou-twvk`. -/
 def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close
 
 /-- Given Markov's and Alexander's theorems for a link model, the braid closure IS its carrier. -/

@@ -236,7 +236,9 @@ theorem old_form_ii_false_r2 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
 
 /-- **Top-level bundle** for `prop:rj-canonical-inner-product`, the part that is
 formalised: the Markov parameter is `z_D`, the surviving hook dimensions are
-`[r+1]` and `[r−1]`, and part (iii) holds at `r = 2` for every `s`. -/
+`[r+1]` and `[r−1]`, and part (iii) holds at `r = 2` for every `s`.
+
+    **Wrapper (2026-12-11).** The paper cites the Rosso–Jones torus-knot formula for general r (`provedIn rosso-jones1993`); this declaration is a wrapper around the cited theorem and does not prove it. It proves the cases recorded in its statement (r = 2 for part (iii)); general r is the cited theorem. Formalising the cited theorem in Lean is bean `qou-rxun`. -/
 theorem rj_canonical_inner_product (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     (hq1 : q ^ 2 + 1 ≠ 0) :
     markovZD q = q ^ 2 / qIntBal q 2 ∧

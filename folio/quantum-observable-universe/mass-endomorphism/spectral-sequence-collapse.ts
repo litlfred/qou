@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:spectral-sequence-collapse",
+  tracking: ["qou-xau0"],
   title: "Limit page of the GB spectral sequence for semisimple $H_n(R, q)$",
   uses: ["prop:gb-spectral-sequence"],
   cites: ["weibel1994"],
@@ -11,6 +12,7 @@ export default proposition({
       "§9.2 (HH^k(A, M) = 0 for k >= 1 on separable algebras), §9.1 (HH^0(A, A) = Z(A)), and §5.5 (bounded-filtration spectral-sequence limit page)",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in weibel1994 (see provedIn), and this paper does not re-prove it in Lean. The block has no lean.ref; the sibling `.lean` holds an idempotent lemma that does not state the result, so there is no Lean wrapper to relabel. Formalising the cited theorem in Lean is bean qou-xau0." },
     {
       kind: "note",
       date: "2026-12-09",

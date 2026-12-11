@@ -20,6 +20,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-trace-locality-meets-gs-non-locality"
   ],
+  "cites": [
+    "references/jones1987"
+  ],
   "tags": [
     "locality",
     "markov-property",

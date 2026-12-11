@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
   ],
   "cites": [
-    "references/geckpfeiffer2000"
+    "references/geckpfeiffer2000",
+    "references/wedderburn1908"
   ],
   "tags": [
     "wedderburn",

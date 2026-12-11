@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:schur-weyl-mass-decomposition",
+  tracking: ["qou-m9sh"],
   title:
     "Schur–Weyl decomposition of the atomic mass trace",
   lean: {
@@ -36,6 +37,7 @@ export default proposition({
     requires: ["mpmath", "numpy", "scipy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in wenzl1988 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.BraidKnot.SchurWeylMassDecomposition` is a structure whose decomposition field carries the identity; it is a wrapper and proves nothing. Formalising the cited theorem in Lean is bean qou-m9sh." },
     {
       kind: "status",
       date: "2026-12-09",

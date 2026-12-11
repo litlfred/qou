@@ -44,7 +44,9 @@ theorem centralC2_mapsTo_specht (μ : YoungDiagram) :
 /-- The trace of `centralC2` on the Specht module `S^μ`.
 Since `centralC2` acts by the scalar `contentSqSum μ` on the Specht module,
 the restricted operator is `(contentSqSum μ) • id`, so its trace evaluates to
-`contentSqSum μ * dim(S^μ)`. -/
+`contentSqSum μ * dim(S^μ)`.
+
+    **Wrapper (2026-12-11).** The paper cites the Jucys–Murphy content spectrum on Specht modules (`provedIn jucys1974`); this declaration is a wrapper around the cited theorem and does not prove it. The content spectrum enters as a hypothesis. Formalising the cited theorem in Lean is bean `qou-9k9a`. -/
 theorem trace_centralC2_specht_module (μ : YoungDiagram) :
     LinearMap.trace k _ (LinearMap.restrict
       ((Specht.Mtab.rep μ).asAlgebraHom (centralC2 (k := k) (Specht.nOf μ)))

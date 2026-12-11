@@ -140,7 +140,9 @@ theorem lr_coefficient_hecke_empty_self (mu : YoungDiagram) : lrCoeff mu ⊥ mu 
 open LittlewoodRichardson in
 /-- **The combinatorial half of `prop:lr-coefficient-hecke`.** For the concrete LR count
 `c^λ_{μν} = lrCoeff μ ν λ`: it vanishes off the support (`μ ⊄ λ` or a size mismatch), and
-`c^μ_{μ∅} = 1`. Non-negativity and integrality are the type `ℕ`. -/
+`c^μ_{μ∅} = 1`. Non-negativity and integrality are the type `ℕ`.
+
+    **Wrapper (2026-12-11).** The paper cites the identification of Hecke branching multiplicities with Littlewood–Richardson coefficients (`provedIn macdonald1995`); this declaration is a wrapper around the cited theorem and does not prove it. It proves combinatorial facts about the LR-tableau count only. Formalising the cited theorem in Lean is bean `qou-kolg`. -/
 theorem lr_coefficient_hecke_combinatorial :
     (∀ lam mu nu : YoungDiagram, ¬ mu ≤ lam → lrCoeff mu nu lam = 0) ∧
     (∀ lam mu nu : YoungDiagram, lam.card ≠ mu.card + nu.card → lrCoeff mu nu lam = 0) ∧

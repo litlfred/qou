@@ -84,7 +84,9 @@ the Clebsch–Gordan index model `sym2Indices` of `Sym2GateParity`:
 
 The decomposition `Sym²(V₁) ≅ V₀ ⊕ V₂` is not proved here; it is encoded in
 `sym2Indices` and cited. This is a statement about the gauge group
-`Aut^⊗(τ)` only. -/
+`Aut^⊗(τ)` only.
+
+    **Wrapper (2026-12-11).** The paper cites Sym²(V₁) ≅ V₀ ⊕ V₂ for SU(2) (`provedIn fulton-harris1991`); this declaration is a wrapper around the cited theorem and does not prove it. It checks labels on an index model that encodes the decomposition as a definition. Formalising the cited theorem in Lean is bean `qou-re46`. -/
 theorem adjoint_sym2_traceless_is_spin_two :
     0 ∈ sym2Indices 2 ∧
     (sym2Indices 2).erase 0 = {2} ∧

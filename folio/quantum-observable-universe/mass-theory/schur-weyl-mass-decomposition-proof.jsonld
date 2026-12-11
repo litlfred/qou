@@ -22,7 +22,8 @@
   "cites": [
     "references/jimbo1986",
     "references/macdonald1995",
-    "references/jones1987"
+    "references/jones1987",
+    "references/wenzl1988"
   ],
   "text": "schur-weyl-mass-decomposition-proof.md",
   "provenance": "authored"

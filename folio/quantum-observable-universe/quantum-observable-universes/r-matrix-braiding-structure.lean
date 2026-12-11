@@ -91,7 +91,9 @@ equation and the braid relation both hold.
 Stated here as a named proposition over an arbitrary system, **not asserted**.
 Establishing it for Drinfeld's `R`-matrix is standard and cited; constructing
 that `R`-matrix is not done in this development, so no declaration here claims
-it. -/
+it.
+
+    **Wrapper (2026-12-11).** The paper cites the quasitriangular Yang–Baxter equation and the braid representation (`provedIn kassel1995`); this declaration is a wrapper around the cited theorem and does not prove it. It does not derive Yang–Baxter from the quasitriangularity axioms. Formalising the cited theorem in Lean is bean `qou-saiv`. -/
 -- Ref: [drinfeld1985] V. Drinfeld, Hopf algebras and the quantum Yang–Baxter equation, 1985
 -- Ref: [kassel1995] Ch. VIII (Quantum SL(2)) + Ch. XIII (Braided categories)
 -- Ref: [leitner2026] Ch. 4, §enveloping-algebras

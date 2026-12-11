@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in lickorish1997 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.LiftingDescent.skein_generation` proves subalgebra generation from the complexity data of `SkeinGenerationContext`; it is a wrapper and does not prove freeness. Formalising the cited theorem in Lean is bean qou-r2uk." },
     {
       kind: "status",
       date: "2026-12-09",
@@ -29,6 +30,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:skein-generation",
+  tracking: ["qou-r2uk"],
   lean: { ref: "qou:QOU.LiftingDescent.skein_generation",
     validation: "not_checked",
   },

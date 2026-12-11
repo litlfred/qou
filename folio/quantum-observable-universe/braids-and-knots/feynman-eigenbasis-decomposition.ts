@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in jimbo1986 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.FeynmanPathIntegrals.eigenbasis_decomposition` returns the summand-count field of its input structure; it is a wrapper around the cited decomposition and does not prove it. Formalising the cited theorem in Lean is bean qou-qy9v." },
     {
       kind: "status",
       date: "2026-12-09",
@@ -29,6 +30,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-eigenbasis-decomposition",
+  tracking: ["qou-qy9v"],
   lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition",
     validation: "not_checked",
   },

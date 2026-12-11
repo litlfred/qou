@@ -19,6 +19,11 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/geckpfeiffer2000",
+    "references/wenzl1988"
+  ],
   "tags": [
     "braid-group",
     "hecke-algebra",

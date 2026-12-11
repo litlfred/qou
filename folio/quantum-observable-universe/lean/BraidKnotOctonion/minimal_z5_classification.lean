@@ -47,7 +47,9 @@ input, carried as the hypothesis `hg : g = 2`.
 Given `g = 2`, the branch-divisor cardinality is **derived**:
 `|Branch(π)| = 2g + 2 = 6`.  (The full classification — `X ≅ 𝒳₅ :
 y² = x⁵ − 1` — concerns the curve isomorphism and is tracked
-separately.) -/
+separately.)
+
+    **Wrapper (2026-12-11).** The paper cites Bolza's classification of genus-2 curves with a Z_5 symmetry (`provedIn bolza1887`); this declaration is a wrapper around the cited theorem and does not prove it. It takes g = 2 as a hypothesis and checks 2g + 2 = 6. Formalising the cited theorem in Lean is bean `qou-fou3`. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/hyperelliptic-z5-classification.ts
 theorem minimal_z5_classification {g branch_count : ℕ}
     (hg : g = 2) (hbranch : branch_count = branchCount g) :

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition"
   ],
+  "cites": [
+    "references/jimbo1986"
+  ],
   "text": "feynman-eigenbasis-decomposition-proof.md",
   "provenance": "authored"
 }

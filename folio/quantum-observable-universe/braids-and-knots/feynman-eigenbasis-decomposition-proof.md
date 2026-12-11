@@ -1,5 +1,9 @@
-By the $q$-analogue of Schur--Weyl duality
-([knot eigenbasis completeness](#prop:knot-eigenbasis-complete)(1)),
+The decomposition is Jimbo's $q$-analogue of Schur--Weyl duality for
+$N = 2$ \cite{jimbo1986}, cited here and not re-proved. Its mechanism is
+that $\mathrm{SU}_q(2)$ and $H_n(R, q)$ act on $V^{\otimes n}$ as each
+other's full commutants, and two semisimple actions in that position
+split the space into tensor products of their irreducibles. So, as in
+part (1) of [knot eigenbasis completeness](#prop:knot-eigenbasis-complete),
 the tensor power decomposes as
 
 $$
@@ -16,6 +20,9 @@ via the :refterm[braid group]{#braid-group} representation
 $\rho_n \colon B_n \to \mathrm{Aut}(V^{\otimes n})$, and on each
 $S_\lambda$ via the quotient map $B_n \to H_n(R, q)$.
 
-The number of summands is $\lfloor n/2 \rfloor + 1$, corresponding to
-spins $j = n/2, n/2 - 1, \ldots, \epsilon/2$ where
+Only partitions with at most two rows occur because $V$ is
+two-dimensional. A two-row partition of $n$ is fixed by its second row
+$\lambda_2 \in \{0, 1, \ldots, \lfloor n/2 \rfloor\}$, so there are
+$\lfloor n/2 \rfloor + 1$ summands, with spins
+$j = n/2, n/2 - 1, \ldots, \epsilon/2$ where
 $\epsilon = n \bmod 2$.  This is finite for every $n$.  $\square$

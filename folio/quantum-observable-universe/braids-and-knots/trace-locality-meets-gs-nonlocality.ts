@@ -2,6 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:trace-locality-meets-gs-non-locality",
+  tracking: ["qou-nhd1"],
+  cites: ["jones1987"],
+  provedIn: {
+    cite: "jones1987",
+    locator:
+      "§5 (Ocneanu's trace on H_∞(q): the unique normalised trace with tr(xσ_n) = z·tr(x) for x ∈ H_n(q)); the σ_n⁻¹ identity with z_- = z − (q − q⁻¹) follows from the quadratic relation σ_n⁻¹ = σ_n − (q − q⁻¹)",
+  },
   title: "Markov locality of single Hecke crossings",
   lean: {
     ref: "qou:QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation",
@@ -20,6 +27,7 @@ export default proposition({
   ],
   proofs: ["prf:trace-locality-meets-gs-non-locality"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in jones1987 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation` is a class carrying a trace, a parameter and a generator family as data; it is a wrapper and states neither identity. Formalising the cited theorem in Lean is bean qou-nhd1." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class HasReconciliation, which carries a Markov trace, a parameter and a generator family as data; no declaration states or proves the identities $\\mathrm{tr}_{M,n+1}(x\\sigma_n^{\\pm 1}) = z_{\\pm}\\,\\mathrm{tr}_{M,n}(x)$ for $H_n(q)$, so the proposition is not formalised." },
     {
       kind: "refined-framing",

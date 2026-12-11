@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:three-parameters-wedderburn",
+  tracking: ["qou-t2t6"],
   lean: { ref: "qou:HeckeTemperleyLieb.three_parameters_wedderburn", validation: "not_checked" },
   title: "Wedderburn-Artin decomposition of $H_3(q)$",
   uses: ["rem:calibration-inputs"],
-  cites: ["geckpfeiffer2000"],
+  cites: ["geckpfeiffer2000", "wedderburn1908"],
   provedIn: {
     cite: "geckpfeiffer2000",
     locator:
@@ -13,6 +14,7 @@ export default proposition({
   },
   proofs: ["prf:three-parameters-wedderburn"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Cited result (owner card 2026-12-11, verbatim option \"Cite + Lean bean (Recommended)\"): the result is proved in geckpfeiffer2000 (see provedIn), and this paper does not re-prove it in Lean. The lean.ref `HeckeTemperleyLieb.three_parameters_wedderburn` does not construct the isomorphism; it is a wrapper around the cited theorem. Formalising the cited theorem in Lean is bean qou-t2t6." },
     {
       kind: "status",
       date: "2026-12-09",
