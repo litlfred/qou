@@ -2402,6 +2402,8 @@ import QOU.StandardModel.HyperchargeScaleNotAnomalyFixed
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeWittOrientation
+import QOU.StandardModel.OneOrderingSignBits
+import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.InfinitesimalPureBraid
 import QOU.StandardModel.KoideFiniteQSectorDriftExclusion
