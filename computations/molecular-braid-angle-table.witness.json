@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:07:39.013921+00:00",
-  "commitSha": "3e7979d60e365b22d6b6192b31106291894ff96f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-11T15:30:06.774501+00:00",
+  "commitSha": "ac5f7914454707e3337d629a288d2110ff905bb1",
   "assertions": [
     {
       "name": "H₂S resolved by the pure-p base within ~2° (not a weight anomaly)",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4309,
+  "durationMs": 12,
   "computation": "molecular-braid-angle-table",
   "scriptFile": "molecular_braid_angle_table.py",
-  "scriptHash": "d65fd9ff9e5c",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "0c065d7bba61",
+  "scriptCommitSha": "ac5f7914454707e3337d629a288d2110ff905bb1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -43,12 +44,14 @@
   "description": "Braid-level bond-angle table. The lone/bond weight ratio is q² for every atom (same local e⁻=σ₀σ₁σ₀ / σ braid on the symmetric block, weights q³/q). Molecule variation = domain counts + the hybridisation BASE: second-row C/N/O hybridise (sp³, 109.47°), third-row S does not (pure-p, 90°). CH₄/NH₃/H₂O within 0.22° (sp³ base + q²); H₂S within 2.1° (pure-p base). The H₂S deviation is the base geometry (s–p promotion gap), NOT an anomalous weight — no fit.",
   "contentBlock": "prop:symmetric-block-domain-weight",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+    "q_pin": "proton: qou_substrate.constants.q_at(dps)",
+    "work_dps": 100
   },
   "data": {
-    "q2_lone_bond_ratio": 1.232052454166764,
-    "base_sp3_deg": 109.47122063449069,
-    "base_pure_p_deg": 90.0,
+    "q2_lone_bond_ratio": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
+    "base_sp3_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+    "base_pure_p_deg": "90.000000000000000000000000000000000000000000000000000000000000000000000000000000",
     "table": {
       "CH4": {
         "atom": "C",
@@ -58,16 +61,16 @@
         "AXE": "AX4E0",
         "bond_word": "σ",
         "bond_len": 1,
-        "bond_weight": 1.1099785827513808,
+        "bond_weight": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "lone_word": "—",
         "lone_len": 0,
         "lone_weight": null,
         "q2_ratio": null,
         "hybridisation": "sp3",
-        "base_theta0_deg": 109.47122063449069,
-        "predicted_deg": 109.47122063449069,
-        "observed_deg": 109.5,
-        "miss_deg": -0.028779365509308263
+        "base_theta0_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+        "predicted_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+        "observed_deg": "109.5",
+        "miss_deg": "-0.028779365509308630754000660037564036993156899092051711828893643960253561939604437"
       },
       "NH3": {
         "atom": "N",
@@ -77,16 +80,16 @@
         "AXE": "AX3E1",
         "bond_word": "σ",
         "bond_len": 1,
-        "bond_weight": 1.1099785827513808,
+        "bond_weight": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "lone_word": "e⁻=σ₀σ₁σ₀",
         "lone_len": 3,
-        "lone_weight": 1.3675518369513853,
-        "q2_ratio": 1.232052454166764,
+        "lone_weight": "1.3675518369513851879667240299093610007110975207727678766059074741038295442070308",
+        "q2_ratio": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
         "hybridisation": "sp3",
-        "base_theta0_deg": 109.47122063449069,
-        "predicted_deg": 106.88023343582215,
-        "observed_deg": 107.0,
-        "miss_deg": -0.11976656417785136
+        "base_theta0_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+        "predicted_deg": "106.88023318189697027586735716774224387969052994255272029991870959718612978392891",
+        "observed_deg": "107.0",
+        "miss_deg": "-0.11976681810302972413264283225775612030947005744727970008129040281387021607108585"
       },
       "H2O": {
         "atom": "O",
@@ -96,16 +99,16 @@
         "AXE": "AX2E2",
         "bond_word": "σ",
         "bond_len": 1,
-        "bond_weight": 1.1099785827513808,
+        "bond_weight": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "lone_word": "e⁻=σ₀σ₁σ₀",
         "lone_len": 3,
-        "lone_weight": 1.3675518369513853,
-        "q2_ratio": 1.232052454166764,
+        "lone_weight": "1.3675518369513851879667240299093610007110975207727678766059074741038295442070308",
+        "q2_ratio": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
         "hybridisation": "sp3",
-        "base_theta0_deg": 109.47122063449069,
-        "predicted_deg": 104.71945849639552,
-        "observed_deg": 104.5,
-        "miss_deg": 0.21945849639551795
+        "base_theta0_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+        "predicted_deg": "104.71945872832394680427644279846255291305940096485677804482291045214711915617450",
+        "observed_deg": "104.5",
+        "miss_deg": "0.21945872832394680427644279846255291305940096485677804482291045214711915617450043"
       },
       "H2S": {
         "atom": "S",
@@ -115,20 +118,21 @@
         "AXE": "AX2E2",
         "bond_word": "σ",
         "bond_len": 1,
-        "bond_weight": 1.1099785827513808,
+        "bond_weight": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "lone_word": "e⁻=σ₀σ₁σ₀",
         "lone_len": 3,
-        "lone_weight": 1.3675518369513853,
-        "q2_ratio": 1.232052454166764,
+        "lone_weight": "1.3675518369513851879667240299093610007110975207727678766059074741038295442070308",
+        "q2_ratio": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
         "hybridisation": "pure-p",
-        "base_theta0_deg": 90.0,
-        "predicted_deg": 90.0,
-        "observed_deg": 92.1,
-        "miss_deg": -2.0999999999999943
+        "base_theta0_deg": "90.000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "predicted_deg": "90.000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "observed_deg": "92.1",
+        "miss_deg": "-2.1000000000000000000000000000000000000000000000000000000000000000000000000000000"
       }
     },
-    "second_row_max_abs_miss_deg": 0.21945849639551795,
-    "h2s_pure_p_miss_deg": -2.0999999999999943,
+    "method": "sp3 rows: closed forms of molecular_angle_master_table (CH4 arccos(-1/3); NH3, H2O real Cardano roots of cubics over Q(q)); global minimum by prop:weighted-repulsion-global-minimum; no optimiser",
+    "second_row_max_abs_miss_deg": "0.21945872832394680427644279846255291305940096485677804482291045214711915617450043",
+    "h2s_pure_p_miss_deg": "-2.1000000000000000000000000000000000000000000000000000000000000000000000000000000",
     "lone_bond_ratio_is_q2_universal": {
       "claim": "lone/bond ratio is q² for every molecule (universal braid weight)",
       "derivation": "all share the local e⁻=σ₀σ₁σ₀ (ℓ=3) / σ (ℓ=1) braid on the symmetric Wedderburn block, where each generator ↦ q; q³/q = q².",
