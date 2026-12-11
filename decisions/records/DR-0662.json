@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0662",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Kashaev Lean lemmas that Core now proves are retired to the Recycle Bin, with a bin copy",
+  "decides": "Retire Kashaev Lean lemmas that Core now proves, keeping a Recycle Bin copy?",
+  "statement": "Kashaev Lean lemmas that Core now proves are retired to the Recycle Bin, with a bin copy.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, retire with bin copy (Rec.)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L799",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L799",
+      "quote": "Yes, retire with bin copy (Rec.)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM17AVKVkYV4EGrj81MLZjNN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11559",
+      "url": "https://github.com/litlfred/qou/pull/11559"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 799"
+    }
+  ],
+  "summary": "Kashaev Lean lemmas that Core now proves are retired to the Recycle Bin, with a bin copy",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L799",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11559",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

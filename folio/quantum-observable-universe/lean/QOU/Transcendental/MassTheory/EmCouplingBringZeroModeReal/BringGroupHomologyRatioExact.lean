@@ -25,7 +25,11 @@ noncomputable def bringGroupHomologyRatio : ℝ :=
   (2 * 4) / bringSurfaceArea
 
 theorem bring_group_homology_ratio_exact :
-    bringGroupHomologyRatio = bringZeroModeValue :=
-  bring_group_homology_ratioP_exact Real.pi_ne_zero
+    bringGroupHomologyRatio = bringZeroModeValue := by
+  have h := bring_group_homology_ratioP_exact (K := ℝ) Real.pi (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr (by norm_num : (5 : ℝ) ≠ 0))
+  unfold bringGroupHomologyRatioP bringSurfaceAreaP bringFundamentalTriangleAreaP bringZeroModeValueP at h
+  unfold bringGroupHomologyRatio bringSurfaceArea bringFundamentalTriangleArea bringZeroModeValue
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv] at h ⊢
+  exact h
 
 end QOU.Archimedean
