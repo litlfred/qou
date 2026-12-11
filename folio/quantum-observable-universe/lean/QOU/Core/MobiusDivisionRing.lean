@@ -158,7 +158,7 @@ theorem mob_diagonal {c c' : D} (h₁ : c * c' = 1) (h₂ : c' * c = 1) (w : D) 
 theorem ring_inverse_neg (x : D) : Ring.inverse (-x) = -Ring.inverse x := by
   by_cases hx : IsUnit x
   · obtain ⟨u, rfl⟩ := hx
-    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit, ← Units.val_neg, inv_neg']
+    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit, ← Units.val_neg, inv_neg]
   · have hn : ¬ IsUnit (-x) := fun h => hx (by simpa using h.neg)
     rw [Ring.inverse_non_unit _ hn, Ring.inverse_non_unit _ hx, neg_zero]
 
