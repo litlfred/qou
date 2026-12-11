@@ -1204,6 +1204,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: c^lambda_{mu nu} is the multiplicity of V_mu x V_nu in V_lambda restricted to H_{n1}(q) x H_{n2}(q), equals |LR(lambda/mu, nu)|, is a non-negative integer, zero if mu not in lambda or sizes mismatch. Lean class LRCoefficientHecke (mass-theory/lr-coefficient-hecke.lean:63) has coeff : Partition -> Partition -> Partition -> N, zero_of_not_contains, zero_of_size_mismatch, coeff_trivial only; the header lists '3. LR-tableau enumeration formula' as a class field but no such field exists. A coeff that is 1 on (mu,mu,[]) and 0 elsewhere inhabits the class, so it does not pin the LR coefficient. lr_coefficient_hecke_non_negative is ':= Nat.zero_le _'. The narrative proof (semisimplicity, Cramer/Tits deformation to q=1, cited Macdonald LR rule) has no Lean counterpart."
+      },
+      {
+        "field_hash": {
+          "md": "64eaf87783ad",
+          "ts": "ed2a00a6d23e",
+          "lean": "6c1c3d47e102"
+        },
+        "result": "warn",
+        "notes": "Fix (b)+(c): ref repointed to lr_coefficient_hecke_combinatorial, which proves for the concrete LR-tableau count LittlewoodRichardson.lrCoeff (Yamanouchi skew tableaux, MathlibExt/LittlewoodRichardson) the statement's combinatorial content: values in N, vanishing when mu is not contained in lambda or |lambda| != |mu|+|nu|, and c^mu_{mu,empty} = 1; header no longer claims the LR formula is a class field. Remaining scope gap (Class B): the identification of this count with the multiplicity of V_mu x V_nu in V_lambda restricted to H_{n1}(q) x H_{n2}(q), and its q-independence (proof Steps 1-3), are the cited theorem (provedIn macdonald1995 I.9 + Tits deformation) and are not formalised; Hecke module theory is not in the Lean tree. Statement and narrative unchanged.",
+        "reviewed_at": "2026-12-11T19:07:59.000Z",
+        "reviewed_sha": "c50a86b459e390332e0f7ad726979dcd27349e98",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean:144"
       }
     ],
     "milnor-amalgamated-flow": [

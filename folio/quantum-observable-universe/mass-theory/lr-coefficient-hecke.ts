@@ -20,12 +20,12 @@ export default proposition({
     "wedderburn",
     "non-negative-integer",
   ],
-  lean: { ref: "qou:QOU.BraidKnot.LRCoefficientHecke" },
+  lean: { ref: "qou:QOU.BraidKnot.lr_coefficient_hecke_combinatorial" },
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring." },
     {
       kind: "status",
-      body: "**Statement.** Proven in the symmetric-function literature\n(\\cite{macdonald1995} §I.9, \\cite{stanley1999} §A1.3) and the\nHecke deformation (\\cite{ariki1996}). For QOU, the proof is consumed\nas a class hypothesis via the\n[`LRCoefficientHecke`](#prop:lr-coefficient-hecke) Lean class — the\nnon-negativity, integrality, and the LR-tableau formula are all\nrecorded as class fields, sorry-free per AGENTS.md §3b-cond.\n\nDownstream consumers ([`def:wenzl-A-operator`](wenzl-A-operator.md),\n[`prop:crystal-r-matrix-sub-lemma`](crystal-r-matrix-sub-lemma.md),\n[`prop:operator-valued-combiner-convergence`](operator-valued-combiner-convergence.md))\ntake `[LRCoefficientHecke]` as an explicit class hypothesis.",
+      body: "**Statement.** Proven in the symmetric-function literature\n(\\cite{macdonald1995} §I.9, \\cite{stanley1999} §A1.3) and the\nHecke deformation (\\cite{ariki1996}). In Lean, the combinatorial half is proved for the\nconcrete LR-tableau count `LittlewoodRichardson.lrCoeff`\n(`lr_coefficient_hecke_combinatorial`: vanishing when $\\mu \\not\\subseteq \\lambda$\nor sizes mismatch, $c^\\mu_{\\mu\\varnothing} = 1$, values in $\\mathbb{N}$). The\nidentification of that count with the Hecke restriction multiplicity\nis the cited theorem and is not formalised; the\n`LRCoefficientHecke` class keeps a free `coeff` for consumers.\n\nDownstream consumers ([`def:wenzl-A-operator`](wenzl-A-operator.md),\n[`prop:crystal-r-matrix-sub-lemma`](crystal-r-matrix-sub-lemma.md),\n[`prop:operator-valued-combiner-convergence`](operator-valued-combiner-convergence.md))\ntake `[LRCoefficientHecke]` as an explicit class hypothesis.",
     },
   ],
 });
