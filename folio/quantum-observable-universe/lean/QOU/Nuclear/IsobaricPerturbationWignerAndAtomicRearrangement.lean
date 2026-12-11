@@ -30,9 +30,11 @@ zero `classical`) formalization for Wave-7 Accuracy & Derivation-Gap Task `qou-w
      quadratic relaxation law `4 (B_f(β_f) - B_i(β_i)) = 4 (B_f(β_mid) - B_i(β_mid)) + (C_f - C_i) (Δβ)²`,
      canceling shared-`A` surface stiffness inside `C_f - C_i`.
 
-2. **Cleared Wigner `SU(4)` Supermultiplet Casimir Step & `α`-Decay Invariance (`[CommRing R]`):**
+2. **Linear-Kink Form `4T(T+2)` Step & `α`-Decay Invariance (`[CommRing R]`):**
+   (`wignerSU4Casimir` keeps its identifier, but it is `4T(T+2)`, `T = |N - Z|/2`, and is not the
+   `SU(4)` Casimir `T(T+4)` of the supermultiplet `(T, 0, 0)`.)
    - `wignerSU4Casimir Z N` (`= |I|(|I| + 4) = I² + 4|I|` for `I = N - Z`) decomposes into the
-     isospin parabola `I²` plus the linear Wigner `SU(4)` supermultiplet kink `4|I|`.
+     isospin parabola `I²` plus the linear kink `4|I|`.
    - Along every `α`-decay transition `(Z, N) → (Z - 2, N - 2)` (`ΔZ = -2, ΔN = -2`) or
      `(Z + 2, N + 2) → (Z, N)`, `wignerSU4Casimir` is identically invariant and shifts fixed-scale
      `Q_α` by `0` (`wignerSU4Casimir 2 2 = 0` at `⁴He`).
@@ -158,12 +160,13 @@ section WignerSU4Casimir
 def parabolaSymCasimir {R : Type*} [CommRing R] (Z N : ℤ) : R :=
   ((N - Z : ℤ) : R) ^ 2
 
-/-- Cleared Wigner `SU(4)` supermultiplet Casimir `4 T(T + 2) = |N - Z|(|N - Z| + 4)`
-(`T = |N - Z| / 2`) over a commutative ring `R`. -/
+/-- Linear-kink form `4 T(T + 2) = |N - Z|(|N - Z| + 4)` (`T = |N - Z| / 2`) over a commutative
+ring `R`.  Not the `SU(4)` Casimir `T(T+4)` of the supermultiplet `(T, 0, 0)`; the identifier is
+kept for its callers. -/
 def wignerSU4Casimir {R : Type*} [CommRing R] (Z N : ℤ) : R :=
   ((Int.natAbs (N - Z) : ℕ) : R) * (((Int.natAbs (N - Z) : ℕ) : R) + 4)
 
-/-- Virial kinetic-plus-`SU(4)` Majorana sum `(N - Z)² + |N - Z|(|N - Z| + 4) = 2 |N - Z|(|N - Z| + 2)`. -/
+/-- Virial kinetic-plus-linear-kink sum `(N - Z)² + |N - Z|(|N - Z| + 4) = 2 |N - Z|(|N - Z| + 2)`. -/
 def virialSplitSU4Casimir {R : Type*} [CommRing R] (Z N : ℤ) : R :=
   parabolaSymCasimir Z N + wignerSU4Casimir Z N
 

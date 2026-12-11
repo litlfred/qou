@@ -59,6 +59,9 @@ export default chapter({
         "brings-riemann-hurwitz-proof",
         "brings-is-qou-proof",
         "braid-group-action",
+        "s5-equivariant-torus-knots",
+        "s5-equivariant-torus-knots-table-data",
+        "s5-equivariant-torus-knots-proof",
       ],
     }),
     section({

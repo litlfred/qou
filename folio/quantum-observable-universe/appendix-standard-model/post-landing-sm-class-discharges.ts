@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:post-landing-sm-class-discharges",
   title:
-    "Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, Type-B boundary counterterm signs, and generic-parameter exclusions",
+    "Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, hook boundary counterterm signs, and generic-parameter exclusions",
   lean: {
     ref: "qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package",
     validation: "leanok",
