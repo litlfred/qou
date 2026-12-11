@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -106,5 +107,24 @@ theorem twistLadder_firstStep (n : ℤ) : twistLadder2 n 1 - twistLadder2 n 0 = 
 theorem twistLadder_shape (n : ℤ) (k : ℕ) :
     secondDiff (twistLadder2 n) (k + 1) = secondDiff (twistLadder2 n) k := by
   rw [twistLadder_secondDiff, twistLadder_secondDiff]
+
+/-! ## Dunham read-off of a potential shape
+
+Write a bond potential as `V/D = y²/2 + c₃ y³ + c₄ y⁴ + …` with `y = (r − r_e)/l`, `l = √(D/k)`,
+and `X = r_e/l`, so the Sutherland number is `Δ = X²/2`. Second-order perturbation theory gives
+`ω_e x_e / B_e = (15 c₃²/2 − 3 c₄) X²`. For the Morse shape (`c₃² = 1/8`, `c₄ = 7/48`) the
+coefficient is `1/2`, so `ω_e x_e / B_e = Δ` (`dunham_morse`). For the Rydberg shape
+(`c₃ = −1/3`, `c₄ = 1/8`) it is `11/24` (`dunham_rydberg`). Pure arithmetic over a field. -/
+
+/-- The Dunham shape coefficient `15 c₃²/2 − 3 c₄`. -/
+def dunhamShape {K : Type*} [Field K] (c3 c4 : K) : K := 15 / 2 * c3 ^ 2 - 3 * c4
+
+theorem dunham_morse {K : Type*} [Field K] [CharZero K] (c3 c4 : K)
+    (h3 : c3 ^ 2 = 1 / 8) (h4 : c4 = 7 / 48) : dunhamShape c3 c4 = 1 / 2 := by
+  unfold dunhamShape; rw [h3, h4]; norm_num
+
+theorem dunham_rydberg {K : Type*} [Field K] [CharZero K] :
+    dunhamShape (-1 / 3 : K) (1 / 8) = 11 / 24 := by
+  unfold dunhamShape; norm_num
 
 end QOU.Molecular.VibrationalLadder
