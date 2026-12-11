@@ -184,6 +184,93 @@ theorem isEWGenusTerm_four_six_of_mul_eq_one {R : Type*} [CommRing R] (p T : R)
     _ = 12 * 1 := by rw [h]
     _ = 12 := by ring
 
+/-! ## Section 3r: Ring Form of the Fixed-Point Cubic (`[CommRing R]`, `Ring.inverse`)
+
+The same objects over any commutative ring, with `Ring.inverse` in place of division. Section 3
+below proves they agree with the field forms over a field of characteristic zero. -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- Bare electroweak crossing complexity `q · [4]_q · [6]_q · [8]_q` over `[CommRing R]`. -/
+noncomputable def ewBareCrossingComplexityR (q : R) : R :=
+  q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8
+
+/-- Dressed tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` over `[CommRing R]`. -/
+noncomputable def ewDressedTreeComplexityR (q : R) : R :=
+  ewBareCrossingComplexityR q * (qIntBal q 2 * Ring.inverse 2)
+
+/-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[CommRing R]`. -/
+noncomputable def hbarQR (q : R) : R := QStep.stepBwd (Ring.inverse q)
+
+/-- Electroweak Bring zero-mode `2 · G_EW / Area(Σ₄)`, `Area(Σ₄) = 4p(4 - 1)`, over `[CommRing R]`. -/
+noncomputable def ewBringZeroModePR (p : R) : R :=
+  (2 * (ewSeifertGenusSum : R)) * Ring.inverse (4 * p * (4 - 1))
+
+/-- The zero mode is `p⁻¹` whenever `2` and `3` are units. -/
+theorem ewBringZeroModePR_eq_inverse (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) (p : R) :
+    ewBringZeroModePR p = Ring.inverse p := by
+  unfold ewBringZeroModePR
+  rw [ewSeifertGenusSum_eq_six]
+  have h12 : IsUnit (12 : R) := by
+    have e : (12 : R) = 2 * 2 * 3 := by norm_num
+    rw [e]; exact (h2.mul h2).mul h3
+  have e12 := Ring.mul_inverse_cancel _ h12
+  have e : (4 : R) * p * (4 - 1) = 12 * p := by ring
+  rw [e, Ring.mul_inverse_rev]
+  push_cast
+  linear_combination Ring.inverse p * e12
+
+/-- Constant part `T_EW(p, q) = ewDressedTreeComplexityR q + ewBringZeroModePR p`. -/
+noncomputable def ewFixedPointConstPR (p q : R) : R :=
+  ewDressedTreeComplexityR q + ewBringZeroModePR p
+
+/-- Bring harmonic-1-form normalization `H(p, q) = [2]_q / (8p)` over `[CommRing R]`. -/
+noncomputable def ewHabiroNormPR (p q : R) : R :=
+  qIntBal q 2 * Ring.inverse (8 * p)
+
+/-- Self-consistency relation `1 / α_v = T_EW - α_v · H · (1 - ℏ_q² · α_v)` over `[CommRing R]`. -/
+def IsElectroweakVevFixedPointPR (p q α_v : R) : Prop :=
+  Ring.inverse α_v = ewFixedPointConstPR p q - α_v * ewHabiroNormPR p q * (1 - (hbarQR q) ^ 2 * α_v)
+
+/-- Characteristic cubic `ℏ_q² H α_v³ - H α_v² + T_EW α_v - 1` over `[CommRing R]`. -/
+noncomputable def ewFixedPointCubicPR (p q α_v : R) : R :=
+  (hbarQR q) ^ 2 * ewHabiroNormPR p q * α_v ^ 3 - ewHabiroNormPR p q * α_v ^ 2
+    + ewFixedPointConstPR p q * α_v - 1
+
+/-- For a unit `α_v`, the self-consistency equation is vanishing of the cubic. -/
+theorem ewFixedPoint_iff_cubicPR (p q α_v : R) (hα : IsUnit α_v) :
+    IsElectroweakVevFixedPointPR p q α_v ↔ ewFixedPointCubicPR p q α_v = 0 := by
+  unfold IsElectroweakVevFixedPointPR ewFixedPointCubicPR
+  have e := Ring.mul_inverse_cancel _ hα
+  have e' := Ring.inverse_mul_cancel _ hα
+  constructor
+  · intro h; linear_combination (-α_v) * h + e
+  · intro h
+    · linear_combination (α_v^2*(hbarQR q)^2*(ewHabiroNormPR p q) - α_v*(ewHabiroNormPR p q)
+        + (ewFixedPointConstPR p q)) * e' + (-Ring.inverse α_v) * h
+
+/-- Ordered-ring conjecture carrier (`§3b-cond`, NO instance): a positive unit `α_v` solving
+the self-consistency equation. Over an ordered field the unit condition is automatic. -/
+class ElectroweakVevFixedPointClassPR [LinearOrder R] [IsStrictOrderedRing R]
+    (p q α_v : R) : Prop where
+  alpha_v_pos : 0 < α_v
+  alpha_v_unit : IsUnit α_v
+  fixed_point : IsElectroweakVevFixedPointPR p q α_v
+
+theorem ew_vev_is_fixed_point_rootPR [LinearOrder R] [IsStrictOrderedRing R]
+    (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
+    (p q α_v : R) [inst : ElectroweakVevFixedPointClassPR p q α_v] :
+    ewFixedPointCubicPR p q α_v = 0 ∧
+    ewFixedPointConstPR p q = ewDressedTreeComplexityR q + Ring.inverse p := by
+  refine ⟨?_, ?_⟩
+  · exact (ewFixedPoint_iff_cubicPR p q α_v inst.alpha_v_unit).mp inst.fixed_point
+  · unfold ewFixedPointConstPR
+    rw [ewBringZeroModePR_eq_inverse h2 h3]
+
+end RingForm
+
 /-! ## Section 3: `π`-Free Tree Complexities and Symbolic-Period Fixed-Point Cubic (`[Field K]`) -/
 
 /-- Bare electroweak crossing complexity `q · [4]_q · [6]_q · [8]_q` over `[Field K]`. -/
@@ -262,6 +349,52 @@ theorem ew_vev_is_fixed_point_rootP [LinearOrder K] [IsStrictOrderedRing K]
   · exact (ewFixedPoint_iff_cubicP p q α_v inst.alpha_v_pos.ne').mp inst.fixed_point
   · unfold ewFixedPointConstP
     rw [ewBringZeroModeP_eq_one_div_p hp]
+
+/-! ### Field bridges: the ring forms of Section 3r agree with the field forms -/
+
+theorem hbarQR_eq_hbarQ (q : K) : hbarQR q = hbarQ q := by
+  unfold hbarQR hbarQ; rw [Ring.inverse_eq_inv']
+
+theorem ewDressedTreeComplexityR_eq (q : K) :
+    ewDressedTreeComplexityR q = ewDressedTreeComplexity q := by
+  unfold ewDressedTreeComplexityR ewDressedTreeComplexity ewBareCrossingComplexityR
+    ewBareCrossingComplexity
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem ewBringZeroModePR_eq [CharZero K] (p : K) : ewBringZeroModePR p = ewBringZeroModeP p := by
+  unfold ewBringZeroModePR ewBringZeroModeP gaussBonnetAreaP
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem ewFixedPointConstPR_eq [CharZero K] (p q : K) :
+    ewFixedPointConstPR p q = ewFixedPointConstP p q := by
+  unfold ewFixedPointConstPR ewFixedPointConstP
+  rw [ewDressedTreeComplexityR_eq, ewBringZeroModePR_eq]
+
+theorem ewHabiroNormPR_eq (p q : K) : ewHabiroNormPR p q = ewHabiroNormP p q := by
+  unfold ewHabiroNormPR ewHabiroNormP
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem ewFixedPointCubicPR_eq [CharZero K] (p q α_v : K) :
+    ewFixedPointCubicPR p q α_v = ewFixedPointCubicP p q α_v := by
+  unfold ewFixedPointCubicPR ewFixedPointCubicP
+  rw [hbarQR_eq_hbarQ, ewHabiroNormPR_eq, ewFixedPointConstPR_eq]
+
+theorem isElectroweakVevFixedPointPR_iff [CharZero K] (p q α_v : K) :
+    IsElectroweakVevFixedPointPR p q α_v ↔ IsElectroweakVevFixedPointP p q α_v := by
+  unfold IsElectroweakVevFixedPointPR IsElectroweakVevFixedPointP
+  rw [hbarQR_eq_hbarQ, ewHabiroNormPR_eq, ewFixedPointConstPR_eq, Ring.inverse_eq_inv',
+    one_div]
+
+/-- Over an ordered field of characteristic zero the ring carrier and the field carrier coincide. -/
+theorem electroweakVevFixedPointClassPR_iff [CharZero K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p q α_v : K) :
+    ElectroweakVevFixedPointClassPR p q α_v ↔ ElectroweakVevFixedPointClassP p q α_v := by
+  constructor
+  · intro h
+    exact ⟨h.alpha_v_pos, (isElectroweakVevFixedPointPR_iff p q α_v).mp h.fixed_point⟩
+  · intro h
+    exact ⟨h.alpha_v_pos, h.alpha_v_pos.ne'.isUnit,
+      (isElectroweakVevFixedPointPR_iff p q α_v).mpr h.fixed_point⟩
 
 end SymbolicPeriodFixedPoint
 

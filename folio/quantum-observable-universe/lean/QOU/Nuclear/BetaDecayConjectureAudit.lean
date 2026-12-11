@@ -160,23 +160,26 @@ end CubicUnique
 
 section ElectroweakUnique
 
-/- `ElectroweakVevFixedPointClassP` and `ewFixedPoint_iff_cubicP` are stated over a field
-upstream (`QOU.StandardModel.ElectroweakBringSchwingerBridge`); this section follows them. -/
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/- Stated on the ring forms `ElectroweakVevFixedPointClassPR` / `ewFixedPoint_iff_cubicPR` of
+`QOU.StandardModel.ElectroweakBringSchwingerBridge`; over an ordered field of characteristic zero
+they agree with the field forms (`electroweakVevFixedPointClassPR_iff`, `ewHabiroNormPR_eq`,
+`hbarQR_eq_hbarQ`, `ewFixedPointConstPR_eq`). -/
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 open QOU.StandardModel in
 /-- **The electroweak fixed point is unique** when `ℏ_q² H > 0` and `H < 3ℏ_q²·T_EW`: two positive
-fixed points of the Bring–Schwinger equation coincide. So `ElectroweakVevFixedPointClassP`
+fixed points of the Bring–Schwinger equation coincide. So `ElectroweakVevFixedPointClassPR`
 names one number, not a choice among roots. (At `q = 1`, `ℏ_q = 0` and the cubic drops to a
 quadratic, which can have two positive roots; the condition fails there.) -/
-theorem ew_fixed_point_unique [CharZero K] (p q α β : K)
-    (ha : 0 < (hbarQ q) ^ 2 * ewHabiroNormP p q)
-    (hdisc : ewHabiroNormP p q ^ 2 < 3 * ((hbarQ q) ^ 2 * ewHabiroNormP p q) * ewFixedPointConstP p q)
-    [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
+theorem ew_fixed_point_unique (p q α β : K)
+    (ha : 0 < (hbarQR q) ^ 2 * ewHabiroNormPR p q)
+    (hdisc : ewHabiroNormPR p q ^ 2 <
+      3 * ((hbarQR q) ^ 2 * ewHabiroNormPR p q) * ewFixedPointConstPR p q)
+    [hα : ElectroweakVevFixedPointClassPR p q α] [hβ : ElectroweakVevFixedPointClassPR p q β] :
     α = β := by
-  have hpα := (ewFixedPoint_iff_cubicP p q α hα.alpha_v_pos.ne').mp hα.fixed_point
-  have hpβ := (ewFixedPoint_iff_cubicP p q β hβ.alpha_v_pos.ne').mp hβ.fixed_point
-  unfold ewFixedPointCubicP at hpα hpβ
+  have hpα := (ewFixedPoint_iff_cubicPR p q α hα.alpha_v_unit).mp hα.fixed_point
+  have hpβ := (ewFixedPoint_iff_cubicPR p q β hβ.alpha_v_unit).mp hβ.fixed_point
+  unfold ewFixedPointCubicPR at hpα hpβ
   exact cubic_root_unique _ _ _ α β ha hdisc (by linear_combination hpα) (by linear_combination hpβ)
 
 end ElectroweakUnique

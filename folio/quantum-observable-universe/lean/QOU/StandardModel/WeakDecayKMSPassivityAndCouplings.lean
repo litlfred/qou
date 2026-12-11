@@ -395,15 +395,18 @@ def trivialModelWeakAxialAndCabibbo :
       cabibbo_us_cayley := by unfold cabibboCayleyDen qTwoUnit hSkeinUnit; norm_num }
 
 /-- **`§3b-cond` Dependent Hypothesis Class for Free-Neutron Beta-Decay Lifetime (`0` instances):**
-Conditioned on `ElectroweakVevFixedPointClassP p (q : K) α_v` (`G_F = α_v^2 / (√2 m_p^2)`),
+Conditioned on `ElectroweakVevFixedPointClassPR p (q : K) α_v` (`G_F = α_v^2 / (√2 m_p^2)`),
+stated over an ordered commutative ring (over an ordered field of characteristic zero the carrier
+agrees with `ElectroweakVevFixedPointClassP`, `electroweakVevFixedPointClassPR_iff`),
 encodes the Behrens–Bühring / Feshbach Fermi golden-rule rate relation
 `gamma_n * (4 p^3 hbar m_p^4) = α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace radCorr`,
 with `radCorr = (1 + δ_R′)(1 + Δ_R^V)` the radiative factor of the standard law, and the
 reciprocal lifetime relation `tau_n * gamma_n = 1`.
 -- Ref: [behrens-buhring1982] Behrens & Buhring, Electron Radial Wave Functions and Nuclear Beta-decay, Clarendon Press (1982) -/
-class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+class NeutronLifetimeWeakBridgeClass (K : Type*) [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
-    [ElectroweakVevFixedPointClassP p (q : K) α_v] : Prop where
+    [ElectroweakVevFixedPointClassPR p (q : K) α_v] : Prop where
   period_pos : 0 < p
   q_pos : 0 < (q : K)
   me_pos : 0 < m_e
@@ -419,24 +422,25 @@ class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsSt
   lifetime_inv_rate : tau_n * gamma_n = 1
 
 /-- Conditional consequences derived from `NeutronLifetimeWeakBridgeClass`:
-1. `ewFixedPointCubicP p (q : K) α_v = 0` (the Bring–Schwinger VEV cubic holds);
+1. `ewFixedPointCubicPR p (q : K) α_v = 0` (the Bring–Schwinger VEV cubic holds);
 2. `0 < gamma_n ∧ 0 < tau_n` (strictly positive neutron decay width and finite positive lifetime);
 3. Cleared inverse-lifetime identity
-   `tau_n * (α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace) = 4 p^3 hbar m_p^4`. -/
+   `tau_n * (α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace) = 4 p^3 hbar m_p^4`.
+The Cayley denominator is assumed a unit (automatic over an ordered field). -/
 theorem neutron_lifetime_weak_bridge_derived
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
-    [ew : ElectroweakVevFixedPointClassP p (q : K) α_v]
+    (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)))
+    [ew : ElectroweakVevFixedPointClassPR p (q : K) α_v]
     [inst : NeutronLifetimeWeakBridgeClass K p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
-    ewFixedPointCubicP p (q : K) α_v = 0 ∧
+    ewFixedPointCubicPR p (q : K) α_v = 0 ∧
       0 < gamma_n ∧
       0 < tau_n ∧
       tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4 := by
-  have hcub : ewFixedPointCubicP p (q : K) α_v = 0 :=
-    (ew_vev_is_fixed_point_rootP p (q : K) α_v inst.period_pos.ne').1
-  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos
-    (qTwoUnit_pos_and_cabibboCayleyDen_pos q inst.q_pos).2.ne'.isUnit).2.2.1
+  have hcub : ewFixedPointCubicPR p (q : K) α_v = 0 :=
+    (ewFixedPoint_iff_cubicPR p (q : K) α_v ew.alpha_v_unit).mp ew.fixed_point
+  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos hden).2.2.1
   have hgA_pos : 0 < 1 + 3 * (gAZero q) ^ 2 := by
     have hsq : 0 ≤ (gAZero q) ^ 2 := sq_nonneg _
     linarith
@@ -479,7 +483,7 @@ Exhibits an explicit positive rational tuple `(p, q = 2, α_v = 1/1000000, ...)`
 simultaneously satisfying `ElectroweakVevFixedPointClassP` and `NeutronLifetimeWeakBridgeClass`. -/
 noncomputable def trivialModelNeutronLifetimeWeakBridge :
     ∃ (p : ℚ) (q : ℚˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : ℚ)
-      (_ : ElectroweakVevFixedPointClassP p (q : ℚ) α_v),
+      (_ : ElectroweakVevFixedPointClassPR p (q : ℚ) α_v),
       NeutronLifetimeWeakBridgeClass ℚ p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
@@ -522,9 +526,11 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
             α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
               (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) := by
         linarith [h1]
-  let ewInst : ElectroweakVevFixedPointClassP p (q : ℚ) α_v :=
+  let ewInstF : ElectroweakVevFixedPointClassP p (q : ℚ) α_v :=
     { alpha_v_pos := by dsimp only [α_v]; norm_num
       fixed_point := hfp }
+  have ewInst : ElectroweakVevFixedPointClassPR p (q : ℚ) α_v :=
+    (electroweakVevFixedPointClassPR_iff p (q : ℚ) α_v).mpr ewInstF
   let rhs : ℚ := α_v ^ 4 * 1 ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * 1 * 1
   let lhsDen : ℚ := 4 * p ^ 3 * 1 * 1 ^ 4
   let gamma_n : ℚ := rhs / lhsDen
