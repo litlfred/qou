@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "12e2c06b8f4d",
+          "ts": "91e932b7b237"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:31.109Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Example block. Lean four_strand_gram works in a rank-two coordinate model (cup U, cap C, both snake identities with sign ν entrywise) and proves Gss = d², Gst = Gts = νd, Gtt = d², and ν² = 1 ⇒ det = d²(d²-1); independent_of_gram_unit gives the independence. This is the narrative's four-strand Gram computation in a model with both snakes; the universal TL category itself (End(1) = Z[d]) is described, not formalised, and the general-n meander determinant is cited. Gram entries hand-checked: the off-diagonal pairing contracts one zigzag (ν) and closes one loop. Compiled v4.24.0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:38:31.109Z"
+}

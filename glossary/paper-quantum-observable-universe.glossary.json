@@ -89,9 +89,9 @@
     {
       "id": "aether-parameter",
       "prefLabel": "aether parameter",
-      "definition": "The **aether parameter** $q \\in \\mathrm{End}(\\mathbf{1})$ is the unique value for which $d_q$ acts as $q^{-1}d$ on horizontal forms and as $d$ on vertical forms.",
+      "definition": "The **aether parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
       "notation": "aether-parameter",
-      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameter.",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md#def:aether-parameter",
       "status": "authored"
     },
@@ -238,6 +238,15 @@
       "scopeNote": "Defined at def:atomic-valence-open-sites (definition) in \"Molecular Construction from Nucleon Braids\", section \"Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling\"; Lean: qou:QOU.Molecular.atomicValence.",
       "source": "folio/quantum-observable-universe/molecular-construction/atomic-valence-open-sites.md#def:atomic-valence-open-sites",
       "status": "authored"
+    },
+    {
+      "id": "balanced-writhe-knot-energy",
+      "prefLabel": "balanced-writhe knot energy",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "balanced-writhe-knot-energy",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
     },
     {
       "id": "bar-involution",
@@ -501,11 +510,20 @@
       "status": "authored"
     },
     {
+      "id": "categorical-dimension",
+      "prefLabel": "categorical dimension",
+      "definition": "an element of the [vacuum monoid](#prop:vacuum-monoid): open a strand pair from the vacuum, apply $f$ on the left strand, cross to the double dual with the pivotal structure, and close the pair. The categorical dimension of $X$ is $d_X = \\operatorname{tr}(\\mathrm{id}_X)$, the value of a single closed loop coloured by $X$.",
+      "notation": "categorical-dimension",
+      "scopeNote": "Defined at def:categorical-trace (definition) in \"Quantum Universes\", section \"Closed diagrams, traces and observers\"; Lean: qou:MathlibExt.qTrRight.",
+      "source": "folio/quantum-observable-universe/quantum-universes/categorical-trace.md#def:categorical-trace",
+      "status": "authored"
+    },
+    {
       "id": "categorical-dirac-operator",
       "prefLabel": "categorical Dirac operator",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe equipped with connection $\\nabla$, aether parameter $q$, and Reeb derivation $\\xi$. The categorical Dirac operator is the morphism",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\\mu$, and categorical connection $\\nabla \\colon A \\to A \\otimes \\Omega^1(A)$. Let $\\iota \\colon \\Omega^1(A) \\to A$ be an interior product, let $q \\in R$ be a unit, and let $N \\in \\mathrm{End}_{\\mathbf{C}}(A)$ be an endomorphism representative of $\\nabla$. The pair $$ x_+ = \\nabla \\colon A \\to A \\otimes \\Omega^1(A), \\qquad x_- = \\mu \\circ (1_A \\otimes \\iota) \\colon A \\otimes \\Omega^1(A) \\to A $$ is an odd pair, and its Laplacian on $A$ is the *Reeb term* $$ P = x_- \\circ x_+ = \\mu \\circ (1_A \\otimes \\iota) \\circ \\nabla \\in \\mathrm{End}_{\\mathbf{C}}(A), $$ the component of $\\nabla$ along $\\iota$, contracted back into the algebra. The categorical Dirac operator is the endomorphism $$ \\mathcal{D}_\\nabla = q^{-1} N + (1 - q^{-1})\\, P \\colon A \\to A . $$ Its two weights $q^{-1}$ and $1 - q^{-1}$ sum to $1$, so $\\mathcal{D}_\\nabla$ interpolates between the connection term and the Reeb term; its square $\\mathcal{D}_\\nabla^2$ is defined because both terms are endomorphisms of $A$. The definition uses only the ring $R$, the connection and the interior product: no transcription functor, gauge group or inner product.",
       "notation": "categorical-dirac-operator",
-      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperator.",
+      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperatorWithContraction.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.md#def:categorical-dirac-operator",
       "status": "authored"
     },
@@ -681,6 +699,15 @@
       "status": "authored"
     },
     {
+      "id": "categorical-trace",
+      "prefLabel": "categorical trace",
+      "definition": "The categorical trace of an endomorphism $f \\colon X \\to X$ is the closed diagram",
+      "notation": "categorical-trace",
+      "scopeNote": "Defined at def:categorical-trace (definition) in \"Quantum Universes\", section \"Closed diagrams, traces and observers\"; Lean: qou:MathlibExt.qTrRight.",
+      "source": "folio/quantum-observable-universe/quantum-universes/categorical-trace.md#def:categorical-trace",
+      "status": "authored"
+    },
+    {
       "id": "categorical-transfer-matrix",
       "prefLabel": "categorical transfer matrix",
       "definition": "A **categorical transfer matrix** for $\\mathfrak{H}_p$ is the equivalence class",
@@ -760,6 +787,33 @@
       "scopeNote": "Defined at def:chern-character (definition) in \"Quantum Universes\", section \"Uniqueness and the $\\mathrm{SU}(2)$ realisation\"; Lean: qou:QOU.GrothendieckChern.chernCharacter.",
       "source": "folio/quantum-observable-universe/quantum-universes/chern-character.md#def:chern-character",
       "status": "authored"
+    },
+    {
+      "id": "chiral-quantum-pressure",
+      "prefLabel": "chiral quantum pressure",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "chiral-quantum-pressure",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "chiral-torsion-coupling",
+      "prefLabel": "chiral-torsion coupling",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "chiral-torsion-coupling",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "chiral-torsion-energy",
+      "prefLabel": "chiral-torsion energy",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "chiral-torsion-energy",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
     },
     {
       "id": "classical-limit-functor",
@@ -912,6 +966,15 @@
       "notation": "colour-tensor-representation",
       "scopeNote": "Defined at prop:colour-factor-nucleon-blind (proposition) in \"Knots, Particles, and Confinement\", section \"Borromean Baryons and Reidemeister Invariance\"; Lean: qou:QOU.Confinement.colour_factor_nucleon_blind.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/colour-factor-nucleon-blind.md#prop:colour-factor-nucleon-blind",
+      "status": "candidate"
+    },
+    {
+      "id": "colour-weak-kron-schur-coupling",
+      "prefLabel": "colour--weak Kron--Schur coupling",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "colour-weak-kron-schur-coupling",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
       "status": "candidate"
     },
     {
@@ -1668,6 +1731,87 @@
       "notation": "gluon-octet",
       "scopeNote": "Defined at tbl:knot-particle-dictionary-table1-data (table) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\".",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.md#tbl:knot-particle-dictionary-table1-data",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-d",
+      "prefLabel": "jet-differential index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-d",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-h",
+      "prefLabel": "Hecke-idempotent scalar index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-h",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-j",
+      "prefLabel": "Levi incidence index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-j",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-k",
+      "prefLabel": "Kron--Schur cumulant index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-k",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-psi",
+      "prefLabel": "Künneth kinetic index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-psi",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-y",
+      "prefLabel": "Yukawa singlet index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-y",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-ym",
+      "prefLabel": "gauge-curvature index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-ym",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-index-z",
+      "prefLabel": "gauge-kernel index",
+      "definition": "combining the $(3, 2)$ Levi split $K^5 = W \\oplus V$ on genus-$4$ Bring's surface, the simplicial tetrahedral Weyl group $W(A_3) \\cong S_4$ of the face-centred cubic cell, and the Hecke bar involution $q \\leftrightarrow q^{-1}$ ([multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification)). The multi-index of an operator class lies in one of eight families: the gauge-curvature index $\\mathrm{YM}[k]$ of a Levi gauge factor $k \\in \\{1, 2, 3\\}$, together with the Pontryagin class $\\mathrm{YM}[3, \\theta]$; the Künneth kinetic index $\\psi[p, r]$ of an even exterior bidegree $(p, r)$ of $\\Lambda^p W \\otimes \\Lambda^r V$; the Levi incidence index $J[k; p, r]$ of a gauge factor $k$ acting non-trivially on $\\psi[p, r]$; the Hecke-idempotent scalar index $H[\\lambda; m]$ of a three-strand partition $\\lambda \\in \\{(3), (2,1)\\}$ with degree or mixing label $m$; the Yukawa singlet index $Y[p_R, r_R]$ of an $\\mathrm{SU}(2)_L$-singlet target bidegree $r_R \\in \\{0, 2\\}$; the Kron--Schur cumulant index $K[r; \\gamma]$ of arity $r$ on the eliminated sector $\\gamma$; the jet-differential index $D[\\deg, \\pm; \\cdot]$ of jet degree $\\deg$ and bar parity $\\pm$; and the gauge-kernel index $Z[\\ker G_{\\mathrm{SM}}]$ of the kernel $\\ker\\rho_{G_{\\mathrm{SM}}}$ of the Standard Model gauge representation. Three structural laws organise the catalog:",
+      "notation": "gqou-index-z",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "gqou-operator-multi-index",
+      "prefLabel": "operator multi-index",
+      "definition": "A sharp structural question accompanies the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters): when symmetry-admissible operators are enumerated strictly inside $(H_n(R, q), \\mathrm{tr}_M, \\Sigma_4, \\Lambda_{\\mathrm{FCC}})$ without importing textbook particle lists, does the Physics Standard Model contain every resulting term, or does the full mathematical catalog $\\mathcal{O}_{\\mathrm{QOU}}$ contain additional active operators? Every operator class in $\\mathcal{O}_{\\mathrm{QOU}}$ carries a unique operator multi-index under the local symmetry product",
+      "notation": "gqou-operator-multi-index",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
       "status": "candidate"
     },
     {
@@ -2949,6 +3093,15 @@
       "status": "candidate"
     },
     {
+      "id": "neutral-kron-schur-coupling",
+      "prefLabel": "neutral Kron--Schur coupling",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "neutral-kron-schur-coupling",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
       "id": "neutrino-knot",
       "prefLabel": "neutrino",
       "definition": "The **neutrino** corresponds to the unknot $K_{0_1}$.",
@@ -3081,6 +3234,24 @@
       "notation": "octonion-algebra",
       "scopeNote": "Defined at def:octonion-algebra (definition) in \"The Eightfold Way and Flavor Structure\", section \"Color algebra from octonionic stabilization\"; Lean: qou:QOU.MathlibExt.OctonionDerivations.octMul.",
       "source": "folio/quantum-observable-universe/eightfold-way/octonion-algebra.md#def:octonion-algebra",
+      "status": "authored"
+    },
+    {
+      "id": "odd-dirac-operator",
+      "prefLabel": "odd Dirac operator",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
+      "notation": "odd-dirac-operator",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
+      "status": "authored"
+    },
+    {
+      "id": "odd-pair",
+      "prefLabel": "odd pair",
+      "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
+      "notation": "odd-pair",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
       "status": "authored"
     },
     {
@@ -3516,6 +3687,15 @@
       "status": "authored"
     },
     {
+      "id": "q-tetrahedral-packing-energy",
+      "prefLabel": "$q$-tetrahedral packing energy",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "q-tetrahedral-packing-energy",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
       "id": "q-value",
       "prefLabel": "$\\mathcal{Q}_q$-value",
       "definition": "Let $\\mathcal{N}(Z,N)$ be the normal form of a nucleus with $Z$ protons and $N$ neutrons, and let $\\mathfrak{S}_q(\\mathcal{N})$ be its categorical action ([categorical action](#def:categorical-action)), which on static rest configurations ($\\mathcal{L}_1 = 0$) coincides with the rest projection of the [categorical Hamiltonian](#def:categorical-hamiltonian) in the aether mass chart. For a $\\beta^-$ transition $\\mathcal{N}(Z,N) \\to \\mathcal{N}(Z{+}1,N{-}1) + e^- + \\bar{\\nu}_e$, the $\\mathcal{Q}_q$-value is minus the canonical Hamiltonian difference $-\\Delta H_{\\mathrm{can}}$ between products and parent:",
@@ -3631,6 +3811,24 @@
       "scopeNote": "Defined at def:quantum-pressure (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.boundaryPressure.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-pressure.md#def:quantum-pressure",
       "status": "authored"
+    },
+    {
+      "id": "quantum-pressure-gradient",
+      "prefLabel": "quantum-pressure gradient",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "quantum-pressure-gradient",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
+    },
+    {
+      "id": "quantum-star-mesh-coupling",
+      "prefLabel": "quantum star--mesh coupling",
+      "definition": "Directly continuing Rows 1--27 of the [27-term Standard Model parameter ledger](#tbl:intro-sm-26-parameters), Rows 28--36 record both the algebraic $[\\mathrm{CommRing}\\ R]$ classification and the unified network / quantum-pressure / $q$-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of $\\mathcal{O}_{\\mathrm{QOU}}$. The nine rows carry defined names, each attached to its index: chiral-torsion energy ($H[(2,1); 0]$, the kinetic and threshold term of the $(2,1)$-hook second scalar doublet); chiral-torsion coupling ($H[(2,1); \\mathrm{mix}]$, the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets); neutral Kron--Schur coupling ($K[2; (0,0)]$, the Schur complement across the sterile $(0,0)$ sector, classically the Weinberg $d = 5$ operator); colour--weak Kron--Schur coupling ($K[2; (3,2)]$, the Schur complement across the colour--weak $(3,2)$ sector, classically the Pati--Salam $d = 6$ contact); quantum star--mesh coupling ($K[3; A_3]$, the arity-$3$ Möbius cumulant on the tetrahedral cell $K_4$, classically the three-nucleon force with Miyazawa $2\\pi$ exchange); $q$-tetrahedral packing energy ($D[2, +; A_3]$, the hinge deficit of the tetrahedral mesh weighted by $S_{\\mathrm{cell}}(q) = -Q_{\\mathrm{bulk}}(q)/q^2$, classically the Regge action); quantum-pressure gradient ($D[1, +; h_q]$, the bar-even first-order term $-\\nabla Q_{\\mathrm{bulk}} = h_q\\,\\nabla\\ln q$ in a varying $q(x)$); chiral quantum pressure ($D[1, -; \\hbar_q]$, the bar-odd factor $\\hbar_q = 1 - q^{-1}$ whose product with its bar conjugate is $Q_{\\mathrm{bulk}}(q)$); and balanced-writhe knot energy ($Z[\\ker G_{\\mathrm{SM}}]$, closed braids of zero net writhe in $\\ker\\rho_{G_{\\mathrm{SM}}}$, invisible to the Standard Model gauge ports).",
+      "notation": "quantum-star-mesh-coupling",
+      "scopeNote": "Defined at prose:intro-sm-completeness-synopsis (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md#prose:intro-sm-completeness-synopsis",
+      "status": "candidate"
     },
     {
       "id": "quantum-su2",
@@ -4702,6 +4900,24 @@
       "scopeNote": "Defined at def:up-quark (definition) in \"Knots, Particles, and Confinement\", section \"Nucleon derivation from pair production\"; Lean: qou:QOU.Archimedean.UpQuark.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/up-quark.md#def:up-quark",
       "status": "authored"
+    },
+    {
+      "id": "vacuum-monoid",
+      "prefLabel": "Vacuum monoid",
+      "definition": "**Vacuum monoid.** For a monoidal category $\\mathbf{C}$, the monoid $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ of closed diagrams $\\mathbf{1} \\to \\mathbf{1}$ under composition. It is always commutative ([vacuum monoid](#prop:vacuum-monoid)). When $\\mathbf{C}$ is preadditive with additive $\\otimes$ it is a commutative ring, the **vacuum ring** ([vacuum ring](#cor:vacuum-ring)).",
+      "notation": "vacuum-monoid",
+      "scopeNote": "Defined at rem:glossary-vacuum-monoid (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of monoidal, rigid, and enriched categorical notions\".",
+      "source": "folio/quantum-observable-universe/notation/glossary-vacuum-monoid.md#rem:glossary-vacuum-monoid",
+      "status": "candidate"
+    },
+    {
+      "id": "vacuum-ring",
+      "prefLabel": "vacuum ring",
+      "definition": "**Vacuum monoid.** For a monoidal category $\\mathbf{C}$, the monoid $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ of closed diagrams $\\mathbf{1} \\to \\mathbf{1}$ under composition. It is always commutative ([vacuum monoid](#prop:vacuum-monoid)). When $\\mathbf{C}$ is preadditive with additive $\\otimes$ it is a commutative ring, the **vacuum ring** ([vacuum ring](#cor:vacuum-ring)).",
+      "notation": "vacuum-ring",
+      "scopeNote": "Defined at rem:glossary-vacuum-monoid (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of monoidal, rigid, and enriched categorical notions\".",
+      "source": "folio/quantum-observable-universe/notation/glossary-vacuum-monoid.md#rem:glossary-vacuum-monoid",
+      "status": "candidate"
     },
     {
       "id": "valuation",
